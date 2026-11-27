@@ -1,10 +1,10 @@
 <p align="center">
   <a href="https://www.hello-algo.com/en/">
-    <img src="/en/docs/index.assets/hello_algo_header.png" width="450"></a>
+    <img src="/en/docs/index.assets/hello_algo_header.png" width="450" alt="Hello Algorithms"></a>
 </p>
 
 <p align="center">
-  <img style="height: 60px;" src="https://readme-typing-svg.demolab.com?font=Noto+Sans&weight=400&duration=3500&pause=2000&color=21C8B8&center=true&vCenter=true&random=false&width=200&lines=Hello%2C+Algo+!" alt="hello-algo-typing-svg" />
+  <img style="height: 60px;" src="https://readme-typing-svg.demolab.com?font=Noto+Sans&weight=400&duration=3500&pause=2000&color=21C8B8&center=true&vCenter=true&random=false&width=272&lines=Hello%2C+Algorithms!" alt="Hello, Algorithms!" />
   </br>
   A data structures and algorithms tutorial with animated illustrations and code you can run with one click
 </p>
@@ -67,7 +67,7 @@ If you find this book helpful, please support it by clicking Star :star: at the 
 >
 > **— Junhui Deng, Professor, Department of Computer Science, Tsinghua University**
 
-> “If I had had *Hello Algo* when I was learning data structures and algorithms, it would have been ten times easier!”
+> “If I had had *Hello Algorithms* when I was learning data structures and algorithms, it would have been ten times easier!”
 >
 > **— Mu Li, Senior Principal Scientist, Amazon**
 
