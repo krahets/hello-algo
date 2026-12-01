@@ -15,7 +15,7 @@ I agree wholeheartedly with Professor Feynman's remark: “Knowledge isn't free.
 
 I know the limits of my own knowledge. Although the book has been revised and refined, I am sure many errors remain. I welcome corrections and criticism from teachers and students alike.
 
-![Hello Algo](../assets/covers/chapter_hello_algo.jpg){ class="cover-image" }
+![Hello Algorithms](../assets/covers/chapter_hello_algo.jpg){ class="cover-image" }
 
 <div style="text-align: center;">
     <h2 style="margin-top: 0.8em; margin-bottom: 0.8em;">Hello, algorithms!</h2>
