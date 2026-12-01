@@ -34,7 +34,7 @@ public class simple_hash {
         foreach (char c in key) {
             hash ^= c;
         }
-        return hash & MODULUS;
+        return hash % MODULUS;
     }
 
     /* 旋转哈希 */

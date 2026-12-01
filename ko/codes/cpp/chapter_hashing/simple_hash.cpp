@@ -33,7 +33,7 @@ int xorHash(string key) {
     for (unsigned char c : key) {
         hash ^= (int)c;
     }
-    return hash & MODULUS;
+    return hash % MODULUS;
 }
 
 /* 회전 해시 */

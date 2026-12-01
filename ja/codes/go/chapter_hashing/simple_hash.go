@@ -4,8 +4,6 @@
 
 package chapter_hashing
 
-import "fmt"
-
 /* 加算ハッシュ */
 func addHash(key string) int {
 	var hash int64
@@ -35,11 +33,9 @@ func xorHash(key string) int {
 	hash := 0
 	modulus := 1000000007
 	for _, b := range []byte(key) {
-		fmt.Println(int(b))
 		hash ^= int(b)
-		hash = (31*hash + int(b)) % modulus
 	}
-	return hash & modulus
+	return hash % modulus
 }
 
 /* 回転ハッシュ */
