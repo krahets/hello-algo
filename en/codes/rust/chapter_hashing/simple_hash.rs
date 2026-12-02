@@ -37,7 +37,7 @@ fn xor_hash(key: &str) -> i32 {
         hash ^= c as i64;
     }
 
-    (hash & MODULUS) as i32
+    (hash % MODULUS) as i32
 }
 
 /* Rotation hashing */

@@ -34,7 +34,7 @@ int xorHash(char *key) {
     for (int i = 0; i < strlen(key); i++) {
         hash ^= (unsigned char)key[i];
     }
-    return hash & MODULUS;
+    return hash % MODULUS;
 }
 
 /* Хеширование с циклическим сдвигом */
