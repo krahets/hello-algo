@@ -10,7 +10,7 @@ import (
 
 /* 深度优先遍历辅助函数 */
 func dfs(g *graphAdjList, visited map[Vertex]struct{}, res *[]Vertex, vet Vertex) {
-	// append 操作会返回新的的引用，必须让原引用重新赋值为新slice的引用
+	// append 操作会返回新的引用，必须让原引用重新赋值为新slice的引用
 	*res = append(*res, vet)
 	visited[vet] = struct{}{}
 	// 遍历该顶点的所有邻接顶点
