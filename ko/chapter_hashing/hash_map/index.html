@@ -1928,13 +1928,13 @@
 <p>아래 그림(6-1)처럼 학생 <span class="arithmatex">\(n\)</span>명이 있고 각 학생에게 ‘이름’과 ‘학번’이라는 두 가지 데이터가 있다고 하자. 학번을 입력받아 해당 이름을 반환하는 조회 기능은 그림과 같은 해시 테이블로 구현할 수 있다.</p>
 <p><ha-svg-figure aria-label="해시 테이블에서 키와 값의 대응 및 조회: 다섯 학번과 이름의 키-값 대응" class="animation-figure" data-book-key="ko/chapter_hashing/hash_map.assets/hash_table_lookup.png" data-dark-src="/assets/figure-svg/figures/7ba61b407c2eecd8dfee40e8.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/9215d344eaa333e0b13b5ab3.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_hashing/hash_map.assets/hash_table_lookup.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">해시 테이블의 추상적 표현</object><object aria-hidden="true" data="/ko/chapter_hashing/hash_map.assets/hash_table_lookup.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">해시 테이블의 추상적 표현</object></ha-svg-figure></p>
 <p align="center"> 그림 6-1   해시 테이블의 추상적 표현 </p><div class="ha-sr-only figure-description"><h2>그림 6-1 설명: 해시 테이블에서 키와 값의 대응 및 조회</h2><p>각 학번 key에는 이름 value가 하나씩 대응하므로 학번을 입력하면 해당 이름을 조회할 수 있다.</p><p>그림 위쪽 제목은 ‘해시 테이블 hash table’이다. 가운데의 모서리가 둥근 연한 파란색 상자에는 키-값 쌍 다섯 개가 두 줄로 배치되어 있다. 윗줄 녹색 칸은 ‘학번 key’, 아랫줄 청록색 칸은 ‘이름 value’이다. 각 열에서 학번에서 이름으로 내려가는 화살표가 키와 값의 대응을 나타낸다.</p><p>아래 표에는 그림 속 다섯 쌍이 왼쪽부터 차례로 나와 있다. 가로 배치는 보여 주기 위한 것으로 학번을 크기순으로 정렬할 필요는 없다. 그림에는 버킷 배열이나 구체적인 해시 함수가 나오지 않는다.</p><table><caption>그림에 나온 학번과 이름</caption><thead><tr><th scope="col">학번 key</th><th scope="col">이름 value</th></tr></thead><tbody><tr><th scope="row">12836</th><td>샤오하</td></tr><tr><th scope="row">15937</th><td>샤오뤄</td></tr><tr><th scope="row">16750</th><td>샤오쑤안</td></tr><tr><th scope="row">13276</th><td>샤오파</td></tr><tr><th scope="row">10583</th><td>샤오야</td></tr></tbody></table><p>아래쪽 회색 상자에는 ‘학번 key를 입력해 해당 이름 value를 조회한다’라고 적혀 있고 조회 복잡도 O(1)이 제시되어 있다. 이는 해시값이 고르게 분포하고 적재율이 적절할 때의 이상적인 효율 또는 평균 효율이다. 충돌이 심하면 O(n)까지 떨어질 수 있다.</p></div>
-<p>배열과 연결 리스트로도 조회 기능을 구현할 수 있다. 아래 표는 해시 테이블과 두 자료 구조의 효율을 비교한 것이다.</p>
+<p>배열과 연결 리스트로도 조회 기능을 구현할 수 있다. 아래 표(6-1)는 해시 테이블과 두 자료 구조의 효율을 비교한 것이다.</p>
 <ul>
 <li><strong>원소 추가</strong>: 배열(또는 연결 리스트)의 끝에 원소를 추가하기만 하면 되므로 <span class="arithmatex">\(O(1)\)</span> 시간이 걸린다.</li>
 <li><strong>원소 조회</strong>: 배열(또는 연결 리스트)이 정렬되어 있지 않으므로 모든 원소를 순회해야 하며 <span class="arithmatex">\(O(n)\)</span> 시간이 걸린다.</li>
 <li><strong>원소 삭제</strong>: 먼저 원소를 찾은 다음 배열(또는 연결 리스트)에서 삭제해야 하므로 <span class="arithmatex">\(O(n)\)</span> 시간이 걸린다.</li>
 </ul>
-<p align="center">표 <id>   원소 조회 효율 비교</id></p>
+<p align="center"> 표 6-1   원소 조회 효율 비교 </p>
 <div class="center-table">
 <table>
 <thead>

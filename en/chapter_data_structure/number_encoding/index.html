@@ -18,7 +18,7 @@
 <link href="/ko/chapter_data_structure/number_encoding/" hreflang="ko" rel="alternate"/>
 <link href="../../assets/images/favicon.png" rel="icon"/>
 <meta content="zensical-0.0.51" name="generator"/>
-<title>3.3 Number representations * - Hello Algo</title>
+<title>3.3 Number representations * - Hello Algorithms</title>
 <link href="../../assets/stylesheets/modern/main.62c9b9cc.min.css" rel="stylesheet"/>
 <link href="../../assets/stylesheets/modern/palette.dfe2e883.min.css" rel="stylesheet"/>
 
@@ -71,8 +71,8 @@
 </div>
 <header class="md-header md-header--shadow" data-md-component="header">
 <nav aria-label="Header" class="md-header__inner md-grid">
-<a aria-label="Hello Algo" class="md-header__button md-logo" data-md-component="logo" href="../.." title="Hello Algo">
-<img alt="Hello Algo" src="../../assets/images/logo.svg"/>
+<a aria-label="Hello Algorithms" class="md-header__button md-logo" data-md-component="logo" href="../.." title="Hello Algorithms">
+<img alt="Hello Algorithms" src="../../assets/images/logo.svg"/>
 </a>
 <label aria-label="Navigation" class="md-header__button md-icon" for="__drawer">
 <svg class="lucide lucide-menu" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h16M4 12h16M4 19h16"></path></svg>
@@ -81,7 +81,7 @@
 <div class="md-header__ellipsis">
 <div class="md-header__topic">
 <span class="md-ellipsis">
-            Hello Algo
+            Hello Algorithms
           </span>
 </div>
 <div class="md-header__topic" data-md-component="header-topic">
@@ -173,10 +173,10 @@
 <div class="md-sidebar__inner">
 <nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
 <label class="md-nav__title" for="__drawer">
-<a aria-label="Hello Algo" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="Hello Algo">
-<img alt="Hello Algo" src="../../assets/images/logo.svg"/>
+<a aria-label="Hello Algorithms" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="Hello Algorithms">
+<img alt="Hello Algorithms" src="../../assets/images/logo.svg"/>
 </a>
-    Hello Algo
+    Hello Algorithms
   </label>
 <div class="md-nav__source">
 <a class="md-source" data-md-component="source" href="https://github.com/krahets/hello-algo" title="Go to repository">
@@ -2015,7 +2015,7 @@ b_{31} b_{30} b_{29} \ldots b_2 b_1 b_0
 <p>We can now answer the original question: <strong>the exponent field gives <code>float</code> a far greater range than <code>int</code></strong>. From the calculation above, the largest positive value of <code>float</code> is <span class="arithmatex">\(2^{254 - 127} \times (2 - 2^{-23}) \approx 3.4 \times 10^{38}\)</span>. Flipping the sign bit gives the most negative value.</p>
 <p><strong>The greater range of <code>float</code> comes at the cost of precision</strong>. The integer type <code>int</code> uses all 32 bits to represent evenly spaced numbers. With <code>float</code>, the exponent means that as the magnitude grows, the spacing between adjacent representable numbers generally increases.</p>
 <p>As the table shows, exponent values <span class="arithmatex">\(\mathrm{E} = 0\)</span> and <span class="arithmatex">\(\mathrm{E} = 255\)</span> have special meanings, <strong>allowing representations of zero, infinity, <span class="arithmatex">\(\mathrm{NaN}\)</span>, and other cases</strong>.</p>
-<p align="center">Table <id>   Meanings of exponent field values</id></p>
+<p align="center"> Table 3-2   Meanings of exponent field values </p>
 <div class="center-table">
 <table>
 <thead>

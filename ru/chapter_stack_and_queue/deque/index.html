@@ -18,7 +18,7 @@
 <link href="/ko/chapter_stack_and_queue/deque/" hreflang="ko" rel="alternate"/>
 <link href="../../assets/images/favicon.png" rel="icon"/>
 <meta content="zensical-0.0.51" name="generator"/>
-<title>5.3 Двусторонняя очередь - Привет, алгоритмы!</title>
+<title>5.3 Двусторонняя очередь - Hello алгоритмы</title>
 <link href="../../assets/stylesheets/modern/main.62c9b9cc.min.css" rel="stylesheet"/>
 <link href="../../assets/stylesheets/modern/palette.dfe2e883.min.css" rel="stylesheet"/>
 
@@ -71,8 +71,8 @@
 </div>
 <header class="md-header md-header--shadow" data-md-component="header">
 <nav aria-label="Верхний колонтитул" class="md-header__inner md-grid">
-<a aria-label="Привет, алгоритмы!" class="md-header__button md-logo" data-md-component="logo" href="../.." title="Привет, алгоритмы!">
-<img alt="Привет, алгоритмы!" src="../../assets/images/logo.svg"/>
+<a aria-label="Hello алгоритмы" class="md-header__button md-logo" data-md-component="logo" href="../.." title="Hello алгоритмы">
+<img alt="Hello алгоритмы" src="../../assets/images/logo.svg"/>
 </a>
 <label aria-label="Навигация" class="md-header__button md-icon" for="__drawer">
 <svg class="lucide lucide-menu" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h16M4 12h16M4 19h16"></path></svg>
@@ -81,7 +81,7 @@
 <div class="md-header__ellipsis">
 <div class="md-header__topic">
 <span class="md-ellipsis">
-            Привет, алгоритмы!
+            Hello алгоритмы
           </span>
 </div>
 <div class="md-header__topic" data-md-component="header-topic">
@@ -173,10 +173,10 @@
 <div class="md-sidebar__inner">
 <nav aria-label="Навигация" class="md-nav md-nav--primary" data-md-level="0">
 <label class="md-nav__title" for="__drawer">
-<a aria-label="Привет, алгоритмы!" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="Привет, алгоритмы!">
-<img alt="Привет, алгоритмы!" src="../../assets/images/logo.svg"/>
+<a aria-label="Hello алгоритмы" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="Hello алгоритмы">
+<img alt="Hello алгоритмы" src="../../assets/images/logo.svg"/>
 </a>
-    Привет, алгоритмы!
+    Hello алгоритмы
   </label>
 <div class="md-nav__source">
 <a class="md-source" data-md-component="source" href="https://github.com/krahets/hello-algo" title="Перейти к репозиторию">
@@ -1978,8 +1978,8 @@
 <p><ha-svg-figure aria-label="Операции на обоих концах дека" class="animation-figure" data-book-key="ru/chapter_stack_and_queue/deque.assets/deque_operations.png" data-dark-src="/assets/figure-svg/figures/e8890121ec543f7f3d8e7831.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/2bcaf9c51589878ea3569f37.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_stack_and_queue/deque.assets/deque_operations.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Операции с двусторонней очередью</object><object aria-hidden="true" data="/ru/chapter_stack_and_queue/deque.assets/deque_operations.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Операции с двусторонней очередью</object></ha-svg-figure></p>
 <p align="center"> Рисунок 5-7   Операции с двусторонней очередью </p><div class="ha-sr-only figure-description"><h2>Иллюстрация 5-7: Операции на обоих концах дека</h2><p>На примерах добавления и извлечения элементов в конце и в начале дека рассмотрим четыре основные операции.</p><p>Пять вертикальных панелей расположены слева направо. Начало дека вверху, конец внизу. Все последовательности в таблице ниже записаны от начала дека к концу. Первые три панели показывают исходное состояние, добавление в конец и извлечение с конца. Последние две — добавление в начало и извлечение из начала.</p><p>Хотя панели соединены стрелками вправо, на панели добавления в начало по-прежнему есть 4. Эта операция не может следовать непосредственно за извлечением 4 на предыдущей панели. Пример операций в начале дека начинается с исходного состояния [3, 2, 5, 4]. Для него нет отдельной панели, но оно включено в таблицу, поэтому в ней шесть строк.</p><p>Квадраты с пунктирным контуром показывают положение элементов до операции и не входят в текущее содержимое дека. Закрашенный квадрат вне контейнера обозначает значение, которое вернула операция извлечения. На первой панели стрелки у обоих концов показывают направления добавления и извлечения.</p><table><caption>Два независимых примера</caption><thead><tr><th scope="col">Пример и операция</th><th scope="col">Панель (слева направо)</th><th scope="col">Содержимое дека после операции</th><th scope="col">Возвращаемое значение</th></tr></thead><tbody><tr><th scope="row">Конец дека: исходное состояние</th><td>1</td><td>[3,2,5]</td><td>Нет</td></tr><tr><th scope="row">Конец дека: push_last(4)</th><td>2</td><td>[3,2,5,4]</td><td>Нет</td></tr><tr><th scope="row">Конец дека: pop_last()</th><td>3</td><td>[3,2,5]</td><td>4</td></tr><tr><th scope="row">Начало дека: исходное состояние отдельного примера</th><td>Отдельной панели нет, исходное состояние приведено для полноты</td><td>[3,2,5,4]</td><td>Нет</td></tr><tr><th scope="row">Начало дека: push_first(1)</th><td>4</td><td>[1,3,2,5,4]</td><td>Нет</td></tr><tr><th scope="row">Начало дека: pop_first()</th><td>5</td><td>[3,2,5,4]</td><td>1</td></tr></tbody></table><p>В примере с концом дека добавляют и извлекают 4, а в примере с началом — добавляют и извлекают 1. В обоих случаях остальные элементы сохраняют относительный порядок. В дек можно добавлять элементы и извлекать их с обоих концов.</p></div>
 <h2 id="531">5.3.1   Основные операции с деком<a class="headerlink" href="#531" title="Permanent link">¶</a></h2>
-<p>В таблице ниже приведены основные операции с деком. Имена методов зависят от языка программирования.</p>
-<p align="center">Таблица <id>  Временная сложность операций с деком</id></p>
+<p>В таблице 5-3 приведены основные операции с деком. Имена методов зависят от языка программирования.</p>
+<p align="center"> Таблица 5-3   Временная сложность операций с деком </p>
 <div class="center-table">
 <table>
 <thead>
