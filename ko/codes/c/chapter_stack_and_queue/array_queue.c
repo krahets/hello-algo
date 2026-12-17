@@ -91,6 +91,7 @@ int main() {
     /* 큐 초기화 */
     int capacity = 10;
     int queSize;
+    int *arr;
     ArrayQueue *queue = newArrayQueue(capacity);
 
     /* 큐에 원소 삽입 */
@@ -100,7 +101,8 @@ int main() {
     push(queue, 5);
     push(queue, 4);
     printf("큐 queue = ");
-    printArray(toArray(queue, &queSize), queSize);
+    arr = toArray(queue, &queSize);
+    printArray(arr, queSize);
 
     /* 맨 앞 원소 조회 */
     int peekNum = peek(queue);
@@ -109,7 +111,8 @@ int main() {
     /* 큐에서 원소 꺼내기 */
     peekNum = pop(queue);
     printf("꺼낸 원소 pop = %d, 꺼낸 후 queue = ", peekNum);
-    printArray(toArray(queue, &queSize), queSize);
+    arr = toArray(queue, &queSize);
+    printArray(arr, queSize);
 
     /* 큐의 길이 조회 */
     int queueSize = size(queue);
@@ -124,7 +127,8 @@ int main() {
         push(queue, i);
         pop(queue);
         printf("반복 %d — 삽입 + 삭제 후 queue = ", i);
-        printArray(toArray(queue, &queSize), queSize);
+        arr = toArray(queue, &queSize);
+        printArray(arr, queSize);
     }
 
     // 메모리 해제

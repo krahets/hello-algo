@@ -91,6 +91,7 @@ int main() {
     /* Инициализировать очередь */
     int capacity = 10;
     int queSize;
+    int *arr;
     ArrayQueue *queue = newArrayQueue(capacity);
 
     /* Добавить элементы в очередь */
@@ -100,7 +101,8 @@ int main() {
     push(queue, 5);
     push(queue, 4);
     printf("Очередь queue = ");
-    printArray(toArray(queue, &queSize), queSize);
+    arr = toArray(queue, &queSize);
+    printArray(arr, queSize);
 
     /* Посмотреть первый элемент очереди */
     int peekNum = peek(queue);
@@ -109,7 +111,8 @@ int main() {
     /* Извлечь элемент из очереди */
     peekNum = pop(queue);
     printf("Извлечённый элемент pop = %d, после извлечения queue = ", peekNum);
-    printArray(toArray(queue, &queSize), queSize);
+    arr = toArray(queue, &queSize);
+    printArray(arr, queSize);
 
     /* Получить длину очереди */
     int queueSize = size(queue);
@@ -124,7 +127,8 @@ int main() {
         push(queue, i);
         pop(queue);
         printf("В цикле %d после добавления и извлечения элемента queue = ", i);
-        printArray(toArray(queue, &queSize), queSize);
+        arr = toArray(queue, &queSize);
+        printArray(arr, queSize);
     }
 
     // Освободить память

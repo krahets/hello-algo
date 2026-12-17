@@ -128,12 +128,14 @@ int main() {
     /* 덱 초기화 */
     int capacity = 10;
     int queSize;
+    int *arr;
     ArrayDeque *deque = newArrayDeque(capacity);
     pushLast(deque, 3);
     pushLast(deque, 2);
     pushLast(deque, 5);
     printf("덱 deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
 
     /* 원소 조회 */
     int peekFirstNum = peekFirst(deque);
@@ -144,18 +146,22 @@ int main() {
     /* 덱에 원소 삽입 */
     pushLast(deque, 4);
     printf("맨 뒤에 원소 4를 삽입한 후 deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
     pushFirst(deque, 1);
     printf("맨 앞에 원소 1을 삽입한 후 deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
 
     /* 덱에서 원소 꺼내기 */
     int popLastNum = popLast(deque);
     printf("맨 뒤에서 꺼낸 원소 = %d, 맨 뒤에서 꺼낸 후 deque= ", popLastNum);
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
     int popFirstNum = popFirst(deque);
     printf("맨 앞에서 꺼낸 원소 = %d, 맨 앞에서 꺼낸 후 deque= ", popFirstNum);
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
 
     /* 덱의 길이 조회 */
     int dequeSize = size(deque);

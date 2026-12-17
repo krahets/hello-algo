@@ -128,12 +128,14 @@ int main() {
     /* 両端キューを初期化する */
     int capacity = 10;
     int queSize;
+    int *arr;
     ArrayDeque *deque = newArrayDeque(capacity);
     pushLast(deque, 3);
     pushLast(deque, 2);
     pushLast(deque, 5);
     printf("両端キュー deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
 
     /* 要素を参照する */
     int peekFirstNum = peekFirst(deque);
@@ -144,18 +146,22 @@ int main() {
     /* 要素を両端キューに追加する */
     pushLast(deque, 4);
     printf("末尾に 4 を追加した後の deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
     pushFirst(deque, 1);
     printf("先頭に 1 を追加した後の deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
 
     /* 両端キューから要素を取り出す */
     int popLastNum = popLast(deque);
     printf("末尾から取り出した要素 = %d 、末尾から取り出した後の deque= ", popLastNum);
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
     int popFirstNum = popFirst(deque);
     printf("先頭から取り出した要素 = %d 、先頭から取り出した後の deque= ", popFirstNum);
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
 
     /* 両端キューの要素数を取得する */
     int dequeSize = size(deque);

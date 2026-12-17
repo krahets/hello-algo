@@ -91,6 +91,7 @@ int main() {
     /* 初始化佇列 */
     int capacity = 10;
     int queSize;
+    int *arr;
     ArrayQueue *queue = newArrayQueue(capacity);
 
     /* 將元素加入佇列 */
@@ -100,7 +101,8 @@ int main() {
     push(queue, 5);
     push(queue, 4);
     printf("佇列 queue = ");
-    printArray(toArray(queue, &queSize), queSize);
+    arr = toArray(queue, &queSize);
+    printArray(arr, queSize);
 
     /* 讀取隊首元素 */
     int peekNum = peek(queue);
@@ -109,7 +111,8 @@ int main() {
     /* 從佇列取出元素 */
     peekNum = pop(queue);
     printf("出隊元素 pop = %d ，出隊後 queue = ", peekNum);
-    printArray(toArray(queue, &queSize), queSize);
+    arr = toArray(queue, &queSize);
+    printArray(arr, queSize);
 
     /* 取得佇列長度 */
     int queueSize = size(queue);
@@ -124,7 +127,8 @@ int main() {
         push(queue, i);
         pop(queue);
         printf("第 %d 輪入隊 + 出隊後 queue = ", i);
-        printArray(toArray(queue, &queSize), queSize);
+        arr = toArray(queue, &queSize);
+        printArray(arr, queSize);
     }
 
     // 釋放記憶體
