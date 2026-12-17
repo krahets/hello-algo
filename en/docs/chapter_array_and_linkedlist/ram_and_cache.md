@@ -12,7 +12,7 @@ In fact, **the physical layout largely determines how efficiently a program uses
 
 A computer has three types of storage: <u>disk</u>, <u>main memory (random-access memory, RAM)</u>, and <u>cache memory</u>. The table compares their roles and performance characteristics.
 
-<p align="center">Table <id> &nbsp; Computer memory and storage devices</p>
+<p align="center"> Table 4-2 &nbsp; Computer memory and storage devices </p>
 
 <div class="center-table" markdown>
 

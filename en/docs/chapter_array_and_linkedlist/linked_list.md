@@ -1235,9 +1235,9 @@ Traverse the list to find a node whose value is `target` and report its index. T
 
 ## 4.2.2 &nbsp; Arrays vs. linked lists
 
-The table below compares the properties of arrays and linked lists and the efficiency of their operations. Their contrasting storage strategies lead to different strengths and weaknesses.
+Table 4-1 compares the properties of arrays and linked lists and the efficiency of their operations. Their contrasting storage strategies lead to different strengths and weaknesses.
 
-<p align="center">Table <id> &nbsp; Comparing the efficiency of arrays and linked lists</p>
+<p align="center"> Table 4-1 &nbsp; Comparing the efficiency of arrays and linked lists </p>
 
 <div class="center-table" markdown>
 

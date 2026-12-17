@@ -22,7 +22,7 @@ The range of a basic data type depends on how much space it occupies. Consider J
 
 The table lists the storage requirements, ranges, and default values of Java's basic data types. There is no need to memorize it. Get a general sense of the types and consult the table when you need a detail.
 
-<p align="center">Table <id> &nbsp; Storage requirements and ranges of basic data types</p>
+<p align="center"> Table 3-1 &nbsp; Storage requirements and ranges of basic data types </p>
 
 <div class="center-table" markdown>
 

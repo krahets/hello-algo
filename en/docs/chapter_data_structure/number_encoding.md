@@ -145,7 +145,7 @@ We can now answer the original question: **the exponent field gives `float` a fa
 
 As the table shows, exponent values $\mathrm{E} = 0$ and $\mathrm{E} = 255$ have special meanings, **allowing representations of zero, infinity, $\mathrm{NaN}$, and other cases**.
 
-<p align="center">Table <id> &nbsp; Meanings of exponent field values</p>
+<p align="center"> Table 3-2 &nbsp; Meanings of exponent field values </p>
 
 <div class="center-table" markdown>
 
