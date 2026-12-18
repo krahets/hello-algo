@@ -33,7 +33,7 @@ fun xorHash(key: String): Int {
     for (c in key.toCharArray()) {
         hash = hash xor c.code
     }
-    return hash and MODULUS
+    return hash % MODULUS
 }
 
 /* Rotation hashing */

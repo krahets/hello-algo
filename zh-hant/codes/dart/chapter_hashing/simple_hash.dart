@@ -31,7 +31,7 @@ int xorHash(String key) {
   for (int i = 0; i < key.length; i++) {
     hash ^= key.codeUnitAt(i);
   }
-  return hash & MODULUS;
+  return hash % MODULUS;
 }
 
 /* 旋轉雜湊 */
