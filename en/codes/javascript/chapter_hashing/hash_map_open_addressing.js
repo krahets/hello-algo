@@ -45,8 +45,9 @@ class HashMapOpenAddressing {
     #findBucket(key) {
         let index = this.#hashFunc(key);
         let firstTombstone = -1;
-        // Probe linearly until an empty bucket is reached
-        while (this.#buckets[index] !== null) {
+        for (let i = 0; i < this.#capacity; i++) {
+            // Probe linearly until an empty bucket is reached
+            if (this.#buckets[index] === null) break;
             // If key is found, return its bucket index
             if (this.#buckets[index].key === key) {
                 // If a deletion marker was found earlier, move the pair to that index

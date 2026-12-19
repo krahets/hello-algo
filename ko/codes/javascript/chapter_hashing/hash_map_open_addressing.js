@@ -45,8 +45,9 @@ class HashMapOpenAddressing {
     #findBucket(key) {
         let index = this.#hashFunc(key);
         let firstTombstone = -1;
-        // 선형 탐사 중 빈 버킷을 만나면 반복 종료
-        while (this.#buckets[index] !== null) {
+        for (let i = 0; i < this.#capacity; i++) {
+            // 선형 탐사 중 빈 버킷을 만나면 반복 종료
+            if (this.#buckets[index] === null) break;
             // key를 만나면 해당 버킷 인덱스 반환
             if (this.#buckets[index].key === key) {
                 // 앞서 삭제 표시를 만났으면 키-값 쌍을 그 위치로 이동

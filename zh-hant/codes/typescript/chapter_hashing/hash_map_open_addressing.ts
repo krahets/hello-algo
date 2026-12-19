@@ -48,8 +48,9 @@ class HashMapOpenAddressing {
     private findBucket(key: number): number {
         let index = this.hashFunc(key);
         let firstTombstone = -1;
-        // 進行線性探測，遇到空桶就跳出迴圈
-        while (this.buckets[index] !== null) {
+        for (let i = 0; i < this.capacity; i++) {
+            // 進行線性探測，遇到空桶就跳出迴圈
+            if (this.buckets[index] === null) break;
             // 若遇到 key，回傳對應的桶索引
             if (this.buckets[index]!.key === key) {
                 // 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置

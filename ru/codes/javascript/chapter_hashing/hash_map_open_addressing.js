@@ -45,8 +45,9 @@ class HashMapOpenAddressing {
     #findBucket(key) {
         let index = this.#hashFunc(key);
         let firstTombstone = -1;
-        // Линейное пробирование до первой пустой корзины
-        while (this.#buckets[index] !== null) {
+        for (let i = 0; i < this.#capacity; i++) {
+            // Линейное пробирование до первой пустой корзины
+            if (this.#buckets[index] === null) break;
             // При совпадении ключа key вернуть индекс его корзины
             if (this.#buckets[index].key === key) {
                 // Если ранее встретилась метка удаления, переместить пару на её место
