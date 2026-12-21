@@ -44,7 +44,7 @@ int rotHash(String key) {
   return hash;
 }
 
-/* Dirver Code */
+/* Driver Code */
 void main() {
   String key = "Hello 算法";
 
