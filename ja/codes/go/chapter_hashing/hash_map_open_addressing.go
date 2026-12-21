@@ -44,18 +44,23 @@ func (h *hashMapOpenAddressing) loadFactor() float64 {
 func (h *hashMapOpenAddressing) findBucket(key int) int {
 	index := h.hashFunc(key) // 最初のインデックスを取得する
 	firstTombstone := -1     // 最初に見つかった TOMBSTONE の位置を記録する
-	for h.buckets[index] != nil {
-		if h.buckets[index].key == key {
+	for i := 0; i < h.capacity; i++ {
+		bucket := h.buckets[index]
+		if bucket == nil {
+			break
+		}
+		if bucket == h.TOMBSTONE {
+			if firstTombstone == -1 {
+				firstTombstone = index // 最初に見つかった削除済みマーカーの位置を記録する
+			}
+		} else if bucket.key == key {
 			if firstTombstone != -1 {
 				// それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
-				h.buckets[firstTombstone] = h.buckets[index]
+				h.buckets[firstTombstone] = bucket
 				h.buckets[index] = h.TOMBSTONE
 				return firstTombstone // 移動先のバケットのインデックスを返す
 			}
 			return index // 見つかったインデックスを返す
-		}
-		if firstTombstone == -1 && h.buckets[index] == h.TOMBSTONE {
-			firstTombstone = index // 最初に見つかった削除済みマーカーの位置を記録する
 		}
 		index = (index + 1) % h.capacity // 線形探索を行い、末尾を越えたら先頭に戻る
 	}
