@@ -11,7 +11,3 @@ window.MathJax = {
     enableMenu: false,
   },
 };
-
-document$.subscribe(() => {
-  MathJax.typesetPromise();
-});

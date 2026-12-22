@@ -220,6 +220,11 @@ html:has(body[data-md-color-scheme="default"]) {
   line-height: 1.5;
 }
 
+/* Keep hidden MathML within the visible formula's width. */
+mjx-assistive-mml {
+  max-width: 100%;
+}
+
 .md-typeset pre {
   font-size: 0.95em;
 }
