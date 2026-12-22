@@ -26,6 +26,7 @@
 <style>:root{--md-text-font:"Noto Sans JP";--md-code-font:"JetBrains Mono"}</style>
 <link href="../../stylesheets/extra.css" rel="stylesheet"/>
 <link href="../../stylesheets/animation_player.css" rel="stylesheet"/>
+<link href="../../stylesheets/shiki.3995c2144aa1.css" rel="stylesheet"/>
 <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
 <script data-ha-shared-palette="1">
 /* Share only the palette across language roots; other preferences stay scoped. */
@@ -1928,8 +1929,7 @@
 <p><strong>Q</strong>：配列では要素が同じ型であることを求めるのに、連結リストでは同じ型であることを強調しないのはなぜですか。</p>
 <p>連結リストを構成するノードは参照（ポインタ）でつながっています。各ノードは、たとえば <code>int</code>、<code>double</code>、<code>string</code>、<code>object</code> など、異なる型のデータを格納できます。</p>
 <p>これに対し、配列の要素は同じ型である必要があります。そうすれば、オフセットを計算して目的の要素の位置を求められます。たとえば、配列に <code>int</code> と <code>long</code> が混在し、それぞれ 1 要素が 4 バイトと 8 バイトを占めるとします。「要素の長さ」が 2 通りあるため、次の式ではオフセットを計算できません。</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1"># 要素のメモリアドレス = 配列のメモリアドレス（先頭要素のメモリアドレス） + 要素の長さ * 要素のインデックス</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-shell"><a href="#__codelineno-0-1" id="__codelineno-0-1"></a><span class="sh-1"># 要素のメモリアドレス = 配列のメモリアドレス（先頭要素のメモリアドレス） + 要素の長さ * 要素のインデックス</span></code></pre></div>
 <p><strong>Q</strong>：ノード <code>P</code> を削除した後、<code>P.next</code> を <code>None</code> にする必要はありますか。</p>
 <p><code>P.next</code> を書き換えなくてもかまいません。このリストの先頭から末尾までたどっても、もう <code>P</code> を通りません。つまりノード <code>P</code> はリストから削除されており、<code>P</code> がどこを指していても、このリストには影響しません。</p>
 <p>データ構造やアルゴリズムの問題を解くうえでは、プログラムの論理が正しければ参照を切らなくても問題ありません。標準ライブラリを実装する立場では、切ったほうが安全で意図も明確です。参照を残したまま、削除したノードが正しく回収されずに残ると、後続ノードのメモリ回収にも影響します。</p>

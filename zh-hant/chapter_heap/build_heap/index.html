@@ -26,6 +26,7 @@
 <style>:root{--md-text-font:"Noto Sans TC";--md-code-font:"JetBrains Mono"}</style>
 <link href="../../stylesheets/extra.css" rel="stylesheet"/>
 <link href="../../stylesheets/animation_player.css" rel="stylesheet"/>
+<link href="../../stylesheets/shiki.3995c2144aa1.css" rel="stylesheet"/>
 <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
 <script data-ha-shared-palette="1">
 /* Share only the palette across language roots; other preferences stay scoped. */
@@ -1947,273 +1948,260 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:13"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"/><input id="__tabbed_1_2" name="__tabbed_1" type="radio"/><input id="__tabbed_1_3" name="__tabbed_1" type="radio"/><input id="__tabbed_1_4" name="__tabbed_1" type="radio"/><input id="__tabbed_1_5" name="__tabbed_1" type="radio"/><input id="__tabbed_1_6" name="__tabbed_1" type="radio"/><input id="__tabbed_1_7" name="__tabbed_1" type="radio"/><input id="__tabbed_1_8" name="__tabbed_1" type="radio"/><input id="__tabbed_1_9" name="__tabbed_1" type="radio"/><input id="__tabbed_1_10" name="__tabbed_1" type="radio"/><input id="__tabbed_1_11" name="__tabbed_1" type="radio"/><input id="__tabbed_1_12" name="__tabbed_1" type="radio"/><input id="__tabbed_1_13" name="__tabbed_1" type="radio"/><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">C++</label><label for="__tabbed_1_3">Java</label><label for="__tabbed_1_4">C#</label><label for="__tabbed_1_5">Go</label><label for="__tabbed_1_6">Swift</label><label for="__tabbed_1_7">JS</label><label for="__tabbed_1_8">TS</label><label for="__tabbed_1_9">Dart</label><label for="__tabbed_1_10">Rust</label><label for="__tabbed_1_11">C</label><label for="__tabbed_1_12">Kotlin</label><label for="__tabbed_1_13">Ruby</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">my_heap.py</span><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nums</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
-<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="w">    </span><span class="sd">"""建構式，根據輸入串列建立堆積"""</span>
-<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>    <span class="c1"># 將串列元素依原順序全部加入堆積</span>
-<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">max_heap</span> <span class="o">=</span> <span class="n">nums</span>
-<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>    <span class="c1"># 從每個非葉節點向下調整堆積</span>
-<a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
-<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">sift_down</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">my_heap.py</span><pre><code class="language-python"><a href="#__codelineno-0-1" id="__codelineno-0-1"></a><span class="sh-3">def</span> <span class="sh-5">__init__</span>(self, nums: list[<span class="sh-2">int</span>]):
+<a href="#__codelineno-0-2" id="__codelineno-0-2"></a>    <span class="sh-6">"""建構式，根據輸入串列建立堆積"""</span>
+<a href="#__codelineno-0-3" id="__codelineno-0-3"></a>    <span class="sh-1"># 將串列元素依原順序全部加入堆積</span>
+<a href="#__codelineno-0-4" id="__codelineno-0-4"></a>    <span class="sh-2">self</span>.max_heap <span class="sh-3">=</span> nums
+<a href="#__codelineno-0-5" id="__codelineno-0-5"></a>    <span class="sh-1"># 從每個非葉節點向下調整堆積</span>
+<a href="#__codelineno-0-6" id="__codelineno-0-6"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-5">range</span>(<span class="sh-2">self</span>.parent(<span class="sh-2">self</span>.size() <span class="sh-3">-</span> <span class="sh-2">1</span>), <span class="sh-3">-</span><span class="sh-2">1</span>, <span class="sh-3">-</span><span class="sh-2">1</span>):
+<a href="#__codelineno-0-7" id="__codelineno-0-7"></a>        <span class="sh-2">self</span>.sift_down(i)</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">my_heap.cpp</span><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="cm">/* 建構式，根據輸入串列建立堆積 */</span>
-<a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="n">MaxHeap</span><span class="p">(</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">nums</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="w">    </span><span class="c1">// 將串列元素依原順序全部加入堆積</span>
-<a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="w">    </span><span class="n">maxHeap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nums</span><span class="p">;</span>
-<a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="w">    </span><span class="c1">// 從每個非葉節點向下調整堆積</span>
-<a href="#__codelineno-1-6" id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parent</span><span class="p">(</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="w">        </span><span class="n">siftDown</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
-<a href="#__codelineno-1-8" id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-1-9" id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">my_heap.cpp</span><pre><code class="language-cpp"><a href="#__codelineno-1-1" id="__codelineno-1-1"></a><span class="sh-1">/* 建構式，根據輸入串列建立堆積 */</span>
+<a href="#__codelineno-1-2" id="__codelineno-1-2"></a><span class="sh-5">MaxHeap</span>(vector<span class="sh-3">&lt;int&gt;</span> nums) {
+<a href="#__codelineno-1-3" id="__codelineno-1-3"></a><span class="sh-1">    // 將串列元素依原順序全部加入堆積</span>
+<a href="#__codelineno-1-4" id="__codelineno-1-4"></a>    maxHeap <span class="sh-3">=</span> nums;
+<a href="#__codelineno-1-5" id="__codelineno-1-5"></a><span class="sh-1">    // 從每個非葉節點向下調整堆積</span>
+<a href="#__codelineno-1-6" id="__codelineno-1-6"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-5">parent</span>(<span class="sh-5">size</span>() <span class="sh-3">-</span> <span class="sh-2">1</span>); i <span class="sh-3">&gt;=</span> <span class="sh-2">0</span>; i<span class="sh-3">--</span>) {
+<a href="#__codelineno-1-7" id="__codelineno-1-7"></a>        <span class="sh-5">siftDown</span>(i);
+<a href="#__codelineno-1-8" id="__codelineno-1-8"></a>    }
+<a href="#__codelineno-1-9" id="__codelineno-1-9"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">my_heap.java</span><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="cm">/* 建構式，根據輸入串列建立堆積 */</span>
-<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="n">MaxHeap</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">nums</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="w">    </span><span class="c1">// 將串列元素依原順序全部加入堆積</span>
-<a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="w">    </span><span class="n">maxHeap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="n">nums</span><span class="p">);</span>
-<a href="#__codelineno-2-5" id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="w">    </span><span class="c1">// 從每個非葉節點向下調整堆積</span>
-<a href="#__codelineno-2-6" id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parent</span><span class="p">(</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-2-7" id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="w">        </span><span class="n">siftDown</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
-<a href="#__codelineno-2-8" id="__codelineno-2-8" name="__codelineno-2-8"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-2-9" id="__codelineno-2-9" name="__codelineno-2-9"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">my_heap.java</span><pre><code class="language-java"><a href="#__codelineno-2-1" id="__codelineno-2-1"></a><span class="sh-1">/* 建構式，根據輸入串列建立堆積 */</span>
+<a href="#__codelineno-2-2" id="__codelineno-2-2"></a><span class="sh-5">MaxHeap</span>(List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> nums) {
+<a href="#__codelineno-2-3" id="__codelineno-2-3"></a>    <span class="sh-1">// 將串列元素依原順序全部加入堆積</span>
+<a href="#__codelineno-2-4" id="__codelineno-2-4"></a>    maxHeap <span class="sh-3">=</span> <span class="sh-3">new</span> ArrayList&lt;&gt;(nums);
+<a href="#__codelineno-2-5" id="__codelineno-2-5"></a>    <span class="sh-1">// 從每個非葉節點向下調整堆積</span>
+<a href="#__codelineno-2-6" id="__codelineno-2-6"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span><span class="sh-4"> </span>i<span class="sh-4"> </span><span class="sh-3">=</span> <span class="sh-5">parent</span>(<span class="sh-5">size</span>() <span class="sh-3">-</span> <span class="sh-2">1</span>); i <span class="sh-3">&gt;=</span> <span class="sh-2">0</span>; i<span class="sh-3">--</span>) {
+<a href="#__codelineno-2-7" id="__codelineno-2-7"></a>        <span class="sh-5">siftDown</span>(i);
+<a href="#__codelineno-2-8" id="__codelineno-2-8"></a>    }
+<a href="#__codelineno-2-9" id="__codelineno-2-9"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">my_heap.cs</span><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="cm">/* 建構函式，根據輸入串列建立堆積 */</span>
-<a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="n">MaxHeap</span><span class="p">(</span><span class="n">IEnumerable</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">nums</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="w">    </span><span class="c1">// 將串列元素依原順序全部加入堆積</span>
-<a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="w">    </span><span class="n">maxHeap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">nums</span><span class="p">);</span>
-<a href="#__codelineno-3-5" id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="w">    </span><span class="c1">// 從每個非葉節點向下調整堆積</span>
-<a href="#__codelineno-3-6" id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Parent</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">Size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
-<a href="#__codelineno-3-7" id="__codelineno-3-7" name="__codelineno-3-7"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-3-8" id="__codelineno-3-8" name="__codelineno-3-8"></a><span class="w">        </span><span class="n">SiftDown</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
-<a href="#__codelineno-3-9" id="__codelineno-3-9" name="__codelineno-3-9"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-3-10" id="__codelineno-3-10" name="__codelineno-3-10"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">my_heap.cs</span><pre><code class="language-csharp"><a href="#__codelineno-3-1" id="__codelineno-3-1"></a><span class="sh-1">/* 建構函式，根據輸入串列建立堆積 */</span>
+<a href="#__codelineno-3-2" id="__codelineno-3-2"></a><span class="sh-5">MaxHeap</span>(IEnumerable<span class="sh-3">&lt;int&gt;</span> nums) {
+<a href="#__codelineno-3-3" id="__codelineno-3-3"></a><span class="sh-1">    // 將串列元素依原順序全部加入堆積</span>
+<a href="#__codelineno-3-4" id="__codelineno-3-4"></a>    maxHeap <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt;(nums);
+<a href="#__codelineno-3-5" id="__codelineno-3-5"></a><span class="sh-1">    // 從每個非葉節點向下調整堆積</span>
+<a href="#__codelineno-3-6" id="__codelineno-3-6"></a>    <span class="sh-3">var</span> <span class="sh-4">size</span> <span class="sh-3">=</span> <span class="sh-5">Parent</span>(<span class="sh-2">this</span>.<span class="sh-5">Size</span>() <span class="sh-3">-</span> <span class="sh-2">1</span>);
+<a href="#__codelineno-3-7" id="__codelineno-3-7"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> <span class="sh-4">i</span> <span class="sh-3">=</span> size; i <span class="sh-3">&gt;=</span> <span class="sh-2">0</span>; i<span class="sh-3">--</span>) {
+<a href="#__codelineno-3-8" id="__codelineno-3-8"></a>        <span class="sh-5">SiftDown</span>(i);
+<a href="#__codelineno-3-9" id="__codelineno-3-9"></a>    }
+<a href="#__codelineno-3-10" id="__codelineno-3-10"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">my_heap.go</span><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="cm">/* 建構函式，根據切片建立堆積 */</span>
-<a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a><span class="kd">func</span><span class="w"> </span><span class="nx">newMaxHeap</span><span class="p">(</span><span class="nx">nums</span><span class="w"> </span><span class="p">[]</span><span class="kt">any</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="nx">maxHeap</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-4-3" id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="w">    </span><span class="c1">// 將串列元素依原順序全部加入堆積</span>
-<a href="#__codelineno-4-4" id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="w">    </span><span class="nx">h</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="o">&amp;</span><span class="nx">maxHeap</span><span class="p">{</span><span class="nx">data</span><span class="p">:</span><span class="w"> </span><span class="nx">nums</span><span class="p">}</span>
-<a href="#__codelineno-4-5" id="__codelineno-4-5" name="__codelineno-4-5"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">h</span><span class="p">.</span><span class="nx">parent</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="nx">h</span><span class="p">.</span><span class="nx">data</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">--</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-4-6" id="__codelineno-4-6" name="__codelineno-4-6"></a><span class="w">        </span><span class="c1">// 從每個非葉節點向下調整堆積</span>
-<a href="#__codelineno-4-7" id="__codelineno-4-7" name="__codelineno-4-7"></a><span class="w">        </span><span class="nx">h</span><span class="p">.</span><span class="nx">siftDown</span><span class="p">(</span><span class="nx">i</span><span class="p">)</span>
-<a href="#__codelineno-4-8" id="__codelineno-4-8" name="__codelineno-4-8"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-4-9" id="__codelineno-4-9" name="__codelineno-4-9"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">h</span>
-<a href="#__codelineno-4-10" id="__codelineno-4-10" name="__codelineno-4-10"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">my_heap.go</span><pre><code class="language-go"><a href="#__codelineno-4-1" id="__codelineno-4-1"></a><span class="sh-1">/* 建構函式，根據切片建立堆積 */</span>
+<a href="#__codelineno-4-2" id="__codelineno-4-2"></a><span class="sh-3">func</span> <span class="sh-5">newMaxHeap</span>(<span class="sh-4">nums</span> []<span class="sh-4">any</span>) <span class="sh-3">*</span><span class="sh-4">maxHeap</span> {
+<a href="#__codelineno-4-3" id="__codelineno-4-3"></a>    <span class="sh-1">// 將串列元素依原順序全部加入堆積</span>
+<a href="#__codelineno-4-4" id="__codelineno-4-4"></a>    h <span class="sh-3">:=</span> <span class="sh-3">&amp;</span><span class="sh-4">maxHeap</span>{data: nums}
+<a href="#__codelineno-4-5" id="__codelineno-4-5"></a>    <span class="sh-3">for</span> i <span class="sh-3">:=</span> h.<span class="sh-5">parent</span>(<span class="sh-5">len</span>(h.data) <span class="sh-3">-</span> <span class="sh-2">1</span>); i <span class="sh-3">&gt;=</span> <span class="sh-2">0</span>; i<span class="sh-3">--</span> {
+<a href="#__codelineno-4-6" id="__codelineno-4-6"></a>        <span class="sh-1">// 從每個非葉節點向下調整堆積</span>
+<a href="#__codelineno-4-7" id="__codelineno-4-7"></a>        h.<span class="sh-5">siftDown</span>(i)
+<a href="#__codelineno-4-8" id="__codelineno-4-8"></a>    }
+<a href="#__codelineno-4-9" id="__codelineno-4-9"></a>    <span class="sh-3">return</span> h
+<a href="#__codelineno-4-10" id="__codelineno-4-10"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">my_heap.swift</span><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="cm">/* 建構式，根據輸入串列建立堆積 */</span>
-<a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="kd">init</span><span class="p">(</span><span class="n">nums</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="nb">Int</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-5-3" id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="w">    </span><span class="c1">// 將串列元素依原順序全部加入堆積</span>
-<a href="#__codelineno-5-4" id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="w">    </span><span class="n">maxHeap</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">nums</span>
-<a href="#__codelineno-5-5" id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="w">    </span><span class="c1">// 從每個非葉節點向下調整堆積</span>
-<a href="#__codelineno-5-6" id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="n">parent</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="w"> </span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)).</span><span class="n">reversed</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-5-7" id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="w">        </span><span class="n">siftDown</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
-<a href="#__codelineno-5-8" id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-5-9" id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">my_heap.swift</span><pre><code class="language-swift"><a href="#__codelineno-5-1" id="__codelineno-5-1"></a><span class="sh-1">/* 建構式，根據輸入串列建立堆積 */</span>
+<a href="#__codelineno-5-2" id="__codelineno-5-2"></a><span class="sh-3">init</span>(<span class="sh-5">nums</span>: [<span class="sh-2">Int</span>]) {
+<a href="#__codelineno-5-3" id="__codelineno-5-3"></a>    <span class="sh-1">// 將串列元素依原順序全部加入堆積</span>
+<a href="#__codelineno-5-4" id="__codelineno-5-4"></a>    maxHeap <span class="sh-3">=</span> nums
+<a href="#__codelineno-5-5" id="__codelineno-5-5"></a>    <span class="sh-1">// 從每個非葉節點向下調整堆積</span>
+<a href="#__codelineno-5-6" id="__codelineno-5-6"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> (<span class="sh-2">0</span> <span class="sh-3">...</span> <span class="sh-5">parent</span>(<span class="sh-5">i</span>: <span class="sh-5">size</span>() <span class="sh-3">-</span> <span class="sh-2">1</span>)).<span class="sh-5">reversed</span>() {
+<a href="#__codelineno-5-7" id="__codelineno-5-7"></a>        <span class="sh-5">siftDown</span>(<span class="sh-5">i</span>: i)
+<a href="#__codelineno-5-8" id="__codelineno-5-8"></a>    }
+<a href="#__codelineno-5-9" id="__codelineno-5-9"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">my_heap.js</span><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="cm">/* 建構式，可建立空堆積，或根據輸入串列建立堆積 */</span>
-<a href="#__codelineno-6-2" id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="kr">constructor</span><span class="p">(</span><span class="nx">nums</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-6-3" id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="w">    </span><span class="c1">// 將串列元素依原順序全部加入堆積</span>
-<a href="#__codelineno-6-4" id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="n">#maxHeap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">nums</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[...</span><span class="nx">nums</span><span class="p">];</span>
-<a href="#__codelineno-6-5" id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="w">    </span><span class="c1">// 從每個非葉節點向下調整堆積</span>
-<a href="#__codelineno-6-6" id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">#parent</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-6-7" id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="n">#siftDown</span><span class="p">(</span><span class="nx">i</span><span class="p">);</span>
-<a href="#__codelineno-6-8" id="__codelineno-6-8" name="__codelineno-6-8"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-6-9" id="__codelineno-6-9" name="__codelineno-6-9"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">my_heap.js</span><pre><code class="language-javascript"><a href="#__codelineno-6-1" id="__codelineno-6-1"></a><span class="sh-1">/* 建構式，可建立空堆積，或根據輸入串列建立堆積 */</span>
+<a href="#__codelineno-6-2" id="__codelineno-6-2"></a><span class="sh-5">constructor</span>(nums) {
+<a href="#__codelineno-6-3" id="__codelineno-6-3"></a>    <span class="sh-1">// 將串列元素依原順序全部加入堆積</span>
+<a href="#__codelineno-6-4" id="__codelineno-6-4"></a>    <span class="sh-2">this</span>.#maxHeap <span class="sh-3">=</span> nums <span class="sh-3">===</span> <span class="sh-2">undefined</span> <span class="sh-3">?</span> [] <span class="sh-3">:</span> [<span class="sh-3">...</span>nums];
+<a href="#__codelineno-6-5" id="__codelineno-6-5"></a>    <span class="sh-1">// 從每個非葉節點向下調整堆積</span>
+<a href="#__codelineno-6-6" id="__codelineno-6-6"></a>    <span class="sh-3">for</span> (<span class="sh-3">let</span> i <span class="sh-3">=</span> <span class="sh-2">this</span>.<span class="sh-5">#parent</span>(<span class="sh-2">this</span>.<span class="sh-5">size</span>() <span class="sh-3">-</span> <span class="sh-2">1</span>); i <span class="sh-3">&gt;=</span> <span class="sh-2">0</span>; i<span class="sh-3">--</span>) {
+<a href="#__codelineno-6-7" id="__codelineno-6-7"></a>        <span class="sh-2">this</span>.<span class="sh-5">#siftDown</span>(i);
+<a href="#__codelineno-6-8" id="__codelineno-6-8"></a>    }
+<a href="#__codelineno-6-9" id="__codelineno-6-9"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">my_heap.ts</span><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="cm">/* 建構式，可建立空堆積，或根據輸入串列建立堆積 */</span>
-<a href="#__codelineno-7-2" id="__codelineno-7-2" name="__codelineno-7-2"></a><span class="kr">constructor</span><span class="p">(</span><span class="nx">nums?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">[])</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-7-3" id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="w">    </span><span class="c1">// 將串列元素依原順序全部加入堆積</span>
-<a href="#__codelineno-7-4" id="__codelineno-7-4" name="__codelineno-7-4"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">maxHeap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">nums</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[...</span><span class="nx">nums</span><span class="p">];</span>
-<a href="#__codelineno-7-5" id="__codelineno-7-5" name="__codelineno-7-5"></a><span class="w">    </span><span class="c1">// 從每個非葉節點向下調整堆積</span>
-<a href="#__codelineno-7-6" id="__codelineno-7-6" name="__codelineno-7-6"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">parent</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-7-7" id="__codelineno-7-7" name="__codelineno-7-7"></a><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">siftDown</span><span class="p">(</span><span class="nx">i</span><span class="p">);</span>
-<a href="#__codelineno-7-8" id="__codelineno-7-8" name="__codelineno-7-8"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-7-9" id="__codelineno-7-9" name="__codelineno-7-9"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">my_heap.ts</span><pre><code class="language-typescript"><a href="#__codelineno-7-1" id="__codelineno-7-1"></a><span class="sh-1">/* 建構式，可建立空堆積，或根據輸入串列建立堆積 */</span>
+<a href="#__codelineno-7-2" id="__codelineno-7-2"></a><span class="sh-5">constructor</span>(nums<span class="sh-3">?:</span> number[]) {
+<a href="#__codelineno-7-3" id="__codelineno-7-3"></a>    <span class="sh-1">// 將串列元素依原順序全部加入堆積</span>
+<a href="#__codelineno-7-4" id="__codelineno-7-4"></a>    <span class="sh-2">this</span>.maxHeap <span class="sh-3">=</span> nums <span class="sh-3">===</span> <span class="sh-2">undefined</span> <span class="sh-3">?</span> [] <span class="sh-3">:</span> [<span class="sh-3">...</span>nums];
+<a href="#__codelineno-7-5" id="__codelineno-7-5"></a>    <span class="sh-1">// 從每個非葉節點向下調整堆積</span>
+<a href="#__codelineno-7-6" id="__codelineno-7-6"></a>    <span class="sh-3">for</span> (<span class="sh-3">let</span> i <span class="sh-3">=</span> <span class="sh-2">this</span>.<span class="sh-5">parent</span>(<span class="sh-2">this</span>.<span class="sh-5">size</span>() <span class="sh-3">-</span> <span class="sh-2">1</span>); i <span class="sh-3">&gt;=</span> <span class="sh-2">0</span>; i<span class="sh-3">--</span>) {
+<a href="#__codelineno-7-7" id="__codelineno-7-7"></a>        <span class="sh-2">this</span>.<span class="sh-5">siftDown</span>(i);
+<a href="#__codelineno-7-8" id="__codelineno-7-8"></a>    }
+<a href="#__codelineno-7-9" id="__codelineno-7-9"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">my_heap.dart</span><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="cm">/* 建構式，根據輸入串列建立堆積 */</span>
-<a href="#__codelineno-8-2" id="__codelineno-8-2" name="__codelineno-8-2"></a><span class="n">MaxHeap</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">nums</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-8-3" id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="w">  </span><span class="c1">// 將串列元素依原順序全部加入堆積</span>
-<a href="#__codelineno-8-4" id="__codelineno-8-4" name="__codelineno-8-4"></a><span class="w">  </span><span class="n">_maxHeap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nums</span><span class="p">;</span>
-<a href="#__codelineno-8-5" id="__codelineno-8-5" name="__codelineno-8-5"></a><span class="w">  </span><span class="c1">// 從每個非葉節點向下調整堆積</span>
-<a href="#__codelineno-8-6" id="__codelineno-8-6" name="__codelineno-8-6"></a><span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_parent</span><span class="p">(</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">);</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-8-7" id="__codelineno-8-7" name="__codelineno-8-7"></a><span class="w">    </span><span class="n">siftDown</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
-<a href="#__codelineno-8-8" id="__codelineno-8-8" name="__codelineno-8-8"></a><span class="w">  </span><span class="p">}</span>
-<a href="#__codelineno-8-9" id="__codelineno-8-9" name="__codelineno-8-9"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">my_heap.dart</span><pre><code class="language-dart"><a href="#__codelineno-8-1" id="__codelineno-8-1"></a><span class="sh-1">/* 建構式，根據輸入串列建立堆積 */</span>
+<a href="#__codelineno-8-2" id="__codelineno-8-2"></a><span class="sh-2">MaxHeap</span>(<span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; nums) {
+<a href="#__codelineno-8-3" id="__codelineno-8-3"></a>  <span class="sh-1">// 將串列元素依原順序全部加入堆積</span>
+<a href="#__codelineno-8-4" id="__codelineno-8-4"></a>  _maxHeap <span class="sh-3">=</span> nums;
+<a href="#__codelineno-8-5" id="__codelineno-8-5"></a>  <span class="sh-1">// 從每個非葉節點向下調整堆積</span>
+<a href="#__codelineno-8-6" id="__codelineno-8-6"></a>  <span class="sh-3">for</span> (<span class="sh-2">int</span> i <span class="sh-3">=</span> <span class="sh-5">_parent</span>(<span class="sh-5">size</span>() <span class="sh-3">-</span> <span class="sh-2">1</span>); i <span class="sh-3">&gt;=</span> <span class="sh-2">0</span>; i<span class="sh-3">--</span>) {
+<a href="#__codelineno-8-7" id="__codelineno-8-7"></a>    <span class="sh-5">siftDown</span>(i);
+<a href="#__codelineno-8-8" id="__codelineno-8-8"></a>  }
+<a href="#__codelineno-8-9" id="__codelineno-8-9"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">my_heap.rs</span><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="cm">/* 建構式，根據輸入串列建立堆積 */</span>
-<a href="#__codelineno-9-2" id="__codelineno-9-2" name="__codelineno-9-2"></a><span class="k">fn</span><span class="w"> </span><span class="nf">new</span><span class="p">(</span><span class="n">nums</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">i32</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Self</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-9-3" id="__codelineno-9-3" name="__codelineno-9-3"></a><span class="w">    </span><span class="c1">// 將串列元素依原順序全部加入堆積</span>
-<a href="#__codelineno-9-4" id="__codelineno-9-4" name="__codelineno-9-4"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">heap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaxHeap</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">max_heap</span><span class="p">:</span><span class="w"> </span><span class="nc">nums</span><span class="w"> </span><span class="p">};</span>
-<a href="#__codelineno-9-5" id="__codelineno-9-5" name="__codelineno-9-5"></a><span class="w">    </span><span class="c1">// 從每個非葉節點向下調整堆積</span>
-<a href="#__codelineno-9-6" id="__codelineno-9-6" name="__codelineno-9-6"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="o">..=</span><span class="bp">Self</span><span class="p">::</span><span class="n">parent</span><span class="p">(</span><span class="n">heap</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)).</span><span class="n">rev</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-9-7" id="__codelineno-9-7" name="__codelineno-9-7"></a><span class="w">        </span><span class="n">heap</span><span class="p">.</span><span class="n">sift_down</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
-<a href="#__codelineno-9-8" id="__codelineno-9-8" name="__codelineno-9-8"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-9-9" id="__codelineno-9-9" name="__codelineno-9-9"></a><span class="w">    </span><span class="n">heap</span>
-<a href="#__codelineno-9-10" id="__codelineno-9-10" name="__codelineno-9-10"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">my_heap.rs</span><pre><code class="language-rust"><a href="#__codelineno-9-1" id="__codelineno-9-1"></a><span class="sh-1">/* 建構式，根據輸入串列建立堆積 */</span>
+<a href="#__codelineno-9-2" id="__codelineno-9-2"></a><span class="sh-3">fn</span> <span class="sh-5">new</span>(nums<span class="sh-3">:</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;) <span class="sh-3">-&gt;</span> <span class="sh-2">Self</span> {
+<a href="#__codelineno-9-3" id="__codelineno-9-3"></a>    <span class="sh-1">// 將串列元素依原順序全部加入堆積</span>
+<a href="#__codelineno-9-4" id="__codelineno-9-4"></a>    <span class="sh-3">let</span> <span class="sh-3">mut</span> heap <span class="sh-3">=</span> <span class="sh-4">MaxHeap</span> { max_heap<span class="sh-3">:</span> nums };
+<a href="#__codelineno-9-5" id="__codelineno-9-5"></a>    <span class="sh-1">// 從每個非葉節點向下調整堆積</span>
+<a href="#__codelineno-9-6" id="__codelineno-9-6"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> (<span class="sh-2">0</span><span class="sh-3">..=</span><span class="sh-2">Self</span><span class="sh-3">::</span><span class="sh-5">parent</span>(heap<span class="sh-3">.</span><span class="sh-5">size</span>() <span class="sh-3">-</span> <span class="sh-2">1</span>))<span class="sh-3">.</span><span class="sh-5">rev</span>() {
+<a href="#__codelineno-9-7" id="__codelineno-9-7"></a>        heap<span class="sh-3">.</span><span class="sh-5">sift_down</span>(i);
+<a href="#__codelineno-9-8" id="__codelineno-9-8"></a>    }
+<a href="#__codelineno-9-9" id="__codelineno-9-9"></a>    heap
+<a href="#__codelineno-9-10" id="__codelineno-9-10"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">my_heap.c</span><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="cm">/* 建構函式，根據切片建立堆積 */</span>
-<a href="#__codelineno-10-2" id="__codelineno-10-2" name="__codelineno-10-2"></a><span class="n">MaxHeap</span><span class="w"> </span><span class="o">*</span><span class="nf">newMaxHeap</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">nums</span><span class="p">[],</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">size</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-10-3" id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="w">    </span><span class="c1">// 將所有元素加入堆積</span>
-<a href="#__codelineno-10-4" id="__codelineno-10-4" name="__codelineno-10-4"></a><span class="w">    </span><span class="n">MaxHeap</span><span class="w"> </span><span class="o">*</span><span class="n">maxHeap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">MaxHeap</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">malloc</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">MaxHeap</span><span class="p">));</span>
-<a href="#__codelineno-10-5" id="__codelineno-10-5" name="__codelineno-10-5"></a><span class="w">    </span><span class="n">maxHeap</span><span class="o">-&gt;</span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">;</span>
-<a href="#__codelineno-10-6" id="__codelineno-10-6" name="__codelineno-10-6"></a><span class="w">    </span><span class="n">memcpy</span><span class="p">(</span><span class="n">maxHeap</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">nums</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int</span><span class="p">));</span>
-<a href="#__codelineno-10-7" id="__codelineno-10-7" name="__codelineno-10-7"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parent</span><span class="p">(</span><span class="n">maxHeap</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-10-8" id="__codelineno-10-8" name="__codelineno-10-8"></a><span class="w">        </span><span class="c1">// 從每個非葉節點向下調整堆積</span>
-<a href="#__codelineno-10-9" id="__codelineno-10-9" name="__codelineno-10-9"></a><span class="w">        </span><span class="n">siftDown</span><span class="p">(</span><span class="n">maxHeap</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">);</span>
-<a href="#__codelineno-10-10" id="__codelineno-10-10" name="__codelineno-10-10"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-10-11" id="__codelineno-10-11" name="__codelineno-10-11"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">maxHeap</span><span class="p">;</span>
-<a href="#__codelineno-10-12" id="__codelineno-10-12" name="__codelineno-10-12"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">my_heap.c</span><pre><code class="language-c"><a href="#__codelineno-10-1" id="__codelineno-10-1"></a><span class="sh-1">/* 建構函式，根據切片建立堆積 */</span>
+<a href="#__codelineno-10-2" id="__codelineno-10-2"></a>MaxHeap <span class="sh-3">*</span><span class="sh-5">newMaxHeap</span>(<span class="sh-3">int</span> <span class="sh-4">nums</span><span class="sh-3">[]</span>, <span class="sh-3">int</span> <span class="sh-4">size</span>) {
+<a href="#__codelineno-10-3" id="__codelineno-10-3"></a>    <span class="sh-1">// 將所有元素加入堆積</span>
+<a href="#__codelineno-10-4" id="__codelineno-10-4"></a>    MaxHeap <span class="sh-3">*</span>maxHeap <span class="sh-3">=</span> (MaxHeap <span class="sh-3">*</span>)<span class="sh-5">malloc</span>(<span class="sh-3">sizeof</span>(MaxHeap));
+<a href="#__codelineno-10-5" id="__codelineno-10-5"></a>    maxHeap-&gt;size <span class="sh-3">=</span> size;
+<a href="#__codelineno-10-6" id="__codelineno-10-6"></a>    <span class="sh-5">memcpy</span>(maxHeap-&gt;data, nums, size <span class="sh-3">*</span> <span class="sh-3">sizeof</span>(<span class="sh-3">int</span>));
+<a href="#__codelineno-10-7" id="__codelineno-10-7"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-5">parent</span>(maxHeap, size <span class="sh-3">-</span> <span class="sh-2">1</span>); i <span class="sh-3">&gt;=</span> <span class="sh-2">0</span>; i<span class="sh-3">--</span>) {
+<a href="#__codelineno-10-8" id="__codelineno-10-8"></a>        <span class="sh-1">// 從每個非葉節點向下調整堆積</span>
+<a href="#__codelineno-10-9" id="__codelineno-10-9"></a>        <span class="sh-5">siftDown</span>(maxHeap, i);
+<a href="#__codelineno-10-10" id="__codelineno-10-10"></a>    }
+<a href="#__codelineno-10-11" id="__codelineno-10-11"></a>    <span class="sh-3">return</span> maxHeap;
+<a href="#__codelineno-10-12" id="__codelineno-10-12"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">my_heap.kt</span><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a><span class="cm">/* 最大堆積 */</span>
-<a href="#__codelineno-11-2" id="__codelineno-11-2" name="__codelineno-11-2"></a><span class="kd">class</span><span class="w"> </span><span class="nc">MaxHeap</span><span class="p">(</span><span class="n">nums</span><span class="p">:</span><span class="w"> </span><span class="n">MutableList</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-11-3" id="__codelineno-11-3" name="__codelineno-11-3"></a><span class="w">    </span><span class="c1">// 採用可擴充的串列取代陣列，無須自行處理擴充容量的問題</span>
-<a href="#__codelineno-11-4" id="__codelineno-11-4" name="__codelineno-11-4"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">maxHeap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableListOf</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="p">()</span>
-<a href="#__codelineno-11-5" id="__codelineno-11-5" name="__codelineno-11-5"></a>
-<a href="#__codelineno-11-6" id="__codelineno-11-6" name="__codelineno-11-6"></a><span class="w">    </span><span class="cm">/* 建構式，根據輸入串列建立堆積 */</span>
-<a href="#__codelineno-11-7" id="__codelineno-11-7" name="__codelineno-11-7"></a><span class="w">    </span><span class="k">init</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-11-8" id="__codelineno-11-8" name="__codelineno-11-8"></a><span class="w">        </span><span class="c1">// 將串列元素依原順序全部加入堆積</span>
-<a href="#__codelineno-11-9" id="__codelineno-11-9" name="__codelineno-11-9"></a><span class="w">        </span><span class="n">maxHeap</span><span class="p">.</span><span class="na">addAll</span><span class="p">(</span><span class="n">nums</span><span class="o">!!</span><span class="p">)</span>
-<a href="#__codelineno-11-10" id="__codelineno-11-10" name="__codelineno-11-10"></a><span class="w">        </span><span class="c1">// 從每個非葉節點向下調整堆積</span>
-<a href="#__codelineno-11-11" id="__codelineno-11-11" name="__codelineno-11-11"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">parent</span><span class="p">(</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="n">downTo</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-11-12" id="__codelineno-11-12" name="__codelineno-11-12"></a><span class="w">            </span><span class="n">siftDown</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-<a href="#__codelineno-11-13" id="__codelineno-11-13" name="__codelineno-11-13"></a><span class="w">        </span><span class="p">}</span>
-<a href="#__codelineno-11-14" id="__codelineno-11-14" name="__codelineno-11-14"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-11-15" id="__codelineno-11-15" name="__codelineno-11-15"></a>
-<a href="#__codelineno-11-16" id="__codelineno-11-16" name="__codelineno-11-16"></a><span class="w">    </span><span class="cm">/* 取得左子節點的索引 */</span>
-<a href="#__codelineno-11-17" id="__codelineno-11-17" name="__codelineno-11-17"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">left</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-11-18" id="__codelineno-11-18" name="__codelineno-11-18"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span>
-<a href="#__codelineno-11-19" id="__codelineno-11-19" name="__codelineno-11-19"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-11-20" id="__codelineno-11-20" name="__codelineno-11-20"></a>
-<a href="#__codelineno-11-21" id="__codelineno-11-21" name="__codelineno-11-21"></a><span class="w">    </span><span class="cm">/* 取得右子節點的索引 */</span>
-<a href="#__codelineno-11-22" id="__codelineno-11-22" name="__codelineno-11-22"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">right</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-11-23" id="__codelineno-11-23" name="__codelineno-11-23"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">2</span>
-<a href="#__codelineno-11-24" id="__codelineno-11-24" name="__codelineno-11-24"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-11-25" id="__codelineno-11-25" name="__codelineno-11-25"></a>
-<a href="#__codelineno-11-26" id="__codelineno-11-26" name="__codelineno-11-26"></a><span class="w">    </span><span class="cm">/* 取得父節點的索引 */</span>
-<a href="#__codelineno-11-27" id="__codelineno-11-27" name="__codelineno-11-27"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">parent</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-11-28" id="__codelineno-11-28" name="__codelineno-11-28"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="c1">// 向下取整的整數除法</span>
-<a href="#__codelineno-11-29" id="__codelineno-11-29" name="__codelineno-11-29"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-11-30" id="__codelineno-11-30" name="__codelineno-11-30"></a>
-<a href="#__codelineno-11-31" id="__codelineno-11-31" name="__codelineno-11-31"></a><span class="w">    </span><span class="cm">/* 交換元素 */</span>
-<a href="#__codelineno-11-32" id="__codelineno-11-32" name="__codelineno-11-32"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">swap</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-11-33" id="__codelineno-11-33" name="__codelineno-11-33"></a><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">temp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">maxHeap</span><span class="o">[</span><span class="n">i</span><span class="o">]</span>
-<a href="#__codelineno-11-34" id="__codelineno-11-34" name="__codelineno-11-34"></a><span class="w">        </span><span class="n">maxHeap</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">maxHeap</span><span class="o">[</span><span class="n">j</span><span class="o">]</span>
-<a href="#__codelineno-11-35" id="__codelineno-11-35" name="__codelineno-11-35"></a><span class="w">        </span><span class="n">maxHeap</span><span class="o">[</span><span class="n">j</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temp</span>
-<a href="#__codelineno-11-36" id="__codelineno-11-36" name="__codelineno-11-36"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-11-37" id="__codelineno-11-37" name="__codelineno-11-37"></a>
-<a href="#__codelineno-11-38" id="__codelineno-11-38" name="__codelineno-11-38"></a><span class="w">    </span><span class="cm">/* 取得堆積大小 */</span>
-<a href="#__codelineno-11-39" id="__codelineno-11-39" name="__codelineno-11-39"></a><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">size</span><span class="p">():</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-11-40" id="__codelineno-11-40" name="__codelineno-11-40"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">maxHeap</span><span class="p">.</span><span class="na">size</span>
-<a href="#__codelineno-11-41" id="__codelineno-11-41" name="__codelineno-11-41"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-11-42" id="__codelineno-11-42" name="__codelineno-11-42"></a>
-<a href="#__codelineno-11-43" id="__codelineno-11-43" name="__codelineno-11-43"></a><span class="w">    </span><span class="cm">/* 判斷堆積是否為空 */</span>
-<a href="#__codelineno-11-44" id="__codelineno-11-44" name="__codelineno-11-44"></a><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">isEmpty</span><span class="p">():</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-11-45" id="__codelineno-11-45" name="__codelineno-11-45"></a><span class="w">        </span><span class="cm">/* 判斷堆積是否為空 */</span>
-<a href="#__codelineno-11-46" id="__codelineno-11-46" name="__codelineno-11-46"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span>
-<a href="#__codelineno-11-47" id="__codelineno-11-47" name="__codelineno-11-47"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-11-48" id="__codelineno-11-48" name="__codelineno-11-48"></a>
-<a href="#__codelineno-11-49" id="__codelineno-11-49" name="__codelineno-11-49"></a><span class="w">    </span><span class="cm">/* 讀取堆積頂端元素 */</span>
-<a href="#__codelineno-11-50" id="__codelineno-11-50" name="__codelineno-11-50"></a><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">peek</span><span class="p">():</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-11-51" id="__codelineno-11-51" name="__codelineno-11-51"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">maxHeap</span><span class="o">[</span><span class="m">0</span><span class="o">]</span>
-<a href="#__codelineno-11-52" id="__codelineno-11-52" name="__codelineno-11-52"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-11-53" id="__codelineno-11-53" name="__codelineno-11-53"></a>
-<a href="#__codelineno-11-54" id="__codelineno-11-54" name="__codelineno-11-54"></a><span class="w">    </span><span class="cm">/* 將元素加入堆積 */</span>
-<a href="#__codelineno-11-55" id="__codelineno-11-55" name="__codelineno-11-55"></a><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">push</span><span class="p">(</span><span class="n">_val</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-11-56" id="__codelineno-11-56" name="__codelineno-11-56"></a><span class="w">        </span><span class="c1">// 新增節點</span>
-<a href="#__codelineno-11-57" id="__codelineno-11-57" name="__codelineno-11-57"></a><span class="w">        </span><span class="n">maxHeap</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">_val</span><span class="p">)</span>
-<a href="#__codelineno-11-58" id="__codelineno-11-58" name="__codelineno-11-58"></a><span class="w">        </span><span class="c1">// 由下往上調整堆積</span>
-<a href="#__codelineno-11-59" id="__codelineno-11-59" name="__codelineno-11-59"></a><span class="w">        </span><span class="n">siftUp</span><span class="p">(</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
-<a href="#__codelineno-11-60" id="__codelineno-11-60" name="__codelineno-11-60"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-11-61" id="__codelineno-11-61" name="__codelineno-11-61"></a>
-<a href="#__codelineno-11-62" id="__codelineno-11-62" name="__codelineno-11-62"></a><span class="w">    </span><span class="cm">/* 從節點 i 開始向上調整堆積 */</span>
-<a href="#__codelineno-11-63" id="__codelineno-11-63" name="__codelineno-11-63"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">siftUp</span><span class="p">(</span><span class="nb">it</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-11-64" id="__codelineno-11-64" name="__codelineno-11-64"></a><span class="w">        </span><span class="c1">// Kotlin 的函式參數不能重新指派，因此建立暫存變數</span>
-<a href="#__codelineno-11-65" id="__codelineno-11-65" name="__codelineno-11-65"></a><span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span>
-<a href="#__codelineno-11-66" id="__codelineno-11-66" name="__codelineno-11-66"></a><span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-11-67" id="__codelineno-11-67" name="__codelineno-11-67"></a><span class="w">            </span><span class="c1">// 取得節點 i 的父節點</span>
-<a href="#__codelineno-11-68" id="__codelineno-11-68" name="__codelineno-11-68"></a><span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parent</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-<a href="#__codelineno-11-69" id="__codelineno-11-69" name="__codelineno-11-69"></a><span class="w">            </span><span class="c1">// 若已越過根節點，或節點已符合堆積性質，就結束調整</span>
-<a href="#__codelineno-11-70" id="__codelineno-11-70" name="__codelineno-11-70"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">maxHeap</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">maxHeap</span><span class="o">[</span><span class="n">p</span><span class="o">]</span><span class="p">)</span><span class="w"> </span><span class="k">break</span>
-<a href="#__codelineno-11-71" id="__codelineno-11-71" name="__codelineno-11-71"></a><span class="w">            </span><span class="c1">// 交換兩個節點</span>
-<a href="#__codelineno-11-72" id="__codelineno-11-72" name="__codelineno-11-72"></a><span class="w">            </span><span class="n">swap</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span>
-<a href="#__codelineno-11-73" id="__codelineno-11-73" name="__codelineno-11-73"></a><span class="w">            </span><span class="c1">// 繼續向上調整堆積</span>
-<a href="#__codelineno-11-74" id="__codelineno-11-74" name="__codelineno-11-74"></a><span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span>
-<a href="#__codelineno-11-75" id="__codelineno-11-75" name="__codelineno-11-75"></a><span class="w">        </span><span class="p">}</span>
-<a href="#__codelineno-11-76" id="__codelineno-11-76" name="__codelineno-11-76"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-11-77" id="__codelineno-11-77" name="__codelineno-11-77"></a>
-<a href="#__codelineno-11-78" id="__codelineno-11-78" name="__codelineno-11-78"></a><span class="w">    </span><span class="cm">/* 從堆積取出元素 */</span>
-<a href="#__codelineno-11-79" id="__codelineno-11-79" name="__codelineno-11-79"></a><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">pop</span><span class="p">():</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-11-80" id="__codelineno-11-80" name="__codelineno-11-80"></a><span class="w">        </span><span class="c1">// 檢查堆積是否為空</span>
-<a href="#__codelineno-11-81" id="__codelineno-11-81" name="__codelineno-11-81"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">IndexOutOfBoundsException</span><span class="p">()</span>
-<a href="#__codelineno-11-82" id="__codelineno-11-82" name="__codelineno-11-82"></a><span class="w">        </span><span class="c1">// 交換根節點與最右側的葉節點（即首尾兩個元素）</span>
-<a href="#__codelineno-11-83" id="__codelineno-11-83" name="__codelineno-11-83"></a><span class="w">        </span><span class="n">swap</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
-<a href="#__codelineno-11-84" id="__codelineno-11-84" name="__codelineno-11-84"></a><span class="w">        </span><span class="c1">// 刪除節點</span>
-<a href="#__codelineno-11-85" id="__codelineno-11-85" name="__codelineno-11-85"></a><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">_val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">maxHeap</span><span class="p">.</span><span class="na">removeAt</span><span class="p">(</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
-<a href="#__codelineno-11-86" id="__codelineno-11-86" name="__codelineno-11-86"></a><span class="w">        </span><span class="c1">// 由上往下調整堆積</span>
-<a href="#__codelineno-11-87" id="__codelineno-11-87" name="__codelineno-11-87"></a><span class="w">        </span><span class="n">siftDown</span><span class="p">(</span><span class="m">0</span><span class="p">)</span>
-<a href="#__codelineno-11-88" id="__codelineno-11-88" name="__codelineno-11-88"></a><span class="w">        </span><span class="c1">// 回傳堆積頂端元素</span>
-<a href="#__codelineno-11-89" id="__codelineno-11-89" name="__codelineno-11-89"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">_val</span>
-<a href="#__codelineno-11-90" id="__codelineno-11-90" name="__codelineno-11-90"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-11-91" id="__codelineno-11-91" name="__codelineno-11-91"></a>
-<a href="#__codelineno-11-92" id="__codelineno-11-92" name="__codelineno-11-92"></a><span class="w">    </span><span class="cm">/* 從節點 i 開始向下調整堆積 */</span>
-<a href="#__codelineno-11-93" id="__codelineno-11-93" name="__codelineno-11-93"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">siftDown</span><span class="p">(</span><span class="nb">it</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-11-94" id="__codelineno-11-94" name="__codelineno-11-94"></a><span class="w">        </span><span class="c1">// Kotlin 的函式參數不能重新指派，因此建立暫存變數</span>
-<a href="#__codelineno-11-95" id="__codelineno-11-95" name="__codelineno-11-95"></a><span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span>
-<a href="#__codelineno-11-96" id="__codelineno-11-96" name="__codelineno-11-96"></a><span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-11-97" id="__codelineno-11-97" name="__codelineno-11-97"></a><span class="w">            </span><span class="c1">// 找出節點 i、l、r 中值最大的節點，記為 ma</span>
-<a href="#__codelineno-11-98" id="__codelineno-11-98" name="__codelineno-11-98"></a><span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">left</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-<a href="#__codelineno-11-99" id="__codelineno-11-99" name="__codelineno-11-99"></a><span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">right</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-<a href="#__codelineno-11-100" id="__codelineno-11-100" name="__codelineno-11-100"></a><span class="w">            </span><span class="kd">var</span><span class="w"> </span><span class="nv">ma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span>
-<a href="#__codelineno-11-101" id="__codelineno-11-101" name="__codelineno-11-101"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">maxHeap</span><span class="o">[</span><span class="n">l</span><span class="o">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">maxHeap</span><span class="o">[</span><span class="n">ma</span><span class="o">]</span><span class="p">)</span><span class="w"> </span><span class="n">ma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l</span>
-<a href="#__codelineno-11-102" id="__codelineno-11-102" name="__codelineno-11-102"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">maxHeap</span><span class="o">[</span><span class="n">r</span><span class="o">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">maxHeap</span><span class="o">[</span><span class="n">ma</span><span class="o">]</span><span class="p">)</span><span class="w"> </span><span class="n">ma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span>
-<a href="#__codelineno-11-103" id="__codelineno-11-103" name="__codelineno-11-103"></a><span class="w">            </span><span class="c1">// 若節點 i 的值最大，或子節點索引 l、r 均超出範圍，即可結束調整，跳出迴圈</span>
-<a href="#__codelineno-11-104" id="__codelineno-11-104" name="__codelineno-11-104"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ma</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="k">break</span>
-<a href="#__codelineno-11-105" id="__codelineno-11-105" name="__codelineno-11-105"></a><span class="w">            </span><span class="c1">// 交換兩個節點</span>
-<a href="#__codelineno-11-106" id="__codelineno-11-106" name="__codelineno-11-106"></a><span class="w">            </span><span class="n">swap</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">ma</span><span class="p">)</span>
-<a href="#__codelineno-11-107" id="__codelineno-11-107" name="__codelineno-11-107"></a><span class="w">            </span><span class="c1">// 繼續向下調整堆積</span>
-<a href="#__codelineno-11-108" id="__codelineno-11-108" name="__codelineno-11-108"></a><span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ma</span>
-<a href="#__codelineno-11-109" id="__codelineno-11-109" name="__codelineno-11-109"></a><span class="w">        </span><span class="p">}</span>
-<a href="#__codelineno-11-110" id="__codelineno-11-110" name="__codelineno-11-110"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-11-111" id="__codelineno-11-111" name="__codelineno-11-111"></a>
-<a href="#__codelineno-11-112" id="__codelineno-11-112" name="__codelineno-11-112"></a><span class="w">    </span><span class="cm">/* 印出堆積（二元樹） */</span>
-<a href="#__codelineno-11-113" id="__codelineno-11-113" name="__codelineno-11-113"></a><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">print</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-11-114" id="__codelineno-11-114" name="__codelineno-11-114"></a><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">queue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PriorityQueue</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="p">}</span>
-<a href="#__codelineno-11-115" id="__codelineno-11-115" name="__codelineno-11-115"></a><span class="w">        </span><span class="n">queue</span><span class="p">.</span><span class="na">addAll</span><span class="p">(</span><span class="n">maxHeap</span><span class="p">)</span>
-<a href="#__codelineno-11-116" id="__codelineno-11-116" name="__codelineno-11-116"></a><span class="w">        </span><span class="n">printHeap</span><span class="p">(</span><span class="n">queue</span><span class="p">)</span>
-<a href="#__codelineno-11-117" id="__codelineno-11-117" name="__codelineno-11-117"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-11-118" id="__codelineno-11-118" name="__codelineno-11-118"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">my_heap.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-11-1" id="__codelineno-11-1"></a><span class="sh-1">/* 最大堆積 */</span>
+<a href="#__codelineno-11-2" id="__codelineno-11-2"></a><span class="sh-3">class</span> <span class="sh-4">MaxHeap</span>(nums: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;?) {
+<a href="#__codelineno-11-3" id="__codelineno-11-3"></a>    <span class="sh-1">// 採用可擴充的串列取代陣列，無須自行處理擴充容量的問題</span>
+<a href="#__codelineno-11-4" id="__codelineno-11-4"></a>    <span class="sh-3">private</span> <span class="sh-3">val</span> maxHeap <span class="sh-3">=</span> <span class="sh-5">mutableListOf</span>&lt;<span class="sh-4">Int</span>&gt;()
+<a href="#__codelineno-11-5" id="__codelineno-11-5"></a>
+<a href="#__codelineno-11-6" id="__codelineno-11-6"></a>    <span class="sh-1">/* 建構式，根據輸入串列建立堆積 */</span>
+<a href="#__codelineno-11-7" id="__codelineno-11-7"></a>    <span class="sh-3">init</span> {
+<a href="#__codelineno-11-8" id="__codelineno-11-8"></a>        <span class="sh-1">// 將串列元素依原順序全部加入堆積</span>
+<a href="#__codelineno-11-9" id="__codelineno-11-9"></a>        maxHeap.<span class="sh-5">addAll</span>(nums<span class="sh-3">!!</span>)
+<a href="#__codelineno-11-10" id="__codelineno-11-10"></a>        <span class="sh-1">// 從每個非葉節點向下調整堆積</span>
+<a href="#__codelineno-11-11" id="__codelineno-11-11"></a>        <span class="sh-3">for</span> (i <span class="sh-3">in</span> <span class="sh-5">parent</span>(<span class="sh-5">size</span>() <span class="sh-3">-</span> <span class="sh-2">1</span>) downTo <span class="sh-2">0</span>) {
+<a href="#__codelineno-11-12" id="__codelineno-11-12"></a>            <span class="sh-5">siftDown</span>(i)
+<a href="#__codelineno-11-13" id="__codelineno-11-13"></a>        }
+<a href="#__codelineno-11-14" id="__codelineno-11-14"></a>    }
+<a href="#__codelineno-11-15" id="__codelineno-11-15"></a>
+<a href="#__codelineno-11-16" id="__codelineno-11-16"></a>    <span class="sh-1">/* 取得左子節點的索引 */</span>
+<a href="#__codelineno-11-17" id="__codelineno-11-17"></a>    <span class="sh-3">private</span> <span class="sh-3">fun</span> <span class="sh-5">left</span>(i: <span class="sh-4">Int</span>): <span class="sh-4">Int</span> {
+<a href="#__codelineno-11-18" id="__codelineno-11-18"></a>        <span class="sh-3">return</span> <span class="sh-2">2</span> <span class="sh-3">*</span> i <span class="sh-3">+</span> <span class="sh-2">1</span>
+<a href="#__codelineno-11-19" id="__codelineno-11-19"></a>    }
+<a href="#__codelineno-11-20" id="__codelineno-11-20"></a>
+<a href="#__codelineno-11-21" id="__codelineno-11-21"></a>    <span class="sh-1">/* 取得右子節點的索引 */</span>
+<a href="#__codelineno-11-22" id="__codelineno-11-22"></a>    <span class="sh-3">private</span> <span class="sh-3">fun</span> <span class="sh-5">right</span>(i: <span class="sh-4">Int</span>): <span class="sh-4">Int</span> {
+<a href="#__codelineno-11-23" id="__codelineno-11-23"></a>        <span class="sh-3">return</span> <span class="sh-2">2</span> <span class="sh-3">*</span> i <span class="sh-3">+</span> <span class="sh-2">2</span>
+<a href="#__codelineno-11-24" id="__codelineno-11-24"></a>    }
+<a href="#__codelineno-11-25" id="__codelineno-11-25"></a>
+<a href="#__codelineno-11-26" id="__codelineno-11-26"></a>    <span class="sh-1">/* 取得父節點的索引 */</span>
+<a href="#__codelineno-11-27" id="__codelineno-11-27"></a>    <span class="sh-3">private</span> <span class="sh-3">fun</span> <span class="sh-5">parent</span>(i: <span class="sh-4">Int</span>): <span class="sh-4">Int</span> {
+<a href="#__codelineno-11-28" id="__codelineno-11-28"></a>        <span class="sh-3">return</span> (i <span class="sh-3">-</span> <span class="sh-2">1</span>) <span class="sh-3">/</span> <span class="sh-2">2</span> <span class="sh-1">// 向下取整的整數除法</span>
+<a href="#__codelineno-11-29" id="__codelineno-11-29"></a>    }
+<a href="#__codelineno-11-30" id="__codelineno-11-30"></a>
+<a href="#__codelineno-11-31" id="__codelineno-11-31"></a>    <span class="sh-1">/* 交換元素 */</span>
+<a href="#__codelineno-11-32" id="__codelineno-11-32"></a>    <span class="sh-3">private</span> <span class="sh-3">fun</span> <span class="sh-5">swap</span>(i: <span class="sh-4">Int</span>, j: <span class="sh-4">Int</span>) {
+<a href="#__codelineno-11-33" id="__codelineno-11-33"></a>        <span class="sh-3">val</span> temp <span class="sh-3">=</span> maxHeap[i]
+<a href="#__codelineno-11-34" id="__codelineno-11-34"></a>        maxHeap[i] <span class="sh-3">=</span> maxHeap[j]
+<a href="#__codelineno-11-35" id="__codelineno-11-35"></a>        maxHeap[j] <span class="sh-3">=</span> temp
+<a href="#__codelineno-11-36" id="__codelineno-11-36"></a>    }
+<a href="#__codelineno-11-37" id="__codelineno-11-37"></a>
+<a href="#__codelineno-11-38" id="__codelineno-11-38"></a>    <span class="sh-1">/* 取得堆積大小 */</span>
+<a href="#__codelineno-11-39" id="__codelineno-11-39"></a>    <span class="sh-3">fun</span> <span class="sh-5">size</span>(): <span class="sh-4">Int</span> {
+<a href="#__codelineno-11-40" id="__codelineno-11-40"></a>        <span class="sh-3">return</span> maxHeap.size
+<a href="#__codelineno-11-41" id="__codelineno-11-41"></a>    }
+<a href="#__codelineno-11-42" id="__codelineno-11-42"></a>
+<a href="#__codelineno-11-43" id="__codelineno-11-43"></a>    <span class="sh-1">/* 判斷堆積是否為空 */</span>
+<a href="#__codelineno-11-44" id="__codelineno-11-44"></a>    <span class="sh-3">fun</span> <span class="sh-5">isEmpty</span>(): <span class="sh-4">Boolean</span> {
+<a href="#__codelineno-11-45" id="__codelineno-11-45"></a>        <span class="sh-1">/* 判斷堆積是否為空 */</span>
+<a href="#__codelineno-11-46" id="__codelineno-11-46"></a>        <span class="sh-3">return</span> <span class="sh-5">size</span>() <span class="sh-3">==</span> <span class="sh-2">0</span>
+<a href="#__codelineno-11-47" id="__codelineno-11-47"></a>    }
+<a href="#__codelineno-11-48" id="__codelineno-11-48"></a>
+<a href="#__codelineno-11-49" id="__codelineno-11-49"></a>    <span class="sh-1">/* 讀取堆積頂端元素 */</span>
+<a href="#__codelineno-11-50" id="__codelineno-11-50"></a>    <span class="sh-3">fun</span> <span class="sh-5">peek</span>(): <span class="sh-4">Int</span> {
+<a href="#__codelineno-11-51" id="__codelineno-11-51"></a>        <span class="sh-3">return</span> maxHeap[<span class="sh-2">0</span>]
+<a href="#__codelineno-11-52" id="__codelineno-11-52"></a>    }
+<a href="#__codelineno-11-53" id="__codelineno-11-53"></a>
+<a href="#__codelineno-11-54" id="__codelineno-11-54"></a>    <span class="sh-1">/* 將元素加入堆積 */</span>
+<a href="#__codelineno-11-55" id="__codelineno-11-55"></a>    <span class="sh-3">fun</span> <span class="sh-5">push</span>(_val: <span class="sh-4">Int</span>) {
+<a href="#__codelineno-11-56" id="__codelineno-11-56"></a>        <span class="sh-1">// 新增節點</span>
+<a href="#__codelineno-11-57" id="__codelineno-11-57"></a>        maxHeap.<span class="sh-5">add</span>(_val)
+<a href="#__codelineno-11-58" id="__codelineno-11-58"></a>        <span class="sh-1">// 由下往上調整堆積</span>
+<a href="#__codelineno-11-59" id="__codelineno-11-59"></a>        <span class="sh-5">siftUp</span>(<span class="sh-5">size</span>() <span class="sh-3">-</span> <span class="sh-2">1</span>)
+<a href="#__codelineno-11-60" id="__codelineno-11-60"></a>    }
+<a href="#__codelineno-11-61" id="__codelineno-11-61"></a>
+<a href="#__codelineno-11-62" id="__codelineno-11-62"></a>    <span class="sh-1">/* 從節點 i 開始向上調整堆積 */</span>
+<a href="#__codelineno-11-63" id="__codelineno-11-63"></a>    <span class="sh-3">private</span> <span class="sh-3">fun</span> <span class="sh-5">siftUp</span>(it: <span class="sh-4">Int</span>) {
+<a href="#__codelineno-11-64" id="__codelineno-11-64"></a>        <span class="sh-1">// Kotlin 的函式參數不能重新指派，因此建立暫存變數</span>
+<a href="#__codelineno-11-65" id="__codelineno-11-65"></a>        <span class="sh-3">var</span> i <span class="sh-3">=</span> it
+<a href="#__codelineno-11-66" id="__codelineno-11-66"></a>        <span class="sh-3">while</span> (<span class="sh-2">true</span>) {
+<a href="#__codelineno-11-67" id="__codelineno-11-67"></a>            <span class="sh-1">// 取得節點 i 的父節點</span>
+<a href="#__codelineno-11-68" id="__codelineno-11-68"></a>            <span class="sh-3">val</span> p <span class="sh-3">=</span> <span class="sh-5">parent</span>(i)
+<a href="#__codelineno-11-69" id="__codelineno-11-69"></a>            <span class="sh-1">// 若已越過根節點，或節點已符合堆積性質，就結束調整</span>
+<a href="#__codelineno-11-70" id="__codelineno-11-70"></a>            <span class="sh-3">if</span> (p <span class="sh-3">&lt;</span> <span class="sh-2">0</span> <span class="sh-3">||</span> maxHeap[i] <span class="sh-3">&lt;=</span> maxHeap[p]) <span class="sh-3">break</span>
+<a href="#__codelineno-11-71" id="__codelineno-11-71"></a>            <span class="sh-1">// 交換兩個節點</span>
+<a href="#__codelineno-11-72" id="__codelineno-11-72"></a>            <span class="sh-5">swap</span>(i, p)
+<a href="#__codelineno-11-73" id="__codelineno-11-73"></a>            <span class="sh-1">// 繼續向上調整堆積</span>
+<a href="#__codelineno-11-74" id="__codelineno-11-74"></a>            i <span class="sh-3">=</span> p
+<a href="#__codelineno-11-75" id="__codelineno-11-75"></a>        }
+<a href="#__codelineno-11-76" id="__codelineno-11-76"></a>    }
+<a href="#__codelineno-11-77" id="__codelineno-11-77"></a>
+<a href="#__codelineno-11-78" id="__codelineno-11-78"></a>    <span class="sh-1">/* 從堆積取出元素 */</span>
+<a href="#__codelineno-11-79" id="__codelineno-11-79"></a>    <span class="sh-3">fun</span> <span class="sh-5">pop</span>(): <span class="sh-4">Int</span> {
+<a href="#__codelineno-11-80" id="__codelineno-11-80"></a>        <span class="sh-1">// 檢查堆積是否為空</span>
+<a href="#__codelineno-11-81" id="__codelineno-11-81"></a>        <span class="sh-3">if</span> (<span class="sh-5">isEmpty</span>()) <span class="sh-3">throw</span> <span class="sh-5">IndexOutOfBoundsException</span>()
+<a href="#__codelineno-11-82" id="__codelineno-11-82"></a>        <span class="sh-1">// 交換根節點與最右側的葉節點（即首尾兩個元素）</span>
+<a href="#__codelineno-11-83" id="__codelineno-11-83"></a>        <span class="sh-5">swap</span>(<span class="sh-2">0</span>, <span class="sh-5">size</span>() <span class="sh-3">-</span> <span class="sh-2">1</span>)
+<a href="#__codelineno-11-84" id="__codelineno-11-84"></a>        <span class="sh-1">// 刪除節點</span>
+<a href="#__codelineno-11-85" id="__codelineno-11-85"></a>        <span class="sh-3">val</span> _val <span class="sh-3">=</span> maxHeap.<span class="sh-5">removeAt</span>(<span class="sh-5">size</span>() <span class="sh-3">-</span> <span class="sh-2">1</span>)
+<a href="#__codelineno-11-86" id="__codelineno-11-86"></a>        <span class="sh-1">// 由上往下調整堆積</span>
+<a href="#__codelineno-11-87" id="__codelineno-11-87"></a>        <span class="sh-5">siftDown</span>(<span class="sh-2">0</span>)
+<a href="#__codelineno-11-88" id="__codelineno-11-88"></a>        <span class="sh-1">// 回傳堆積頂端元素</span>
+<a href="#__codelineno-11-89" id="__codelineno-11-89"></a>        <span class="sh-3">return</span> _val
+<a href="#__codelineno-11-90" id="__codelineno-11-90"></a>    }
+<a href="#__codelineno-11-91" id="__codelineno-11-91"></a>
+<a href="#__codelineno-11-92" id="__codelineno-11-92"></a>    <span class="sh-1">/* 從節點 i 開始向下調整堆積 */</span>
+<a href="#__codelineno-11-93" id="__codelineno-11-93"></a>    <span class="sh-3">private</span> <span class="sh-3">fun</span> <span class="sh-5">siftDown</span>(it: <span class="sh-4">Int</span>) {
+<a href="#__codelineno-11-94" id="__codelineno-11-94"></a>        <span class="sh-1">// Kotlin 的函式參數不能重新指派，因此建立暫存變數</span>
+<a href="#__codelineno-11-95" id="__codelineno-11-95"></a>        <span class="sh-3">var</span> i <span class="sh-3">=</span> it
+<a href="#__codelineno-11-96" id="__codelineno-11-96"></a>        <span class="sh-3">while</span> (<span class="sh-2">true</span>) {
+<a href="#__codelineno-11-97" id="__codelineno-11-97"></a>            <span class="sh-1">// 找出節點 i、l、r 中值最大的節點，記為 ma</span>
+<a href="#__codelineno-11-98" id="__codelineno-11-98"></a>            <span class="sh-3">val</span> l <span class="sh-3">=</span> <span class="sh-5">left</span>(i)
+<a href="#__codelineno-11-99" id="__codelineno-11-99"></a>            <span class="sh-3">val</span> r <span class="sh-3">=</span> <span class="sh-5">right</span>(i)
+<a href="#__codelineno-11-100" id="__codelineno-11-100"></a>            <span class="sh-3">var</span> ma <span class="sh-3">=</span> i
+<a href="#__codelineno-11-101" id="__codelineno-11-101"></a>            <span class="sh-3">if</span> (l <span class="sh-3">&lt;</span> <span class="sh-5">size</span>() <span class="sh-3">&amp;&amp;</span> maxHeap[l] <span class="sh-3">&gt;</span> maxHeap[ma]) ma <span class="sh-3">=</span> l
+<a href="#__codelineno-11-102" id="__codelineno-11-102"></a>            <span class="sh-3">if</span> (r <span class="sh-3">&lt;</span> <span class="sh-5">size</span>() <span class="sh-3">&amp;&amp;</span> maxHeap[r] <span class="sh-3">&gt;</span> maxHeap[ma]) ma <span class="sh-3">=</span> r
+<a href="#__codelineno-11-103" id="__codelineno-11-103"></a>            <span class="sh-1">// 若節點 i 的值最大，或子節點索引 l、r 均超出範圍，即可結束調整，跳出迴圈</span>
+<a href="#__codelineno-11-104" id="__codelineno-11-104"></a>            <span class="sh-3">if</span> (ma <span class="sh-3">==</span> i) <span class="sh-3">break</span>
+<a href="#__codelineno-11-105" id="__codelineno-11-105"></a>            <span class="sh-1">// 交換兩個節點</span>
+<a href="#__codelineno-11-106" id="__codelineno-11-106"></a>            <span class="sh-5">swap</span>(i, ma)
+<a href="#__codelineno-11-107" id="__codelineno-11-107"></a>            <span class="sh-1">// 繼續向下調整堆積</span>
+<a href="#__codelineno-11-108" id="__codelineno-11-108"></a>            i <span class="sh-3">=</span> ma
+<a href="#__codelineno-11-109" id="__codelineno-11-109"></a>        }
+<a href="#__codelineno-11-110" id="__codelineno-11-110"></a>    }
+<a href="#__codelineno-11-111" id="__codelineno-11-111"></a>
+<a href="#__codelineno-11-112" id="__codelineno-11-112"></a>    <span class="sh-1">/* 印出堆積（二元樹） */</span>
+<a href="#__codelineno-11-113" id="__codelineno-11-113"></a>    <span class="sh-3">fun</span> <span class="sh-5">print</span>() {
+<a href="#__codelineno-11-114" id="__codelineno-11-114"></a>        <span class="sh-3">val</span> queue <span class="sh-3">=</span> <span class="sh-5">PriorityQueue</span> { a: <span class="sh-4">Int</span>, b: <span class="sh-4">Int</span> -&gt; <span class="sh-4">b</span> <span class="sh-3">-</span> a }
+<a href="#__codelineno-11-115" id="__codelineno-11-115"></a>        queue.<span class="sh-5">addAll</span>(maxHeap)
+<a href="#__codelineno-11-116" id="__codelineno-11-116"></a>        <span class="sh-5">printHeap</span>(queue)
+<a href="#__codelineno-11-117" id="__codelineno-11-117"></a>    }
+<a href="#__codelineno-11-118" id="__codelineno-11-118"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">my_heap.rb</span><pre><span></span><code><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="c1">### 建構式，根據輸入串列建立堆積 ###</span>
-<a href="#__codelineno-12-2" id="__codelineno-12-2" name="__codelineno-12-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span>
-<a href="#__codelineno-12-3" id="__codelineno-12-3" name="__codelineno-12-3"></a><span class="w">  </span><span class="c1"># 將串列元素依原順序全部加入堆積</span>
-<a href="#__codelineno-12-4" id="__codelineno-12-4" name="__codelineno-12-4"></a><span class="w">  </span><span class="vi">@max_heap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nums</span>
-<a href="#__codelineno-12-5" id="__codelineno-12-5" name="__codelineno-12-5"></a><span class="w">  </span><span class="c1"># 從每個非葉節點向下調整堆積</span>
-<a href="#__codelineno-12-6" id="__codelineno-12-6" name="__codelineno-12-6"></a><span class="w">  </span><span class="n">parent</span><span class="p">(</span><span class="n">size</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">downto</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="o">|</span><span class="n">i</span><span class="o">|</span>
-<a href="#__codelineno-12-7" id="__codelineno-12-7" name="__codelineno-12-7"></a><span class="w">    </span><span class="n">sift_down</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-<a href="#__codelineno-12-8" id="__codelineno-12-8" name="__codelineno-12-8"></a><span class="w">  </span><span class="k">end</span>
-<a href="#__codelineno-12-9" id="__codelineno-12-9" name="__codelineno-12-9"></a><span class="k">end</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">my_heap.rb</span><pre><code class="language-ruby"><a href="#__codelineno-12-1" id="__codelineno-12-1"></a><span class="sh-1">### 建構式，根據輸入串列建立堆積 ###</span>
+<a href="#__codelineno-12-2" id="__codelineno-12-2"></a><span class="sh-3">def</span> <span class="sh-5">initialize</span>(nums)
+<a href="#__codelineno-12-3" id="__codelineno-12-3"></a>  <span class="sh-1"># 將串列元素依原順序全部加入堆積</span>
+<a href="#__codelineno-12-4" id="__codelineno-12-4"></a>  @max_heap <span class="sh-3">=</span> nums
+<a href="#__codelineno-12-5" id="__codelineno-12-5"></a>  <span class="sh-1"># 從每個非葉節點向下調整堆積</span>
+<a href="#__codelineno-12-6" id="__codelineno-12-6"></a>  <span class="sh-5">parent</span>(size <span class="sh-3">-</span> <span class="sh-2">1</span>).<span class="sh-5">downto</span>(<span class="sh-2">0</span>) <span class="sh-3">do</span> |i|
+<a href="#__codelineno-12-7" id="__codelineno-12-7"></a>    <span class="sh-5">sift_down</span>(i)
+<a href="#__codelineno-12-8" id="__codelineno-12-8"></a>  <span class="sh-3">end</span>
+<a href="#__codelineno-12-9" id="__codelineno-12-9"></a><span class="sh-3">end</span></code></pre></div>
 </div>
 </div>
 </div>

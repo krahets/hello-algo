@@ -26,6 +26,7 @@
 <style>:root{--md-text-font:"PT Sans";--md-code-font:"JetBrains Mono"}</style>
 <link href="../../stylesheets/extra.css" rel="stylesheet"/>
 <link href="../../stylesheets/animation_player.css" rel="stylesheet"/>
+<link href="../../stylesheets/shiki.3995c2144aa1.css" rel="stylesheet"/>
 <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
 <script data-ha-shared-palette="1">
 /* Share only the palette across language roots; other preferences stay scoped. */
@@ -1934,8 +1935,7 @@
 <p><strong>Вопрос</strong>. Почему для массива подчёркивается требование одинакового типа элементов, а для связного списка — нет?</p>
 <p>Связный список состоит из узлов, соединённых ссылками (указателями). В разных узлах могут храниться данные разных типов, например <code>int</code>, <code>double</code>, <code>string</code> или <code>object</code>.</p>
 <p>Элементы массива должны быть одного типа, чтобы положение каждого можно было найти по смещению. Представим, что в массиве одновременно хранятся <code>int</code> и <code>long</code> размером 4 и 8 байт соответственно. Следующая формула перестала бы работать, поскольку единого размера элемента уже нет.</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1"># Адрес элемента = адрес массива (адрес первого элемента) + размер элемента * индекс элемента</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-shell"><a href="#__codelineno-0-1" id="__codelineno-0-1"></a><span class="sh-1"># Адрес элемента = адрес массива (адрес первого элемента) + размер элемента * индекс элемента</span></code></pre></div>
 <p><strong>Вопрос</strong>. Обязательно ли после удаления узла <code>P</code> присвоить <code>P.next</code> значение <code>None</code>?</p>
 <p>Можно оставить <code>P.next</code> без изменений. При обходе списка от головы к хвосту мы уже не встретим <code>P</code>. Следовательно, узел <code>P</code> удалён из списка. Куда теперь указывает <code>P</code>, на сам список не влияет.</p>
 <p>В алгоритмической задаче можно оставить связь, если программа логически корректна. В реализации для стандартной библиотеки разрыв связи безопаснее и делает логику яснее. Если удалённый узел по какой-либо причине не будет освобождён, сохранённая ссылка может помешать освобождению следующих узлов.</p>

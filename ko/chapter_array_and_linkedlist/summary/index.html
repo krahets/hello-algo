@@ -26,6 +26,7 @@
 <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
 <link href="../../stylesheets/extra.css" rel="stylesheet"/>
 <link href="../../stylesheets/animation_player.css" rel="stylesheet"/>
+<link href="../../stylesheets/shiki.3995c2144aa1.css" rel="stylesheet"/>
 <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
 <script data-ha-shared-palette="1">
 /* Share only the palette across language roots; other preferences stay scoped. */
@@ -1928,8 +1929,7 @@
 <p><strong>Q</strong>: 배열은 원소의 자료형이 같아야 하는데, 연결 리스트에서는 왜 같은 자료형이어야 한다는 점을 강조하지 않는가?</p>
 <p>연결 리스트는 노드로 이루어지고 노드 사이를 참조(포인터)로 연결한다. 따라서 노드마다 <code>int</code>, <code>double</code>, <code>string</code>, <code>object</code> 등 다른 자료형의 데이터를 저장할 수 있다.</p>
 <p>반면 배열은 오프셋을 계산해 원소 위치를 구하려면 원소의 자료형이 같아야 한다. 예를 들어 배열에 <code>int</code>와 <code>long</code>이 함께 들어 있고 각 원소가 각각 4바이트와 8바이트를 차지한다면 다음 공식으로 오프셋을 계산할 수 없다. 배열에 ‘원소 크기’가 두 종류이기 때문이다.</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1"># 원소의 메모리 주소 = 배열의 메모리 주소(첫 원소의 메모리 주소) + 원소 크기 * 원소 인덱스</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-shell"><a href="#__codelineno-0-1" id="__codelineno-0-1"></a><span class="sh-1"># 원소의 메모리 주소 = 배열의 메모리 주소(첫 원소의 메모리 주소) + 원소 크기 * 원소 인덱스</span></code></pre></div>
 <p><strong>Q</strong>: 노드 <code>P</code>를 삭제한 뒤 <code>P.next</code>를 <code>None</code>으로 설정해야 하는가?</p>
 <p><code>P.next</code>를 바꾸지 않아도 된다. 이 리스트에서 보면 머리부터 꼬리까지 순회해도 더는 <code>P</code>를 만나지 않는다. 즉 노드 <code>P</code>는 이미 리스트에서 삭제되었으므로 노드 <code>P</code>가 어디를 가리키든 리스트에는 영향이 없다.</p>
 <p>자료 구조와 알고리즘 문제를 풀 때는 프로그램의 논리만 올바르다면 연결을 끊지 않아도 된다. 표준 라이브러리에서는 연결을 끊는 편이 더 안전하고 논리도 명확하다. 연결을 끊지 않은 상태에서 삭제한 노드의 메모리가 정상적으로 회수되지 않으면 후속 노드의 메모리 회수에도 영향을 준다.</p>

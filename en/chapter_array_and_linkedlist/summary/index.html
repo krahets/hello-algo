@@ -26,6 +26,7 @@
 <style>:root{--md-text-font:"Noto Sans";--md-code-font:"JetBrains Mono"}</style>
 <link href="../../stylesheets/extra.css" rel="stylesheet"/>
 <link href="../../stylesheets/animation_player.css" rel="stylesheet"/>
+<link href="../../stylesheets/shiki.3995c2144aa1.css" rel="stylesheet"/>
 <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
 <script data-ha-shared-palette="1">
 /* Share only the palette across language roots; other preferences stay scoped. */
@@ -1934,8 +1935,7 @@
 <p><strong>Q</strong>: Why do we say array elements must have the same type without imposing the same requirement on linked lists?</p>
 <p>A linked list consists of nodes connected by references (pointers). Individual nodes can store different types of data, such as <code>int</code>, <code>double</code>, <code>string</code>, or <code>object</code>.</p>
 <p>Array elements, on the other hand, must have the same type so we can locate an element by calculating its offset. Suppose an array contained both <code>int</code> and <code>long</code> elements, occupying 4 and 8 bytes, respectively. With two different element sizes, the following formula would no longer give the correct offset.</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1"># Element address = array address (address of the first element) + element size * element index</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-shell"><a href="#__codelineno-0-1" id="__codelineno-0-1"></a><span class="sh-1"># Element address = array address (address of the first element) + element size * element index</span></code></pre></div>
 <p><strong>Q</strong>: After removing node <code>P</code>, do we need to set <code>P.next</code> to <code>None</code>?</p>
 <p>You can leave <code>P.next</code> as it is. Traversing the list from head to tail will no longer encounter <code>P</code>. Node <code>P</code> has therefore been removed, and where <code>P</code> points no longer affects this list.</p>
 <p>For an algorithm exercise, leaving the link intact is fine as long as the program's logic is correct. In a standard library, severing it is safer and makes the intent clearer. If a removed node is not reclaimed properly, its outgoing link can interfere with reclaiming its successor.</p>

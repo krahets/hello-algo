@@ -26,6 +26,7 @@
 <style>:root{--md-text-font:"PT Sans";--md-code-font:"JetBrains Mono"}</style>
 <link href="../../stylesheets/extra.css" rel="stylesheet"/>
 <link href="../../stylesheets/animation_player.css" rel="stylesheet"/>
+<link href="../../stylesheets/shiki.3995c2144aa1.css" rel="stylesheet"/>
 <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
 <script data-ha-shared-palette="1">
 /* Share only the palette across language roots; other preferences stay scoped. */
@@ -1921,23 +1922,22 @@
 <p><strong>Работа на месте</strong>. <u>Сортировка на месте</u> переставляет элементы непосредственно в исходном массиве и экономит память, поскольку ей не нужен вспомогательный массив. Обычно при этом приходится меньше перемещать данные, что ускоряет работу.</p>
 <p><strong>Устойчивость</strong>. При <u>устойчивой сортировке</u> равные элементы сохраняют в отсортированном массиве исходный взаимный порядок.</p>
 <p>Устойчивость необходима при многоуровневой сортировке. Пусть в таблице сведений об учащихся первый столбец содержит имена, а второй — возраст. В этом случае <u>неустойчивая сортировка</u> может нарушить уже установленный порядок:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1"># Входные данные упорядочены по имени</span>
-<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="c1"># (name, age)</span>
-<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="w">  </span><span class="o">(</span><span class="s1">'A'</span>,<span class="w"> </span><span class="m">19</span><span class="o">)</span>
-<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="w">  </span><span class="o">(</span><span class="s1">'B'</span>,<span class="w"> </span><span class="m">18</span><span class="o">)</span>
-<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="w">  </span><span class="o">(</span><span class="s1">'C'</span>,<span class="w"> </span><span class="m">21</span><span class="o">)</span>
-<a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="w">  </span><span class="o">(</span><span class="s1">'D'</span>,<span class="w"> </span><span class="m">19</span><span class="o">)</span>
-<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="w">  </span><span class="o">(</span><span class="s1">'E'</span>,<span class="w"> </span><span class="m">23</span><span class="o">)</span>
-<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>
-<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="c1"># Допустим, список сортируется по возрасту неустойчивым алгоритмом.</span>
-<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="c1"># В результате ('D', 19) и ('A', 19) меняют свой взаимный порядок,</span>
-<a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="c1"># и прежний порядок по имени теряется</span>
-<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="w">  </span><span class="o">(</span><span class="s1">'B'</span>,<span class="w"> </span><span class="m">18</span><span class="o">)</span>
-<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="w">  </span><span class="o">(</span><span class="s1">'D'</span>,<span class="w"> </span><span class="m">19</span><span class="o">)</span>
-<a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="w">  </span><span class="o">(</span><span class="s1">'A'</span>,<span class="w"> </span><span class="m">19</span><span class="o">)</span>
-<a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="w">  </span><span class="o">(</span><span class="s1">'C'</span>,<span class="w"> </span><span class="m">21</span><span class="o">)</span>
-<a href="#__codelineno-0-16" id="__codelineno-0-16" name="__codelineno-0-16"></a><span class="w">  </span><span class="o">(</span><span class="s1">'E'</span>,<span class="w"> </span><span class="m">23</span><span class="o">)</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-shell"><a href="#__codelineno-0-1" id="__codelineno-0-1"></a><span class="sh-1"># Входные данные упорядочены по имени</span>
+<a href="#__codelineno-0-2" id="__codelineno-0-2"></a><span class="sh-1"># (name, age)</span>
+<a href="#__codelineno-0-3" id="__codelineno-0-3"></a>  (<span class="sh-4">'A'</span><span class="sh-4">,</span> <span class="sh-2">19</span>)
+<a href="#__codelineno-0-4" id="__codelineno-0-4"></a>  (<span class="sh-4">'B'</span><span class="sh-4">,</span> <span class="sh-2">18</span>)
+<a href="#__codelineno-0-5" id="__codelineno-0-5"></a>  (<span class="sh-4">'C'</span><span class="sh-4">,</span> <span class="sh-2">21</span>)
+<a href="#__codelineno-0-6" id="__codelineno-0-6"></a>  (<span class="sh-4">'D'</span><span class="sh-4">,</span> <span class="sh-2">19</span>)
+<a href="#__codelineno-0-7" id="__codelineno-0-7"></a>  (<span class="sh-4">'E'</span><span class="sh-4">,</span> <span class="sh-2">23</span>)
+<a href="#__codelineno-0-8" id="__codelineno-0-8"></a>
+<a href="#__codelineno-0-9" id="__codelineno-0-9"></a><span class="sh-1"># Допустим, список сортируется по возрасту неустойчивым алгоритмом.</span>
+<a href="#__codelineno-0-10" id="__codelineno-0-10"></a><span class="sh-1"># В результате ('D', 19) и ('A', 19) меняют свой взаимный порядок,</span>
+<a href="#__codelineno-0-11" id="__codelineno-0-11"></a><span class="sh-1"># и прежний порядок по имени теряется</span>
+<a href="#__codelineno-0-12" id="__codelineno-0-12"></a>  (<span class="sh-4">'B'</span><span class="sh-4">,</span> <span class="sh-2">18</span>)
+<a href="#__codelineno-0-13" id="__codelineno-0-13"></a>  (<span class="sh-4">'D'</span><span class="sh-4">,</span> <span class="sh-2">19</span>)
+<a href="#__codelineno-0-14" id="__codelineno-0-14"></a>  (<span class="sh-4">'A'</span><span class="sh-4">,</span> <span class="sh-2">19</span>)
+<a href="#__codelineno-0-15" id="__codelineno-0-15"></a>  (<span class="sh-4">'C'</span><span class="sh-4">,</span> <span class="sh-2">21</span>)
+<a href="#__codelineno-0-16" id="__codelineno-0-16"></a>  (<span class="sh-4">'E'</span><span class="sh-4">,</span> <span class="sh-2">23</span>)</code></pre></div>
 <p><strong>Адаптивность</strong>. <u>Адаптивная сортировка</u> использует уже имеющийся порядок входных данных, сокращая число вычислений и время работы. Временная сложность адаптивных алгоритмов в лучшем случае обычно ниже, чем в среднем.</p>
 <p><strong>Использование сравнений</strong>. <u>Сортировка сравнениями</u> определяет взаимный порядок элементов с помощью операторов сравнения (<span class="arithmatex">\(&lt;\)</span>, <span class="arithmatex">\(=\)</span>, <span class="arithmatex">\(&gt;\)</span>) и на этой основе упорядочивает весь массив. Нижняя граница её временной сложности в худшем случае равна <span class="arithmatex">\(\Omega(n \log n)\)</span>. <u>Сортировка без сравнений</u> обходится без этих операторов и может работать за <span class="arithmatex">\(O(n)\)</span>, но имеет более узкую область применения.</p>
 <h2 id="1112">11.1.2   Идеальный алгоритм сортировки<a class="headerlink" href="#1112" title="Permanent link">¶</a></h2>

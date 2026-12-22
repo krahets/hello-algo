@@ -26,6 +26,7 @@
 <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
 <link href="../../stylesheets/extra.css" rel="stylesheet"/>
 <link href="../../stylesheets/animation_player.css" rel="stylesheet"/>
+<link href="../../stylesheets/shiki.3995c2144aa1.css" rel="stylesheet"/>
 <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
 <script data-ha-shared-palette="1">
 /* Share only the palette across language roots; other preferences stay scoped. */
@@ -1915,23 +1916,22 @@
 <p><strong>제자리 정렬 여부</strong>: 이름 그대로 <u>제자리 정렬</u>은 원래 배열에서 직접 정렬한다. 추가 보조 배열이 필요 없어 메모리를 절약한다. 일반적으로 제자리 정렬은 데이터를 옮기는 연산도 적어 더 빠르게 실행된다.</p>
 <p><strong>안정성</strong>: <u>안정 정렬</u>은 정렬 후에도 배열에서 값이 같은 원소들의 상대적 순서를 유지한다.</p>
 <p>여러 기준으로 차례로 정렬하려면 안정 정렬이 필요하다. 학생 정보 표의 첫째 열이 이름이고 둘째 열이 나이라고 하자. 이때 <u>불안정 정렬</u>을 사용하면 입력 데이터의 기존 순서가 깨질 수 있다.</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1"># 입력 데이터는 이름순으로 정렬되어 있다</span>
-<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="c1"># (name, age)</span>
-<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="w">  </span><span class="o">(</span><span class="s1">'A'</span>,<span class="w"> </span><span class="m">19</span><span class="o">)</span>
-<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="w">  </span><span class="o">(</span><span class="s1">'B'</span>,<span class="w"> </span><span class="m">18</span><span class="o">)</span>
-<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="w">  </span><span class="o">(</span><span class="s1">'C'</span>,<span class="w"> </span><span class="m">21</span><span class="o">)</span>
-<a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="w">  </span><span class="o">(</span><span class="s1">'D'</span>,<span class="w"> </span><span class="m">19</span><span class="o">)</span>
-<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="w">  </span><span class="o">(</span><span class="s1">'E'</span>,<span class="w"> </span><span class="m">23</span><span class="o">)</span>
-<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>
-<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="c1"># 불안정 정렬 알고리즘으로 목록을 나이순으로 정렬하면</span>
-<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="c1"># 결과에서 ('D', 19)와 ('A', 19)의 상대적 위치가 달라져</span>
-<a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="c1"># 입력 데이터에 있던 이름순 정렬이 깨진다</span>
-<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="w">  </span><span class="o">(</span><span class="s1">'B'</span>,<span class="w"> </span><span class="m">18</span><span class="o">)</span>
-<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="w">  </span><span class="o">(</span><span class="s1">'D'</span>,<span class="w"> </span><span class="m">19</span><span class="o">)</span>
-<a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="w">  </span><span class="o">(</span><span class="s1">'A'</span>,<span class="w"> </span><span class="m">19</span><span class="o">)</span>
-<a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="w">  </span><span class="o">(</span><span class="s1">'C'</span>,<span class="w"> </span><span class="m">21</span><span class="o">)</span>
-<a href="#__codelineno-0-16" id="__codelineno-0-16" name="__codelineno-0-16"></a><span class="w">  </span><span class="o">(</span><span class="s1">'E'</span>,<span class="w"> </span><span class="m">23</span><span class="o">)</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-shell"><a href="#__codelineno-0-1" id="__codelineno-0-1"></a><span class="sh-1"># 입력 데이터는 이름순으로 정렬되어 있다</span>
+<a href="#__codelineno-0-2" id="__codelineno-0-2"></a><span class="sh-1"># (name, age)</span>
+<a href="#__codelineno-0-3" id="__codelineno-0-3"></a>  (<span class="sh-4">'A'</span><span class="sh-4">,</span> <span class="sh-2">19</span>)
+<a href="#__codelineno-0-4" id="__codelineno-0-4"></a>  (<span class="sh-4">'B'</span><span class="sh-4">,</span> <span class="sh-2">18</span>)
+<a href="#__codelineno-0-5" id="__codelineno-0-5"></a>  (<span class="sh-4">'C'</span><span class="sh-4">,</span> <span class="sh-2">21</span>)
+<a href="#__codelineno-0-6" id="__codelineno-0-6"></a>  (<span class="sh-4">'D'</span><span class="sh-4">,</span> <span class="sh-2">19</span>)
+<a href="#__codelineno-0-7" id="__codelineno-0-7"></a>  (<span class="sh-4">'E'</span><span class="sh-4">,</span> <span class="sh-2">23</span>)
+<a href="#__codelineno-0-8" id="__codelineno-0-8"></a>
+<a href="#__codelineno-0-9" id="__codelineno-0-9"></a><span class="sh-1"># 불안정 정렬 알고리즘으로 목록을 나이순으로 정렬하면</span>
+<a href="#__codelineno-0-10" id="__codelineno-0-10"></a><span class="sh-1"># 결과에서 ('D', 19)와 ('A', 19)의 상대적 위치가 달라져</span>
+<a href="#__codelineno-0-11" id="__codelineno-0-11"></a><span class="sh-1"># 입력 데이터에 있던 이름순 정렬이 깨진다</span>
+<a href="#__codelineno-0-12" id="__codelineno-0-12"></a>  (<span class="sh-4">'B'</span><span class="sh-4">,</span> <span class="sh-2">18</span>)
+<a href="#__codelineno-0-13" id="__codelineno-0-13"></a>  (<span class="sh-4">'D'</span><span class="sh-4">,</span> <span class="sh-2">19</span>)
+<a href="#__codelineno-0-14" id="__codelineno-0-14"></a>  (<span class="sh-4">'A'</span><span class="sh-4">,</span> <span class="sh-2">19</span>)
+<a href="#__codelineno-0-15" id="__codelineno-0-15"></a>  (<span class="sh-4">'C'</span><span class="sh-4">,</span> <span class="sh-2">21</span>)
+<a href="#__codelineno-0-16" id="__codelineno-0-16"></a>  (<span class="sh-4">'E'</span><span class="sh-4">,</span> <span class="sh-2">23</span>)</code></pre></div>
 <p><strong>적응성</strong>: <u>적응형 정렬</u>은 입력 데이터에 이미 있는 순서 정보를 활용해 연산량을 줄이고 시간 효율을 높인다. 적응형 정렬 알고리즘의 최선 시간 복잡도는 대개 평균 시간 복잡도보다 낮다.</p>
 <p><strong>비교 기반 여부</strong>: <u>비교 기반 정렬</u>은 비교 연산자(<span class="arithmatex">\(&lt;\)</span>, <span class="arithmatex">\(=\)</span>, <span class="arithmatex">\(&gt;\)</span>)로 원소의 상대적 순서를 판단해 배열 전체를 정렬한다. 최악 시간 복잡도의 하한은 <span class="arithmatex">\(\Omega(n \log n)\)</span>이다. <u>비교를 사용하지 않는 정렬</u>은 비교 연산자를 쓰지 않아 시간 복잡도가 <span class="arithmatex">\(O(n)\)</span>에 이를 수 있지만 적용 범위가 비교적 좁다.</p>
 <h2 id="1112">11.1.2   이상적인 정렬 알고리즘<a class="headerlink" href="#1112" title="고유 링크">¶</a></h2>

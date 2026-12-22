@@ -1,0 +1,15 @@
+.md-typeset .highlight pre > code { font-weight: 400; font-style: normal; tab-size: 4; }
+.md-typeset .highlight pre > code { color: #1F2328; }
+.md-typeset .highlight pre > code .sh-1 { color: #59636E; }
+.md-typeset .highlight pre > code .sh-2 { color: #0550AE; }
+.md-typeset .highlight pre > code .sh-3 { color: #CF222E; }
+.md-typeset .highlight pre > code .sh-4 { color: #953800; }
+.md-typeset .highlight pre > code .sh-5 { color: #6639BA; }
+.md-typeset .highlight pre > code .sh-6 { color: #0A3069; }
+[data-md-color-scheme="slate"] .md-typeset .highlight pre > code { color: #F0F6FC; }
+[data-md-color-scheme="slate"] .md-typeset .highlight pre > code .sh-1 { color: #9198A1; }
+[data-md-color-scheme="slate"] .md-typeset .highlight pre > code .sh-2 { color: #79C0FF; }
+[data-md-color-scheme="slate"] .md-typeset .highlight pre > code .sh-3 { color: #FF7B72; }
+[data-md-color-scheme="slate"] .md-typeset .highlight pre > code .sh-4 { color: #FFA657; }
+[data-md-color-scheme="slate"] .md-typeset .highlight pre > code .sh-5 { color: #D2A8FF; }
+[data-md-color-scheme="slate"] .md-typeset .highlight pre > code .sh-6 { color: #A5D6FF; }

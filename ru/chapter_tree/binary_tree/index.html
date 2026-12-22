@@ -26,6 +26,7 @@
 <style>:root{--md-text-font:"PT Sans";--md-code-font:"JetBrains Mono"}</style>
 <link href="../../stylesheets/extra.css" rel="stylesheet"/>
 <link href="../../stylesheets/animation_player.css" rel="stylesheet"/>
+<link href="../../stylesheets/shiki.3995c2144aa1.css" rel="stylesheet"/>
 <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
 <script data-ha-shared-palette="1">
 /* Share only the palette across language roots; other preferences stay scoped. */
@@ -2076,175 +2077,162 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:13"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"/><input id="__tabbed_1_2" name="__tabbed_1" type="radio"/><input id="__tabbed_1_3" name="__tabbed_1" type="radio"/><input id="__tabbed_1_4" name="__tabbed_1" type="radio"/><input id="__tabbed_1_5" name="__tabbed_1" type="radio"/><input id="__tabbed_1_6" name="__tabbed_1" type="radio"/><input id="__tabbed_1_7" name="__tabbed_1" type="radio"/><input id="__tabbed_1_8" name="__tabbed_1" type="radio"/><input id="__tabbed_1_9" name="__tabbed_1" type="radio"/><input id="__tabbed_1_10" name="__tabbed_1" type="radio"/><input id="__tabbed_1_11" name="__tabbed_1" type="radio"/><input id="__tabbed_1_12" name="__tabbed_1" type="radio"/><input id="__tabbed_1_13" name="__tabbed_1" type="radio"/><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">C++</label><label for="__tabbed_1_3">Java</label><label for="__tabbed_1_4">C#</label><label for="__tabbed_1_5">Go</label><label for="__tabbed_1_6">Swift</label><label for="__tabbed_1_7">JS</label><label for="__tabbed_1_8">TS</label><label for="__tabbed_1_9">Dart</label><label for="__tabbed_1_10">Rust</label><label for="__tabbed_1_11">C</label><label for="__tabbed_1_12">Kotlin</label><label for="__tabbed_1_13">Ruby</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">TreeNode</span><span class="p">:</span>
-<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="w">    </span><span class="sd">"""Класс узла двоичного дерева"""</span>
-<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
-<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">val</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">val</span>                <span class="c1"># Значение узла</span>
-<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="p">:</span> <span class="n">TreeNode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># Ссылка на левого потомка</span>
-<a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">right</span><span class="p">:</span> <span class="n">TreeNode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># Ссылка на правого потомка</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-python"><a href="#__codelineno-0-1" id="__codelineno-0-1"></a><span class="sh-3">class</span> <span class="sh-4">TreeNode</span>:
+<a href="#__codelineno-0-2" id="__codelineno-0-2"></a>    <span class="sh-6">"""Класс узла двоичного дерева"""</span>
+<a href="#__codelineno-0-3" id="__codelineno-0-3"></a>    <span class="sh-3">def</span> <span class="sh-5">__init__</span>(self, val: <span class="sh-2">int</span>):
+<a href="#__codelineno-0-4" id="__codelineno-0-4"></a>        <span class="sh-2">self</span>.val: <span class="sh-2">int</span> <span class="sh-3">=</span> val                <span class="sh-1"># Значение узла</span>
+<a href="#__codelineno-0-5" id="__codelineno-0-5"></a>        <span class="sh-2">self</span>.left: TreeNode <span class="sh-3">|</span> <span class="sh-2">None</span> <span class="sh-3">=</span> <span class="sh-2">None</span>  <span class="sh-1"># Ссылка на левого потомка</span>
+<a href="#__codelineno-0-6" id="__codelineno-0-6"></a>        <span class="sh-2">self</span>.right: TreeNode <span class="sh-3">|</span> <span class="sh-2">None</span> <span class="sh-3">=</span> <span class="sh-2">None</span> <span class="sh-1"># Ссылка на правого потомка</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="cm">/* Структура узла двоичного дерева */</span>
-<a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="k">struct</span><span class="w"> </span><span class="nc">TreeNode</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">val</span><span class="p">;</span><span class="w">          </span><span class="c1">// Значение узла</span>
-<a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="w">    </span><span class="n">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="n">left</span><span class="p">;</span><span class="w">   </span><span class="c1">// Указатель на левого потомка</span>
-<a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="w">    </span><span class="n">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="n">right</span><span class="p">;</span><span class="w">  </span><span class="c1">// Указатель на правого потомка</span>
-<a href="#__codelineno-1-6" id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="w">    </span><span class="n">TreeNode</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">val</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">left</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">),</span><span class="w"> </span><span class="n">right</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
-<a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="p">};</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-cpp"><a href="#__codelineno-1-1" id="__codelineno-1-1"></a><span class="sh-1">/* Структура узла двоичного дерева */</span>
+<a href="#__codelineno-1-2" id="__codelineno-1-2"></a><span class="sh-3">struct</span> <span class="sh-4">TreeNode</span> {
+<a href="#__codelineno-1-3" id="__codelineno-1-3"></a>    <span class="sh-3">int</span> val;<span class="sh-1">          // Значение узла</span>
+<a href="#__codelineno-1-4" id="__codelineno-1-4"></a>    <span class="sh-4">TreeNode</span> <span class="sh-3">*</span>left;<span class="sh-1">   // Указатель на левого потомка</span>
+<a href="#__codelineno-1-5" id="__codelineno-1-5"></a>    <span class="sh-4">TreeNode</span> <span class="sh-3">*</span>right;<span class="sh-1">  // Указатель на правого потомка</span>
+<a href="#__codelineno-1-6" id="__codelineno-1-6"></a>    <span class="sh-5">TreeNode</span>(<span class="sh-3">int</span> <span class="sh-4">x</span>) : <span class="sh-5">val</span>(x), <span class="sh-5">left</span>(<span class="sh-2">nullptr</span>), <span class="sh-5">right</span>(<span class="sh-2">nullptr</span>) {}
+<a href="#__codelineno-1-7" id="__codelineno-1-7"></a>};</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="cm">/* Класс узла двоичного дерева */</span>
-<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="kd">class</span> <span class="nc">TreeNode</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">val</span><span class="p">;</span><span class="w">         </span><span class="c1">// Значение узла</span>
-<a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="w">    </span><span class="n">TreeNode</span><span class="w"> </span><span class="n">left</span><span class="p">;</span><span class="w">   </span><span class="c1">// Ссылка на левого потомка</span>
-<a href="#__codelineno-2-5" id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="w">    </span><span class="n">TreeNode</span><span class="w"> </span><span class="n">right</span><span class="p">;</span><span class="w">  </span><span class="c1">// Ссылка на правого потомка</span>
-<a href="#__codelineno-2-6" id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="w">    </span><span class="n">TreeNode</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<a href="#__codelineno-2-7" id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-java"><a href="#__codelineno-2-1" id="__codelineno-2-1"></a><span class="sh-1">/* Класс узла двоичного дерева */</span>
+<a href="#__codelineno-2-2" id="__codelineno-2-2"></a><span class="sh-3">class</span> <span class="sh-4">TreeNode</span> {
+<a href="#__codelineno-2-3" id="__codelineno-2-3"></a>    <span class="sh-3">int</span><span class="sh-4"> </span>val;         <span class="sh-1">// Значение узла</span>
+<a href="#__codelineno-2-4" id="__codelineno-2-4"></a>    TreeNode<span class="sh-4"> </span>left;   <span class="sh-1">// Ссылка на левого потомка</span>
+<a href="#__codelineno-2-5" id="__codelineno-2-5"></a>    TreeNode<span class="sh-4"> </span>right;  <span class="sh-1">// Ссылка на правого потомка</span>
+<a href="#__codelineno-2-6" id="__codelineno-2-6"></a>    <span class="sh-5">TreeNode</span>(<span class="sh-3">int</span> <span class="sh-4">x</span>) { val <span class="sh-3">=</span> x; }
+<a href="#__codelineno-2-7" id="__codelineno-2-7"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="cm">/* Класс узла двоичного дерева */</span>
-<a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="k">class</span><span class="w"> </span><span class="nf">TreeNode</span><span class="p">(</span><span class="kt">int?</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int?</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w">    </span><span class="c1">// Значение узла</span>
-<a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">TreeNode</span><span class="o">?</span><span class="w"> </span><span class="n">left</span><span class="p">;</span><span class="w">  </span><span class="c1">// Ссылка на левого потомка</span>
-<a href="#__codelineno-3-5" id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">TreeNode</span><span class="o">?</span><span class="w"> </span><span class="n">right</span><span class="p">;</span><span class="w"> </span><span class="c1">// Ссылка на правого потомка</span>
-<a href="#__codelineno-3-6" id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-csharp"><a href="#__codelineno-3-1" id="__codelineno-3-1"></a><span class="sh-1">/* Класс узла двоичного дерева */</span>
+<a href="#__codelineno-3-2" id="__codelineno-3-2"></a><span class="sh-3">class</span> <span class="sh-4">TreeNode</span>(<span class="sh-3">int</span>? <span class="sh-4">x</span>) {
+<a href="#__codelineno-3-3" id="__codelineno-3-3"></a>    <span class="sh-3">public</span> <span class="sh-3">int</span>? <span class="sh-4">val</span> <span class="sh-3">=</span> x;    <span class="sh-1">// Значение узла</span>
+<a href="#__codelineno-3-4" id="__codelineno-3-4"></a>    <span class="sh-3">public</span> <span class="sh-4">TreeNode</span>? <span class="sh-4">left</span>;  <span class="sh-1">// Ссылка на левого потомка</span>
+<a href="#__codelineno-3-5" id="__codelineno-3-5"></a>    <span class="sh-3">public</span> <span class="sh-4">TreeNode</span>? <span class="sh-4">right</span>; <span class="sh-1">// Ссылка на правого потомка</span>
+<a href="#__codelineno-3-6" id="__codelineno-3-6"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="cm">/* Структура узла двоичного дерева */</span>
-<a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a><span class="kd">type</span><span class="w"> </span><span class="nx">TreeNode</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-4-3" id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="w">    </span><span class="nx">Val</span><span class="w">   </span><span class="kt">int</span>
-<a href="#__codelineno-4-4" id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="w">    </span><span class="nx">Left</span><span class="w">  </span><span class="o">*</span><span class="nx">TreeNode</span>
-<a href="#__codelineno-4-5" id="__codelineno-4-5" name="__codelineno-4-5"></a><span class="w">    </span><span class="nx">Right</span><span class="w"> </span><span class="o">*</span><span class="nx">TreeNode</span>
-<a href="#__codelineno-4-6" id="__codelineno-4-6" name="__codelineno-4-6"></a><span class="p">}</span>
-<a href="#__codelineno-4-7" id="__codelineno-4-7" name="__codelineno-4-7"></a><span class="cm">/* Конструктор */</span>
-<a href="#__codelineno-4-8" id="__codelineno-4-8" name="__codelineno-4-8"></a><span class="kd">func</span><span class="w"> </span><span class="nx">NewTreeNode</span><span class="p">(</span><span class="nx">v</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="nx">TreeNode</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-4-9" id="__codelineno-4-9" name="__codelineno-4-9"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">&amp;</span><span class="nx">TreeNode</span><span class="p">{</span>
-<a href="#__codelineno-4-10" id="__codelineno-4-10" name="__codelineno-4-10"></a><span class="w">        </span><span class="nx">Left</span><span class="p">:</span><span class="w">  </span><span class="kc">nil</span><span class="p">,</span><span class="w"> </span><span class="c1">// Указатель на левого потомка</span>
-<a href="#__codelineno-4-11" id="__codelineno-4-11" name="__codelineno-4-11"></a><span class="w">        </span><span class="nx">Right</span><span class="p">:</span><span class="w"> </span><span class="kc">nil</span><span class="p">,</span><span class="w"> </span><span class="c1">// Указатель на правого потомка</span>
-<a href="#__codelineno-4-12" id="__codelineno-4-12" name="__codelineno-4-12"></a><span class="w">        </span><span class="nx">Val</span><span class="p">:</span><span class="w">   </span><span class="nx">v</span><span class="p">,</span><span class="w">   </span><span class="c1">// Значение узла</span>
-<a href="#__codelineno-4-13" id="__codelineno-4-13" name="__codelineno-4-13"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-4-14" id="__codelineno-4-14" name="__codelineno-4-14"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-go"><a href="#__codelineno-4-1" id="__codelineno-4-1"></a><span class="sh-1">/* Структура узла двоичного дерева */</span>
+<a href="#__codelineno-4-2" id="__codelineno-4-2"></a><span class="sh-3">type</span> <span class="sh-4">TreeNode</span> <span class="sh-3">struct</span> {
+<a href="#__codelineno-4-3" id="__codelineno-4-3"></a>    Val   <span class="sh-3">int</span>
+<a href="#__codelineno-4-4" id="__codelineno-4-4"></a>    Left  <span class="sh-3">*</span><span class="sh-4">TreeNode</span>
+<a href="#__codelineno-4-5" id="__codelineno-4-5"></a>    Right <span class="sh-3">*</span><span class="sh-4">TreeNode</span>
+<a href="#__codelineno-4-6" id="__codelineno-4-6"></a>}
+<a href="#__codelineno-4-7" id="__codelineno-4-7"></a><span class="sh-1">/* Конструктор */</span>
+<a href="#__codelineno-4-8" id="__codelineno-4-8"></a><span class="sh-3">func</span> <span class="sh-5">NewTreeNode</span>(<span class="sh-4">v</span> <span class="sh-3">int</span>) <span class="sh-3">*</span><span class="sh-4">TreeNode</span> {
+<a href="#__codelineno-4-9" id="__codelineno-4-9"></a>    <span class="sh-3">return</span> <span class="sh-3">&amp;</span><span class="sh-4">TreeNode</span>{
+<a href="#__codelineno-4-10" id="__codelineno-4-10"></a>        Left:  <span class="sh-2">nil</span>, <span class="sh-1">// Указатель на левого потомка</span>
+<a href="#__codelineno-4-11" id="__codelineno-4-11"></a>        Right: <span class="sh-2">nil</span>, <span class="sh-1">// Указатель на правого потомка</span>
+<a href="#__codelineno-4-12" id="__codelineno-4-12"></a>        Val:   v,   <span class="sh-1">// Значение узла</span>
+<a href="#__codelineno-4-13" id="__codelineno-4-13"></a>    }
+<a href="#__codelineno-4-14" id="__codelineno-4-14"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="cm">/* Класс узла двоичного дерева */</span>
-<a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="kd">class</span><span class="w"> </span><span class="nc">TreeNode</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-5-3" id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">val</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span><span class="w"> </span><span class="c1">// Значение узла</span>
-<a href="#__codelineno-5-4" id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">left</span><span class="p">:</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">?</span><span class="w"> </span><span class="c1">// Ссылка на левого потомка</span>
-<a href="#__codelineno-5-5" id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">right</span><span class="p">:</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">?</span><span class="w"> </span><span class="c1">// Ссылка на правого потомка</span>
-<a href="#__codelineno-5-6" id="__codelineno-5-6" name="__codelineno-5-6"></a>
-<a href="#__codelineno-5-7" id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="w">    </span><span class="kd">init</span><span class="p">(</span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-5-8" id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="w">        </span><span class="n">val</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">x</span>
-<a href="#__codelineno-5-9" id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-5-10" id="__codelineno-5-10" name="__codelineno-5-10"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-swift"><a href="#__codelineno-5-1" id="__codelineno-5-1"></a><span class="sh-1">/* Класс узла двоичного дерева */</span>
+<a href="#__codelineno-5-2" id="__codelineno-5-2"></a><span class="sh-3">class</span> <span class="sh-4">TreeNode</span> {
+<a href="#__codelineno-5-3" id="__codelineno-5-3"></a>    <span class="sh-3">var</span> val: <span class="sh-2">Int</span> <span class="sh-1">// Значение узла</span>
+<a href="#__codelineno-5-4" id="__codelineno-5-4"></a>    <span class="sh-3">var</span> left: TreeNode<span class="sh-3">?</span> <span class="sh-1">// Ссылка на левого потомка</span>
+<a href="#__codelineno-5-5" id="__codelineno-5-5"></a>    <span class="sh-3">var</span> right: TreeNode<span class="sh-3">?</span> <span class="sh-1">// Ссылка на правого потомка</span>
+<a href="#__codelineno-5-6" id="__codelineno-5-6"></a>
+<a href="#__codelineno-5-7" id="__codelineno-5-7"></a>    <span class="sh-3">init</span>(<span class="sh-5">x</span>: <span class="sh-2">Int</span>) {
+<a href="#__codelineno-5-8" id="__codelineno-5-8"></a>        val <span class="sh-3">=</span> x
+<a href="#__codelineno-5-9" id="__codelineno-5-9"></a>    }
+<a href="#__codelineno-5-10" id="__codelineno-5-10"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="cm">/* Класс узла двоичного дерева */</span>
-<a href="#__codelineno-6-2" id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="kd">class</span><span class="w"> </span><span class="nx">TreeNode</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-6-3" id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="w">    </span><span class="nx">val</span><span class="p">;</span><span class="w"> </span><span class="c1">// Значение узла</span>
-<a href="#__codelineno-6-4" id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="w">    </span><span class="nx">left</span><span class="p">;</span><span class="w"> </span><span class="c1">// Указатель на левого потомка</span>
-<a href="#__codelineno-6-5" id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="w">    </span><span class="nx">right</span><span class="p">;</span><span class="w"> </span><span class="c1">// Указатель на правого потомка</span>
-<a href="#__codelineno-6-6" id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="w">    </span><span class="kr">constructor</span><span class="p">(</span><span class="nx">val</span><span class="p">,</span><span class="w"> </span><span class="nx">left</span><span class="p">,</span><span class="w"> </span><span class="nx">right</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-6-7" id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">val</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">val</span><span class="p">;</span>
-<a href="#__codelineno-6-8" id="__codelineno-6-8" name="__codelineno-6-8"></a><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">left</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">left</span><span class="p">;</span>
-<a href="#__codelineno-6-9" id="__codelineno-6-9" name="__codelineno-6-9"></a><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">right</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">right</span><span class="p">;</span>
-<a href="#__codelineno-6-10" id="__codelineno-6-10" name="__codelineno-6-10"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-6-11" id="__codelineno-6-11" name="__codelineno-6-11"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-javascript"><a href="#__codelineno-6-1" id="__codelineno-6-1"></a><span class="sh-1">/* Класс узла двоичного дерева */</span>
+<a href="#__codelineno-6-2" id="__codelineno-6-2"></a><span class="sh-3">class</span> <span class="sh-4">TreeNode</span> {
+<a href="#__codelineno-6-3" id="__codelineno-6-3"></a>    <span class="sh-4">val</span>; <span class="sh-1">// Значение узла</span>
+<a href="#__codelineno-6-4" id="__codelineno-6-4"></a>    <span class="sh-4">left</span>; <span class="sh-1">// Указатель на левого потомка</span>
+<a href="#__codelineno-6-5" id="__codelineno-6-5"></a>    <span class="sh-4">right</span>; <span class="sh-1">// Указатель на правого потомка</span>
+<a href="#__codelineno-6-6" id="__codelineno-6-6"></a>    <span class="sh-3">constructor</span>(<span class="sh-4">val</span>, <span class="sh-4">left</span>, <span class="sh-4">right</span>) {
+<a href="#__codelineno-6-7" id="__codelineno-6-7"></a>        <span class="sh-2">this</span>.val <span class="sh-3">=</span> val <span class="sh-3">===</span> <span class="sh-2">undefined</span> <span class="sh-3">?</span> <span class="sh-2">0</span> <span class="sh-3">:</span> val;
+<a href="#__codelineno-6-8" id="__codelineno-6-8"></a>        <span class="sh-2">this</span>.left <span class="sh-3">=</span> left <span class="sh-3">===</span> <span class="sh-2">undefined</span> <span class="sh-3">?</span> <span class="sh-2">null</span> <span class="sh-3">:</span> left;
+<a href="#__codelineno-6-9" id="__codelineno-6-9"></a>        <span class="sh-2">this</span>.right <span class="sh-3">=</span> right <span class="sh-3">===</span> <span class="sh-2">undefined</span> <span class="sh-3">?</span> <span class="sh-2">null</span> <span class="sh-3">:</span> right;
+<a href="#__codelineno-6-10" id="__codelineno-6-10"></a>    }
+<a href="#__codelineno-6-11" id="__codelineno-6-11"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="cm">/* Класс узла двоичного дерева */</span>
-<a href="#__codelineno-7-2" id="__codelineno-7-2" name="__codelineno-7-2"></a><span class="kd">class</span><span class="w"> </span><span class="nx">TreeNode</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-7-3" id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="w">    </span><span class="nx">val</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
-<a href="#__codelineno-7-4" id="__codelineno-7-4" name="__codelineno-7-4"></a><span class="w">    </span><span class="nx">left</span><span class="o">:</span><span class="w"> </span><span class="kt">TreeNode</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
-<a href="#__codelineno-7-5" id="__codelineno-7-5" name="__codelineno-7-5"></a><span class="w">    </span><span class="nx">right</span><span class="o">:</span><span class="w"> </span><span class="kt">TreeNode</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
-<a href="#__codelineno-7-6" id="__codelineno-7-6" name="__codelineno-7-6"></a>
-<a href="#__codelineno-7-7" id="__codelineno-7-7" name="__codelineno-7-7"></a><span class="w">    </span><span class="kr">constructor</span><span class="p">(</span><span class="nx">val?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="nx">left?</span><span class="o">:</span><span class="w"> </span><span class="kt">TreeNode</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nx">right?</span><span class="o">:</span><span class="w"> </span><span class="kt">TreeNode</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-7-8" id="__codelineno-7-8" name="__codelineno-7-8"></a><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">val</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">val</span><span class="p">;</span><span class="w"> </span><span class="c1">// Значение узла</span>
-<a href="#__codelineno-7-9" id="__codelineno-7-9" name="__codelineno-7-9"></a><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">left</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">null</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">left</span><span class="p">;</span><span class="w"> </span><span class="c1">// Ссылка на левого потомка</span>
-<a href="#__codelineno-7-10" id="__codelineno-7-10" name="__codelineno-7-10"></a><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">right</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">null</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">right</span><span class="p">;</span><span class="w"> </span><span class="c1">// Ссылка на правого потомка</span>
-<a href="#__codelineno-7-11" id="__codelineno-7-11" name="__codelineno-7-11"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-7-12" id="__codelineno-7-12" name="__codelineno-7-12"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-typescript"><a href="#__codelineno-7-1" id="__codelineno-7-1"></a><span class="sh-1">/* Класс узла двоичного дерева */</span>
+<a href="#__codelineno-7-2" id="__codelineno-7-2"></a><span class="sh-3">class</span> <span class="sh-4">TreeNode</span> {
+<a href="#__codelineno-7-3" id="__codelineno-7-3"></a>    <span class="sh-4">val</span><span class="sh-3">:</span> <span class="sh-2">number</span>;
+<a href="#__codelineno-7-4" id="__codelineno-7-4"></a>    <span class="sh-4">left</span><span class="sh-3">:</span> <span class="sh-4">TreeNode</span> <span class="sh-3">|</span> <span class="sh-2">null</span>;
+<a href="#__codelineno-7-5" id="__codelineno-7-5"></a>    <span class="sh-4">right</span><span class="sh-3">:</span> <span class="sh-4">TreeNode</span> <span class="sh-3">|</span> <span class="sh-2">null</span>;
+<a href="#__codelineno-7-6" id="__codelineno-7-6"></a>
+<a href="#__codelineno-7-7" id="__codelineno-7-7"></a>    <span class="sh-3">constructor</span>(<span class="sh-4">val</span><span class="sh-3">?:</span> <span class="sh-2">number</span>, <span class="sh-4">left</span><span class="sh-3">?:</span> <span class="sh-4">TreeNode</span> <span class="sh-3">|</span> <span class="sh-2">null</span>, <span class="sh-4">right</span><span class="sh-3">?:</span> <span class="sh-4">TreeNode</span> <span class="sh-3">|</span> <span class="sh-2">null</span>) {
+<a href="#__codelineno-7-8" id="__codelineno-7-8"></a>        <span class="sh-2">this</span>.val <span class="sh-3">=</span> val <span class="sh-3">===</span> <span class="sh-2">undefined</span> <span class="sh-3">?</span> <span class="sh-2">0</span> <span class="sh-3">:</span> val; <span class="sh-1">// Значение узла</span>
+<a href="#__codelineno-7-9" id="__codelineno-7-9"></a>        <span class="sh-2">this</span>.left <span class="sh-3">=</span> left <span class="sh-3">===</span> <span class="sh-2">undefined</span> <span class="sh-3">?</span> <span class="sh-2">null</span> <span class="sh-3">:</span> left; <span class="sh-1">// Ссылка на левого потомка</span>
+<a href="#__codelineno-7-10" id="__codelineno-7-10"></a>        <span class="sh-2">this</span>.right <span class="sh-3">=</span> right <span class="sh-3">===</span> <span class="sh-2">undefined</span> <span class="sh-3">?</span> <span class="sh-2">null</span> <span class="sh-3">:</span> right; <span class="sh-1">// Ссылка на правого потомка</span>
+<a href="#__codelineno-7-11" id="__codelineno-7-11"></a>    }
+<a href="#__codelineno-7-12" id="__codelineno-7-12"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="cm">/* Класс узла двоичного дерева */</span>
-<a href="#__codelineno-8-2" id="__codelineno-8-2" name="__codelineno-8-2"></a><span class="kd">class</span><span class="w"> </span><span class="nc">TreeNode</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-8-3" id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">val</span><span class="p">;</span><span class="w">         </span><span class="c1">// Значение узла</span>
-<a href="#__codelineno-8-4" id="__codelineno-8-4" name="__codelineno-8-4"></a><span class="w">  </span><span class="n">TreeNode</span><span class="o">?</span><span class="w"> </span><span class="n">left</span><span class="p">;</span><span class="w">  </span><span class="c1">// Ссылка на левого потомка</span>
-<a href="#__codelineno-8-5" id="__codelineno-8-5" name="__codelineno-8-5"></a><span class="w">  </span><span class="n">TreeNode</span><span class="o">?</span><span class="w"> </span><span class="n">right</span><span class="p">;</span><span class="w"> </span><span class="c1">// Ссылка на правого потомка</span>
-<a href="#__codelineno-8-6" id="__codelineno-8-6" name="__codelineno-8-6"></a><span class="w">  </span><span class="n">TreeNode</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="k">this</span><span class="p">.</span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">right</span><span class="p">]);</span>
-<a href="#__codelineno-8-7" id="__codelineno-8-7" name="__codelineno-8-7"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-dart"><a href="#__codelineno-8-1" id="__codelineno-8-1"></a><span class="sh-1">/* Класс узла двоичного дерева */</span>
+<a href="#__codelineno-8-2" id="__codelineno-8-2"></a><span class="sh-3">class</span> <span class="sh-2">TreeNode</span> {
+<a href="#__codelineno-8-3" id="__codelineno-8-3"></a>  <span class="sh-2">int</span> val;         <span class="sh-1">// Значение узла</span>
+<a href="#__codelineno-8-4" id="__codelineno-8-4"></a>  <span class="sh-2">TreeNode</span><span class="sh-3">?</span> left;  <span class="sh-1">// Ссылка на левого потомка</span>
+<a href="#__codelineno-8-5" id="__codelineno-8-5"></a>  <span class="sh-2">TreeNode</span><span class="sh-3">?</span> right; <span class="sh-1">// Ссылка на правого потомка</span>
+<a href="#__codelineno-8-6" id="__codelineno-8-6"></a>  <span class="sh-2">TreeNode</span>(<span class="sh-2">this</span>.val, [<span class="sh-2">this</span>.left, <span class="sh-2">this</span>.right]);
+<a href="#__codelineno-8-7" id="__codelineno-8-7"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">rc</span><span class="p">::</span><span class="n">Rc</span><span class="p">;</span>
-<a href="#__codelineno-9-2" id="__codelineno-9-2" name="__codelineno-9-2"></a><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">cell</span><span class="p">::</span><span class="n">RefCell</span><span class="p">;</span>
-<a href="#__codelineno-9-3" id="__codelineno-9-3" name="__codelineno-9-3"></a>
-<a href="#__codelineno-9-4" id="__codelineno-9-4" name="__codelineno-9-4"></a><span class="cm">/* Структура узла двоичного дерева */</span>
-<a href="#__codelineno-9-5" id="__codelineno-9-5" name="__codelineno-9-5"></a><span class="k">struct</span><span class="w"> </span><span class="nc">TreeNode</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-9-6" id="__codelineno-9-6" name="__codelineno-9-6"></a><span class="w">    </span><span class="n">val</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">,</span><span class="w">                               </span><span class="c1">// Значение узла</span>
-<a href="#__codelineno-9-7" id="__codelineno-9-7" name="__codelineno-9-7"></a><span class="w">    </span><span class="n">left</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">Rc</span><span class="o">&lt;</span><span class="n">RefCell</span><span class="o">&lt;</span><span class="n">TreeNode</span><span class="o">&gt;&gt;&gt;</span><span class="p">,</span><span class="w">    </span><span class="c1">// Ссылка на левого потомка</span>
-<a href="#__codelineno-9-8" id="__codelineno-9-8" name="__codelineno-9-8"></a><span class="w">    </span><span class="n">right</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">Rc</span><span class="o">&lt;</span><span class="n">RefCell</span><span class="o">&lt;</span><span class="n">TreeNode</span><span class="o">&gt;&gt;&gt;</span><span class="p">,</span><span class="w">   </span><span class="c1">// Ссылка на правого потомка</span>
-<a href="#__codelineno-9-9" id="__codelineno-9-9" name="__codelineno-9-9"></a><span class="p">}</span>
-<a href="#__codelineno-9-10" id="__codelineno-9-10" name="__codelineno-9-10"></a>
-<a href="#__codelineno-9-11" id="__codelineno-9-11" name="__codelineno-9-11"></a><span class="k">impl</span><span class="w"> </span><span class="n">TreeNode</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-9-12" id="__codelineno-9-12" name="__codelineno-9-12"></a><span class="w">    </span><span class="cm">/* Конструктор */</span>
-<a href="#__codelineno-9-13" id="__codelineno-9-13" name="__codelineno-9-13"></a><span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">new</span><span class="p">(</span><span class="n">val</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Rc</span><span class="o">&lt;</span><span class="n">RefCell</span><span class="o">&lt;</span><span class="bp">Self</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-9-14" id="__codelineno-9-14" name="__codelineno-9-14"></a><span class="w">        </span><span class="n">Rc</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">RefCell</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="bp">Self</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-9-15" id="__codelineno-9-15" name="__codelineno-9-15"></a><span class="w">            </span><span class="n">val</span><span class="p">,</span>
-<a href="#__codelineno-9-16" id="__codelineno-9-16" name="__codelineno-9-16"></a><span class="w">            </span><span class="n">left</span><span class="p">:</span><span class="w"> </span><span class="nb">None</span><span class="p">,</span>
-<a href="#__codelineno-9-17" id="__codelineno-9-17" name="__codelineno-9-17"></a><span class="w">            </span><span class="n">right</span><span class="p">:</span><span class="w"> </span><span class="nb">None</span>
-<a href="#__codelineno-9-18" id="__codelineno-9-18" name="__codelineno-9-18"></a><span class="w">        </span><span class="p">}))</span>
-<a href="#__codelineno-9-19" id="__codelineno-9-19" name="__codelineno-9-19"></a><span class="w">    </span><span class="p">}</span>
-<a href="#__codelineno-9-20" id="__codelineno-9-20" name="__codelineno-9-20"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-rust"><a href="#__codelineno-9-1" id="__codelineno-9-1"></a><span class="sh-3">use</span> <span class="sh-4">std</span><span class="sh-3">::</span><span class="sh-4">rc</span><span class="sh-3">::</span><span class="sh-4">Rc</span>;
+<a href="#__codelineno-9-2" id="__codelineno-9-2"></a><span class="sh-3">use</span> <span class="sh-4">std</span><span class="sh-3">::</span><span class="sh-4">cell</span><span class="sh-3">::</span><span class="sh-4">RefCell</span>;
+<a href="#__codelineno-9-3" id="__codelineno-9-3"></a>
+<a href="#__codelineno-9-4" id="__codelineno-9-4"></a><span class="sh-1">/* Структура узла двоичного дерева */</span>
+<a href="#__codelineno-9-5" id="__codelineno-9-5"></a><span class="sh-3">struct</span> <span class="sh-4">TreeNode</span> {
+<a href="#__codelineno-9-6" id="__codelineno-9-6"></a>    val<span class="sh-3">:</span> <span class="sh-3">i32</span>,                               <span class="sh-1">// Значение узла</span>
+<a href="#__codelineno-9-7" id="__codelineno-9-7"></a>    left<span class="sh-3">:</span> <span class="sh-4">Option</span>&lt;<span class="sh-4">Rc</span>&lt;<span class="sh-4">RefCell</span>&lt;<span class="sh-4">TreeNode</span>&gt;&gt;&gt;,    <span class="sh-1">// Ссылка на левого потомка</span>
+<a href="#__codelineno-9-8" id="__codelineno-9-8"></a>    right<span class="sh-3">:</span> <span class="sh-4">Option</span>&lt;<span class="sh-4">Rc</span>&lt;<span class="sh-4">RefCell</span>&lt;<span class="sh-4">TreeNode</span>&gt;&gt;&gt;,   <span class="sh-1">// Ссылка на правого потомка</span>
+<a href="#__codelineno-9-9" id="__codelineno-9-9"></a>}
+<a href="#__codelineno-9-10" id="__codelineno-9-10"></a>
+<a href="#__codelineno-9-11" id="__codelineno-9-11"></a><span class="sh-3">impl</span> <span class="sh-4">TreeNode</span> {
+<a href="#__codelineno-9-12" id="__codelineno-9-12"></a>    <span class="sh-1">/* Конструктор */</span>
+<a href="#__codelineno-9-13" id="__codelineno-9-13"></a>    <span class="sh-3">fn</span> <span class="sh-5">new</span>(val<span class="sh-3">:</span> <span class="sh-3">i32</span>) <span class="sh-3">-&gt;</span> <span class="sh-4">Rc</span>&lt;<span class="sh-4">RefCell</span>&lt;<span class="sh-2">Self</span>&gt;&gt; {
+<a href="#__codelineno-9-14" id="__codelineno-9-14"></a>        <span class="sh-4">Rc</span><span class="sh-3">::</span><span class="sh-5">new</span>(<span class="sh-4">RefCell</span><span class="sh-3">::</span><span class="sh-5">new</span>(<span class="sh-2">Self</span> {
+<a href="#__codelineno-9-15" id="__codelineno-9-15"></a>            val,
+<a href="#__codelineno-9-16" id="__codelineno-9-16"></a>            left<span class="sh-3">:</span> <span class="sh-4">None</span>,
+<a href="#__codelineno-9-17" id="__codelineno-9-17"></a>            right<span class="sh-3">:</span> <span class="sh-4">None</span>
+<a href="#__codelineno-9-18" id="__codelineno-9-18"></a>        }))
+<a href="#__codelineno-9-19" id="__codelineno-9-19"></a>    }
+<a href="#__codelineno-9-20" id="__codelineno-9-20"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="cm">/* Структура узла двоичного дерева */</span>
-<a href="#__codelineno-10-2" id="__codelineno-10-2" name="__codelineno-10-2"></a><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">TreeNode</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-10-3" id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">val</span><span class="p">;</span><span class="w">                </span><span class="c1">// Значение узла</span>
-<a href="#__codelineno-10-4" id="__codelineno-10-4" name="__codelineno-10-4"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="n">left</span><span class="p">;</span><span class="w">  </span><span class="c1">// Указатель на левого потомка</span>
-<a href="#__codelineno-10-5" id="__codelineno-10-5" name="__codelineno-10-5"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="n">right</span><span class="p">;</span><span class="w"> </span><span class="c1">// Указатель на правого потомка</span>
-<a href="#__codelineno-10-6" id="__codelineno-10-6" name="__codelineno-10-6"></a><span class="p">}</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">;</span>
-<a href="#__codelineno-10-7" id="__codelineno-10-7" name="__codelineno-10-7"></a>
-<a href="#__codelineno-10-8" id="__codelineno-10-8" name="__codelineno-10-8"></a><span class="cm">/* Конструктор */</span>
-<a href="#__codelineno-10-9" id="__codelineno-10-9" name="__codelineno-10-9"></a><span class="n">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="nf">newTreeNode</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">val</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a href="#__codelineno-10-10" id="__codelineno-10-10" name="__codelineno-10-10"></a><span class="w">    </span><span class="n">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="n">node</span><span class="p">;</span>
-<a href="#__codelineno-10-11" id="__codelineno-10-11" name="__codelineno-10-11"></a>
-<a href="#__codelineno-10-12" id="__codelineno-10-12" name="__codelineno-10-12"></a><span class="w">    </span><span class="n">node</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">malloc</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">TreeNode</span><span class="p">));</span>
-<a href="#__codelineno-10-13" id="__codelineno-10-13" name="__codelineno-10-13"></a><span class="w">    </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">val</span><span class="p">;</span>
-<a href="#__codelineno-10-14" id="__codelineno-10-14" name="__codelineno-10-14"></a><span class="w">    </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
-<a href="#__codelineno-10-15" id="__codelineno-10-15" name="__codelineno-10-15"></a><span class="w">    </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
-<a href="#__codelineno-10-16" id="__codelineno-10-16" name="__codelineno-10-16"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">node</span><span class="p">;</span>
-<a href="#__codelineno-10-17" id="__codelineno-10-17" name="__codelineno-10-17"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-c"><a href="#__codelineno-10-1" id="__codelineno-10-1"></a><span class="sh-1">/* Структура узла двоичного дерева */</span>
+<a href="#__codelineno-10-2" id="__codelineno-10-2"></a><span class="sh-3">typedef</span> <span class="sh-3">struct</span> TreeNode {
+<a href="#__codelineno-10-3" id="__codelineno-10-3"></a>    <span class="sh-3">int</span> val;<span class="sh-1">                // Значение узла</span>
+<a href="#__codelineno-10-4" id="__codelineno-10-4"></a>    <span class="sh-3">struct</span> TreeNode <span class="sh-3">*</span>left;<span class="sh-1">  // Указатель на левого потомка</span>
+<a href="#__codelineno-10-5" id="__codelineno-10-5"></a>    <span class="sh-3">struct</span> TreeNode <span class="sh-3">*</span>right;<span class="sh-1"> // Указатель на правого потомка</span>
+<a href="#__codelineno-10-6" id="__codelineno-10-6"></a>} TreeNode;
+<a href="#__codelineno-10-7" id="__codelineno-10-7"></a>
+<a href="#__codelineno-10-8" id="__codelineno-10-8"></a><span class="sh-1">/* Конструктор */</span>
+<a href="#__codelineno-10-9" id="__codelineno-10-9"></a>TreeNode <span class="sh-3">*</span><span class="sh-5">newTreeNode</span>(<span class="sh-3">int</span> <span class="sh-4">val</span>) {
+<a href="#__codelineno-10-10" id="__codelineno-10-10"></a>    TreeNode <span class="sh-3">*</span>node;
+<a href="#__codelineno-10-11" id="__codelineno-10-11"></a>
+<a href="#__codelineno-10-12" id="__codelineno-10-12"></a>    node <span class="sh-3">=</span> (TreeNode <span class="sh-3">*</span>)<span class="sh-5">malloc</span>(<span class="sh-3">sizeof</span>(TreeNode));
+<a href="#__codelineno-10-13" id="__codelineno-10-13"></a>    node-&gt;val <span class="sh-3">=</span> val;
+<a href="#__codelineno-10-14" id="__codelineno-10-14"></a>    node-&gt;left <span class="sh-3">=</span> <span class="sh-2">NULL</span>;
+<a href="#__codelineno-10-15" id="__codelineno-10-15"></a>    node-&gt;right <span class="sh-3">=</span> <span class="sh-2">NULL</span>;
+<a href="#__codelineno-10-16" id="__codelineno-10-16"></a>    <span class="sh-3">return</span> node;
+<a href="#__codelineno-10-17" id="__codelineno-10-17"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a><span class="cm">/* Класс узла двоичного дерева */</span>
-<a href="#__codelineno-11-2" id="__codelineno-11-2" name="__codelineno-11-2"></a><span class="kd">class</span><span class="w"> </span><span class="nc">TreeNode</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">_val</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// Значение узла</span>
-<a href="#__codelineno-11-3" id="__codelineno-11-3" name="__codelineno-11-3"></a><span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">left</span><span class="p">:</span><span class="w"> </span><span class="n">TreeNode?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="w">   </span><span class="c1">// Ссылка на левого потомка</span>
-<a href="#__codelineno-11-4" id="__codelineno-11-4" name="__codelineno-11-4"></a><span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">right</span><span class="p">:</span><span class="w"> </span><span class="n">TreeNode?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="w">  </span><span class="c1">// Ссылка на правого потомка</span>
-<a href="#__codelineno-11-5" id="__codelineno-11-5" name="__codelineno-11-5"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-kotlin"><a href="#__codelineno-11-1" id="__codelineno-11-1"></a><span class="sh-1">/* Класс узла двоичного дерева */</span>
+<a href="#__codelineno-11-2" id="__codelineno-11-2"></a><span class="sh-3">class</span> <span class="sh-4">TreeNode</span>(<span class="sh-3">val</span> _val: <span class="sh-4">Int</span>) {  <span class="sh-1">// Значение узла</span>
+<a href="#__codelineno-11-3" id="__codelineno-11-3"></a>    <span class="sh-3">var</span> left: <span class="sh-4">TreeNode</span>? <span class="sh-3">=</span> <span class="sh-2">null</span>   <span class="sh-1">// Ссылка на левого потомка</span>
+<a href="#__codelineno-11-4" id="__codelineno-11-4"></a>    <span class="sh-3">var</span> right: <span class="sh-4">TreeNode</span>? <span class="sh-3">=</span> <span class="sh-2">null</span>  <span class="sh-1">// Ссылка на правого потомка</span>
+<a href="#__codelineno-11-5" id="__codelineno-11-5"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="c1">### Класс узла двоичного дерева ###</span>
-<a href="#__codelineno-12-2" id="__codelineno-12-2" name="__codelineno-12-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">TreeNode</span>
-<a href="#__codelineno-12-3" id="__codelineno-12-3" name="__codelineno-12-3"></a><span class="w">  </span><span class="kp">attr_accessor</span><span class="w"> </span><span class="ss">:val</span><span class="w">    </span><span class="c1"># Значение узла</span>
-<a href="#__codelineno-12-4" id="__codelineno-12-4" name="__codelineno-12-4"></a><span class="w">  </span><span class="kp">attr_accessor</span><span class="w"> </span><span class="ss">:left</span><span class="w">   </span><span class="c1"># Ссылка на левого потомка</span>
-<a href="#__codelineno-12-5" id="__codelineno-12-5" name="__codelineno-12-5"></a><span class="w">  </span><span class="kp">attr_accessor</span><span class="w"> </span><span class="ss">:right</span><span class="w">  </span><span class="c1"># Ссылка на правого потомка</span>
-<a href="#__codelineno-12-6" id="__codelineno-12-6" name="__codelineno-12-6"></a>
-<a href="#__codelineno-12-7" id="__codelineno-12-7" name="__codelineno-12-7"></a><span class="w">  </span><span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
-<a href="#__codelineno-12-8" id="__codelineno-12-8" name="__codelineno-12-8"></a><span class="w">    </span><span class="vi">@val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">val</span>
-<a href="#__codelineno-12-9" id="__codelineno-12-9" name="__codelineno-12-9"></a><span class="w">  </span><span class="k">end</span>
-<a href="#__codelineno-12-10" id="__codelineno-12-10" name="__codelineno-12-10"></a><span class="k">end</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-ruby"><a href="#__codelineno-12-1" id="__codelineno-12-1"></a><span class="sh-1">### Класс узла двоичного дерева ###</span>
+<a href="#__codelineno-12-2" id="__codelineno-12-2"></a><span class="sh-3">class</span> <span class="sh-4">TreeNode</span>
+<a href="#__codelineno-12-3" id="__codelineno-12-3"></a>  <span class="sh-3">attr_accessor</span> <span class="sh-2">:val</span>    <span class="sh-1"># Значение узла</span>
+<a href="#__codelineno-12-4" id="__codelineno-12-4"></a>  <span class="sh-3">attr_accessor</span> <span class="sh-2">:left</span>   <span class="sh-1"># Ссылка на левого потомка</span>
+<a href="#__codelineno-12-5" id="__codelineno-12-5"></a>  <span class="sh-3">attr_accessor</span> <span class="sh-2">:right</span>  <span class="sh-1"># Ссылка на правого потомка</span>
+<a href="#__codelineno-12-6" id="__codelineno-12-6"></a>
+<a href="#__codelineno-12-7" id="__codelineno-12-7"></a>  <span class="sh-3">def</span> <span class="sh-5">initialize</span>(val)
+<a href="#__codelineno-12-8" id="__codelineno-12-8"></a>    @val <span class="sh-3">=</span> val
+<a href="#__codelineno-12-9" id="__codelineno-12-9"></a>  <span class="sh-3">end</span>
+<a href="#__codelineno-12-10" id="__codelineno-12-10"></a><span class="sh-3">end</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -2276,199 +2264,186 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:13"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"/><input id="__tabbed_2_2" name="__tabbed_2" type="radio"/><input id="__tabbed_2_3" name="__tabbed_2" type="radio"/><input id="__tabbed_2_4" name="__tabbed_2" type="radio"/><input id="__tabbed_2_5" name="__tabbed_2" type="radio"/><input id="__tabbed_2_6" name="__tabbed_2" type="radio"/><input id="__tabbed_2_7" name="__tabbed_2" type="radio"/><input id="__tabbed_2_8" name="__tabbed_2" type="radio"/><input id="__tabbed_2_9" name="__tabbed_2" type="radio"/><input id="__tabbed_2_10" name="__tabbed_2" type="radio"/><input id="__tabbed_2_11" name="__tabbed_2" type="radio"/><input id="__tabbed_2_12" name="__tabbed_2" type="radio"/><input id="__tabbed_2_13" name="__tabbed_2" type="radio"/><div class="tabbed-labels"><label for="__tabbed_2_1">Python</label><label for="__tabbed_2_2">C++</label><label for="__tabbed_2_3">Java</label><label for="__tabbed_2_4">C#</label><label for="__tabbed_2_5">Go</label><label for="__tabbed_2_6">Swift</label><label for="__tabbed_2_7">JS</label><label for="__tabbed_2_8">TS</label><label for="__tabbed_2_9">Dart</label><label for="__tabbed_2_10">Rust</label><label for="__tabbed_2_11">C</label><label for="__tabbed_2_12">Kotlin</label><label for="__tabbed_2_13">Ruby</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.py</span><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="c1"># Инициализация двоичного дерева</span>
-<a href="#__codelineno-13-2" id="__codelineno-13-2" name="__codelineno-13-2"></a><span class="c1"># Инициализация узлов</span>
-<a href="#__codelineno-13-3" id="__codelineno-13-3" name="__codelineno-13-3"></a><span class="n">n1</span> <span class="o">=</span> <span class="n">TreeNode</span><span class="p">(</span><span class="n">val</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<a href="#__codelineno-13-4" id="__codelineno-13-4" name="__codelineno-13-4"></a><span class="n">n2</span> <span class="o">=</span> <span class="n">TreeNode</span><span class="p">(</span><span class="n">val</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-<a href="#__codelineno-13-5" id="__codelineno-13-5" name="__codelineno-13-5"></a><span class="n">n3</span> <span class="o">=</span> <span class="n">TreeNode</span><span class="p">(</span><span class="n">val</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
-<a href="#__codelineno-13-6" id="__codelineno-13-6" name="__codelineno-13-6"></a><span class="n">n4</span> <span class="o">=</span> <span class="n">TreeNode</span><span class="p">(</span><span class="n">val</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-<a href="#__codelineno-13-7" id="__codelineno-13-7" name="__codelineno-13-7"></a><span class="n">n5</span> <span class="o">=</span> <span class="n">TreeNode</span><span class="p">(</span><span class="n">val</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
-<a href="#__codelineno-13-8" id="__codelineno-13-8" name="__codelineno-13-8"></a><span class="c1"># Связать узлы ссылками (указателями)</span>
-<a href="#__codelineno-13-9" id="__codelineno-13-9" name="__codelineno-13-9"></a><span class="n">n1</span><span class="o">.</span><span class="n">left</span> <span class="o">=</span> <span class="n">n2</span>
-<a href="#__codelineno-13-10" id="__codelineno-13-10" name="__codelineno-13-10"></a><span class="n">n1</span><span class="o">.</span><span class="n">right</span> <span class="o">=</span> <span class="n">n3</span>
-<a href="#__codelineno-13-11" id="__codelineno-13-11" name="__codelineno-13-11"></a><span class="n">n2</span><span class="o">.</span><span class="n">left</span> <span class="o">=</span> <span class="n">n4</span>
-<a href="#__codelineno-13-12" id="__codelineno-13-12" name="__codelineno-13-12"></a><span class="n">n2</span><span class="o">.</span><span class="n">right</span> <span class="o">=</span> <span class="n">n5</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.py</span><pre><code class="language-python"><a href="#__codelineno-13-1" id="__codelineno-13-1"></a><span class="sh-1"># Инициализация двоичного дерева</span>
+<a href="#__codelineno-13-2" id="__codelineno-13-2"></a><span class="sh-1"># Инициализация узлов</span>
+<a href="#__codelineno-13-3" id="__codelineno-13-3"></a>n1 <span class="sh-3">=</span> TreeNode(<span class="sh-4">val</span><span class="sh-3">=</span><span class="sh-2">1</span>)
+<a href="#__codelineno-13-4" id="__codelineno-13-4"></a>n2 <span class="sh-3">=</span> TreeNode(<span class="sh-4">val</span><span class="sh-3">=</span><span class="sh-2">2</span>)
+<a href="#__codelineno-13-5" id="__codelineno-13-5"></a>n3 <span class="sh-3">=</span> TreeNode(<span class="sh-4">val</span><span class="sh-3">=</span><span class="sh-2">3</span>)
+<a href="#__codelineno-13-6" id="__codelineno-13-6"></a>n4 <span class="sh-3">=</span> TreeNode(<span class="sh-4">val</span><span class="sh-3">=</span><span class="sh-2">4</span>)
+<a href="#__codelineno-13-7" id="__codelineno-13-7"></a>n5 <span class="sh-3">=</span> TreeNode(<span class="sh-4">val</span><span class="sh-3">=</span><span class="sh-2">5</span>)
+<a href="#__codelineno-13-8" id="__codelineno-13-8"></a><span class="sh-1"># Связать узлы ссылками (указателями)</span>
+<a href="#__codelineno-13-9" id="__codelineno-13-9"></a>n1.left <span class="sh-3">=</span> n2
+<a href="#__codelineno-13-10" id="__codelineno-13-10"></a>n1.right <span class="sh-3">=</span> n3
+<a href="#__codelineno-13-11" id="__codelineno-13-11"></a>n2.left <span class="sh-3">=</span> n4
+<a href="#__codelineno-13-12" id="__codelineno-13-12"></a>n2.right <span class="sh-3">=</span> n5</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.cpp</span><pre><span></span><code><a href="#__codelineno-14-1" id="__codelineno-14-1" name="__codelineno-14-1"></a><span class="cm">/* Инициализация двоичного дерева */</span>
-<a href="#__codelineno-14-2" id="__codelineno-14-2" name="__codelineno-14-2"></a><span class="c1">// Инициализация узлов</span>
-<a href="#__codelineno-14-3" id="__codelineno-14-3" name="__codelineno-14-3"></a><span class="n">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="n">n1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
-<a href="#__codelineno-14-4" id="__codelineno-14-4" name="__codelineno-14-4"></a><span class="n">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="n">n2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
-<a href="#__codelineno-14-5" id="__codelineno-14-5" name="__codelineno-14-5"></a><span class="n">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="n">n3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
-<a href="#__codelineno-14-6" id="__codelineno-14-6" name="__codelineno-14-6"></a><span class="n">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="n">n4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
-<a href="#__codelineno-14-7" id="__codelineno-14-7" name="__codelineno-14-7"></a><span class="n">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="n">n5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
-<a href="#__codelineno-14-8" id="__codelineno-14-8" name="__codelineno-14-8"></a><span class="c1">// Связать узлы ссылками (указателями)</span>
-<a href="#__codelineno-14-9" id="__codelineno-14-9" name="__codelineno-14-9"></a><span class="n">n1</span><span class="o">-&gt;</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span><span class="p">;</span>
-<a href="#__codelineno-14-10" id="__codelineno-14-10" name="__codelineno-14-10"></a><span class="n">n1</span><span class="o">-&gt;</span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n3</span><span class="p">;</span>
-<a href="#__codelineno-14-11" id="__codelineno-14-11" name="__codelineno-14-11"></a><span class="n">n2</span><span class="o">-&gt;</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n4</span><span class="p">;</span>
-<a href="#__codelineno-14-12" id="__codelineno-14-12" name="__codelineno-14-12"></a><span class="n">n2</span><span class="o">-&gt;</span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n5</span><span class="p">;</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.cpp</span><pre><code class="language-cpp"><a href="#__codelineno-14-1" id="__codelineno-14-1"></a><span class="sh-1">/* Инициализация двоичного дерева */</span>
+<a href="#__codelineno-14-2" id="__codelineno-14-2"></a><span class="sh-1">// Инициализация узлов</span>
+<a href="#__codelineno-14-3" id="__codelineno-14-3"></a>TreeNode <span class="sh-3">*</span>n1 <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">1</span>);
+<a href="#__codelineno-14-4" id="__codelineno-14-4"></a>TreeNode <span class="sh-3">*</span>n2 <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">2</span>);
+<a href="#__codelineno-14-5" id="__codelineno-14-5"></a>TreeNode <span class="sh-3">*</span>n3 <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">3</span>);
+<a href="#__codelineno-14-6" id="__codelineno-14-6"></a>TreeNode <span class="sh-3">*</span>n4 <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">4</span>);
+<a href="#__codelineno-14-7" id="__codelineno-14-7"></a>TreeNode <span class="sh-3">*</span>n5 <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">5</span>);
+<a href="#__codelineno-14-8" id="__codelineno-14-8"></a><span class="sh-1">// Связать узлы ссылками (указателями)</span>
+<a href="#__codelineno-14-9" id="__codelineno-14-9"></a>n1-&gt;left <span class="sh-3">=</span> n2;
+<a href="#__codelineno-14-10" id="__codelineno-14-10"></a>n1-&gt;right <span class="sh-3">=</span> n3;
+<a href="#__codelineno-14-11" id="__codelineno-14-11"></a>n2-&gt;left <span class="sh-3">=</span> n4;
+<a href="#__codelineno-14-12" id="__codelineno-14-12"></a>n2-&gt;right <span class="sh-3">=</span> n5;</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.java</span><pre><span></span><code><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="cm">/* Инициализация двоичного дерева */</span>
-<a href="#__codelineno-15-2" id="__codelineno-15-2" name="__codelineno-15-2"></a><span class="c1">// Инициализация узлов</span>
-<a href="#__codelineno-15-3" id="__codelineno-15-3" name="__codelineno-15-3"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">n1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
-<a href="#__codelineno-15-4" id="__codelineno-15-4" name="__codelineno-15-4"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">n2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
-<a href="#__codelineno-15-5" id="__codelineno-15-5" name="__codelineno-15-5"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">n3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
-<a href="#__codelineno-15-6" id="__codelineno-15-6" name="__codelineno-15-6"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">n4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
-<a href="#__codelineno-15-7" id="__codelineno-15-7" name="__codelineno-15-7"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">n5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
-<a href="#__codelineno-15-8" id="__codelineno-15-8" name="__codelineno-15-8"></a><span class="c1">// Связать узлы ссылками (указателями)</span>
-<a href="#__codelineno-15-9" id="__codelineno-15-9" name="__codelineno-15-9"></a><span class="n">n1</span><span class="p">.</span><span class="na">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span><span class="p">;</span>
-<a href="#__codelineno-15-10" id="__codelineno-15-10" name="__codelineno-15-10"></a><span class="n">n1</span><span class="p">.</span><span class="na">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n3</span><span class="p">;</span>
-<a href="#__codelineno-15-11" id="__codelineno-15-11" name="__codelineno-15-11"></a><span class="n">n2</span><span class="p">.</span><span class="na">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n4</span><span class="p">;</span>
-<a href="#__codelineno-15-12" id="__codelineno-15-12" name="__codelineno-15-12"></a><span class="n">n2</span><span class="p">.</span><span class="na">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n5</span><span class="p">;</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.java</span><pre><code class="language-java"><a href="#__codelineno-15-1" id="__codelineno-15-1"></a><span class="sh-1">/* Инициализация двоичного дерева */</span>
+<a href="#__codelineno-15-2" id="__codelineno-15-2"></a><span class="sh-1">// Инициализация узлов</span>
+<a href="#__codelineno-15-3" id="__codelineno-15-3"></a>TreeNode<span class="sh-4"> </span>n1<span class="sh-4"> </span><span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">1</span>);
+<a href="#__codelineno-15-4" id="__codelineno-15-4"></a>TreeNode<span class="sh-4"> </span>n2<span class="sh-4"> </span><span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">2</span>);
+<a href="#__codelineno-15-5" id="__codelineno-15-5"></a>TreeNode<span class="sh-4"> </span>n3<span class="sh-4"> </span><span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">3</span>);
+<a href="#__codelineno-15-6" id="__codelineno-15-6"></a>TreeNode<span class="sh-4"> </span>n4<span class="sh-4"> </span><span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">4</span>);
+<a href="#__codelineno-15-7" id="__codelineno-15-7"></a>TreeNode<span class="sh-4"> </span>n5<span class="sh-4"> </span><span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">5</span>);
+<a href="#__codelineno-15-8" id="__codelineno-15-8"></a><span class="sh-1">// Связать узлы ссылками (указателями)</span>
+<a href="#__codelineno-15-9" id="__codelineno-15-9"></a>n1.left <span class="sh-3">=</span> n2;
+<a href="#__codelineno-15-10" id="__codelineno-15-10"></a>n1.right <span class="sh-3">=</span> n3;
+<a href="#__codelineno-15-11" id="__codelineno-15-11"></a>n2.left <span class="sh-3">=</span> n4;
+<a href="#__codelineno-15-12" id="__codelineno-15-12"></a>n2.right <span class="sh-3">=</span> n5;</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.cs</span><pre><span></span><code><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="cm">/* Инициализация двоичного дерева */</span>
-<a href="#__codelineno-16-2" id="__codelineno-16-2" name="__codelineno-16-2"></a><span class="c1">// Инициализация узлов</span>
-<a href="#__codelineno-16-3" id="__codelineno-16-3" name="__codelineno-16-3"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">n1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
-<a href="#__codelineno-16-4" id="__codelineno-16-4" name="__codelineno-16-4"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">n2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
-<a href="#__codelineno-16-5" id="__codelineno-16-5" name="__codelineno-16-5"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">n3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
-<a href="#__codelineno-16-6" id="__codelineno-16-6" name="__codelineno-16-6"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">n4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
-<a href="#__codelineno-16-7" id="__codelineno-16-7" name="__codelineno-16-7"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">n5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
-<a href="#__codelineno-16-8" id="__codelineno-16-8" name="__codelineno-16-8"></a><span class="c1">// Связать узлы ссылками (указателями)</span>
-<a href="#__codelineno-16-9" id="__codelineno-16-9" name="__codelineno-16-9"></a><span class="n">n1</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span><span class="p">;</span>
-<a href="#__codelineno-16-10" id="__codelineno-16-10" name="__codelineno-16-10"></a><span class="n">n1</span><span class="p">.</span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n3</span><span class="p">;</span>
-<a href="#__codelineno-16-11" id="__codelineno-16-11" name="__codelineno-16-11"></a><span class="n">n2</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n4</span><span class="p">;</span>
-<a href="#__codelineno-16-12" id="__codelineno-16-12" name="__codelineno-16-12"></a><span class="n">n2</span><span class="p">.</span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n5</span><span class="p">;</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.cs</span><pre><code class="language-csharp"><a href="#__codelineno-16-1" id="__codelineno-16-1"></a><span class="sh-1">/* Инициализация двоичного дерева */</span>
+<a href="#__codelineno-16-2" id="__codelineno-16-2"></a><span class="sh-1">// Инициализация узлов</span>
+<a href="#__codelineno-16-3" id="__codelineno-16-3"></a><span class="sh-4">TreeNode</span> <span class="sh-4">n1</span> <span class="sh-3">=</span> <span class="sh-3">new</span>(<span class="sh-2">1</span>);
+<a href="#__codelineno-16-4" id="__codelineno-16-4"></a><span class="sh-4">TreeNode</span> <span class="sh-4">n2</span> <span class="sh-3">=</span> <span class="sh-3">new</span>(<span class="sh-2">2</span>);
+<a href="#__codelineno-16-5" id="__codelineno-16-5"></a><span class="sh-4">TreeNode</span> <span class="sh-4">n3</span> <span class="sh-3">=</span> <span class="sh-3">new</span>(<span class="sh-2">3</span>);
+<a href="#__codelineno-16-6" id="__codelineno-16-6"></a><span class="sh-4">TreeNode</span> <span class="sh-4">n4</span> <span class="sh-3">=</span> <span class="sh-3">new</span>(<span class="sh-2">4</span>);
+<a href="#__codelineno-16-7" id="__codelineno-16-7"></a><span class="sh-4">TreeNode</span> <span class="sh-4">n5</span> <span class="sh-3">=</span> <span class="sh-3">new</span>(<span class="sh-2">5</span>);
+<a href="#__codelineno-16-8" id="__codelineno-16-8"></a><span class="sh-1">// Связать узлы ссылками (указателями)</span>
+<a href="#__codelineno-16-9" id="__codelineno-16-9"></a>n1.left <span class="sh-3">=</span> n2;
+<a href="#__codelineno-16-10" id="__codelineno-16-10"></a>n1.right <span class="sh-3">=</span> n3;
+<a href="#__codelineno-16-11" id="__codelineno-16-11"></a>n2.left <span class="sh-3">=</span> n4;
+<a href="#__codelineno-16-12" id="__codelineno-16-12"></a>n2.right <span class="sh-3">=</span> n5;</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.go</span><pre><span></span><code><a href="#__codelineno-17-1" id="__codelineno-17-1" name="__codelineno-17-1"></a><span class="cm">/* Инициализация двоичного дерева */</span>
-<a href="#__codelineno-17-2" id="__codelineno-17-2" name="__codelineno-17-2"></a><span class="c1">// Инициализация узлов</span>
-<a href="#__codelineno-17-3" id="__codelineno-17-3" name="__codelineno-17-3"></a><span class="nx">n1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">NewTreeNode</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<a href="#__codelineno-17-4" id="__codelineno-17-4" name="__codelineno-17-4"></a><span class="nx">n2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">NewTreeNode</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<a href="#__codelineno-17-5" id="__codelineno-17-5" name="__codelineno-17-5"></a><span class="nx">n3</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">NewTreeNode</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-<a href="#__codelineno-17-6" id="__codelineno-17-6" name="__codelineno-17-6"></a><span class="nx">n4</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">NewTreeNode</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
-<a href="#__codelineno-17-7" id="__codelineno-17-7" name="__codelineno-17-7"></a><span class="nx">n5</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">NewTreeNode</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
-<a href="#__codelineno-17-8" id="__codelineno-17-8" name="__codelineno-17-8"></a><span class="c1">// Связать узлы ссылками (указателями)</span>
-<a href="#__codelineno-17-9" id="__codelineno-17-9" name="__codelineno-17-9"></a><span class="nx">n1</span><span class="p">.</span><span class="nx">Left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n2</span>
-<a href="#__codelineno-17-10" id="__codelineno-17-10" name="__codelineno-17-10"></a><span class="nx">n1</span><span class="p">.</span><span class="nx">Right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n3</span>
-<a href="#__codelineno-17-11" id="__codelineno-17-11" name="__codelineno-17-11"></a><span class="nx">n2</span><span class="p">.</span><span class="nx">Left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n4</span>
-<a href="#__codelineno-17-12" id="__codelineno-17-12" name="__codelineno-17-12"></a><span class="nx">n2</span><span class="p">.</span><span class="nx">Right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n5</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.go</span><pre><code class="language-go"><a href="#__codelineno-17-1" id="__codelineno-17-1"></a><span class="sh-1">/* Инициализация двоичного дерева */</span>
+<a href="#__codelineno-17-2" id="__codelineno-17-2"></a><span class="sh-1">// Инициализация узлов</span>
+<a href="#__codelineno-17-3" id="__codelineno-17-3"></a>n1 <span class="sh-3">:=</span> <span class="sh-5">NewTreeNode</span>(<span class="sh-2">1</span>)
+<a href="#__codelineno-17-4" id="__codelineno-17-4"></a>n2 <span class="sh-3">:=</span> <span class="sh-5">NewTreeNode</span>(<span class="sh-2">2</span>)
+<a href="#__codelineno-17-5" id="__codelineno-17-5"></a>n3 <span class="sh-3">:=</span> <span class="sh-5">NewTreeNode</span>(<span class="sh-2">3</span>)
+<a href="#__codelineno-17-6" id="__codelineno-17-6"></a>n4 <span class="sh-3">:=</span> <span class="sh-5">NewTreeNode</span>(<span class="sh-2">4</span>)
+<a href="#__codelineno-17-7" id="__codelineno-17-7"></a>n5 <span class="sh-3">:=</span> <span class="sh-5">NewTreeNode</span>(<span class="sh-2">5</span>)
+<a href="#__codelineno-17-8" id="__codelineno-17-8"></a><span class="sh-1">// Связать узлы ссылками (указателями)</span>
+<a href="#__codelineno-17-9" id="__codelineno-17-9"></a>n1.Left <span class="sh-3">=</span> n2
+<a href="#__codelineno-17-10" id="__codelineno-17-10"></a>n1.Right <span class="sh-3">=</span> n3
+<a href="#__codelineno-17-11" id="__codelineno-17-11"></a>n2.Left <span class="sh-3">=</span> n4
+<a href="#__codelineno-17-12" id="__codelineno-17-12"></a>n2.Right <span class="sh-3">=</span> n5</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.swift</span><pre><span></span><code><a href="#__codelineno-18-1" id="__codelineno-18-1" name="__codelineno-18-1"></a><span class="cm">/* Инициализация двоичного дерева */</span>
-<a href="#__codelineno-18-2" id="__codelineno-18-2" name="__codelineno-18-2"></a><span class="c1">// Инициализация узлов</span>
-<a href="#__codelineno-18-3" id="__codelineno-18-3" name="__codelineno-18-3"></a><span class="kd">let</span><span class="w"> </span><span class="nv">n1</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
-<a href="#__codelineno-18-4" id="__codelineno-18-4" name="__codelineno-18-4"></a><span class="kd">let</span><span class="w"> </span><span class="nv">n2</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
-<a href="#__codelineno-18-5" id="__codelineno-18-5" name="__codelineno-18-5"></a><span class="kd">let</span><span class="w"> </span><span class="nv">n3</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
-<a href="#__codelineno-18-6" id="__codelineno-18-6" name="__codelineno-18-6"></a><span class="kd">let</span><span class="w"> </span><span class="nv">n4</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span>
-<a href="#__codelineno-18-7" id="__codelineno-18-7" name="__codelineno-18-7"></a><span class="kd">let</span><span class="w"> </span><span class="nv">n5</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span>
-<a href="#__codelineno-18-8" id="__codelineno-18-8" name="__codelineno-18-8"></a><span class="c1">// Связать узлы ссылками (указателями)</span>
-<a href="#__codelineno-18-9" id="__codelineno-18-9" name="__codelineno-18-9"></a><span class="n">n1</span><span class="p">.</span><span class="kr">left</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">n2</span>
-<a href="#__codelineno-18-10" id="__codelineno-18-10" name="__codelineno-18-10"></a><span class="n">n1</span><span class="p">.</span><span class="kr">right</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">n3</span>
-<a href="#__codelineno-18-11" id="__codelineno-18-11" name="__codelineno-18-11"></a><span class="n">n2</span><span class="p">.</span><span class="kr">left</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">n4</span>
-<a href="#__codelineno-18-12" id="__codelineno-18-12" name="__codelineno-18-12"></a><span class="n">n2</span><span class="p">.</span><span class="kr">right</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">n5</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.swift</span><pre><code class="language-swift"><a href="#__codelineno-18-1" id="__codelineno-18-1"></a><span class="sh-1">/* Инициализация двоичного дерева */</span>
+<a href="#__codelineno-18-2" id="__codelineno-18-2"></a><span class="sh-1">// Инициализация узлов</span>
+<a href="#__codelineno-18-3" id="__codelineno-18-3"></a><span class="sh-3">let</span> n1 <span class="sh-3">=</span> <span class="sh-5">TreeNode</span>(<span class="sh-5">x</span>: <span class="sh-2">1</span>)
+<a href="#__codelineno-18-4" id="__codelineno-18-4"></a><span class="sh-3">let</span> n2 <span class="sh-3">=</span> <span class="sh-5">TreeNode</span>(<span class="sh-5">x</span>: <span class="sh-2">2</span>)
+<a href="#__codelineno-18-5" id="__codelineno-18-5"></a><span class="sh-3">let</span> n3 <span class="sh-3">=</span> <span class="sh-5">TreeNode</span>(<span class="sh-5">x</span>: <span class="sh-2">3</span>)
+<a href="#__codelineno-18-6" id="__codelineno-18-6"></a><span class="sh-3">let</span> n4 <span class="sh-3">=</span> <span class="sh-5">TreeNode</span>(<span class="sh-5">x</span>: <span class="sh-2">4</span>)
+<a href="#__codelineno-18-7" id="__codelineno-18-7"></a><span class="sh-3">let</span> n5 <span class="sh-3">=</span> <span class="sh-5">TreeNode</span>(<span class="sh-5">x</span>: <span class="sh-2">5</span>)
+<a href="#__codelineno-18-8" id="__codelineno-18-8"></a><span class="sh-1">// Связать узлы ссылками (указателями)</span>
+<a href="#__codelineno-18-9" id="__codelineno-18-9"></a>n1.left <span class="sh-3">=</span> n2
+<a href="#__codelineno-18-10" id="__codelineno-18-10"></a>n1.right <span class="sh-3">=</span> n3
+<a href="#__codelineno-18-11" id="__codelineno-18-11"></a>n2.left <span class="sh-3">=</span> n4
+<a href="#__codelineno-18-12" id="__codelineno-18-12"></a>n2.right <span class="sh-3">=</span> n5</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.js</span><pre><span></span><code><a href="#__codelineno-19-1" id="__codelineno-19-1" name="__codelineno-19-1"></a><span class="cm">/* Инициализация двоичного дерева */</span>
-<a href="#__codelineno-19-2" id="__codelineno-19-2" name="__codelineno-19-2"></a><span class="c1">// Инициализация узлов</span>
-<a href="#__codelineno-19-3" id="__codelineno-19-3" name="__codelineno-19-3"></a><span class="kd">let</span><span class="w"> </span><span class="nx">n1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TreeNode</span><span class="p">(</span><span class="mf">1</span><span class="p">),</span>
-<a href="#__codelineno-19-4" id="__codelineno-19-4" name="__codelineno-19-4"></a><span class="w">    </span><span class="nx">n2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TreeNode</span><span class="p">(</span><span class="mf">2</span><span class="p">),</span>
-<a href="#__codelineno-19-5" id="__codelineno-19-5" name="__codelineno-19-5"></a><span class="w">    </span><span class="nx">n3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TreeNode</span><span class="p">(</span><span class="mf">3</span><span class="p">),</span>
-<a href="#__codelineno-19-6" id="__codelineno-19-6" name="__codelineno-19-6"></a><span class="w">    </span><span class="nx">n4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TreeNode</span><span class="p">(</span><span class="mf">4</span><span class="p">),</span>
-<a href="#__codelineno-19-7" id="__codelineno-19-7" name="__codelineno-19-7"></a><span class="w">    </span><span class="nx">n5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TreeNode</span><span class="p">(</span><span class="mf">5</span><span class="p">);</span>
-<a href="#__codelineno-19-8" id="__codelineno-19-8" name="__codelineno-19-8"></a><span class="c1">// Связать узлы ссылками (указателями)</span>
-<a href="#__codelineno-19-9" id="__codelineno-19-9" name="__codelineno-19-9"></a><span class="nx">n1</span><span class="p">.</span><span class="nx">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n2</span><span class="p">;</span>
-<a href="#__codelineno-19-10" id="__codelineno-19-10" name="__codelineno-19-10"></a><span class="nx">n1</span><span class="p">.</span><span class="nx">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n3</span><span class="p">;</span>
-<a href="#__codelineno-19-11" id="__codelineno-19-11" name="__codelineno-19-11"></a><span class="nx">n2</span><span class="p">.</span><span class="nx">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n4</span><span class="p">;</span>
-<a href="#__codelineno-19-12" id="__codelineno-19-12" name="__codelineno-19-12"></a><span class="nx">n2</span><span class="p">.</span><span class="nx">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n5</span><span class="p">;</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.js</span><pre><code class="language-javascript"><a href="#__codelineno-19-1" id="__codelineno-19-1"></a><span class="sh-1">/* Инициализация двоичного дерева */</span>
+<a href="#__codelineno-19-2" id="__codelineno-19-2"></a><span class="sh-1">// Инициализация узлов</span>
+<a href="#__codelineno-19-3" id="__codelineno-19-3"></a><span class="sh-3">let</span> n1 <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">1</span>),
+<a href="#__codelineno-19-4" id="__codelineno-19-4"></a>    n2 <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">2</span>),
+<a href="#__codelineno-19-5" id="__codelineno-19-5"></a>    n3 <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">3</span>),
+<a href="#__codelineno-19-6" id="__codelineno-19-6"></a>    n4 <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">4</span>),
+<a href="#__codelineno-19-7" id="__codelineno-19-7"></a>    n5 <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">5</span>);
+<a href="#__codelineno-19-8" id="__codelineno-19-8"></a><span class="sh-1">// Связать узлы ссылками (указателями)</span>
+<a href="#__codelineno-19-9" id="__codelineno-19-9"></a>n1.left <span class="sh-3">=</span> n2;
+<a href="#__codelineno-19-10" id="__codelineno-19-10"></a>n1.right <span class="sh-3">=</span> n3;
+<a href="#__codelineno-19-11" id="__codelineno-19-11"></a>n2.left <span class="sh-3">=</span> n4;
+<a href="#__codelineno-19-12" id="__codelineno-19-12"></a>n2.right <span class="sh-3">=</span> n5;</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.ts</span><pre><span></span><code><a href="#__codelineno-20-1" id="__codelineno-20-1" name="__codelineno-20-1"></a><span class="cm">/* Инициализация двоичного дерева */</span>
-<a href="#__codelineno-20-2" id="__codelineno-20-2" name="__codelineno-20-2"></a><span class="c1">// Инициализация узлов</span>
-<a href="#__codelineno-20-3" id="__codelineno-20-3" name="__codelineno-20-3"></a><span class="kd">let</span><span class="w"> </span><span class="nx">n1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TreeNode</span><span class="p">(</span><span class="mf">1</span><span class="p">),</span>
-<a href="#__codelineno-20-4" id="__codelineno-20-4" name="__codelineno-20-4"></a><span class="w">    </span><span class="nx">n2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TreeNode</span><span class="p">(</span><span class="mf">2</span><span class="p">),</span>
-<a href="#__codelineno-20-5" id="__codelineno-20-5" name="__codelineno-20-5"></a><span class="w">    </span><span class="nx">n3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TreeNode</span><span class="p">(</span><span class="mf">3</span><span class="p">),</span>
-<a href="#__codelineno-20-6" id="__codelineno-20-6" name="__codelineno-20-6"></a><span class="w">    </span><span class="nx">n4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TreeNode</span><span class="p">(</span><span class="mf">4</span><span class="p">),</span>
-<a href="#__codelineno-20-7" id="__codelineno-20-7" name="__codelineno-20-7"></a><span class="w">    </span><span class="nx">n5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TreeNode</span><span class="p">(</span><span class="mf">5</span><span class="p">);</span>
-<a href="#__codelineno-20-8" id="__codelineno-20-8" name="__codelineno-20-8"></a><span class="c1">// Связать узлы ссылками (указателями)</span>
-<a href="#__codelineno-20-9" id="__codelineno-20-9" name="__codelineno-20-9"></a><span class="nx">n1</span><span class="p">.</span><span class="nx">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n2</span><span class="p">;</span>
-<a href="#__codelineno-20-10" id="__codelineno-20-10" name="__codelineno-20-10"></a><span class="nx">n1</span><span class="p">.</span><span class="nx">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n3</span><span class="p">;</span>
-<a href="#__codelineno-20-11" id="__codelineno-20-11" name="__codelineno-20-11"></a><span class="nx">n2</span><span class="p">.</span><span class="nx">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n4</span><span class="p">;</span>
-<a href="#__codelineno-20-12" id="__codelineno-20-12" name="__codelineno-20-12"></a><span class="nx">n2</span><span class="p">.</span><span class="nx">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n5</span><span class="p">;</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.ts</span><pre><code class="language-typescript"><a href="#__codelineno-20-1" id="__codelineno-20-1"></a><span class="sh-1">/* Инициализация двоичного дерева */</span>
+<a href="#__codelineno-20-2" id="__codelineno-20-2"></a><span class="sh-1">// Инициализация узлов</span>
+<a href="#__codelineno-20-3" id="__codelineno-20-3"></a><span class="sh-3">let</span> n1 <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">1</span>),
+<a href="#__codelineno-20-4" id="__codelineno-20-4"></a>    n2 <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">2</span>),
+<a href="#__codelineno-20-5" id="__codelineno-20-5"></a>    n3 <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">3</span>),
+<a href="#__codelineno-20-6" id="__codelineno-20-6"></a>    n4 <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">4</span>),
+<a href="#__codelineno-20-7" id="__codelineno-20-7"></a>    n5 <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">5</span>);
+<a href="#__codelineno-20-8" id="__codelineno-20-8"></a><span class="sh-1">// Связать узлы ссылками (указателями)</span>
+<a href="#__codelineno-20-9" id="__codelineno-20-9"></a>n1.left <span class="sh-3">=</span> n2;
+<a href="#__codelineno-20-10" id="__codelineno-20-10"></a>n1.right <span class="sh-3">=</span> n3;
+<a href="#__codelineno-20-11" id="__codelineno-20-11"></a>n2.left <span class="sh-3">=</span> n4;
+<a href="#__codelineno-20-12" id="__codelineno-20-12"></a>n2.right <span class="sh-3">=</span> n5;</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.dart</span><pre><span></span><code><a href="#__codelineno-21-1" id="__codelineno-21-1" name="__codelineno-21-1"></a><span class="cm">/* Инициализация двоичного дерева */</span>
-<a href="#__codelineno-21-2" id="__codelineno-21-2" name="__codelineno-21-2"></a><span class="c1">// Инициализация узлов</span>
-<a href="#__codelineno-21-3" id="__codelineno-21-3" name="__codelineno-21-3"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">n1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="m">1</span><span class="p">);</span>
-<a href="#__codelineno-21-4" id="__codelineno-21-4" name="__codelineno-21-4"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">n2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="m">2</span><span class="p">);</span>
-<a href="#__codelineno-21-5" id="__codelineno-21-5" name="__codelineno-21-5"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">n3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="m">3</span><span class="p">);</span>
-<a href="#__codelineno-21-6" id="__codelineno-21-6" name="__codelineno-21-6"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">n4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="m">4</span><span class="p">);</span>
-<a href="#__codelineno-21-7" id="__codelineno-21-7" name="__codelineno-21-7"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">n5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="m">5</span><span class="p">);</span>
-<a href="#__codelineno-21-8" id="__codelineno-21-8" name="__codelineno-21-8"></a><span class="c1">// Связать узлы ссылками (указателями)</span>
-<a href="#__codelineno-21-9" id="__codelineno-21-9" name="__codelineno-21-9"></a><span class="n">n1</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span><span class="p">;</span>
-<a href="#__codelineno-21-10" id="__codelineno-21-10" name="__codelineno-21-10"></a><span class="n">n1</span><span class="p">.</span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n3</span><span class="p">;</span>
-<a href="#__codelineno-21-11" id="__codelineno-21-11" name="__codelineno-21-11"></a><span class="n">n2</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n4</span><span class="p">;</span>
-<a href="#__codelineno-21-12" id="__codelineno-21-12" name="__codelineno-21-12"></a><span class="n">n2</span><span class="p">.</span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n5</span><span class="p">;</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.dart</span><pre><code class="language-dart"><a href="#__codelineno-21-1" id="__codelineno-21-1"></a><span class="sh-1">/* Инициализация двоичного дерева */</span>
+<a href="#__codelineno-21-2" id="__codelineno-21-2"></a><span class="sh-1">// Инициализация узлов</span>
+<a href="#__codelineno-21-3" id="__codelineno-21-3"></a><span class="sh-2">TreeNode</span> n1 <span class="sh-3">=</span> <span class="sh-2">TreeNode</span>(<span class="sh-2">1</span>);
+<a href="#__codelineno-21-4" id="__codelineno-21-4"></a><span class="sh-2">TreeNode</span> n2 <span class="sh-3">=</span> <span class="sh-2">TreeNode</span>(<span class="sh-2">2</span>);
+<a href="#__codelineno-21-5" id="__codelineno-21-5"></a><span class="sh-2">TreeNode</span> n3 <span class="sh-3">=</span> <span class="sh-2">TreeNode</span>(<span class="sh-2">3</span>);
+<a href="#__codelineno-21-6" id="__codelineno-21-6"></a><span class="sh-2">TreeNode</span> n4 <span class="sh-3">=</span> <span class="sh-2">TreeNode</span>(<span class="sh-2">4</span>);
+<a href="#__codelineno-21-7" id="__codelineno-21-7"></a><span class="sh-2">TreeNode</span> n5 <span class="sh-3">=</span> <span class="sh-2">TreeNode</span>(<span class="sh-2">5</span>);
+<a href="#__codelineno-21-8" id="__codelineno-21-8"></a><span class="sh-1">// Связать узлы ссылками (указателями)</span>
+<a href="#__codelineno-21-9" id="__codelineno-21-9"></a>n1.left <span class="sh-3">=</span> n2;
+<a href="#__codelineno-21-10" id="__codelineno-21-10"></a>n1.right <span class="sh-3">=</span> n3;
+<a href="#__codelineno-21-11" id="__codelineno-21-11"></a>n2.left <span class="sh-3">=</span> n4;
+<a href="#__codelineno-21-12" id="__codelineno-21-12"></a>n2.right <span class="sh-3">=</span> n5;</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.rs</span><pre><span></span><code><a href="#__codelineno-22-1" id="__codelineno-22-1" name="__codelineno-22-1"></a><span class="cm">/* Инициализация двоичного дерева */</span>
-<a href="#__codelineno-22-2" id="__codelineno-22-2" name="__codelineno-22-2"></a><span class="c1">// Инициализация узлов</span>
-<a href="#__codelineno-22-3" id="__codelineno-22-3" name="__codelineno-22-3"></a><span class="kd">let</span><span class="w"> </span><span class="n">n1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
-<a href="#__codelineno-22-4" id="__codelineno-22-4" name="__codelineno-22-4"></a><span class="kd">let</span><span class="w"> </span><span class="n">n2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
-<a href="#__codelineno-22-5" id="__codelineno-22-5" name="__codelineno-22-5"></a><span class="kd">let</span><span class="w"> </span><span class="n">n3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
-<a href="#__codelineno-22-6" id="__codelineno-22-6" name="__codelineno-22-6"></a><span class="kd">let</span><span class="w"> </span><span class="n">n4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
-<a href="#__codelineno-22-7" id="__codelineno-22-7" name="__codelineno-22-7"></a><span class="kd">let</span><span class="w"> </span><span class="n">n5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
-<a href="#__codelineno-22-8" id="__codelineno-22-8" name="__codelineno-22-8"></a><span class="c1">// Связать узлы ссылками (указателями)</span>
-<a href="#__codelineno-22-9" id="__codelineno-22-9" name="__codelineno-22-9"></a><span class="n">n1</span><span class="p">.</span><span class="n">borrow_mut</span><span class="p">().</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">Rc</span><span class="p">::</span><span class="n">clone</span><span class="p">(</span><span class="o">&amp;</span><span class="n">n2</span><span class="p">));</span>
-<a href="#__codelineno-22-10" id="__codelineno-22-10" name="__codelineno-22-10"></a><span class="n">n1</span><span class="p">.</span><span class="n">borrow_mut</span><span class="p">().</span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">Rc</span><span class="p">::</span><span class="n">clone</span><span class="p">(</span><span class="o">&amp;</span><span class="n">n3</span><span class="p">));</span>
-<a href="#__codelineno-22-11" id="__codelineno-22-11" name="__codelineno-22-11"></a><span class="n">n2</span><span class="p">.</span><span class="n">borrow_mut</span><span class="p">().</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">Rc</span><span class="p">::</span><span class="n">clone</span><span class="p">(</span><span class="o">&amp;</span><span class="n">n4</span><span class="p">));</span>
-<a href="#__codelineno-22-12" id="__codelineno-22-12" name="__codelineno-22-12"></a><span class="n">n2</span><span class="p">.</span><span class="n">borrow_mut</span><span class="p">().</span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">Rc</span><span class="p">::</span><span class="n">clone</span><span class="p">(</span><span class="o">&amp;</span><span class="n">n5</span><span class="p">));</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.rs</span><pre><code class="language-rust"><a href="#__codelineno-22-1" id="__codelineno-22-1"></a><span class="sh-1">/* Инициализация двоичного дерева */</span>
+<a href="#__codelineno-22-2" id="__codelineno-22-2"></a><span class="sh-1">// Инициализация узлов</span>
+<a href="#__codelineno-22-3" id="__codelineno-22-3"></a><span class="sh-3">let</span> n1 <span class="sh-3">=</span> <span class="sh-4">TreeNode</span><span class="sh-3">::</span><span class="sh-5">new</span>(<span class="sh-2">1</span>);
+<a href="#__codelineno-22-4" id="__codelineno-22-4"></a><span class="sh-3">let</span> n2 <span class="sh-3">=</span> <span class="sh-4">TreeNode</span><span class="sh-3">::</span><span class="sh-5">new</span>(<span class="sh-2">2</span>);
+<a href="#__codelineno-22-5" id="__codelineno-22-5"></a><span class="sh-3">let</span> n3 <span class="sh-3">=</span> <span class="sh-4">TreeNode</span><span class="sh-3">::</span><span class="sh-5">new</span>(<span class="sh-2">3</span>);
+<a href="#__codelineno-22-6" id="__codelineno-22-6"></a><span class="sh-3">let</span> n4 <span class="sh-3">=</span> <span class="sh-4">TreeNode</span><span class="sh-3">::</span><span class="sh-5">new</span>(<span class="sh-2">4</span>);
+<a href="#__codelineno-22-7" id="__codelineno-22-7"></a><span class="sh-3">let</span> n5 <span class="sh-3">=</span> <span class="sh-4">TreeNode</span><span class="sh-3">::</span><span class="sh-5">new</span>(<span class="sh-2">5</span>);
+<a href="#__codelineno-22-8" id="__codelineno-22-8"></a><span class="sh-1">// Связать узлы ссылками (указателями)</span>
+<a href="#__codelineno-22-9" id="__codelineno-22-9"></a>n1<span class="sh-3">.</span><span class="sh-5">borrow_mut</span>()<span class="sh-3">.</span>left <span class="sh-3">=</span> <span class="sh-4">Some</span>(<span class="sh-4">Rc</span><span class="sh-3">::</span><span class="sh-5">clone</span>(<span class="sh-3">&amp;</span>n2));
+<a href="#__codelineno-22-10" id="__codelineno-22-10"></a>n1<span class="sh-3">.</span><span class="sh-5">borrow_mut</span>()<span class="sh-3">.</span>right <span class="sh-3">=</span> <span class="sh-4">Some</span>(<span class="sh-4">Rc</span><span class="sh-3">::</span><span class="sh-5">clone</span>(<span class="sh-3">&amp;</span>n3));
+<a href="#__codelineno-22-11" id="__codelineno-22-11"></a>n2<span class="sh-3">.</span><span class="sh-5">borrow_mut</span>()<span class="sh-3">.</span>left <span class="sh-3">=</span> <span class="sh-4">Some</span>(<span class="sh-4">Rc</span><span class="sh-3">::</span><span class="sh-5">clone</span>(<span class="sh-3">&amp;</span>n4));
+<a href="#__codelineno-22-12" id="__codelineno-22-12"></a>n2<span class="sh-3">.</span><span class="sh-5">borrow_mut</span>()<span class="sh-3">.</span>right <span class="sh-3">=</span> <span class="sh-4">Some</span>(<span class="sh-4">Rc</span><span class="sh-3">::</span><span class="sh-5">clone</span>(<span class="sh-3">&amp;</span>n5));</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.c</span><pre><span></span><code><a href="#__codelineno-23-1" id="__codelineno-23-1" name="__codelineno-23-1"></a><span class="cm">/* Инициализация двоичного дерева */</span>
-<a href="#__codelineno-23-2" id="__codelineno-23-2" name="__codelineno-23-2"></a><span class="c1">// Инициализация узлов</span>
-<a href="#__codelineno-23-3" id="__codelineno-23-3" name="__codelineno-23-3"></a><span class="n">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="n">n1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">newTreeNode</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
-<a href="#__codelineno-23-4" id="__codelineno-23-4" name="__codelineno-23-4"></a><span class="n">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="n">n2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">newTreeNode</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
-<a href="#__codelineno-23-5" id="__codelineno-23-5" name="__codelineno-23-5"></a><span class="n">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="n">n3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">newTreeNode</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
-<a href="#__codelineno-23-6" id="__codelineno-23-6" name="__codelineno-23-6"></a><span class="n">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="n">n4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">newTreeNode</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
-<a href="#__codelineno-23-7" id="__codelineno-23-7" name="__codelineno-23-7"></a><span class="n">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="n">n5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">newTreeNode</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
-<a href="#__codelineno-23-8" id="__codelineno-23-8" name="__codelineno-23-8"></a><span class="c1">// Связать узлы ссылками (указателями)</span>
-<a href="#__codelineno-23-9" id="__codelineno-23-9" name="__codelineno-23-9"></a><span class="n">n1</span><span class="o">-&gt;</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span><span class="p">;</span>
-<a href="#__codelineno-23-10" id="__codelineno-23-10" name="__codelineno-23-10"></a><span class="n">n1</span><span class="o">-&gt;</span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n3</span><span class="p">;</span>
-<a href="#__codelineno-23-11" id="__codelineno-23-11" name="__codelineno-23-11"></a><span class="n">n2</span><span class="o">-&gt;</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n4</span><span class="p">;</span>
-<a href="#__codelineno-23-12" id="__codelineno-23-12" name="__codelineno-23-12"></a><span class="n">n2</span><span class="o">-&gt;</span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n5</span><span class="p">;</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.c</span><pre><code class="language-c"><a href="#__codelineno-23-1" id="__codelineno-23-1"></a><span class="sh-1">/* Инициализация двоичного дерева */</span>
+<a href="#__codelineno-23-2" id="__codelineno-23-2"></a><span class="sh-1">// Инициализация узлов</span>
+<a href="#__codelineno-23-3" id="__codelineno-23-3"></a>TreeNode <span class="sh-3">*</span>n1 <span class="sh-3">=</span> <span class="sh-5">newTreeNode</span>(<span class="sh-2">1</span>);
+<a href="#__codelineno-23-4" id="__codelineno-23-4"></a>TreeNode <span class="sh-3">*</span>n2 <span class="sh-3">=</span> <span class="sh-5">newTreeNode</span>(<span class="sh-2">2</span>);
+<a href="#__codelineno-23-5" id="__codelineno-23-5"></a>TreeNode <span class="sh-3">*</span>n3 <span class="sh-3">=</span> <span class="sh-5">newTreeNode</span>(<span class="sh-2">3</span>);
+<a href="#__codelineno-23-6" id="__codelineno-23-6"></a>TreeNode <span class="sh-3">*</span>n4 <span class="sh-3">=</span> <span class="sh-5">newTreeNode</span>(<span class="sh-2">4</span>);
+<a href="#__codelineno-23-7" id="__codelineno-23-7"></a>TreeNode <span class="sh-3">*</span>n5 <span class="sh-3">=</span> <span class="sh-5">newTreeNode</span>(<span class="sh-2">5</span>);
+<a href="#__codelineno-23-8" id="__codelineno-23-8"></a><span class="sh-1">// Связать узлы ссылками (указателями)</span>
+<a href="#__codelineno-23-9" id="__codelineno-23-9"></a>n1<span class="sh-3">-&gt;</span>left <span class="sh-3">=</span> n2;
+<a href="#__codelineno-23-10" id="__codelineno-23-10"></a>n1<span class="sh-3">-&gt;</span>right <span class="sh-3">=</span> n3;
+<a href="#__codelineno-23-11" id="__codelineno-23-11"></a>n2<span class="sh-3">-&gt;</span>left <span class="sh-3">=</span> n4;
+<a href="#__codelineno-23-12" id="__codelineno-23-12"></a>n2<span class="sh-3">-&gt;</span>right <span class="sh-3">=</span> n5;</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.kt</span><pre><span></span><code><a href="#__codelineno-24-1" id="__codelineno-24-1" name="__codelineno-24-1"></a><span class="cm">/* Инициализация двоичного дерева */</span>
-<a href="#__codelineno-24-2" id="__codelineno-24-2" name="__codelineno-24-2"></a><span class="c1">// Инициализация узлов</span>
-<a href="#__codelineno-24-3" id="__codelineno-24-3" name="__codelineno-24-3"></a><span class="kd">val</span><span class="w"> </span><span class="nv">n1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="m">1</span><span class="p">)</span>
-<a href="#__codelineno-24-4" id="__codelineno-24-4" name="__codelineno-24-4"></a><span class="kd">val</span><span class="w"> </span><span class="nv">n2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="m">2</span><span class="p">)</span>
-<a href="#__codelineno-24-5" id="__codelineno-24-5" name="__codelineno-24-5"></a><span class="kd">val</span><span class="w"> </span><span class="nv">n3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="m">3</span><span class="p">)</span>
-<a href="#__codelineno-24-6" id="__codelineno-24-6" name="__codelineno-24-6"></a><span class="kd">val</span><span class="w"> </span><span class="nv">n4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="m">4</span><span class="p">)</span>
-<a href="#__codelineno-24-7" id="__codelineno-24-7" name="__codelineno-24-7"></a><span class="kd">val</span><span class="w"> </span><span class="nv">n5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="m">5</span><span class="p">)</span>
-<a href="#__codelineno-24-8" id="__codelineno-24-8" name="__codelineno-24-8"></a><span class="c1">// Связать узлы ссылками (указателями)</span>
-<a href="#__codelineno-24-9" id="__codelineno-24-9" name="__codelineno-24-9"></a><span class="n">n1</span><span class="p">.</span><span class="na">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span>
-<a href="#__codelineno-24-10" id="__codelineno-24-10" name="__codelineno-24-10"></a><span class="n">n1</span><span class="p">.</span><span class="na">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n3</span>
-<a href="#__codelineno-24-11" id="__codelineno-24-11" name="__codelineno-24-11"></a><span class="n">n2</span><span class="p">.</span><span class="na">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n4</span>
-<a href="#__codelineno-24-12" id="__codelineno-24-12" name="__codelineno-24-12"></a><span class="n">n2</span><span class="p">.</span><span class="na">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n5</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-24-1" id="__codelineno-24-1"></a><span class="sh-1">/* Инициализация двоичного дерева */</span>
+<a href="#__codelineno-24-2" id="__codelineno-24-2"></a><span class="sh-1">// Инициализация узлов</span>
+<a href="#__codelineno-24-3" id="__codelineno-24-3"></a><span class="sh-3">val</span> n1 <span class="sh-3">=</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">1</span>)
+<a href="#__codelineno-24-4" id="__codelineno-24-4"></a><span class="sh-3">val</span> n2 <span class="sh-3">=</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">2</span>)
+<a href="#__codelineno-24-5" id="__codelineno-24-5"></a><span class="sh-3">val</span> n3 <span class="sh-3">=</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">3</span>)
+<a href="#__codelineno-24-6" id="__codelineno-24-6"></a><span class="sh-3">val</span> n4 <span class="sh-3">=</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">4</span>)
+<a href="#__codelineno-24-7" id="__codelineno-24-7"></a><span class="sh-3">val</span> n5 <span class="sh-3">=</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">5</span>)
+<a href="#__codelineno-24-8" id="__codelineno-24-8"></a><span class="sh-1">// Связать узлы ссылками (указателями)</span>
+<a href="#__codelineno-24-9" id="__codelineno-24-9"></a>n1.left <span class="sh-3">=</span> n2
+<a href="#__codelineno-24-10" id="__codelineno-24-10"></a>n1.right <span class="sh-3">=</span> n3
+<a href="#__codelineno-24-11" id="__codelineno-24-11"></a>n2.left <span class="sh-3">=</span> n4
+<a href="#__codelineno-24-12" id="__codelineno-24-12"></a>n2.right <span class="sh-3">=</span> n5</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.rb</span><pre><span></span><code><a href="#__codelineno-25-1" id="__codelineno-25-1" name="__codelineno-25-1"></a><span class="c1"># Инициализация двоичного дерева</span>
-<a href="#__codelineno-25-2" id="__codelineno-25-2" name="__codelineno-25-2"></a><span class="c1"># Инициализация узлов</span>
-<a href="#__codelineno-25-3" id="__codelineno-25-3" name="__codelineno-25-3"></a><span class="n">n1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">TreeNode</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<a href="#__codelineno-25-4" id="__codelineno-25-4" name="__codelineno-25-4"></a><span class="n">n2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">TreeNode</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<a href="#__codelineno-25-5" id="__codelineno-25-5" name="__codelineno-25-5"></a><span class="n">n3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">TreeNode</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-<a href="#__codelineno-25-6" id="__codelineno-25-6" name="__codelineno-25-6"></a><span class="n">n4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">TreeNode</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
-<a href="#__codelineno-25-7" id="__codelineno-25-7" name="__codelineno-25-7"></a><span class="n">n5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">TreeNode</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
-<a href="#__codelineno-25-8" id="__codelineno-25-8" name="__codelineno-25-8"></a><span class="c1"># Связать узлы ссылками (указателями)</span>
-<a href="#__codelineno-25-9" id="__codelineno-25-9" name="__codelineno-25-9"></a><span class="n">n1</span><span class="o">.</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span>
-<a href="#__codelineno-25-10" id="__codelineno-25-10" name="__codelineno-25-10"></a><span class="n">n1</span><span class="o">.</span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n3</span>
-<a href="#__codelineno-25-11" id="__codelineno-25-11" name="__codelineno-25-11"></a><span class="n">n2</span><span class="o">.</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n4</span>
-<a href="#__codelineno-25-12" id="__codelineno-25-12" name="__codelineno-25-12"></a><span class="n">n2</span><span class="o">.</span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n5</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.rb</span><pre><code class="language-ruby"><a href="#__codelineno-25-1" id="__codelineno-25-1"></a><span class="sh-1"># Инициализация двоичного дерева</span>
+<a href="#__codelineno-25-2" id="__codelineno-25-2"></a><span class="sh-1"># Инициализация узлов</span>
+<a href="#__codelineno-25-3" id="__codelineno-25-3"></a><span class="sh-4">n1</span> <span class="sh-3">=</span> <span class="sh-2">TreeNode</span>.<span class="sh-3">new</span>(<span class="sh-2">1</span>)
+<a href="#__codelineno-25-4" id="__codelineno-25-4"></a><span class="sh-4">n2</span> <span class="sh-3">=</span> <span class="sh-2">TreeNode</span>.<span class="sh-3">new</span>(<span class="sh-2">2</span>)
+<a href="#__codelineno-25-5" id="__codelineno-25-5"></a><span class="sh-4">n3</span> <span class="sh-3">=</span> <span class="sh-2">TreeNode</span>.<span class="sh-3">new</span>(<span class="sh-2">3</span>)
+<a href="#__codelineno-25-6" id="__codelineno-25-6"></a><span class="sh-4">n4</span> <span class="sh-3">=</span> <span class="sh-2">TreeNode</span>.<span class="sh-3">new</span>(<span class="sh-2">4</span>)
+<a href="#__codelineno-25-7" id="__codelineno-25-7"></a><span class="sh-4">n5</span> <span class="sh-3">=</span> <span class="sh-2">TreeNode</span>.<span class="sh-3">new</span>(<span class="sh-2">5</span>)
+<a href="#__codelineno-25-8" id="__codelineno-25-8"></a><span class="sh-1"># Связать узлы ссылками (указателями)</span>
+<a href="#__codelineno-25-9" id="__codelineno-25-9"></a>n1.<span class="sh-5">left</span> <span class="sh-3">=</span> n2
+<a href="#__codelineno-25-10" id="__codelineno-25-10"></a>n1.<span class="sh-5">right</span> <span class="sh-3">=</span> n3
+<a href="#__codelineno-25-11" id="__codelineno-25-11"></a>n2.<span class="sh-5">left</span> <span class="sh-3">=</span> n4
+<a href="#__codelineno-25-12" id="__codelineno-25-12"></a>n2.<span class="sh-5">right</span> <span class="sh-3">=</span> n5</code></pre></div>
 </div>
 </div>
 </div>
@@ -2484,138 +2459,125 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="3:13"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"/><input id="__tabbed_3_2" name="__tabbed_3" type="radio"/><input id="__tabbed_3_3" name="__tabbed_3" type="radio"/><input id="__tabbed_3_4" name="__tabbed_3" type="radio"/><input id="__tabbed_3_5" name="__tabbed_3" type="radio"/><input id="__tabbed_3_6" name="__tabbed_3" type="radio"/><input id="__tabbed_3_7" name="__tabbed_3" type="radio"/><input id="__tabbed_3_8" name="__tabbed_3" type="radio"/><input id="__tabbed_3_9" name="__tabbed_3" type="radio"/><input id="__tabbed_3_10" name="__tabbed_3" type="radio"/><input id="__tabbed_3_11" name="__tabbed_3" type="radio"/><input id="__tabbed_3_12" name="__tabbed_3" type="radio"/><input id="__tabbed_3_13" name="__tabbed_3" type="radio"/><div class="tabbed-labels"><label for="__tabbed_3_1">Python</label><label for="__tabbed_3_2">C++</label><label for="__tabbed_3_3">Java</label><label for="__tabbed_3_4">C#</label><label for="__tabbed_3_5">Go</label><label for="__tabbed_3_6">Swift</label><label for="__tabbed_3_7">JS</label><label for="__tabbed_3_8">TS</label><label for="__tabbed_3_9">Dart</label><label for="__tabbed_3_10">Rust</label><label for="__tabbed_3_11">C</label><label for="__tabbed_3_12">Kotlin</label><label for="__tabbed_3_13">Ruby</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.py</span><pre><span></span><code><a href="#__codelineno-26-1" id="__codelineno-26-1" name="__codelineno-26-1"></a><span class="c1"># Вставка и удаление узлов</span>
-<a href="#__codelineno-26-2" id="__codelineno-26-2" name="__codelineno-26-2"></a><span class="n">P</span> <span class="o">=</span> <span class="n">TreeNode</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<a href="#__codelineno-26-3" id="__codelineno-26-3" name="__codelineno-26-3"></a><span class="c1"># Вставить узел P между n1 и n2</span>
-<a href="#__codelineno-26-4" id="__codelineno-26-4" name="__codelineno-26-4"></a><span class="n">n1</span><span class="o">.</span><span class="n">left</span> <span class="o">=</span> <span class="n">P</span>
-<a href="#__codelineno-26-5" id="__codelineno-26-5" name="__codelineno-26-5"></a><span class="n">P</span><span class="o">.</span><span class="n">left</span> <span class="o">=</span> <span class="n">n2</span>
-<a href="#__codelineno-26-6" id="__codelineno-26-6" name="__codelineno-26-6"></a><span class="c1"># Удалить узел P</span>
-<a href="#__codelineno-26-7" id="__codelineno-26-7" name="__codelineno-26-7"></a><span class="n">n1</span><span class="o">.</span><span class="n">left</span> <span class="o">=</span> <span class="n">n2</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.py</span><pre><code class="language-python"><a href="#__codelineno-26-1" id="__codelineno-26-1"></a><span class="sh-1"># Вставка и удаление узлов</span>
+<a href="#__codelineno-26-2" id="__codelineno-26-2"></a>P <span class="sh-3">=</span> TreeNode(<span class="sh-2">0</span>)
+<a href="#__codelineno-26-3" id="__codelineno-26-3"></a><span class="sh-1"># Вставить узел P между n1 и n2</span>
+<a href="#__codelineno-26-4" id="__codelineno-26-4"></a>n1.left <span class="sh-3">=</span> P
+<a href="#__codelineno-26-5" id="__codelineno-26-5"></a>P.left <span class="sh-3">=</span> n2
+<a href="#__codelineno-26-6" id="__codelineno-26-6"></a><span class="sh-1"># Удалить узел P</span>
+<a href="#__codelineno-26-7" id="__codelineno-26-7"></a>n1.left <span class="sh-3">=</span> n2</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.cpp</span><pre><span></span><code><a href="#__codelineno-27-1" id="__codelineno-27-1" name="__codelineno-27-1"></a><span class="cm">/* Вставка и удаление узлов */</span>
-<a href="#__codelineno-27-2" id="__codelineno-27-2" name="__codelineno-27-2"></a><span class="n">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="n">P</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
-<a href="#__codelineno-27-3" id="__codelineno-27-3" name="__codelineno-27-3"></a><span class="c1">// Вставить узел P между n1 и n2</span>
-<a href="#__codelineno-27-4" id="__codelineno-27-4" name="__codelineno-27-4"></a><span class="n">n1</span><span class="o">-&gt;</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">P</span><span class="p">;</span>
-<a href="#__codelineno-27-5" id="__codelineno-27-5" name="__codelineno-27-5"></a><span class="n">P</span><span class="o">-&gt;</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span><span class="p">;</span>
-<a href="#__codelineno-27-6" id="__codelineno-27-6" name="__codelineno-27-6"></a><span class="c1">// Удалить узел P</span>
-<a href="#__codelineno-27-7" id="__codelineno-27-7" name="__codelineno-27-7"></a><span class="n">n1</span><span class="o">-&gt;</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span><span class="p">;</span>
-<a href="#__codelineno-27-8" id="__codelineno-27-8" name="__codelineno-27-8"></a><span class="k">delete</span><span class="w"> </span><span class="n">P</span><span class="p">;</span><span class="w"> </span><span class="c1">// Освободить память</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.cpp</span><pre><code class="language-cpp"><a href="#__codelineno-27-1" id="__codelineno-27-1"></a><span class="sh-1">/* Вставка и удаление узлов */</span>
+<a href="#__codelineno-27-2" id="__codelineno-27-2"></a>TreeNode <span class="sh-3">*</span>P <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">0</span>);
+<a href="#__codelineno-27-3" id="__codelineno-27-3"></a><span class="sh-1">// Вставить узел P между n1 и n2</span>
+<a href="#__codelineno-27-4" id="__codelineno-27-4"></a>n1-&gt;left <span class="sh-3">=</span> P;
+<a href="#__codelineno-27-5" id="__codelineno-27-5"></a>P-&gt;left <span class="sh-3">=</span> n2;
+<a href="#__codelineno-27-6" id="__codelineno-27-6"></a><span class="sh-1">// Удалить узел P</span>
+<a href="#__codelineno-27-7" id="__codelineno-27-7"></a>n1-&gt;left <span class="sh-3">=</span> n2;
+<a href="#__codelineno-27-8" id="__codelineno-27-8"></a><span class="sh-3">delete</span> P;<span class="sh-1"> // Освободить память</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.java</span><pre><span></span><code><a href="#__codelineno-28-1" id="__codelineno-28-1" name="__codelineno-28-1"></a><span class="cm">/* Вставка и удаление узлов */</span>
-<a href="#__codelineno-28-2" id="__codelineno-28-2" name="__codelineno-28-2"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
-<a href="#__codelineno-28-3" id="__codelineno-28-3" name="__codelineno-28-3"></a><span class="c1">// Вставить узел P между n1 и n2</span>
-<a href="#__codelineno-28-4" id="__codelineno-28-4" name="__codelineno-28-4"></a><span class="n">n1</span><span class="p">.</span><span class="na">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">P</span><span class="p">;</span>
-<a href="#__codelineno-28-5" id="__codelineno-28-5" name="__codelineno-28-5"></a><span class="n">P</span><span class="p">.</span><span class="na">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span><span class="p">;</span>
-<a href="#__codelineno-28-6" id="__codelineno-28-6" name="__codelineno-28-6"></a><span class="c1">// Удалить узел P</span>
-<a href="#__codelineno-28-7" id="__codelineno-28-7" name="__codelineno-28-7"></a><span class="n">n1</span><span class="p">.</span><span class="na">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span><span class="p">;</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.java</span><pre><code class="language-java"><a href="#__codelineno-28-1" id="__codelineno-28-1"></a><span class="sh-1">/* Вставка и удаление узлов */</span>
+<a href="#__codelineno-28-2" id="__codelineno-28-2"></a>TreeNode<span class="sh-4"> </span>P<span class="sh-4"> </span><span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">0</span>);
+<a href="#__codelineno-28-3" id="__codelineno-28-3"></a><span class="sh-1">// Вставить узел P между n1 и n2</span>
+<a href="#__codelineno-28-4" id="__codelineno-28-4"></a>n1.left <span class="sh-3">=</span> P;
+<a href="#__codelineno-28-5" id="__codelineno-28-5"></a>P.left <span class="sh-3">=</span> n2;
+<a href="#__codelineno-28-6" id="__codelineno-28-6"></a><span class="sh-1">// Удалить узел P</span>
+<a href="#__codelineno-28-7" id="__codelineno-28-7"></a>n1.left <span class="sh-3">=</span> n2;</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.cs</span><pre><span></span><code><a href="#__codelineno-29-1" id="__codelineno-29-1" name="__codelineno-29-1"></a><span class="cm">/* Вставка и удаление узлов */</span>
-<a href="#__codelineno-29-2" id="__codelineno-29-2" name="__codelineno-29-2"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
-<a href="#__codelineno-29-3" id="__codelineno-29-3" name="__codelineno-29-3"></a><span class="c1">// Вставить узел P между n1 и n2</span>
-<a href="#__codelineno-29-4" id="__codelineno-29-4" name="__codelineno-29-4"></a><span class="n">n1</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">P</span><span class="p">;</span>
-<a href="#__codelineno-29-5" id="__codelineno-29-5" name="__codelineno-29-5"></a><span class="n">P</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span><span class="p">;</span>
-<a href="#__codelineno-29-6" id="__codelineno-29-6" name="__codelineno-29-6"></a><span class="c1">// Удалить узел P</span>
-<a href="#__codelineno-29-7" id="__codelineno-29-7" name="__codelineno-29-7"></a><span class="n">n1</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span><span class="p">;</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.cs</span><pre><code class="language-csharp"><a href="#__codelineno-29-1" id="__codelineno-29-1"></a><span class="sh-1">/* Вставка и удаление узлов */</span>
+<a href="#__codelineno-29-2" id="__codelineno-29-2"></a><span class="sh-4">TreeNode</span> <span class="sh-4">P</span> <span class="sh-3">=</span> <span class="sh-3">new</span>(<span class="sh-2">0</span>);
+<a href="#__codelineno-29-3" id="__codelineno-29-3"></a><span class="sh-1">// Вставить узел P между n1 и n2</span>
+<a href="#__codelineno-29-4" id="__codelineno-29-4"></a>n1.left <span class="sh-3">=</span> P;
+<a href="#__codelineno-29-5" id="__codelineno-29-5"></a>P.left <span class="sh-3">=</span> n2;
+<a href="#__codelineno-29-6" id="__codelineno-29-6"></a><span class="sh-1">// Удалить узел P</span>
+<a href="#__codelineno-29-7" id="__codelineno-29-7"></a>n1.left <span class="sh-3">=</span> n2;</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.go</span><pre><span></span><code><a href="#__codelineno-30-1" id="__codelineno-30-1" name="__codelineno-30-1"></a><span class="cm">/* Вставка и удаление узлов */</span>
-<a href="#__codelineno-30-2" id="__codelineno-30-2" name="__codelineno-30-2"></a><span class="c1">// Вставить узел P между n1 и n2</span>
-<a href="#__codelineno-30-3" id="__codelineno-30-3" name="__codelineno-30-3"></a><span class="nx">p</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">NewTreeNode</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<a href="#__codelineno-30-4" id="__codelineno-30-4" name="__codelineno-30-4"></a><span class="nx">n1</span><span class="p">.</span><span class="nx">Left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">p</span>
-<a href="#__codelineno-30-5" id="__codelineno-30-5" name="__codelineno-30-5"></a><span class="nx">p</span><span class="p">.</span><span class="nx">Left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n2</span>
-<a href="#__codelineno-30-6" id="__codelineno-30-6" name="__codelineno-30-6"></a><span class="c1">// Удалить узел P</span>
-<a href="#__codelineno-30-7" id="__codelineno-30-7" name="__codelineno-30-7"></a><span class="nx">n1</span><span class="p">.</span><span class="nx">Left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n2</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.go</span><pre><code class="language-go"><a href="#__codelineno-30-1" id="__codelineno-30-1"></a><span class="sh-1">/* Вставка и удаление узлов */</span>
+<a href="#__codelineno-30-2" id="__codelineno-30-2"></a><span class="sh-1">// Вставить узел P между n1 и n2</span>
+<a href="#__codelineno-30-3" id="__codelineno-30-3"></a>p <span class="sh-3">:=</span> <span class="sh-5">NewTreeNode</span>(<span class="sh-2">0</span>)
+<a href="#__codelineno-30-4" id="__codelineno-30-4"></a>n1.Left <span class="sh-3">=</span> p
+<a href="#__codelineno-30-5" id="__codelineno-30-5"></a>p.Left <span class="sh-3">=</span> n2
+<a href="#__codelineno-30-6" id="__codelineno-30-6"></a><span class="sh-1">// Удалить узел P</span>
+<a href="#__codelineno-30-7" id="__codelineno-30-7"></a>n1.Left <span class="sh-3">=</span> n2</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.swift</span><pre><span></span><code><a href="#__codelineno-31-1" id="__codelineno-31-1" name="__codelineno-31-1"></a><span class="cm">/* Вставка и удаление узлов */</span>
-<a href="#__codelineno-31-2" id="__codelineno-31-2" name="__codelineno-31-2"></a><span class="kd">let</span><span class="w"> </span><span class="nv">P</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
-<a href="#__codelineno-31-3" id="__codelineno-31-3" name="__codelineno-31-3"></a><span class="c1">// Вставить узел P между n1 и n2</span>
-<a href="#__codelineno-31-4" id="__codelineno-31-4" name="__codelineno-31-4"></a><span class="n">n1</span><span class="p">.</span><span class="kr">left</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">P</span>
-<a href="#__codelineno-31-5" id="__codelineno-31-5" name="__codelineno-31-5"></a><span class="n">P</span><span class="p">.</span><span class="kr">left</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">n2</span>
-<a href="#__codelineno-31-6" id="__codelineno-31-6" name="__codelineno-31-6"></a><span class="c1">// Удалить узел P</span>
-<a href="#__codelineno-31-7" id="__codelineno-31-7" name="__codelineno-31-7"></a><span class="n">n1</span><span class="p">.</span><span class="kr">left</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">n2</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.swift</span><pre><code class="language-swift"><a href="#__codelineno-31-1" id="__codelineno-31-1"></a><span class="sh-1">/* Вставка и удаление узлов */</span>
+<a href="#__codelineno-31-2" id="__codelineno-31-2"></a><span class="sh-3">let</span> P <span class="sh-3">=</span> <span class="sh-5">TreeNode</span>(<span class="sh-5">x</span>: <span class="sh-2">0</span>)
+<a href="#__codelineno-31-3" id="__codelineno-31-3"></a><span class="sh-1">// Вставить узел P между n1 и n2</span>
+<a href="#__codelineno-31-4" id="__codelineno-31-4"></a>n1.left <span class="sh-3">=</span> P
+<a href="#__codelineno-31-5" id="__codelineno-31-5"></a>P.left <span class="sh-3">=</span> n2
+<a href="#__codelineno-31-6" id="__codelineno-31-6"></a><span class="sh-1">// Удалить узел P</span>
+<a href="#__codelineno-31-7" id="__codelineno-31-7"></a>n1.left <span class="sh-3">=</span> n2</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.js</span><pre><span></span><code><a href="#__codelineno-32-1" id="__codelineno-32-1" name="__codelineno-32-1"></a><span class="cm">/* Вставка и удаление узлов */</span>
-<a href="#__codelineno-32-2" id="__codelineno-32-2" name="__codelineno-32-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">P</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TreeNode</span><span class="p">(</span><span class="mf">0</span><span class="p">);</span>
-<a href="#__codelineno-32-3" id="__codelineno-32-3" name="__codelineno-32-3"></a><span class="c1">// Вставить узел P между n1 и n2</span>
-<a href="#__codelineno-32-4" id="__codelineno-32-4" name="__codelineno-32-4"></a><span class="nx">n1</span><span class="p">.</span><span class="nx">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">P</span><span class="p">;</span>
-<a href="#__codelineno-32-5" id="__codelineno-32-5" name="__codelineno-32-5"></a><span class="nx">P</span><span class="p">.</span><span class="nx">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n2</span><span class="p">;</span>
-<a href="#__codelineno-32-6" id="__codelineno-32-6" name="__codelineno-32-6"></a><span class="c1">// Удалить узел P</span>
-<a href="#__codelineno-32-7" id="__codelineno-32-7" name="__codelineno-32-7"></a><span class="nx">n1</span><span class="p">.</span><span class="nx">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n2</span><span class="p">;</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.js</span><pre><code class="language-javascript"><a href="#__codelineno-32-1" id="__codelineno-32-1"></a><span class="sh-1">/* Вставка и удаление узлов */</span>
+<a href="#__codelineno-32-2" id="__codelineno-32-2"></a><span class="sh-3">const</span> <span class="sh-2">P</span> <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">0</span>);
+<a href="#__codelineno-32-3" id="__codelineno-32-3"></a><span class="sh-1">// Вставить узел P между n1 и n2</span>
+<a href="#__codelineno-32-4" id="__codelineno-32-4"></a>n1.left <span class="sh-3">=</span> <span class="sh-2">P</span>;
+<a href="#__codelineno-32-5" id="__codelineno-32-5"></a><span class="sh-2">P</span>.left <span class="sh-3">=</span> n2;
+<a href="#__codelineno-32-6" id="__codelineno-32-6"></a><span class="sh-1">// Удалить узел P</span>
+<a href="#__codelineno-32-7" id="__codelineno-32-7"></a>n1.left <span class="sh-3">=</span> n2;</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.ts</span><pre><span></span><code><a href="#__codelineno-33-1" id="__codelineno-33-1" name="__codelineno-33-1"></a><span class="cm">/* Вставка и удаление узлов */</span>
-<a href="#__codelineno-33-2" id="__codelineno-33-2" name="__codelineno-33-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">P</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TreeNode</span><span class="p">(</span><span class="mf">0</span><span class="p">);</span>
-<a href="#__codelineno-33-3" id="__codelineno-33-3" name="__codelineno-33-3"></a><span class="c1">// Вставить узел P между n1 и n2</span>
-<a href="#__codelineno-33-4" id="__codelineno-33-4" name="__codelineno-33-4"></a><span class="nx">n1</span><span class="p">.</span><span class="nx">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">P</span><span class="p">;</span>
-<a href="#__codelineno-33-5" id="__codelineno-33-5" name="__codelineno-33-5"></a><span class="nx">P</span><span class="p">.</span><span class="nx">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n2</span><span class="p">;</span>
-<a href="#__codelineno-33-6" id="__codelineno-33-6" name="__codelineno-33-6"></a><span class="c1">// Удалить узел P</span>
-<a href="#__codelineno-33-7" id="__codelineno-33-7" name="__codelineno-33-7"></a><span class="nx">n1</span><span class="p">.</span><span class="nx">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n2</span><span class="p">;</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.ts</span><pre><code class="language-typescript"><a href="#__codelineno-33-1" id="__codelineno-33-1"></a><span class="sh-1">/* Вставка и удаление узлов */</span>
+<a href="#__codelineno-33-2" id="__codelineno-33-2"></a><span class="sh-3">const</span> <span class="sh-2">P</span> <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">0</span>);
+<a href="#__codelineno-33-3" id="__codelineno-33-3"></a><span class="sh-1">// Вставить узел P между n1 и n2</span>
+<a href="#__codelineno-33-4" id="__codelineno-33-4"></a>n1.left <span class="sh-3">=</span> <span class="sh-2">P</span>;
+<a href="#__codelineno-33-5" id="__codelineno-33-5"></a><span class="sh-2">P</span>.left <span class="sh-3">=</span> n2;
+<a href="#__codelineno-33-6" id="__codelineno-33-6"></a><span class="sh-1">// Удалить узел P</span>
+<a href="#__codelineno-33-7" id="__codelineno-33-7"></a>n1.left <span class="sh-3">=</span> n2;</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.dart</span><pre><span></span><code><a href="#__codelineno-34-1" id="__codelineno-34-1" name="__codelineno-34-1"></a><span class="cm">/* Вставка и удаление узлов */</span>
-<a href="#__codelineno-34-2" id="__codelineno-34-2" name="__codelineno-34-2"></a><span class="n">TreeNode</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="m">0</span><span class="p">);</span>
-<a href="#__codelineno-34-3" id="__codelineno-34-3" name="__codelineno-34-3"></a><span class="c1">// Вставить узел P между n1 и n2</span>
-<a href="#__codelineno-34-4" id="__codelineno-34-4" name="__codelineno-34-4"></a><span class="n">n1</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">;</span>
-<a href="#__codelineno-34-5" id="__codelineno-34-5" name="__codelineno-34-5"></a><span class="n">p</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span><span class="p">;</span>
-<a href="#__codelineno-34-6" id="__codelineno-34-6" name="__codelineno-34-6"></a><span class="c1">// Удалить узел P</span>
-<a href="#__codelineno-34-7" id="__codelineno-34-7" name="__codelineno-34-7"></a><span class="n">n1</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span><span class="p">;</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.dart</span><pre><code class="language-dart"><a href="#__codelineno-34-1" id="__codelineno-34-1"></a><span class="sh-1">/* Вставка и удаление узлов */</span>
+<a href="#__codelineno-34-2" id="__codelineno-34-2"></a><span class="sh-2">TreeNode</span> p <span class="sh-3">=</span> <span class="sh-2">TreeNode</span>(<span class="sh-2">0</span>);
+<a href="#__codelineno-34-3" id="__codelineno-34-3"></a><span class="sh-1">// Вставить узел P между n1 и n2</span>
+<a href="#__codelineno-34-4" id="__codelineno-34-4"></a>n1.left <span class="sh-3">=</span> p;
+<a href="#__codelineno-34-5" id="__codelineno-34-5"></a>p.left <span class="sh-3">=</span> n2;
+<a href="#__codelineno-34-6" id="__codelineno-34-6"></a><span class="sh-1">// Удалить узел P</span>
+<a href="#__codelineno-34-7" id="__codelineno-34-7"></a>n1.left <span class="sh-3">=</span> n2;</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.rs</span><pre><span></span><code><a href="#__codelineno-35-1" id="__codelineno-35-1" name="__codelineno-35-1"></a><span class="cm">/* Вставка и удаление узлов */</span>
-<a href="#__codelineno-35-2" id="__codelineno-35-2" name="__codelineno-35-2"></a><span class="kd">let</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
-<a href="#__codelineno-35-3" id="__codelineno-35-3" name="__codelineno-35-3"></a><span class="c1">// Вставить узел P между n1 и n2</span>
-<a href="#__codelineno-35-4" id="__codelineno-35-4" name="__codelineno-35-4"></a><span class="n">p</span><span class="p">.</span><span class="n">borrow_mut</span><span class="p">().</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">Rc</span><span class="p">::</span><span class="n">clone</span><span class="p">(</span><span class="o">&amp;</span><span class="n">n2</span><span class="p">));</span>
-<a href="#__codelineno-35-5" id="__codelineno-35-5" name="__codelineno-35-5"></a><span class="n">n1</span><span class="p">.</span><span class="n">borrow_mut</span><span class="p">().</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">Rc</span><span class="p">::</span><span class="n">clone</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="p">));</span>
-<a href="#__codelineno-35-6" id="__codelineno-35-6" name="__codelineno-35-6"></a><span class="c1">// Удалить узел P</span>
-<a href="#__codelineno-35-7" id="__codelineno-35-7" name="__codelineno-35-7"></a><span class="nb">drop</span><span class="p">(</span><span class="n">p</span><span class="p">);</span>
-<a href="#__codelineno-35-8" id="__codelineno-35-8" name="__codelineno-35-8"></a><span class="n">n1</span><span class="p">.</span><span class="n">borrow_mut</span><span class="p">().</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">Rc</span><span class="p">::</span><span class="n">clone</span><span class="p">(</span><span class="o">&amp;</span><span class="n">n2</span><span class="p">));</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.rs</span><pre><code class="language-rust"><a href="#__codelineno-35-1" id="__codelineno-35-1"></a><span class="sh-1">/* Вставка и удаление узлов */</span>
+<a href="#__codelineno-35-2" id="__codelineno-35-2"></a><span class="sh-3">let</span> p <span class="sh-3">=</span> <span class="sh-4">TreeNode</span><span class="sh-3">::</span><span class="sh-5">new</span>(<span class="sh-2">0</span>);
+<a href="#__codelineno-35-3" id="__codelineno-35-3"></a><span class="sh-1">// Вставить узел P между n1 и n2</span>
+<a href="#__codelineno-35-4" id="__codelineno-35-4"></a>p<span class="sh-3">.</span><span class="sh-5">borrow_mut</span>()<span class="sh-3">.</span>left <span class="sh-3">=</span> <span class="sh-4">Some</span>(<span class="sh-4">Rc</span><span class="sh-3">::</span><span class="sh-5">clone</span>(<span class="sh-3">&amp;</span>n2));
+<a href="#__codelineno-35-5" id="__codelineno-35-5"></a>n1<span class="sh-3">.</span><span class="sh-5">borrow_mut</span>()<span class="sh-3">.</span>left <span class="sh-3">=</span> <span class="sh-4">Some</span>(<span class="sh-4">Rc</span><span class="sh-3">::</span><span class="sh-5">clone</span>(<span class="sh-3">&amp;</span>p));
+<a href="#__codelineno-35-6" id="__codelineno-35-6"></a><span class="sh-1">// Удалить узел P</span>
+<a href="#__codelineno-35-7" id="__codelineno-35-7"></a><span class="sh-5">drop</span>(p);
+<a href="#__codelineno-35-8" id="__codelineno-35-8"></a>n1<span class="sh-3">.</span><span class="sh-5">borrow_mut</span>()<span class="sh-3">.</span>left <span class="sh-3">=</span> <span class="sh-4">Some</span>(<span class="sh-4">Rc</span><span class="sh-3">::</span><span class="sh-5">clone</span>(<span class="sh-3">&amp;</span>n2));</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.c</span><pre><span></span><code><a href="#__codelineno-36-1" id="__codelineno-36-1" name="__codelineno-36-1"></a><span class="cm">/* Вставка и удаление узлов */</span>
-<a href="#__codelineno-36-2" id="__codelineno-36-2" name="__codelineno-36-2"></a><span class="n">TreeNode</span><span class="w"> </span><span class="o">*</span><span class="n">P</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">newTreeNode</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
-<a href="#__codelineno-36-3" id="__codelineno-36-3" name="__codelineno-36-3"></a><span class="c1">// Вставить узел P между n1 и n2</span>
-<a href="#__codelineno-36-4" id="__codelineno-36-4" name="__codelineno-36-4"></a><span class="n">n1</span><span class="o">-&gt;</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">P</span><span class="p">;</span>
-<a href="#__codelineno-36-5" id="__codelineno-36-5" name="__codelineno-36-5"></a><span class="n">P</span><span class="o">-&gt;</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span><span class="p">;</span>
-<a href="#__codelineno-36-6" id="__codelineno-36-6" name="__codelineno-36-6"></a><span class="c1">// Удалить узел P</span>
-<a href="#__codelineno-36-7" id="__codelineno-36-7" name="__codelineno-36-7"></a><span class="n">n1</span><span class="o">-&gt;</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span><span class="p">;</span>
-<a href="#__codelineno-36-8" id="__codelineno-36-8" name="__codelineno-36-8"></a><span class="c1">// Освободить память</span>
-<a href="#__codelineno-36-9" id="__codelineno-36-9" name="__codelineno-36-9"></a><span class="n">free</span><span class="p">(</span><span class="n">P</span><span class="p">);</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.c</span><pre><code class="language-c"><a href="#__codelineno-36-1" id="__codelineno-36-1"></a><span class="sh-1">/* Вставка и удаление узлов */</span>
+<a href="#__codelineno-36-2" id="__codelineno-36-2"></a>TreeNode <span class="sh-3">*</span>P <span class="sh-3">=</span> <span class="sh-5">newTreeNode</span>(<span class="sh-2">0</span>);
+<a href="#__codelineno-36-3" id="__codelineno-36-3"></a><span class="sh-1">// Вставить узел P между n1 и n2</span>
+<a href="#__codelineno-36-4" id="__codelineno-36-4"></a>n1<span class="sh-3">-&gt;</span>left <span class="sh-3">=</span> P;
+<a href="#__codelineno-36-5" id="__codelineno-36-5"></a>P<span class="sh-3">-&gt;</span>left <span class="sh-3">=</span> n2;
+<a href="#__codelineno-36-6" id="__codelineno-36-6"></a><span class="sh-1">// Удалить узел P</span>
+<a href="#__codelineno-36-7" id="__codelineno-36-7"></a>n1<span class="sh-3">-&gt;</span>left <span class="sh-3">=</span> n2;
+<a href="#__codelineno-36-8" id="__codelineno-36-8"></a><span class="sh-1">// Освободить память</span>
+<a href="#__codelineno-36-9" id="__codelineno-36-9"></a><span class="sh-5">free</span>(P);</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.kt</span><pre><span></span><code><a href="#__codelineno-37-1" id="__codelineno-37-1" name="__codelineno-37-1"></a><span class="cm">/* Вставка и удаление узлов */</span>
-<a href="#__codelineno-37-2" id="__codelineno-37-2" name="__codelineno-37-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">P</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TreeNode</span><span class="p">(</span><span class="m">0</span><span class="p">)</span>
-<a href="#__codelineno-37-3" id="__codelineno-37-3" name="__codelineno-37-3"></a><span class="c1">// Вставить узел P между n1 и n2</span>
-<a href="#__codelineno-37-4" id="__codelineno-37-4" name="__codelineno-37-4"></a><span class="n">n1</span><span class="p">.</span><span class="na">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">P</span>
-<a href="#__codelineno-37-5" id="__codelineno-37-5" name="__codelineno-37-5"></a><span class="n">P</span><span class="p">.</span><span class="na">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span>
-<a href="#__codelineno-37-6" id="__codelineno-37-6" name="__codelineno-37-6"></a><span class="c1">// Удалить узел P</span>
-<a href="#__codelineno-37-7" id="__codelineno-37-7" name="__codelineno-37-7"></a><span class="n">n1</span><span class="p">.</span><span class="na">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-37-1" id="__codelineno-37-1"></a><span class="sh-1">/* Вставка и удаление узлов */</span>
+<a href="#__codelineno-37-2" id="__codelineno-37-2"></a><span class="sh-3">val</span> P <span class="sh-3">=</span> <span class="sh-5">TreeNode</span>(<span class="sh-2">0</span>)
+<a href="#__codelineno-37-3" id="__codelineno-37-3"></a><span class="sh-1">// Вставить узел P между n1 и n2</span>
+<a href="#__codelineno-37-4" id="__codelineno-37-4"></a>n1.left <span class="sh-3">=</span> P
+<a href="#__codelineno-37-5" id="__codelineno-37-5"></a>P.left <span class="sh-3">=</span> n2
+<a href="#__codelineno-37-6" id="__codelineno-37-6"></a><span class="sh-1">// Удалить узел P</span>
+<a href="#__codelineno-37-7" id="__codelineno-37-7"></a>n1.left <span class="sh-3">=</span> n2</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">binary_tree.rb</span><pre><span></span><code><a href="#__codelineno-38-1" id="__codelineno-38-1" name="__codelineno-38-1"></a><span class="c1"># Вставка и удаление узлов</span>
-<a href="#__codelineno-38-2" id="__codelineno-38-2" name="__codelineno-38-2"></a><span class="n">_p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">TreeNode</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<a href="#__codelineno-38-3" id="__codelineno-38-3" name="__codelineno-38-3"></a><span class="c1"># Вставить узел _p между n1 и n2</span>
-<a href="#__codelineno-38-4" id="__codelineno-38-4" name="__codelineno-38-4"></a><span class="n">n1</span><span class="o">.</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_p</span>
-<a href="#__codelineno-38-5" id="__codelineno-38-5" name="__codelineno-38-5"></a><span class="n">_p</span><span class="o">.</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span>
-<a href="#__codelineno-38-6" id="__codelineno-38-6" name="__codelineno-38-6"></a><span class="c1"># Удаление узла</span>
-<a href="#__codelineno-38-7" id="__codelineno-38-7" name="__codelineno-38-7"></a><span class="n">n1</span><span class="o">.</span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2</span>
-</code></pre></div>
+<div class="highlight"><span class="filename">binary_tree.rb</span><pre><code class="language-ruby"><a href="#__codelineno-38-1" id="__codelineno-38-1"></a><span class="sh-1"># Вставка и удаление узлов</span>
+<a href="#__codelineno-38-2" id="__codelineno-38-2"></a><span class="sh-4">_p</span> <span class="sh-3">=</span> <span class="sh-2">TreeNode</span>.<span class="sh-3">new</span>(<span class="sh-2">0</span>)
+<a href="#__codelineno-38-3" id="__codelineno-38-3"></a><span class="sh-1"># Вставить узел _p между n1 и n2</span>
+<a href="#__codelineno-38-4" id="__codelineno-38-4"></a>n1.<span class="sh-5">left</span> <span class="sh-3">=</span> <span class="sh-2">_p</span>
+<a href="#__codelineno-38-5" id="__codelineno-38-5"></a><span class="sh-2">_p</span>.<span class="sh-5">left</span> <span class="sh-3">=</span> n2
+<a href="#__codelineno-38-6" id="__codelineno-38-6"></a><span class="sh-1"># Удаление узла</span>
+<a href="#__codelineno-38-7" id="__codelineno-38-7"></a>n1.<span class="sh-5">left</span> <span class="sh-3">=</span> n2</code></pre></div>
 </div>
 </div>
 </div>

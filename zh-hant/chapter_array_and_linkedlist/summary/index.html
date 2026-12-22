@@ -26,6 +26,7 @@
 <style>:root{--md-text-font:"Noto Sans TC";--md-code-font:"JetBrains Mono"}</style>
 <link href="../../stylesheets/extra.css" rel="stylesheet"/>
 <link href="../../stylesheets/animation_player.css" rel="stylesheet"/>
+<link href="../../stylesheets/shiki.3995c2144aa1.css" rel="stylesheet"/>
 <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
 <script data-ha-shared-palette="1">
 /* Share only the palette across language roots; other preferences stay scoped. */
@@ -1934,8 +1935,7 @@
 <p><strong>Q</strong>：為什麼陣列要求元素的型別相同，介紹鏈結串列時卻沒有強調這個要求？</p>
 <p>鏈結串列由節點組成，節點之間以參照（指標）相連，各節點可以儲存不同型別的資料，例如 <code>int</code>、<code>double</code>、<code>string</code>、<code>object</code> 等。</p>
 <p>陣列的元素則必須具備相同型別，才能藉由計算位移量找到對應的元素。例如，假設陣列同時包含 <code>int</code> 和 <code>long</code> 兩種型別的元素，每個元素分別占 4 位元組或 8 位元組，就無法使用以下公式計算位移量，因為陣列中有兩種不同的「元素長度」。</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1"># 元素的記憶體位址 = 陣列的記憶體位址（第一個元素的位址） + 元素長度 * 元素索引</span>
-</code></pre></div>
+<div class="highlight"><pre><code class="language-shell"><a href="#__codelineno-0-1" id="__codelineno-0-1"></a><span class="sh-1"># 元素的記憶體位址 = 陣列的記憶體位址（第一個元素的位址） + 元素長度 * 元素索引</span></code></pre></div>
 <p><strong>Q</strong>：刪除節點 <code>P</code> 後，需要將 <code>P.next</code> 設為 <code>None</code> 嗎？</p>
 <p>可以保留 <code>P.next</code> 的原值。就這條鏈結串列而言，從頭節點走訪到尾節點都不會再遇到 <code>P</code>，這表示節點 <code>P</code> 已從串列中刪除。此時節點 <code>P</code> 指向何處，都不會影響這條串列。</p>
 <p>單就資料結構與演算法的解題而言，只要程式邏輯正確，保留連結並無妨。在實作標準函式庫時，斷開連結更安全，邏輯也更清楚。若保留連結，而被刪除的節點未正常回收，後繼節點的記憶體回收也會受到影響。</p>
