@@ -1,4 +1,4 @@
-﻿/**
+/**
 * File: hash_map_open_addressing.cs
 * Created Time: 2023-06-26
 * Author: hpstory (hpstory1024@163.com)
@@ -35,8 +35,9 @@ class HashMapOpenAddressing {
     int FindBucket(int key) {
         int index = HashFunc(key);
         int firstTombstone = -1;
-        // 线性探测，当遇到空桶时跳出
-        while (buckets[index] != null) {
+        // 线性探测，当遇到空桶时跳出；最多探测 capacity 次，避免全表无空桶时死循环
+        for (int i = 0; i < capacity; i++) {
+            if (buckets[index] == null) break;
             // 若遇到 key ，返回对应的桶索引
             if (buckets[index].key == key) {
                 // 若之前遇到了删除标记，则将键值对移动至该索引处
