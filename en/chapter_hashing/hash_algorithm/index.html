@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/315f628a02ec0a48d85abba3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_hashing/hash_algorithm/" hreflang="zh">
+<a class="md-select__link" href="/chapter_hashing/hash_algorithm/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_hashing/hash_algorithm/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_hashing/hash_algorithm/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_hashing/hash_algorithm/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_hashing/hash_algorithm/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_hashing/hash_algorithm/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_hashing/hash_algorithm/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_hashing/hash_algorithm/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_hashing/hash_algorithm/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_hashing/hash_algorithm/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_hashing/hash_algorithm/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1951,7 +1951,7 @@
 <h1 id="63-hash-algorithms">6.3   Hash algorithms<a class="headerlink" href="#63-hash-algorithms" title="Permanent link">¶</a></h1>
 <p>The previous two sections explained how hash tables work and how they handle collisions. Both open addressing and chaining <strong>keep a hash table working correctly when collisions occur, but neither reduces the number of collisions</strong>.</p>
 <p>Frequent collisions can sharply degrade hash table performance. Figure 6-8 shows a hash table with chaining. Ideally, the pairs are evenly distributed across buckets, giving the fastest lookups. In the worst case, all pairs land in a single bucket, and lookup time degrades to <span class="arithmatex">\(O(n)\)</span>.</p>
-<p><ha-svg-figure aria-label="Best- and worst-case distributions in a hash table with chaining: Six key-value pairs: O(1) lookup with an even distribution and O(n) with a single chain" class="animation-figure" data-book-key="en/chapter_hashing/hash_algorithm.assets/hash_collision_best_worst_condition.png" data-dark-src="/assets/figure-svg/figures/fb4c33c7b9869be6d25f816e.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/216ef269a1b49599b04e8a5c.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_hashing/hash_algorithm.assets/hash_collision_best_worst_condition.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Best and worst cases for hash collisions</object><object aria-hidden="true" data="/en/chapter_hashing/hash_algorithm.assets/hash_collision_best_worst_condition.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Best and worst cases for hash collisions</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Best- and worst-case distributions in a hash table with chaining: Six key-value pairs: O(1) lookup with an even distribution and O(n) with a single chain" class="animation-figure" data-book-key="en/chapter_hashing/hash_algorithm.assets/hash_collision_best_worst_condition.png" data-dark-src="/assets/figure-svg/figures/db8c25b0995c078b6e8cd4f4.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/22cbac299431f5d9c68ffd7c.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_hashing/hash_algorithm.assets/hash_collision_best_worst_condition.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Best and worst cases for hash collisions</object><object aria-hidden="true" data="/en/chapter_hashing/hash_algorithm.assets/hash_collision_best_worst_condition.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Best and worst cases for hash collisions</object></ha-svg-figure></p>
 <p align="center"> Figure 6-8   Best and worst cases for hash collisions </p><div class="ha-sr-only figure-description"><h2>Description of Figure 6-8: Best- and worst-case distributions in a hash table with chaining</h2><p>The same six key-value pairs take different numbers of comparisons to search, depending on whether they are evenly distributed or all in one bucket.</p><p>The title at the upper left reads “Hash table with chaining.” Two pale green panels, one above the other, show the best and worst cases for the same six key-value pairs, (k₁, s₁) through (k₆, s₆).</p><p>On the left of each panel, a pale blue column represents the bucket array. It contains the head of each nonempty bucket’s list and an ellipsis (…) for the remaining buckets. Horizontal arrows on the right link the nodes in each bucket’s singly linked list.</p><p>The upper panel shows the best case: the pairs are evenly distributed across buckets, and lookup takes O(1) time. The six pairs are spread evenly across the three buckets shown. The first links (k₁, s₁) → (k₂, s₂), the second (k₃, s₃) → (k₄, s₄), and the third (k₅, s₅) → (k₆, s₆). Each list is short, with just 2 nodes, so lookup takes a constant number of comparisons once the bucket is located. As the data set grows, O(1) lookup also requires a suitable load factor to keep the average chain length constant. An even distribution alone does not guarantee this bound.</p><p>The lower panel shows the worst case: all pairs land in one bucket, and lookup takes O(n) time. All six pairs map to the first bucket and form a singly linked list of 6 nodes: (k₁, s₁) → (k₂, s₂) → (k₃, s₃) → (k₄, s₄) → (k₅, s₅) → (k₆, s₆). The remaining buckets below, represented by an ellipsis, are empty. The hash table has effectively become a singly linked list. Finding its last element requires checking all n nodes.</p><p>Trace a lookup for k₆. In the upper panel, locate the third bucket and check only k₅ and k₆. In the lower panel, start at k₁ and traverse the entire chain, checking all 6 entries.</p><p>The hash algorithm should spread the keys as evenly as possible. Combined with a suitable load factor, this keeps chains short and avoids concentrating all keys in one bucket.</p></div>
 <p><strong>The hash function determines how the key-value pairs are distributed</strong>. Recall its two steps: compute the hash value, then take the remainder modulo the array length.</p>
 <div class="highlight"><pre><code class="language-shell"><a href="#__codelineno-0-1" id="__codelineno-0-1"></a><span class="sh-4">index</span> <span class="sh-6">=</span> <span class="sh-6">hash</span>(<span class="sh-4">key</span>) <span class="sh-6">%</span> <span class="sh-6">capacity</span></code></pre></div>

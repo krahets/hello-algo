@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/e5aac88ee1d4deb0dce936ce.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/174d5a532b6d7fb339718ff3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -107,32 +107,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_hashing/hash_algorithm/" hreflang="zh">
+<a class="md-select__link" href="/chapter_hashing/hash_algorithm/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_hashing/hash_algorithm/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_hashing/hash_algorithm/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_hashing/hash_algorithm/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_hashing/hash_algorithm/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_hashing/hash_algorithm/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_hashing/hash_algorithm/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_hashing/hash_algorithm/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_hashing/hash_algorithm/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_hashing/hash_algorithm/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_hashing/hash_algorithm/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1945,7 +1945,7 @@
 <h1 id="63">6.3   ハッシュアルゴリズム<a class="headerlink" href="#63" title="この見出しへのリンク">¶</a></h1>
 <p>前の 2 節では、ハッシュ表の仕組みと衝突の処理方法を学びました。オープンアドレス法とチェイン法はどちらも、<strong>衝突が起きても表が正しく動作するようにできますが、衝突そのものを減らすことはできません</strong>。</p>
 <p>衝突が頻繁に起きると、ハッシュ表の性能は急激に低下します。図 6-8 のように、チェイン法では、各バケットにペアが均等に分布するのが理想で、このとき検索効率は最も高くなります。最悪の場合はすべてのペアが同じバケットに入り、時間計算量は <span class="arithmatex">\(O(n)\)</span> まで悪化します。</p>
-<p><ha-svg-figure aria-label="チェイン法によるハッシュ表の最良の場合と最悪の場合：6 組のペアが均等に分布する場合の O(1) と、1 バケットに集中する場合の O(n)" class="animation-figure" data-book-key="ja/chapter_hashing/hash_algorithm.assets/hash_collision_best_worst_condition.png" data-dark-src="/assets/figure-svg/figures/924771a7bf659976ae91a1fa.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/874d279aecb1d98d71b35b0b.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_hashing/hash_algorithm.assets/hash_collision_best_worst_condition.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">ハッシュ衝突の最良の場合と最悪の場合</object><object aria-hidden="true" data="/ja/chapter_hashing/hash_algorithm.assets/hash_collision_best_worst_condition.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">ハッシュ衝突の最良の場合と最悪の場合</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="チェイン法によるハッシュ表の最良の場合と最悪の場合：6 組のペアが均等に分布する場合の O(1) と、1 バケットに集中する場合の O(n)" class="animation-figure" data-book-key="ja/chapter_hashing/hash_algorithm.assets/hash_collision_best_worst_condition.png" data-dark-src="/assets/figure-svg/figures/0442dc438ce507e07d2ca2b0.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/a6e9f43e5cb0ba28b9348194.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_hashing/hash_algorithm.assets/hash_collision_best_worst_condition.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">ハッシュ衝突の最良の場合と最悪の場合</object><object aria-hidden="true" data="/ja/chapter_hashing/hash_algorithm.assets/hash_collision_best_worst_condition.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">ハッシュ衝突の最良の場合と最悪の場合</object></ha-svg-figure></p>
 <p align="center"> 図 6-8   ハッシュ衝突の最良の場合と最悪の場合 </p><div class="ha-sr-only figure-description"><h2>図解 6-8：チェイン法によるハッシュ表の最良の場合と最悪の場合</h2><p>同じ 6 組のキーと値でも、複数のバケットに均等に分かれる場合と 1 つに集中する場合とでは、探索に必要な比較回数が異なります。</p><p>左上に「チェイン法によるハッシュ表」という見出しがあります。上下に並ぶ薄緑色の 2 つのパネルは、同じ 6 組のペア (k₁, s₁) から (k₆, s₆) を使って、最良の場合と最悪の場合を示しています。</p><p>各パネルの左側にある水色の縦の列がバケット配列です。空でない各バケットには連結リストの先頭ノードがあり、残りのバケットは「…」で省略されています。右側では、横向きの矢印が各バケットの単方向連結リストのノードをつないでいます。</p><p>上のパネルは「最良の場合：ペアが各バケットに均等に分布し、時間計算量は O(1)」です。6 組のペアが図中の 3 個のバケットに均等に分かれています。最初のバケットには (k₁, s₁) → (k₂, s₂)、次には (k₃, s₃) → (k₄, s₄)、最後には (k₅, s₅) → (k₆, s₆) が入っています。各リストはわずか 2 ノードなので、バケットを特定すれば定数回の比較で探索できます。データが増えても O(1) で検索するには、負荷率を適切に保ち、リストの平均長を定数に抑える必要があります。均等に分布するだけでこの計算量が保証されるわけではありません。</p><p>下のパネルは「最悪の場合：すべてのペアが 1 個のバケットに集中し、時間計算量は O(n)」です。6 組すべてが最初のバケットに入り、(k₁, s₁) → (k₂, s₂) → (k₃, s₃) → (k₄, s₄) → (k₅, s₅) → (k₆, s₆) という 6 ノードの単方向連結リストを作ります。その下のバケットはすべて空で、省略記号で示されています。この状態ではハッシュ表は単方向連結リストそのものになり、末尾の要素を探すには n 個のノードをすべてたどる必要があります。</p><p>図に沿って k₆ を探してみます。上の図では 3 番目のバケットで k₅、k₆ の 2 つを調べるだけです。下の図では k₁ から末尾まで、6 つすべてを調べます。</p><p>キーができるだけ均等に分かれるハッシュアルゴリズムを使い、負荷率を適切に保ってリストの長さを抑えます。すべてのキーが同じバケットに集中するのを避けるためです。</p></div>
 <p><strong>キーと値のペアがどう分布するかは、ハッシュ関数によって決まります</strong>。ハッシュ関数の計算手順を思い出しましょう。まずハッシュ値を求め、それを配列の長さで割った余りを取ります。</p>
 <div class="highlight"><pre><code class="language-shell"><a href="#__codelineno-0-1" id="__codelineno-0-1"></a><span class="sh-4">index</span> <span class="sh-6">=</span> <span class="sh-6">hash</span>(<span class="sh-4">key</span>) <span class="sh-6">%</span> <span class="sh-6">capacity</span></code></pre></div>

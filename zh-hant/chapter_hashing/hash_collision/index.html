@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/21676f8f5d6e42cfec41d8e2.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/21541e0bd497dbb49e2c8ee0.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_hashing/hash_collision/" hreflang="zh">
+<a class="md-select__link" href="/chapter_hashing/hash_collision/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_hashing/hash_collision/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_hashing/hash_collision/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_hashing/hash_collision/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_hashing/hash_collision/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_hashing/hash_collision/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_hashing/hash_collision/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_hashing/hash_collision/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_hashing/hash_collision/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_hashing/hash_collision/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_hashing/hash_collision/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -2002,7 +2002,7 @@
 <p>改良雜湊表結構的方法主要有「鏈結法」與「開放定址法」兩種。</p>
 <h2 id="621">6.2.1   鏈結法<a class="headerlink" href="#621" title="Permanent link">¶</a></h2>
 <p>原本的雜湊表每個桶只能存放一個鍵值對。<u>鏈結法（separate chaining）</u>將桶中的單一元素改為鏈結串列，每個節點存放一個鍵值對，讓所有發生碰撞的鍵值對都存在同一條串列中。圖 6-5 是一個採用鏈結法的雜湊表。</p>
-<p><ha-svg-figure aria-label="鏈結法雜湊表：五個雜湊桶各自存放碰撞元素的鏈結串列" class="animation-figure" data-book-key="zh-hant/chapter_hashing/hash_collision.assets/hash_table_chaining.png" data-dark-src="/assets/figure-svg/figures/5087bc85900f3987ce6e9ec1.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/44d00a7402ba8614fbb00852.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_hashing/hash_collision.assets/hash_table_chaining.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">鏈結法雜湊表</object><object aria-hidden="true" data="/zh-hant/chapter_hashing/hash_collision.assets/hash_table_chaining.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">鏈結法雜湊表</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="鏈結法雜湊表：五個雜湊桶各自存放碰撞元素的鏈結串列" class="animation-figure" data-book-key="zh-hant/chapter_hashing/hash_collision.assets/hash_table_chaining.png" data-dark-src="/assets/figure-svg/figures/bd2b915d4610b278b70b58c0.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/1624937b4ef6140c450ac85c.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_hashing/hash_collision.assets/hash_table_chaining.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">鏈結法雜湊表</object><object aria-hidden="true" data="/zh-hant/chapter_hashing/hash_collision.assets/hash_table_chaining.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">鏈結法雜湊表</object></ha-svg-figure></p>
 <p align="center"> 圖 6-5   鏈結法雜湊表 </p><div class="ha-sr-only figure-description"><h3>圖解 6-5：鏈結法雜湊表</h3><p>每個雜湊桶對應一條單向鏈結串列，每個節點存放一個鍵值對。若多個 key 除以 100 的餘數相同，它們就會落在同一個桶中，沿著該桶的鏈結串列依序相連。</p><p>左側說明框給出定義：「鏈結法：每個桶各存一條鏈結串列，包含所有發生碰撞的元素。」下方另註明：「雜湊函式 key % 100；末兩位相同的 key 會發生雜湊碰撞。」</p><p>右側分為三個直欄：標示「索引」的欄位、淺藍色的「陣列」欄，以及向右延伸的淺綠色區域「鏈結串列（每個節點存放一個鍵值對）」。藍色的陣列欄存放各非空串列的首節點，同一個桶裡其餘發生碰撞的節點則以向右的單向箭頭依序相連。</p><p>圖中畫出 00、37、50、76、83 五個非空桶。其餘索引與桶以刪節號省略，實際的陣列不只五格。逐一計算，圖中共有 13 個鍵值對。下表依桶列出鍵值對從串列開頭到尾端的順序。</p><table><caption>圖中各桶及其鏈結串列的順序</caption><thead><tr><th scope="col">桶索引</th><th scope="col">從開頭到尾端的鍵值對</th></tr></thead><tbody><tr><th scope="row">00</th><td>(200,A) → (500,F) → (300,J)</td></tr><tr><th scope="row">37</th><td>(937,B) → (637,G) → (437,K) → (237,M)</td></tr><tr><th scope="row">50</th><td>(750,C) → (850,H)</td></tr><tr><th scope="row">76</th><td>(276,D)</td></tr><tr><th scope="row">83</th><td>(583,E) → (683,I) → (283,L)</td></tr></tbody></table><p>查詢時，先用 key % 100 找到桶，再沿著該桶的鏈結串列逐一比對完整的 key，直到找到相符的鍵或抵達串列尾端。以查找 437 為例：437 % 100 = 37，因此先進入桶 37，依序檢查 937、637，在第 3 個節點找到 437，取出值 K。圖中的連線只顯示目前的串列順序，並未指定各節點的插入順序。</p><p>鏈結法將桶陣列與鏈結串列搭配使用。無論有多少個 key 因為末兩位相同而發生碰撞，都可以共存在同一個桶的鏈結串列中，不會互相覆寫。</p></div>
 <p>採用鏈結法後，雜湊表的各項操作會有以下變化。</p>
 <ul>
@@ -3481,11 +3481,11 @@
 <li><strong>查找元素</strong>：若發生雜湊碰撞，就以相同的步長向後依序探測，找到對應的元素後回傳 <code>value</code>。如果遇到空桶，表示目標元素不在雜湊表中，便回傳 <code>None</code>。</li>
 </ul>
 <p>圖 6-6 顯示採用開放定址法（線性探測）的雜湊表如何存放鍵值對。依照圖中的雜湊函式，末兩位相同的 <code>key</code> 都會對應到同一個桶。經過線性探測，這些鍵值對會依序放在該桶及其下方的桶中。</p>
-<p><ha-svg-figure aria-label="步長為 1 的線性探測：起始桶 00 與 76 的兩組線性探測群集" class="animation-figure" data-book-key="zh-hant/chapter_hashing/hash_collision.assets/hash_table_linear_probing.png" data-dark-src="/assets/figure-svg/figures/69ece128f53f5c0aea332e88.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/899fe8a4b60729e4ce8f2597.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_hashing/hash_collision.assets/hash_table_linear_probing.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">開放定址法（線性探測）雜湊表的鍵值對分布</object><object aria-hidden="true" data="/zh-hant/chapter_hashing/hash_collision.assets/hash_table_linear_probing.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">開放定址法（線性探測）雜湊表的鍵值對分布</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="步長為 1 的線性探測：起始桶 00 與 76 的兩組線性探測群集" class="animation-figure" data-book-key="zh-hant/chapter_hashing/hash_collision.assets/hash_table_linear_probing.png" data-dark-src="/assets/figure-svg/figures/ccbcdfcf7f26043c637a0e40.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/fb5b2dccf38ae0728b7d2046.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_hashing/hash_collision.assets/hash_table_linear_probing.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">開放定址法（線性探測）雜湊表的鍵值對分布</object><object aria-hidden="true" data="/zh-hant/chapter_hashing/hash_collision.assets/hash_table_linear_probing.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">開放定址法（線性探測）雜湊表的鍵值對分布</object></ha-svg-figure></p>
 <p align="center"> 圖 6-6   開放定址法（線性探測）雜湊表的鍵值對分布 </p><div class="ha-sr-only figure-description"><h4>圖解 6-6：步長為 1 的線性探測</h4><p>所有鍵值對都直接存在桶陣列中，無需額外的鏈結串列。發生雜湊碰撞時，從起始桶以步長 1 向下做線性探測，將鍵值對放入遇到的第一個空桶。</p><p>左側說明框標示「開放定址法：線性探測，步長為 1」，下方註明「雜湊函式 key % 100；末兩位相同的 key 會發生雜湊碰撞」。</p><p>右側只有一個一維桶陣列，每格最多存放一個鍵值對。「索引」欄與「陣列」欄之間有兩個左大括號。上方括號將連續 3 個桶對應到粗體索引 00，下方括號將連續 5 個桶對應到粗體索引 76，表示這兩組元素的雜湊起始桶分別是 00 與 76。</p><p>上方三格的索引 00、01、02 與下方的 76、77、78 都直接標在圖上。676、776 位於緊接在 78 後面的兩格，索引欄以刪節號省略了數字。根據連續編號可推算為 79、80，下表已註明兩者是推算值。鍵 076 是圖中在前方補零、寫成三位數的結果。</p><p>表中的起始桶由 key % 100 算出，對應到大括號所指的 00 或 76。起始桶可能和實際存放元素的桶不同。若從空表開始，將每組元素依表中順序插入，就能得到圖中的排列，但無法據此斷定只有一種插入順序。</p><table><caption>圖中的起始桶與實際存放位置</caption><thead><tr><th scope="col">實際桶索引</th><th scope="col">鍵</th><th scope="col">值</th><th scope="col">起始桶（key % 100）</th></tr></thead><tbody><tr><th scope="row">00</th><td>200</td><td>A</td><td>00</td></tr><tr><th scope="row">01</th><td>500</td><td>D</td><td>00</td></tr><tr><th scope="row">02</th><td>300</td><td>Y</td><td>00</td></tr><tr><th scope="row">76</th><td>076</td><td>H</td><td>76</td></tr><tr><th scope="row">77</th><td>876</td><td>I</td><td>76</td></tr><tr><th scope="row">78</th><td>276</td><td>E</td><td>76</td></tr><tr><th scope="row">79（由相鄰位置推算，圖中未標示）</th><td>676</td><td>T</td><td>76</td></tr><tr><th scope="row">80（由相鄰位置推算，圖中未標示）</th><td>776</td><td>X</td><td>76</td></tr></tbody></table><p>兩個大括號顯示發生碰撞的元素往後聚集的結果。依圖查找鍵 276：先算出 276 % 100 = 76。桶 76 存的是鍵 076，並不相符。接著檢查桶 77 的 876，仍不相符。直到桶 78 才找到鍵 276，回傳值 E。</p><p>開放定址法採用線性探測時，元素在陣列中的實際索引可能落在其雜湊起始桶之後。查詢時同樣必須從 key % 100 對應的起始桶開始，以步長 1 向後逐一比對 key。</p></div>
 <p>不過，<strong>線性探測容易產生「群聚現象」</strong>。陣列中連續被占用的區段越長，新元素在這段區間發生碰撞的機率就越高，使這個群集進一步擴大。如此形成惡性循環，最後會降低新增、刪除、查詢與更新的效率。</p>
 <p>請留意，<strong>在採用開放定址法的雜湊表中，不能直接刪除元素</strong>。直接刪除會在陣列中留下一個空桶 <code>None</code>。查詢時，線性探測遇到這個空桶就會結束，無法再繼續查找空桶後方的元素，程式便可能誤判這些元素不存在，如圖 6-7 所示。</p>
-<p><ha-svg-figure aria-label="開放定址法的刪除問題" class="animation-figure" data-book-key="zh-hant/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.png" data-dark-src="/assets/figure-svg/figures/81058f5e96ca11573f4edfea.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/87aa0ab673aa6507989505ff.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">開放定址法中直接刪除元素造成的查詢問題</object><object aria-hidden="true" data="/zh-hant/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">開放定址法中直接刪除元素造成的查詢問題</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="開放定址法的刪除問題" class="animation-figure" data-book-key="zh-hant/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.png" data-dark-src="/assets/figure-svg/figures/70865a4dda3c0a2715e6de2a.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/bdd23231bcd41d92eea85e87.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">開放定址法中直接刪除元素造成的查詢問題</object><object aria-hidden="true" data="/zh-hant/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">開放定址法中直接刪除元素造成的查詢問題</object></ha-svg-figure></p>
 <p align="center"> 圖 6-7   開放定址法中直接刪除元素造成的查詢問題 </p><div class="ha-sr-only figure-description"><h4>圖解 6-7：開放定址法的刪除問題</h4><p>在採用開放定址法的雜湊表中，若直接將刪除元素後的桶設為 None，就會中斷線性探測，使後方發生碰撞的元素被誤判為不存在。</p><p>本例沿用步長為 1 的線性探測，以 key % 100 算出起始桶，遇到真正的空桶 None 就停止查找。索引 77 原本存放的 (876, I) 已被直接刪除，該位置設為 None。</p><p>桶 78 及其後兩格的元素仍然存在。圖中以灰色顯示這些元素，表示前方的空桶中斷了查找。圖中沒有直接標出 676、776 的索引，由它們緊接在 78 後面的兩格，可推算索引為 79、80。</p><table><caption>刪除後各位置的內容</caption><thead><tr><th scope="col">桶或位置</th><th scope="col">刪除後的內容</th></tr></thead><tbody><tr><th scope="row">00</th><td>(200,A)</td></tr><tr><th scope="row">01</th><td>(500,D)</td></tr><tr><th scope="row">02</th><td>(300,Y)</td></tr><tr><th scope="row">76</th><td>(076,H)</td></tr><tr><th scope="row">77</th><td>None，原為 (876,I)</td></tr><tr><th scope="row">78</th><td>(276,E)，仍在桶中</td></tr><tr><th scope="row">79（由相鄰位置推算，圖中未標示）</th><td>(676,T)，仍在後方</td></tr><tr><th scope="row">80（由相鄰位置推算，圖中未標示）</th><td>(776,X)，仍在後方</td></tr></tbody></table><p>查找 276 時，先比對桶 76 中的鍵 076，結果不符。接著在桶 77 遇到 None，查找便提早結束，無法到達桶 78 中的 (276, E)。查找 676、776 也從桶 76 開始，同樣會在桶 77 中斷。</p><p>依照「遇到真正的空位 None 就停止」的規則，刪除元素時不能直接將該位置清空。正文使用延遲刪除標記 TOMBSTONE，讓查找經過已刪除元素的桶時，能繼續向後探測。本圖顯示尚未使用這個標記時，探測中斷的情況。</p></div>
 <p>為了解決這個問題，可以採用<u>延遲刪除（lazy deletion）</u>：刪除時不直接從雜湊表移除元素，<strong>而是用常數 <code>TOMBSTONE</code> 標記這個桶</strong>。此時 <code>None</code> 和 <code>TOMBSTONE</code> 都表示空桶，都能放入鍵值對。差別在於線性探測遇到 <code>TOMBSTONE</code> 時要繼續往後找，因為後面可能還有鍵值對。</p>
 <p>然而，<strong>延遲刪除可能會讓雜湊表的效能下降得更快</strong>。每次刪除都會留下一個刪除標記。隨著 <code>TOMBSTONE</code> 增多，線性探測可能要跳過好幾個 <code>TOMBSTONE</code> 才能找到目標元素，搜尋所需的時間也會增加。</p>

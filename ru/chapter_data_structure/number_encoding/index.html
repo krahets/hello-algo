@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/45b6178e694c3ecfacfafda3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_data_structure/number_encoding/" hreflang="zh">
+<a class="md-select__link" href="/chapter_data_structure/number_encoding/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_data_structure/number_encoding/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_data_structure/number_encoding/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_data_structure/number_encoding/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_data_structure/number_encoding/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_data_structure/number_encoding/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_data_structure/number_encoding/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_data_structure/number_encoding/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_data_structure/number_encoding/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_data_structure/number_encoding/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_data_structure/number_encoding/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1926,7 +1926,7 @@
 <li><strong>Дополнительный код</strong>. У положительного числа он совпадает с прямым. Для отрицательного числа к обратному коду прибавляют <span class="arithmatex">\(1\)</span>.</li>
 </ul>
 <p>На рисунке показаны переходы между прямым, обратным и дополнительным кодами.</p>
-<p><ha-svg-figure aria-label="Восьмибитные прямой, обратный и дополнительный коды" class="animation-figure" data-book-key="ru/chapter_data_structure/number_encoding.assets/1s_2s_complement.png" data-dark-src="/assets/figure-svg/figures/7afa9dbbabc9dce33f056096.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/dccfaac54884bf36e216e8d9.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_data_structure/number_encoding.assets/1s_2s_complement.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Преобразования между прямым, обратным и дополнительным кодами</object><object aria-hidden="true" data="/ru/chapter_data_structure/number_encoding.assets/1s_2s_complement.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Преобразования между прямым, обратным и дополнительным кодами</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Восьмибитные прямой, обратный и дополнительный коды" class="animation-figure" data-book-key="ru/chapter_data_structure/number_encoding.assets/1s_2s_complement.png" data-dark-src="/assets/figure-svg/figures/842056536fd1e60ced7a6d5f.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/40e5a095a55e1ad8ef79a79d.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_data_structure/number_encoding.assets/1s_2s_complement.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Преобразования между прямым, обратным и дополнительным кодами</object><object aria-hidden="true" data="/ru/chapter_data_structure/number_encoding.assets/1s_2s_complement.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Преобразования между прямым, обратным и дополнительным кодами</object></ha-svg-figure></p>
 <p align="center"> Рисунок 3-4   Преобразования между прямым, обратным и дополнительным кодами </p><div class="ha-sr-only figure-description"><h3>Иллюстрация 3-4: Восьмибитные прямой, обратный и дополнительный коды</h3><p>Сравним преобразования положительных и отрицательных чисел и разберёмся, почему в дополнительном коде у нуля только одно представление.</p><p>В трёх строках показаны прямой, обратный и дополнительный коды чисел +0, +5, −0 и −28. Каждый код состоит из 8 бит, разбитых на группы по 4. Двунаправленные стрелки соединяют прямой код с обратным и обратный с дополнительным. Справа даны правила перехода для отрицательных чисел от прямого к обратному коду и затем к дополнительному.</p><table><caption>Сравнение восьмибитных кодов</caption><thead><tr><th scope="col">Число</th><th scope="col">Прямой код</th><th scope="col">Обратный код</th><th scope="col">Дополнительный код</th></tr></thead><tbody><tr><th scope="row">+0</th><td>0000 0000</td><td>0000 0000</td><td>0000 0000</td></tr><tr><th scope="row">+5</th><td>0000 0101</td><td>0000 0101</td><td>0000 0101</td></tr><tr><th scope="row">−0</th><td>1000 0000</td><td>1111 1111</td><td>0000 0000</td></tr><tr><th scope="row">−28</th><td>1001 1100</td><td>1110 0011</td><td>1110 0100</td></tr></tbody></table><p>Старший бит — знаковый. Для +0 и +5 все три кода совпадают. Чтобы получить обратный код отрицательного числа, сохраняют старшую единицу и инвертируют младшие 7 бит. Затем прибавляют 1 и оставляют младшие 8 бит, получая дополнительный код. Так в таблице преобразуется −28. При обратном переходе из дополнительного кода вычитают 1, затем сохраняют знаковый бит и инвертируют младшие 7 бит, возвращаясь к прямому коду. Если к обратному коду −0, то есть 1111 1111, прибавить 1, получится девятибитное число 1 0000 0000. После отбрасывания переноса останется 0000 0000, как для +0. Поэтому по дополнительному коду нельзя различить исходные положительный и отрицательный нули.</p></div>
 <p><u>Прямой код (sign-magnitude)</u> наиболее нагляден, но у него есть ограничения. Во-первых, <strong>с прямым кодом отрицательного числа нельзя выполнять обычное двоичное сложение без учёта знака</strong>. Например, если так вычислить <span class="arithmatex">\(1 + (-2)\)</span> в прямом коде, получится <span class="arithmatex">\(-3\)</span>, что явно неверно.</p>
 <div class="arithmatex">\[
@@ -2007,7 +2007,7 @@ b_{31} b_{30} b_{29} \ldots b_2 b_1 b_0
 (1 + \mathrm{N}) = &amp; (1 + \sum_{i=1}^{23} b_{23-i} 2^{-i}) \subset [1, 2 - 2^{-23}]
 \end{aligned}
 \]</div>
-<p><ha-svg-figure aria-label="Битовые поля числа одинарной точности" class="animation-figure" data-book-key="ru/chapter_data_structure/number_encoding.assets/ieee_754_float.png" data-dark-src="/assets/figure-svg/figures/6390cdc460f34ee70e1129ed.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/7d0d917d61b1adff8091d3d8.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_data_structure/number_encoding.assets/ieee_754_float.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Пример вычисления значения float по стандарту IEEE 754</object><object aria-hidden="true" data="/ru/chapter_data_structure/number_encoding.assets/ieee_754_float.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Пример вычисления значения float по стандарту IEEE 754</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Битовые поля числа одинарной точности" class="animation-figure" data-book-key="ru/chapter_data_structure/number_encoding.assets/ieee_754_float.png" data-dark-src="/assets/figure-svg/figures/9410cbba9cacd2ba6b86ad66.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/a0dec1b4d5541188a1b2b908.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_data_structure/number_encoding.assets/ieee_754_float.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Пример вычисления значения float по стандарту IEEE 754</object><object aria-hidden="true" data="/ru/chapter_data_structure/number_encoding.assets/ieee_754_float.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Пример вычисления значения float по стандарту IEEE 754</object></ha-svg-figure></p>
 <p align="center"> Рисунок 3-5   Пример вычисления значения float по стандарту IEEE 754 </p><div class="ha-sr-only figure-description"><h3>Иллюстрация 3-5: Битовые поля числа одинарной точности</h3><p>Разложим 32-битный код на знак, порядок и дробную часть, а затем вычислим соответствующее значение.</p><p>В примере число одинарной точности IEEE 754 занимает 4 байта. На рисунке 32 ячейки пронумерованы слева направо от 31 до 0. Скобками выделены оранжевое поле знака S, синее поле порядка E и зелёное поле дробной части N.</p><p>В таблице сначала перечислены поля и хранимые в них значения. Нумерация битов начинается с крайнего правого бита 0. На рисунке границы полей отмечены b31, b30, b23, b22 и b0.</p><table><caption>Поля 32-битного числа и их смысл</caption><thead><tr><th scope="col">Поле</th><th scope="col">Номера битов</th><th scope="col">Число битов</th><th scope="col">Двоичное значение в примере</th><th scope="col">Пояснение</th></tr></thead><tbody><tr><th scope="row">Знак S</th><td>Бит 31</td><td>1</td><td>0</td><td>Положительный знак</td></tr><tr><th scope="row">Порядок E</th><td>Биты с 30 по 23</td><td>8</td><td>01111100</td><td>Смещённый порядок равен 124 в десятичной записи</td></tr><tr><th scope="row">Дробная часть N</th><td>Биты с 22 по 0</td><td>23</td><td>01100000000000000000000</td><td>Первые три бита — 011, остальные 20 — нули</td></tr></tbody></table><p>E находится в диапазоне от 1 до 254, поэтому применяем формулу для нормального числа. Знаковый множитель равен +1. Истинный порядок равен 124 − 127 = −3, так что множитель масштаба равен 2 в степени −3, то есть 0,125. В дробной части единицы стоят только во второй и третьей позициях после запятой. N равно сумме 2 в степени −2 и 2 в степени −3, то есть 0,375. Добавляем неявную единицу перед запятой и получаем 1,375. Произведение трёх множителей 1 × 0,125 × 1,375 = 0,171875 совпадает с результатом внизу справа.</p><p>Формула для нормальных чисел: (−1)^S × 2^(E−127) × (1+N). При E, равном 0 или 255, для нуля, субнормальных чисел, бесконечностей и NaN действуют особые правила. Напрямую применять формулу к ним нельзя. Порядок расширяет диапазон значений, но не увеличивает точность. У нормальных чисел 23 бита дробной части и неявная единица дают 24 значащих двоичных разряда. Чем больше модуль числа, тем обычно больше расстояние между соседними представимыми значениями.</p></div>
 <p>На рисунке показан пример с <span class="arithmatex">\(\mathrm{S} = 0\)</span>, <span class="arithmatex">\(\mathrm{E} = 124\)</span> и <span class="arithmatex">\(\mathrm{N} = 2^{-2} + 2^{-3} = 0.375\)</span>. Подставим значения:</p>
 <div class="arithmatex">\[

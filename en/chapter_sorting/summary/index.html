@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/315f628a02ec0a48d85abba3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_sorting/summary/" hreflang="zh">
+<a class="md-select__link" href="/chapter_sorting/summary/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_sorting/summary/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_sorting/summary/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_sorting/summary/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_sorting/summary/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_sorting/summary/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_sorting/summary/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_sorting/summary/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_sorting/summary/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_sorting/summary/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_sorting/summary/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1925,7 +1925,7 @@
 <li>Ideally, a sorting algorithm would be efficient, stable, in-place, and adaptive. As with other data structures and algorithms, no single sort satisfies all these requirements. In practice, we choose an algorithm that suits the data.</li>
 <li>Figure 11-19 compares common sorting algorithms in terms of efficiency, stability, in-place operation, and adaptivity.</li>
 </ul>
-<p><ha-svg-figure aria-label="Comparison of sorting algorithms" class="animation-figure" data-book-key="en/chapter_sorting/summary.assets/sorting_algorithms_comparison.png" data-dark-src="/assets/figure-svg/figures/1b1dac3fefd84767f6c1026e.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/39eed3d0009fe79478765f74.json" role="img" style=";--figure-ratio:960.0/617.15625"><object aria-hidden="true" data="/en/chapter_sorting/summary.assets/sorting_algorithms_comparison.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Comparison of sorting algorithms</object><object aria-hidden="true" data="/en/chapter_sorting/summary.assets/sorting_algorithms_comparison.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Comparison of sorting algorithms</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Comparison of sorting algorithms" class="animation-figure" data-book-key="en/chapter_sorting/summary.assets/sorting_algorithms_comparison.png" data-dark-src="/assets/figure-svg/figures/beed51416782dc7f5a3ebfc4.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/24c8c7984c566f5f0f647815.json" role="img" style=";--figure-ratio:960.0/617.15625"><object aria-hidden="true" data="/en/chapter_sorting/summary.assets/sorting_algorithms_comparison.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Comparison of sorting algorithms</object><object aria-hidden="true" data="/en/chapter_sorting/summary.assets/sorting_algorithms_comparison.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Comparison of sorting algorithms</object></ha-svg-figure></p>
 <p align="center"> Figure 11-19   Comparison of sorting algorithms </p><div class="ha-sr-only figure-description"><h4>Description of Figure 11-19: Comparison of sorting algorithms</h4><p>Compare nine common sorting algorithms by time complexity, space complexity, and four properties. Choose an algorithm based on the implementation and the characteristics of the data.</p><p>The legend at the bottom defines the complexity parameters. The number of elements is n. For bucket sort, k is the number of buckets. For counting sort, m is the range of values. For radix sort, k is the maximum number of digits and b is the base. Read k in the context of its row because it measures different quantities in different algorithms.</p><p>The four properties on the right are stability (whether equal elements keep their original relative order), in-place operation (whether elements are rearranged without an auxiliary array comparable in size to the input, with the recursion stack still counted in space complexity), adaptivity (whether existing order can reduce the work), and use of comparisons (whether the algorithm compares element values or uses key distributions or digit counts).</p><p>Braces on the left group the nine algorithms into scan-based sorts, divide-and-conquer sorts, and linear sorts. The main table lists best-case, average, and worst-case time, but only worst-case space. Its remaining four columns show stability, in-place operation, adaptivity, and use of comparisons.</p><p>The figure uses pale green for “good,” pale blue for “fair,” and grayish purple for “poor.” The table expresses each background color as a rating in parentheses. All three time entries for radix sort are O(nk), but the figure rates the best and average cases as good and the worst case as poor. The table retains those ratings. They are not absolute judgments for every practical setting.</p><p>Bubble sort's O(n) best-case time and adaptivity assume the optimized version that stops after a pass with no swaps. Quicksort's O(log n) worst-case space assumes the tail-recursion or stack-depth optimization that recurses only on the shorter subarray and loops over the longer one. Ordinary recursion without this optimization takes O(n) stack space in the worst case.</p><p>Bucket sort is marked stable on the assumption that the sort within each bucket is stable. Its O(n+k) best-case and average time require the total cost of sorting the buckets to remain linear. For example, the data may be uniform and the number of buckets may grow with n so each bucket has a constant expected size. Uniform data alone is insufficient if there are too few buckets. If all elements land in one bucket and it uses a quadratic sort, the worst-case time degrades to O(n²).</p><p>Counting sort's O(n+m) time depends on the value range m. Radix sort's O(nk) time assumes a fixed base b. If b also varies, each counting sort pass takes O(n+b) time, giving O(k(n+b)) for k passes. All three linear sorts have requirements on the type and range of data. The O(n) category label is not an unconditional time bound.</p><table><caption>Category labels in the figure</caption><thead><tr><th scope="col">Category</th><th scope="col">Complexity label shown</th><th scope="col">Algorithm</th></tr></thead><tbody><tr><th scope="row">Scan-based sorts</th><td>O(n²)</td><td>Selection, bubble, insertion</td></tr><tr><th scope="row">Divide-and-conquer sorts</th><td>O(n log n)</td><td>Quicksort, merge sort, heap sort</td></tr><tr><th scope="row">Linear sorts</th><td>O(n)</td><td>Bucket, counting, radix</td></tr></tbody></table><table><caption>Nine sorting algorithms with metrics and ratings from the figure (see assumptions above the table)</caption><thead><tr><th scope="col">Algorithm</th><th scope="col">Best-case time</th><th scope="col">Average time</th><th scope="col">Worst-case time</th><th scope="col">Worst-case space</th><th scope="col">Stability</th><th scope="col">In-place operation</th><th scope="col">Adaptivity</th><th scope="col">Uses comparisons</th></tr></thead><tbody><tr><th scope="row">Selection sort</th><td>O(n²) (poor)</td><td>O(n²) (poor)</td><td>O(n²) (poor)</td><td>O(1) (good)</td><td>Unstable (poor)</td><td>In-place (good)</td><td>Nonadaptive (fair)</td><td>Comparison (fair)</td></tr><tr><th scope="row">Bubble sort</th><td>O(n) (good)</td><td>O(n²) (poor)</td><td>O(n²) (poor)</td><td>O(1) (good)</td><td>Stable (good)</td><td>In-place (good)</td><td>Adaptive (good)</td><td>Comparison (fair)</td></tr><tr><th scope="row">Insertion sort</th><td>O(n) (good)</td><td>O(n²) (poor)</td><td>O(n²) (poor)</td><td>O(1) (good)</td><td>Stable (good)</td><td>In-place (good)</td><td>Adaptive (good)</td><td>Comparison (fair)</td></tr><tr><th scope="row">Quicksort</th><td>O(n log n) (good)</td><td>O(n log n) (good)</td><td>O(n²) (poor)</td><td>O(log n) (good)</td><td>Unstable (poor)</td><td>In-place (good)</td><td>Nonadaptive (fair)</td><td>Comparison (fair)</td></tr><tr><th scope="row">Merge sort</th><td>O(n log n) (good)</td><td>O(n log n) (good)</td><td>O(n log n) (good)</td><td>O(n) (poor)</td><td>Stable (good)</td><td>Out-of-place (poor)</td><td>Nonadaptive (fair)</td><td>Comparison (fair)</td></tr><tr><th scope="row">Heap sort</th><td>O(n log n) (good)</td><td>O(n log n) (good)</td><td>O(n log n) (good)</td><td>O(1) (good)</td><td>Unstable (poor)</td><td>In-place (good)</td><td>Nonadaptive (fair)</td><td>Comparison (fair)</td></tr><tr><th scope="row">Bucket sort</th><td>O(n+k) (good)</td><td>O(n+k) (good)</td><td>O(n²) (poor)</td><td>O(n+k) (poor)</td><td>Stable (good)</td><td>Out-of-place (poor)</td><td>Nonadaptive (fair)</td><td>Non-comparison (fair)</td></tr><tr><th scope="row">Counting sort</th><td>O(n+m) (good)</td><td>O(n+m) (good)</td><td>O(n+m) (good)</td><td>O(n+m) (poor)</td><td>Stable (good)</td><td>Out-of-place (poor)</td><td>Nonadaptive (fair)</td><td>Non-comparison (fair)</td></tr><tr><th scope="row">Radix sort</th><td>O(nk) (good)</td><td>O(nk) (good)</td><td>O(nk) (poor)</td><td>O(n+b) (poor)</td><td>Stable (good)</td><td>Out-of-place (poor)</td><td>Nonadaptive (fair)</td><td>Non-comparison (fair)</td></tr></tbody></table><p>Sorting algorithms involve trade-offs. None in the figure is rated good on every measure. In practice, consider data size, expected degree of order, value range, memory limits, and stability requirements together.</p></div>
 <h3 id="2-q-a">2.   Q &amp; A<a class="headerlink" href="#2-q-a" title="Permanent link">¶</a></h3>
 <p><strong>Q</strong>: When does a sorting algorithm need to be stable?</p>

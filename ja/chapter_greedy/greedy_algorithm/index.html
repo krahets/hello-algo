@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/e5aac88ee1d4deb0dce936ce.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/174d5a532b6d7fb339718ff3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -107,32 +107,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_greedy/greedy_algorithm/" hreflang="zh">
+<a class="md-select__link" href="/chapter_greedy/greedy_algorithm/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_greedy/greedy_algorithm/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_greedy/greedy_algorithm/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_greedy/greedy_algorithm/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_greedy/greedy_algorithm/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_greedy/greedy_algorithm/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_greedy/greedy_algorithm/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_greedy/greedy_algorithm/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_greedy/greedy_algorithm/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_greedy/greedy_algorithm/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_greedy/greedy_algorithm/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1955,7 +1955,7 @@
 <p><span class="arithmatex">\(n\)</span> 種類の硬貨があり、<span class="arithmatex">\(i\)</span> 番目の額面は <span class="arithmatex">\(coins[i - 1]\)</span>、目標金額は <span class="arithmatex">\(amt\)</span> です。同じ硬貨を何度でも選べるとき、目標金額を作るのに必要な最少枚数を求めてください。作れない場合は <span class="arithmatex">\(-1\)</span> を返してください。</p>
 </div>
 <p>この問題で使う貪欲戦略を図 15-1 に示します。目標金額から始め、<strong>残額を超えず、残額に最も近い額面の硬貨を選びます</strong>。目標金額に達するまで、この選択を繰り返します。</p>
-<p><ha-svg-figure aria-label="硬貨の釣り銭問題：貪欲法で 1 枚ずつ選ぶ：4 回の貪欲選択で残額が 131 から 0 に" class="animation-figure" data-book-key="ja/chapter_greedy/greedy_algorithm.assets/coin_change_greedy_strategy.png" data-dark-src="/assets/figure-svg/figures/56ebdf7213113fd883f08400.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/6a1bc324c23c8ade699321a2.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_greedy/greedy_algorithm.assets/coin_change_greedy_strategy.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">硬貨の両替の貪欲戦略</object><object aria-hidden="true" data="/ja/chapter_greedy/greedy_algorithm.assets/coin_change_greedy_strategy.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">硬貨の両替の貪欲戦略</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="硬貨の釣り銭問題：貪欲法で 1 枚ずつ選ぶ：4 回の貪欲選択で残額が 131 から 0 に" class="animation-figure" data-book-key="ja/chapter_greedy/greedy_algorithm.assets/coin_change_greedy_strategy.png" data-dark-src="/assets/figure-svg/figures/dd4a2c325f9d6baf148f2d19.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/61cb4db906352c27b0be6f38.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_greedy/greedy_algorithm.assets/coin_change_greedy_strategy.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">硬貨の両替の貪欲戦略</object><object aria-hidden="true" data="/ja/chapter_greedy/greedy_algorithm.assets/coin_change_greedy_strategy.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">硬貨の両替の貪欲戦略</object></ha-svg-figure></p>
 <p align="center"> 図 15-1   硬貨の両替の貪欲戦略 </p><div class="ha-sr-only figure-description"><h2>図解 15-1：硬貨の釣り銭問題：貪欲法で 1 枚ずつ選ぶ</h2><p>各回で現在の残額を超えない最大額面を選び、金額 131 から残額が 0 になるまでをたどります。</p><p>目標金額は 131、使える硬貨の額面は [1, 5, 10, 20, 50, 100] で、各額面は何度でも使えます。図の貪欲規則は「残額を超えず、残額に最も近い硬貨を常に選ぶ」です。つまり毎回、現在の残額以下で最大の額面を選びます。</p><p>上から順に残額 131、31、11、1、0 が並んでいます。最初の 4 行は同じ順で硬貨が並び、100、20、10、1 が順に強調され、それ以外の額面は灰色です。破線の矢印は隣り合う行の選択をつないでいます。最後の行では残額が 0 になり、候補の硬貨は表示されません。</p><p>各行の残額からは、それまでに使った硬貨の分がすでに引かれています。同じ行で強調されるのは次の 1 枚で、まだ引かれていません。例えば残額 31 では 100 は引き終えていますが、強調中の 20 が引かれるのは次の残額 11 の行に進むときです。表には現在の残額ごとに、使用済みの硬貨、次に使う硬貨、差し引いた結果を示します。</p><table><caption>残額、使用済みの硬貨、次の選択</caption><thead><tr><th scope="col">現在の残額</th><th scope="col">これまでに使った硬貨</th><th scope="col">次の 1 枚</th><th scope="col">差し引いた後の残額</th></tr></thead><tbody><tr><th scope="row">131</th><td>なし</td><td>100</td><td>31</td></tr><tr><th scope="row">31</th><td>100</td><td>20</td><td>11</td></tr><tr><th scope="row">11</th><td>100、20</td><td>10</td><td>1</td></tr><tr><th scope="row">1</th><td>100、20、10</td><td>1</td><td>0</td></tr><tr><th scope="row">0</th><td>100、20、10、1</td><td>終了</td><td>これ以上差し引く必要なし</td></tr></tbody></table><p>最終的に使ったのは 4 枚で、100 + 20 + 10 + 1 = 131 です。額面 5 と 50 は使いませんでした。この額面の組み合わせでは 4 枚が最少ですが、ほかの組み合わせでは貪欲法で最少枚数が得られるとは限りません。</p></div>
 <p>実装は次のとおりです。</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:13"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"/><input id="__tabbed_1_2" name="__tabbed_1" type="radio"/><input id="__tabbed_1_3" name="__tabbed_1" type="radio"/><input id="__tabbed_1_4" name="__tabbed_1" type="radio"/><input id="__tabbed_1_5" name="__tabbed_1" type="radio"/><input id="__tabbed_1_6" name="__tabbed_1" type="radio"/><input id="__tabbed_1_7" name="__tabbed_1" type="radio"/><input id="__tabbed_1_8" name="__tabbed_1" type="radio"/><input id="__tabbed_1_9" name="__tabbed_1" type="radio"/><input id="__tabbed_1_10" name="__tabbed_1" type="radio"/><input id="__tabbed_1_11" name="__tabbed_1" type="radio"/><input id="__tabbed_1_12" name="__tabbed_1" type="radio"/><input id="__tabbed_1_13" name="__tabbed_1" type="radio"/><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">C++</label><label for="__tabbed_1_3">Java</label><label for="__tabbed_1_4">C#</label><label for="__tabbed_1_5">Go</label><label for="__tabbed_1_6">Swift</label><label for="__tabbed_1_7">JS</label><label for="__tabbed_1_8">TS</label><label for="__tabbed_1_9">Dart</label><label for="__tabbed_1_10">Rust</label><label for="__tabbed_1_11">C</label><label for="__tabbed_1_12">Kotlin</label><label for="__tabbed_1_13">Ruby</label></div>
@@ -2242,7 +2242,7 @@
 <li><strong>反例 <span class="arithmatex">\(coins = [1, 20, 50]\)</span></strong>。<span class="arithmatex">\(amt = 60\)</span> とすると、貪欲法で得られる組み合わせは <span class="arithmatex">\(50 + 1 \times 10\)</span> で、合計 <span class="arithmatex">\(11\)</span> 枚です。一方、動的計画法なら最適解 <span class="arithmatex">\(20 + 20 + 20\)</span> が見つかり、わずか <span class="arithmatex">\(3\)</span> 枚で済みます。</li>
 <li><strong>反例 <span class="arithmatex">\(coins = [1, 49, 50]\)</span></strong>。<span class="arithmatex">\(amt = 98\)</span> とすると、貪欲法で得られる組み合わせは <span class="arithmatex">\(50 + 1 \times 48\)</span> で、合計 <span class="arithmatex">\(49\)</span> 枚です。一方、動的計画法なら最適解 <span class="arithmatex">\(49 + 49\)</span> が見つかり、わずか <span class="arithmatex">\(2\)</span> 枚で済みます。</li>
 </ul>
-<p><ha-svg-figure aria-label="硬貨の釣り銭問題における貪欲法の反例" class="animation-figure" data-book-key="ja/chapter_greedy/greedy_algorithm.assets/coin_change_greedy_vs_dp.png" data-dark-src="/assets/figure-svg/figures/fe70fe74ddd3be01ec82db1d.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/a01893bd64f6ae5ff325c15d.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_greedy/greedy_algorithm.assets/coin_change_greedy_vs_dp.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">貪欲法では最適解が得られない例</object><object aria-hidden="true" data="/ja/chapter_greedy/greedy_algorithm.assets/coin_change_greedy_vs_dp.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">貪欲法では最適解が得られない例</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="硬貨の釣り銭問題における貪欲法の反例" class="animation-figure" data-book-key="ja/chapter_greedy/greedy_algorithm.assets/coin_change_greedy_vs_dp.png" data-dark-src="/assets/figure-svg/figures/4a846e85ce4d7a9147faa349.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/7d933ff43f320d3912fffaf3.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_greedy/greedy_algorithm.assets/coin_change_greedy_vs_dp.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">貪欲法では最適解が得られない例</object><object aria-hidden="true" data="/ja/chapter_greedy/greedy_algorithm.assets/coin_change_greedy_vs_dp.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">貪欲法では最適解が得られない例</object></ha-svg-figure></p>
 <p align="center"> 図 15-2   貪欲法では最適解が得られない例 </p><div class="ha-sr-only figure-description"><h3>図解 15-2：硬貨の釣り銭問題における貪欲法の反例</h3><p>その時点で使える最大額面を優先する貪欲法が、常に最少枚数を与えるとは限りません。図は 2 つの反例で、貪欲法による組み合わせと、全体でより少ない枚数になる組み合わせを比べています。</p><p>どちらの反例でも、最初に最大額面の 50 を選ぶと、残りを埋めるのに額面 1 の硬貨を多数使うしかありません。選び方を変えれば、より少ない枚数で同じ金額を作れます。</p><p>図は上下 2 行に分かれています。各行は左から、使用できる硬貨の組み合わせ、目標金額、「貪欲法の最適な選択（局所最適解）」の列、「動的計画法の最適な選択（大域最適解）」の列です。どちらの案も硬貨の絵と加算記号、枚数を表す乗数で示しています。</p><p>表には額面、目標金額、図の組み合わせを記しています。2 つの「枚数」列は、それぞれの案で使う硬貨を数えたものです。元の図には合計枚数は別記されていません。貪欲法の列の「最適」という表示は、全体で最少の枚数を達成したという意味ではありません。</p><table><caption>釣り銭の組み合わせの比較</caption><thead><tr><th scope="col">額面</th><th scope="col">目標金額</th><th scope="col">貪欲法での組み合わせ</th><th scope="col">貪欲法での枚数</th><th scope="col">最適な組み合わせ</th><th scope="col">最少枚数</th></tr></thead><tbody><tr><th scope="row">1、20、50</th><td>60</td><td>50+1×10</td><td>11</td><td>20×3</td><td>3</td></tr><tr><th scope="row">1、49、50</th><td>98</td><td>50+1×48</td><td>49</td><td>49×2</td><td>2</td></tr></tbody></table><p>貪欲法で最初に 50 を選ぶと、2 つの例で残りはそれぞれ 10 と 48 です。いずれも各例の 2 番目の額面 20、49 より小さく、額面 1 で補うしかありません。右側の案は 50 を使わないため、硬貨が大幅に少なくて済みます。このように、どの額面の組み合わせにもこの貪欲規則が通用するわけではありません。</p></div>
 <p>つまり硬貨の両替問題では、貪欲法で大域的最適解が得られる保証はなく、最適解から大きく外れることもあります。この問題には動的計画法のほうが適しています。</p>
 <p>一般に、貪欲法が役立つ場面は次の 2 つに分けられます。</p>

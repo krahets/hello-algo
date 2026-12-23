@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/45b6178e694c3ecfacfafda3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_divide_and_conquer/binary_search_recur/" hreflang="zh">
+<a class="md-select__link" href="/chapter_divide_and_conquer/binary_search_recur/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_divide_and_conquer/binary_search_recur/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_divide_and_conquer/binary_search_recur/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_divide_and_conquer/binary_search_recur/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_divide_and_conquer/binary_search_recur/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_divide_and_conquer/binary_search_recur/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_divide_and_conquer/binary_search_recur/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_divide_and_conquer/binary_search_recur/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_divide_and_conquer/binary_search_recur/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_divide_and_conquer/binary_search_recur/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_divide_and_conquer/binary_search_recur/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1926,7 +1926,7 @@
 <li>Повторяем шаги <code>1.</code> и <code>2.</code>, пока не найдём <code>target</code> или интервал не опустеет. Тогда возвращаем результат.</li>
 </ol>
 <p>На рисунке показано, как двоичный поиск находит элемент <span class="arithmatex">\(6\)</span> в массиве методом «разделяй и властвуй».</p>
-<p><ha-svg-figure aria-label="Рекурсивный двоичный поиск" class="animation-figure" data-book-key="ru/chapter_divide_and_conquer/binary_search_recur.assets/binary_search_recur.png" data-dark-src="/assets/figure-svg/figures/960e5c650ea3ba3ffbc1629c.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/ebdc309da8ab2e85130c0d15.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_divide_and_conquer/binary_search_recur.assets/binary_search_recur.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Двоичный поиск методом «разделяй и властвуй»</object><object aria-hidden="true" data="/ru/chapter_divide_and_conquer/binary_search_recur.assets/binary_search_recur.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Двоичный поиск методом «разделяй и властвуй»</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Рекурсивный двоичный поиск" class="animation-figure" data-book-key="ru/chapter_divide_and_conquer/binary_search_recur.assets/binary_search_recur.png" data-dark-src="/assets/figure-svg/figures/05644850520bf1bf80608433.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/796a16bb84ed978b782a9863.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_divide_and_conquer/binary_search_recur.assets/binary_search_recur.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Двоичный поиск методом «разделяй и властвуй»</object><object aria-hidden="true" data="/ru/chapter_divide_and_conquer/binary_search_recur.assets/binary_search_recur.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Двоичный поиск методом «разделяй и властвуй»</object></ha-svg-figure></p>
 <p align="center"> Рисунок 12-4   Двоичный поиск методом «разделяй и властвуй» </p><div class="ha-sr-only figure-description"><h4>Иллюстрация 12-4: Рекурсивный двоичный поиск</h4><p>Рекурсивно ищем 6 среди десяти возрастающих элементов. Интервал поиска сужается с [0, 9] до [0, 3], затем до [2, 3]. Возвращаем индекс 2.</p><p>Даны десять возрастающих элементов с индексами от 0 до 9, искомое значение — 6. Полный массив приведён в таблице «Исходный отсортированный массив». Вызов f(i, j) ищет в замкнутом интервале [i, j]. Индекс середины m равен (i + j) / 2 с округлением вниз.</p><p>После сравнения среднего элемента с искомым рекурсия входит только в тот подынтервал, где ещё возможно совпадение. Исключённые позиции остаются в исходном массиве. При совпадении индекс возвращается сразу, без объединения результатов. Две таблицы ниже показывают все входные данные и три вызова.</p><table><caption>Исходный отсортированный массив</caption><thead><tr><th scope="col">Индекс</th><th scope="col">Значение</th></tr></thead><tbody><tr><th scope="row">0</th><td>1</td></tr><tr><th scope="row">1</th><td>3</td></tr><tr><th scope="row">2</th><td>6</td></tr><tr><th scope="row">3</th><td>8</td></tr><tr><th scope="row">4</th><td>12</td></tr><tr><th scope="row">5</th><td>15</td></tr><tr><th scope="row">6</th><td>23</td></tr><tr><th scope="row">7</th><td>26</td></tr><tr><th scope="row">8</th><td>31</td></tr><tr><th scope="row">9</th><td>35</td></tr></tbody></table><table><caption>Три рекурсивных вызова</caption><thead><tr><th scope="col">Вызов (замкнутый интервал)</th><th scope="col">Индекс середины m</th><th scope="col">Значение в середине</th><th scope="col">Сравнение</th><th scope="col">Следующее действие</th></tr></thead><tbody><tr><th scope="row">f(0, 9)</th><td>4</td><td>12</td><td>12 &gt; 6</td><td>Рекурсивный вызов f(0, 3)</td></tr><tr><th scope="row">f(0, 3)</th><td>1</td><td>3</td><td>3 &lt; 6</td><td>Рекурсивный вызов f(2, 3)</td></tr><tr><th scope="row">f(2, 3)</th><td>2</td><td>6</td><td>6 = 6</td><td>Возврат индекса 2</td></tr></tbody></table><p>Внизу подпись: «Найден индекс элемента 6: это 2». В замкнутых интервалах из таблицы остаются последовательно 10, 4 и 2 кандидата. Третий вызов находит элемент и сразу возвращает результат.</p></div>
 <p>Для решения задачи <span class="arithmatex">\(f(i, j)\)</span> объявим рекурсивную функцию <code>dfs()</code>:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:13"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"/><input id="__tabbed_1_2" name="__tabbed_1" type="radio"/><input id="__tabbed_1_3" name="__tabbed_1" type="radio"/><input id="__tabbed_1_4" name="__tabbed_1" type="radio"/><input id="__tabbed_1_5" name="__tabbed_1" type="radio"/><input id="__tabbed_1_6" name="__tabbed_1" type="radio"/><input id="__tabbed_1_7" name="__tabbed_1" type="radio"/><input id="__tabbed_1_8" name="__tabbed_1" type="radio"/><input id="__tabbed_1_9" name="__tabbed_1" type="radio"/><input id="__tabbed_1_10" name="__tabbed_1" type="radio"/><input id="__tabbed_1_11" name="__tabbed_1" type="radio"/><input id="__tabbed_1_12" name="__tabbed_1" type="radio"/><input id="__tabbed_1_13" name="__tabbed_1" type="radio"/><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">C++</label><label for="__tabbed_1_3">Java</label><label for="__tabbed_1_4">C#</label><label for="__tabbed_1_5">Go</label><label for="__tabbed_1_6">Swift</label><label for="__tabbed_1_7">JS</label><label for="__tabbed_1_8">TS</label><label for="__tabbed_1_9">Dart</label><label for="__tabbed_1_10">Rust</label><label for="__tabbed_1_11">C</label><label for="__tabbed_1_12">Kotlin</label><label for="__tabbed_1_13">Ruby</label></div>

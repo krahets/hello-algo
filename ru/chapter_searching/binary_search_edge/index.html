@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/45b6178e694c3ecfacfafda3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_searching/binary_search_edge/" hreflang="zh">
+<a class="md-select__link" href="/chapter_searching/binary_search_edge/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_searching/binary_search_edge/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_searching/binary_search_edge/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_searching/binary_search_edge/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_searching/binary_search_edge/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_searching/binary_search_edge/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_searching/binary_search_edge/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_searching/binary_search_edge/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_searching/binary_search_edge/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_searching/binary_search_edge/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_searching/binary_search_edge/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -2150,7 +2150,7 @@
 <h3 id="1">1.   Сведение к поиску левой границы<a class="headerlink" href="#1" title="Permanent link">¶</a></h3>
 <p>Функция поиска первого вхождения поможет найти и последнее: <strong>сведём поиск последнего вхождения <code>target</code> к поиску первого вхождения <code>target + 1</code></strong>.</p>
 <p>Как показано на рисунке, после поиска <span class="arithmatex">\(i\)</span> указывает на первое вхождение <code>target + 1</code> (если оно есть), а <span class="arithmatex">\(j\)</span> — на последнее вхождение <code>target</code>. <strong>Поэтому достаточно вернуть <span class="arithmatex">\(j\)</span></strong>.</p>
-<p><ha-svg-figure aria-label="Поиск правой границы по позиции вставки" class="animation-figure" data-book-key="ru/chapter_searching/binary_search_edge.assets/binary_search_right_edge_by_left_edge.png" data-dark-src="/assets/figure-svg/figures/652ca3c29fe8bc0f828faeb4.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/e19e3a7c0bc3b72b03a66721.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_searching/binary_search_edge.assets/binary_search_right_edge_by_left_edge.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Сведение поиска правой границы к поиску левой</object><object aria-hidden="true" data="/ru/chapter_searching/binary_search_edge.assets/binary_search_right_edge_by_left_edge.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Сведение поиска правой границы к поиску левой</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Поиск правой границы по позиции вставки" class="animation-figure" data-book-key="ru/chapter_searching/binary_search_edge.assets/binary_search_right_edge_by_left_edge.png" data-dark-src="/assets/figure-svg/figures/1e36435168cf695687e90732.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/dc5517982a45acaf3ca74723.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_searching/binary_search_edge.assets/binary_search_right_edge_by_left_edge.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Сведение поиска правой границы к поиску левой</object><object aria-hidden="true" data="/ru/chapter_searching/binary_search_edge.assets/binary_search_right_edge_by_left_edge.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Сведение поиска правой границы к поиску левой</object></ha-svg-figure></p>
 <p align="center"> Рисунок 10-7   Сведение поиска правой границы к поиску левой </p><div class="ha-sr-only figure-description"><h4>Иллюстрация 10-7: Поиск правой границы по позиции вставки</h4><p>В отсортированном целочисленном массиве вычтем 1 из позиции вставки target + 1. Получим предполагаемую правую границу. Перед возвратом нужно проверить, что индекс допустим и соответствующий элемент равен target.</p><p>Дан отсортированный массив целых чисел nums = [1, 3, 6, 6, 6, 6, 6, 10, 12, 15]. Искомое число target = 6 встречается пять раз подряд по индексам с 2 по 6. На рисунке показаны положения обоих указателей по завершении поиска левой и правой границ.</p><p>Слева ищем первое вхождение target. После двоичного поиска позиции вставки i стоит на индексе 2 (первая шестёрка, бирюзовая ячейка), а j — на индексе 1 (значение 3). Поэтому левая граница шестёрок — i = 2.</p><p>Справа двусторонняя стрелка с подписью «Равносильно» связывает поиск последнего вхождения target с поиском первого вхождения target + 1. Найдём двоичным поиском позицию вставки target + 1 = 7. В конце i указывает на первый элемент, больший или равный 7 (значение 10 по индексу 7), а j = i − 1 — на последнюю шестёрку по индексу 6 (бирюзовая ячейка). Семёрки в массиве нет: подпись о поиске первого вхождения target + 1 означает, что функция двоичного поиска находит левую позицию вставки семёрки, i = 7, а не сам элемент 7.</p><p>Такое сведение возможно, поскольку элементы массива целые: любое значение больше 6 не меньше 7, поэтому первый элемент, не меньший 7, — это первый элемент, больший 6. В коде после вычисления j = i − 1 нужно проверить, что j не выходит за границы массива и nums[j] == target. Если хотя бы одно условие нарушено, target отсутствует, и нужно вернуть −1.</p></div>
 <p>Функция возвращает позицию вставки <span class="arithmatex">\(i\)</span>. Вычтем из неё <span class="arithmatex">\(1\)</span>, чтобы получить <span class="arithmatex">\(j\)</span>:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:13"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"/><input id="__tabbed_2_2" name="__tabbed_2" type="radio"/><input id="__tabbed_2_3" name="__tabbed_2" type="radio"/><input id="__tabbed_2_4" name="__tabbed_2" type="radio"/><input id="__tabbed_2_5" name="__tabbed_2" type="radio"/><input id="__tabbed_2_6" name="__tabbed_2" type="radio"/><input id="__tabbed_2_7" name="__tabbed_2" type="radio"/><input id="__tabbed_2_8" name="__tabbed_2" type="radio"/><input id="__tabbed_2_9" name="__tabbed_2" type="radio"/><input id="__tabbed_2_10" name="__tabbed_2" type="radio"/><input id="__tabbed_2_11" name="__tabbed_2" type="radio"/><input id="__tabbed_2_12" name="__tabbed_2" type="radio"/><input id="__tabbed_2_13" name="__tabbed_2" type="radio"/><div class="tabbed-labels"><label for="__tabbed_2_1">Python</label><label for="__tabbed_2_2">C++</label><label for="__tabbed_2_3">Java</label><label for="__tabbed_2_4">C#</label><label for="__tabbed_2_5">Go</label><label for="__tabbed_2_6">Swift</label><label for="__tabbed_2_7">JS</label><label for="__tabbed_2_8">TS</label><label for="__tabbed_2_9">Dart</label><label for="__tabbed_2_10">Rust</label><label for="__tabbed_2_11">C</label><label for="__tabbed_2_12">Kotlin</label><label for="__tabbed_2_13">Ruby</label></div>
@@ -2362,7 +2362,7 @@
 <li>Чтобы найти первое вхождение <code>target</code>, поищем <code>target - 0.5</code> и вернём указатель <span class="arithmatex">\(i\)</span>.</li>
 <li>Чтобы найти последнее вхождение <code>target</code>, поищем <code>target + 0.5</code> и вернём указатель <span class="arithmatex">\(j\)</span>.</li>
 </ul>
-<p><ha-svg-figure aria-label="Поиск левой и правой границ с помощью полуцелых чисел" class="animation-figure" data-book-key="ru/chapter_searching/binary_search_edge.assets/binary_search_edge_by_element.png" data-dark-src="/assets/figure-svg/figures/7fc913fef5fd4c7a0f231b92.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/ee11e6f9671ddafc3b474e9d.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_searching/binary_search_edge.assets/binary_search_edge_by_element.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Сведение поиска границ к поиску элемента</object><object aria-hidden="true" data="/ru/chapter_searching/binary_search_edge.assets/binary_search_edge_by_element.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Сведение поиска границ к поиску элемента</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Поиск левой и правой границ с помощью полуцелых чисел" class="animation-figure" data-book-key="ru/chapter_searching/binary_search_edge.assets/binary_search_edge_by_element.png" data-dark-src="/assets/figure-svg/figures/2eb06fce2bd84c97cca9aef1.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/aa8cb9e462c36a83a82f0cfb.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_searching/binary_search_edge.assets/binary_search_edge_by_element.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Сведение поиска границ к поиску элемента</object><object aria-hidden="true" data="/ru/chapter_searching/binary_search_edge.assets/binary_search_edge_by_element.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Сведение поиска границ к поиску элемента</object></ha-svg-figure></p>
 <p align="center"> Рисунок 10-8   Сведение поиска границ к поиску элемента </p><div class="ha-sr-only figure-description"><h4>Иллюстрация 10-8: Поиск левой и правой границ с помощью полуцелых чисел</h4><p>Чтобы найти границы группы равных значений в целочисленном массиве, поищем два полуцелых числа, которых в нём заведомо нет.</p><p>Дан отсортированный массив целых чисел nums = [1, 3, 6, 6, 6, 6, 6, 10, 12, 15]. Искомое число target = 6 занимает позиции с индексами от 2 до 6. Все элементы целые, поэтому ни target - 0.5 = 5.5, ни target + 0.5 = 6.5 в массиве быть не может.</p><p>Если искомого значения нет в массиве, при двоичном поиске на замкнутом интервале случай равенства не возникает. Когда интервал опустеет, i укажет на первый элемент, больший искомого, а j — на последний элемент, меньший искомого. Если большего элемента нет, i = n. Если нет меньшего, j = −1. В этих случаях соответствующий указатель оказывается за пределами массива.</p><p>Слева поиск первого вхождения target сведён к поиску target - 0.5, то есть 5.5. В конце j = 1 указывает на 3, а i = 2 — на первый элемент, больший 5.5, то есть на первую шестёрку. Возвращаем левую границу i = 2. Справа поиск последнего вхождения target сведён к поиску target + 0.5, то есть 6.5. В конце j = 6 указывает на последний элемент, меньший 6.5, то есть на последнюю шестёрку, а i = 7 — на 10. Возвращаем правую границу j = 6.</p><p>Метод предполагает, что все элементы массива целые. Если среди них есть дробные числа, сдвиг на ±0.5 может дать значение, уже присутствующее в массиве, и метод не сработает. В общем случае target может отсутствовать, поэтому перед возвратом нужно проверить, что индекс принадлежит массиву и элемент по нему равен target.</p></div>
 <p>Код здесь опущен. Обратим внимание на два обстоятельства.</p>
 <ul>

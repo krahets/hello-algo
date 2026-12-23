@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/e5aac88ee1d4deb0dce936ce.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/174d5a532b6d7fb339718ff3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -107,32 +107,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_divide_and_conquer/divide_and_conquer/" hreflang="zh">
+<a class="md-select__link" href="/chapter_divide_and_conquer/divide_and_conquer/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_divide_and_conquer/divide_and_conquer/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_divide_and_conquer/divide_and_conquer/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_divide_and_conquer/divide_and_conquer/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_divide_and_conquer/divide_and_conquer/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_divide_and_conquer/divide_and_conquer/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_divide_and_conquer/divide_and_conquer/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_divide_and_conquer/divide_and_conquer/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_divide_and_conquer/divide_and_conquer/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_divide_and_conquer/divide_and_conquer/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_divide_and_conquer/divide_and_conquer/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1979,7 +1979,7 @@
 <li><strong>分割</strong>：元の配列（元の問題）を二つの部分配列（部分問題）に再帰的に分け、部分配列の要素が一つになるまで続けます（最小の部分問題）。</li>
 <li><strong>統治</strong>：ソート済みの部分配列（部分問題の解）を下から上へマージし、元の配列全体をソートした結果（元の問題の解）を得ます。</li>
 </ol>
-<p><ha-svg-figure aria-label="マージソートで理解する分割統治" class="animation-figure" data-book-key="ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_merge_sort.png" data-dark-src="/assets/figure-svg/figures/82e7a1b5cc414c1f49241252.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/a1b4ff721c75f266101ca9fa.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_merge_sort.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">マージソートにおける分割統治</object><object aria-hidden="true" data="/ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_merge_sort.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">マージソートにおける分割統治</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="マージソートで理解する分割統治" class="animation-figure" data-book-key="ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_merge_sort.png" data-dark-src="/assets/figure-svg/figures/0f830079df78f0a9762e12ee.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/e16fae6e1ca6a7cc2752a3a6.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_merge_sort.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">マージソートにおける分割統治</object><object aria-hidden="true" data="/ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_merge_sort.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">マージソートにおける分割統治</object></ha-svg-figure></p>
 <p align="center"> 図 12-1   マージソートにおける分割統治 </p><div class="ha-sr-only figure-description"><h2>図解 12-1：マージソートで理解する分割統治</h2><p>8 要素のソート問題を、要素 1 個の最小の部分問題になるまで段階的に分割します。整列済みの結果を下から順に併合すると、0 から 7 が昇順に並んだ配列が得られます。</p><p>入力配列は [7, 3, 2, 6, 0, 1, 5, 4] です。図の上半分が「分割（分ける段階）」、下半分が「統治（併合する段階）」です。</p><p>各部分問題が要素 1 個だけになるまで、配列を繰り返し二分します。左右の部分に重なりはなく、それぞれ独立に解けます。要素が 1 個なら比較しなくても整列済みです。</p><p>再帰から戻るときに、隣り合う 2 つの整列済みの結果を併合します。両側のまだ取り出していない先頭要素を比べ、小さいほうを取ります。片側を使い切ったら、もう片側の残りをつなげます。層ごとに併合すると、元の 8 要素の問題が解けます。</p><p>図の上半分では 3 段階の分割で 8 個の単一要素に達し、下半分では 3 段階の併合で整列済みの結果を得ます。表に図の層に沿って 7 層すべての部分配列を示します。</p><table><caption>分割と併合の各層</caption><thead><tr><th scope="col">段階</th><th scope="col">各部分配列の長さ</th><th scope="col">部分配列（元の左右の位置順）</th></tr></thead><tbody><tr><th scope="row">元の問題</th><td>8</td><td>[7,3,2,6,0,1,5,4]</td></tr><tr><th scope="row">2 つの部分問題に分割</th><td>4</td><td>[7,3,2,6]; [0,1,5,4]</td></tr><tr><th scope="row">さらに分割</th><td>2</td><td>[7,3]; [2,6]; [0,1]; [5,4]</td></tr><tr><th scope="row">最小の部分問題</th><td>1</td><td>[7]; [3]; [2]; [6]; [0]; [1]; [5]; [4]</td></tr><tr><th scope="row">併合して 4 つの整列済みの結果にする</th><td>2</td><td>[3,7]; [2,6]; [0,1]; [4,5]</td></tr><tr><th scope="row">併合して 2 つの整列済みの結果にする</th><td>4</td><td>[2,3,6,7]; [0,1,4,5]</td></tr><tr><th scope="row">併合して元の問題の解を得る</th><td>8</td><td>[0,1,2,3,4,5,6,7]</td></tr></tbody></table><p>部分問題も元の問題と同じく配列のソートであり、左右の部分配列は独立しています。さらに、整列済みの 2 つの部分配列を効率よく 1 つの整列済み配列に併合できます。問題を分割できること、部分問題を独立に解けること、その解をまとめられることが、分割統治の特徴です。</p></div>
 <h2 id="1211">12.1.1   分割統治法に向く問題の見分け方<a class="headerlink" href="#1211" title="この見出しへのリンク">¶</a></h2>
 <p>分割統治法が適しているかどうかは、通常、次の点から判断できます。</p>
@@ -2002,7 +2002,7 @@
 <div class="arithmatex">\[
 O(n + (\frac{n}{2})^2 \times 2 + n) = O(\frac{n^2}{2} + 2n)
 \]</div>
-<p><ha-svg-figure aria-label="一つのバブルソートを二つの小さなソートに分ける" class="animation-figure" data-book-key="ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_bubble_sort.png" data-dark-src="/assets/figure-svg/figures/06b5563519656cb31bef6ff8.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/62fcf975705edba5d1e992a1.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_bubble_sort.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">配列の分割前と分割後のバブルソート</object><object aria-hidden="true" data="/ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_bubble_sort.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">配列の分割前と分割後のバブルソート</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="一つのバブルソートを二つの小さなソートに分ける" class="animation-figure" data-book-key="ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_bubble_sort.png" data-dark-src="/assets/figure-svg/figures/8fa08917548ab579a021dcff.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/c9c9dc8745f60eb11a8b4ad7.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_bubble_sort.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">配列の分割前と分割後のバブルソート</object><object aria-hidden="true" data="/ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_bubble_sort.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">配列の分割前と分割後のバブルソート</object></ha-svg-figure></p>
 <p align="center"> 図 12-2   配列の分割前と分割後のバブルソート </p><div class="ha-sr-only figure-description"><h4>図解 12-2：一つのバブルソートを二つの小さなソートに分ける</h4><p>8 要素を直接バブルソートする方法と、半分に分けてそれぞれをバブルソートしてからマージする方法を比較します。結果は同じで、1 回分割しても計算量は二次のままです。</p><p>左右の方法はどちらも [7, 3, 2, 6, 0, 1, 5, 4] を入力とし、[0, 1, 2, 3, 4, 5, 6, 7] への整列を目指します。配列長を n として、分割前後の操作量の内訳を計算量の式で比べています。実行時間の実測値は示していません。</p><p>左は長さ n の配列全体を直接バブルソートします。時間は O(n²) と記され、下部に昇順の配列 [0, 1, 2, 3, 4, 5, 6, 7] が出力されます。</p><p>右は元の配列を中央で左半分 [7, 3, 2, 6] と右半分 [0, 1, 5, 4] に分けます。図の表記は「分割 O(n)」です。長さ n/2 の各部分配列に「バブルソート O((n/2)²)」を行い、整列した左半分 [2, 3, 6, 7] と右半分 [0, 1, 4, 5] を得ます。最後の「マージ O(n)」で両側の先頭のうち小さいほうを順に取り出し、[0, 1, 2, 3, 4, 5, 6, 7] にまとめます。</p><p>右のマージ段階の交差する矢印は、整列済みの二つの区間を単純に前後につなぐのではなく、大きさの順に両側の要素を織り込むことを示します。下部の「全体 O(n²/2 + 2n)」は、半分の規模のバブルソート 2 回に、線形時間の分割とマージを加えたものです。</p><p>1 回分割した後の O(n²/2 + 2n) も、漸近的には O(n²) です。この簡略式は二次の項の係数が小さくなる利点を示すもので、正確な操作回数ではなく、実行時間が半分になることを保証するものでもありません。</p></div>
 <p>次の不等式を解いてみましょう。左辺は分割前の、右辺は分割後の操作の総数です。</p>
 <div class="arithmatex">\[
@@ -2019,7 +2019,7 @@ n(n - 4) &amp; &gt; 0
 <p>分割統治で得られる部分問題は互いに独立しているので、<strong>通常は並列に解けます</strong>。つまり、分割統治は時間計算量を減らせるだけでなく、<strong>OS による並列処理の最適化にも適しています</strong>。</p>
 <p>並列化は、複数のコアやプロセッサがある環境で特に効果的です。複数の部分問題を同時に処理して計算資源をより有効に使えるので、全体の実行時間を大きく短縮できます。</p>
 <p>たとえば、図 12-3 のバケットソートでは、大量のデータを各バケットに均等に振り分けます。各バケットのソートを別々の演算ユニットに割り当て、処理が終わったら結果をまとめられます。</p>
-<p><ha-svg-figure aria-label="バケットソートの並列計算の構造" class="animation-figure" data-book-key="ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_parallel_computing.png" data-dark-src="/assets/figure-svg/figures/1f93c50cf8e4107c1c43c749.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/1c38213fbb3919493517d7b6.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_parallel_computing.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">バケットソートの並列計算</object><object aria-hidden="true" data="/ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_parallel_computing.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">バケットソートの並列計算</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="バケットソートの並列計算の構造" class="animation-figure" data-book-key="ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_parallel_computing.png" data-dark-src="/assets/figure-svg/figures/b80b22bb466950447d7a4656.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/73464a8352486844bef87552.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_parallel_computing.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">バケットソートの並列計算</object><object aria-hidden="true" data="/ja/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_parallel_computing.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">バケットソートの並列計算</object></ha-svg-figure></p>
 <p align="center"> 図 12-3   バケットソートの並列計算 </p><div class="ha-sr-only figure-description"><h4>図解 12-3：バケットソートの並列計算の構造</h4><p>未整列のデータを六つのバケットに振り分け、六つの演算ユニットで並列にソートしてから、順に集めて整列済みのデータを得ます。</p><p>分割統治の並列化を説明する模式図です。配列の具体的な要素、バケットの境界値、実行時間は指定していません。上から「未整列データ」、中央に六つの「バケット」と六つの「演算ユニット」、下部に「整列済みデータ」が並びます。</p><p>上部の未整列データを下向きに分かれる 6 本の矢印に沿って六つのバケットに振り分けます。各バケットとその下の演算ユニットを縦の破線で結んでいます。各バケット内のソートは互いに依存しない独立した作業で、別々の演算ユニットに割り当てて同時に処理できます。</p><p>六つの演算ユニットがそれぞれのバケットをソートすると、出力の矢印が下部の整列済みデータに集まります。値の範囲に従ってバケットを順に分けた場合、各バケット内のソート後に範囲の順に集めることで、全体が整列した結果になります。</p><p>この図は、分割統治で得られる独立した部分問題が、複数のコアやプロセッサでの並列化に向くことを示しています。バケットごとのデータ量の分布や通信とマージのコストは示していないので、ユニットが六つ描かれていることだけから速度が必ず 6 倍になるとは判断できません。</p><p>元のソートを、互いに重ならない複数のバケット内のソートに分けます。これで複数の演算ユニットが並列に処理でき、最後に各部分問題の解をまとめます。</p></div>
 <h2 id="1213">12.1.3   分割統治法の主な応用<a class="headerlink" href="#1213" title="この見出しへのリンク">¶</a></h2>
 <p>分割統治法は、多くの古典的なアルゴリズム問題に使えます。</p>

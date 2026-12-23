@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/21676f8f5d6e42cfec41d8e2.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/21541e0bd497dbb49e2c8ee0.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_heap/build_heap/" hreflang="zh">
+<a class="md-select__link" href="/chapter_heap/build_heap/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_heap/build_heap/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_heap/build_heap/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_heap/build_heap/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_heap/build_heap/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_heap/build_heap/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_heap/build_heap/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_heap/build_heap/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_heap/build_heap/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_heap/build_heap/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_heap/build_heap/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -2218,7 +2218,7 @@
 </ul>
 <p>將上述兩者相乘，得到建堆的時間複雜度為 <span class="arithmatex">\(O(n \log n)\)</span>。<strong>但這項估計不夠精確，因為它沒有考慮到二元樹底層的節點數量遠多於頂層</strong>。</p>
 <p>接著進行更精確的計算。為了簡化推導，假設給定的是一棵含 <span class="arithmatex">\(n\)</span> 個節點、高度為 <span class="arithmatex">\(h\)</span> 的「完美二元樹」。這項假設不影響計算結果的正確性。</p>
-<p><ha-svg-figure aria-label="建立堆積時各層的工作量" class="animation-figure" data-book-key="zh-hant/chapter_heap/build_heap.assets/heapify_operations_count.png" data-dark-src="/assets/figure-svg/figures/4a696aa579dd4cc911dad389.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/dcdad807c3c0c1c7d0d6357d.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_heap/build_heap.assets/heapify_operations_count.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">完美二元樹各層的節點數量</object><object aria-hidden="true" data="/zh-hant/chapter_heap/build_heap.assets/heapify_operations_count.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">完美二元樹各層的節點數量</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="建立堆積時各層的工作量" class="animation-figure" data-book-key="zh-hant/chapter_heap/build_heap.assets/heapify_operations_count.png" data-dark-src="/assets/figure-svg/figures/5571fd1681d48fa0cc12f7b8.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/6b39cc7fe5750abd23185633.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_heap/build_heap.assets/heapify_operations_count.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">完美二元樹各層的節點數量</object><object aria-hidden="true" data="/zh-hant/chapter_heap/build_heap.assets/heapify_operations_count.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">完美二元樹各層的節點數量</object></ha-svg-figure></p>
 <p align="center"> 圖 8-5   完美二元樹各層的節點數量 </p><div class="ha-sr-only figure-description"><h3>圖解 8-5：建立堆積時各層的工作量</h3><p>建立堆積時，越靠近底層的節點越多，但每個節點能下沉的層數越少。逐層加總，就能得到線性的時間上界。</p><p>圖中以高度為 h 的完美二元樹分析建堆的過程：由下往上選取節點，逐一向下調整堆積（下沉）。由下往上指的是選取節點的順序，每次調整仍是朝子節點的方向進行。</p><p>左側畫出樹，右側兩欄分別是「節點高度（即調整堆積的最大迭代次數）」與「單層節點數量」，各層以水平虛線對齊。高度是從節點到最深的葉節點所經過的邊數。葉節點的高度為 0，根節點的高度為 h。圖中的次數指最多能向下交換幾層，不含程式最後判斷是否停止的檢查。</p><p>設根所在層的深度為 0，葉節點所在層的深度為 h。深度 d 有 2 的 d 次方個節點，每個節點最多下沉 h−d 層，兩者相乘便是該層下沉次數的上界。若每個節點都乘上根的高度 h，便會高估工作量，因為約有一半的節點是無須下沉的葉節點。</p><p>圖中列出前四層和最後兩層，中間以垂直刪節號表示。下表補上深度、通式與乘積。若 h 較小，只計入實際存在的層；開頭與末尾的層若重疊，就不重複計算。</p><p>下表的節點數量與每個節點最多下沉的層數取自圖中兩欄，並另外列出深度，以及計算所得的該層下沉次數上界。實際調整時，若已符合堆積性質，就可以在達到上界之前停止。</p><table><caption>各層節點數量與最多下沉次數</caption><thead><tr><th scope="col">深度或位置</th><th scope="col">節點數量</th><th scope="col">每個節點最多下沉的層數</th><th scope="col">該層下沉次數上界</th></tr></thead><tbody><tr><th scope="row">0（根節點所在層）</th><td>2^0</td><td>h</td><td>2^0×h</td></tr><tr><th scope="row">1</th><td>2^1</td><td>h−1</td><td>2^1×(h−1)</td></tr><tr><th scope="row">2</th><td>2^2</td><td>h−2</td><td>2^2×(h−2)</td></tr><tr><th scope="row">3</th><td>2^3</td><td>h−3</td><td>2^3×(h−3)</td></tr><tr><th scope="row">d（通式，0≤d≤h）</th><td>2^d</td><td>h−d</td><td>2^d×(h−d)</td></tr><tr><th scope="row">h−1（倒數第二層）</th><td>2^(h−1)</td><td>1</td><td>2^(h−1)</td></tr><tr><th scope="row">h（葉節點所在層）</th><td>2^h</td><td>0</td><td>0</td></tr></tbody></table><p>逐層加總可得 T(h) = 2^0×h + 2^1×(h−1) + … + 2^(h−1)×1 + 2^h×0。後文將數列錯開一項再相減，化簡得 T(h) = 2^(h+1) − h − 2。由節點總數 n = 2^(h+1) − 1，可得 T(h) = n − h − 1。加上檢查各節點等線性成本，建立堆積的時間為 O(n)。</p></div>
 <p>如圖 8-5 所示，從一個節點開始「由上往下調整堆積」，最大迭代次數等於該節點到葉節點的距離，也就是「節點高度」。因此，我們可以將各層的「節點數量 <span class="arithmatex">\(\times\)</span> 節點高度」相加，<strong>得到所有節點調整堆積的迭代次數總和</strong>。</p>
 <div class="arithmatex">\[

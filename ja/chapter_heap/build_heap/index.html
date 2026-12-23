@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/e5aac88ee1d4deb0dce936ce.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/174d5a532b6d7fb339718ff3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -107,32 +107,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_heap/build_heap/" hreflang="zh">
+<a class="md-select__link" href="/chapter_heap/build_heap/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_heap/build_heap/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_heap/build_heap/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_heap/build_heap/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_heap/build_heap/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_heap/build_heap/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_heap/build_heap/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_heap/build_heap/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_heap/build_heap/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_heap/build_heap/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_heap/build_heap/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -2212,7 +2212,7 @@
 </ul>
 <p>この 2 つを掛ければ、ヒープ構築の時間計算量は <span class="arithmatex">\(O(n \log n)\)</span> と見積もれます。<strong>しかし、この見積もりは正確ではありません。二分木では下のレベルほど上のレベルよりノードがはるかに多いことを考慮していないからです</strong>。</p>
 <p>そこで、より正確に計算してみましょう。計算を簡単にするため、ノード数 <span class="arithmatex">\(n\)</span>、高さ <span class="arithmatex">\(h\)</span> で完璧二分木を仮定します。この仮定は計算結果の正しさに影響しません。</p>
-<p><ha-svg-figure aria-label="ヒープ構築で各レベルが担う処理量" class="animation-figure" data-book-key="ja/chapter_heap/build_heap.assets/heapify_operations_count.png" data-dark-src="/assets/figure-svg/figures/abf36c24f40cd423ba4d545b.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/bd2fd3b013ab3a9c402cb488.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_heap/build_heap.assets/heapify_operations_count.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">完璧二分木の各レベルのノード数</object><object aria-hidden="true" data="/ja/chapter_heap/build_heap.assets/heapify_operations_count.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">完璧二分木の各レベルのノード数</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="ヒープ構築で各レベルが担う処理量" class="animation-figure" data-book-key="ja/chapter_heap/build_heap.assets/heapify_operations_count.png" data-dark-src="/assets/figure-svg/figures/3aaf3e68603f821ac865472b.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/382c846bdd5ebc242eef9d27.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_heap/build_heap.assets/heapify_operations_count.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">完璧二分木の各レベルのノード数</object><object aria-hidden="true" data="/ja/chapter_heap/build_heap.assets/heapify_operations_count.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">完璧二分木の各レベルのノード数</object></ha-svg-figure></p>
 <p align="center"> 図 8-5   完璧二分木の各レベルのノード数 </p><div class="ha-sr-only figure-description"><h3>図解 8-5：ヒープ構築で各レベルが担う処理量</h3><p>ヒープ構築では、下のレベルほどノード数は多くても、各ノードが下がれる段数は少なくなります。レベルごとの処理量を足すと、時間の上限は線形になります。</p><p>図では高さ h の完璧二分木を使い、下のレベルからノードを順に選んで下向きにヒープ化（沈下）する方法を分析します。下から上というのはノードを選ぶ順序で、各ノードの調整は子の方向に進みます。</p><p>左に木、右に「ノードの高さ（ヒープ化の最大反復回数）」と「各レベルのノード数」の 2 列があり、水平の破線で各レベルを対応付けています。高さは最も深い葉までの辺の本数で、葉の高さは 0、根の高さは h です。図の回数は下向きに交換できる最大段数で、コードが最後に停止を判定する処理を含みません。</p><p>根の深さを 0、葉の深さを h とします。深さ d には 2 の d 乗個のノードがあり、それぞれが下がれるのは最大 h−d 段です。この積がそのレベルの上限になります。全ノードに根の高さ h を掛けると、約半数は下がる必要のない葉なので、処理量を過大に見積もります。</p><p>図には上から 4 レベルと下から 2 レベルを示し、途中を縦の省略記号で表しています。下の表には深さ、一般式、積の列も加えています。h が小さい場合は実在するレベルだけを取り、上と下が重なる行は二重に数えません。</p><p>下の表で、各レベルのノード数と各ノードが下がれる最大段数は図の 2 列から読み取れます。深さと各レベルの回数の上限は整理・計算して補ったものです。実際には途中でヒープの順序条件を満たせば、上限に達する前にヒープ化を終えられます。</p><table><caption>各レベルのノード数と下向きの交換回数の上限</caption><thead><tr><th scope="col">深さまたは位置</th><th scope="col">ノード数</th><th scope="col">各ノードが下がれる最大段数</th><th scope="col">そのレベルでの下向きの交換回数の上限</th></tr></thead><tbody><tr><th scope="row">0（根のレベル）</th><td>2^0</td><td>h</td><td>2^0×h</td></tr><tr><th scope="row">1</th><td>2^1</td><td>h−1</td><td>2^1×(h−1)</td></tr><tr><th scope="row">2</th><td>2^2</td><td>h−2</td><td>2^2×(h−2)</td></tr><tr><th scope="row">3</th><td>2^3</td><td>h−3</td><td>2^3×(h−3)</td></tr><tr><th scope="row">d（一般式、0≤d≤h）</th><td>2^d</td><td>h−d</td><td>2^d×(h−d)</td></tr><tr><th scope="row">h−1（下から 2 番目のレベル）</th><td>2^(h−1)</td><td>1</td><td>2^(h−1)</td></tr><tr><th scope="row">h（葉のレベル）</th><td>2^h</td><td>0</td><td>0</td></tr></tbody></table><p>各レベルの和は T(h) = 2^0×h + 2^1×(h−1) + … + 2^(h−1)×1 + 2^h×0 です。後で示すように、項をずらして差を取ると T(h) = 2^(h+1) − h − 2 となります。総ノード数 n = 2^(h+1) − 1 を使えば T(h) = n − h − 1 です。各ノードの判定などの線形の処理を加えても、ヒープ構築の時間計算量は O(n) です。</p></div>
 <p>図 8-5 のように、ノードから下に向かってヒープ化するときの最大反復回数は葉までの距離、すなわち「ノードの高さ」に等しくなります。したがって、各レベルについて「ノード数 <span class="arithmatex">\(\times\)</span> ノードの高さ」を計算して足すと、<strong>全ノードのヒープ化における反復回数の合計が得られます</strong>。</p>
 <div class="arithmatex">\[

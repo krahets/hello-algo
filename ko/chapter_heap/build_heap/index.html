@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/0a24d2cb3f6b75d285a73597.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/31834273c0935c6d0e163f27.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -107,32 +107,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_heap/build_heap/" hreflang="zh">
+<a class="md-select__link" href="/chapter_heap/build_heap/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_heap/build_heap/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_heap/build_heap/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_heap/build_heap/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_heap/build_heap/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_heap/build_heap/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_heap/build_heap/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_heap/build_heap/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_heap/build_heap/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_heap/build_heap/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_heap/build_heap/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -2212,7 +2212,7 @@
 </ul>
 <p>두 값을 곱하면 힙 구성의 시간 복잡도는 <span class="arithmatex">\(O(n \log n)\)</span>이다. <strong>하지만 이 추정치는 정밀하지 않다. 이진 트리에서는 위쪽보다 아래쪽에 노드가 훨씬 많다는 점을 고려하지 않았기 때문이다</strong>.</p>
 <p>좀 더 정확하게 계산해 보자. 계산을 단순화하기 위해 노드 수가 <span class="arithmatex">\(n\)</span>이고 높이가 <span class="arithmatex">\(h\)</span>인 포화 이진 트리를 가정한다. 이 가정은 계산 결과의 타당성에 영향을 주지 않는다.</p>
-<p><ha-svg-figure aria-label="힙을 구성할 때 레벨별 작업량" class="animation-figure" data-book-key="ko/chapter_heap/build_heap.assets/heapify_operations_count.png" data-dark-src="/assets/figure-svg/figures/64545b168994e6a6d726dfa4.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/7e84ce8f27c62590dcf9eaec.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_heap/build_heap.assets/heapify_operations_count.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">포화 이진 트리의 레벨별 노드 수</object><object aria-hidden="true" data="/ko/chapter_heap/build_heap.assets/heapify_operations_count.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">포화 이진 트리의 레벨별 노드 수</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="힙을 구성할 때 레벨별 작업량" class="animation-figure" data-book-key="ko/chapter_heap/build_heap.assets/heapify_operations_count.png" data-dark-src="/assets/figure-svg/figures/2d00982e3f674fda3c274b97.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/50c1f4529d72d0705f8de3d0.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_heap/build_heap.assets/heapify_operations_count.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">포화 이진 트리의 레벨별 노드 수</object><object aria-hidden="true" data="/ko/chapter_heap/build_heap.assets/heapify_operations_count.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">포화 이진 트리의 레벨별 노드 수</object></ha-svg-figure></p>
 <p align="center"> 그림 8-5   포화 이진 트리의 레벨별 노드 수 </p><div class="ha-sr-only figure-description"><h3>그림 8-5 설명: 힙을 구성할 때 레벨별 작업량</h3><p>힙을 구성할 때 아래쪽에는 노드가 많지만 각 노드가 내려갈 수 있는 레벨 수는 적다. 레벨별 작업량을 합하면 선형 시간 상한을 얻는다.</p><p>그림은 높이 h인 포화 이진 트리로 힙 구성 과정을 분석한다. 아래쪽 노드부터 차례로 선택하여 각각 위에서 아래로 힙을 복구한다(내려 보내기). 아래에서 위로 진행하는 것은 노드를 선택하는 순서이며, 각 복구는 여전히 자식 방향으로 진행한다.</p><p>왼쪽에는 트리가 있고 오른쪽 두 열은 각각 ‘노드 높이(힙 복구의 최대 반복 횟수)’와 ‘한 레벨의 노드 수’다. 각 레벨이 가로 점선에 맞춰 놓여 있다. 높이는 가장 깊은 리프까지의 간선 수로 계산하므로 리프의 높이는 0이고 루트의 높이는 h다. 그림의 횟수는 아래로 교환할 수 있는 최대 레벨 수이며, 코드에서 마지막으로 조건을 확인하고 멈추는 횟수는 제외한다.</p><p>루트 레벨의 깊이를 0, 리프 레벨의 깊이를 h라 하자. 깊이 d에는 노드가 2의 d제곱 개 있고 각 노드는 최대 h−d레벨 내려갈 수 있으므로 두 값을 곱하면 이 레벨의 상한이 된다. 모든 노드에 루트 높이 h를 곱하면 작업량을 과대평가한다. 전체 노드의 절반가량이 내려갈 필요가 없는 리프이기 때문이다.</p><p>그림은 처음 네 레벨과 마지막 두 레벨을 보여 주고 중간 레벨은 세로 줄임표로 나타낸다. 아래 표는 깊이, 일반식, 곱을 보충한다. h가 작을 때는 실제로 존재하는 레벨만 세며 처음과 끝의 행이 겹치면 중복해서 세지 않는다.</p><p>아래 표에서 노드 수와 노드별 최대 하강 레벨 수는 그림의 두 열에서 가져왔다. 깊이와 레벨별 횟수 상한은 정리하면서 계산해 덧붙였다. 실제 힙 복구에서는 힙 조건을 일찍 만족하면 상한에 도달하기 전에 멈출 수 있다.</p><table><caption>레벨별 노드 수와 최대 하강 횟수</caption><thead><tr><th scope="col">깊이 또는 위치</th><th scope="col">노드 수</th><th scope="col">노드별 최대 하강 레벨 수</th><th scope="col">해당 레벨의 하강 횟수 상한</th></tr></thead><tbody><tr><th scope="row">0(루트 레벨)</th><td>2^0</td><td>h</td><td>2^0×h</td></tr><tr><th scope="row">1</th><td>2^1</td><td>h−1</td><td>2^1×(h−1)</td></tr><tr><th scope="row">2</th><td>2^2</td><td>h−2</td><td>2^2×(h−2)</td></tr><tr><th scope="row">3</th><td>2^3</td><td>h−3</td><td>2^3×(h−3)</td></tr><tr><th scope="row">d(일반식, 0≤d≤h)</th><td>2^d</td><td>h−d</td><td>2^d×(h−d)</td></tr><tr><th scope="row">h−1(끝에서 두 번째 레벨)</th><td>2^(h−1)</td><td>1</td><td>2^(h−1)</td></tr><tr><th scope="row">h(리프 레벨)</th><td>2^h</td><td>0</td><td>0</td></tr></tbody></table><p>레벨별로 더하면 T(h) = 2^0×h + 2^1×(h−1) + … + 2^(h−1)×1 + 2^h×0이다. 뒤에서 항을 한 칸 어긋나게 놓고 빼면 T(h) = 2^(h+1) − h − 2로 정리된다. 전체 노드 수 n = 2^(h+1) − 1이므로 T(h) = n − h − 1이다. 각 노드의 검사 등 선형 비용을 더해도 힙 구성 시간은 O(n)이다.</p></div>
 <p>위 그림(8-5)처럼 한 노드에서 아래로 힙을 복구할 때 최대 반복 횟수는 그 노드에서 리프까지의 거리, 즉 노드의 높이와 같다. 따라서 레벨마다 ‘노드 수 <span class="arithmatex">\(\times\)</span> 노드 높이’를 구해 더하면 <strong>모든 노드에서 힙을 복구하는 반복 횟수의 합</strong>을 얻는다.</p>
 <div class="arithmatex">\[

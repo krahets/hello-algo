@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/21676f8f5d6e42cfec41d8e2.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/21541e0bd497dbb49e2c8ee0.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_divide_and_conquer/divide_and_conquer/" hreflang="zh">
+<a class="md-select__link" href="/chapter_divide_and_conquer/divide_and_conquer/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_divide_and_conquer/divide_and_conquer/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_divide_and_conquer/divide_and_conquer/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_divide_and_conquer/divide_and_conquer/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_divide_and_conquer/divide_and_conquer/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_divide_and_conquer/divide_and_conquer/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_divide_and_conquer/divide_and_conquer/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_divide_and_conquer/divide_and_conquer/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_divide_and_conquer/divide_and_conquer/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_divide_and_conquer/divide_and_conquer/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_divide_and_conquer/divide_and_conquer/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1985,7 +1985,7 @@
 <li><strong>分</strong>：遞迴將原陣列（原問題）劃分成兩個子陣列（子問題），直到每個子陣列只剩一個元素（最小子問題）為止。</li>
 <li><strong>治</strong>：由下往上合併已排序的子陣列（子問題的解），得到排序後的原陣列（原問題的解）。</li>
 </ol>
-<p><ha-svg-figure aria-label="用合併排序理解「分」與「治」" class="animation-figure" data-book-key="zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_merge_sort.png" data-dark-src="/assets/figure-svg/figures/7c735e3fb007e9f0a9c23731.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/382a33b103d898fb638aa1e5.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_merge_sort.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">合併排序的分治策略</object><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_merge_sort.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">合併排序的分治策略</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="用合併排序理解「分」與「治」" class="animation-figure" data-book-key="zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_merge_sort.png" data-dark-src="/assets/figure-svg/figures/7e3b46bebaf9b30c9b184cfd.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/8b30396bb05cd7427b84168c.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_merge_sort.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">合併排序的分治策略</object><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_merge_sort.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">合併排序的分治策略</object></ha-svg-figure></p>
 <p align="center"> 圖 12-1   合併排序的分治策略 </p><div class="ha-sr-only figure-description"><h2>圖解 12-1：用合併排序理解「分」與「治」</h2><p>將八個元素的排序問題逐層分割，直到最小子問題只剩一個元素，再由下往上合併已排序的結果，得到由 0 到 7 的遞增陣列。</p><p>輸入陣列為 [7, 3, 2, 6, 0, 1, 5, 4]。畫面上半部是「分（分割階段）」，下半部是「治（合併階段）」。</p><p>不斷將目前的陣列對半分割，直到每個子問題只含一個元素。左右兩部分互不重疊，可以分別求解。只有一個元素時，不需比較就已經排好序。</p><p>遞迴返回時，合併相鄰的兩個已排序結果。每次比較兩側第一個尚未取出的元素，取出較小的那個。一側取完後，再接上另一側剩下的元素。逐層合併後，就完成了八個元素的排序。</p><p>圖的上半部經過三層分割，得到八個各含單一元素的子陣列；下半部經過三層合併，得到排序結果。下表依畫面順序列出全部七層的子陣列。</p><table><caption>分割與合併的各個層次</caption><thead><tr><th scope="col">階段</th><th scope="col">每個子陣列的長度</th><th scope="col">子陣列（依原來的左右位置）</th></tr></thead><tbody><tr><th scope="row">原問題</th><td>8</td><td>[7,3,2,6,0,1,5,4]</td></tr><tr><th scope="row">分割成兩個子問題</th><td>4</td><td>[7,3,2,6]；[0,1,5,4]</td></tr><tr><th scope="row">繼續分割</th><td>2</td><td>[7,3]；[2,6]；[0,1]；[5,4]</td></tr><tr><th scope="row">最小子問題</th><td>1</td><td>[7]；[3]；[2]；[6]；[0]；[1]；[5]；[4]</td></tr><tr><th scope="row">合併成四個已排序的結果</th><td>2</td><td>[3,7]；[2,6]；[0,1]；[4,5]</td></tr><tr><th scope="row">合併成兩個已排序的結果</th><td>4</td><td>[2,3,6,7]；[0,1,4,5]</td></tr><tr><th scope="row">合併得到原問題的解</th><td>8</td><td>[0,1,2,3,4,5,6,7]</td></tr></tbody></table><p>子問題與原問題都是陣列排序，左右子陣列互相獨立，兩個已排序的子陣列又能有效率地合併成一個已排序陣列。這個例子呈現了分治法的特性：原問題可分解，子問題互相獨立，子問題的解可以合併。</p></div>
 <h2 id="1211">12.1.1   如何判斷問題是否適合分治<a class="headerlink" href="#1211" title="Permanent link">¶</a></h2>
 <p>判斷問題是否適合用分治法求解，通常可參考以下幾項依據。</p>
@@ -2008,7 +2008,7 @@
 <div class="arithmatex">\[
 O(n + (\frac{n}{2})^2 \times 2 + n) = O(\frac{n^2}{2} + 2n)
 \]</div>
-<p><ha-svg-figure aria-label="將一次氣泡排序拆成兩個較小的排序任務" class="animation-figure" data-book-key="zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_bubble_sort.png" data-dark-src="/assets/figure-svg/figures/286a9a0908c3ef53a8071acf.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/9cc78c402aebde87ff02ef65.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_bubble_sort.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">比較劃分陣列前後的氣泡排序</object><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_bubble_sort.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">比較劃分陣列前後的氣泡排序</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="將一次氣泡排序拆成兩個較小的排序任務" class="animation-figure" data-book-key="zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_bubble_sort.png" data-dark-src="/assets/figure-svg/figures/94645071a13ab48c02d43b3e.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/57d5a9af4cd07d21e7abbea8.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_bubble_sort.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">比較劃分陣列前後的氣泡排序</object><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_bubble_sort.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">比較劃分陣列前後的氣泡排序</object></ha-svg-figure></p>
 <p align="center"> 圖 12-2   比較劃分陣列前後的氣泡排序 </p><div class="ha-sr-only figure-description"><h4>圖解 12-2：將一次氣泡排序拆成兩個較小的排序任務</h4><p>比較兩種做法：直接對八個元素做氣泡排序，或先對半分、各自做氣泡排序後再合併。兩者結果相同，只劃分一次後，時間複雜度仍是平方級。</p><p>左右兩種做法的輸入都是 [7, 3, 2, 6, 0, 1, 5, 4]，排序目標都是 [0, 1, 2, 3, 4, 5, 6, 7]。設陣列長度為 n，圖中以複雜度算式比較劃分前後各項操作的工作量，沒有提供實測時間。</p><p>左側直接對長度為 n 的完整陣列做氣泡排序，圖中標示所需時間為 O(n²)，底部輸出遞增陣列 [0, 1, 2, 3, 4, 5, 6, 7]。</p><p>右側先從中點將原陣列分成左半部 [7, 3, 2, 6] 與右半部 [0, 1, 5, 4]，圖中標示「劃分 O(n)」。接著對兩個長度為 n/2 的子陣列分別做氣泡排序，各標示「氣泡排序 O((n/2)²)」，得到已排序的左半部 [2, 3, 6, 7] 與右半部 [0, 1, 4, 5]。最後執行「合併 O(n)」，每次由兩側取出較小的元素，交錯合併為 [0, 1, 2, 3, 4, 5, 6, 7]。</p><p>右側合併階段的交叉箭頭表示，兩個已排序區段的元素要依大小交錯取出，不能只是前後相接。畫面底部將右側的總複雜度寫為「整體 O(n²/2 + 2n)」，代表兩次規模減半的氣泡排序，加上線性時間的劃分與合併。</p><p>只劃分一次得到的 O(n²/2 + 2n)，在漸近意義下仍是 O(n²)。圖中的簡化算式說明平方項的係數減小可能帶來的好處，並未給出精確操作次數，也無法保證實際耗時減半。</p></div>
 <p>接著考慮以下不等式，左側與右側分別代表劃分前與劃分後的操作總數：</p>
 <div class="arithmatex">\[
@@ -2025,7 +2025,7 @@ n(n - 4) &amp; &gt; 0
 <p>分治所產生的子問題彼此獨立，<strong>因此通常可以平行求解</strong>。換句話說，分治除了能降低演算法的時間複雜度，<strong>也有助於作業系統利用平行運算來提高效率</strong>。</p>
 <p>在多核心或多處理器環境中，平行運算尤其有效。系統能同時處理多個子問題，更充分地利用運算資源，因而大幅縮短整體執行時間。</p>
 <p>以圖 12-3 的「桶排序」為例，將大量資料平均分到各桶後，就能將各桶的排序任務分派給不同的運算單元，完成後再合併結果。</p>
-<p><ha-svg-figure aria-label="桶排序的平行運算架構" class="animation-figure" data-book-key="zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_parallel_computing.png" data-dark-src="/assets/figure-svg/figures/64294aaa2886a75992befdfa.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/3870a8aef0421df230d98390.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_parallel_computing.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">桶排序的平行運算</object><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_parallel_computing.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">桶排序的平行運算</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="桶排序的平行運算架構" class="animation-figure" data-book-key="zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_parallel_computing.png" data-dark-src="/assets/figure-svg/figures/5471118094572cc258a69f94.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/9fb84877f0dfa7bdd3045c53.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_parallel_computing.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">桶排序的平行運算</object><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/divide_and_conquer.assets/divide_and_conquer_parallel_computing.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">桶排序的平行運算</object></ha-svg-figure></p>
 <p align="center"> 圖 12-3   桶排序的平行運算 </p><div class="ha-sr-only figure-description"><h4>圖解 12-3：桶排序的平行運算架構</h4><p>將未排序的資料分配到六個桶子，由六個運算單元平行排序，再依序收集成已排序的資料。</p><p>這張示意圖呈現如何將分治任務平行化，未指定實際陣列元素、各桶的數值邊界或執行時間。畫面從上到下依序是頂端的「未排序資料」、中間的六個「桶子」和六個「運算單元」，以及底部的「已排序資料」。</p><p>頂端的未排序資料沿著六條向下分支的箭頭分配到六個桶子。每個桶子透過一條垂直虛線連到下方對應的運算單元，表示各桶的排序任務彼此獨立，可分給不同運算單元同時處理。</p><p>六個運算單元各自完成桶內排序後，輸出箭頭匯集到底部的已排序資料。若桶子是依數值範圍由小到大劃分，各運算單元排好桶內資料後，還要按各桶的範圍依序收集，才能接成整體有序的結果。</p><p>本圖說明分治所產生的獨立子問題，適合利用多核心或多處理器平行加速。圖中並未呈現各桶資料量的分布，也未列出通訊與合併的成本，因此畫了六個運算單元，不代表執行速度一定會提高到六倍。</p><p>分治策略將原本的排序問題拆成多個互不重疊的桶內排序子問題，讓多個運算單元平行執行，最後再合併各子問題的解。</p></div>
 <h2 id="1213">12.1.3   分治法的常見應用<a class="headerlink" href="#1213" title="Permanent link">¶</a></h2>
 <p>一方面，分治法可以用來解決許多經典演算法問題。</p>

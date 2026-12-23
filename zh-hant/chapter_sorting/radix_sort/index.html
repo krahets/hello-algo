@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/21676f8f5d6e42cfec41d8e2.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/21541e0bd497dbb49e2c8ee0.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_sorting/radix_sort/" hreflang="zh">
+<a class="md-select__link" href="/chapter_sorting/radix_sort/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_sorting/radix_sort/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_sorting/radix_sort/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_sorting/radix_sort/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_sorting/radix_sort/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_sorting/radix_sort/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_sorting/radix_sort/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_sorting/radix_sort/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_sorting/radix_sort/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_sorting/radix_sort/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_sorting/radix_sort/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1922,7 +1922,7 @@
 <li>依學號的第 <span class="arithmatex">\(k\)</span> 位執行「計數排序」。完成後，資料會依第 <span class="arithmatex">\(k\)</span> 位的數字由小到大排列。</li>
 <li>將 <span class="arithmatex">\(k\)</span> 增加 <span class="arithmatex">\(1\)</span>，再回到步驟 <code>2.</code> 繼續迭代，直到所有數位都處理完畢。</li>
 </ol>
-<p><ha-svg-figure aria-label="從個位到最高位進行穩定的基數排序" class="animation-figure" data-book-key="zh-hant/chapter_sorting/radix_sort.assets/radix_sort_overview.png" data-dark-src="/assets/figure-svg/figures/884c64e1251f12d075f3add4.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/0d7481e33b40b32203c1bea3.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_sorting/radix_sort.assets/radix_sort_overview.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">基數排序流程</object><object aria-hidden="true" data="/zh-hant/chapter_sorting/radix_sort.assets/radix_sort_overview.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">基數排序流程</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="從個位到最高位進行穩定的基數排序" class="animation-figure" data-book-key="zh-hant/chapter_sorting/radix_sort.assets/radix_sort_overview.png" data-dark-src="/assets/figure-svg/figures/17c35fbd12838242858e9519.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/4686402dfffeb8ddd0267b6a.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_sorting/radix_sort.assets/radix_sort_overview.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">基數排序流程</object><object aria-hidden="true" data="/zh-hant/chapter_sorting/radix_sort.assets/radix_sort_overview.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">基數排序流程</object></ha-svg-figure></p>
 <p align="center"> 圖 11-18   基數排序流程 </p><div class="ha-sr-only figure-description"><h3>圖解 11-18：從個位到最高位進行穩定的基數排序</h3><p>十個八位數整數從第 1 位（個位）到第 8 位（千萬位）逐位執行穩定排序，最後依完整數值由小到大排列。</p><p>輸入陣列 nums 包含十個八位數的十進位整數（例如學號，完整數值見附表）。數位索引 k 從 1 開始：第 1 位是最右端的最低位（個位），第 2 位是十位，依此類推，第 8 位是最左端的最高位（千萬位）。</p><p>完整表格的四個資料欄分別是輸入、個位排序後、十位排序後與最終結果。每一欄由上到下依序對應陣列索引 0 至 9。同一橫列代表相同的位置，並非同一個整數在各輪的移動軌跡。第 3 至 7 位的五輪排序都有執行，圖中僅省略中間畫面。</p><p>每一輪都依目前的數位執行穩定的計數排序。若兩個數在該位的數字相同，就維持上一輪結束時兩者的相對順序。例如，35663510 與 88906420 的第 1 位（個位）都是 0，第一輪後仍維持輸入時的順序。81883077 與 30524779 的第 2 位（十位）都是 7，第二輪後也維持上一輪排好的順序：個位為 7 的 81883077 仍在個位為 9 的 30524779 之前。</p><p>比較數值時，高位數字優先於低位數字，因此後一輪排序應優先決定順序。高位相同時，則靠排序的穩定性保留低位已排好的順序。注意每一輪移動的都是完整的八位數整數，不會單獨交換其中某一位的數字。</p><table><caption>各階段的陣列：各欄分別由上而下閱讀</caption><thead><tr><th scope="col">目前位置（索引）</th><th scope="col">輸入順序</th><th scope="col">個位排序後</th><th scope="col">十位排序後</th><th scope="col">最終結果</th></tr></thead><tbody><tr><th scope="row">0</th><td>10546151</td><td>35663510</td><td>35663510</td><td>10546151</td></tr><tr><th scope="row">1</th><td>35663510</td><td>88906420</td><td>88906420</td><td>30524779</td></tr><tr><th scope="row">2</th><td>42865989</td><td>10546151</td><td>82060337</td><td>34862445</td></tr><tr><th scope="row">3</th><td>34862445</td><td>72429244</td><td>72429244</td><td>35663510</td></tr><tr><th scope="row">4</th><td>81883077</td><td>34862445</td><td>34862445</td><td>42865989</td></tr><tr><th scope="row">5</th><td>88906420</td><td>63832996</td><td>10546151</td><td>63832996</td></tr><tr><th scope="row">6</th><td>72429244</td><td>81883077</td><td>81883077</td><td>72429244</td></tr><tr><th scope="row">7</th><td>30524779</td><td>82060337</td><td>30524779</td><td>81883077</td></tr><tr><th scope="row">8</th><td>82060337</td><td>42865989</td><td>42865989</td><td>82060337</td></tr><tr><th scope="row">9</th><td>63832996</td><td>30524779</td><td>63832996</td><td>88906420</td></tr></tbody></table><p>從低位開始，並維持每輪排序的穩定性，就能確保最後依完整數值排好順序。</p></div>
 <p>接下來看程式如何實作。對一個 <span class="arithmatex">\(d\)</span> 進位的數 <span class="arithmatex">\(x\)</span>，可以用下列公式取得它的第 <span class="arithmatex">\(k\)</span> 位數字 <span class="arithmatex">\(x_k\)</span>：</p>
 <div class="arithmatex">\[

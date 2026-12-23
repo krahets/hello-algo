@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/21676f8f5d6e42cfec41d8e2.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/21541e0bd497dbb49e2c8ee0.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_sorting/insertion_sort/" hreflang="zh">
+<a class="md-select__link" href="/chapter_sorting/insertion_sort/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_sorting/insertion_sort/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_sorting/insertion_sort/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_sorting/insertion_sort/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_sorting/insertion_sort/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_sorting/insertion_sort/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_sorting/insertion_sort/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_sorting/insertion_sort/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_sorting/insertion_sort/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_sorting/insertion_sort/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_sorting/insertion_sort/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1934,7 +1934,7 @@
 <p><u>插入排序（insertion sort）</u>是一種簡單的排序演算法，做法很像用手整理一副撲克牌。</p>
 <p>我們從未排序區間選出一個基準元素，依序與左側已排序區間中的元素比較大小，再將它插到正確的位置。</p>
 <p>圖 11-6 呈現在陣列中插入元素的過程。假設基準元素為 <code>base</code>，我們要將目標索引到 <code>base</code> 之間的所有元素向右移一格，再將 <code>base</code> 寫入目標索引的位置。</p>
-<p><ha-svg-figure aria-label="插入一個元素：暫存、右移與寫回" class="animation-figure" data-book-key="zh-hant/chapter_sorting/insertion_sort.assets/insertion_operation.png" data-dark-src="/assets/figure-svg/figures/600148b5ee3ceed27e28988e.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/211de8395d5be0e7cd523356.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_sorting/insertion_sort.assets/insertion_operation.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">一次插入操作</object><object aria-hidden="true" data="/zh-hant/chapter_sorting/insertion_sort.assets/insertion_operation.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">一次插入操作</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="插入一個元素：暫存、右移與寫回" class="animation-figure" data-book-key="zh-hant/chapter_sorting/insertion_sort.assets/insertion_operation.png" data-dark-src="/assets/figure-svg/figures/fcb5583a1a0786b3ad651704.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/24fe5aa039fa39a5468dec2f.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_sorting/insertion_sort.assets/insertion_operation.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">一次插入操作</object><object aria-hidden="true" data="/zh-hant/chapter_sorting/insertion_sort.assets/insertion_operation.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">一次插入操作</object></ha-svg-figure></p>
 <p align="center"> 圖 11-6   一次插入操作 </p><div class="ha-sr-only figure-description"><h2>圖解 11-6：插入一個元素：暫存、右移與寫回</h2><p>先暫存尾端的 3，再將 5、4 各向右複製一格，最後將 3 寫入索引 3。</p><p>輸入陣列為 nums = [1, 1, 2, 4, 5, 3]（索引 0 至 5），左側前五個元素 [1, 1, 2, 4, 5] 已經排好。目標是「將元素 3 插入 nums 已排序區間中的正確位置」，也就是元素 2 與 4 之間的索引 3。</p><p>先將尾端的 3 暫存在 base 中，以免右移時被覆寫。再將大於 3 的元素 5、4 依序向右複製一格，複製時陣列內會暫時出現兩個 5 或兩個 4。</p><p>比較到索引 2 的值 2 時停止右移，將 base 寫入索引 3。圖的左側保留原始輸入，右側由上而下呈現四個連續狀態。下表的四列對應右側的四個狀態，第一列仍是初始陣列。</p><table><caption>一次插入過程中的陣列變化</caption><thead><tr><th scope="col">動作</th><th scope="col">陣列</th><th scope="col">base</th></tr></thead><tbody><tr><th scope="row">暫存尾端的 3（base = nums[5]）</th><td>[1, 1, 2, 4, 5, 3]</td><td>3</td></tr><tr><th scope="row">將 5 複製到索引 5（nums[5] = nums[4]）</th><td>[1, 1, 2, 4, 5, 5]</td><td>3</td></tr><tr><th scope="row">將 4 複製到索引 4（nums[4] = nums[3]）</th><td>[1, 1, 2, 4, 4, 5]</td><td>3</td></tr><tr><th scope="row">將 3 寫入索引 3（nums[3] = base）</th><td>[1, 1, 2, 3, 4, 5]</td><td>3</td></tr></tbody></table><p>兩次右移都是複製並寫入數值。待插入的 3 始終保存在 base 中，最後才寫回空出的插入位置。</p></div>
 <h2 id="1141">11.4.1   演算法流程<a class="headerlink" href="#1141" title="Permanent link">¶</a></h2>
 <p>插入排序的完整流程如圖 11-7 所示。</p>
@@ -1944,7 +1944,7 @@
 <li>選取第 3 個元素作為 <code>base</code>，插入正確位置後，<strong>陣列的前 3 個元素便已排好</strong>。</li>
 <li>依此類推，最後一輪選取最後一個元素作為 <code>base</code>，插入正確位置後，<strong>所有元素便已排好</strong>。</li>
 </ol>
-<p><ha-svg-figure aria-label="插入排序各輪的過程" class="animation-figure" data-book-key="zh-hant/chapter_sorting/insertion_sort.assets/insertion_sort_overview.png" data-dark-src="/assets/figure-svg/figures/96809fc3cdb627db484f48fa.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/b2850292b8d18f3cbab4b0fa.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_sorting/insertion_sort.assets/insertion_sort_overview.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">插入排序流程</object><object aria-hidden="true" data="/zh-hant/chapter_sorting/insertion_sort.assets/insertion_sort_overview.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">插入排序流程</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="插入排序各輪的過程" class="animation-figure" data-book-key="zh-hant/chapter_sorting/insertion_sort.assets/insertion_sort_overview.png" data-dark-src="/assets/figure-svg/figures/df5bdeb344a75b93c95a9301.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/ec3e7e431b51e2e4bbe7fd03.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_sorting/insertion_sort.assets/insertion_sort_overview.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">插入排序流程</object><object aria-hidden="true" data="/zh-hant/chapter_sorting/insertion_sort.assets/insertion_sort_overview.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">插入排序流程</object></ha-svg-figure></p>
 <p align="center"> 圖 11-7   插入排序流程 </p><div class="ha-sr-only figure-description"><h3>圖解 11-7：插入排序各輪的過程</h3><p>每輪將緊鄰已排序前綴右側的元素插入前綴，使前綴增加一個元素。</p><p>初始陣列為 nums = [4, 1, 3, 1, 5, 2]，索引從 0 到 5。只有第一個元素 4 的區間自然有序，因此一開始的「已排序區間」為 [0, 0]。</p><p>每輪取緊鄰已排序前綴右側的元素作為 base，將大於 base 的元素向右移動，再將 base 寫入空出的位置。</p><p>已排序的前綴只保證內部元素依序排列。後續插入較小元素時，前綴內的元素仍可能向右移動。</p><p>第三輪插入第二個 1 時，遇到與它相等的第一個 1 就停止右移，保留兩者原有的順序。第四輪的 5 無須移動，已排序前綴仍會擴大。第五輪再插入 2，排序便完成。</p><table><caption>插入排序各輪的狀態</caption><thead><tr><th scope="col">時間點</th><th scope="col">陣列</th><th scope="col">已排序區間</th><th scope="col">下一輪的基準值</th></tr></thead><tbody><tr><th scope="row">初始</th><td>[4, 1, 3, 1, 5, 2]</td><td>[0, 0]</td><td>1</td></tr><tr><th scope="row">第 1 輪後</th><td>[1, 4, 3, 1, 5, 2]</td><td>[0, 1]</td><td>3</td></tr><tr><th scope="row">第 2 輪後</th><td>[1, 3, 4, 1, 5, 2]</td><td>[0, 2]</td><td>1</td></tr><tr><th scope="row">第 3 輪後</th><td>[1, 1, 3, 4, 5, 2]</td><td>[0, 3]</td><td>5</td></tr><tr><th scope="row">第 4 輪後</th><td>[1, 1, 3, 4, 5, 2]</td><td>[0, 4]</td><td>2</td></tr><tr><th scope="row">第 5 輪後</th><td>[1, 1, 2, 3, 4, 5]</td><td>[0, 5]</td><td>無，已完成</td></tr></tbody></table><p>五輪後，已排序前綴涵蓋整個陣列，兩個 1 維持原本的先後順序。</p></div>
 <p>範例程式碼如下：</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:13"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"/><input id="__tabbed_1_2" name="__tabbed_1" type="radio"/><input id="__tabbed_1_3" name="__tabbed_1" type="radio"/><input id="__tabbed_1_4" name="__tabbed_1" type="radio"/><input id="__tabbed_1_5" name="__tabbed_1" type="radio"/><input id="__tabbed_1_6" name="__tabbed_1" type="radio"/><input id="__tabbed_1_7" name="__tabbed_1" type="radio"/><input id="__tabbed_1_8" name="__tabbed_1" type="radio"/><input id="__tabbed_1_9" name="__tabbed_1" type="radio"/><input id="__tabbed_1_10" name="__tabbed_1" type="radio"/><input id="__tabbed_1_11" name="__tabbed_1" type="radio"/><input id="__tabbed_1_12" name="__tabbed_1" type="radio"/><input id="__tabbed_1_13" name="__tabbed_1" type="radio"/><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">C++</label><label for="__tabbed_1_3">Java</label><label for="__tabbed_1_4">C#</label><label for="__tabbed_1_5">Go</label><label for="__tabbed_1_6">Swift</label><label for="__tabbed_1_7">JS</label><label for="__tabbed_1_8">TS</label><label for="__tabbed_1_9">Dart</label><label for="__tabbed_1_10">Rust</label><label for="__tabbed_1_11">C</label><label for="__tabbed_1_12">Kotlin</label><label for="__tabbed_1_13">Ruby</label></div>

@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/45b6178e694c3ecfacfafda3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_heap/build_heap/" hreflang="zh">
+<a class="md-select__link" href="/chapter_heap/build_heap/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_heap/build_heap/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_heap/build_heap/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_heap/build_heap/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_heap/build_heap/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_heap/build_heap/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_heap/build_heap/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_heap/build_heap/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_heap/build_heap/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_heap/build_heap/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_heap/build_heap/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -2218,7 +2218,7 @@
 </ul>
 <p>Перемножив эти величины, получим оценку времени построения <span class="arithmatex">\(O(n \log n)\)</span>. <strong>Однако она завышена: мы не учли, что на нижних уровнях бинарного дерева гораздо больше узлов, чем на верхних</strong>.</p>
 <p>Проведём более точный расчёт. Для простоты возьмём совершенное бинарное дерево с <span class="arithmatex">\(n\)</span> узлами и высотой <span class="arithmatex">\(h\)</span>. Это допущение не изменит итоговую оценку сложности.</p>
-<p><ha-svg-figure aria-label="Объём работы по уровням при построении кучи" class="animation-figure" data-book-key="ru/chapter_heap/build_heap.assets/heapify_operations_count.png" data-dark-src="/assets/figure-svg/figures/df4a009fd340e1bc334eb5fc.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/ca25fa712cd03addc209df24.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_heap/build_heap.assets/heapify_operations_count.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Число узлов на каждом уровне совершенного бинарного дерева</object><object aria-hidden="true" data="/ru/chapter_heap/build_heap.assets/heapify_operations_count.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Число узлов на каждом уровне совершенного бинарного дерева</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Объём работы по уровням при построении кучи" class="animation-figure" data-book-key="ru/chapter_heap/build_heap.assets/heapify_operations_count.png" data-dark-src="/assets/figure-svg/figures/23a736b6eb7ca6cdd0ae8e11.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/d76bde3cbf61408c26fb2574.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_heap/build_heap.assets/heapify_operations_count.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Число узлов на каждом уровне совершенного бинарного дерева</object><object aria-hidden="true" data="/ru/chapter_heap/build_heap.assets/heapify_operations_count.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Число узлов на каждом уровне совершенного бинарного дерева</object></ha-svg-figure></p>
 <p align="center"> Рисунок 8-5   Число узлов на каждом уровне совершенного бинарного дерева </p><div class="ha-sr-only figure-description"><h3>Иллюстрация 8-5: Объём работы по уровням при построении кучи</h3><p>Чем ниже уровень, тем больше на нём узлов, но тем меньше уровней может пройти вниз каждый из них. Подсчёт по уровням даёт линейную верхнюю границу времени.</p><p>На рисунке построение кучи разбирается на совершенном бинарном дереве высоты h. Узлы выбирают по очереди снизу вверх, а каждый выбранный узел просеивают сверху вниз. Порядок выбора узлов и направление их перемещения различны: просеивание всегда идёт к детям.</p><p>Слева дерево, справа два столбца: «Высота узла (максимальное число итераций просеивания)» и «Число узлов на уровне». Горизонтальные пунктирные линии соединяют соответствующие уровни. Высота листа равна 0, высота корня — h. Высоту измеряют числом рёбер до самого глубокого листа под узлом. На рисунке подсчитывается максимальное число переходов на уровень вниз с обменом. Последняя проверка условия остановки в коде не включена.</p><p>Глубина корня равна 0, глубина листьев — h. На глубине d находится 2 в степени d узлов, каждый из которых опускается не более чем на h−d уровней. Произведение этих чисел даёт верхнюю границу для уровня. Если для каждого узла взять высоту корня h, оценка получится завышенной: около половины узлов — листья, которым некуда опускаться.</p><p>Показаны первые четыре уровня и последние два, между ними стоит вертикальное многоточие. В таблице ниже добавлены глубина, общая формула и произведение. При малых h учитываются только существующие уровни. Если начальные и конечные строки совпадают, их считают лишь раз.</p><p>Число узлов и максимальное число уровней спуска для одного узла взяты из двух столбцов рисунка. Глубина и верхняя граница общего числа спусков на каждом уровне добавлены для расчёта. При просеивании свойство кучи может восстановиться раньше, чем будет достигнута эта граница.</p><table><caption>Число узлов и максимальное число спусков по уровням</caption><thead><tr><th scope="col">Глубина или положение</th><th scope="col">Число узлов</th><th scope="col">Максимальное число уровней спуска одного узла</th><th scope="col">Верхняя граница общего числа спусков на уровне</th></tr></thead><tbody><tr><th scope="row">0 (уровень корня)</th><td>2^0</td><td>h</td><td>2^0×h</td></tr><tr><th scope="row">1</th><td>2^1</td><td>h−1</td><td>2^1×(h−1)</td></tr><tr><th scope="row">2</th><td>2^2</td><td>h−2</td><td>2^2×(h−2)</td></tr><tr><th scope="row">3</th><td>2^3</td><td>h−3</td><td>2^3×(h−3)</td></tr><tr><th scope="row">d (общая формула, 0≤d≤h)</th><td>2^d</td><td>h−d</td><td>2^d×(h−d)</td></tr><tr><th scope="row">h−1 (предпоследний уровень)</th><td>2^(h−1)</td><td>1</td><td>2^(h−1)</td></tr><tr><th scope="row">h (уровень листьев)</th><td>2^h</td><td>0</td><td>0</td></tr></tbody></table><p>Суммируем по уровням: T(h) = 2^0×h + 2^1×(h−1) + … + 2^(h−1)×1 + 2^h×0. Далее вычитанием со сдвигом получим T(h) = 2^(h+1) − h − 2. Всего узлов n = 2^(h+1) − 1, поэтому T(h) = n − h − 1. С учётом линейных затрат на проверки узлов и другие операции построение кучи занимает O(n) времени.</p></div>
 <p>Как видно на рисунке, максимальное число итераций просеивания вниз равно расстоянию от узла до листа, то есть высоте узла. Поэтому, сложив по всем уровням произведения «число узлов <span class="arithmatex">\(\times\)</span> высота узла», <strong>получим суммарное число итераций просеивания всех узлов в худшем случае</strong>.</p>
 <div class="arithmatex">\[

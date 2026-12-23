@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/45b6178e694c3ecfacfafda3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_sorting/sorting_algorithm/" hreflang="zh">
+<a class="md-select__link" href="/chapter_sorting/sorting_algorithm/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_sorting/sorting_algorithm/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_sorting/sorting_algorithm/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_sorting/sorting_algorithm/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_sorting/sorting_algorithm/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_sorting/sorting_algorithm/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_sorting/sorting_algorithm/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_sorting/sorting_algorithm/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_sorting/sorting_algorithm/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_sorting/sorting_algorithm/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_sorting/sorting_algorithm/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1915,7 +1915,7 @@
 <h1 id="111">11.1   Алгоритмы сортировки<a class="headerlink" href="#111" title="Permanent link">¶</a></h1>
 <p><u>Алгоритм сортировки (sorting algorithm)</u> располагает данные в заданном порядке. Такие алгоритмы широко применяются, поскольку упорядоченные данные обычно легче искать, анализировать и обрабатывать.</p>
 <p>Как показано на рисунке, сортировать можно целые числа, числа с плавающей точкой, символы, строки и другие типы данных. Правило выбирают по задаче: например, сравнивают числа по величине, символы по кодам ASCII или задают собственный порядок.</p>
-<p><ha-svg-figure aria-label="Правила сортировки разных типов данных" class="animation-figure" data-book-key="ru/chapter_sorting/sorting_algorithm.assets/sorting_examples.png" data-dark-src="/assets/figure-svg/figures/e0a0a474c3bbce8fffbc8036.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/af79bd42ad539fd5a4b80cd6.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_sorting/sorting_algorithm.assets/sorting_examples.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Примеры типов данных и правил сравнения</object><object aria-hidden="true" data="/ru/chapter_sorting/sorting_algorithm.assets/sorting_examples.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Примеры типов данных и правил сравнения</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Правила сортировки разных типов данных" class="animation-figure" data-book-key="ru/chapter_sorting/sorting_algorithm.assets/sorting_examples.png" data-dark-src="/assets/figure-svg/figures/5c4d03252f88f5e19c321e37.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/80d5cad22764a29f6a02353f.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_sorting/sorting_algorithm.assets/sorting_examples.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Примеры типов данных и правил сравнения</object><object aria-hidden="true" data="/ru/chapter_sorting/sorting_algorithm.assets/sorting_examples.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Примеры типов данных и правил сравнения</object></ha-svg-figure></p>
 <p align="center"> Рисунок 11-1   Примеры типов данных и правил сравнения </p><div class="ha-sr-only figure-description"><h2>Иллюстрация 11-1: Правила сортировки разных типов данных</h2><p>В трёх строках показаны данные до и после сортировки: целые числа по возрастанию значений, английские имена в лексикографическом порядке и строки с оценками по заданному приоритету от D до A+.</p><p>На рисунке три строки. Слева в каждой — неупорядоченный вход, затем направленная вправо стрелка с правилом сортировки, а справа — результат. Показано соответствие входа и выхода без внутренних шагов алгоритма.</p><p>Имена сравниваются лексикографически, символ за символом. У всех пяти имён первые буквы разные, поэтому их достаточно для определения порядка. Оценки расположены по заданной шкале от низшей к высшей: D &lt; C &lt; B- &lt; B &lt; B+ &lt; A &lt; A+. Это отличается от обычного лексикографического порядка ASCII. B-, B и B+ — три разные оценки. Таблица содержит все данные в порядке строк рисунка сверху вниз.</p><table><caption>Правила и данные до и после сортировки для трёх строк</caption><thead><tr><th scope="col">Строка рисунка и тип данных</th><th scope="col">Правило на стрелке</th><th scope="col">Неупорядоченный вход</th><th scope="col">Результат сортировки</th></tr></thead><tbody><tr><th scope="row">Первая строка: 8 целых чисел</th><td>Сортировка целых чисел по величине</td><td>[7, 3, 2, 6, 0, 1, 5, 4]</td><td>[0, 1, 2, 3, 4, 5, 6, 7]</td></tr><tr><th scope="row">Вторая строка: 5 английских имён</th><td>Лексикографическая сортировка строк</td><td>[Kobe, Durant, Curry, Lebron, Harden]</td><td>[Curry, Durant, Harden, Kobe, Lebron]</td></tr><tr><th scope="row">Третья строка: 7 оценок</th><td>Сортировка строк по заданному правилу</td><td>[B-, A+, B, B+, A, D, C]</td><td>[D, C, B-, B, B+, A, A+]</td></tr></tbody></table><p>Сортировка меняет только порядок элементов, а результат определяется выбранным правилом сравнения.</p></div>
 <h2 id="1111">11.1.1   Критерии оценки<a class="headerlink" href="#1111" title="Permanent link">¶</a></h2>
 <p><strong>Скорость работы</strong>. Желательно, чтобы временная сложность была как можно ниже, а общее число операций — небольшим (это уменьшает постоянный множитель в оценке сложности). Скорость особенно важна при больших объёмах данных.</p>

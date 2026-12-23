@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/29f82dda297feb33a6ba4c6c.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_stack_and_queue/queue/" hreflang="zh">
+<a class="md-select__link" href="/chapter_stack_and_queue/queue/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_stack_and_queue/queue/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_stack_and_queue/queue/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_stack_and_queue/queue/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_stack_and_queue/queue/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_stack_and_queue/queue/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_stack_and_queue/queue/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_stack_and_queue/queue/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_stack_and_queue/queue/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_stack_and_queue/queue/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_stack_and_queue/queue/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -2005,7 +2005,7 @@
 <h1 id="52">5.2   队列<a class="headerlink" href="#52" title="Permanent link">¶</a></h1>
 <p><u>队列（queue）</u>是一种遵循先入先出规则的线性数据结构。顾名思义，队列模拟了排队现象，即新来的人不断加入队列尾部，而位于队列头部的人逐个离开。</p>
 <p>如图 5-4 所示，我们将队列头部称为“队首”，尾部称为“队尾”，将把元素加入队尾的操作称为“入队”，删除队首元素的操作称为“出队”。</p>
-<p><ha-svg-figure aria-label="队列的入出操作" class="animation-figure" data-book-key="chapter_stack_and_queue/queue.assets/queue_operations.png" data-dark-src="/assets/figure-svg/figures/18daf740305c226eb3f28d76.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/2346c18136a3c2f93f653546.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/queue_operations.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">队列的先入先出规则</object><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/queue_operations.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">队列的先入先出规则</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="队列的入出操作" class="animation-figure" data-book-key="chapter_stack_and_queue/queue.assets/queue_operations.png" data-dark-src="/assets/figure-svg/figures/58a2478ec07b1639c36c20d0.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/0577a9a64360260b6e5a8879.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/queue_operations.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">队列的先入先出规则</object><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/queue_operations.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">队列的先入先出规则</object></ha-svg-figure></p>
 <p align="center"> 图 5-4   队列的先入先出规则 </p><div class="ha-sr-only figure-description"><h2>图解 5-4：队列的入出操作</h2><p>队尾加入、队首取出，体现先入先出。</p><p>所有序列按队首到队尾书写。图中 push 向队尾入队，pop 从队首出队并返回该元素。</p><p>五个竖直面板从左到右由箭头串联，依次对应下表五行。每个面板上端为队首、下端为队尾；入队箭头从下方进入，出队箭头从上方离开。</p><p>虚线方块仅示意元素操作前的旧位置，不重复计入当前队列；移出容器外的实心方块表示本次 pop 的返回值。</p><table><caption>队列每次操作后的内容</caption><thead><tr><th scope="col">操作</th><th scope="col">有效序列（队首到队尾）</th><th scope="col">本次返回</th></tr></thead><tbody><tr><th scope="row">初始</th><td>[1, 3, 2]</td><td>无</td></tr><tr><th scope="row">push(5)</th><td>[1, 3, 2, 5]</td><td>无</td></tr><tr><th scope="row">push(4)</th><td>[1, 3, 2, 5, 4]</td><td>无</td></tr><tr><th scope="row">第一次pop()</th><td>[3, 2, 5, 4]</td><td>1</td></tr><tr><th scope="row">第二次pop()</th><td>[2, 5, 4]</td><td>3</td></tr></tbody></table><p>新元素只能排在队尾，原有元素次序不变。因此加入 5、4 后，连续出队仍先取出原队首 1，再取出 3，体现先入先出。</p></div>
 <h2 id="521">5.2.1   队列常用操作<a class="headerlink" href="#521" title="Permanent link">¶</a></h2>
 <p>队列的常见操作如表 5-2 所示。需要注意的是，不同编程语言的方法名称可能会有所不同。我们在此采用与栈相同的方法命名。</p>
@@ -2350,13 +2350,13 @@
 <div aria-label="基于链表实现队列的入队与出队" class="tabbed-set tabbed-alternate" data-figure-sequence="" data-tabs="2:3" role="group"><input aria-label="第 1 步：初始队列：头出尾入" checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"/><input aria-label="第 2 步：在链表尾部入队 4" id="__tabbed_2_2" name="__tabbed_2" type="radio"/><input aria-label="第 3 步：在链表头部出队 1" id="__tabbed_2_3" name="__tabbed_2" type="radio"/><div class="tabbed-labels"><label for="__tabbed_2_1">&lt;1&gt;</label><label for="__tabbed_2_2">&lt;2&gt;</label><label for="__tabbed_2_3">&lt;3&gt;</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p><ha-svg-figure aria-label="基于链表实现队列的入队与出队，第 1 步，共 3 步：初始队列：头出尾入" class="animation-figure" data-a11y-forward="初始队列包含 4 个元素 [1, 3, 2, 5]，链表头节点 1 为队首，尾节点 5 为队尾。" data-a11y-state="初始队列（队首到队尾）[1, 3, 2, 5]；链表（头到尾）1 → 3 → 2 → 5，头节点 1 为队首，尾节点 5 为队尾。" data-book-key="chapter_stack_and_queue/queue.assets/linkedlist_queue_step1.png" data-dark-src="/assets/figure-svg/figures/c98961cde0cd5b351c1418d4.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/4dfa368d9688e3caa9d8c7ee.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/linkedlist_queue_step1.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">基于链表实现队列的入队出队操作</object><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/linkedlist_queue_step1.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">基于链表实现队列的入队出队操作</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="基于链表实现队列的入队与出队，第 1 步，共 3 步：初始队列：头出尾入" class="animation-figure" data-a11y-forward="初始队列包含 4 个元素 [1, 3, 2, 5]，链表头节点 1 为队首，尾节点 5 为队尾。" data-a11y-state="初始队列（队首到队尾）[1, 3, 2, 5]；链表（头到尾）1 → 3 → 2 → 5，头节点 1 为队首，尾节点 5 为队尾。" data-book-key="chapter_stack_and_queue/queue.assets/linkedlist_queue_step1.png" data-dark-src="/assets/figure-svg/figures/e1d59dd0974df95eb1e3152f.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/8175231b7d5b505436e993b8.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/linkedlist_queue_step1.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">基于链表实现队列的入队出队操作</object><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/linkedlist_queue_step1.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">基于链表实现队列的入队出队操作</object></ha-svg-figure></p>
 </div>
 <div class="tabbed-block">
-<p><ha-svg-figure aria-label="基于链表实现队列的入队与出队，第 2 步，共 3 步：在链表尾部入队 4" class="animation-figure" data-a11y-forward="执行 push(4)，将节点 4 接到链表尾部，尾节点和队尾更新为 4。" data-a11y-state="push(4) 后：队列 [1, 3, 2, 5, 4]；链表 1 → 3 → 2 → 5 → 4，队首仍为 1，新尾节点 4 为队尾。" data-book-key="chapter_stack_and_queue/queue.assets/linkedlist_queue_step2_push.png" data-dark-src="/assets/figure-svg/figures/b9312b71d8ef5e07b1eb205b.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/d76d777a5b65b0e83cb3e232.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/linkedlist_queue_step2_push.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">linkedlist_queue_push</object><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/linkedlist_queue_step2_push.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">linkedlist_queue_push</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="基于链表实现队列的入队与出队，第 2 步，共 3 步：在链表尾部入队 4" class="animation-figure" data-a11y-forward="执行 push(4)，将节点 4 接到链表尾部，尾节点和队尾更新为 4。" data-a11y-state="push(4) 后：队列 [1, 3, 2, 5, 4]；链表 1 → 3 → 2 → 5 → 4，队首仍为 1，新尾节点 4 为队尾。" data-book-key="chapter_stack_and_queue/queue.assets/linkedlist_queue_step2_push.png" data-dark-src="/assets/figure-svg/figures/d1092512ab234dc7f3fc3e1f.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/02b3a9c3c65f408c3249e75a.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/linkedlist_queue_step2_push.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">linkedlist_queue_push</object><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/linkedlist_queue_step2_push.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">linkedlist_queue_push</object></ha-svg-figure></p>
 </div>
 <div class="tabbed-block">
-<p><ha-svg-figure aria-label="基于链表实现队列的入队与出队，第 3 步，共 3 步：在链表头部出队 1" class="animation-figure" data-a11y-forward="执行 pop() 删除链表头节点 1，头节点和队首变为 3，队列剩下 [3, 2, 5, 4]。" data-a11y-state="pop() 删除头节点 1 后：队列 [3, 2, 5, 4]；链表 3 → 2 → 5 → 4，头节点 3 为新队首，尾节点仍为 4。" data-book-key="chapter_stack_and_queue/queue.assets/linkedlist_queue_step3_pop.png" data-dark-src="/assets/figure-svg/figures/a6f4a6994d451b3a7d6927ee.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/6f395ae9f7d127a8374d99fc.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/linkedlist_queue_step3_pop.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">linkedlist_queue_pop</object><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/linkedlist_queue_step3_pop.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">linkedlist_queue_pop</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="基于链表实现队列的入队与出队，第 3 步，共 3 步：在链表头部出队 1" class="animation-figure" data-a11y-forward="执行 pop() 删除链表头节点 1，头节点和队首变为 3，队列剩下 [3, 2, 5, 4]。" data-a11y-state="pop() 删除头节点 1 后：队列 [3, 2, 5, 4]；链表 3 → 2 → 5 → 4，头节点 3 为新队首，尾节点仍为 4。" data-book-key="chapter_stack_and_queue/queue.assets/linkedlist_queue_step3_pop.png" data-dark-src="/assets/figure-svg/figures/77442fee5656176b4efaf9e9.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/d10446495451932fed5a96a6.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/linkedlist_queue_step3_pop.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">linkedlist_queue_pop</object><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/linkedlist_queue_step3_pop.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">linkedlist_queue_pop</object></ha-svg-figure></p>
 </div>
 </div>
 </div>
@@ -3263,13 +3263,13 @@
 <div aria-label="基于数组实现队列的入队与出队" class="tabbed-set tabbed-alternate" data-figure-sequence="" data-tabs="4:3" role="group"><input aria-label="第 1 步：初始队列：确定有效区间" checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"/><input aria-label="第 2 步：在 rear 位置入队 4" id="__tabbed_4_2" name="__tabbed_4" type="radio"/><input aria-label="第 3 步：移动 front，队首 1 出队" id="__tabbed_4_3" name="__tabbed_4" type="radio"/><div class="tabbed-labels"><label for="__tabbed_4_1">&lt;1&gt;</label><label for="__tabbed_4_2">&lt;2&gt;</label><label for="__tabbed_4_3">&lt;3&gt;</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p><ha-svg-figure aria-label="基于数组实现队列的入队与出队，第 1 步，共 3 步：初始队列：确定有效区间" class="animation-figure" data-a11y-forward="初始数组队列为 [1, 3, 2, 5]，size = 4，front 指向队首 1，rear 指向尾元素 5 之后的空位。" data-a11y-state="初始队列 [1, 3, 2, 5]，size = 4；front 指向 1，rear = front + size 指向 5 下方的空位。" data-book-key="chapter_stack_and_queue/queue.assets/array_queue_step1.png" data-dark-src="/assets/figure-svg/figures/03c60b9eca5d417470266a32.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/810bd0586a49663c255934e0.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/array_queue_step1.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">基于数组实现队列的入队出队操作</object><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/array_queue_step1.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">基于数组实现队列的入队出队操作</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="基于数组实现队列的入队与出队，第 1 步，共 3 步：初始队列：确定有效区间" class="animation-figure" data-a11y-forward="初始数组队列为 [1, 3, 2, 5]，size = 4，front 指向队首 1，rear 指向尾元素 5 之后的空位。" data-a11y-state="初始队列 [1, 3, 2, 5]，size = 4；front 指向 1，rear = front + size 指向 5 下方的空位。" data-book-key="chapter_stack_and_queue/queue.assets/array_queue_step1.png" data-dark-src="/assets/figure-svg/figures/a3f8a2ee234cd07a18cc3560.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/7272c9cf3ce53333e0659042.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/array_queue_step1.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">基于数组实现队列的入队出队操作</object><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/array_queue_step1.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">基于数组实现队列的入队出队操作</object></ha-svg-figure></p>
 </div>
 <div class="tabbed-block">
-<p><ha-svg-figure aria-label="基于数组实现队列的入队与出队，第 2 步，共 3 步：在 rear 位置入队 4" class="animation-figure" data-a11y-forward="执行 push(4)，在尾指针 rear 处写入 4 并将 size 增至 5，队列变为 [1, 3, 2, 5, 4]。" data-a11y-state="push(4) 后：队列 [1, 3, 2, 5, 4]，size = 5，front 指向 1；图中 rear 停在本次写入的 4 处。" data-book-key="chapter_stack_and_queue/queue.assets/array_queue_step2_push.png" data-dark-src="/assets/figure-svg/figures/ce514af474396605647f287f.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/9c5e8b037a9b6b153eaf77ca.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/array_queue_step2_push.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">array_queue_push</object><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/array_queue_step2_push.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">array_queue_push</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="基于数组实现队列的入队与出队，第 2 步，共 3 步：在 rear 位置入队 4" class="animation-figure" data-a11y-forward="执行 push(4)，在尾指针 rear 处写入 4 并将 size 增至 5，队列变为 [1, 3, 2, 5, 4]。" data-a11y-state="push(4) 后：队列 [1, 3, 2, 5, 4]，size = 5，front 指向 1；图中 rear 停在本次写入的 4 处。" data-book-key="chapter_stack_and_queue/queue.assets/array_queue_step2_push.png" data-dark-src="/assets/figure-svg/figures/e191e2f4065003a44290aea3.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/49b5574fe352b52bc08c461e.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/array_queue_step2_push.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">array_queue_push</object><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/array_queue_step2_push.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">array_queue_push</object></ha-svg-figure></p>
 </div>
 <div class="tabbed-block">
-<p><ha-svg-figure aria-label="基于数组实现队列的入队与出队，第 3 步，共 3 步：移动 front，队首 1 出队" class="animation-figure" data-a11y-forward="执行 pop()，front 下移指向 3，size 减为 4，元素 1 出队，其余元素 [3, 2, 5, 4] 原地保留。" data-a11y-state="pop() 返回 1；front 向下移一格指向 3，size = 4，有效队列为 [3, 2, 5, 4]。原 1 所在槽退出有效范围，未清零；本帧不画 rear。" data-book-key="chapter_stack_and_queue/queue.assets/array_queue_step3_pop.png" data-dark-src="/assets/figure-svg/figures/548aa7ecb97ffa5b9c991907.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/7453777c1b0c714865b37e82.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/array_queue_step3_pop.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">array_queue_pop</object><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/array_queue_step3_pop.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">array_queue_pop</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="基于数组实现队列的入队与出队，第 3 步，共 3 步：移动 front，队首 1 出队" class="animation-figure" data-a11y-forward="执行 pop()，front 下移指向 3，size 减为 4，元素 1 出队，其余元素 [3, 2, 5, 4] 原地保留。" data-a11y-state="pop() 返回 1；front 向下移一格指向 3，size = 4，有效队列为 [3, 2, 5, 4]。原 1 所在槽退出有效范围，未清零；本帧不画 rear。" data-book-key="chapter_stack_and_queue/queue.assets/array_queue_step3_pop.png" data-dark-src="/assets/figure-svg/figures/757b0b4a99c8cd1ce895d105.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/682e99be5ad09479c0df566e.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/array_queue_step3_pop.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">array_queue_pop</object><object aria-hidden="true" data="/chapter_stack_and_queue/queue.assets/array_queue_step3_pop.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">array_queue_pop</object></ha-svg-figure></p>
 </div>
 </div>
 </div>

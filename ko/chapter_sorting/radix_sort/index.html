@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/0a24d2cb3f6b75d285a73597.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/31834273c0935c6d0e163f27.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -107,32 +107,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_sorting/radix_sort/" hreflang="zh">
+<a class="md-select__link" href="/chapter_sorting/radix_sort/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_sorting/radix_sort/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_sorting/radix_sort/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_sorting/radix_sort/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_sorting/radix_sort/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_sorting/radix_sort/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_sorting/radix_sort/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_sorting/radix_sort/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_sorting/radix_sort/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_sorting/radix_sort/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_sorting/radix_sort/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1916,7 +1916,7 @@
 <li>학번의 <span class="arithmatex">\(k\)</span>번째 자리를 기준으로 계수 정렬한다. 그러면 데이터가 <span class="arithmatex">\(k\)</span>번째 자릿값에 따라 오름차순으로 정렬된다.</li>
 <li><span class="arithmatex">\(k\)</span>를 <span class="arithmatex">\(1\)</span>만큼 늘리고 <code>2.</code>단계로 돌아가 반복한다. 모든 자리의 정렬이 끝나면 종료한다.</li>
 </ol>
-<p><ha-svg-figure aria-label="일의 자리부터 가장 높은 자리까지 안정적으로 기수 정렬하기" class="animation-figure" data-book-key="ko/chapter_sorting/radix_sort.assets/radix_sort_overview.png" data-dark-src="/assets/figure-svg/figures/299a6c3c2140b0c80a98e4a4.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/14db6291ad3b6a9578a7c102.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_sorting/radix_sort.assets/radix_sort_overview.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">기수 정렬 과정</object><object aria-hidden="true" data="/ko/chapter_sorting/radix_sort.assets/radix_sort_overview.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">기수 정렬 과정</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="일의 자리부터 가장 높은 자리까지 안정적으로 기수 정렬하기" class="animation-figure" data-book-key="ko/chapter_sorting/radix_sort.assets/radix_sort_overview.png" data-dark-src="/assets/figure-svg/figures/ca2a582d9c01562bb258ab52.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/538b31bea1b878eccaa63e87.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_sorting/radix_sort.assets/radix_sort_overview.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">기수 정렬 과정</object><object aria-hidden="true" data="/ko/chapter_sorting/radix_sort.assets/radix_sort_overview.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">기수 정렬 과정</object></ha-svg-figure></p>
 <p align="center"> 그림 11-18   기수 정렬 과정 </p><div class="ha-sr-only figure-description"><h3>그림 11-18 설명: 일의 자리부터 가장 높은 자리까지 안정적으로 기수 정렬하기</h3><p>여덟 자리 정수 열 개를 첫째 자리(일의 자리)부터 여덟째 자리(천만의 자리)까지 한 자리씩 안정 정렬하여 최종적으로 정수 전체의 값이 오름차순이 되도록 한다.</p><p>입력 배열 nums에는 학번과 같은 여덟 자리 십진 정수가 열 개 있다(전체 값은 표 참조). 자리 번호 k는 1부터 시작한다. 첫째 자리는 맨 오른쪽의 가장 낮은 자리(일의 자리), 둘째 자리는 십의 자리이며, 같은 방식으로 여덟째 자리는 맨 왼쪽의 가장 높은 자리(천만의 자리)다.</p><p>전체 표의 네 데이터 열은 입력, 일의 자리 정렬 후, 십의 자리 정렬 후, 최종 결과를 각각 나타낸다. 각 열을 위에서 아래로 읽으면 배열 인덱스 0~9에 해당한다. 같은 행은 그때의 위치가 같다는 뜻이며, 특정 정수가 회전마다 이동한 경로를 나타내지 않는다. 셋째~일곱째 자리의 다섯 회전도 실제로 실행하며 중간 장면만 생략했다.</p><p>매 회전마다 현재 자릿값을 기준으로 안정적인 계수 정렬을 수행한다. 현재 자릿값이 같은 두 수는 직전 회전이 끝났을 때의 상대적 순서를 그대로 유지한다. 예를 들어 첫째 자리(일의 자리)가 0으로 같은 35663510과 88906420은 1회전 후에도 입력 순서를 유지한다. 둘째 자리(십의 자리)가 7로 같은 81883077과 30524779도 2회전 후에 이전 순서를 유지하여 일의 자리가 7인 81883077이 9인 30524779보다 앞에 온다.</p><p>높은 자릿값이 낮은 자릿값보다 정수의 크기를 결정하는 데 우선하므로 나중 회전의 정렬 순서가 앞선 회전의 순서에 우선한다. 높은 자리의 값이 같으면 정렬의 안정성 덕분에 낮은 자리에서 정해진 순서를 이어받는다. 매 회전에서 이동하는 대상은 여덟 자리 정수 전체이며 특정 자리의 숫자만 따로 맞바꾸지 않는다.</p><table><caption>단계별 배열: 각 열을 따로 읽기</caption><thead><tr><th scope="col">현재 위치(인덱스)</th><th scope="col">입력 순서</th><th scope="col">일의 자리 정렬 후</th><th scope="col">십의 자리 정렬 후</th><th scope="col">최종 결과</th></tr></thead><tbody><tr><th scope="row">0</th><td>10546151</td><td>35663510</td><td>35663510</td><td>10546151</td></tr><tr><th scope="row">1</th><td>35663510</td><td>88906420</td><td>88906420</td><td>30524779</td></tr><tr><th scope="row">2</th><td>42865989</td><td>10546151</td><td>82060337</td><td>34862445</td></tr><tr><th scope="row">3</th><td>34862445</td><td>72429244</td><td>72429244</td><td>35663510</td></tr><tr><th scope="row">4</th><td>81883077</td><td>34862445</td><td>34862445</td><td>42865989</td></tr><tr><th scope="row">5</th><td>88906420</td><td>63832996</td><td>10546151</td><td>63832996</td></tr><tr><th scope="row">6</th><td>72429244</td><td>81883077</td><td>81883077</td><td>72429244</td></tr><tr><th scope="row">7</th><td>30524779</td><td>82060337</td><td>30524779</td><td>81883077</td></tr><tr><th scope="row">8</th><td>82060337</td><td>42865989</td><td>42865989</td><td>82060337</td></tr><tr><th scope="row">9</th><td>63832996</td><td>30524779</td><td>63832996</td><td>88906420</td></tr></tbody></table><p>낮은 자리부터 처리하는 순서와 매 회전의 안정성이 함께 최종 정수 전체의 정렬을 보장한다.</p></div>
 <p>코드 구현을 살펴보자. <span class="arithmatex">\(d\)</span>진수 <span class="arithmatex">\(x\)</span>의 <span class="arithmatex">\(k\)</span>번째 자릿값 <span class="arithmatex">\(x_k\)</span>를 구하는 공식은 다음과 같다.</p>
 <div class="arithmatex">\[

@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/0a24d2cb3f6b75d285a73597.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/31834273c0935c6d0e163f27.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -107,32 +107,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_searching/searching_algorithm_revisited/" hreflang="zh">
+<a class="md-select__link" href="/chapter_searching/searching_algorithm_revisited/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_searching/searching_algorithm_revisited/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_searching/searching_algorithm_revisited/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_searching/searching_algorithm_revisited/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_searching/searching_algorithm_revisited/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_searching/searching_algorithm_revisited/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_searching/searching_algorithm_revisited/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_searching/searching_algorithm_revisited/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_searching/searching_algorithm_revisited/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_searching/searching_algorithm_revisited/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_searching/searching_algorithm_revisited/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1955,7 +1955,7 @@
 </div>
 <h2 id="1053">10.5.3   탐색 방법 선택<a class="headerlink" href="#1053" title="고유 링크">¶</a></h2>
 <p>크기가 <span class="arithmatex">\(n\)</span>인 데이터 집합에서 목표 원소를 찾는 방법으로는 선형 탐색, 이진 탐색, 트리 탐색, 해시 탐색 등이 있다. 아래 그림(10-11)은 각 방법의 작동 원리를 보여 준다.</p>
-<p><ha-svg-figure aria-label="네 가지 탐색 전략" class="animation-figure" data-book-key="ko/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.png" data-dark-src="/assets/figure-svg/figures/79e08c5dc01017fa679d610d.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/ade6e1451d0114f6846234b1.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">여러 가지 탐색 전략</object><object aria-hidden="true" data="/ko/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">여러 가지 탐색 전략</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="네 가지 탐색 전략" class="animation-figure" data-book-key="ko/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.png" data-dark-src="/assets/figure-svg/figures/ecdffd569b0956bbec62cc06.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/ede9f5cd501e915cf5290daa.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">여러 가지 탐색 전략</object><object aria-hidden="true" data="/ko/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">여러 가지 탐색 전략</object></ha-svg-figure></p>
 <p align="center"> 그림 10-11   여러 가지 탐색 전략 </p><div class="ha-sr-only figure-description"><h3>그림 10-11 설명: 네 가지 탐색 전략</h3><p>네 그림은 원소를 하나씩 확인하는 방법, 정렬 순서에 따라 범위를 반으로 줄이는 방법, 키로 조회하는 방법, 트리의 가지를 따라 찾는 방법을 비교한다.</p><p>네 그림은 모두 목표값 6(파란색 강조)을 예로 들어 데이터를 구성하는 방식에 따라 탐색이 어떻게 이루어지는지 보여 준다. n은 데이터 수다. 각 그림의 제목 옆에 표시된 복잡도는 한 번의 탐색에 해당한다. 이진 탐색을 위한 사전 정렬, 해시 탐색을 위한 테이블 구축, 트리 탐색을 위한 트리 구축과 균형 유지에는 별도의 비용이 든다.</p><p>왼쪽 위 ‘선형 탐색 O(n)’(배열을 순서대로 순회). 정렬되지 않은 배열 [1, 5, 3, 2, 4, 7, 6, 9, 0, 8]에서 인덱스 0부터 오른쪽으로 하나씩 확인한다. 1, 5, 3, 2, 4, 7을 차례로 지나 인덱스 6에서 목표값 6을 찾는다.</p><p>왼쪽 아래 ‘이진 탐색 O(log n)’(정렬 순서를 이용해 탐색 구간 축소). 오름차순 배열 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]에서 값의 크기를 비교해 목표값이 있을 수 없는 절반을 제외하면서 인덱스 6의 목표값 6을 찾는다. 파란 곡선 화살표 두 개는 범위가 차츰 좁아진다는 뜻으로, 구간을 반으로 나눌 때마다 포인터가 거치는 위치를 모두 나타내지는 않는다.</p><p>오른쪽 위 ‘해시 탐색 O(1)’(key를 입력해 value 조회). 해시 테이블은 [1, 5, 3, 2, 4, 7, 6, 9, 0, 8] 순서로 키와 값의 쌍 열 개를 나열한다. 각 열의 key와 그 아래 value의 수가 같다. 키 6으로 해당 값 6을 바로 찾으며 평균 탐색 시간 복잡도는 O(1)이다.</p><p>오른쪽 아래 ‘트리 탐색 O(log n)’(이진 탐색 트리에서 목표 노드 조회). 루트는 4이고 왼쪽과 오른쪽 자식은 각각 1과 7이다. 1의 왼쪽과 오른쪽 자식은 0과 2이고, 2에는 오른쪽 자식 3만 있다. 7의 왼쪽과 오른쪽 자식은 5와 8이고, 5에는 오른쪽 자식 6만, 8에는 오른쪽 자식 9만 있다. 0, 3, 6, 9는 잎 노드다. 루트 4에서 시작해 6 &gt; 4이므로 오른쪽 자식 7로, 6 &lt; 7이므로 왼쪽 자식 5로, 6 &gt; 5이므로 오른쪽 자식 6으로 간다. 파란색으로 강조된 경로 4 → 7 → 5 → 6을 따라 목표값을 찾는다.</p><p>이진 탐색에는 정렬된 배열이, 해시 탐색과 트리 탐색에는 각각에 맞는 자료 구조가 필요하다. 해시 그림의 O(1)은 평균 효율이며 트리 탐색의 O(log n)은 트리가 균형을 유지한다는 전제에서 성립한다. 일반 이진 탐색 트리가 한 줄로 늘어지면 최악의 시간 복잡도는 여전히 O(n)이다.</p></div>
 <p>각 방법의 연산 효율과 특성은 다음 표(10-1)와 같다.</p>
 <p align="center"> 표 10-1   탐색 알고리즘의 효율 비교 </p>

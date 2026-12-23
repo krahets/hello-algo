@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/315f628a02ec0a48d85abba3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_heap/build_heap/" hreflang="zh">
+<a class="md-select__link" href="/chapter_heap/build_heap/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_heap/build_heap/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_heap/build_heap/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_heap/build_heap/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_heap/build_heap/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_heap/build_heap/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_heap/build_heap/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_heap/build_heap/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_heap/build_heap/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_heap/build_heap/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_heap/build_heap/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -2218,7 +2218,7 @@
 </ul>
 <p>Multiplying these quantities gives a time bound of <span class="arithmatex">\(O(n \log n)\)</span> for building the heap. <strong>This estimate is loose because it overlooks the fact that many more nodes are near the bottom of the tree than near the top</strong>.</p>
 <p>For a closer count, suppose we have a perfect binary tree with <span class="arithmatex">\(n\)</span> nodes and height <span class="arithmatex">\(h\)</span>. This assumption simplifies the calculation without changing the resulting complexity.</p>
-<p><ha-svg-figure aria-label="Work per level when building a heap" class="animation-figure" data-book-key="en/chapter_heap/build_heap.assets/heapify_operations_count.png" data-dark-src="/assets/figure-svg/figures/66b75ae66076281ef42b49fb.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/2762435bb40c5e17535eb189.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_heap/build_heap.assets/heapify_operations_count.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Number of nodes at each level of a perfect binary tree</object><object aria-hidden="true" data="/en/chapter_heap/build_heap.assets/heapify_operations_count.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Number of nodes at each level of a perfect binary tree</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Work per level when building a heap" class="animation-figure" data-book-key="en/chapter_heap/build_heap.assets/heapify_operations_count.png" data-dark-src="/assets/figure-svg/figures/c9b8a3d45af2730d66f33761.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/1930633d87ced890fa155448.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_heap/build_heap.assets/heapify_operations_count.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Number of nodes at each level of a perfect binary tree</object><object aria-hidden="true" data="/en/chapter_heap/build_heap.assets/heapify_operations_count.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Number of nodes at each level of a perfect binary tree</object></ha-svg-figure></p>
 <p align="center"> Figure 8-5   Number of nodes at each level of a perfect binary tree </p><div class="ha-sr-only figure-description"><h3>Description of Figure 8-5: Work per level when building a heap</h3><p>The lower levels contain many nodes, but each can sink only a few levels. Counting the work level by level gives a linear time bound.</p><p>The diagram analyzes heap construction on a perfect binary tree of height h. Select nodes from the bottom up and sift each one down. Bottom-up describes the order in which nodes are selected. Each repair still proceeds toward the children.</p><p>The tree is on the left. On the right, the columns show “Node height (maximum heapify iterations)” and “Nodes per level.” Horizontal dashed lines align the levels. Leaves have height 0 and the root has height h. Height counts edges to the deepest leaf below a node. The iteration count here is the maximum number of downward swaps, excluding the code's final stopping check.</p><p>Let the root be at depth 0 and the leaves at depth h. Level d contains 2 to the power d nodes, each of which can sink at most h−d levels. Multiplying these gives the bound for that level. Charging every node the root height h overestimates the work because about half the nodes are leaves and never sink.</p><p>The diagram shows the first four levels and the last two, with a vertical ellipsis between them. The table adds the depth, general formula, and product. For small h, count only levels that exist, and count overlapping first and last rows only once.</p><p>The node counts and maximum levels per node come from the two columns in the diagram. The table adds the depths and the calculated upper bound for each level. In practice, sifting can stop before reaching the bound if the heap property already holds.</p><table><caption>Node counts and maximum downward swaps by level</caption><thead><tr><th scope="col">Depth or position</th><th scope="col">Number of nodes</th><th scope="col">Maximum levels a node can sink</th><th scope="col">Upper bound on downward swaps at this level</th></tr></thead><tbody><tr><th scope="row">0 (root level)</th><td>2^0</td><td>h</td><td>2^0×h</td></tr><tr><th scope="row">1</th><td>2^1</td><td>h−1</td><td>2^1×(h−1)</td></tr><tr><th scope="row">2</th><td>2^2</td><td>h−2</td><td>2^2×(h−2)</td></tr><tr><th scope="row">3</th><td>2^3</td><td>h−3</td><td>2^3×(h−3)</td></tr><tr><th scope="row">d (general case, 0≤d≤h)</th><td>2^d</td><td>h−d</td><td>2^d×(h−d)</td></tr><tr><th scope="row">h−1 (next-to-last level)</th><td>2^(h−1)</td><td>1</td><td>2^(h−1)</td></tr><tr><th scope="row">h (leaf level)</th><td>2^h</td><td>0</td><td>0</td></tr></tbody></table><p>Summing over levels gives T(h) = 2^0×h + 2^1×(h−1) + … + 2^(h−1)×1 + 2^h×0. The shift-and-subtract calculation below gives T(h) = 2^(h+1) − h − 2. Since the tree has n = 2^(h+1) − 1 nodes, T(h) = n − h − 1. Including the linear overhead of checking the nodes, building the heap takes O(n) time.</p></div>
 <p>As the figure shows, the maximum number of sift-down iterations for a node equals the distance from that node to a leaf, which is the node's height in this tree. Summing “number of nodes <span class="arithmatex">\(\times\)</span> node height” over all levels gives <strong>the total number of heapify iterations in the worst case</strong>.</p>
 <div class="arithmatex">\[

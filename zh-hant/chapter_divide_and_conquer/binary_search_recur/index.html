@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/21676f8f5d6e42cfec41d8e2.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/21541e0bd497dbb49e2c8ee0.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_divide_and_conquer/binary_search_recur/" hreflang="zh">
+<a class="md-select__link" href="/chapter_divide_and_conquer/binary_search_recur/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_divide_and_conquer/binary_search_recur/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_divide_and_conquer/binary_search_recur/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_divide_and_conquer/binary_search_recur/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_divide_and_conquer/binary_search_recur/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_divide_and_conquer/binary_search_recur/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_divide_and_conquer/binary_search_recur/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_divide_and_conquer/binary_search_recur/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_divide_and_conquer/binary_search_recur/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_divide_and_conquer/binary_search_recur/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_divide_and_conquer/binary_search_recur/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1926,7 +1926,7 @@
 <li>重複第 <code>1.</code> 步和第 <code>2.</code> 步，直到找到 <code>target</code> 或區間為空時返回。</li>
 </ol>
 <p>圖 12-4 呈現以二分搜尋在陣列中尋找元素 <span class="arithmatex">\(6\)</span> 的分治過程。</p>
-<p><ha-svg-figure aria-label="遞迴二分搜尋" class="animation-figure" data-book-key="zh-hant/chapter_divide_and_conquer/binary_search_recur.assets/binary_search_recur.png" data-dark-src="/assets/figure-svg/figures/d4c980fa76c11735eec92dea.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/99c6fbcbb213ab20f6e5b145.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/binary_search_recur.assets/binary_search_recur.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">二分搜尋的分治過程</object><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/binary_search_recur.assets/binary_search_recur.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">二分搜尋的分治過程</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="遞迴二分搜尋" class="animation-figure" data-book-key="zh-hant/chapter_divide_and_conquer/binary_search_recur.assets/binary_search_recur.png" data-dark-src="/assets/figure-svg/figures/b14bba5ad0ccd65feb0a6d1e.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/cd4e8c61c130c680239a5405.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/binary_search_recur.assets/binary_search_recur.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">二分搜尋的分治過程</object><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/binary_search_recur.assets/binary_search_recur.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">二分搜尋的分治過程</object></ha-svg-figure></p>
 <p align="center"> 圖 12-4   二分搜尋的分治過程 </p><div class="ha-sr-only figure-description"><h4>圖解 12-4：遞迴二分搜尋</h4><p>在十個遞增的元素中遞迴搜尋 6，搜尋區間從 [0, 9] 依序縮小為 [0, 3]、[2, 3]，最後回傳索引 2。</p><p>輸入是十個遞增的元素，索引為 0 到 9，目標值為 6。完整陣列見「固定的已排序輸入」表。f(i, j) 表示在兩端皆含的閉區間 [i, j] 內搜尋，中點索引 m 為 (i + j) / 2 無條件捨去後的整數。</p><p>每次比較中點元素與目標值之後，只遞迴進入仍可能包含目標值的那一個子區間。被排除的位置仍在原陣列中。找到目標時直接回傳索引，無須合併結果。下方兩表分別列出完整輸入與三次呼叫。</p><table><caption>固定的已排序輸入</caption><thead><tr><th scope="col">索引</th><th scope="col">值</th></tr></thead><tbody><tr><th scope="row">0</th><td>1</td></tr><tr><th scope="row">1</th><td>3</td></tr><tr><th scope="row">2</th><td>6</td></tr><tr><th scope="row">3</th><td>8</td></tr><tr><th scope="row">4</th><td>12</td></tr><tr><th scope="row">5</th><td>15</td></tr><tr><th scope="row">6</th><td>23</td></tr><tr><th scope="row">7</th><td>26</td></tr><tr><th scope="row">8</th><td>31</td></tr><tr><th scope="row">9</th><td>35</td></tr></tbody></table><table><caption>三次遞迴呼叫</caption><thead><tr><th scope="col">呼叫（閉區間）</th><th scope="col">中點索引 m</th><th scope="col">中點值</th><th scope="col">比較</th><th scope="col">後續步驟</th></tr></thead><tbody><tr><th scope="row">f(0, 9)</th><td>4</td><td>12</td><td>12 &gt; 6</td><td>遞迴呼叫 f(0, 3)</td></tr><tr><th scope="row">f(0, 3)</th><td>1</td><td>3</td><td>3 &lt; 6</td><td>遞迴呼叫 f(2, 3)</td></tr><tr><th scope="row">f(2, 3)</th><td>2</td><td>6</td><td>6 = 6</td><td>回傳索引 2</td></tr></tbody></table><p>底部標示「最後求得元素 6 的索引為 2」。依表中的閉區間計算，候選元素的個數依序為 10、4、2。第三次呼叫找到目標後直接回傳結果。</p></div>
 <p>實作時，我們宣告遞迴函式 <code>dfs()</code> 來求解問題 <span class="arithmatex">\(f(i, j)\)</span>：</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:13"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"/><input id="__tabbed_1_2" name="__tabbed_1" type="radio"/><input id="__tabbed_1_3" name="__tabbed_1" type="radio"/><input id="__tabbed_1_4" name="__tabbed_1" type="radio"/><input id="__tabbed_1_5" name="__tabbed_1" type="radio"/><input id="__tabbed_1_6" name="__tabbed_1" type="radio"/><input id="__tabbed_1_7" name="__tabbed_1" type="radio"/><input id="__tabbed_1_8" name="__tabbed_1" type="radio"/><input id="__tabbed_1_9" name="__tabbed_1" type="radio"/><input id="__tabbed_1_10" name="__tabbed_1" type="radio"/><input id="__tabbed_1_11" name="__tabbed_1" type="radio"/><input id="__tabbed_1_12" name="__tabbed_1" type="radio"/><input id="__tabbed_1_13" name="__tabbed_1" type="radio"/><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">C++</label><label for="__tabbed_1_3">Java</label><label for="__tabbed_1_4">C#</label><label for="__tabbed_1_5">Go</label><label for="__tabbed_1_6">Swift</label><label for="__tabbed_1_7">JS</label><label for="__tabbed_1_8">TS</label><label for="__tabbed_1_9">Dart</label><label for="__tabbed_1_10">Rust</label><label for="__tabbed_1_11">C</label><label for="__tabbed_1_12">Kotlin</label><label for="__tabbed_1_13">Ruby</label></div>

@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/0a24d2cb3f6b75d285a73597.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/31834273c0935c6d0e163f27.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -107,32 +107,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_searching/replace_linear_by_hashing/" hreflang="zh">
+<a class="md-select__link" href="/chapter_searching/replace_linear_by_hashing/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_searching/replace_linear_by_hashing/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_searching/replace_linear_by_hashing/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_searching/replace_linear_by_hashing/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_searching/replace_linear_by_hashing/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_searching/replace_linear_by_hashing/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_searching/replace_linear_by_hashing/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_searching/replace_linear_by_hashing/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_searching/replace_linear_by_hashing/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_searching/replace_linear_by_hashing/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_searching/replace_linear_by_hashing/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1914,7 +1914,7 @@
 </div>
 <h2 id="1041">10.4.1   선형 탐색으로 시간을 들여 공간 절약하기<a class="headerlink" href="#1041" title="고유 링크">¶</a></h2>
 <p>가능한 조합을 모두 직접 확인하는 방법을 생각해 보자. 아래 그림(10-9)처럼 이중 반복문을 사용해 매번 두 정수의 합이 <code>target</code>인지 확인한다. 같으면 두 인덱스를 반환한다.</p>
-<p><ha-svg-figure aria-label="완전 탐색으로 두 수의 합 찾기" class="animation-figure" data-book-key="ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_brute_force.png" data-dark-src="/assets/figure-svg/figures/1c2921a9c9b97632986ab704.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/9eed7628f18e8519d63928a8.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_brute_force.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">선형 탐색으로 두 수의 합 구하기</object><object aria-hidden="true" data="/ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_brute_force.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">선형 탐색으로 두 수의 합 구하기</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="완전 탐색으로 두 수의 합 찾기" class="animation-figure" data-book-key="ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_brute_force.png" data-dark-src="/assets/figure-svg/figures/42c7a69c98a980ecd66c863a.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/ab4989fd63eab863b50c7fe3.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_brute_force.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">선형 탐색으로 두 수의 합 구하기</object><object aria-hidden="true" data="/ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_brute_force.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">선형 탐색으로 두 수의 합 구하기</object></ha-svg-figure></p>
 <p align="center"> 그림 10-9   선형 탐색으로 두 수의 합 구하기 </p><div class="ha-sr-only figure-description"><h3>그림 10-9 설명: 완전 탐색으로 두 수의 합 찾기</h3><p>배열에서 서로 다른 두 위치를 짝짓는 모든 경우를 상삼각 표로 나타낸다.</p><p>정수 배열 nums = [2, 7, 11, 15](인덱스 0~3)과 목표 합 target = 13이 주어진다.</p><p>합이 target인 서로 다른 두 위치를 찾아 그 인덱스를 반환하는 문제이다. 같은 위치의 원소를 두 번 사용할 수 없다. 완전 탐색에서는 바깥 반복문의 인덱스 i와 안쪽 반복문의 인덱스 j(j &gt; i)로 이중 반복문을 구성해 두 수의 합을 한 쌍씩 확인한다.</p><p>그림 아래의 4행 4열 행렬은 행 머리글과 열 머리글에 각각 2, 7, 11, 15를 나열하고 주대각선 오른쪽 위의 상삼각 영역에만 후보 합 여섯 개를 표시한다. 이렇게 하면 같은 위치의 원소를 자신과 더하는 주대각선의 경우와 더하는 순서만 바뀐 왼쪽 아래의 중복 쌍을 모두 제외할 수 있다. 아래 표의 원소와 후보 합은 그림의 행렬에서 가져왔다. 인덱스 쌍은 입력 위치를 0부터 세어 구하고, 덧셈식은 해당 행과 열의 머리글을 조합해 쓴 것이다.</p><p>행렬의 0번 행(원소 2)과 2번 열(원소 11)이 만나는 칸의 13은 청보라색 글씨로 표시되어 있다. 코드가 왼쪽부터 확인하는 순서에 따르면 바깥 반복문에서 i = 0(원소 2)을 고정한 뒤 안쪽에서 먼저 2 + 7 = 9를 계산한다. 바로 다음 2 + 11 = 13에서 목표에 도달해 곧바로 [0, 2]를 반환한다. 그림에 나머지 후보 합까지 표시한 것은 가능한 조합 전체를 보여 주기 위해서이며 목표를 찾은 뒤에도 계산을 계속한다는 뜻은 아니다.</p><table><caption>그림에 나온 서로 다른 위치의 여섯 쌍</caption><thead><tr><th scope="col">인덱스 쌍</th><th scope="col">원소 쌍</th><th scope="col">합</th></tr></thead><tbody><tr><th scope="row">0, 1</th><td>2 + 7</td><td>9</td></tr><tr><th scope="row">0, 2</th><td>2 + 11</td><td>13, 목표와 일치</td></tr><tr><th scope="row">0, 3</th><td>2 + 15</td><td>17</td></tr><tr><th scope="row">1, 2</th><td>7 + 11</td><td>18</td></tr><tr><th scope="row">1, 3</th><td>7 + 15</td><td>22</td></tr><tr><th scope="row">2, 3</th><td>11 + 15</td><td>26</td></tr></tbody></table><p>이중 반복문의 시간 복잡도는 O(n²)이고 보조 공간은 O(1)이다. 시간을 더 쓰는 대신 공간을 절약한다.</p></div>
 <p>코드는 다음과 같다.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:13"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"/><input id="__tabbed_1_2" name="__tabbed_1" type="radio"/><input id="__tabbed_1_3" name="__tabbed_1" type="radio"/><input id="__tabbed_1_4" name="__tabbed_1" type="radio"/><input id="__tabbed_1_5" name="__tabbed_1" type="radio"/><input id="__tabbed_1_6" name="__tabbed_1" type="radio"/><input id="__tabbed_1_7" name="__tabbed_1" type="radio"/><input id="__tabbed_1_8" name="__tabbed_1" type="radio"/><input id="__tabbed_1_9" name="__tabbed_1" type="radio"/><input id="__tabbed_1_10" name="__tabbed_1" type="radio"/><input id="__tabbed_1_11" name="__tabbed_1" type="radio"/><input id="__tabbed_1_12" name="__tabbed_1" type="radio"/><input id="__tabbed_1_13" name="__tabbed_1" type="radio"/><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">C++</label><label for="__tabbed_1_3">Java</label><label for="__tabbed_1_4">C#</label><label for="__tabbed_1_5">Go</label><label for="__tabbed_1_6">Swift</label><label for="__tabbed_1_7">JS</label><label for="__tabbed_1_8">TS</label><label for="__tabbed_1_9">Dart</label><label for="__tabbed_1_10">Rust</label><label for="__tabbed_1_11">C</label><label for="__tabbed_1_12">Kotlin</label><label for="__tabbed_1_13">Ruby</label></div>
@@ -2118,13 +2118,13 @@
 <div aria-label="해시 테이블로 두 수의 합 구하기" class="tabbed-set tabbed-alternate" data-figure-sequence="" data-tabs="2:3" role="group"><input aria-label="1단계: 짝이 되는 11이 없어 2를 기록" checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"/><input aria-label="2단계: 짝이 되는 6이 없어 7을 기록" id="__tabbed_2_2" name="__tabbed_2" type="radio"/><input aria-label="3단계: 짝이 되는 2를 찾아 인덱스 반환" id="__tabbed_2_3" name="__tabbed_2" type="radio"/><div class="tabbed-labels"><label for="__tabbed_2_1">&lt;1&gt;</label><label for="__tabbed_2_2">&lt;2&gt;</label><label for="__tabbed_2_3">&lt;3&gt;</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p><ha-svg-figure aria-label="해시 테이블로 두 수의 합 구하기, 전체 3단계 중 1단계: 짝이 되는 11이 없어 2를 기록" class="animation-figure" data-a11y-forward="인덱스 0의 원소 2를 확인한다. 짝인 11이 해시 테이블에 없으므로 키와 값의 쌍 2: 0을 map에 저장한다." data-a11y-state="i = 0(값 2). 짝인 11이 없으므로 저장한 뒤 map = {2: 0}이 된다." data-book-key="ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step1.png" data-dark-src="/assets/figure-svg/figures/2648a16cc05928ca66396dae.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/35ed6475e3acdd588e2938fc.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step1.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">보조 해시 테이블로 두 수의 합 구하기</object><object aria-hidden="true" data="/ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step1.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">보조 해시 테이블로 두 수의 합 구하기</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="해시 테이블로 두 수의 합 구하기, 전체 3단계 중 1단계: 짝이 되는 11이 없어 2를 기록" class="animation-figure" data-a11y-forward="인덱스 0의 원소 2를 확인한다. 짝인 11이 해시 테이블에 없으므로 키와 값의 쌍 2: 0을 map에 저장한다." data-a11y-state="i = 0(값 2). 짝인 11이 없으므로 저장한 뒤 map = {2: 0}이 된다." data-book-key="ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step1.png" data-dark-src="/assets/figure-svg/figures/fc763c34367db42b7add1003.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/8cfe0ab9882ff06e550c7e3c.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step1.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">보조 해시 테이블로 두 수의 합 구하기</object><object aria-hidden="true" data="/ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step1.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">보조 해시 테이블로 두 수의 합 구하기</object></ha-svg-figure></p>
 </div>
 <div class="tabbed-block">
-<p><ha-svg-figure aria-label="해시 테이블로 두 수의 합 구하기, 전체 3단계 중 2단계: 짝이 되는 6이 없어 7을 기록" class="animation-figure" data-a11y-forward="인덱스 1의 원소 7을 확인한다. 짝인 6이 해시 테이블에 없으므로 키와 값의 쌍 7: 1을 map에 저장한다." data-a11y-state="i = 1(값 7). 짝인 6이 없으므로 저장한 뒤 map = {2: 0, 7: 1}이 된다." data-book-key="ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step2.png" data-dark-src="/assets/figure-svg/figures/19311fb8541fbbc987caf122.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/a58afaeaffe0cb8cce3fd4dd.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step2.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">two_sum_hashtable_step2</object><object aria-hidden="true" data="/ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step2.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">two_sum_hashtable_step2</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="해시 테이블로 두 수의 합 구하기, 전체 3단계 중 2단계: 짝이 되는 6이 없어 7을 기록" class="animation-figure" data-a11y-forward="인덱스 1의 원소 7을 확인한다. 짝인 6이 해시 테이블에 없으므로 키와 값의 쌍 7: 1을 map에 저장한다." data-a11y-state="i = 1(값 7). 짝인 6이 없으므로 저장한 뒤 map = {2: 0, 7: 1}이 된다." data-book-key="ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step2.png" data-dark-src="/assets/figure-svg/figures/3cbe2917db0f1c31262e50d1.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/7fdf3bedabec769c71ff3af4.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step2.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">two_sum_hashtable_step2</object><object aria-hidden="true" data="/ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step2.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">two_sum_hashtable_step2</object></ha-svg-figure></p>
 </div>
 <div class="tabbed-block">
-<p><ha-svg-figure aria-label="해시 테이블로 두 수의 합 구하기, 전체 3단계 중 3단계: 짝이 되는 2를 찾아 인덱스 반환" class="animation-figure" data-a11y-forward="인덱스 2의 원소 11을 확인한다. 해시 테이블에서 짝인 2(인덱스 0)를 찾아 [0, 2]를 반환한다." data-a11y-state="i = 2(값 11). map에서 짝인 2의 인덱스 0을 찾아 즉시 [0, 2]를 반환한다. map은 {2: 0, 7: 1} 그대로이고 11은 저장하지 않으며 15도 처리하지 않는다." data-book-key="ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step3.png" data-dark-src="/assets/figure-svg/figures/d5f81b06013693fbfc84146e.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/9d87f02b4444063d08ff3401.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step3.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">two_sum_hashtable_step3</object><object aria-hidden="true" data="/ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step3.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">two_sum_hashtable_step3</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="해시 테이블로 두 수의 합 구하기, 전체 3단계 중 3단계: 짝이 되는 2를 찾아 인덱스 반환" class="animation-figure" data-a11y-forward="인덱스 2의 원소 11을 확인한다. 해시 테이블에서 짝인 2(인덱스 0)를 찾아 [0, 2]를 반환한다." data-a11y-state="i = 2(값 11). map에서 짝인 2의 인덱스 0을 찾아 즉시 [0, 2]를 반환한다. map은 {2: 0, 7: 1} 그대로이고 11은 저장하지 않으며 15도 처리하지 않는다." data-book-key="ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step3.png" data-dark-src="/assets/figure-svg/figures/b61277101d04242dea9869e0.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/5bc34d178dd390afa83059ee.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step3.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">two_sum_hashtable_step3</object><object aria-hidden="true" data="/ko/chapter_searching/replace_linear_by_hashing.assets/two_sum_hashtable_step3.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">two_sum_hashtable_step3</object></ha-svg-figure></p>
 </div>
 </div>
 </div>

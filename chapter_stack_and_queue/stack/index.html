@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/29f82dda297feb33a6ba4c6c.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_stack_and_queue/stack/" hreflang="zh">
+<a class="md-select__link" href="/chapter_stack_and_queue/stack/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_stack_and_queue/stack/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_stack_and_queue/stack/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_stack_and_queue/stack/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_stack_and_queue/stack/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_stack_and_queue/stack/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_stack_and_queue/stack/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_stack_and_queue/stack/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_stack_and_queue/stack/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_stack_and_queue/stack/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_stack_and_queue/stack/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -2024,7 +2024,7 @@
 <p><u>栈（stack）</u>是一种遵循先入后出逻辑的线性数据结构。</p>
 <p>我们可以将栈类比为桌面上的一摞盘子，规定每次只能移动一个盘子，那么想取出底部的盘子，则需要先将上面的盘子依次移走。我们将盘子替换为各种类型的元素（如整数、字符、对象等），就得到了栈这种数据结构。</p>
 <p>如图 5-1 所示，我们把堆叠元素的顶部称为“栈顶”，底部称为“栈底”。将把元素添加到栈顶的操作叫作“入栈”，删除栈顶元素的操作叫作“出栈”。</p>
-<p><ha-svg-figure aria-label="栈的入出操作" class="animation-figure" data-book-key="chapter_stack_and_queue/stack.assets/stack_operations.png" data-dark-src="/assets/figure-svg/figures/734dc5ed7977b84c65f88e61.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/601b3227301972ba073cb180.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/stack_operations.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">栈的先入后出规则</object><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/stack_operations.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">栈的先入后出规则</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="栈的入出操作" class="animation-figure" data-book-key="chapter_stack_and_queue/stack.assets/stack_operations.png" data-dark-src="/assets/figure-svg/figures/eb97184c092dce7aee642d11.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/86d2ff89642681bca8e1e7d2.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/stack_operations.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">栈的先入后出规则</object><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/stack_operations.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">栈的先入后出规则</object></ha-svg-figure></p>
 <p align="center"> 图 5-1   栈的先入后出规则 </p><div class="ha-sr-only figure-description"><h2>图解 5-1：栈的入出操作</h2><p>在栈顶同一端压入和弹出，体现先入后出（即后进先出）。</p><p>所有序列按栈底到栈顶书写。push 向栈顶压入元素，pop 移除并返回栈顶元素。</p><p>五个竖直面板从左到右由箭头串联，依次对应下表五行。每个面板上端开口为栈顶、下端封闭处为栈底；入栈箭头从上方进入，出栈箭头从上方离开。</p><p>虚线方块仅示意元素操作前的旧位置，不重复计入当前栈；移出容器外的实心方块表示本次 pop 的返回值。</p><table><caption>栈每次操作后的内容</caption><thead><tr><th scope="col">操作</th><th scope="col">有效序列（栈底到栈顶）</th><th scope="col">本次返回</th></tr></thead><tbody><tr><th scope="row">初始</th><td>[1, 3, 2]</td><td>无</td></tr><tr><th scope="row">push(5)</th><td>[1, 3, 2, 5]</td><td>无</td></tr><tr><th scope="row">push(4)</th><td>[1, 3, 2, 5, 4]</td><td>无</td></tr><tr><th scope="row">第一次pop()</th><td>[1, 3, 2, 5]</td><td>4</td></tr><tr><th scope="row">第二次pop()</th><td>[1, 3, 2]</td><td>5</td></tr></tbody></table><p>5 先压入，4 随后压在 5 上面。每次只能弹出栈顶，所以先返回 4，再返回 5，体现先入后出，也就是后进先出。</p></div>
 <h2 id="511">5.1.1   栈的常用操作<a class="headerlink" href="#511" title="Permanent link">¶</a></h2>
 <p>栈的常用操作如表 5-1 所示，具体的方法名需要根据所使用的编程语言来确定。在此，我们以常见的 <code>push()</code>、<code>pop()</code>、<code>peek()</code> 命名为例。</p>
@@ -2364,13 +2364,13 @@
 <div aria-label="基于链表实现栈的入栈与出栈" class="tabbed-set tabbed-alternate" data-figure-sequence="" data-tabs="2:3" role="group"><input aria-label="第 1 步：初始栈：头节点 5 为栈顶" checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"/><input aria-label="第 2 步：在链表头部入栈 4" id="__tabbed_2_2" name="__tabbed_2" type="radio"/><input aria-label="第 3 步：在链表头部出栈 4" id="__tabbed_2_3" name="__tabbed_2" type="radio"/><div class="tabbed-labels"><label for="__tabbed_2_1">&lt;1&gt;</label><label for="__tabbed_2_2">&lt;2&gt;</label><label for="__tabbed_2_3">&lt;3&gt;</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p><ha-svg-figure aria-label="基于链表实现栈的入栈与出栈，第 1 步，共 3 步：初始栈：头节点 5 为栈顶" class="animation-figure" data-a11y-forward="初始栈包含 4 个元素，链表头节点 5 对应栈顶，尾节点 1 对应栈底。" data-a11y-state="初始栈（底到顶）[1, 3, 2, 5]；链表（头到尾）5 → 2 → 3 → 1，头节点 5 为栈顶。" data-book-key="chapter_stack_and_queue/stack.assets/linkedlist_stack_step1.png" data-dark-src="/assets/figure-svg/figures/8ee44df578ea3dd8ca6f2d1d.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/2d87e3d7f1e4d82ac2a0cea7.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/linkedlist_stack_step1.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">基于链表实现栈的入栈出栈操作</object><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/linkedlist_stack_step1.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">基于链表实现栈的入栈出栈操作</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="基于链表实现栈的入栈与出栈，第 1 步，共 3 步：初始栈：头节点 5 为栈顶" class="animation-figure" data-a11y-forward="初始栈包含 4 个元素，链表头节点 5 对应栈顶，尾节点 1 对应栈底。" data-a11y-state="初始栈（底到顶）[1, 3, 2, 5]；链表（头到尾）5 → 2 → 3 → 1，头节点 5 为栈顶。" data-book-key="chapter_stack_and_queue/stack.assets/linkedlist_stack_step1.png" data-dark-src="/assets/figure-svg/figures/ba514e6412218723f4ce47f4.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/95e5bf19cf772c943fcd02fa.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/linkedlist_stack_step1.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">基于链表实现栈的入栈出栈操作</object><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/linkedlist_stack_step1.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">基于链表实现栈的入栈出栈操作</object></ha-svg-figure></p>
 </div>
 <div class="tabbed-block">
-<p><ha-svg-figure aria-label="基于链表实现栈的入栈与出栈，第 2 步，共 3 步：在链表头部入栈 4" class="animation-figure" data-a11y-forward="执行 push(4)，将节点 4 插入链表头部，4 成为新的头节点和栈顶。" data-a11y-state="push(4) 后：栈（底到顶）[1, 3, 2, 5, 4]；链表（头到尾）4 → 5 → 2 → 3 → 1，新头节点 4 为栈顶。" data-book-key="chapter_stack_and_queue/stack.assets/linkedlist_stack_step2_push.png" data-dark-src="/assets/figure-svg/figures/e9b70760c662551d435774ca.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/fb7dbd7956098fb2773de000.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/linkedlist_stack_step2_push.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">linkedlist_stack_push</object><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/linkedlist_stack_step2_push.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">linkedlist_stack_push</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="基于链表实现栈的入栈与出栈，第 2 步，共 3 步：在链表头部入栈 4" class="animation-figure" data-a11y-forward="执行 push(4)，将节点 4 插入链表头部，4 成为新的头节点和栈顶。" data-a11y-state="push(4) 后：栈（底到顶）[1, 3, 2, 5, 4]；链表（头到尾）4 → 5 → 2 → 3 → 1，新头节点 4 为栈顶。" data-book-key="chapter_stack_and_queue/stack.assets/linkedlist_stack_step2_push.png" data-dark-src="/assets/figure-svg/figures/5ba56950b139efe34525121f.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/68816ad1b481e1802fcbcabc.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/linkedlist_stack_step2_push.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">linkedlist_stack_push</object><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/linkedlist_stack_step2_push.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">linkedlist_stack_push</object></ha-svg-figure></p>
 </div>
 <div class="tabbed-block">
-<p><ha-svg-figure aria-label="基于链表实现栈的入栈与出栈，第 3 步，共 3 步：在链表头部出栈 4" class="animation-figure" data-a11y-forward="执行 pop() 移除并返回链表头节点 4，头节点与栈顶恢复为 5。" data-a11y-state="pop() 移除并返回头节点 4 后：栈（底到顶）[1, 3, 2, 5]；链表（头到尾）5 → 2 → 3 → 1，栈顶恢复为 5。" data-book-key="chapter_stack_and_queue/stack.assets/linkedlist_stack_step3_pop.png" data-dark-src="/assets/figure-svg/figures/cc6fc55f460b41f432c90b9f.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/0cb56e8b2e19368b0e38eb73.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/linkedlist_stack_step3_pop.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">linkedlist_stack_pop</object><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/linkedlist_stack_step3_pop.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">linkedlist_stack_pop</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="基于链表实现栈的入栈与出栈，第 3 步，共 3 步：在链表头部出栈 4" class="animation-figure" data-a11y-forward="执行 pop() 移除并返回链表头节点 4，头节点与栈顶恢复为 5。" data-a11y-state="pop() 移除并返回头节点 4 后：栈（底到顶）[1, 3, 2, 5]；链表（头到尾）5 → 2 → 3 → 1，栈顶恢复为 5。" data-book-key="chapter_stack_and_queue/stack.assets/linkedlist_stack_step3_pop.png" data-dark-src="/assets/figure-svg/figures/e9decd5c4a09e6b75dd92086.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/15269cfe99db73651aa4336d.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/linkedlist_stack_step3_pop.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">linkedlist_stack_pop</object><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/linkedlist_stack_step3_pop.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">linkedlist_stack_pop</object></ha-svg-figure></p>
 </div>
 </div>
 </div>
@@ -3122,13 +3122,13 @@
 <div aria-label="基于数组实现栈的入栈与出栈" class="tabbed-set tabbed-alternate" data-figure-sequence="" data-tabs="4:3" role="group"><input aria-label="第 1 步：初始栈：数组尾元素 5 为栈顶" checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"/><input aria-label="第 2 步：在数组尾部入栈 4" id="__tabbed_4_2" name="__tabbed_4" type="radio"/><input aria-label="第 3 步：在数组尾部出栈 4" id="__tabbed_4_3" name="__tabbed_4" type="radio"/><div class="tabbed-labels"><label for="__tabbed_4_1">&lt;1&gt;</label><label for="__tabbed_4_2">&lt;2&gt;</label><label for="__tabbed_4_3">&lt;3&gt;</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p><ha-svg-figure aria-label="基于数组实现栈的入栈与出栈，第 1 步，共 3 步：初始栈：数组尾元素 5 为栈顶" class="animation-figure" data-a11y-forward="初始数组包含 4 个有效元素 [1, 3, 2, 5]，尾元素 5 对应栈顶。" data-a11y-state="初始有效数组（首到尾）[1, 3, 2, 5]；首元素 1 为栈底，尾元素 5 为栈顶，上方有剩余空位。" data-book-key="chapter_stack_and_queue/stack.assets/array_stack_step1.png" data-dark-src="/assets/figure-svg/figures/c37b5fdb168aac2aec2600db.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/13af36d02875349e2cf7bf27.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/array_stack_step1.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">基于数组实现栈的入栈出栈操作</object><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/array_stack_step1.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">基于数组实现栈的入栈出栈操作</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="基于数组实现栈的入栈与出栈，第 1 步，共 3 步：初始栈：数组尾元素 5 为栈顶" class="animation-figure" data-a11y-forward="初始数组包含 4 个有效元素 [1, 3, 2, 5]，尾元素 5 对应栈顶。" data-a11y-state="初始有效数组（首到尾）[1, 3, 2, 5]；首元素 1 为栈底，尾元素 5 为栈顶，上方有剩余空位。" data-book-key="chapter_stack_and_queue/stack.assets/array_stack_step1.png" data-dark-src="/assets/figure-svg/figures/13f9821a967cc74290651936.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/6517d55bf3701ec599138ead.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/array_stack_step1.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">基于数组实现栈的入栈出栈操作</object><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/array_stack_step1.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">基于数组实现栈的入栈出栈操作</object></ha-svg-figure></p>
 </div>
 <div class="tabbed-block">
-<p><ha-svg-figure aria-label="基于数组实现栈的入栈与出栈，第 2 步，共 3 步：在数组尾部入栈 4" class="animation-figure" data-a11y-forward="执行 push(4)，将 4 写入数组尾部空位，尾元素和栈顶变为 4。" data-a11y-state="push(4) 后：有效数组（首到尾）[1, 3, 2, 5, 4]；尾元素与栈顶更新为 4。" data-book-key="chapter_stack_and_queue/stack.assets/array_stack_step2_push.png" data-dark-src="/assets/figure-svg/figures/4c425b3ce27362a1fed5e110.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/1aec2a5bcd5fb22e84e8a7e3.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/array_stack_step2_push.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">array_stack_push</object><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/array_stack_step2_push.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">array_stack_push</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="基于数组实现栈的入栈与出栈，第 2 步，共 3 步：在数组尾部入栈 4" class="animation-figure" data-a11y-forward="执行 push(4)，将 4 写入数组尾部空位，尾元素和栈顶变为 4。" data-a11y-state="push(4) 后：有效数组（首到尾）[1, 3, 2, 5, 4]；尾元素与栈顶更新为 4。" data-book-key="chapter_stack_and_queue/stack.assets/array_stack_step2_push.png" data-dark-src="/assets/figure-svg/figures/df13d2895162572880f7ce53.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/2b4326f22667a29f7a813239.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/array_stack_step2_push.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">array_stack_push</object><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/array_stack_step2_push.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">array_stack_push</object></ha-svg-figure></p>
 </div>
 <div class="tabbed-block">
-<p><ha-svg-figure aria-label="基于数组实现栈的入栈与出栈，第 3 步，共 3 步：在数组尾部出栈 4" class="animation-figure" data-a11y-forward="执行 pop() 移除并返回数组尾元素 4，尾元素和栈顶恢复为 5。" data-a11y-state="pop() 移除并返回尾元素 4 后：有效数组（首到尾）[1, 3, 2, 5]；尾元素与栈顶恢复为 5。" data-book-key="chapter_stack_and_queue/stack.assets/array_stack_step3_pop.png" data-dark-src="/assets/figure-svg/figures/3db1d0b61bb0090206b0eba6.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/8db6052a3755ef71ceec67b5.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/array_stack_step3_pop.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">array_stack_pop</object><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/array_stack_step3_pop.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">array_stack_pop</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="基于数组实现栈的入栈与出栈，第 3 步，共 3 步：在数组尾部出栈 4" class="animation-figure" data-a11y-forward="执行 pop() 移除并返回数组尾元素 4，尾元素和栈顶恢复为 5。" data-a11y-state="pop() 移除并返回尾元素 4 后：有效数组（首到尾）[1, 3, 2, 5]；尾元素与栈顶恢复为 5。" data-book-key="chapter_stack_and_queue/stack.assets/array_stack_step3_pop.png" data-dark-src="/assets/figure-svg/figures/3f44033067cd4a08ff33afe5.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/c60a87029ee79fe8dd805cb0.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/array_stack_step3_pop.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">array_stack_pop</object><object aria-hidden="true" data="/chapter_stack_and_queue/stack.assets/array_stack_step3_pop.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">array_stack_pop</object></ha-svg-figure></p>
 </div>
 </div>
 </div>

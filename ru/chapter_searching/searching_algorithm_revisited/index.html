@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/45b6178e694c3ecfacfafda3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_searching/searching_algorithm_revisited/" hreflang="zh">
+<a class="md-select__link" href="/chapter_searching/searching_algorithm_revisited/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_searching/searching_algorithm_revisited/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_searching/searching_algorithm_revisited/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_searching/searching_algorithm_revisited/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_searching/searching_algorithm_revisited/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_searching/searching_algorithm_revisited/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_searching/searching_algorithm_revisited/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_searching/searching_algorithm_revisited/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_searching/searching_algorithm_revisited/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_searching/searching_algorithm_revisited/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_searching/searching_algorithm_revisited/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1961,7 +1961,7 @@
 </div>
 <h2 id="1053">10.5.3   Выбор метода поиска<a class="headerlink" href="#1053" title="Permanent link">¶</a></h2>
 <p>Чтобы найти элемент в наборе из <span class="arithmatex">\(n\)</span> элементов, можно использовать линейный или двоичный поиск, поиск в дереве или по хеш-таблице. На рисунке показано, как работает каждый способ.</p>
-<p><ha-svg-figure aria-label="Четыре стратегии поиска" class="animation-figure" data-book-key="ru/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.png" data-dark-src="/assets/figure-svg/figures/91836b828ca2e9cb142a0d25.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/2c1b02114c8b32b9aab87f56.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Различные стратегии поиска</object><object aria-hidden="true" data="/ru/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Различные стратегии поиска</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Четыре стратегии поиска" class="animation-figure" data-book-key="ru/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.png" data-dark-src="/assets/figure-svg/figures/5655182b9c0cba6a6278ade5.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/75d31456c8210a2291a07bd7.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Различные стратегии поиска</object><object aria-hidden="true" data="/ru/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Различные стратегии поиска</object></ha-svg-figure></p>
 <p align="center"> Рисунок 10-11   Различные стратегии поиска </p><div class="ha-sr-only figure-description"><h3>Иллюстрация 10-11: Четыре стратегии поиска</h3><p>На четырёх схемах сопоставлены последовательный просмотр, деление упорядоченного массива пополам, поиск по ключу и поиск по ветвям дерева.</p><p>На всех четырёх схемах ищем выделенное синим число 6. Схемы показывают, как поиск зависит от организации данных. Буквой n обозначен объём данных. Сложность рядом с названием каждой схемы относится к одному поиску. Предварительная сортировка для двоичного поиска, построение хеш-таблицы для поиска по ключу, а также построение и балансировка дерева требуют дополнительных затрат.</p><p>Слева вверху — «Линейный поиск O(n)»: последовательно обходим массив. В неотсортированном массиве [1, 5, 3, 2, 4, 7, 6, 9, 0, 8] начинаем с индекса 0 и проверяем элементы один за другим вправо. После 1, 5, 3, 2, 4 и 7 находим искомую шестёрку по индексу 6.</p><p>Слева внизу — «Двоичный поиск O(log n)»: сужаем интервал благодаря упорядоченности данных. В возрастающем массиве [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] после сравнения отбрасываем ту половину, где искомого числа быть не может. Так находим 6 по индексу 6. Две синие дуги лишь обозначают последовательное сужение интервала. Полная последовательность положений указателей не показана.</p><p>Справа вверху — «Поиск по хеш-таблице O(1)»: по ключу key получаем значение value. Показаны десять пар в порядке [1, 5, 3, 2, 4, 7, 6, 9, 0, 8]. В каждом столбце значение value внизу равно ключу key над ним. По ключу 6 сразу находим соответствующее значение 6. Временная сложность поиска в среднем равна O(1).</p><p>Справа внизу — «Поиск в дереве O(log n)»: ищем узел в двоичном дереве поиска. Корень — 4, его левый и правый потомки — 1 и 7. У узла 1 слева находится 0, справа — 2. У узла 2 есть только правый потомок 3. У узла 7 слева находится 5, справа — 8. У узлов 5 и 8 есть только правые потомки — 6 и 9 соответственно. Узлы 0, 3, 6 и 9 — листья. Начинаем в корне 4. Так как 6 &gt; 4, идём вправо к 7. Так как 6 &lt; 7, идём влево к 5. Затем 6 &gt; 5, поэтому идём вправо к 6. Выделенный синим путь 4 → 7 → 5 → 6 приводит к искомому узлу.</p><p>Двоичный поиск требует отсортированного массива, а два других метода — хеш-таблицы или дерева соответственно. Для хеш-таблицы O(1) — средняя сложность. Оценка O(log n) для дерева предполагает, что оно остаётся сбалансированным. Обычное двоичное дерево поиска может выродиться в цепочку, и тогда в худшем случае поиск занимает O(n).</p></div>
 <p>Сравним затраты на операции и характерные особенности этих методов.</p>
 <p align="center"> Таблица 10-1   Сравнение эффективности алгоритмов поиска </p>

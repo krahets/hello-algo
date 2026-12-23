@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/315f628a02ec0a48d85abba3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_data_structure/number_encoding/" hreflang="zh">
+<a class="md-select__link" href="/chapter_data_structure/number_encoding/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_data_structure/number_encoding/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_data_structure/number_encoding/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_data_structure/number_encoding/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_data_structure/number_encoding/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_data_structure/number_encoding/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_data_structure/number_encoding/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_data_structure/number_encoding/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_data_structure/number_encoding/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_data_structure/number_encoding/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_data_structure/number_encoding/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1926,7 +1926,7 @@
 <li><strong>Two's complement.</strong> For a positive number, this is again the same as sign and magnitude. For a negative number, add <span class="arithmatex">\(1\)</span> to its ones' complement representation.</li>
 </ul>
 <p>The figure shows how to convert between sign and magnitude, ones' complement, and two's complement.</p>
-<p><ha-svg-figure aria-label="Eight-bit sign and magnitude, ones' complement, and two's complement" class="animation-figure" data-book-key="en/chapter_data_structure/number_encoding.assets/1s_2s_complement.png" data-dark-src="/assets/figure-svg/figures/caaa4123398a2e371c352d73.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/5c078f7b61827d455d7b96e4.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_data_structure/number_encoding.assets/1s_2s_complement.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Converting between sign and magnitude, ones' complement, and two's complement</object><object aria-hidden="true" data="/en/chapter_data_structure/number_encoding.assets/1s_2s_complement.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Converting between sign and magnitude, ones' complement, and two's complement</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Eight-bit sign and magnitude, ones' complement, and two's complement" class="animation-figure" data-book-key="en/chapter_data_structure/number_encoding.assets/1s_2s_complement.png" data-dark-src="/assets/figure-svg/figures/21612fcce72755b8b8bd4f85.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/3c107c0d79006e9d0a7d8392.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_data_structure/number_encoding.assets/1s_2s_complement.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Converting between sign and magnitude, ones' complement, and two's complement</object><object aria-hidden="true" data="/en/chapter_data_structure/number_encoding.assets/1s_2s_complement.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Converting between sign and magnitude, ones' complement, and two's complement</object></ha-svg-figure></p>
 <p align="center"> Figure 3-4   Converting between sign and magnitude, ones' complement, and two's complement </p><div class="ha-sr-only figure-description"><h3>Description of Figure 3-4: Eight-bit sign and magnitude, ones' complement, and two's complement</h3><p>Compare the conversions for positive and negative numbers to see why two's complement has only one representation of zero.</p><p>Three rows show sign and magnitude, ones' complement, and two's complement for +0, +5, −0, and −28. Each entry is an 8-bit binary number in groups of four bits. Two-way arrows link sign and magnitude to ones' complement, then ones' complement to two's complement. The text on the right gives the forward conversion rules for negative numbers.</p><table><caption>Eight-bit representations compared</caption><thead><tr><th scope="col">Number</th><th scope="col">Sign and magnitude</th><th scope="col">Ones' complement</th><th scope="col">Two's complement</th></tr></thead><tbody><tr><th scope="row">+0</th><td>0000 0000</td><td>0000 0000</td><td>0000 0000</td></tr><tr><th scope="row">+5</th><td>0000 0101</td><td>0000 0101</td><td>0000 0101</td></tr><tr><th scope="row">−0</th><td>1000 0000</td><td>1111 1111</td><td>0000 0000</td></tr><tr><th scope="row">−28</th><td>1001 1100</td><td>1110 0011</td><td>1110 0100</td></tr></tbody></table><p>The highest bit is the sign bit. For +0 and +5, all three representations agree. For a negative number, keep the high bit 1 and invert the low seven bits to get ones' complement. Add 1 and keep the low eight bits to get two's complement. The table applies this rule to −28. To go back, subtract 1 from the two's complement value, then keep the sign bit and invert the low seven bits to recover sign and magnitude. For −0, adding 1 to its ones' complement, 1111 1111, gives the nine-bit result 1 0000 0000. Discarding the carry leaves 0000 0000, the same as +0, so the original positive and negative zeros can no longer be distinguished.</p></div>
 <p><u>Sign and magnitude</u> is the most intuitive representation, but it has limitations. For one, <strong>the sign-and-magnitude bit pattern of a negative number cannot be used directly in ordinary binary arithmetic</strong>. For example, adding the sign-and-magnitude bit patterns for <span class="arithmatex">\(1 + (-2)\)</span> gives <span class="arithmatex">\(-3\)</span>, which is clearly incorrect.</p>
 <div class="arithmatex">\[
@@ -2007,7 +2007,7 @@ b_{31} b_{30} b_{29} \ldots b_2 b_1 b_0
 (1 + \mathrm{N}) = &amp; (1 + \sum_{i=1}^{23} b_{23-i} 2^{-i}) \subset [1, 2 - 2^{-23}]
 \end{aligned}
 \]</div>
-<p><ha-svg-figure aria-label="Bit fields of a single-precision floating-point number" class="animation-figure" data-book-key="en/chapter_data_structure/number_encoding.assets/ieee_754_float.png" data-dark-src="/assets/figure-svg/figures/be767b180afd51b1413b277f.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/9810ad697ba654322a6c466d.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_data_structure/number_encoding.assets/ieee_754_float.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Calculating the value of an IEEE 754 float</object><object aria-hidden="true" data="/en/chapter_data_structure/number_encoding.assets/ieee_754_float.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Calculating the value of an IEEE 754 float</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Bit fields of a single-precision floating-point number" class="animation-figure" data-book-key="en/chapter_data_structure/number_encoding.assets/ieee_754_float.png" data-dark-src="/assets/figure-svg/figures/317d76f5923bc82c447161f9.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/a732d5f150b4e08a4f45c232.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_data_structure/number_encoding.assets/ieee_754_float.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Calculating the value of an IEEE 754 float</object><object aria-hidden="true" data="/en/chapter_data_structure/number_encoding.assets/ieee_754_float.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Calculating the value of an IEEE 754 float</object></ha-svg-figure></p>
 <p align="center"> Figure 3-5   Calculating the value of an IEEE 754 float </p><div class="ha-sr-only figure-description"><h3>Description of Figure 3-5: Bit fields of a single-precision floating-point number</h3><p>Split the 32-bit encoding into sign, exponent, and fraction, then calculate its value.</p><p>This IEEE 754 single-precision number occupies 4 bytes. The 32 cells in the diagram run from bit 31 on the left to bit 0 on the right. Braces mark the sign S in orange, the exponent E in blue, and the fraction N in green.</p><p>The table first lists the fields and their stored values. Bit positions are numbered from 0 at the right. The labels b31, b30, b23, b22, and b0 mark the corresponding field boundaries.</p><table><caption>Fields in the 32-bit encoding and their meanings</caption><thead><tr><th scope="col">Field</th><th scope="col">Bit positions</th><th scope="col">Number of bits</th><th scope="col">Binary value in this example</th><th scope="col">Interpretation</th></tr></thead><tbody><tr><th scope="row">Sign S</th><td>Bit 31</td><td>1</td><td>0</td><td>Positive sign</td></tr><tr><th scope="row">Exponent E</th><td>Bits 30 through 23</td><td>8</td><td>01111100</td><td>The stored exponent is 124 in decimal</td></tr><tr><th scope="row">Fraction N</th><td>Bits 22 through 0</td><td>23</td><td>01100000000000000000000</td><td>The first three bits are 011, followed by 20 zeros</td></tr></tbody></table><p>E is between 1 and 254, so use the formula for a normal number. The sign factor is +1. The actual exponent is 124 − 127 = −3, so the scale factor is 2 to the power of −3, or 0.125. In the fraction field, only the second and third bits after the binary point are 1. Thus N = 2 to the power of −2 plus 2 to the power of −3, or 0.375. Adding the implicit leading 1 gives 1.375. Multiplying the three factors gives 1 × 0.125 × 1.375 = 0.171875, matching the result at the lower right of the figure.</p><p>The formula for a normal number is (−1)^S × 2^(E−127) × (1+N). Values with E equal to 0 or 255 follow special rules for zero, subnormal numbers, infinity, and NaN, so this formula does not apply directly. The exponent increases range without increasing precision. A normal number has 23 fraction bits plus the implicit 1, for 24 bits of binary precision. As the absolute value increases, the spacing between adjacent representable numbers generally grows.</p></div>
 <p>In the example shown above, <span class="arithmatex">\(\mathrm{S} = 0\)</span>, <span class="arithmatex">\(\mathrm{E} = 124\)</span>, and <span class="arithmatex">\(\mathrm{N} = 2^{-2} + 2^{-3} = 0.375\)</span>. Substituting gives:</p>
 <div class="arithmatex">\[

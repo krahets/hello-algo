@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/0a24d2cb3f6b75d285a73597.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/31834273c0935c6d0e163f27.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -107,32 +107,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_sorting/insertion_sort/" hreflang="zh">
+<a class="md-select__link" href="/chapter_sorting/insertion_sort/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_sorting/insertion_sort/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_sorting/insertion_sort/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_sorting/insertion_sort/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_sorting/insertion_sort/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_sorting/insertion_sort/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_sorting/insertion_sort/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_sorting/insertion_sort/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_sorting/insertion_sort/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_sorting/insertion_sort/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_sorting/insertion_sort/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1928,7 +1928,7 @@
 <p><u>삽입 정렬(insertion sort)</u>은 손에 쥔 카드를 정리하는 과정과 원리가 매우 비슷한 간단한 정렬 알고리즘이다.</p>
 <p>미정렬 구간에서 기준 원소를 하나 고른 뒤 왼쪽의 정렬된 구간에 있는 원소와 하나씩 크기를 비교하여 알맞은 위치에 삽입한다.</p>
 <p>배열에 원소를 삽입하는 과정은 아래 그림(11-6)과 같다. 기준 원소가 <code>base</code>라면 목표 인덱스부터 <code>base</code> 사이의 원소를 모두 오른쪽으로 한 칸씩 옮긴 다음 목표 인덱스에 <code>base</code>를 대입한다.</p>
-<p><ha-svg-figure aria-label="원소 하나 삽입하기: 임시 저장, 오른쪽 이동, 다시 쓰기" class="animation-figure" data-book-key="ko/chapter_sorting/insertion_sort.assets/insertion_operation.png" data-dark-src="/assets/figure-svg/figures/1f21077b1371070e07622ecb.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/a28adbdd358afedbe79660ad.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_sorting/insertion_sort.assets/insertion_operation.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">원소 하나의 삽입 과정</object><object aria-hidden="true" data="/ko/chapter_sorting/insertion_sort.assets/insertion_operation.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">원소 하나의 삽입 과정</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="원소 하나 삽입하기: 임시 저장, 오른쪽 이동, 다시 쓰기" class="animation-figure" data-book-key="ko/chapter_sorting/insertion_sort.assets/insertion_operation.png" data-dark-src="/assets/figure-svg/figures/cb6a3869b745b893518cb6c9.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/e0788c561b7cf037ff7d1cae.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_sorting/insertion_sort.assets/insertion_operation.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">원소 하나의 삽입 과정</object><object aria-hidden="true" data="/ko/chapter_sorting/insertion_sort.assets/insertion_operation.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">원소 하나의 삽입 과정</object></ha-svg-figure></p>
 <p align="center"> 그림 11-6   원소 하나의 삽입 과정 </p><div class="ha-sr-only figure-description"><h2>그림 11-6 설명: 원소 하나 삽입하기: 임시 저장, 오른쪽 이동, 다시 쓰기</h2><p>맨 끝의 3을 먼저 보관하고 5와 4를 각각 오른쪽으로 한 칸씩 복사한 뒤, 마지막으로 인덱스 3에 3을 쓴다.</p><p>입력 배열은 nums = [1, 1, 2, 4, 5, 3]이며 인덱스는 0~5이다. 앞의 다섯 원소 [1, 1, 2, 4, 5]는 이미 정렬되어 있다. 목표는 3을 nums의 정렬된 구간에서 알맞은 위치, 즉 2와 4 사이인 인덱스 3에 삽입하는 것이다.</p><p>맨 끝의 3이 오른쪽 이동 중에 덮어쓰이지 않도록 base에 보관한다. 3보다 큰 5와 4를 차례로 오른쪽으로 한 칸씩 복사한다. 이런 대입으로 잠시 5가 두 개 또는 4가 두 개 남는다.</p><p>인덱스 2의 값 2와 비교하면 오른쪽 이동을 멈추고 인덱스 3에 base를 쓴다. 그림 왼쪽에는 초기 입력이 고정되어 있고 오른쪽 네 줄은 연속된 변화를 보여 준다. 아래 표의 네 행은 오른쪽 네 상태에 대응하며 첫 행은 여전히 초기 배열이다.</p><table><caption>원소 하나를 삽입할 때의 배열 변화</caption><thead><tr><th scope="col">동작</th><th scope="col">배열</th><th scope="col">base</th></tr></thead><tbody><tr><th scope="row">맨 끝의 3 임시 저장(base = nums[5])</th><td>[1, 1, 2, 4, 5, 3]</td><td>3</td></tr><tr><th scope="row">5를 인덱스 5에 복사(nums[5] = nums[4])</th><td>[1, 1, 2, 4, 5, 5]</td><td>3</td></tr><tr><th scope="row">4를 인덱스 4에 복사(nums[4] = nums[3])</th><td>[1, 1, 2, 4, 4, 5]</td><td>3</td></tr><tr><th scope="row">인덱스 3에 3 쓰기(nums[3] = base)</th><td>[1, 1, 2, 3, 4, 5]</td><td>3</td></tr></tbody></table><p>두 번의 오른쪽 이동은 복사 대입이다. 삽입할 3은 계속 base에 보관되어 있다가 마지막에 비워 둔 삽입 위치에 기록된다.</p></div>
 <h2 id="1141">11.4.1   알고리즘의 동작 과정<a class="headerlink" href="#1141" title="고유 링크">¶</a></h2>
 <p>삽입 정렬의 전체 과정은 아래 그림(11-7)과 같다.</p>
@@ -1938,7 +1938,7 @@
 <li>세 번째 원소를 <code>base</code>로 선택하여 알맞은 위치에 삽입하면 <strong>앞의 세 원소가 정렬된다</strong>.</li>
 <li>이를 반복해 마지막 회전에서 마지막 원소를 <code>base</code>로 선택하고 알맞은 위치에 삽입하면 <strong>모든 원소가 정렬된다</strong>.</li>
 </ol>
-<p><ha-svg-figure aria-label="회전별 삽입 정렬 과정" class="animation-figure" data-book-key="ko/chapter_sorting/insertion_sort.assets/insertion_sort_overview.png" data-dark-src="/assets/figure-svg/figures/420e389ff04f32fe02bb8540.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/4dbf7519af52eadb617e1de0.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_sorting/insertion_sort.assets/insertion_sort_overview.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">삽입 정렬 과정</object><object aria-hidden="true" data="/ko/chapter_sorting/insertion_sort.assets/insertion_sort_overview.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">삽입 정렬 과정</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="회전별 삽입 정렬 과정" class="animation-figure" data-book-key="ko/chapter_sorting/insertion_sort.assets/insertion_sort_overview.png" data-dark-src="/assets/figure-svg/figures/f5c7f0ae0ec2e86a06c20410.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/b6ba7ba48dc50e3e8dedac48.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_sorting/insertion_sort.assets/insertion_sort_overview.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">삽입 정렬 과정</object><object aria-hidden="true" data="/ko/chapter_sorting/insertion_sort.assets/insertion_sort_overview.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">삽입 정렬 과정</object></ha-svg-figure></p>
 <p align="center"> 그림 11-7   삽입 정렬 과정 </p><div class="ha-sr-only figure-description"><h3>그림 11-7 설명: 회전별 삽입 정렬 과정</h3><p>매 회전마다 정렬된 앞부분 바로 오른쪽의 원소를 그 안에 삽입하여 정렬된 구간을 한 칸 늘린다.</p><p>초기 배열은 nums = [4, 1, 3, 1, 5, 2]이고 인덱스는 0~5이다. 첫 원소 4 하나만 있는 구간은 본래 정렬되어 있으므로 처음의 정렬 구간은 [0, 0]이다.</p><p>매 회전마다 정렬된 앞부분 바로 오른쪽의 원소를 base로 선택한다. base보다 큰 원소를 오른쪽으로 옮긴 뒤 비워 둔 위치에 base를 쓴다.</p><p>정렬된 앞부분은 내부 순서만 보장한다. 나중에 더 작은 원소를 삽입하면 그 안의 원소도 오른쪽으로 밀릴 수 있다.</p><p>3회전에서 두 번째 1을 삽입할 때는 값이 같은 첫 번째 1을 만나자마자 오른쪽 이동을 멈춰 두 원소의 원래 순서를 유지한다. 4회전의 5는 옮길 필요가 없지만 정렬된 앞부분은 늘어난다. 5회전에서 2를 삽입하면 정렬이 끝난다.</p><table><caption>삽입 정렬의 회전별 상태</caption><thead><tr><th scope="col">시점</th><th scope="col">배열</th><th scope="col">정렬된 구간</th><th scope="col">다음 회전의 기준값</th></tr></thead><tbody><tr><th scope="row">초기</th><td>[4, 1, 3, 1, 5, 2]</td><td>[0, 0]</td><td>1</td></tr><tr><th scope="row">1회전 후</th><td>[1, 4, 3, 1, 5, 2]</td><td>[0, 1]</td><td>3</td></tr><tr><th scope="row">2회전 후</th><td>[1, 3, 4, 1, 5, 2]</td><td>[0, 2]</td><td>1</td></tr><tr><th scope="row">3회전 후</th><td>[1, 1, 3, 4, 5, 2]</td><td>[0, 3]</td><td>5</td></tr><tr><th scope="row">4회전 후</th><td>[1, 1, 3, 4, 5, 2]</td><td>[0, 4]</td><td>2</td></tr><tr><th scope="row">5회전 후</th><td>[1, 1, 2, 3, 4, 5]</td><td>[0, 5]</td><td>없음(완료)</td></tr></tbody></table><p>다섯 회전이 끝나면 정렬된 앞부분이 배열 전체를 덮고 두 1은 원래 순서를 유지한다.</p></div>
 <p>예제 코드는 다음과 같다.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:13"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"/><input id="__tabbed_1_2" name="__tabbed_1" type="radio"/><input id="__tabbed_1_3" name="__tabbed_1" type="radio"/><input id="__tabbed_1_4" name="__tabbed_1" type="radio"/><input id="__tabbed_1_5" name="__tabbed_1" type="radio"/><input id="__tabbed_1_6" name="__tabbed_1" type="radio"/><input id="__tabbed_1_7" name="__tabbed_1" type="radio"/><input id="__tabbed_1_8" name="__tabbed_1" type="radio"/><input id="__tabbed_1_9" name="__tabbed_1" type="radio"/><input id="__tabbed_1_10" name="__tabbed_1" type="radio"/><input id="__tabbed_1_11" name="__tabbed_1" type="radio"/><input id="__tabbed_1_12" name="__tabbed_1" type="radio"/><input id="__tabbed_1_13" name="__tabbed_1" type="radio"/><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">C++</label><label for="__tabbed_1_3">Java</label><label for="__tabbed_1_4">C#</label><label for="__tabbed_1_5">Go</label><label for="__tabbed_1_6">Swift</label><label for="__tabbed_1_7">JS</label><label for="__tabbed_1_8">TS</label><label for="__tabbed_1_9">Dart</label><label for="__tabbed_1_10">Rust</label><label for="__tabbed_1_11">C</label><label for="__tabbed_1_12">Kotlin</label><label for="__tabbed_1_13">Ruby</label></div>

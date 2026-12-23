@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/0a24d2cb3f6b75d285a73597.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/31834273c0935c6d0e163f27.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -107,32 +107,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_hashing/hash_collision/" hreflang="zh">
+<a class="md-select__link" href="/chapter_hashing/hash_collision/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_hashing/hash_collision/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_hashing/hash_collision/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_hashing/hash_collision/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_hashing/hash_collision/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_hashing/hash_collision/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_hashing/hash_collision/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_hashing/hash_collision/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_hashing/hash_collision/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_hashing/hash_collision/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_hashing/hash_collision/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1996,7 +1996,7 @@
 <p>해시 테이블의 구조를 개선하는 대표적인 방법은 ‘체이닝’과 ‘개방 주소법’이다.</p>
 <h2 id="621">6.2.1   체이닝<a class="headerlink" href="#621" title="고유 링크">¶</a></h2>
 <p>앞서 본 해시 테이블에서는 버킷 하나에 키-값 쌍 하나만 저장할 수 있었다. <u>체이닝(separate chaining)</u>은 단일 원소 대신 연결 리스트를 둔다. 키-값 쌍을 노드로 삼아 충돌한 쌍을 모두 같은 리스트에 저장한다. 아래 그림(6-5)은 체이닝 해시 테이블의 예이다.</p>
-<p><ha-svg-figure aria-label="체이닝 해시 테이블: 해시 버킷 다섯 개의 충돌 원소 연결 리스트" class="animation-figure" data-book-key="ko/chapter_hashing/hash_collision.assets/hash_table_chaining.png" data-dark-src="/assets/figure-svg/figures/10aa770eb1aaf386987a0c1d.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/04c405a3dc26767f9b2faef6.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_hashing/hash_collision.assets/hash_table_chaining.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">체이닝 해시 테이블</object><object aria-hidden="true" data="/ko/chapter_hashing/hash_collision.assets/hash_table_chaining.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">체이닝 해시 테이블</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="체이닝 해시 테이블: 해시 버킷 다섯 개의 충돌 원소 연결 리스트" class="animation-figure" data-book-key="ko/chapter_hashing/hash_collision.assets/hash_table_chaining.png" data-dark-src="/assets/figure-svg/figures/b19f9504d132e5314ae74adf.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/efda51204ffa9013cffd17d6.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_hashing/hash_collision.assets/hash_table_chaining.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">체이닝 해시 테이블</object><object aria-hidden="true" data="/ko/chapter_hashing/hash_collision.assets/hash_table_chaining.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">체이닝 해시 테이블</object></ha-svg-figure></p>
 <p align="center"> 그림 6-5   체이닝 해시 테이블 </p><div class="ha-sr-only figure-description"><h3>그림 6-5 설명: 체이닝 해시 테이블</h3><p>각 해시 버킷에는 키-값 쌍을 노드에 저장하는 단일 연결 리스트가 하나씩 대응한다. 여러 key를 100으로 나눈 나머지가 같아 같은 버킷에 들어가면 그 버킷의 리스트에 차례로 연결된다.</p><p>왼쪽 설명 상자에는 ‘체이닝: 각 버킷에 연결 리스트를 하나씩 두고 충돌한 원소를 모두 그 안에 저장한다’라는 정의가 있다. 그 아래에는 ‘해시 함수 key % 100. 끝 두 자리가 같은 key는 해시 충돌을 일으킨다’라고 적혀 있다.</p><p>오른쪽에는 ‘인덱스’ 열, 연한 파란색 ‘배열’ 열, 그 오른쪽으로 펼쳐진 연녹색 ‘연결 리스트(노드는 키-값 쌍)’ 영역이 있다. 파란색 배열 열에는 비어 있지 않은 각 리스트의 첫 노드가 있다. 뒤이은 충돌 노드는 오른쪽으로 향하는 화살표로 차례로 연결된다.</p><p>그림에 표시된 비어 있지 않은 버킷은 00, 37, 50, 76, 83이다. 나머지 인덱스와 버킷은 줄임표로 생략했으므로 배열이 다섯 칸뿐인 것은 아니다. 키-값 쌍은 모두 13개이다. 아래 표는 버킷별로 리스트의 처음부터 끝까지 순서대로 보여 준다.</p><table><caption>버킷별 연결 리스트의 순서</caption><thead><tr><th scope="col">버킷 인덱스</th><th scope="col">처음부터 끝까지의 키-값 쌍</th></tr></thead><tbody><tr><th scope="row">00</th><td>(200,A) → (500,F) → (300,J)</td></tr><tr><th scope="row">37</th><td>(937,B) → (637,G) → (437,K) → (237,M)</td></tr><tr><th scope="row">50</th><td>(750,C) → (850,H)</td></tr><tr><th scope="row">76</th><td>(276,D)</td></tr><tr><th scope="row">83</th><td>(583,E) → (683,I) → (283,L)</td></tr></tbody></table><p>검색할 때는 먼저 key % 100으로 버킷을 찾고 그 버킷의 리스트를 따라 전체 key를 하나씩 비교한다. 일치하는 키를 찾거나 리스트 끝에 닿으면 멈춘다. 그림에서 437을 찾아보자. 437 % 100 = 37이므로 37번 버킷으로 가서 937과 637을 차례로 확인한 뒤 세 번째 노드에서 437을 찾아 값 K를 얻는다. 그림의 화살표는 현재 리스트의 순서를 나타낼 뿐 노드의 삽입 순서를 정해 주지는 않는다.</p><p>체이닝은 버킷 배열과 연결 리스트를 결합한다. 끝 두 자리가 같아 충돌한 key가 몇 개든 같은 버킷의 리스트에 함께 저장되며 서로 덮어쓰지 않는다.</p></div>
 <p>체이닝을 적용하면 해시 테이블에서 각 연산을 수행하는 방법이 다음과 같이 달라진다.</p>
 <ul>
@@ -3475,11 +3475,11 @@
 <li><strong>원소 검색</strong>: 해시 충돌이 일어나면 같은 간격으로 뒤쪽을 차례로 살펴본다. 원하는 원소를 찾으면 <code>value</code>를 반환한다. 빈 버킷을 만나면 해시 테이블에 해당 원소가 없다는 뜻이므로 <code>None</code>을 반환한다.</li>
 </ul>
 <p>아래 그림(6-6)은 개방 주소법(선형 탐사)을 사용하는 해시 테이블의 키-값 쌍 분포를 보여 준다. 이 해시 함수에서는 끝 두 자리가 같은 <code>key</code>가 모두 같은 버킷에 대응한다. 선형 탐사를 거치면서 이들은 해당 버킷과 그 아래 버킷들에 차례로 저장된다.</p>
-<p><ha-svg-figure aria-label="간격이 1인 선형 탐사: 시작 버킷 00과 76에 생긴 두 선형 탐사 군집" class="animation-figure" data-book-key="ko/chapter_hashing/hash_collision.assets/hash_table_linear_probing.png" data-dark-src="/assets/figure-svg/figures/4cf43508d670b99639158b8e.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/20501f17d9a07286252f8465.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_hashing/hash_collision.assets/hash_table_linear_probing.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">개방 주소법(선형 탐사) 해시 테이블의 키-값 쌍 분포</object><object aria-hidden="true" data="/ko/chapter_hashing/hash_collision.assets/hash_table_linear_probing.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">개방 주소법(선형 탐사) 해시 테이블의 키-값 쌍 분포</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="간격이 1인 선형 탐사: 시작 버킷 00과 76에 생긴 두 선형 탐사 군집" class="animation-figure" data-book-key="ko/chapter_hashing/hash_collision.assets/hash_table_linear_probing.png" data-dark-src="/assets/figure-svg/figures/b78eb1bc24747216c8e6b0ad.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/ec22539455ebb80cf9fb7595.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_hashing/hash_collision.assets/hash_table_linear_probing.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">개방 주소법(선형 탐사) 해시 테이블의 키-값 쌍 분포</object><object aria-hidden="true" data="/ko/chapter_hashing/hash_collision.assets/hash_table_linear_probing.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">개방 주소법(선형 탐사) 해시 테이블의 키-값 쌍 분포</object></ha-svg-figure></p>
 <p align="center"> 그림 6-6   개방 주소법(선형 탐사) 해시 테이블의 키-값 쌍 분포 </p><div class="ha-sr-only figure-description"><h4>그림 6-6 설명: 간격이 1인 선형 탐사</h4><p>모든 키-값 쌍을 별도의 연결 리스트 없이 버킷 배열에 직접 저장한다. 해시 충돌이 일어나면 시작 버킷부터 아래로 한 칸씩 선형 탐사하다가 처음 만나는 빈 버킷에 넣는다.</p><p>왼쪽 설명 상자에는 ‘개방 주소법: 간격이 1인 선형 탐사’가 적혀 있다. 그 아래에는 ‘해시 함수 key % 100. 끝 두 자리가 같은 key는 해시 충돌을 일으킨다’라는 설명이 있다.</p><p>오른쪽에는 1차원 버킷 배열이 하나 있고 각 칸에는 키-값 쌍을 하나까지 저장할 수 있다. ‘인덱스’ 열과 ‘배열’ 열 사이의 왼쪽 중괄호 두 개는 위쪽의 연속된 세 버킷을 굵게 표시한 인덱스 00에, 아래쪽의 연속된 다섯 버킷을 굵게 표시한 인덱스 76에 각각 묶는다. 두 원소 무리의 해시 탐사 시작 버킷이 각각 00과 76이라는 뜻이다.</p><p>위쪽 세 칸의 인덱스 00, 01, 02와 아래쪽의 76, 77, 78은 그림에 적혀 있다. 676과 776은 78 바로 다음 두 칸에 있으며 인덱스 열에서는 번호를 줄임표로 생략했다. 칸에 연속으로 번호를 매기면 79와 80으로 추론할 수 있어 아래 표에도 추론한 값이라고 표시했다. 키 076은 그림에서 앞에 0을 붙여 세 자리로 적은 것이다.</p><p>표의 시작 버킷은 key % 100으로 구하며 중괄호가 가리키는 00이나 76에 해당한다. 원소가 실제로 저장된 버킷과는 다를 수 있다. 빈 테이블에 각 무리의 원소를 표의 순서대로 삽입하면 그림처럼 배치되지만, 이 배치만으로 삽입 순서가 하나로 정해지지는 않는다.</p><table><caption>그림의 시작 버킷과 실제 저장 위치</caption><thead><tr><th scope="col">실제 버킷 인덱스</th><th scope="col">키</th><th scope="col">값</th><th scope="col">시작 버킷(key % 100)</th></tr></thead><tbody><tr><th scope="row">00</th><td>200</td><td>A</td><td>00</td></tr><tr><th scope="row">01</th><td>500</td><td>D</td><td>00</td></tr><tr><th scope="row">02</th><td>300</td><td>Y</td><td>00</td></tr><tr><th scope="row">76</th><td>076</td><td>H</td><td>76</td></tr><tr><th scope="row">77</th><td>876</td><td>I</td><td>76</td></tr><tr><th scope="row">78</th><td>276</td><td>E</td><td>76</td></tr><tr><th scope="row">79(인접한 칸을 바탕으로 추론한 값으로, 그림에는 표시되지 않음)</th><td>676</td><td>T</td><td>76</td></tr><tr><th scope="row">80(인접한 칸을 바탕으로 추론한 값으로, 그림에는 표시되지 않음)</th><td>776</td><td>X</td><td>76</td></tr></tbody></table><p>두 중괄호는 충돌한 원소들이 뒤로 모여 있는 모습을 보여 준다. 그림에서 키 276을 찾아보자. 먼저 276 % 100 = 76을 계산한다. 76번 버킷에는 키 076이 있어 일치하지 않고, 다음 77번 버킷의 876도 일치하지 않는다. 78번 버킷에 이르러 키 276을 찾고 값 E를 반환한다.</p><p>개방 주소법에서 선형 탐사를 사용하면 원소의 실제 배열 인덱스가 해시 함수로 구한 시작 버킷보다 뒤에 있을 수 있다. 따라서 검색할 때도 key % 100에 해당하는 시작 버킷에서 출발해 한 칸씩 뒤로 가며 key를 비교해야 한다.</p></div>
 <p>하지만 <strong>선형 탐사에서는 군집화가 일어나기 쉽다</strong>. 배열에서 연속으로 점유된 구간이 길수록 그 구간에서 해시 충돌이 발생할 가능성이 높다. 그러면 그 주변에 원소가 더 모여 구간이 길어지는 악순환이 생긴다. 결국 추가, 삭제, 조회, 갱신 연산의 효율이 모두 떨어진다.</p>
 <p>주의할 점은 <strong>개방 주소법 해시 테이블에서는 원소를 바로 삭제할 수 없다는 것이다</strong>. 원소를 지운 자리에 빈 버킷 <code>None</code>이 생기면 선형 탐사로 조회하는 도중 이 버킷을 만나는 순간 검색이 끝난다. 그 아래에 있는 원소에 더는 접근할 수 없어 실제로는 있는 원소를 없다고 잘못 판단할 수 있다. 아래 그림(6-7)이 그 예이다.</p>
-<p><ha-svg-figure aria-label="개방 주소법에서의 삭제 문제" class="animation-figure" data-book-key="ko/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.png" data-dark-src="/assets/figure-svg/figures/9326a874c3105ca2619cb84f.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/e2e52cc053f8196ef5f8820c.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">개방 주소법에서 원소를 삭제할 때 생기는 조회 문제</object><object aria-hidden="true" data="/ko/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">개방 주소법에서 원소를 삭제할 때 생기는 조회 문제</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="개방 주소법에서의 삭제 문제" class="animation-figure" data-book-key="ko/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.png" data-dark-src="/assets/figure-svg/figures/f163cfe99c241ea1f96869e7.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/79aa13b79266a08d5c410b3c.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ko/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">개방 주소법에서 원소를 삭제할 때 생기는 조회 문제</object><object aria-hidden="true" data="/ko/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">개방 주소법에서 원소를 삭제할 때 생기는 조회 문제</object></ha-svg-figure></p>
 <p align="center"> 그림 6-7   개방 주소법에서 원소를 삭제할 때 생기는 조회 문제 </p><div class="ha-sr-only figure-description"><h4>그림 6-7 설명: 개방 주소법에서의 삭제 문제</h4><p>개방 주소법 해시 테이블에서 삭제한 버킷을 곧바로 None으로 바꾸면 선형 탐사 경로가 끊겨 뒤에 남아 있는 충돌 원소를 없다고 잘못 판단한다.</p><p>이 예에서도 간격이 1인 선형 탐사를 사용한다. 시작 버킷은 key % 100으로 정하고 실제 빈 버킷인 None을 만나면 검색을 멈춘다. 인덱스 77에 있던 (876, I)를 바로 삭제하고 그 자리를 None으로 바꾼 상태이다.</p><p>78번 버킷과 그 뒤 두 칸의 원소는 여전히 남아 있다. 그림에서 회색으로 흐리게 표시한 것은 앞의 빈 버킷 때문에 검색이 끊겼다는 뜻이다. 676과 776의 인덱스는 적혀 있지 않지만, 78 바로 다음 두 칸이므로 각각 79와 80으로 추론할 수 있다.</p><table><caption>삭제 후 각 위치에 남은 내용</caption><thead><tr><th scope="col">버킷 또는 위치</th><th scope="col">삭제 후 내용</th></tr></thead><tbody><tr><th scope="row">00</th><td>(200,A)</td></tr><tr><th scope="row">01</th><td>(500,D)</td></tr><tr><th scope="row">02</th><td>(300,Y)</td></tr><tr><th scope="row">76</th><td>(076,H)</td></tr><tr><th scope="row">77</th><td>None, 원래는 (876,I)</td></tr><tr><th scope="row">78</th><td>(276,E), 여전히 버킷에 있음</td></tr><tr><th scope="row">79(인접한 칸을 바탕으로 추론한 값으로, 그림에는 표시되지 않음)</th><td>(676,T), 여전히 뒤쪽에 있음</td></tr><tr><th scope="row">80(인접한 칸을 바탕으로 추론한 값으로, 그림에는 표시되지 않음)</th><td>(776,X), 여전히 뒤쪽에 있음</td></tr></tbody></table><p>276을 찾을 때는 먼저 76번 버킷의 키 076을 비교한다. 일치하지 않아 다음으로 가지만 77번 버킷에서 None을 만나 일찍 멈추므로 78번 버킷의 (276, E)에 도달하지 못한다. 676이나 776을 찾을 때도 76번 버킷에서 출발해 마찬가지로 77에서 멈춘다.</p><p>실제 빈칸인 None을 만나면 멈추는 규칙에서는 삭제한 자리를 바로 비워서는 안 된다. 본문에서는 지연 삭제 표시인 TOMBSTONE을 사용해 삭제한 버킷을 지나서도 탐사를 이어 간다. 이 그림은 아직 삭제 표시를 도입하지 않아 탐사 경로가 끊긴 상태를 보여 준다.</p></div>
 <p>이 문제에는 <u>지연 삭제(lazy deletion)</u>를 사용할 수 있다. 원소를 해시 테이블에서 바로 제거하는 대신 <strong>상수 <code>TOMBSTONE</code>으로 해당 버킷에 표시를 남긴다</strong>. 이 방식에서 <code>None</code>과 <code>TOMBSTONE</code>은 모두 키-값 쌍을 넣을 수 있는 빈 버킷이다. 다만 선형 탐사 중 <code>TOMBSTONE</code>을 만나면 그 아래에 키-값 쌍이 남아 있을 수 있으므로 계속 탐사해야 한다.</p>
 <p>하지만 <strong>지연 삭제 때문에 해시 테이블의 성능이 더 빨리 떨어질 수도 있다</strong>. 삭제할 때마다 표시가 하나씩 생기므로 <code>TOMBSTONE</code>이 늘수록 검색 시간도 늘어난다. 선형 탐사에서 원하는 원소를 찾기까지 <code>TOMBSTONE</code>을 여러 개 지나쳐야 할 수 있기 때문이다.</p>

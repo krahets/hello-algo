@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/315f628a02ec0a48d85abba3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_sorting/sorting_algorithm/" hreflang="zh">
+<a class="md-select__link" href="/chapter_sorting/sorting_algorithm/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_sorting/sorting_algorithm/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_sorting/sorting_algorithm/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_sorting/sorting_algorithm/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_sorting/sorting_algorithm/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_sorting/sorting_algorithm/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_sorting/sorting_algorithm/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_sorting/sorting_algorithm/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_sorting/sorting_algorithm/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_sorting/sorting_algorithm/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_sorting/sorting_algorithm/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1915,7 +1915,7 @@
 <h1 id="111-sorting-algorithms">11.1   Sorting algorithms<a class="headerlink" href="#111-sorting-algorithms" title="Permanent link">¶</a></h1>
 <p>A <u>sorting algorithm</u> arranges data in a specified order. Sorting is widely used because ordered data is usually easier to search, analyze, and process efficiently.</p>
 <p>As Figure 11-1 shows, we can sort integers, floating-point numbers, characters, strings, and other types of data. We choose the ordering rule to suit the task, whether it uses numeric value, ASCII character codes, or a custom rule.</p>
-<p><ha-svg-figure aria-label="Ordering rules for different data types" class="animation-figure" data-book-key="en/chapter_sorting/sorting_algorithm.assets/sorting_examples.png" data-dark-src="/assets/figure-svg/figures/1e51546ef54f2831f207146f.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/8bde14ea8968d663242e237c.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_sorting/sorting_algorithm.assets/sorting_examples.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Examples of data types and ordering rules</object><object aria-hidden="true" data="/en/chapter_sorting/sorting_algorithm.assets/sorting_examples.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Examples of data types and ordering rules</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Ordering rules for different data types" class="animation-figure" data-book-key="en/chapter_sorting/sorting_algorithm.assets/sorting_examples.png" data-dark-src="/assets/figure-svg/figures/9cf59e396c7762ec439af971.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/bec8e358e63bd9838f18f863.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_sorting/sorting_algorithm.assets/sorting_examples.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Examples of data types and ordering rules</object><object aria-hidden="true" data="/en/chapter_sorting/sorting_algorithm.assets/sorting_examples.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Examples of data types and ordering rules</object></ha-svg-figure></p>
 <p align="center"> Figure 11-1   Examples of data types and ordering rules </p><div class="ha-sr-only figure-description"><h2>Description of Figure 11-1: Ordering rules for different data types</h2><p>Three rows compare inputs and outputs for integers sorted in ascending numeric order, English names in lexicographic order, and grade strings in a custom order from D to A+.</p><p>Each row begins with unsorted input on the left. A right-pointing arrow labeled with the ordering rule leads to the sorted result on the right. The diagram compares inputs and outputs without showing the internal operations.</p><p>Names are compared character by character in lexicographic order. The five names here begin with different letters, so their first letters determine the order. Grades follow the custom order D &lt; C &lt; B- &lt; B &lt; B+ &lt; A &lt; A+, from lowest to highest, rather than ordinary ASCII lexicographic order. B-, B, and B+ are three distinct grades. The table lists all the data in the same top-to-bottom row order as the figure.</p><table><caption>Ordering rules and data before and after sorting for all three rows</caption><thead><tr><th scope="col">Figure row and data type</th><th scope="col">Rule on the arrow</th><th scope="col">Unsorted input</th><th scope="col">Sorted result</th></tr></thead><tbody><tr><th scope="row">Row 1: 8 integers</th><td>Sort integers by numeric value</td><td>[7, 3, 2, 6, 0, 1, 5, 4]</td><td>[0, 1, 2, 3, 4, 5, 6, 7]</td></tr><tr><th scope="row">Row 2: 5 English names</th><td>Sort strings in lexicographic order</td><td>[Kobe, Durant, Curry, Lebron, Harden]</td><td>[Curry, Durant, Harden, Kobe, Lebron]</td></tr><tr><th scope="row">Row 3: 7 grades</th><td>Sort strings by a custom rule</td><td>[B-, A+, B, B+, A, D, C]</td><td>[D, C, B-, B, B+, A, A+]</td></tr></tbody></table><p>Sorting changes only the order of the elements. The chosen comparison rule determines the output.</p></div>
 <h2 id="1111-criteria-for-comparing-sorting-algorithms"><span aria-hidden="true" data-previous-heading="" id="1111-evaluation-criteria"></span>11.1.1   Criteria for comparing sorting algorithms<a class="headerlink" href="#1111-criteria-for-comparing-sorting-algorithms" title="Permanent link">¶</a></h2>
 <p><strong>Running time</strong>. We want low time complexity and a small total number of operations (a small constant factor in the running time). Speed is especially important for large datasets.</p>

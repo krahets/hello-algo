@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/315f628a02ec0a48d85abba3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_searching/searching_algorithm_revisited/" hreflang="zh">
+<a class="md-select__link" href="/chapter_searching/searching_algorithm_revisited/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_searching/searching_algorithm_revisited/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_searching/searching_algorithm_revisited/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_searching/searching_algorithm_revisited/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_searching/searching_algorithm_revisited/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_searching/searching_algorithm_revisited/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_searching/searching_algorithm_revisited/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_searching/searching_algorithm_revisited/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_searching/searching_algorithm_revisited/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_searching/searching_algorithm_revisited/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_searching/searching_algorithm_revisited/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1961,7 +1961,7 @@
 </div>
 <h2 id="1053-choosing-a-search-method">10.5.3   Choosing a search method<a class="headerlink" href="#1053-choosing-a-search-method" title="Permanent link">¶</a></h2>
 <p>To find a target in a dataset of size <span class="arithmatex">\(n\)</span>, we can use linear search, binary search, tree search, or hash lookup. Figure 10-11 illustrates how each method works.</p>
-<p><ha-svg-figure aria-label="Four search strategies" class="animation-figure" data-book-key="en/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.png" data-dark-src="/assets/figure-svg/figures/9d0dbe0050bc30145917ea73.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/aa120d3c028520f7f7806946.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Search strategies</object><object aria-hidden="true" data="/en/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Search strategies</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Four search strategies" class="animation-figure" data-book-key="en/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.png" data-dark-src="/assets/figure-svg/figures/919fb510123f9ac684da5ab2.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/f069563b4c84f5a559bcce38.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Search strategies</object><object aria-hidden="true" data="/en/chapter_searching/searching_algorithm_revisited.assets/searching_algorithms.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Search strategies</object></ha-svg-figure></p>
 <p align="center"> Figure 10-11   Search strategies </p><div class="ha-sr-only figure-description"><h3>Description of Figure 10-11: Four search strategies</h3><p>Four panels compare scanning one element at a time, halving a sorted interval, looking up a key, and following tree branches.</p><p>Each panel locates the target value 6, highlighted in blue, to show how searching works with a different data organization. Here n is the number of elements. The complexity beside each panel title covers a single search. Sorting for binary search, constructing the hash table, and building and maintaining a balanced tree incur separate costs.</p><p>Upper left, “Linear search O(n)” (scan the array): Start at index 0 in the unsorted array [1, 5, 3, 2, 4, 7, 6, 9, 0, 8] and check each element in turn, moving right. After passing 1, 5, 3, 2, 4, and 7, find the target, 6, at index 6.</p><p>Lower left, “Binary search O(log n)” (use the sorted order to narrow the search interval): In the ascending array [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], comparisons rule out half the interval at a time and locate the target, 6, at index 6. The two curved blue arrows illustrate the narrowing search range without showing the full sequence of pointer positions.</p><p>Upper right, “Hash lookup O(1)” (look up a value by key): The table lists ten key-value pairs in the order [1, 5, 3, 2, 4, 7, 6, 9, 0, 8]. In each column the key equals the value below it. Looking up key 6 leads directly to value 6. A lookup takes O(1) time on average.</p><p>Lower right, “Tree search O(log n)” (search the binary search tree for the target node): The root is 4, with left child 1 and right child 7. Node 1 has left child 0 and right child 2, and node 2 has only a right child, 3. Node 7 has left child 5 and right child 8. Node 5 has only a right child, 6, and node 8 has only a right child, 9. Nodes 0, 3, 6, and 9 are leaves. Start at root 4. Since 6 &gt; 4, go right to 7. Since 6 &lt; 7, go left to 5. Since 6 &gt; 5, go right to 6. The blue path 4 → 7 → 5 → 6 reaches the target.</p><p>Binary search requires a sorted array. Hash lookup and tree search require their respective data structures. O(1) for hash lookup is an average, and O(log n) for tree search assumes the tree stays balanced. An ordinary binary search tree can degenerate into a chain, giving O(n) worst-case search time.</p></div>
 <p>Table 10-1 compares the cost of common operations and the properties of each method.</p>
 <p align="center"> Table 10-1   Comparing the efficiency of search algorithms </p>

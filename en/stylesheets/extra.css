@@ -105,10 +105,6 @@
 /* Base layout */
 body {
   background-color: var(--md-default-bg-color);
-  --md-text-font-family: -apple-system, BlinkMacSystemFont,
-    var(--md-text-font, _), Helvetica, Arial, sans-serif;
-  --md-code-font-family: var(--md-code-font, _), SFMono-Regular, Consolas, Menlo,
-    -apple-system, BlinkMacSystemFont, var(--md-text-font, _), monospace;
 }
 
 html:has(body[data-md-color-scheme="slate"]) {
@@ -805,9 +801,13 @@ a:hover .device-on-hover {
   overflow: hidden;
 }
 
+.home-div h3,
+.intro-quote {
+  font-weight: 600;
+}
+
 .intro-quote {
   color: var(--md-accent-fg-color);
-  font-weight: bold;
 }
 
 .home-div .intro-quote {

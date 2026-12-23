@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/e5aac88ee1d4deb0dce936ce.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/174d5a532b6d7fb339718ff3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -107,32 +107,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_hashing/hash_collision/" hreflang="zh">
+<a class="md-select__link" href="/chapter_hashing/hash_collision/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_hashing/hash_collision/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_hashing/hash_collision/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_hashing/hash_collision/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_hashing/hash_collision/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_hashing/hash_collision/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_hashing/hash_collision/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_hashing/hash_collision/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_hashing/hash_collision/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_hashing/hash_collision/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_hashing/hash_collision/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1996,7 +1996,7 @@
 <p>ハッシュ表の構造を改良する代表的な方法は、「チェイン法」と「オープンアドレス法」です。</p>
 <h2 id="621">6.2.1   チェイン法<a class="headerlink" href="#621" title="この見出しへのリンク">¶</a></h2>
 <p>これまでのハッシュ表では、各バケットには 1 組のキーと値しか格納できませんでした。<u>チェイン法（separate chaining）</u>では、単一の要素を置いていたところに連結リストを置きます。キーと値のペアをノードとし、衝突したペアをすべて同じリストに格納します。図 6-5 はチェイン法を使ったハッシュ表の例です。</p>
-<p><ha-svg-figure aria-label="チェイン法によるハッシュ表：5 個のバケットそれぞれの衝突リスト" class="animation-figure" data-book-key="ja/chapter_hashing/hash_collision.assets/hash_table_chaining.png" data-dark-src="/assets/figure-svg/figures/ef4efb477d29b581e137c13a.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/6b392ce1daa4ae5111594ed1.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_hashing/hash_collision.assets/hash_table_chaining.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">チェイン法によるハッシュ表</object><object aria-hidden="true" data="/ja/chapter_hashing/hash_collision.assets/hash_table_chaining.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">チェイン法によるハッシュ表</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="チェイン法によるハッシュ表：5 個のバケットそれぞれの衝突リスト" class="animation-figure" data-book-key="ja/chapter_hashing/hash_collision.assets/hash_table_chaining.png" data-dark-src="/assets/figure-svg/figures/a3bd0ebca6edf5d4ec577a23.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/1f9d9d96dee0c89b157fd871.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_hashing/hash_collision.assets/hash_table_chaining.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">チェイン法によるハッシュ表</object><object aria-hidden="true" data="/ja/chapter_hashing/hash_collision.assets/hash_table_chaining.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">チェイン法によるハッシュ表</object></ha-svg-figure></p>
 <p align="center"> 図 6-5   チェイン法によるハッシュ表 </p><div class="ha-sr-only figure-description"><h3>図解 6-5：チェイン法によるハッシュ表</h3><p>各バケットには、キーと値のペアをノードに持つ単方向連結リストが対応します。複数の key を 100 で割った余りが同じなら、それらのペアは同じバケットのリストにつながります。</p><p>左の説明枠には「チェイン法：各バケットに連結リストを置き、衝突した要素をそこにすべて格納する」とあります。その下には「ハッシュ関数は key % 100。下 2 桁が同じ key は衝突する」とあります。</p><p>右側には「インデックス」の列、水色の「配列」の列、その右に伸びる薄緑色の「連結リスト（各ノードはキーと値のペア）」の領域があります。水色の配列には、空でない各リストの先頭ノードが置かれ、後続の衝突ノードが右向きの矢印で順につながっています。</p><p>図には空でない 5 個のバケット 00、37、50、76、83 が描かれています。ほかのインデックスとバケットは省略記号で示され、配列全体が 5 マスという意味ではありません。ペアは全部で 13 組あります。次の表に、バケットごとに先頭から末尾までの順序を示します。</p><table><caption>図中の各バケットと連結リスト内の順序</caption><thead><tr><th scope="col">バケットのインデックス</th><th scope="col">先頭から末尾までのキーと値のペア</th></tr></thead><tbody><tr><th scope="row">00</th><td>(200,A) → (500,F) → (300,J)</td></tr><tr><th scope="row">37</th><td>(937,B) → (637,G) → (437,K) → (237,M)</td></tr><tr><th scope="row">50</th><td>(750,C) → (850,H)</td></tr><tr><th scope="row">76</th><td>(276,D)</td></tr><tr><th scope="row">83</th><td>(583,E) → (683,I) → (283,L)</td></tr></tbody></table><p>検索では、まず key % 100 でバケットを特定し、そのリストをたどって key 全体を順に比較します。一致するか末尾に達したところで終了です。例えば 437 を探すと、437 % 100 = 37 なのでバケット 37 に進みます。937、637 の順に調べ、3 番目のノードで 437 を見つけて値 K を取り出します。図の矢印が示すのは現在のリストの順序で、各ノードの挿入順序は指定されていません。</p><p>チェイン法はバケット配列と連結リストを組み合わせます。下 2 桁が同じ key がいくつ衝突しても、互いを上書きせず、同じバケットのリストにすべて格納できます。</p></div>
 <p>チェイン法を使うと、ハッシュ表の操作は次のように変わります。</p>
 <ul>
@@ -3475,11 +3475,11 @@
 <li><strong>要素の検索</strong>：衝突したら、挿入時と同じ幅で順に先を調べます。目的の要素を見つけたら <code>value</code> を返します。空のバケットに出会った場合は、その要素は表にないので <code>None</code> を返します。</li>
 </ul>
 <p>図 6-6 は、オープンアドレス法（線形探索法）を使った表にペアがどう分布するかを示しています。このハッシュ関数では、下 2 桁が同じ <code>key</code> はすべて同じバケットに対応します。線形探索の結果、それらのペアはそのバケットと、それに続く下のバケットに順に格納されます。</p>
-<p><ha-svg-figure aria-label="ステップ幅 1 の線形探索法：バケット 00 と 76 から始まる線形探索による 2 つのクラスタ" class="animation-figure" data-book-key="ja/chapter_hashing/hash_collision.assets/hash_table_linear_probing.png" data-dark-src="/assets/figure-svg/figures/d490ffe5686b8097367b17cc.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/bb57a564d286096ecb515e16.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_hashing/hash_collision.assets/hash_table_linear_probing.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">オープンアドレス法（線形探索法）によるハッシュ表でのペアの分布</object><object aria-hidden="true" data="/ja/chapter_hashing/hash_collision.assets/hash_table_linear_probing.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">オープンアドレス法（線形探索法）によるハッシュ表でのペアの分布</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="ステップ幅 1 の線形探索法：バケット 00 と 76 から始まる線形探索による 2 つのクラスタ" class="animation-figure" data-book-key="ja/chapter_hashing/hash_collision.assets/hash_table_linear_probing.png" data-dark-src="/assets/figure-svg/figures/ba5a7dfe21eea8bfbf725959.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/3db7d8000a9c2565a5f3c935.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_hashing/hash_collision.assets/hash_table_linear_probing.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">オープンアドレス法（線形探索法）によるハッシュ表でのペアの分布</object><object aria-hidden="true" data="/ja/chapter_hashing/hash_collision.assets/hash_table_linear_probing.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">オープンアドレス法（線形探索法）によるハッシュ表でのペアの分布</object></ha-svg-figure></p>
 <p align="center"> 図 6-6   オープンアドレス法（線形探索法）によるハッシュ表でのペアの分布 </p><div class="ha-sr-only figure-description"><h4>図解 6-6：ステップ幅 1 の線形探索法</h4><p>連結リストを追加せず、すべてのペアをバケット配列に直接格納します。衝突した場合は、開始バケットから下に 1 マスずつ調べ、最初に見つかった空のバケットにペアを格納します。</p><p>左の説明枠には「オープンアドレス法：ステップ幅 1 の線形探索法」、その下には「ハッシュ関数は key % 100。下 2 桁が同じ key は衝突する」とあります。</p><p>右側には 1 次元のバケット配列が 1 つだけあり、各マスには最大 1 組のペアが入ります。「インデックス」と「配列」の列の間には左波括弧が 2 つあります。上の括弧は連続する 3 個のバケットを太字の 00 に、下の括弧は連続する 5 個を太字の 76 に対応づけています。この 2 群の要素の開始バケットがそれぞれ 00、76 であることを示しています。</p><p>上の 3 マスのインデックス 00、01、02 と、下の 76、77、78 は図に明記されています。676 と 776 は 78 の直後に並ぶ 2 マスにあり、インデックスの数字は省略されています。連番から 79、80 と推定できるため、次の表では推定値と明記しています。キー 076 は、図に合わせて先頭に 0 を補った 3 桁表記です。</p><p>表の開始バケットは key % 100 で計算し、波括弧が指す 00 または 76 に対応します。実際の格納先と一致するとは限りません。空の表に各群の要素を表の順序で挿入すれば図と同じ配置になりますが、挿入順序を一意に特定することはできません。</p><table><caption>図中の開始バケットと実際の格納位置</caption><thead><tr><th scope="col">実際のバケットのインデックス</th><th scope="col">キー</th><th scope="col">値</th><th scope="col">開始バケット（key % 100）</th></tr></thead><tbody><tr><th scope="row">00</th><td>200</td><td>A</td><td>00</td></tr><tr><th scope="row">01</th><td>500</td><td>D</td><td>00</td></tr><tr><th scope="row">02</th><td>300</td><td>Y</td><td>00</td></tr><tr><th scope="row">76</th><td>076</td><td>H</td><td>76</td></tr><tr><th scope="row">77</th><td>876</td><td>I</td><td>76</td></tr><tr><th scope="row">78</th><td>276</td><td>E</td><td>76</td></tr><tr><th scope="row">79（隣接するマスからの推定値。図には記載なし）</th><td>676</td><td>T</td><td>76</td></tr><tr><th scope="row">80（隣接するマスからの推定値。図には記載なし）</th><td>776</td><td>X</td><td>76</td></tr></tbody></table><p>2 つの波括弧は、衝突した要素が開始位置から先に固まった様子を示します。キー 276 を探してみましょう。276 % 100 = 76 なので、まずバケット 76 にあるキー 076 を調べます。一致せず、次のバケット 77 の 876 も一致しません。バケット 78 で初めてキー 276 が見つかり、値 E を返します。</p><p>オープンアドレス法で線形探索を使うと、要素の実際のインデックスが、ハッシュ関数で求めた開始バケットより後になることがあります。検索も key % 100 が指すバケットから始め、1 マスずつ先に進んで key を比較する必要があります。</p></div>
 <p>ただし、<strong>線形探索法では「クラスタリング」が起きやすい</strong>という問題があります。配列内で使用中の位置が長く連続するほど、その区間で衝突が起きやすくなります。すると使用中の区間がさらに伸びるという悪循環が生じ、最終的には追加、削除、検索、更新の効率が下がります。</p>
 <p>ここで注意したいのは、<strong>オープンアドレス法の表では要素をそのまま削除できない</strong>ことです。削除によって配列内に空のバケット <code>None</code> ができると、検索時の線形探索はそこで終了します。図 6-7 のように、その先にある要素に到達できなくなり、存在しないと誤って判断するおそれがあります。</p>
-<p><ha-svg-figure aria-label="オープンアドレス法における削除の問題" class="animation-figure" data-book-key="ja/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.png" data-dark-src="/assets/figure-svg/figures/e428f41c032a263d2e8d421c.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/814628acd577617297f8a983.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">オープンアドレス法で要素を削除すると起きる検索の問題</object><object aria-hidden="true" data="/ja/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">オープンアドレス法で要素を削除すると起きる検索の問題</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="オープンアドレス法における削除の問題" class="animation-figure" data-book-key="ja/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.png" data-dark-src="/assets/figure-svg/figures/9c92439e88cb4d52b91ae761.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/61959abd6df0796e20c41f28.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">オープンアドレス法で要素を削除すると起きる検索の問題</object><object aria-hidden="true" data="/ja/chapter_hashing/hash_collision.assets/hash_table_open_addressing_deletion.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">オープンアドレス法で要素を削除すると起きる検索の問題</object></ha-svg-figure></p>
 <p align="center"> 図 6-7   オープンアドレス法で要素を削除すると起きる検索の問題 </p><div class="ha-sr-only figure-description"><h4>図解 6-7：オープンアドレス法における削除の問題</h4><p>オープンアドレス法のハッシュ表で、削除したバケットをそのまま None にすると、線形探索の経路が途切れます。その先にある衝突要素は存在しないと誤って判断されます。</p><p>引き続き、ステップ幅 1 の線形探索法を使います。開始バケットは key % 100 で求め、実際に空のバケット None に出会ったら探索を終了します。インデックス 77 にあった (876, I) はそのまま削除され、None に置き換わっています。</p><p>バケット 78 とそれに続く 2 マスには、今も要素が入っています。図で灰色になっているのは、手前の空のバケットで探索が途切れるためです。676、776 のインデックスは明記されていませんが、78 の直後に並ぶマスなので 79、80 と推定できます。</p><table><caption>削除後の各位置の内容</caption><thead><tr><th scope="col">バケットまたは位置</th><th scope="col">削除後の内容</th></tr></thead><tbody><tr><th scope="row">00</th><td>(200,A)</td></tr><tr><th scope="row">01</th><td>(500,D)</td></tr><tr><th scope="row">02</th><td>(300,Y)</td></tr><tr><th scope="row">76</th><td>(076,H)</td></tr><tr><th scope="row">77</th><td>None（元は (876,I)）</td></tr><tr><th scope="row">78</th><td>(276,E) は今もバケット内にある</td></tr><tr><th scope="row">79（隣接するマスからの推定値。図には記載なし）</th><td>(676,T) は今もその先にある</td></tr><tr><th scope="row">80（隣接するマスからの推定値。図には記載なし）</th><td>(776,X) は今もその先にある</td></tr></tbody></table><p>276 を探すと、バケット 76 のキー 076 は一致しません。次のバケット 77 で None に出会って探索を打ち切るため、バケット 78 の (276, E) に到達できません。676、776 の探索もバケット 76 から始まり、同じく 77 で途切れます。</p><p>本当に空のマス None に出会ったら探索を終える規則では、削除時にマスをそのまま空にすることはできません。本文では遅延削除のマーカー TOMBSTONE を使い、削除済みのバケットを越えて探索を続けます。この図が示すのは、そのマーカーを導入する前の、経路が途切れた状態です。</p></div>
 <p>この問題には<u>遅延削除（lazy deletion）</u>を使えます。要素を表から直接取り除かず、<strong>定数 <code>TOMBSTONE</code> を置いてバケットに印を付けます</strong>。<code>None</code> と <code>TOMBSTONE</code> はどちらも空のバケットを表し、新しいペアを格納できます。ただし、線形探索中に <code>TOMBSTONE</code> に出会った場合は、その先にもペアがあるかもしれないので探索を続けます。</p>
 <p>一方で、<strong>遅延削除はハッシュ表の性能低下を早めることがあります</strong>。削除のたびにマーカーが 1 つ生じます。<code>TOMBSTONE</code> が増えると、線形探索で目的の要素にたどり着くまでに複数の <code>TOMBSTONE</code> を通り過ぎることがあり、探索時間も長くなります。</p>

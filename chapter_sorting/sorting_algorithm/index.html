@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/29f82dda297feb33a6ba4c6c.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_sorting/sorting_algorithm/" hreflang="zh">
+<a class="md-select__link" href="/chapter_sorting/sorting_algorithm/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_sorting/sorting_algorithm/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_sorting/sorting_algorithm/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_sorting/sorting_algorithm/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_sorting/sorting_algorithm/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_sorting/sorting_algorithm/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_sorting/sorting_algorithm/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_sorting/sorting_algorithm/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_sorting/sorting_algorithm/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_sorting/sorting_algorithm/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_sorting/sorting_algorithm/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1943,7 +1943,7 @@
 <h1 id="111">11.1   排序算法<a class="headerlink" href="#111" title="Permanent link">¶</a></h1>
 <p><u>排序算法（sorting algorithm）</u>用于对一组数据按照特定顺序进行排列。排序算法有着广泛的应用，因为有序数据通常能够被更高效地查找、分析和处理。</p>
 <p>如图 11-1 所示，排序算法中的数据类型可以是整数、浮点数、字符或字符串等。排序的判断规则可根据需求设定，如数字大小、字符 ASCII 码顺序或自定义规则。</p>
-<p><ha-svg-figure aria-label="不同数据的排序规则" class="animation-figure" data-book-key="chapter_sorting/sorting_algorithm.assets/sorting_examples.png" data-dark-src="/assets/figure-svg/figures/6948bce2b42fd245cbdcbdb8.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/b2bd5af255c6b64897b2a9fb.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_sorting/sorting_algorithm.assets/sorting_examples.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">数据类型和判断规则示例</object><object aria-hidden="true" data="/chapter_sorting/sorting_algorithm.assets/sorting_examples.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">数据类型和判断规则示例</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="不同数据的排序规则" class="animation-figure" data-book-key="chapter_sorting/sorting_algorithm.assets/sorting_examples.png" data-dark-src="/assets/figure-svg/figures/5ec00ea970d9af33c29c996d.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/b2a56e5b43ce6c195e9a8d74.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/chapter_sorting/sorting_algorithm.assets/sorting_examples.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">数据类型和判断规则示例</object><object aria-hidden="true" data="/chapter_sorting/sorting_algorithm.assets/sorting_examples.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">数据类型和判断规则示例</object></ha-svg-figure></p>
 <p align="center"> 图 11-1   数据类型和判断规则示例 </p><div class="ha-sr-only figure-description"><h2>图解 11-1：不同数据的排序规则</h2><p>分三行展示整数按数值升序、英文姓名按字典序、等级字符串按自定义优先级 D 至 A+ 排序的前后对比。</p><p>图分三行，每行左侧为无序输入，经标注排序规则的向右箭头，右侧给出排序结果。它展示输入与输出的对照，不展开算法内部操作。</p><p>姓名按字典序逐字符比较；本例五个姓名的首字母互不相同，比较首字母即可定序。等级按从低到高的自定义规则 D &lt; C &lt; B- &lt; B &lt; B+ &lt; A &lt; A+ 排列，并非普通 ASCII 字典序；B-、B、B+ 是三个不同等级。下表按图中从上到下的行序列出完整数据。</p><table><caption>三行示例的规则与排序前后数据</caption><thead><tr><th scope="col">图中行与数据类型</th><th scope="col">箭头标注的规则</th><th scope="col">无序输入</th><th scope="col">排序结果</th></tr></thead><tbody><tr><th scope="row">第一行：8 个整数</th><td>按照数字大小排序整数</td><td>[7, 3, 2, 6, 0, 1, 5, 4]</td><td>[0, 1, 2, 3, 4, 5, 6, 7]</td></tr><tr><th scope="row">第二行：5 个英文姓名</th><td>按照字典序排序字符串</td><td>[Kobe, Durant, Curry, Lebron, Harden]</td><td>[Curry, Durant, Harden, Kobe, Lebron]</td></tr><tr><th scope="row">第三行：7 个等级</th><td>按照自定义规则排序字符串</td><td>[B-, A+, B, B+, A, D, C]</td><td>[D, C, B-, B, B+, A, A+]</td></tr></tbody></table><p>排序只改变元素的先后次序，输出由选定的比较规则决定。</p></div>
 <h2 id="1111">11.1.1   评价维度<a class="headerlink" href="#1111" title="Permanent link">¶</a></h2>
 <p><strong>运行效率</strong>：我们期望排序算法的时间复杂度尽量低，且总体操作数量较少（时间复杂度中的常数项变小）。对于大数据量的情况，运行效率显得尤为重要。</p>

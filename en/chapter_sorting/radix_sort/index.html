@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/315f628a02ec0a48d85abba3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_sorting/radix_sort/" hreflang="zh">
+<a class="md-select__link" href="/chapter_sorting/radix_sort/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_sorting/radix_sort/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_sorting/radix_sort/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_sorting/radix_sort/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_sorting/radix_sort/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_sorting/radix_sort/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_sorting/radix_sort/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_sorting/radix_sort/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_sorting/radix_sort/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_sorting/radix_sort/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_sorting/radix_sort/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1922,7 +1922,7 @@
 <li>Apply counting sort to digit <span class="arithmatex">\(k\)</span> of the student IDs. The IDs are now in ascending order by digit <span class="arithmatex">\(k\)</span>.</li>
 <li>Increase <span class="arithmatex">\(k\)</span> by <span class="arithmatex">\(1\)</span> and return to step <code>2.</code>. Stop after sorting by every digit.</li>
 </ol>
-<p><ha-svg-figure aria-label="Stable radix sort from the ones place to the most significant digit" class="animation-figure" data-book-key="en/chapter_sorting/radix_sort.assets/radix_sort_overview.png" data-dark-src="/assets/figure-svg/figures/a11f3dba0c4765689d218fdb.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/1b54017f072fa59a99a43971.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_sorting/radix_sort.assets/radix_sort_overview.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Radix sort procedure</object><object aria-hidden="true" data="/en/chapter_sorting/radix_sort.assets/radix_sort_overview.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Radix sort procedure</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Stable radix sort from the ones place to the most significant digit" class="animation-figure" data-book-key="en/chapter_sorting/radix_sort.assets/radix_sort_overview.png" data-dark-src="/assets/figure-svg/figures/40eba2220552ff5a13c2701a.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/722d347b2e9e32a1c044c66b.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_sorting/radix_sort.assets/radix_sort_overview.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Radix sort procedure</object><object aria-hidden="true" data="/en/chapter_sorting/radix_sort.assets/radix_sort_overview.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Radix sort procedure</object></ha-svg-figure></p>
 <p align="center"> Figure 11-18   Radix sort procedure </p><div class="ha-sr-only figure-description"><h3>Description of Figure 11-18: Stable radix sort from the ones place to the most significant digit</h3><p>Ten eight-digit integers are stably sorted one digit at a time, from digit 1 (ones) through digit 8 (ten millions), ending in ascending order by full numeric value.</p><p>The input array nums contains ten eight-digit decimal integers, such as student IDs (the table gives their full values). Digit positions k start at 1. Digit 1, on the far right, is the least significant (ones), digit 2 is the tens digit, and so on up to digit 8, the most significant, on the far left (ten millions).</p><p>The four data columns show the input, the order after sorting by ones, the order after sorting by tens, and the final result. Read each column independently from top to bottom for array indices 0 through 9. A row shows the same current position in each state, not the path of one integer across passes. The five passes for digits 3 through 7 all run, although their intermediate states are omitted.</p><p>Each pass uses stable counting sort on the current digit. Two numbers with the same digit keep their relative order from the previous pass. For example, 35663510 and 88906420 both end in 0 and keep their original order after pass 1. The tens digits of 81883077 and 30524779 are both 7, so pass 2 retains their order from pass 1: 81883077, ending in 7, precedes 30524779, ending in 9.</p><p>More significant digits have higher priority when comparing numbers, so each later pass takes precedence over earlier ones. Where the higher digits are equal, stability preserves the order established by lower digits. Each pass moves entire eight-digit integers, never just the individual digits in one place.</p><table><caption>Array at each stage: read each column separately</caption><thead><tr><th scope="col">Current position (index)</th><th scope="col">Input order</th><th scope="col">After sorting by ones</th><th scope="col">After sorting by tens</th><th scope="col">Final result</th></tr></thead><tbody><tr><th scope="row">0</th><td>10546151</td><td>35663510</td><td>35663510</td><td>10546151</td></tr><tr><th scope="row">1</th><td>35663510</td><td>88906420</td><td>88906420</td><td>30524779</td></tr><tr><th scope="row">2</th><td>42865989</td><td>10546151</td><td>82060337</td><td>34862445</td></tr><tr><th scope="row">3</th><td>34862445</td><td>72429244</td><td>72429244</td><td>35663510</td></tr><tr><th scope="row">4</th><td>81883077</td><td>34862445</td><td>34862445</td><td>42865989</td></tr><tr><th scope="row">5</th><td>88906420</td><td>63832996</td><td>10546151</td><td>63832996</td></tr><tr><th scope="row">6</th><td>72429244</td><td>81883077</td><td>81883077</td><td>72429244</td></tr><tr><th scope="row">7</th><td>30524779</td><td>82060337</td><td>30524779</td><td>81883077</td></tr><tr><th scope="row">8</th><td>82060337</td><td>42865989</td><td>42865989</td><td>82060337</td></tr><tr><th scope="row">9</th><td>63832996</td><td>30524779</td><td>63832996</td><td>88906420</td></tr></tbody></table><p>Starting with the least significant digit and preserving stability on every pass together ensure that the full values end up in order.</p></div>
 <p>Let's look at the implementation. For a base-<span class="arithmatex">\(d\)</span> number <span class="arithmatex">\(x\)</span>, we can obtain digit <span class="arithmatex">\(k\)</span>, denoted by <span class="arithmatex">\(x_k\)</span>, with the following formula:</p>
 <div class="arithmatex">\[

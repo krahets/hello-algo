@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/45b6178e694c3ecfacfafda3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_sorting/radix_sort/" hreflang="zh">
+<a class="md-select__link" href="/chapter_sorting/radix_sort/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_sorting/radix_sort/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_sorting/radix_sort/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_sorting/radix_sort/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_sorting/radix_sort/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_sorting/radix_sort/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_sorting/radix_sort/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_sorting/radix_sort/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_sorting/radix_sort/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_sorting/radix_sort/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_sorting/radix_sort/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1922,7 +1922,7 @@
 <li>Сортируем номера учащихся подсчётом по разряду <span class="arithmatex">\(k\)</span>. После этого данные упорядочены по возрастанию цифры в разряде <span class="arithmatex">\(k\)</span>.</li>
 <li>Увеличиваем <span class="arithmatex">\(k\)</span> на <span class="arithmatex">\(1\)</span> и возвращаемся к шагу <code>2.</code>. Продолжаем, пока не обработаем все разряды.</li>
 </ol>
-<p><ha-svg-figure aria-label="Устойчивая поразрядная сортировка от единиц до старшего разряда" class="animation-figure" data-book-key="ru/chapter_sorting/radix_sort.assets/radix_sort_overview.png" data-dark-src="/assets/figure-svg/figures/a65856c6eef2c1ce44672a5c.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/4b7b29c3b16f0858788b8b23.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_sorting/radix_sort.assets/radix_sort_overview.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Ход поразрядной сортировки</object><object aria-hidden="true" data="/ru/chapter_sorting/radix_sort.assets/radix_sort_overview.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Ход поразрядной сортировки</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Устойчивая поразрядная сортировка от единиц до старшего разряда" class="animation-figure" data-book-key="ru/chapter_sorting/radix_sort.assets/radix_sort_overview.png" data-dark-src="/assets/figure-svg/figures/9c7d75402dff1365294b1338.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/abf03abb38f7620c363984a1.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_sorting/radix_sort.assets/radix_sort_overview.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Ход поразрядной сортировки</object><object aria-hidden="true" data="/ru/chapter_sorting/radix_sort.assets/radix_sort_overview.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Ход поразрядной сортировки</object></ha-svg-figure></p>
 <p align="center"> Рисунок 11-18   Ход поразрядной сортировки </p><div class="ha-sr-only figure-description"><h3>Иллюстрация 11-18: Устойчивая поразрядная сортировка от единиц до старшего разряда</h3><p>Десять восьмизначных целых чисел устойчиво сортируются по каждому разряду от первого (единицы) до восьмого (десятки миллионов). В результате полные значения стоят по возрастанию.</p><p>В nums десять восьмизначных десятичных целых чисел, например номера учащихся. Полные значения приведены в таблице. Номер разряда k начинается с 1: первый разряд — крайний правый, единицы, второй — десятки и так далее. Восьмой — крайний левый, десятки миллионов.</p><p>Четыре столбца данных в полной таблице показывают исходный массив, результат сортировки по единицам, по десяткам и окончательный результат. Читаем каждый столбец сверху вниз по индексам от 0 до 9. Одна строка соответствует одной текущей позиции, а не траектории одного числа между проходами. Пять проходов по разрядам с 3-го по 7-й выполняются, опущены только промежуточные кадры.</p><p>На каждом проходе выполняется устойчивая сортировка подсчётом по текущему разряду. Если цифры в нём равны, числа строго сохраняют взаимный порядок с предыдущего прохода. Например, в разряде единиц у 35663510 и 88906420 стоит 0, поэтому после первого прохода их исходный порядок сохраняется. У 81883077 и 30524779 в разряде десятков стоит 7. После второго прохода сохраняется порядок, полученный на первом: 81883077 с единицами 7 предшествует 30524779 с единицами 9.</p><p>Старшие разряды сильнее влияют на величину числа, поэтому следующий проход имеет приоритет над предыдущим. При равенстве старших цифр устойчивость сохраняет порядок, уже установленный по младшим. На каждом проходе перемещается всё восьмизначное число целиком, а не отдельная цифра.</p><table><caption>Массив по этапам: каждый столбец читается отдельно</caption><thead><tr><th scope="col">Текущая позиция (индекс)</th><th scope="col">Исходный порядок</th><th scope="col">После сортировки по единицам</th><th scope="col">После сортировки по десяткам</th><th scope="col">Окончательный результат</th></tr></thead><tbody><tr><th scope="row">0</th><td>10546151</td><td>35663510</td><td>35663510</td><td>10546151</td></tr><tr><th scope="row">1</th><td>35663510</td><td>88906420</td><td>88906420</td><td>30524779</td></tr><tr><th scope="row">2</th><td>42865989</td><td>10546151</td><td>82060337</td><td>34862445</td></tr><tr><th scope="row">3</th><td>34862445</td><td>72429244</td><td>72429244</td><td>35663510</td></tr><tr><th scope="row">4</th><td>81883077</td><td>34862445</td><td>34862445</td><td>42865989</td></tr><tr><th scope="row">5</th><td>88906420</td><td>63832996</td><td>10546151</td><td>63832996</td></tr><tr><th scope="row">6</th><td>72429244</td><td>81883077</td><td>81883077</td><td>72429244</td></tr><tr><th scope="row">7</th><td>30524779</td><td>82060337</td><td>30524779</td><td>81883077</td></tr><tr><th scope="row">8</th><td>82060337</td><td>42865989</td><td>42865989</td><td>82060337</td></tr><tr><th scope="row">9</th><td>63832996</td><td>30524779</td><td>63832996</td><td>88906420</td></tr></tbody></table><p>Обработка от младших разрядов к старшим и устойчивость каждого прохода вместе обеспечивают правильный порядок полных чисел.</p></div>
 <p>Разберём реализацию. Пусть число <span class="arithmatex">\(x\)</span> записано в системе счисления с основанием <span class="arithmatex">\(d\)</span>. Его цифру <span class="arithmatex">\(x_k\)</span> в разряде <span class="arithmatex">\(k\)</span> можно получить по формуле:</p>
 <div class="arithmatex">\[

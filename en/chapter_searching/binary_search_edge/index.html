@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/043ac48da2e8a4824106c669.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/315f628a02ec0a48d85abba3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_searching/binary_search_edge/" hreflang="zh">
+<a class="md-select__link" href="/chapter_searching/binary_search_edge/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_searching/binary_search_edge/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_searching/binary_search_edge/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_searching/binary_search_edge/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_searching/binary_search_edge/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_searching/binary_search_edge/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_searching/binary_search_edge/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_searching/binary_search_edge/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_searching/binary_search_edge/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_searching/binary_search_edge/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_searching/binary_search_edge/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -2150,7 +2150,7 @@
 <h3 id="1-reusing-the-left-boundary-search">1.   Reusing the left-boundary search<a class="headerlink" href="#1-reusing-the-left-boundary-search" title="Permanent link">¶</a></h3>
 <p>We can use the function that finds the leftmost occurrence to find the rightmost one: <strong>to locate the rightmost <code>target</code>, search for the leftmost <code>target + 1</code></strong>.</p>
 <p>As Figure 10-7 shows, when the search ends, <span class="arithmatex">\(i\)</span> points to the leftmost <code>target + 1</code> (if present), and <span class="arithmatex">\(j\)</span> points to the rightmost <code>target</code>. <strong>Return <span class="arithmatex">\(j\)</span> to get the right boundary</strong>.</p>
-<p><ha-svg-figure aria-label="Finding the right boundary using an insertion point" class="animation-figure" data-book-key="en/chapter_searching/binary_search_edge.assets/binary_search_right_edge_by_left_edge.png" data-dark-src="/assets/figure-svg/figures/08afc63109c2043cf229dd85.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/7f6bc466b42f99d04c3f0e28.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_searching/binary_search_edge.assets/binary_search_right_edge_by_left_edge.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Turning a right-boundary search into a left-boundary search</object><object aria-hidden="true" data="/en/chapter_searching/binary_search_edge.assets/binary_search_right_edge_by_left_edge.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Turning a right-boundary search into a left-boundary search</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Finding the right boundary using an insertion point" class="animation-figure" data-book-key="en/chapter_searching/binary_search_edge.assets/binary_search_right_edge_by_left_edge.png" data-dark-src="/assets/figure-svg/figures/359be5bacb3a12cbdc69a9bf.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/577602d0974fd4df95f583e6.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_searching/binary_search_edge.assets/binary_search_right_edge_by_left_edge.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Turning a right-boundary search into a left-boundary search</object><object aria-hidden="true" data="/en/chapter_searching/binary_search_edge.assets/binary_search_right_edge_by_left_edge.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Turning a right-boundary search into a left-boundary search</object></ha-svg-figure></p>
 <p align="center"> Figure 10-7   Turning a right-boundary search into a left-boundary search </p><div class="ha-sr-only figure-description"><h4>Description of Figure 10-7: Finding the right boundary using an insertion point</h4><p>In a sorted integer array, subtract 1 from the insertion index for target + 1 to get a candidate right boundary. Before returning it, check that the index is valid and the element there equals target.</p><p>The sorted integer array is nums = [1, 3, 6, 6, 6, 6, 6, 10, 12, 15], and target = 6. Five consecutive 6s occupy indices 2 through 6. The diagram shows the final positions of both pointers for each of the two boundary searches.</p><p>The left panel searches directly for the leftmost target. When the binary search for the insertion point ends, i is at index 2 (the first 6, highlighted in teal), and j is at index 1 (value 3). The left boundary for 6 is therefore i = 2.</p><p>The right panel uses a double-headed arrow labeled “Equivalent” to connect finding the rightmost target with finding the leftmost target + 1. A binary search for the insertion point of target + 1 = 7 ends with i at the first element greater than or equal to 7 (the value 10 at index 7). The pointer j = i − 1 lands at index 6, the last 6, highlighted in teal. The array contains no 7. Here, finding the leftmost target + 1 means calling the binary insertion-point function to find the leftmost position for a 7, i = 7.</p><p>This equivalence relies on the elements being integers. Every element greater than 6 is at least 7, so the first position with a value of at least 7 is also the first with a value greater than 6. After computing j = i − 1, check that j is in bounds and nums[j] == target. If either check fails, target is absent and the code should return −1.</p></div>
 <p>The insertion-point function returns <span class="arithmatex">\(i\)</span>. Subtract <span class="arithmatex">\(1\)</span> from it to obtain <span class="arithmatex">\(j\)</span>:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:13"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"/><input id="__tabbed_2_2" name="__tabbed_2" type="radio"/><input id="__tabbed_2_3" name="__tabbed_2" type="radio"/><input id="__tabbed_2_4" name="__tabbed_2" type="radio"/><input id="__tabbed_2_5" name="__tabbed_2" type="radio"/><input id="__tabbed_2_6" name="__tabbed_2" type="radio"/><input id="__tabbed_2_7" name="__tabbed_2" type="radio"/><input id="__tabbed_2_8" name="__tabbed_2" type="radio"/><input id="__tabbed_2_9" name="__tabbed_2" type="radio"/><input id="__tabbed_2_10" name="__tabbed_2" type="radio"/><input id="__tabbed_2_11" name="__tabbed_2" type="radio"/><input id="__tabbed_2_12" name="__tabbed_2" type="radio"/><input id="__tabbed_2_13" name="__tabbed_2" type="radio"/><div class="tabbed-labels"><label for="__tabbed_2_1">Python</label><label for="__tabbed_2_2">C++</label><label for="__tabbed_2_3">Java</label><label for="__tabbed_2_4">C#</label><label for="__tabbed_2_5">Go</label><label for="__tabbed_2_6">Swift</label><label for="__tabbed_2_7">JS</label><label for="__tabbed_2_8">TS</label><label for="__tabbed_2_9">Dart</label><label for="__tabbed_2_10">Rust</label><label for="__tabbed_2_11">C</label><label for="__tabbed_2_12">Kotlin</label><label for="__tabbed_2_13">Ruby</label></div>
@@ -2362,7 +2362,7 @@
 <li>To find the leftmost <code>target</code>, search for <code>target - 0.5</code> and return the pointer <span class="arithmatex">\(i\)</span>.</li>
 <li>To find the rightmost <code>target</code>, search for <code>target + 0.5</code> and return the pointer <span class="arithmatex">\(j\)</span>.</li>
 </ul>
-<p><ha-svg-figure aria-label="Finding left and right boundaries using half-integers" class="animation-figure" data-book-key="en/chapter_searching/binary_search_edge.assets/binary_search_edge_by_element.png" data-dark-src="/assets/figure-svg/figures/cf7b00eaef460166200c5c76.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/03743cf2066916e6eed561ad.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_searching/binary_search_edge.assets/binary_search_edge_by_element.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Finding a boundary by searching for a value</object><object aria-hidden="true" data="/en/chapter_searching/binary_search_edge.assets/binary_search_edge_by_element.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Finding a boundary by searching for a value</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="Finding left and right boundaries using half-integers" class="animation-figure" data-book-key="en/chapter_searching/binary_search_edge.assets/binary_search_edge_by_element.png" data-dark-src="/assets/figure-svg/figures/12f5a5ce4aebaab90d1efc43.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/119cd28d454893e871ca72fa.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/en/chapter_searching/binary_search_edge.assets/binary_search_edge_by_element.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Finding a boundary by searching for a value</object><object aria-hidden="true" data="/en/chapter_searching/binary_search_edge.assets/binary_search_edge_by_element.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Finding a boundary by searching for a value</object></ha-svg-figure></p>
 <p align="center"> Figure 10-8   Finding a boundary by searching for a value </p><div class="ha-sr-only figure-description"><h4>Description of Figure 10-8: Finding left and right boundaries using half-integers</h4><p>In an integer array, search for two half-integers that cannot occur in the array to locate the boundaries of a repeated value.</p><p>The sorted integer array is nums = [1, 3, 6, 6, 6, 6, 6, 10, 12, 15]. The target value 6 (target = 6) occupies indices 2 through 6. Since all elements are integers, neither target - 0.5 = 5.5 nor target + 0.5 = 6.5 can occur in the array.</p><p>When a closed-interval binary search looks for an absent value, it never takes the equality branch. Once the interval is empty, i points to the first element greater than the search value, and j to the rightmost element less than it. If there is no greater element, i = n. If there is no smaller element, j = −1. In each case the corresponding pointer is outside the array.</p><p>The left panel shows how finding the leftmost target is equivalent to searching for target - 0.5 (5.5). The search ends with j = 1 at the value 3 and i = 2 at the first element greater than 5.5, the leftmost 6. Returning i = 2 gives the left boundary. The right panel shows how finding the rightmost target is equivalent to searching for target + 0.5 (6.5). The search ends with j = 6 at the rightmost element less than 6.5, the last 6, and i = 7 at the value 10. Returning j = 6 gives the right boundary.</p><p>This method depends on all elements being integers. If the array contains fractional values, adding or subtracting 0.5 could produce an existing element and invalidate the method. In a general implementation where target may be absent, verify that the index is in bounds and the element equals target before returning it.</p></div>
 <p>The code is omitted here. Keep two details in mind.</p>
 <ul>

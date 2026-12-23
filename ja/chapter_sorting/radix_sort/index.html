@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/e5aac88ee1d4deb0dce936ce.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/174d5a532b6d7fb339718ff3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -107,32 +107,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_sorting/radix_sort/" hreflang="zh">
+<a class="md-select__link" href="/chapter_sorting/radix_sort/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_sorting/radix_sort/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_sorting/radix_sort/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_sorting/radix_sort/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_sorting/radix_sort/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_sorting/radix_sort/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_sorting/radix_sort/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_sorting/radix_sort/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_sorting/radix_sort/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_sorting/radix_sort/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_sorting/radix_sort/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1916,7 +1916,7 @@
 <li>学籍番号の <span class="arithmatex">\(k\)</span> 桁目をカウントソートします。これで <span class="arithmatex">\(k\)</span> 桁目の数字が小さい順に並びます。</li>
 <li><span class="arithmatex">\(k\)</span> を <span class="arithmatex">\(1\)</span> 増やしてステップ <code>2.</code> に戻り、すべての桁のソートが終わるまで繰り返します。</li>
 </ol>
-<p><ha-svg-figure aria-label="一の位から最上位桁へ進む安定な基数ソート" class="animation-figure" data-book-key="ja/chapter_sorting/radix_sort.assets/radix_sort_overview.png" data-dark-src="/assets/figure-svg/figures/0adbc1743654ccea8666b6cf.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/136d598dfedb15363feb35e6.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_sorting/radix_sort.assets/radix_sort_overview.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">基数ソートの手順</object><object aria-hidden="true" data="/ja/chapter_sorting/radix_sort.assets/radix_sort_overview.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">基数ソートの手順</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="一の位から最上位桁へ進む安定な基数ソート" class="animation-figure" data-book-key="ja/chapter_sorting/radix_sort.assets/radix_sort_overview.png" data-dark-src="/assets/figure-svg/figures/4702ffe6a5865c1c752cf2c0.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/1d355b84f01216023e441ba0.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_sorting/radix_sort.assets/radix_sort_overview.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">基数ソートの手順</object><object aria-hidden="true" data="/ja/chapter_sorting/radix_sort.assets/radix_sort_overview.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">基数ソートの手順</object></ha-svg-figure></p>
 <p align="center"> 図 11-18   基数ソートの手順 </p><div class="ha-sr-only figure-description"><h3>図解 11-18：一の位から最上位桁へ進む安定な基数ソート</h3><p>10 個の 8 桁の整数を、下から 1 桁目（一の位）から 8 桁目（千万の位）まで各桁で安定にソートし、最後に整数全体の値で昇順に並べます。</p><p>入力配列 nums には 8 桁の十進整数が 10 個入っています（学籍番号など。各値は付表参照）。桁番号 k は 1 始まりで、1 桁目は最も右の一の位、2 桁目は十の位、同様に 8 桁目は最も左の千万の位です。</p><p>全体表のデータ列は、入力、一の位でソートした後、十の位でソートした後、最終結果の 4 列です。各列を上から下に読むとインデックス 0～9 に対応します。同じ行が示すのはその時点の同じ位置で、同じ整数の移動履歴ではありません。3～7 桁目の 5 回のソートも実行し、途中の図だけを省略しています。</p><p>各回では対象桁に安定なカウントソートを適用します。その桁が同じ数同士は、直前の回が終わった時点の相対順序を保ちます。たとえば一の位がともに 0 の 35663510 と 88906420 は、1 回目の後も元の順序です。十の位がともに 7 の 81883077 と 30524779 は、2 回目の後も前回の順序を保ち、一の位が 7 の 81883077 が、一の位が 9 の 30524779 より前に来ます。</p><p>値の大小には上位桁が下位桁より強く影響するので、後の回のソートで前の回の並びを更新します。上位桁が等しい場合にはソートの安定性により、下位桁で決めた順序が引き継がれます。各回で移動するのは 8 桁の整数全体で、各数の特定の桁だけを交換するわけではありません。</p><table><caption>各段階の配列（列ごとに独立して読む）</caption><thead><tr><th scope="col">現在位置（インデックス）</th><th scope="col">入力順</th><th scope="col">一の位でソートした後</th><th scope="col">十の位でソートした後</th><th scope="col">最終結果</th></tr></thead><tbody><tr><th scope="row">0</th><td>10546151</td><td>35663510</td><td>35663510</td><td>10546151</td></tr><tr><th scope="row">1</th><td>35663510</td><td>88906420</td><td>88906420</td><td>30524779</td></tr><tr><th scope="row">2</th><td>42865989</td><td>10546151</td><td>82060337</td><td>34862445</td></tr><tr><th scope="row">3</th><td>34862445</td><td>72429244</td><td>72429244</td><td>35663510</td></tr><tr><th scope="row">4</th><td>81883077</td><td>34862445</td><td>34862445</td><td>42865989</td></tr><tr><th scope="row">5</th><td>88906420</td><td>63832996</td><td>10546151</td><td>63832996</td></tr><tr><th scope="row">6</th><td>72429244</td><td>81883077</td><td>81883077</td><td>72429244</td></tr><tr><th scope="row">7</th><td>30524779</td><td>82060337</td><td>30524779</td><td>81883077</td></tr><tr><th scope="row">8</th><td>82060337</td><td>42865989</td><td>42865989</td><td>82060337</td></tr><tr><th scope="row">9</th><td>63832996</td><td>30524779</td><td>63832996</td><td>88906420</td></tr></tbody></table><p>下位桁から処理することと、各回のソートが安定であることによって、最後に数値全体が正しく並びます。</p></div>
 <p>実装を見てみましょう。<span class="arithmatex">\(d\)</span> 進数 <span class="arithmatex">\(x\)</span> の下から <span class="arithmatex">\(k\)</span> 桁目の数字 <span class="arithmatex">\(x_k\)</span> は、次の式で取り出せます。</p>
 <div class="arithmatex">\[

@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/e5aac88ee1d4deb0dce936ce.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/174d5a532b6d7fb339718ff3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -107,32 +107,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_sorting/sorting_algorithm/" hreflang="zh">
+<a class="md-select__link" href="/chapter_sorting/sorting_algorithm/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_sorting/sorting_algorithm/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_sorting/sorting_algorithm/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_sorting/sorting_algorithm/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_sorting/sorting_algorithm/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_sorting/sorting_algorithm/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_sorting/sorting_algorithm/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_sorting/sorting_algorithm/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_sorting/sorting_algorithm/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_sorting/sorting_algorithm/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_sorting/sorting_algorithm/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1909,7 +1909,7 @@
 <h1 id="111">11.1   ソートアルゴリズム<a class="headerlink" href="#111" title="この見出しへのリンク">¶</a></h1>
 <p><u>ソートアルゴリズム（sorting algorithm）</u>は、データの集まりを決められた順序に並べ替えるものです。整列したデータは通常、探索、分析、処理をより効率よく行えるため、ソートは広く利用されています。</p>
 <p>図 11-1 のように、ソートするデータには整数、浮動小数点数、文字、文字列などがあります。比較の規則は用途に応じて決められます。数値の大小、文字の ASCII コード順、独自に定めた順序などが例です。</p>
-<p><ha-svg-figure aria-label="データに応じたソート規則" class="animation-figure" data-book-key="ja/chapter_sorting/sorting_algorithm.assets/sorting_examples.png" data-dark-src="/assets/figure-svg/figures/d43f9891657dd45a4066e68f.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/fbab8102af2ff3e9d8d66834.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_sorting/sorting_algorithm.assets/sorting_examples.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">データ型と比較規則の例</object><object aria-hidden="true" data="/ja/chapter_sorting/sorting_algorithm.assets/sorting_examples.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">データ型と比較規則の例</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="データに応じたソート規則" class="animation-figure" data-book-key="ja/chapter_sorting/sorting_algorithm.assets/sorting_examples.png" data-dark-src="/assets/figure-svg/figures/8c216eaa9ef9faa1254cb0f8.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/d760ccb0dae3070b50cf5a4b.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_sorting/sorting_algorithm.assets/sorting_examples.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">データ型と比較規則の例</object><object aria-hidden="true" data="/ja/chapter_sorting/sorting_algorithm.assets/sorting_examples.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">データ型と比較規則の例</object></ha-svg-figure></p>
 <p align="center"> 図 11-1   データ型と比較規則の例 </p><div class="ha-sr-only figure-description"><h2>図解 11-1：データに応じたソート規則</h2><p>3 行にわたり、整数を値の昇順に、英語の名前を辞書順に、等級の文字列を D から A+ の独自の優先順位で並べたときの前後を比較します。</p><p>図は 3 行で、各行の左に未整列の入力、中央にソート規則を記した右向き矢印、右に結果を示します。入力と出力を対比する図で、アルゴリズムの内部操作は省いています。</p><p>名前は辞書順で 1 文字ずつ比較します。この例の 5 人の名前は頭文字が異なるので、最初の文字だけで順序が決まります。等級は通常の ASCII の辞書順とは異なり、独自の規則 D &lt; C &lt; B- &lt; B &lt; B+ &lt; A &lt; A+ に従って低い順に並べます。B-、B、B+ は別々の等級です。下表に図の上から順にすべてのデータを示します。</p><table><caption>3 つの例の規則とソート前後のデータ</caption><thead><tr><th scope="col">図の行とデータの種類</th><th scope="col">矢印に記した規則</th><th scope="col">未整列の入力</th><th scope="col">ソート結果</th></tr></thead><tbody><tr><th scope="row">1 行目：8 個の整数</th><td>整数を値の大小でソート</td><td>[7, 3, 2, 6, 0, 1, 5, 4]</td><td>[0, 1, 2, 3, 4, 5, 6, 7]</td></tr><tr><th scope="row">2 行目：5 人の英語の名前</th><td>文字列を辞書順でソート</td><td>[Kobe, Durant, Curry, Lebron, Harden]</td><td>[Curry, Durant, Harden, Kobe, Lebron]</td></tr><tr><th scope="row">3 行目：7 つの等級</th><td>文字列を独自の規則でソート</td><td>[B-, A+, B, B+, A, D, C]</td><td>[D, C, B-, B, B+, A, A+]</td></tr></tbody></table><p>ソートで変えるのは要素の順序だけです。出力の並びは選んだ比較規則で決まります。</p></div>
 <h2 id="1111">11.1.1   評価の観点<a class="headerlink" href="#1111" title="この見出しへのリンク">¶</a></h2>
 <p><strong>実行効率</strong>。ソートでは時間計算量が小さく、操作の総数も少ないこと（計算量の定数係数が小さいこと）が望まれます。特にデータ量が多いときには実行効率が重要です。</p>

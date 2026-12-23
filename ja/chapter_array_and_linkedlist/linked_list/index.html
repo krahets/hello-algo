@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/e5aac88ee1d4deb0dce936ce.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/174d5a532b6d7fb339718ff3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -107,32 +107,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_array_and_linkedlist/linked_list/" hreflang="zh">
+<a class="md-select__link" href="/chapter_array_and_linkedlist/linked_list/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_array_and_linkedlist/linked_list/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_array_and_linkedlist/linked_list/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_array_and_linkedlist/linked_list/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_array_and_linkedlist/linked_list/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_array_and_linkedlist/linked_list/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_array_and_linkedlist/linked_list/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_array_and_linkedlist/linked_list/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_array_and_linkedlist/linked_list/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_array_and_linkedlist/linked_list/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_array_and_linkedlist/linked_list/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -2044,7 +2044,7 @@
 <p>メモリ領域はすべてのプログラムが利用する資源です。複雑なシステム環境では空き領域がメモリのあちこちに散らばることがあります。配列を格納する領域は連続していなければならないため、非常に大きな配列では、必要な長さの連続領域を確保できないかもしれません。こんなときに連結リストの柔軟性が生きます。</p>
 <p><u>連結リスト（linked list）</u>は線形データ構造の一種で、各要素はノードというオブジェクトです。ノードどうしは「参照」でつながっています。参照には次のノードのメモリアドレスが記録されており、現在のノードから次のノードにアクセスできます。</p>
 <p>この仕組みにより、連結リストのノードはメモリのあちこちに分けて配置できます。アドレスが連続している必要はありません。</p>
-<p><ha-svg-figure aria-label="連結リストのノードとリンク" class="animation-figure" data-book-key="ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_definition.png" data-dark-src="/assets/figure-svg/figures/5264bb81950e8c168fc98782.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/bb7c6309dbcebf87c3de3f0f.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_definition.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">連結リストの定義と格納方法</object><object aria-hidden="true" data="/ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_definition.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">連結リストの定義と格納方法</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="連結リストのノードとリンク" class="animation-figure" data-book-key="ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_definition.png" data-dark-src="/assets/figure-svg/figures/84105dd2963441ccc4d75035.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/573c3b52ffe36ba66d682142.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_definition.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">連結リストの定義と格納方法</object><object aria-hidden="true" data="/ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_definition.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">連結リストの定義と格納方法</object></ha-svg-figure></p>
 <p align="center"> 図 4-5   連結リストの定義と格納方法 </p><div class="ha-sr-only figure-description"><h2>図解 4-5：連結リストのノードとリンク</h2><p>図は同じ連結リストを、論理的な並びとメモリの格子の 2 通りで表しています。格子では各ノードが隣り合う 2 マスを占め、それぞれ値と次のノードへの参照 next（ポインタ）を格納します。ほかの淡い色のマスは利用可能な領域です。マスの大きさは模式的なものです。</p><p>連結リストには 5 つのノードがあり、next をたどると 1 → 3 → 2 → 5 → 4 → None と進みます。先頭は 1、末尾は 4 で、None は次のノードがないことを表します。メモリの格子ではノード 2 と 5 が下に、末尾ノード 4 が上にあります。それでもノード 5 の next は 4 を指しています。論理的な順序を決めるのは参照であり、物理的な位置には左右されません。</p></div>
 <p>図 4-5 で連結リストを構成する単位は、<u>ノード（node）</u>と呼ばれるオブジェクトです。各ノードは自分の「値」と、次のノードを指す「参照」の 2 つを持ちます。</p>
 <ul>
@@ -2401,7 +2401,7 @@
 <h3 id="2">2.   ノードを挿入する<a class="headerlink" href="#2" title="この見出しへのリンク">¶</a></h3>
 <p>連結リストへのノードの挿入は簡単です。図 4-6 のように、隣り合うノード <code>n0</code> と <code>n1</code> の間に新しいノード <code>P</code> を挿入するには、<strong>ノードの参照（ポインタ）を 2 つ書き換えるだけで済みます</strong>。時間計算量は <span class="arithmatex">\(O(1)\)</span> です。</p>
 <p>これに対し、配列への要素の挿入は時間計算量が <span class="arithmatex">\(O(n)\)</span> で、データ量が大きいと効率が低くなります。</p>
-<p><ha-svg-figure aria-label="連結リストへのノードの挿入" class="animation-figure" data-book-key="ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_insert_node.png" data-dark-src="/assets/figure-svg/figures/099a08ad5ee2946c8c6c914b.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/7726083b82c5d9c003f71892.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_insert_node.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">連結リストにノードを挿入する例</object><object aria-hidden="true" data="/ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_insert_node.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">連結リストにノードを挿入する例</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="連結リストへのノードの挿入" class="animation-figure" data-book-key="ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_insert_node.png" data-dark-src="/assets/figure-svg/figures/1261cbda0ca2e92409b0a31e.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/263cd57b438eb57821b72c61.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_insert_node.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">連結リストにノードを挿入する例</object><object aria-hidden="true" data="/ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_insert_node.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">連結リストにノードを挿入する例</object></ha-svg-figure></p>
 <p align="center"> 図 4-6   連結リストにノードを挿入する例 </p><div class="ha-sr-only figure-description"><h4>図解 4-6：連結リストへのノードの挿入</h4><p>隣り合う n0 と n1 の間に新しいノード P を挿入するには、P.next、n0.next の順に参照を 2 回書き換えるだけです。</p><p>前のノード n0 の値は 1、次のノード n1 の値は 3 で、初めは n0.next が n1 を指しています。n1 の右の省略記号はその後に続くリストです。挿入するノード P の値は 0 で、まだリストにはつながっていません。next は次のノードへのポインタ（参照）です。</p><table><caption>挿入の各段階でのリンク</caption><thead><tr><th scope="col">段階</th><th scope="col">n0.next</th><th scope="col">P.next</th><th scope="col">n0 から順に通るノード</th></tr></thead><tbody><tr><th scope="row">初期状態</th><td>n1</td><td>参照先の図示なし</td><td>n0 → n1 → …</td></tr><tr><th scope="row">P を次のノードにつなぐ</th><td>n1</td><td>n1</td><td>n0 → n1 → …</td></tr><tr><th scope="row">挿入完了</th><td>P</td><td>n1</td><td>n0 → P → n1 → …</td></tr></tbody></table><p>先に新しいノードを元の次ノードにつなぎ、それから前のノードを新しいノードにつなぐと、後続のリストを見失わずに済みます。コードではまず n0.next を n1 に保存し、図の順に 2 回代入します。n0 からたどって P を通るようになるのは 2 回目の代入が済んでからです。</p><p>各ノードの値と n1 より後ろのリンクはそのままです。前のノード n0 がわかっていれば、参照を書き換える 2 回の操作は O(1) 時間で済み、後続のノードを移動する必要はありません。</p></div>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:13"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"/><input id="__tabbed_3_2" name="__tabbed_3" type="radio"/><input id="__tabbed_3_3" name="__tabbed_3" type="radio"/><input id="__tabbed_3_4" name="__tabbed_3" type="radio"/><input id="__tabbed_3_5" name="__tabbed_3" type="radio"/><input id="__tabbed_3_6" name="__tabbed_3" type="radio"/><input id="__tabbed_3_7" name="__tabbed_3" type="radio"/><input id="__tabbed_3_8" name="__tabbed_3" type="radio"/><input id="__tabbed_3_9" name="__tabbed_3" type="radio"/><input id="__tabbed_3_10" name="__tabbed_3" type="radio"/><input id="__tabbed_3_11" name="__tabbed_3" type="radio"/><input id="__tabbed_3_12" name="__tabbed_3" type="radio"/><input id="__tabbed_3_13" name="__tabbed_3" type="radio"/><div class="tabbed-labels"><label for="__tabbed_3_1">Python</label><label for="__tabbed_3_2">C++</label><label for="__tabbed_3_3">Java</label><label for="__tabbed_3_4">C#</label><label for="__tabbed_3_5">Go</label><label for="__tabbed_3_6">Swift</label><label for="__tabbed_3_7">JS</label><label for="__tabbed_3_8">TS</label><label for="__tabbed_3_9">Dart</label><label for="__tabbed_3_10">Rust</label><label for="__tabbed_3_11">C</label><label for="__tabbed_3_12">Kotlin</label><label for="__tabbed_3_13">Ruby</label></div>
 <div class="tabbed-content">
@@ -2520,7 +2520,7 @@
 <h3 id="3">3.   ノードを削除する<a class="headerlink" href="#3" title="この見出しへのリンク">¶</a></h3>
 <p>図 4-7 のように、連結リストからノードを削除するのも簡単です。<strong>ノードの参照（ポインタ）を 1 つ書き換えるだけで済みます</strong>。</p>
 <p>削除が済んでもノード <code>P</code> はまだ <code>n1</code> を指しています。しかし、このリストをたどっても <code>P</code> にはもう到達できません。つまり <code>P</code> はすでにリストから外れています。</p>
-<p><ha-svg-figure aria-label="連結リストからのノードの削除" class="animation-figure" data-book-key="ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_remove_node.png" data-dark-src="/assets/figure-svg/figures/dd2c2f551505452738ca66e4.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/f699881388bd30314ed4815d.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_remove_node.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">連結リストからのノードの削除</object><object aria-hidden="true" data="/ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_remove_node.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">連結リストからのノードの削除</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="連結リストからのノードの削除" class="animation-figure" data-book-key="ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_remove_node.png" data-dark-src="/assets/figure-svg/figures/079c11fcbe034ad25427c07a.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/0bba295ea886493a1c3fd643.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_remove_node.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">連結リストからのノードの削除</object><object aria-hidden="true" data="/ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_remove_node.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">連結リストからのノードの削除</object></ha-svg-figure></p>
 <p align="center"> 図 4-7   連結リストからのノードの削除 </p><div class="ha-sr-only figure-description"><h4>図解 4-7：連結リストからのノードの削除</h4><p>前のノードが持つ次ノードへの参照を書き換え、削除対象を飛び越します。</p><p>リストの一部分は n0（1）→ P（0）→ n1（3）→ … とつながっています。前のノード n0 がわかっている状態で、ノード P を削除します。n0 はリスト全体の先頭とは限りません。</p><p>図は上下 2 段です。削除後も比較のため P と P から n1 への矢印を破線で残しています。メモリの解放は図に示していません。</p><p>n0.next = n1 を実行すると、本体のリストは n0（1）→ n1（3）→ … となります。P.next はまだ n1 を指していますが、先頭から n0 を経て先に進んでも P には到達できません。これで論理的な削除が完了します。</p><p>前のノード n0 がわかっていれば、参照を 1 回つなぎ替えるだけなので O(1) 時間で済み、ほかのノードを動かす必要はありません。前のノードを探す時間はこの操作には含めません。</p></div>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:13"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"/><input id="__tabbed_4_2" name="__tabbed_4" type="radio"/><input id="__tabbed_4_3" name="__tabbed_4" type="radio"/><input id="__tabbed_4_4" name="__tabbed_4" type="radio"/><input id="__tabbed_4_5" name="__tabbed_4" type="radio"/><input id="__tabbed_4_6" name="__tabbed_4" type="radio"/><input id="__tabbed_4_7" name="__tabbed_4" type="radio"/><input id="__tabbed_4_8" name="__tabbed_4" type="radio"/><input id="__tabbed_4_9" name="__tabbed_4" type="radio"/><input id="__tabbed_4_10" name="__tabbed_4" type="radio"/><input id="__tabbed_4_11" name="__tabbed_4" type="radio"/><input id="__tabbed_4_12" name="__tabbed_4" type="radio"/><input id="__tabbed_4_13" name="__tabbed_4" type="radio"/><div class="tabbed-labels"><label for="__tabbed_4_1">Python</label><label for="__tabbed_4_2">C++</label><label for="__tabbed_4_3">Java</label><label for="__tabbed_4_4">C#</label><label for="__tabbed_4_5">Go</label><label for="__tabbed_4_6">Swift</label><label for="__tabbed_4_7">JS</label><label for="__tabbed_4_8">TS</label><label for="__tabbed_4_9">Dart</label><label for="__tabbed_4_10">Rust</label><label for="__tabbed_4_11">C</label><label for="__tabbed_4_12">Kotlin</label><label for="__tabbed_4_13">Ruby</label></div>
 <div class="tabbed-content">
@@ -3261,7 +3261,7 @@
 </div>
 </div>
 </div>
-<p><ha-svg-figure aria-label="代表的な 3 種類の連結リスト" class="animation-figure" data-book-key="ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_common_types.png" data-dark-src="/assets/figure-svg/figures/2fed4652d4ef5eac3e0af671.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/88247bf30f00e72b29e9d8bc.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_common_types.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">代表的な連結リストの種類</object><object aria-hidden="true" data="/ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_common_types.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">代表的な連結リストの種類</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="代表的な 3 種類の連結リスト" class="animation-figure" data-book-key="ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_common_types.png" data-dark-src="/assets/figure-svg/figures/675ab4ffa02ca136b1f5ee52.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/ef815dbbc1c920acaf9ef2b1.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_common_types.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">代表的な連結リストの種類</object><object aria-hidden="true" data="/ja/chapter_array_and_linkedlist/linked_list.assets/linkedlist_common_types.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">代表的な連結リストの種類</object></ha-svg-figure></p>
 <p align="center"> 図 4-8   代表的な連結リストの種類 </p><div class="ha-sr-only figure-description"><h3>図解 4-8：代表的な 3 種類の連結リスト</h3><p>同じ 5 つのノード 1、3、2、5、4 を使って、単方向連結リスト、循環連結リスト、双方向連結リストのつながり方を比べます。</p><p>どの行にも 1、3、2、5、4 の順に 5 つのノードが並び、上から順に 3 種類のつなぎ方を比較できます。</p><table><caption>3 種類の連結リストの参照と両端</caption><thead><tr><th scope="col">種類と図中の位置</th><th scope="col">隣り合うノード間のつながり</th><th scope="col">先頭と末尾</th></tr></thead><tbody><tr><th scope="row">単方向連結リスト（singly linked list）、上段</th><td>右向きの next：1 → 3 → 2 → 5 → 4</td><td>末尾ノード 4 の next は None を指す</td></tr><tr><th scope="row">循環連結リスト（circular linked list）、中段</th><td>右向きの next：1 → 3 → 2 → 5 → 4</td><td>末尾ノード 4 から下側の折れ線がノード 1 に戻り、輪を作る</td></tr><tr><th scope="row">双方向連結リスト（doubly linked list）、下段</th><td>ノードの順は 1、3、2、5、4。隣り合う各組で、右向きの next は次のノード、左向きの prev は前のノードを指す</td><td>ノード 1 の prev は左側の None を、ノード 4 の next は右側の None を指す</td></tr></tbody></table><p>単方向連結リストをたどれるのは次のノードに向かう方向だけです。循環連結リストでは任意のノードを先頭にできます。双方向連結リストでは next または prev を使って両方向にたどれますが、前のノードへの参照を別に保持する必要があります。</p></div>
 <h2 id="424">4.2.4   連結リストの代表的な用途<a class="headerlink" href="#424" title="この見出しへのリンク">¶</a></h2>
 <p>単方向連結リストは、スタック、キュー、ハッシュテーブル、グラフなどの実装によく使われます。</p>

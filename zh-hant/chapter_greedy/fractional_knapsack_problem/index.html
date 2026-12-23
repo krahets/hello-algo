@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/21676f8f5d6e42cfec41d8e2.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/21541e0bd497dbb49e2c8ee0.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_greedy/fractional_knapsack_problem/" hreflang="zh">
+<a class="md-select__link" href="/chapter_greedy/fractional_knapsack_problem/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_greedy/fractional_knapsack_problem/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_greedy/fractional_knapsack_problem/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_greedy/fractional_knapsack_problem/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_greedy/fractional_knapsack_problem/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_greedy/fractional_knapsack_problem/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_greedy/fractional_knapsack_problem/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_greedy/fractional_knapsack_problem/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_greedy/fractional_knapsack_problem/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_greedy/fractional_knapsack_problem/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_greedy/fractional_knapsack_problem/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -1935,7 +1935,7 @@
 <p class="admonition-title">Question</p>
 <p>給定 <span class="arithmatex">\(n\)</span> 件物品，第 <span class="arithmatex">\(i\)</span> 件物品的重量為 <span class="arithmatex">\(wgt[i-1]\)</span>、價值為 <span class="arithmatex">\(val[i-1]\)</span>，另有一個容量為 <span class="arithmatex">\(cap\)</span> 的背包。每件物品只能選一次，<strong>但可以只取物品的一部分，並依取用的重量比例計算價值</strong>。請問在背包容量的限制內，所裝物品的總價值最大是多少？圖 15-3 是一個例子。</p>
 </div>
-<p><ha-svg-figure aria-label="分數背包問題的範例資料" class="animation-figure" data-book-key="zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_example.png" data-dark-src="/assets/figure-svg/figures/3bd7ece0c0b7d6758f3a573d.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/8448cf9a35bc00e0ac7f5806.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_example.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">分數背包問題的範例資料</object><object aria-hidden="true" data="/zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_example.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">分數背包問題的範例資料</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="分數背包問題的範例資料" class="animation-figure" data-book-key="zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_example.png" data-dark-src="/assets/figure-svg/figures/b870598f00ce529b465ccb30.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/c716e1f3859022b4e80b1489.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_example.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">分數背包問題的範例資料</object><object aria-hidden="true" data="/zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_example.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">分數背包問題的範例資料</object></ha-svg-figure></p>
 <p align="center"> 圖 15-3   分數背包問題的範例資料 </p><div class="ha-sr-only figure-description"><h3>圖解 15-3：分數背包問題的範例資料</h3><p>容量為 50 的分數背包可以裝入整份香蕉和部分鳳梨。圖中顯示的就是這個最佳方案。</p><p>給定 5 件物品，背包容量 cap = 50，各物品的資料如下表。每件物品最多可以整件取用，也可以任意分割、只取一部分，所得價值依取用重量占原重量的比例計算。</p><p>圖左列出編號 i、重量 wgt[i-1] 和價值 val[i-1]，各列以水果圖示標示物品。第 2 列的香蕉以淺粉紅色標出，第 4 列的鳳梨以淺橘色標出。「放入重量」欄分別寫著 20 和 30，各有一支箭頭從該列指向右側容量為 50 的背包。圖下方列出最佳方案和最大價值的算式。</p><p>下表的前三欄取自原圖，水果名稱依圖示寫出。額外補上的「單位價值」欄是以價值除以重量算出的，原圖沒有這一欄。例如，蘋果的單位價值為 50 ÷ 10 = 5。</p><table><caption>分數背包範例：原圖的物品資料與另外算出的單位價值</caption><thead><tr><th scope="col">編號與圖示</th><th scope="col">重量</th><th scope="col">價值</th><th scope="col">單位價值</th></tr></thead><tbody><tr><th scope="row">1（蘋果）</th><td>10</td><td>50</td><td>5</td></tr><tr><th scope="row">2（香蕉）</th><td>20</td><td>120</td><td>6</td></tr><tr><th scope="row">3（葡萄）</th><td>30</td><td>150</td><td>5</td></tr><tr><th scope="row">4（鳳梨）</th><td>40</td><td>210</td><td>5.25</td></tr><tr><th scope="row">5（西瓜）</th><td>50</td><td>240</td><td>4.8</td></tr></tbody></table><p>整份香蕉重 20、價值為 120，裝入後剩餘容量為 30。鳳梨原重 40，因此只取四分之三，得到的價值為 (30/40) × 210 = 157.5。圖下方列出的最大價值算式為 120 + (30/40) × 210 = 277.5。兩者總重為 20 + 30 = 50，其餘物品都不取用。</p></div>
 <p>分數背包問題和 0-1 背包問題十分相似：狀態包含目前的物品 <span class="arithmatex">\(i\)</span> 和容量 <span class="arithmatex">\(c\)</span>，目標都是求出背包容量限制內的最大價值。</p>
 <p>兩者的差別在於，本題允許只取一件物品的一部分。如圖 15-4 所示，<strong>我們可以任意分割物品，再依取用的重量比例計算價值</strong>。</p>
@@ -1943,7 +1943,7 @@
 <li>物品 <span class="arithmatex">\(i\)</span> 每單位重量的價值為 <span class="arithmatex">\(val[i-1] / wgt[i-1]\)</span>，簡稱單位價值。</li>
 <li>如果取物品 <span class="arithmatex">\(i\)</span> 的一部分放入背包，取用重量為 <span class="arithmatex">\(w\)</span>，那麼背包增加的價值就是 <span class="arithmatex">\(w \times val[i-1] / wgt[i-1]\)</span>。</li>
 </ol>
-<p><ha-svg-figure aria-label="物品每單位重量的價值" class="animation-figure" data-book-key="zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_unit_value.png" data-dark-src="/assets/figure-svg/figures/92bd028f42505b0122482638.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/cb9d8912dc7db0465fbad5d0.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_unit_value.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">物品每單位重量的價值</object><object aria-hidden="true" data="/zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_unit_value.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">物品每單位重量的價值</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="物品每單位重量的價值" class="animation-figure" data-book-key="zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_unit_value.png" data-dark-src="/assets/figure-svg/figures/57fe28d0257265d955cf2930.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/11d9fb9f6e9868383fc3e5cb.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_unit_value.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">物品每單位重量的價值</object><object aria-hidden="true" data="/zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_unit_value.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">物品每單位重量的價值</object></ha-svg-figure></p>
 <p align="center"> 圖 15-4   物品每單位重量的價值 </p><div class="ha-sr-only figure-description"><h3>圖解 15-4：物品每單位重量的價值</h3><p>單位價值等於物品價值除以重量。若取其中重量為 w 的一部分，背包增加的價值就等於 w 乘以該物品的單位價值。</p><p>分數背包允許分割物品，因此比較每單位重量可獲得的價值，比單看整件物品的總價值更能判斷該先選哪件。</p><p>左側表格依原編號列出五件物品，水果名稱依圖示寫出。第四欄的欄名為「單位價值 val[i-1] / wgt[i-1]」，各格分別列出計算結果 5、6、5、5.25、4.8。這一欄及其數字原圖就有。圖右將取用重量 w 乘以單位價值，表示「背包增加的價值」。</p><table><caption>單位價值圖：原圖的四欄物品資料</caption><thead><tr><th scope="col">編號與圖示</th><th scope="col">重量</th><th scope="col">價值</th><th scope="col">單位價值</th></tr></thead><tbody><tr><th scope="row">1（蘋果）</th><td>10</td><td>50</td><td>5</td></tr><tr><th scope="row">2（香蕉）</th><td>20</td><td>120</td><td>6</td></tr><tr><th scope="row">3（葡萄）</th><td>30</td><td>150</td><td>5</td></tr><tr><th scope="row">4（鳳梨）</th><td>40</td><td>210</td><td>5.25</td></tr><tr><th scope="row">5（西瓜）</th><td>50</td><td>240</td><td>4.8</td></tr></tbody></table><p>以蘋果為例，單位價值為 50 ÷ 10 = 5。圖右的關係式為：取用重量 w × 單位價值 val[i-1] / wgt[i-1] = 背包增加的價值。無論整件或部分取用，都適用這個關係式。比較表中的單位價值，香蕉最高，鳳梨次之。</p></div>
 <h3 id="1">1.   決定貪婪策略<a class="headerlink" href="#1" title="Permanent link">¶</a></h3>
 <p>要讓背包內物品的總價值最大，<strong>本質上就是要讓每單位重量的物品價值最大</strong>。由此可以推導出圖 15-5 的貪婪策略。</p>
@@ -1952,7 +1952,7 @@
 <li>依序走訪所有物品，<strong>每一輪都依貪婪策略選取剩餘物品中單位價值最高的一件</strong>。</li>
 <li>如果背包的剩餘容量不足，就取目前物品的一部分填滿背包。</li>
 </ol>
-<p><ha-svg-figure aria-label="分數背包問題的貪婪策略" class="animation-figure" data-book-key="zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_greedy_strategy.png" data-dark-src="/assets/figure-svg/figures/261bcbcec76642ed3f2bd065.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/f21fc71e7be8d112bd1abb87.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_greedy_strategy.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">分數背包問題的貪婪策略</object><object aria-hidden="true" data="/zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_greedy_strategy.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">分數背包問題的貪婪策略</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="分數背包問題的貪婪策略" class="animation-figure" data-book-key="zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_greedy_strategy.png" data-dark-src="/assets/figure-svg/figures/050d389725b5ca22ac52e392.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/a55c4eda58da988bc5416719.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_greedy_strategy.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">分數背包問題的貪婪策略</object><object aria-hidden="true" data="/zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_greedy_strategy.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">分數背包問題的貪婪策略</object></ha-svg-figure></p>
 <p align="center"> 圖 15-5   分數背包問題的貪婪策略 </p><div class="ha-sr-only figure-description"><h4>圖解 15-5：分數背包問題的貪婪策略</h4><p>依單位價值由高到低排列物品，優先將單位價值較高的物品裝進背包。</p><p>要在有限容量內讓背包的總價值最大，就要盡量把每一單位容量留給單位價值最高的物品。因此，分數背包的貪婪策略會先將所有候選物品依單位價值由高到低排序。</p><p>左側表格已依單位價值由高到低重新排列。編號、重量、價值和單位價值這四欄的數字均取自原圖，水果名稱則依圖示寫出。圖上有兩處說明：「依單位價值由高到低排序」和「貪婪策略：優先選擇單位價值較高的物品」。右側的灰色箭頭朝上，指向單位價值較高的一端；實際取用時，要從表格最上方往下選。</p><p>下表保留原圖的順序。蘋果和葡萄的單位價值都是 5，圖中蘋果排在前面。單位價值相同的物品沒有固定的先後順序。</p><table><caption>貪婪策略圖：依單位價值由高到低排列的物品</caption><thead><tr><th scope="col">編號與圖示</th><th scope="col">重量</th><th scope="col">價值</th><th scope="col">單位價值</th></tr></thead><tbody><tr><th scope="row">2（香蕉）</th><td>20</td><td>120</td><td>6</td></tr><tr><th scope="row">4（鳳梨）</th><td>40</td><td>210</td><td>5.25</td></tr><tr><th scope="row">1（蘋果）</th><td>10</td><td>50</td><td>5</td></tr><tr><th scope="row">3（葡萄）</th><td>30</td><td>150</td><td>5</td></tr><tr><th scope="row">5（西瓜）</th><td>50</td><td>240</td><td>4.8</td></tr></tbody></table><p>依序選取時，盡量取用整件物品。若剩餘容量不足，就只切下剛好能裝滿背包的部分。以前文容量為 50 的例子來說，先取整份香蕉，再取重量為 30 的鳳梨，可得到總價值 277.5。這個結果是套用前例算出的，本圖只呈現排序與選取規則。</p></div>
 <h3 id="2">2.   程式實作<a class="headerlink" href="#2" title="Permanent link">¶</a></h3>
 <p>我們建立物品類別 <code>Item</code>，以便依單位價值排序。接著在迴圈中反覆進行貪婪選擇，背包裝滿後就跳出迴圈並回傳結果：</p>
@@ -2426,7 +2426,7 @@
 <p>現在從背包裡任取一單位重量的物品，換成一單位重量的物品 <span class="arithmatex">\(x\)</span>。由於物品 <span class="arithmatex">\(x\)</span> 的單位價值最高，替換後的總價值一定大於 <code>res</code>。<strong>這與 <code>res</code> 是最佳解矛盾，因此最佳解必定包含物品 <span class="arithmatex">\(x\)</span></strong>。</p>
 <p>對解中的其他物品，也可以用同樣的方式導出矛盾。總之，<strong>優先選取單位價值較高的物品總是更好</strong>，可見這個貪婪策略是有效的。</p>
 <p>如圖 15-6 所示，若在平面圖上以橫軸表示物品重量、縱軸表示單位價值，分數背包問題就能改寫成「在有限的橫軸區間內，求所能圍出的最大面積」。這個類比能幫助我們從幾何角度理解貪婪策略為何有效。</p>
-<p><ha-svg-figure aria-label="分數背包問題的幾何表示：容量為 50 時，取單位價值最高的兩段矩形面積" class="animation-figure" data-book-key="zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_area_chart.png" data-dark-src="/assets/figure-svg/figures/5a720f4ce6f74e2a6baa2f88.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/25a60838ade871e4f13a9f60.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_area_chart.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">分數背包問題的幾何表示</object><object aria-hidden="true" data="/zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_area_chart.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">分數背包問題的幾何表示</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="分數背包問題的幾何表示：容量為 50 時，取單位價值最高的兩段矩形面積" class="animation-figure" data-book-key="zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_area_chart.png" data-dark-src="/assets/figure-svg/figures/4876350d653bb31e23053e1c.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/9640c33c72b63de3c96bbf6c.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_area_chart.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">分數背包問題的幾何表示</object><object aria-hidden="true" data="/zh-hant/chapter_greedy/fractional_knapsack_problem.assets/fractional_knapsack_area_chart.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">分數背包問題的幾何表示</object></ha-svg-figure></p>
 <p align="center"> 圖 15-6   分數背包問題的幾何表示 </p><div class="ha-sr-only figure-description"><h4>圖解 15-6：分數背包問題的幾何表示</h4><p>矩形的寬度代表重量，高度代表單位價值，面積就是物品的價值。從圖上可以看出，容量有限時應優先選哪些物品。</p><p>分數背包允許將物品分割，只取其中一部分，得到的價值依取用的重量比例計算。背包容量為 50。由於「價值 = 重量 × 單位價值」，以矩形的寬度表示物品重量、高度表示單位價值時，矩形面積就代表物品的價值。</p><p>圖中五個矩形緊鄰排列，由左至右依高度遞減排列，蘋果和葡萄的高度相同。下表列出各水果圖示的名稱、原編號、寬度與高度。橫軸下方的雙向箭頭標出背包容量 50，從最左側香蕉矩形的左緣開始，跨過它的整個寬度，延伸到第二個矩形（鳳梨）內。</p><p>圖上直接標出矩形的寬度、高度和容量 50。下表沿用前文物品表的編號，並根據圖上的標示算出整件價值、取用重量與取用價值。總價值 277.5 並未另外標在原圖上。</p><table><caption>五件物品依圖中由左至右的順序排列，價值等於重量乘以單位價值</caption><thead><tr><th scope="col">物品（原編號）</th><th scope="col">重量／矩形寬度</th><th scope="col">單位價值／矩形高度</th><th scope="col">整件價值</th><th scope="col">取用重量</th><th scope="col">取用價值</th></tr></thead><tbody><tr><th scope="row">香蕉（2）</th><td>20</td><td>6</td><td>120</td><td>20</td><td>120</td></tr><tr><th scope="row">鳳梨（4）</th><td>40</td><td>5.25</td><td>210</td><td>30</td><td>157.5</td></tr><tr><th scope="row">蘋果（1）</th><td>10</td><td>5</td><td>50</td><td>0</td><td>0</td></tr><tr><th scope="row">葡萄（3）</th><td>30</td><td>5</td><td>150</td><td>0</td><td>0</td></tr><tr><th scope="row">西瓜（5）</th><td>50</td><td>4.8</td><td>240</td><td>0</td><td>0</td></tr></tbody></table><p>香蕉先用去 50 單位容量中的 20，剩下的 30 只能容納鳳梨矩形寬度 40 的四分之三，因此還有重量 10 的鳳梨未取用。後面三個矩形都落在容量範圍外。取用的總面積為 20 × 6 + 30 × 5.25 = 277.5，正好對應最大總價值。</p></div>
 <!-- Source file information -->
 <!-- Was this page helpful? -->

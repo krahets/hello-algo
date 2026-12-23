@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/21676f8f5d6e42cfec41d8e2.css" rel="stylesheet"/><link href="/assets/figure-svg/css/f41655ef506ff5ce3cf0fd42.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/21541e0bd497dbb49e2c8ee0.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -113,32 +113,32 @@
 <div class="md-select__inner">
 <ul class="md-select__list">
 <li class="md-select__item">
-<a class="md-select__link" href="/chapter_array_and_linkedlist/linked_list/" hreflang="zh">
+<a class="md-select__link" href="/chapter_array_and_linkedlist/linked_list/" hreflang="zh" lang="zh">
               简体中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/zh-hant/chapter_array_and_linkedlist/linked_list/" hreflang="zh-Hant">
+<a class="md-select__link" href="/zh-hant/chapter_array_and_linkedlist/linked_list/" hreflang="zh-Hant" lang="zh-Hant">
               繁體中文
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/en/chapter_array_and_linkedlist/linked_list/" hreflang="en">
+<a class="md-select__link" href="/en/chapter_array_and_linkedlist/linked_list/" hreflang="en" lang="en">
               English
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ja/chapter_array_and_linkedlist/linked_list/" hreflang="ja">
+<a class="md-select__link" href="/ja/chapter_array_and_linkedlist/linked_list/" hreflang="ja" lang="ja">
               日本語
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ru/chapter_array_and_linkedlist/linked_list/" hreflang="ru">
+<a class="md-select__link" href="/ru/chapter_array_and_linkedlist/linked_list/" hreflang="ru" lang="ru">
               Русский
             </a>
 </li>
 <li class="md-select__item">
-<a class="md-select__link" href="/ko/chapter_array_and_linkedlist/linked_list/" hreflang="ko">
+<a class="md-select__link" href="/ko/chapter_array_and_linkedlist/linked_list/" hreflang="ko" lang="ko">
               한국어
             </a>
 </li>
@@ -2050,7 +2050,7 @@
 <p>記憶體是所有程式共用的資源。在複雜的系統環境中，可用空間可能散落在記憶體各處。我們知道，存放陣列必須使用連續的記憶體。若陣列很大，記憶體就不一定有足夠大的連續空間。這時，鏈結串列的彈性便能派上用場。</p>
 <p><u>鏈結串列（linked list）</u>是一種線性資料結構，每個元素都是一個節點物件，節點之間透過「參照」相連。參照記錄下一個節點的記憶體位址，讓我們可以從目前的節點存取下一個節點。</p>
 <p>這種設計讓各節點能分散存放在記憶體各處，彼此的位址不必連續。</p>
-<p><ha-svg-figure aria-label="鏈結串列的節點與連結" class="animation-figure" data-book-key="zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_definition.png" data-dark-src="/assets/figure-svg/figures/ae910fb34fb57b9042888e0a.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/f47005bc7d0815a785da08f8.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_definition.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">鏈結串列的定義與儲存方式</object><object aria-hidden="true" data="/zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_definition.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">鏈結串列的定義與儲存方式</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="鏈結串列的節點與連結" class="animation-figure" data-book-key="zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_definition.png" data-dark-src="/assets/figure-svg/figures/fb2c5c4354c3957634eebe3a.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/8df1917022cc56bb6b914be8.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_definition.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">鏈結串列的定義與儲存方式</object><object aria-hidden="true" data="/zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_definition.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">鏈結串列的定義與儲存方式</object></ha-svg-figure></p>
 <p align="center"> 圖 4-5   鏈結串列的定義與儲存方式 </p><div class="ha-sr-only figure-description"><h2>圖解 4-5：鏈結串列的節點與連結</h2><p>圖中以邏輯關係圖和記憶體網格呈現同一條鏈結串列。網格中每個節點占相鄰的兩格，分別儲存節點值和指向後繼節點的參照 next（指標）。其餘淺色格子代表可用空間，格子的大小僅供示意。</p><p>鏈結串列共有 5 個節點，沿著 next 參照依序為 1 → 3 → 2 → 5 → 4 → None。頭節點是 1，尾節點是 4，None 表示沒有下一個節點。在記憶體網格中，節點 2、5 位於下方，尾節點 4 卻位於上方。節點 5 的 next 仍指向 4，可見邏輯順序取決於參照，與實體位置無關。</p></div>
 <p>從圖 4-5 可見，鏈結串列由一個個<u>節點（node）</u>物件組成。每個節點都包含兩項資料：節點的「值」，以及指向下一個節點的「參照」。</p>
 <ul>
@@ -2407,7 +2407,7 @@
 <h3 id="2">2.   插入節點<a class="headerlink" href="#2" title="Permanent link">¶</a></h3>
 <p>在鏈結串列中插入節點很簡單。如圖 4-6 所示，若要在相鄰的節點 <code>n0</code> 和 <code>n1</code> 之間插入新節點 <code>P</code>，<strong>只需修改兩個節點的參照（指標）</strong>，時間複雜度為 <span class="arithmatex">\(O(1)\)</span>。</p>
 <p>相較之下，在陣列中插入元素的時間複雜度為 <span class="arithmatex">\(O(n)\)</span>，資料量大時效率較低。</p>
-<p><ha-svg-figure aria-label="在鏈結串列中插入節點" class="animation-figure" data-book-key="zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_insert_node.png" data-dark-src="/assets/figure-svg/figures/98890a2cc1b176949988d3d2.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/e68e7fb051caa5b4eaef70aa.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_insert_node.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">在鏈結串列中插入節點的範例</object><object aria-hidden="true" data="/zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_insert_node.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">在鏈結串列中插入節點的範例</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="在鏈結串列中插入節點" class="animation-figure" data-book-key="zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_insert_node.png" data-dark-src="/assets/figure-svg/figures/840afab5b7a4f00d9151c734.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/bc35a2da56908b057cbf66a5.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_insert_node.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">在鏈結串列中插入節點的範例</object><object aria-hidden="true" data="/zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_insert_node.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">在鏈結串列中插入節點的範例</object></ha-svg-figure></p>
 <p align="center"> 圖 4-6   在鏈結串列中插入節點的範例 </p><div class="ha-sr-only figure-description"><h4>圖解 4-6：在鏈結串列中插入節點</h4><p>要在相鄰節點 n0 和 n1 之間插入新節點 P，只需依序修改 P.next 和 n0.next 這兩個參照。</p><p>前驅節點 n0 的值為 1，後繼節點 n1 的值為 3。起初 n0.next 指向 n1，n1 右邊的刪節號代表後續串列。待插入的節點 P 的值為 0，起初尚未接入串列。next 表示指向後繼節點的指標（參照）。</p><table><caption>插入過程中各節點的連結</caption><thead><tr><th scope="col">階段</th><th scope="col">n0.next</th><th scope="col">P.next</th><th scope="col">從 n0 出發依序經過的節點</th></tr></thead><tbody><tr><th scope="row">初始</th><td>n1</td><td>未畫出指向何處</td><td>n0 → n1 → …</td></tr><tr><th scope="row">將 P 連到後繼節點</th><td>n1</td><td>n1</td><td>n0 → n1 → …</td></tr><tr><th scope="row">完成插入</th><td>P</td><td>n1</td><td>n0 → P → n1 → …</td></tr></tbody></table><p>先將新節點連到原本的後繼節點，再讓前驅節點指向新節點，就不會遺失後續串列。程式碼先用 n1 保存 n0.next，再依圖中的順序執行兩次賦值。第二次賦值完成後，從 n0 出發才會經過 P。</p><p>各節點的值和 n1 之後的連結維持原狀。若已知前驅節點 n0，修改兩個參照只需要 O(1) 時間，無須移動後續節點。</p></div>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:13"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"/><input id="__tabbed_3_2" name="__tabbed_3" type="radio"/><input id="__tabbed_3_3" name="__tabbed_3" type="radio"/><input id="__tabbed_3_4" name="__tabbed_3" type="radio"/><input id="__tabbed_3_5" name="__tabbed_3" type="radio"/><input id="__tabbed_3_6" name="__tabbed_3" type="radio"/><input id="__tabbed_3_7" name="__tabbed_3" type="radio"/><input id="__tabbed_3_8" name="__tabbed_3" type="radio"/><input id="__tabbed_3_9" name="__tabbed_3" type="radio"/><input id="__tabbed_3_10" name="__tabbed_3" type="radio"/><input id="__tabbed_3_11" name="__tabbed_3" type="radio"/><input id="__tabbed_3_12" name="__tabbed_3" type="radio"/><input id="__tabbed_3_13" name="__tabbed_3" type="radio"/><div class="tabbed-labels"><label for="__tabbed_3_1">Python</label><label for="__tabbed_3_2">C++</label><label for="__tabbed_3_3">Java</label><label for="__tabbed_3_4">C#</label><label for="__tabbed_3_5">Go</label><label for="__tabbed_3_6">Swift</label><label for="__tabbed_3_7">JS</label><label for="__tabbed_3_8">TS</label><label for="__tabbed_3_9">Dart</label><label for="__tabbed_3_10">Rust</label><label for="__tabbed_3_11">C</label><label for="__tabbed_3_12">Kotlin</label><label for="__tabbed_3_13">Ruby</label></div>
 <div class="tabbed-content">
@@ -2526,7 +2526,7 @@
 <h3 id="3">3.   刪除節點<a class="headerlink" href="#3" title="Permanent link">¶</a></h3>
 <p>如圖 4-7 所示，從鏈結串列中刪除節點也很方便，<strong>只需修改一個節點的參照（指標）</strong>。</p>
 <p>請留意，雖然刪除後節點 <code>P</code> 仍指向 <code>n1</code>，但走訪這條串列已經無法到達 <code>P</code>，這表示 <code>P</code> 已不再屬於這條串列。</p>
-<p><ha-svg-figure aria-label="刪除鏈結串列的節點" class="animation-figure" data-book-key="zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_remove_node.png" data-dark-src="/assets/figure-svg/figures/23ad2988982c14ca6b0cfb94.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/45a919d16a97d664d003dacd.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_remove_node.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">刪除鏈結串列的節點</object><object aria-hidden="true" data="/zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_remove_node.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">刪除鏈結串列的節點</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="刪除鏈結串列的節點" class="animation-figure" data-book-key="zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_remove_node.png" data-dark-src="/assets/figure-svg/figures/bf63e5c6e11a319cf260ed8a.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/0fe80ae3bbfbe1f67b3a3f12.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_remove_node.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">刪除鏈結串列的節點</object><object aria-hidden="true" data="/zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_remove_node.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">刪除鏈結串列的節點</object></ha-svg-figure></p>
 <p align="center"> 圖 4-7   刪除鏈結串列的節點 </p><div class="ha-sr-only figure-description"><h4>圖解 4-7：刪除鏈結串列的節點</h4><p>修改前驅節點指向後繼節點的參照，跳過待刪除的節點。</p><p>這一段串列為 n0（1）→ P（0）→ n1（3）→ …。已知前驅節點 n0，目標是刪除節點 P。n0 不一定是整條串列的頭節點。</p><p>圖分為上下兩幅。刪除後，P 以及從 P 指向 n1 的箭頭以虛線保留在圖中，方便比較。圖中未呈現記憶體的釋放過程。</p><p>執行 n0.next = n1 後，主要的串列變為 n0（1）→ n1（3）→ …。雖然 P.next 仍指向 n1，但從頭節點經 n0 繼續往後走訪，已無法到達 P，因此邏輯上的刪除已完成。</p><p>已知前驅節點 n0 時，只需修改一個參照，耗時 O(1)，其餘節點無須移動。此步驟不計入尋找前驅節點所花的時間。</p></div>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:13"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"/><input id="__tabbed_4_2" name="__tabbed_4" type="radio"/><input id="__tabbed_4_3" name="__tabbed_4" type="radio"/><input id="__tabbed_4_4" name="__tabbed_4" type="radio"/><input id="__tabbed_4_5" name="__tabbed_4" type="radio"/><input id="__tabbed_4_6" name="__tabbed_4" type="radio"/><input id="__tabbed_4_7" name="__tabbed_4" type="radio"/><input id="__tabbed_4_8" name="__tabbed_4" type="radio"/><input id="__tabbed_4_9" name="__tabbed_4" type="radio"/><input id="__tabbed_4_10" name="__tabbed_4" type="radio"/><input id="__tabbed_4_11" name="__tabbed_4" type="radio"/><input id="__tabbed_4_12" name="__tabbed_4" type="radio"/><input id="__tabbed_4_13" name="__tabbed_4" type="radio"/><div class="tabbed-labels"><label for="__tabbed_4_1">Python</label><label for="__tabbed_4_2">C++</label><label for="__tabbed_4_3">Java</label><label for="__tabbed_4_4">C#</label><label for="__tabbed_4_5">Go</label><label for="__tabbed_4_6">Swift</label><label for="__tabbed_4_7">JS</label><label for="__tabbed_4_8">TS</label><label for="__tabbed_4_9">Dart</label><label for="__tabbed_4_10">Rust</label><label for="__tabbed_4_11">C</label><label for="__tabbed_4_12">Kotlin</label><label for="__tabbed_4_13">Ruby</label></div>
 <div class="tabbed-content">
@@ -3267,7 +3267,7 @@
 </div>
 </div>
 </div>
-<p><ha-svg-figure aria-label="三種常見的鏈結串列" class="animation-figure" data-book-key="zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_common_types.png" data-dark-src="/assets/figure-svg/figures/00c74c65b321cedb550806e1.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/72f157cf3d4d5cea4ae2b646.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_common_types.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">常見的鏈結串列類型</object><object aria-hidden="true" data="/zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_common_types.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">常見的鏈結串列類型</object></ha-svg-figure></p>
+<p><ha-svg-figure aria-label="三種常見的鏈結串列" class="animation-figure" data-book-key="zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_common_types.png" data-dark-src="/assets/figure-svg/figures/7ffa7582ae6141193ebe4ab6.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/e6046a548aabe48cac4baa34.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_common_types.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">常見的鏈結串列類型</object><object aria-hidden="true" data="/zh-hant/chapter_array_and_linkedlist/linked_list.assets/linkedlist_common_types.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">常見的鏈結串列類型</object></ha-svg-figure></p>
 <p align="center"> 圖 4-8   常見的鏈結串列類型 </p><div class="ha-sr-only figure-description"><h3>圖解 4-8：三種常見的鏈結串列</h3><p>以同一組節點 1、3、2、5、4，比較單向、環狀和雙向鏈結串列的連結方式。</p><p>圖中由上而下排列三種連結方式，每一排的五個節點都依序為 1、3、2、5、4。</p><table><caption>三種鏈結串列的參照與首尾邊界</caption><thead><tr><th scope="col">類型與圖中位置</th><th scope="col">相鄰節點之間</th><th scope="col">首尾邊界</th></tr></thead><tbody><tr><th scope="row">單向鏈結串列，singly linked list，位於上方</th><td>往右的 next：1 → 3 → 2 → 5 → 4</td><td>尾節點 4 的 next 指向 None</td></tr><tr><th scope="row">環狀鏈結串列，circular linked list，位於中間</th><td>往右的 next：1 → 3 → 2 → 5 → 4</td><td>尾節點 4 經由下方的折線連回節點 1，形成環路</td></tr><tr><th scope="row">雙向鏈結串列，doubly linked list，位於下方</th><td>節點順序為 1、3、2、5、4。每對相鄰節點之間，往右的 next 指向後繼節點，往左的 prev 指向前驅節點</td><td>節點 1 的 prev 指向左側的 None，節點 4 的 next 指向右側的 None</td></tr></tbody></table><p>單向鏈結串列只能朝後繼節點的方向走訪；環狀鏈結串列可選任一節點作為頭節點；雙向鏈結串列可沿 next 或 prev 向兩個方向走訪，但要額外儲存指向前驅節點的參照。</p></div>
 <h2 id="424">4.2.4   鏈結串列的常見應用<a class="headerlink" href="#424" title="Permanent link">¶</a></h2>
 <p>單向鏈結串列常用來實作堆疊、佇列、雜湊表和圖等資料結構。</p>
