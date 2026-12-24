@@ -10,8 +10,8 @@ import kotlin.math.min
 
 /* 編集距離：全探索 */
 fun editDistanceDFS(
-    s: IntArray,
-    t: IntArray,
+    s: String,
+    t: String,
     i: Int,
     j: Int
 ): Int {
@@ -33,8 +33,8 @@ fun editDistanceDFS(
 
 /* 編集距離：メモ化探索 */
 fun editDistanceDFSMem(
-    s: IntArray,
-    t: IntArray,
+    s: String,
+    t: String,
     mem: Array<IntArray>,
     i: Int,
     j: Int
@@ -59,9 +59,9 @@ fun editDistanceDFSMem(
 }
 
 /* 編集距離：動的計画法 */
-fun editDistanceDP(s: IntArray, t: IntArray): Int {
-    val n = s.size
-    val m = t.size
+fun editDistanceDP(s: String, t: String): Int {
+    val n = s.length
+    val m = t.length
     val dp = Array(n + 1) { IntArray(m + 1) }
     // 状態遷移：先頭行と先頭列
     for (i in 1..n) {
@@ -86,9 +86,9 @@ fun editDistanceDP(s: IntArray, t: IntArray): Int {
 }
 
 /* 編集距離：使用メモリを削減した動的計画法 */
-fun editDistanceDPComp(s: IntArray, t: IntArray): Int {
-    val n = s.size
-    val m = t.size
+fun editDistanceDPComp(s: String, t: String): Int {
+    val n = s.length
+    val m = t.length
     val dp = IntArray(m + 1)
     // 状態遷移：先頭行
     for (j in 1..m) {
@@ -117,29 +117,27 @@ fun editDistanceDPComp(s: IntArray, t: IntArray): Int {
 
 /* 実行例 */
 fun main() {
-    val source = "bag"
-    val target = "pack"
-    val s = source.codePoints().toArray()
-    val t = target.codePoints().toArray()
-    val n = s.size
-    val m = t.size
+    val s = "bag"
+    val t = "pack"
+    val n = s.length
+    val m = t.length
 
     // 全探索
     var res = editDistanceDFS(s, t, n, m)
-    println("文字列 $source を $target に変えるには最低 $res 回の編集が必要")
+    println("文字列 $s を $t に変えるには最低 $res 回の編集が必要")
 
     // メモ化探索
     val mem = Array(n + 1) { IntArray(m + 1) }
     for (row in mem)
         row.fill(-1)
     res = editDistanceDFSMem(s, t, mem, n, m)
-    println("文字列 $source を $target に変えるには最低 $res 回の編集が必要")
+    println("文字列 $s を $t に変えるには最低 $res 回の編集が必要")
 
     // 動的計画法
     res = editDistanceDP(s, t)
-    println("文字列 $source を $target に変えるには最低 $res 回の編集が必要")
+    println("文字列 $s を $t に変えるには最低 $res 回の編集が必要")
 
     // 使用メモリを削減した動的計画法
     res = editDistanceDPComp(s, t)
-    println("文字列 $source を $target に変えるには最低 $res 回の編集が必要")
+    println("文字列 $s を $t に変えるには最低 $res 回の編集が必要")
 }

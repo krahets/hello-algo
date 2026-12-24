@@ -4,7 +4,7 @@
 
     Given an unsorted array `nums` of length $n$ and an integer $k$ with $0 \le k \le n$, return the $k$ largest elements of the array.
 
-If $k = 0$, return an empty result. We begin with two straightforward solutions, then consider a more efficient approach using a heap.
+For $k > 0$, we begin with two straightforward solutions, then consider a more efficient approach using a heap.
 
 ## Method 1: repeated selection
 
@@ -68,6 +68,6 @@ Here is the implementation:
 [file]{top_k}-[class]{}-[func]{top_k_heap}
 ```
 
-For $k = 0$, we return an empty result in $O(1)$ time. For $k = 1$, finding the maximum takes $O(n)$ time. For $k \ge 2$, we scan all $n$ elements and keep at most $k$ of them in the heap. Each push or pop takes at most $O(\log k)$ time, so the total time complexity is $O(n \log k)$.
+As we scan the $n$ elements, the heap holds at most $k$ elements. For $k \ge 2$, each push or pop takes at most $O(\log k)$ time, giving a total time complexity of $O(n \log k)$. For fixed $k$, the algorithm takes at most linear time.
 
 This method also works with a data stream. As new values arrive, we can keep updating the heap so that it always contains the $k$ largest elements seen so far.

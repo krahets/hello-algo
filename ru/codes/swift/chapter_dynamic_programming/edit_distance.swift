@@ -5,7 +5,7 @@
  */
 
 /* Редакционное расстояние: полный перебор */
-func editDistanceDFS(s: [Unicode.Scalar], t: [Unicode.Scalar], i: Int, j: Int) -> Int {
+func editDistanceDFS(s: [Character], t: [Character], i: Int, j: Int) -> Int {
     // Если s и t пусты, вернуть 0
     if i == 0, j == 0 {
         return 0
@@ -31,7 +31,7 @@ func editDistanceDFS(s: [Unicode.Scalar], t: [Unicode.Scalar], i: Int, j: Int) -
 }
 
 /* Редакционное расстояние: поиск с мемоизацией */
-func editDistanceDFSMem(s: [Unicode.Scalar], t: [Unicode.Scalar], mem: inout [[Int]], i: Int, j: Int) -> Int {
+func editDistanceDFSMem(s: [Character], t: [Character], mem: inout [[Int]], i: Int, j: Int) -> Int {
     // Если s и t пусты, вернуть 0
     if i == 0, j == 0 {
         return 0
@@ -62,7 +62,7 @@ func editDistanceDFSMem(s: [Unicode.Scalar], t: [Unicode.Scalar], mem: inout [[I
 }
 
 /* Редакционное расстояние: динамическое программирование */
-func editDistanceDP(s: [Unicode.Scalar], t: [Unicode.Scalar]) -> Int {
+func editDistanceDP(s: [Character], t: [Character]) -> Int {
     let n = s.count
     let m = t.count
     var dp = Array(repeating: Array(repeating: 0, count: m + 1), count: n + 1)
@@ -89,7 +89,7 @@ func editDistanceDP(s: [Unicode.Scalar], t: [Unicode.Scalar]) -> Int {
 }
 
 /* Редакционное расстояние: динамическое программирование с экономией памяти */
-func editDistanceDPComp(s: [Unicode.Scalar], t: [Unicode.Scalar]) -> Int {
+func editDistanceDPComp(s: [Character], t: [Character]) -> Int {
     let n = s.count
     let m = t.count
     var dp = Array(repeating: 0, count: m + 1)
@@ -124,8 +124,8 @@ enum EditDistance {
     static func main() {
         let source = "bag"
         let target = "pack"
-        let s = Array(source.unicodeScalars)
-        let t = Array(target.unicodeScalars)
+        let s = Array(source)
+        let t = Array(target)
         let n = s.count
         let m = t.count
 

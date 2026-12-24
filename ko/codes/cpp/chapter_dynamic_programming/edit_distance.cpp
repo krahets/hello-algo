@@ -7,7 +7,7 @@
 #include "../utils/common.hpp"
 
 /* 편집 거리: 완전 탐색 */
-int editDistanceDFS(const u32string &s, const u32string &t, int i, int j) {
+int editDistanceDFS(string s, string t, int i, int j) {
     // s와 t가 모두 비어 있으면 0을 반환한다
     if (i == 0 && j == 0)
         return 0;
@@ -29,7 +29,7 @@ int editDistanceDFS(const u32string &s, const u32string &t, int i, int j) {
 }
 
 /* 편집 거리: 메모이제이션 탐색 */
-int editDistanceDFSMem(const u32string &s, const u32string &t, vector<vector<int>> &mem, int i, int j) {
+int editDistanceDFSMem(string s, string t, vector<vector<int>> &mem, int i, int j) {
     // s와 t가 모두 비어 있으면 0을 반환한다
     if (i == 0 && j == 0)
         return 0;
@@ -55,7 +55,7 @@ int editDistanceDFSMem(const u32string &s, const u32string &t, vector<vector<int
 }
 
 /* 편집 거리: 동적 계획법 */
-int editDistanceDP(const u32string &s, const u32string &t) {
+int editDistanceDP(string s, string t) {
     int n = s.length(), m = t.length();
     vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));
     // 상태 전이: 첫 행과 첫 열
@@ -81,7 +81,7 @@ int editDistanceDP(const u32string &s, const u32string &t) {
 }
 
 /* 편집 거리: 공간 최적화 동적 계획법 */
-int editDistanceDPComp(const u32string &s, const u32string &t) {
+int editDistanceDPComp(string s, string t) {
     int n = s.length(), m = t.length();
     vector<int> dp(m + 1, 0);
     // 상태 전이: 첫 행
@@ -111,26 +111,26 @@ int editDistanceDPComp(const u32string &s, const u32string &t) {
 
 /* 실행 예제 */
 int main() {
-    u32string s = U"bag";
-    u32string t = U"pack";
+    string s = "bag";
+    string t = "pack";
     int n = s.length(), m = t.length();
 
     // 완전 탐색
     int res = editDistanceDFS(s, t, n, m);
-    cout << "최소 편집 횟수는 " << res << "회입니다\n";
+    cout << "시작 문자열: " << s << " → 목표 문자열: " << t << " 최소 편집 횟수: " << res << " 회\n";
 
     // 메모이제이션 탐색
     vector<vector<int>> mem(n + 1, vector<int>(m + 1, -1));
     res = editDistanceDFSMem(s, t, mem, n, m);
-    cout << "최소 편집 횟수는 " << res << "회입니다\n";
+    cout << "시작 문자열: " << s << " → 목표 문자열: " << t << " 최소 편집 횟수: " << res << " 회\n";
 
     // 동적 계획법
     res = editDistanceDP(s, t);
-    cout << "최소 편집 횟수는 " << res << "회입니다\n";
+    cout << "시작 문자열: " << s << " → 목표 문자열: " << t << " 최소 편집 횟수: " << res << " 회\n";
 
     // 공간 최적화 동적 계획법
     res = editDistanceDPComp(s, t);
-    cout << "최소 편집 횟수는 " << res << "회입니다\n";
+    cout << "시작 문자열: " << s << " → 목표 문자열: " << t << " 최소 편집 횟수: " << res << " 회\n";
 
     return 0;
 }

@@ -10,7 +10,7 @@ import java.util.Arrays;
 
 public class edit_distance {
     /* 편집 거리: 완전 탐색 */
-    static int editDistanceDFS(int[] s, int[] t, int i, int j) {
+    static int editDistanceDFS(String s, String t, int i, int j) {
         // s와 t가 모두 비어 있으면 0을 반환한다
         if (i == 0 && j == 0)
             return 0;
@@ -21,7 +21,7 @@ public class edit_distance {
         if (j == 0)
             return i;
         // 두 문자가 같으면 둘 다 건너뛴다
-        if (s[i - 1] == t[j - 1])
+        if (s.charAt(i - 1) == t.charAt(j - 1))
             return editDistanceDFS(s, t, i - 1, j - 1);
         // 최소 편집 횟수 = 삽입, 삭제, 교체 후 남은 편집 횟수의 최솟값 + 1
         int insert = editDistanceDFS(s, t, i, j - 1);
@@ -32,7 +32,7 @@ public class edit_distance {
     }
 
     /* 편집 거리: 메모이제이션 탐색 */
-    static int editDistanceDFSMem(int[] s, int[] t, int[][] mem, int i, int j) {
+    static int editDistanceDFSMem(String s, String t, int[][] mem, int i, int j) {
         // s와 t가 모두 비어 있으면 0을 반환한다
         if (i == 0 && j == 0)
             return 0;
@@ -46,7 +46,7 @@ public class edit_distance {
         if (mem[i][j] != -1)
             return mem[i][j];
         // 두 문자가 같으면 둘 다 건너뛴다
-        if (s[i - 1] == t[j - 1])
+        if (s.charAt(i - 1) == t.charAt(j - 1))
             return editDistanceDFSMem(s, t, mem, i - 1, j - 1);
         // 최소 편집 횟수 = 삽입, 삭제, 교체 후 남은 편집 횟수의 최솟값 + 1
         int insert = editDistanceDFSMem(s, t, mem, i, j - 1);
@@ -58,8 +58,8 @@ public class edit_distance {
     }
 
     /* 편집 거리: 동적 계획법 */
-    static int editDistanceDP(int[] s, int[] t) {
-        int n = s.length, m = t.length;
+    static int editDistanceDP(String s, String t) {
+        int n = s.length(), m = t.length();
         int[][] dp = new int[n + 1][m + 1];
         // 상태 전이: 첫 행과 첫 열
         for (int i = 1; i <= n; i++) {
@@ -71,7 +71,7 @@ public class edit_distance {
         // 상태 전이: 나머지 행과 열
         for (int i = 1; i <= n; i++) {
             for (int j = 1; j <= m; j++) {
-                if (s[i - 1] == t[j - 1]) {
+                if (s.charAt(i - 1) == t.charAt(j - 1)) {
                     // 두 문자가 같으면 둘 다 건너뛴다
                     dp[i][j] = dp[i - 1][j - 1];
                 } else {
@@ -84,8 +84,8 @@ public class edit_distance {
     }
 
     /* 편집 거리: 공간 최적화 동적 계획법 */
-    static int editDistanceDPComp(int[] s, int[] t) {
-        int n = s.length, m = t.length;
+    static int editDistanceDPComp(String s, String t) {
+        int n = s.length(), m = t.length();
         int[] dp = new int[m + 1];
         // 상태 전이: 첫 행
         for (int j = 1; j <= m; j++) {
@@ -99,7 +99,7 @@ public class edit_distance {
             // 상태 전이: 나머지 열
             for (int j = 1; j <= m; j++) {
                 int temp = dp[j];
-                if (s[i - 1] == t[j - 1]) {
+                if (s.charAt(i - 1) == t.charAt(j - 1)) {
                     // 두 문자가 같으면 둘 다 건너뛴다
                     dp[j] = leftup;
                 } else {
@@ -113,29 +113,27 @@ public class edit_distance {
     }
 
     public static void main(String[] args) {
-        String source = "bag";
-        String target = "pack";
-        int[] s = source.codePoints().toArray();
-        int[] t = target.codePoints().toArray();
-        int n = s.length, m = t.length;
+        String s = "bag";
+        String t = "pack";
+        int n = s.length(), m = t.length();
 
         // 완전 탐색
         int res = editDistanceDFS(s, t, n, m);
-        System.out.println("시작 문자열: " + source + " → 목표 문자열: " + target + " 최소 편집 횟수: " + res + " 회");
+        System.out.println("시작 문자열: " + s + " → 목표 문자열: " + t + " 최소 편집 횟수: " + res + " 회");
 
         // 메모이제이션 탐색
         int[][] mem = new int[n + 1][m + 1];
         for (int[] row : mem)
             Arrays.fill(row, -1);
         res = editDistanceDFSMem(s, t, mem, n, m);
-        System.out.println("시작 문자열: " + source + " → 목표 문자열: " + target + " 최소 편집 횟수: " + res + " 회");
+        System.out.println("시작 문자열: " + s + " → 목표 문자열: " + t + " 최소 편집 횟수: " + res + " 회");
 
         // 동적 계획법
         res = editDistanceDP(s, t);
-        System.out.println("시작 문자열: " + source + " → 목표 문자열: " + target + " 최소 편집 횟수: " + res + " 회");
+        System.out.println("시작 문자열: " + s + " → 목표 문자열: " + t + " 최소 편집 횟수: " + res + " 회");
 
         // 공간 최적화 동적 계획법
         res = editDistanceDPComp(s, t);
-        System.out.println("시작 문자열: " + source + " → 목표 문자열: " + target + " 최소 편집 횟수: " + res + " 회");
+        System.out.println("시작 문자열: " + s + " → 목표 문자열: " + t + " 최소 편집 횟수: " + res + " 회");
     }
 }

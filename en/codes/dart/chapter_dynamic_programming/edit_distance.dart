@@ -7,7 +7,7 @@
 import 'dart:math';
 
 /* Edit distance with brute-force search */
-int editDistanceDFS(List<int> s, List<int> t, int i, int j) {
+int editDistanceDFS(String s, String t, int i, int j) {
   // Return 0 if both s and t are empty
   if (i == 0 && j == 0) return 0;
   // Return the length of t if s is empty
@@ -25,7 +25,7 @@ int editDistanceDFS(List<int> s, List<int> t, int i, int j) {
 }
 
 /* Edit distance with memoized search */
-int editDistanceDFSMem(List<int> s, List<int> t, List<List<int>> mem, int i, int j) {
+int editDistanceDFSMem(String s, String t, List<List<int>> mem, int i, int j) {
   // Return 0 if both s and t are empty
   if (i == 0 && j == 0) return 0;
   // Return the length of t if s is empty
@@ -46,7 +46,7 @@ int editDistanceDFSMem(List<int> s, List<int> t, List<List<int>> mem, int i, int
 }
 
 /* Edit distance with dynamic programming */
-int editDistanceDP(List<int> s, List<int> t) {
+int editDistanceDP(String s, String t) {
   int n = s.length, m = t.length;
   List<List<int>> dp = List.generate(n + 1, (_) => List.filled(m + 1, 0));
   // State transitions for the first row and column
@@ -72,7 +72,7 @@ int editDistanceDP(List<int> s, List<int> t) {
 }
 
 /* Edit distance with space-optimized dynamic programming */
-int editDistanceDPComp(List<int> s, List<int> t) {
+int editDistanceDPComp(String s, String t) {
   int n = s.length, m = t.length;
   List<int> dp = List.filled(m + 1, 0);
   // State transitions for the first row
@@ -102,26 +102,24 @@ int editDistanceDPComp(List<int> s, List<int> t) {
 
 /* Driver code */
 void main() {
-  String source = "bag";
-  String target = "pack";
-  List<int> s = source.runes.toList();
-  List<int> t = target.runes.toList();
+  String s = "bag";
+  String t = "pack";
   int n = s.length, m = t.length;
 
   // Brute-force search
   int res = editDistanceDFS(s, t, n, m);
-  print("Changing " + source + " to " + target + " requires at least $res edits");
+  print("Changing " + s + " to " + t + " requires at least $res edits");
 
   // Memoized search
   List<List<int>> mem = List.generate(n + 1, (_) => List.filled(m + 1, -1));
   res = editDistanceDFSMem(s, t, mem, n, m);
-  print("Changing " + source + " to " + target + " requires at least $res edits");
+  print("Changing " + s + " to " + t + " requires at least $res edits");
 
   // Dynamic programming
   res = editDistanceDP(s, t);
-  print("Changing " + source + " to " + target + " requires at least $res edits");
+  print("Changing " + s + " to " + t + " requires at least $res edits");
 
   // Space-optimized dynamic programming
   res = editDistanceDPComp(s, t);
-  print("Changing " + source + " to " + target + " requires at least $res edits");
+  print("Changing " + s + " to " + t + " requires at least $res edits");
 }

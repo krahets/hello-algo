@@ -7,7 +7,7 @@
 import 'dart:math';
 
 /* 編輯距離：暴力搜尋 */
-int editDistanceDFS(List<int> s, List<int> t, int i, int j) {
+int editDistanceDFS(String s, String t, int i, int j) {
   // 若 s 和 t 皆為空字串，回傳 0
   if (i == 0 && j == 0) return 0;
   // 若 s 為空字串，回傳 t 的長度
@@ -25,7 +25,7 @@ int editDistanceDFS(List<int> s, List<int> t, int i, int j) {
 }
 
 /* 編輯距離：記憶化搜尋 */
-int editDistanceDFSMem(List<int> s, List<int> t, List<List<int>> mem, int i, int j) {
+int editDistanceDFSMem(String s, String t, List<List<int>> mem, int i, int j) {
   // 若 s 和 t 皆為空字串，回傳 0
   if (i == 0 && j == 0) return 0;
   // 若 s 為空字串，回傳 t 的長度
@@ -46,7 +46,7 @@ int editDistanceDFSMem(List<int> s, List<int> t, List<List<int>> mem, int i, int
 }
 
 /* 編輯距離：動態規劃 */
-int editDistanceDP(List<int> s, List<int> t) {
+int editDistanceDP(String s, String t) {
   int n = s.length, m = t.length;
   List<List<int>> dp = List.generate(n + 1, (_) => List.filled(m + 1, 0));
   // 狀態轉移：第一列和第一欄
@@ -72,7 +72,7 @@ int editDistanceDP(List<int> s, List<int> t) {
 }
 
 /* 編輯距離：空間最佳化後的動態規劃 */
-int editDistanceDPComp(List<int> s, List<int> t) {
+int editDistanceDPComp(String s, String t) {
   int n = s.length, m = t.length;
   List<int> dp = List.filled(m + 1, 0);
   // 狀態轉移：第一列
@@ -102,26 +102,24 @@ int editDistanceDPComp(List<int> s, List<int> t) {
 
 /* 主程式 */
 void main() {
-  String source = "bag";
-  String target = "pack";
-  List<int> s = source.runes.toList();
-  List<int> t = target.runes.toList();
+  String s = "bag";
+  String t = "pack";
   int n = s.length, m = t.length;
 
   // 暴力搜尋
   int res = editDistanceDFS(s, t, n, m);
-  print("將 " + source + " 改成 " + target + " 至少需要編輯 $res 步");
+  print("將 " + s + " 改成 " + t + " 至少需要編輯 $res 步");
 
   // 記憶化搜尋
   List<List<int>> mem = List.generate(n + 1, (_) => List.filled(m + 1, -1));
   res = editDistanceDFSMem(s, t, mem, n, m);
-  print("將 " + source + " 改成 " + target + " 至少需要編輯 $res 步");
+  print("將 " + s + " 改成 " + t + " 至少需要編輯 $res 步");
 
   // 動態規劃
   res = editDistanceDP(s, t);
-  print("將 " + source + " 改成 " + target + " 至少需要編輯 $res 步");
+  print("將 " + s + " 改成 " + t + " 至少需要編輯 $res 步");
 
   // 空間最佳化後的動態規劃
   res = editDistanceDPComp(s, t);
-  print("將 " + source + " 改成 " + target + " 至少需要編輯 $res 步");
+  print("將 " + s + " 改成 " + t + " 至少需要編輯 $res 步");
 }

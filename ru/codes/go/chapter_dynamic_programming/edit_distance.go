@@ -5,7 +5,7 @@
 package chapter_dynamic_programming
 
 /* Редакционное расстояние: полный перебор */
-func editDistanceDFS(s, t []rune, i int, j int) int {
+func editDistanceDFS(s string, t string, i int, j int) int {
 	// Если s и t пусты, вернуть 0
 	if i == 0 && j == 0 {
 		return 0
@@ -31,7 +31,7 @@ func editDistanceDFS(s, t []rune, i int, j int) int {
 }
 
 /* Редакционное расстояние: поиск с мемоизацией */
-func editDistanceDFSMem(s, t []rune, mem [][]int, i int, j int) int {
+func editDistanceDFSMem(s string, t string, mem [][]int, i int, j int) int {
 	// Если s и t пусты, вернуть 0
 	if i == 0 && j == 0 {
 		return 0
@@ -62,7 +62,7 @@ func editDistanceDFSMem(s, t []rune, mem [][]int, i int, j int) int {
 }
 
 /* Редакционное расстояние: динамическое программирование */
-func editDistanceDP(s, t []rune) int {
+func editDistanceDP(s string, t string) int {
 	n := len(s)
 	m := len(t)
 	dp := make([][]int, n+1)
@@ -92,7 +92,7 @@ func editDistanceDP(s, t []rune) int {
 }
 
 /* Редакционное расстояние: динамическое программирование с экономией памяти */
-func editDistanceDPComp(s, t []rune) int {
+func editDistanceDPComp(s string, t string) int {
 	n := len(s)
 	m := len(t)
 	dp := make([]int, m+1)

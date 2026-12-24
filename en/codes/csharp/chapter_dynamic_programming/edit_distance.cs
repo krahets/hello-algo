@@ -4,13 +4,11 @@
 * Author: hpstory (hpstory1024@163.com)
 */
 
-using System.Text;
-
 namespace hello_algo.chapter_dynamic_programming;
 
 public class edit_distance {
     /* Edit distance with brute-force search */
-    int EditDistanceDFS(Rune[] s, Rune[] t, int i, int j) {
+    int EditDistanceDFS(string s, string t, int i, int j) {
         // Return 0 if both s and t are empty
         if (i == 0 && j == 0)
             return 0;
@@ -32,7 +30,7 @@ public class edit_distance {
     }
 
     /* Edit distance with memoized search */
-    int EditDistanceDFSMem(Rune[] s, Rune[] t, int[][] mem, int i, int j) {
+    int EditDistanceDFSMem(string s, string t, int[][] mem, int i, int j) {
         // Return 0 if both s and t are empty
         if (i == 0 && j == 0)
             return 0;
@@ -58,7 +56,7 @@ public class edit_distance {
     }
 
     /* Edit distance with dynamic programming */
-    int EditDistanceDP(Rune[] s, Rune[] t) {
+    int EditDistanceDP(string s, string t) {
         int n = s.Length, m = t.Length;
         int[,] dp = new int[n + 1, m + 1];
         // State transitions for the first row and column
@@ -84,7 +82,7 @@ public class edit_distance {
     }
 
     /* Edit distance with space-optimized dynamic programming */
-    int EditDistanceDPComp(Rune[] s, Rune[] t) {
+    int EditDistanceDPComp(string s, string t) {
         int n = s.Length, m = t.Length;
         int[] dp = new int[m + 1];
         // State transitions for the first row
@@ -114,15 +112,13 @@ public class edit_distance {
 
     [Test]
     public void Test() {
-        string source = "bag";
-        string target = "pack";
-        Rune[] s = source.EnumerateRunes().ToArray();
-        Rune[] t = target.EnumerateRunes().ToArray();
+        string s = "bag";
+        string t = "pack";
         int n = s.Length, m = t.Length;
 
         // Brute-force search
         int res = EditDistanceDFS(s, t, n, m);
-        Console.WriteLine("Changing " + source + " to " + target + " requires at least " + res + " edits");
+        Console.WriteLine("Changing " + s + " to " + t + " requires at least " + res + " edits");
 
         // Memoized search
         int[][] mem = new int[n + 1][];
@@ -132,14 +128,14 @@ public class edit_distance {
         }
 
         res = EditDistanceDFSMem(s, t, mem, n, m);
-        Console.WriteLine("Changing " + source + " to " + target + " requires at least " + res + " edits");
+        Console.WriteLine("Changing " + s + " to " + t + " requires at least " + res + " edits");
 
         // Dynamic programming
         res = EditDistanceDP(s, t);
-        Console.WriteLine("Changing " + source + " to " + target + " requires at least " + res + " edits");
+        Console.WriteLine("Changing " + s + " to " + t + " requires at least " + res + " edits");
 
         // Space-optimized dynamic programming
         res = EditDistanceDPComp(s, t);
-        Console.WriteLine("Changing " + source + " to " + target + " requires at least " + res + " edits");
+        Console.WriteLine("Changing " + s + " to " + t + " requires at least " + res + " edits");
     }
 }

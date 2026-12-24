@@ -7,7 +7,7 @@
 #include "../utils/common.hpp"
 
 /* 編輯距離：暴力搜尋 */
-int editDistanceDFS(const u32string &s, const u32string &t, int i, int j) {
+int editDistanceDFS(string s, string t, int i, int j) {
     // 若 s 和 t 皆為空字串，回傳 0
     if (i == 0 && j == 0)
         return 0;
@@ -29,7 +29,7 @@ int editDistanceDFS(const u32string &s, const u32string &t, int i, int j) {
 }
 
 /* 編輯距離：記憶化搜尋 */
-int editDistanceDFSMem(const u32string &s, const u32string &t, vector<vector<int>> &mem, int i, int j) {
+int editDistanceDFSMem(string s, string t, vector<vector<int>> &mem, int i, int j) {
     // 若 s 和 t 皆為空字串，回傳 0
     if (i == 0 && j == 0)
         return 0;
@@ -55,7 +55,7 @@ int editDistanceDFSMem(const u32string &s, const u32string &t, vector<vector<int
 }
 
 /* 編輯距離：動態規劃 */
-int editDistanceDP(const u32string &s, const u32string &t) {
+int editDistanceDP(string s, string t) {
     int n = s.length(), m = t.length();
     vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));
     // 狀態轉移：第一列和第一欄
@@ -81,7 +81,7 @@ int editDistanceDP(const u32string &s, const u32string &t) {
 }
 
 /* 編輯距離：空間最佳化後的動態規劃 */
-int editDistanceDPComp(const u32string &s, const u32string &t) {
+int editDistanceDPComp(string s, string t) {
     int n = s.length(), m = t.length();
     vector<int> dp(m + 1, 0);
     // 狀態轉移：第一列
@@ -111,26 +111,26 @@ int editDistanceDPComp(const u32string &s, const u32string &t) {
 
 /* 主程式 */
 int main() {
-    u32string s = U"bag";
-    u32string t = U"pack";
+    string s = "bag";
+    string t = "pack";
     int n = s.length(), m = t.length();
 
     // 暴力搜尋
     int res = editDistanceDFS(s, t, n, m);
-    cout << "至少需要編輯 " << res << " 步\n";
+    cout << "將 " << s << " 改成 " << t << " 至少需要編輯 " << res << " 步\n";
 
     // 記憶化搜尋
     vector<vector<int>> mem(n + 1, vector<int>(m + 1, -1));
     res = editDistanceDFSMem(s, t, mem, n, m);
-    cout << "至少需要編輯 " << res << " 步\n";
+    cout << "將 " << s << " 改成 " << t << " 至少需要編輯 " << res << " 步\n";
 
     // 動態規劃
     res = editDistanceDP(s, t);
-    cout << "至少需要編輯 " << res << " 步\n";
+    cout << "將 " << s << " 改成 " << t << " 至少需要編輯 " << res << " 步\n";
 
     // 空間最佳化後的動態規劃
     res = editDistanceDPComp(s, t);
-    cout << "至少需要編輯 " << res << " 步\n";
+    cout << "將 " << s << " 改成 " << t << " 至少需要編輯 " << res << " 步\n";
 
     return 0;
 }

@@ -10,8 +10,8 @@ import kotlin.math.min
 
 /* Редакционное расстояние: полный перебор */
 fun editDistanceDFS(
-    s: IntArray,
-    t: IntArray,
+    s: String,
+    t: String,
     i: Int,
     j: Int
 ): Int {
@@ -33,8 +33,8 @@ fun editDistanceDFS(
 
 /* Редакционное расстояние: поиск с мемоизацией */
 fun editDistanceDFSMem(
-    s: IntArray,
-    t: IntArray,
+    s: String,
+    t: String,
     mem: Array<IntArray>,
     i: Int,
     j: Int
@@ -59,9 +59,9 @@ fun editDistanceDFSMem(
 }
 
 /* Редакционное расстояние: динамическое программирование */
-fun editDistanceDP(s: IntArray, t: IntArray): Int {
-    val n = s.size
-    val m = t.size
+fun editDistanceDP(s: String, t: String): Int {
+    val n = s.length
+    val m = t.length
     val dp = Array(n + 1) { IntArray(m + 1) }
     // Переход: первая строка и первый столбец
     for (i in 1..n) {
@@ -86,9 +86,9 @@ fun editDistanceDP(s: IntArray, t: IntArray): Int {
 }
 
 /* Редакционное расстояние: динамическое программирование с экономией памяти */
-fun editDistanceDPComp(s: IntArray, t: IntArray): Int {
-    val n = s.size
-    val m = t.size
+fun editDistanceDPComp(s: String, t: String): Int {
+    val n = s.length
+    val m = t.length
     val dp = IntArray(m + 1)
     // Переход: первая строка
     for (j in 1..m) {
@@ -117,29 +117,27 @@ fun editDistanceDPComp(s: IntArray, t: IntArray): Int {
 
 /* Основная программа */
 fun main() {
-    val source = "bag"
-    val target = "pack"
-    val s = source.codePoints().toArray()
-    val t = target.codePoints().toArray()
-    val n = s.size
-    val m = t.size
+    val s = "bag"
+    val t = "pack"
+    val n = s.length
+    val m = t.length
 
     // Полный перебор
     var res = editDistanceDFS(s, t, n, m)
-    println("Для преобразования $source в $target требуется минимум правок: $res.")
+    println("Для преобразования $s в $t требуется минимум правок: $res.")
 
     // Поиск с мемоизацией
     val mem = Array(n + 1) { IntArray(m + 1) }
     for (row in mem)
         row.fill(-1)
     res = editDistanceDFSMem(s, t, mem, n, m)
-    println("Для преобразования $source в $target требуется минимум правок: $res.")
+    println("Для преобразования $s в $t требуется минимум правок: $res.")
 
     // Динамическое программирование
     res = editDistanceDP(s, t)
-    println("Для преобразования $source в $target требуется минимум правок: $res.")
+    println("Для преобразования $s в $t требуется минимум правок: $res.")
 
     // Динамическое программирование с экономией памяти
     res = editDistanceDPComp(s, t)
-    println("Для преобразования $source в $target требуется минимум правок: $res.")
+    println("Для преобразования $s в $t требуется минимум правок: $res.")
 }

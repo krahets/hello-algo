@@ -5,7 +5,7 @@
  */
 
 /* 编辑距离：暴力搜索 */
-function editDistanceDFS(s: string[], t: string[], i: number, j: number): number {
+function editDistanceDFS(s: string, t: string, i: number, j: number): number {
     // 若 s 和 t 都为空，则返回 0
     if (i === 0 && j === 0) return 0;
 
@@ -16,7 +16,7 @@ function editDistanceDFS(s: string[], t: string[], i: number, j: number): number
     if (j === 0) return i;
 
     // 若两字符相等，则直接跳过此两字符
-    if (s[i - 1] === t[j - 1])
+    if (s.charAt(i - 1) === t.charAt(j - 1))
         return editDistanceDFS(s, t, i - 1, j - 1);
 
     // 最少编辑步数 = 插入、删除、替换这三种操作的最少编辑步数 + 1
@@ -29,8 +29,8 @@ function editDistanceDFS(s: string[], t: string[], i: number, j: number): number
 
 /* 编辑距离：记忆化搜索 */
 function editDistanceDFSMem(
-    s: string[],
-    t: string[],
+    s: string,
+    t: string,
     mem: Array<Array<number>>,
     i: number,
     j: number
@@ -48,7 +48,7 @@ function editDistanceDFSMem(
     if (mem[i][j] !== -1) return mem[i][j];
 
     // 若两字符相等，则直接跳过此两字符
-    if (s[i - 1] === t[j - 1])
+    if (s.charAt(i - 1) === t.charAt(j - 1))
         return editDistanceDFSMem(s, t, mem, i - 1, j - 1);
 
     // 最少编辑步数 = 插入、删除、替换这三种操作的最少编辑步数 + 1
@@ -61,7 +61,7 @@ function editDistanceDFSMem(
 }
 
 /* 编辑距离：动态规划 */
-function editDistanceDP(s: string[], t: string[]): number {
+function editDistanceDP(s: string, t: string): number {
     const n = s.length,
         m = t.length;
     const dp = Array.from({ length: n + 1 }, () =>
@@ -77,7 +77,7 @@ function editDistanceDP(s: string[], t: string[]): number {
     // 状态转移：其余行和列
     for (let i = 1; i <= n; i++) {
         for (let j = 1; j <= m; j++) {
-            if (s[i - 1] === t[j - 1]) {
+            if (s.charAt(i - 1) === t.charAt(j - 1)) {
                 // 若两字符相等，则直接跳过此两字符
                 dp[i][j] = dp[i - 1][j - 1];
             } else {
@@ -91,7 +91,7 @@ function editDistanceDP(s: string[], t: string[]): number {
 }
 
 /* 编辑距离：空间优化后的动态规划 */
-function editDistanceDPComp(s: string[], t: string[]): number {
+function editDistanceDPComp(s: string, t: string): number {
     const n = s.length,
         m = t.length;
     const dp = new Array(m + 1).fill(0);
@@ -107,7 +107,7 @@ function editDistanceDPComp(s: string[], t: string[]): number {
         // 状态转移：其余列
         for (let j = 1; j <= m; j++) {
             const temp = dp[j];
-            if (s[i - 1] === t[j - 1]) {
+            if (s.charAt(i - 1) === t.charAt(j - 1)) {
                 // 若两字符相等，则直接跳过此两字符
                 dp[j] = leftup;
             } else {
@@ -121,30 +121,28 @@ function editDistanceDPComp(s: string[], t: string[]): number {
 }
 
 /* Driver Code */
-const source = 'bag';
-const target = 'pack';
-const s = Array.from(source);
-const t = Array.from(target);
+const s = 'bag';
+const t = 'pack';
 const n = s.length,
     m = t.length;
 
 // 暴力搜索
 let res = editDistanceDFS(s, t, n, m);
-console.log(`将 ${source} 更改为 ${target} 最少需要编辑 ${res} 步`);
+console.log(`将 ${s} 更改为 ${t} 最少需要编辑 ${res} 步`);
 
 // 记忆化搜索
 const mem = Array.from({ length: n + 1 }, () =>
     Array.from({ length: m + 1 }, () => -1)
 );
 res = editDistanceDFSMem(s, t, mem, n, m);
-console.log(`将 ${source} 更改为 ${target} 最少需要编辑 ${res} 步`);
+console.log(`将 ${s} 更改为 ${t} 最少需要编辑 ${res} 步`);
 
 // 动态规划
 res = editDistanceDP(s, t);
-console.log(`将 ${source} 更改为 ${target} 最少需要编辑 ${res} 步`);
+console.log(`将 ${s} 更改为 ${t} 最少需要编辑 ${res} 步`);
 
 // 空间优化后的动态规划
 res = editDistanceDPComp(s, t);
-console.log(`将 ${source} 更改为 ${target} 最少需要编辑 ${res} 步`);
+console.log(`将 ${s} 更改为 ${t} 最少需要编辑 ${res} 步`);
 
 export {};

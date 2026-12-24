@@ -5,7 +5,7 @@
  */
 
 /* 편집 거리: 완전 탐색 */
-function editDistanceDFS(s: string[], t: string[], i: number, j: number): number {
+function editDistanceDFS(s: string, t: string, i: number, j: number): number {
     // s와 t가 모두 비어 있으면 0을 반환한다
     if (i === 0 && j === 0) return 0;
 
@@ -16,7 +16,7 @@ function editDistanceDFS(s: string[], t: string[], i: number, j: number): number
     if (j === 0) return i;
 
     // 두 문자가 같으면 둘 다 건너뛴다
-    if (s[i - 1] === t[j - 1])
+    if (s.charAt(i - 1) === t.charAt(j - 1))
         return editDistanceDFS(s, t, i - 1, j - 1);
 
     // 최소 편집 횟수 = 삽입, 삭제, 교체 후 남은 편집 횟수의 최솟값 + 1
@@ -29,8 +29,8 @@ function editDistanceDFS(s: string[], t: string[], i: number, j: number): number
 
 /* 편집 거리: 메모이제이션 탐색 */
 function editDistanceDFSMem(
-    s: string[],
-    t: string[],
+    s: string,
+    t: string,
     mem: Array<Array<number>>,
     i: number,
     j: number
@@ -48,7 +48,7 @@ function editDistanceDFSMem(
     if (mem[i][j] !== -1) return mem[i][j];
 
     // 두 문자가 같으면 둘 다 건너뛴다
-    if (s[i - 1] === t[j - 1])
+    if (s.charAt(i - 1) === t.charAt(j - 1))
         return editDistanceDFSMem(s, t, mem, i - 1, j - 1);
 
     // 최소 편집 횟수 = 삽입, 삭제, 교체 후 남은 편집 횟수의 최솟값 + 1
@@ -61,7 +61,7 @@ function editDistanceDFSMem(
 }
 
 /* 편집 거리: 동적 계획법 */
-function editDistanceDP(s: string[], t: string[]): number {
+function editDistanceDP(s: string, t: string): number {
     const n = s.length,
         m = t.length;
     const dp = Array.from({ length: n + 1 }, () =>
@@ -77,7 +77,7 @@ function editDistanceDP(s: string[], t: string[]): number {
     // 상태 전이: 나머지 행과 열
     for (let i = 1; i <= n; i++) {
         for (let j = 1; j <= m; j++) {
-            if (s[i - 1] === t[j - 1]) {
+            if (s.charAt(i - 1) === t.charAt(j - 1)) {
                 // 두 문자가 같으면 둘 다 건너뛴다
                 dp[i][j] = dp[i - 1][j - 1];
             } else {
@@ -91,7 +91,7 @@ function editDistanceDP(s: string[], t: string[]): number {
 }
 
 /* 편집 거리: 공간 최적화 동적 계획법 */
-function editDistanceDPComp(s: string[], t: string[]): number {
+function editDistanceDPComp(s: string, t: string): number {
     const n = s.length,
         m = t.length;
     const dp = new Array(m + 1).fill(0);
@@ -107,7 +107,7 @@ function editDistanceDPComp(s: string[], t: string[]): number {
         // 상태 전이: 나머지 열
         for (let j = 1; j <= m; j++) {
             const temp = dp[j];
-            if (s[i - 1] === t[j - 1]) {
+            if (s.charAt(i - 1) === t.charAt(j - 1)) {
                 // 두 문자가 같으면 둘 다 건너뛴다
                 dp[j] = leftup;
             } else {
@@ -121,30 +121,28 @@ function editDistanceDPComp(s: string[], t: string[]): number {
 }
 
 /* 실행 예제 */
-const source = 'bag';
-const target = 'pack';
-const s = Array.from(source);
-const t = Array.from(target);
+const s = 'bag';
+const t = 'pack';
 const n = s.length,
     m = t.length;
 
 // 완전 탐색
 let res = editDistanceDFS(s, t, n, m);
-console.log(`문자열 ${source}에서 ${target}까지 최소 편집 횟수는 ${res}회`);
+console.log(`문자열 ${s}에서 ${t}까지 최소 편집 횟수는 ${res}회`);
 
 // 메모이제이션 탐색
 const mem = Array.from({ length: n + 1 }, () =>
     Array.from({ length: m + 1 }, () => -1)
 );
 res = editDistanceDFSMem(s, t, mem, n, m);
-console.log(`문자열 ${source}에서 ${target}까지 최소 편집 횟수는 ${res}회`);
+console.log(`문자열 ${s}에서 ${t}까지 최소 편집 횟수는 ${res}회`);
 
 // 동적 계획법
 res = editDistanceDP(s, t);
-console.log(`문자열 ${source}에서 ${target}까지 최소 편집 횟수는 ${res}회`);
+console.log(`문자열 ${s}에서 ${t}까지 최소 편집 횟수는 ${res}회`);
 
 // 공간 최적화 동적 계획법
 res = editDistanceDPComp(s, t);
-console.log(`문자열 ${source}에서 ${target}까지 최소 편집 횟수는 ${res}회`);
+console.log(`문자열 ${s}에서 ${t}까지 최소 편집 횟수는 ${res}회`);
 
 export {};

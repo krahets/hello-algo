@@ -5,7 +5,7 @@
  */
 
 /* 編輯距離：暴力搜尋 */
-func editDistanceDFS(s: [Unicode.Scalar], t: [Unicode.Scalar], i: Int, j: Int) -> Int {
+func editDistanceDFS(s: [Character], t: [Character], i: Int, j: Int) -> Int {
     // 若 s 和 t 皆為空字串，回傳 0
     if i == 0, j == 0 {
         return 0
@@ -31,7 +31,7 @@ func editDistanceDFS(s: [Unicode.Scalar], t: [Unicode.Scalar], i: Int, j: Int) -
 }
 
 /* 編輯距離：記憶化搜尋 */
-func editDistanceDFSMem(s: [Unicode.Scalar], t: [Unicode.Scalar], mem: inout [[Int]], i: Int, j: Int) -> Int {
+func editDistanceDFSMem(s: [Character], t: [Character], mem: inout [[Int]], i: Int, j: Int) -> Int {
     // 若 s 和 t 皆為空字串，回傳 0
     if i == 0, j == 0 {
         return 0
@@ -62,7 +62,7 @@ func editDistanceDFSMem(s: [Unicode.Scalar], t: [Unicode.Scalar], mem: inout [[I
 }
 
 /* 編輯距離：動態規劃 */
-func editDistanceDP(s: [Unicode.Scalar], t: [Unicode.Scalar]) -> Int {
+func editDistanceDP(s: [Character], t: [Character]) -> Int {
     let n = s.count
     let m = t.count
     var dp = Array(repeating: Array(repeating: 0, count: m + 1), count: n + 1)
@@ -89,7 +89,7 @@ func editDistanceDP(s: [Unicode.Scalar], t: [Unicode.Scalar]) -> Int {
 }
 
 /* 編輯距離：空間最佳化後的動態規劃 */
-func editDistanceDPComp(s: [Unicode.Scalar], t: [Unicode.Scalar]) -> Int {
+func editDistanceDPComp(s: [Character], t: [Character]) -> Int {
     let n = s.count
     let m = t.count
     var dp = Array(repeating: 0, count: m + 1)
@@ -124,8 +124,8 @@ enum EditDistance {
     static func main() {
         let source = "bag"
         let target = "pack"
-        let s = Array(source.unicodeScalars)
-        let t = Array(target.unicodeScalars)
+        let s = Array(source)
+        let t = Array(target)
         let n = s.count
         let m = t.count
 

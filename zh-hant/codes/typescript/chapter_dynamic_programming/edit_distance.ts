@@ -5,7 +5,7 @@
  */
 
 /* 編輯距離：暴力搜尋 */
-function editDistanceDFS(s: string[], t: string[], i: number, j: number): number {
+function editDistanceDFS(s: string, t: string, i: number, j: number): number {
     // 若 s 和 t 皆為空字串，回傳 0
     if (i === 0 && j === 0) return 0;
 
@@ -16,7 +16,7 @@ function editDistanceDFS(s: string[], t: string[], i: number, j: number): number
     if (j === 0) return i;
 
     // 若兩個字元相同，直接跳過這兩個字元
-    if (s[i - 1] === t[j - 1])
+    if (s.charAt(i - 1) === t.charAt(j - 1))
         return editDistanceDFS(s, t, i - 1, j - 1);
 
     // 最少編輯步數 = 插入、刪除、取代三種操作對應的最少步數中的最小值 + 1
@@ -29,8 +29,8 @@ function editDistanceDFS(s: string[], t: string[], i: number, j: number): number
 
 /* 編輯距離：記憶化搜尋 */
 function editDistanceDFSMem(
-    s: string[],
-    t: string[],
+    s: string,
+    t: string,
     mem: Array<Array<number>>,
     i: number,
     j: number
@@ -48,7 +48,7 @@ function editDistanceDFSMem(
     if (mem[i][j] !== -1) return mem[i][j];
 
     // 若兩個字元相同，直接跳過這兩個字元
-    if (s[i - 1] === t[j - 1])
+    if (s.charAt(i - 1) === t.charAt(j - 1))
         return editDistanceDFSMem(s, t, mem, i - 1, j - 1);
 
     // 最少編輯步數 = 插入、刪除、取代三種操作對應的最少步數中的最小值 + 1
@@ -61,7 +61,7 @@ function editDistanceDFSMem(
 }
 
 /* 編輯距離：動態規劃 */
-function editDistanceDP(s: string[], t: string[]): number {
+function editDistanceDP(s: string, t: string): number {
     const n = s.length,
         m = t.length;
     const dp = Array.from({ length: n + 1 }, () =>
@@ -77,7 +77,7 @@ function editDistanceDP(s: string[], t: string[]): number {
     // 狀態轉移：其餘各列與各欄
     for (let i = 1; i <= n; i++) {
         for (let j = 1; j <= m; j++) {
-            if (s[i - 1] === t[j - 1]) {
+            if (s.charAt(i - 1) === t.charAt(j - 1)) {
                 // 若兩個字元相同，直接跳過這兩個字元
                 dp[i][j] = dp[i - 1][j - 1];
             } else {
@@ -91,7 +91,7 @@ function editDistanceDP(s: string[], t: string[]): number {
 }
 
 /* 編輯距離：空間最佳化後的動態規劃 */
-function editDistanceDPComp(s: string[], t: string[]): number {
+function editDistanceDPComp(s: string, t: string): number {
     const n = s.length,
         m = t.length;
     const dp = new Array(m + 1).fill(0);
@@ -107,7 +107,7 @@ function editDistanceDPComp(s: string[], t: string[]): number {
         // 狀態轉移：其餘各欄
         for (let j = 1; j <= m; j++) {
             const temp = dp[j];
-            if (s[i - 1] === t[j - 1]) {
+            if (s.charAt(i - 1) === t.charAt(j - 1)) {
                 // 若兩個字元相同，直接跳過這兩個字元
                 dp[j] = leftup;
             } else {
@@ -121,30 +121,28 @@ function editDistanceDPComp(s: string[], t: string[]): number {
 }
 
 /* 主程式 */
-const source = 'bag';
-const target = 'pack';
-const s = Array.from(source);
-const t = Array.from(target);
+const s = 'bag';
+const t = 'pack';
 const n = s.length,
     m = t.length;
 
 // 暴力搜尋
 let res = editDistanceDFS(s, t, n, m);
-console.log(`將 ${source} 改成 ${target} 至少需要編輯 ${res} 步`);
+console.log(`將 ${s} 改成 ${t} 至少需要編輯 ${res} 步`);
 
 // 記憶化搜尋
 const mem = Array.from({ length: n + 1 }, () =>
     Array.from({ length: m + 1 }, () => -1)
 );
 res = editDistanceDFSMem(s, t, mem, n, m);
-console.log(`將 ${source} 改成 ${target} 至少需要編輯 ${res} 步`);
+console.log(`將 ${s} 改成 ${t} 至少需要編輯 ${res} 步`);
 
 // 動態規劃
 res = editDistanceDP(s, t);
-console.log(`將 ${source} 改成 ${target} 至少需要編輯 ${res} 步`);
+console.log(`將 ${s} 改成 ${t} 至少需要編輯 ${res} 步`);
 
 // 空間最佳化後的動態規劃
 res = editDistanceDPComp(s, t);
-console.log(`將 ${source} 改成 ${target} 至少需要編輯 ${res} 步`);
+console.log(`將 ${s} 改成 ${t} 至少需要編輯 ${res} 步`);
 
 export {};

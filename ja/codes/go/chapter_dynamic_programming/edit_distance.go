@@ -5,7 +5,7 @@
 package chapter_dynamic_programming
 
 /* 編集距離：全探索 */
-func editDistanceDFS(s, t []rune, i int, j int) int {
+func editDistanceDFS(s string, t string, i int, j int) int {
 	// s と t がともに空なら 0 を返す
 	if i == 0 && j == 0 {
 		return 0
@@ -31,7 +31,7 @@ func editDistanceDFS(s, t []rune, i int, j int) int {
 }
 
 /* 編集距離：メモ化探索 */
-func editDistanceDFSMem(s, t []rune, mem [][]int, i int, j int) int {
+func editDistanceDFSMem(s string, t string, mem [][]int, i int, j int) int {
 	// s と t がともに空なら 0 を返す
 	if i == 0 && j == 0 {
 		return 0
@@ -62,7 +62,7 @@ func editDistanceDFSMem(s, t []rune, mem [][]int, i int, j int) int {
 }
 
 /* 編集距離：動的計画法 */
-func editDistanceDP(s, t []rune) int {
+func editDistanceDP(s string, t string) int {
 	n := len(s)
 	m := len(t)
 	dp := make([][]int, n+1)
@@ -92,7 +92,7 @@ func editDistanceDP(s, t []rune) int {
 }
 
 /* 編集距離：使用メモリを削減した動的計画法 */
-func editDistanceDPComp(s, t []rune) int {
+func editDistanceDPComp(s string, t string) int {
 	n := len(s)
 	m := len(t)
 	dp := make([]int, m+1)
