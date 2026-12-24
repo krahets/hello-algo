@@ -4,6 +4,7 @@
  * Author: krahets (krahets@163.com)
  */
 
+#include <cstdint>
 #include "../utils/common.hpp"
 
 /* 加算ハッシュ */
@@ -38,10 +39,11 @@ int xorHash(string key) {
 
 /* 回転ハッシュ */
 int rotHash(string key) {
-    long long hash = 0;
+    std::uint32_t hash = 0;
     const int MODULUS = 1000000007;
     for (unsigned char c : key) {
-        hash = ((hash << 4) ^ (hash >> 28) ^ (int)c) % MODULUS;
+        hash = (hash << 4) | (hash >> 28);
+        hash = (hash ^ c) % MODULUS;
     }
     return (int)hash;
 }

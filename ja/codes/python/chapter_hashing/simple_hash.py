@@ -37,7 +37,8 @@ def rot_hash(key: str) -> int:
     hash = 0
     modulus = 1000000007
     for c in key:
-        hash = ((hash << 4) ^ (hash >> 28) ^ ord(c)) % modulus
+        hash = ((hash << 4) | (hash >> 28)) & 0xFFFFFFFF
+        hash = (hash ^ ord(c)) % modulus
     return hash
 
 

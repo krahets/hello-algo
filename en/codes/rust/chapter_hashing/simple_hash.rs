@@ -42,11 +42,11 @@ fn xor_hash(key: &str) -> i32 {
 
 /* Rotation hashing */
 fn rot_hash(key: &str) -> i32 {
-    let mut hash = 0_i64;
-    const MODULUS: i64 = 1000000007;
+    let mut hash = 0_u32;
+    const MODULUS: u32 = 1000000007;
 
     for c in key.chars() {
-        hash = ((hash << 4) ^ (hash >> 28) ^ c as i64) % MODULUS;
+        hash = (hash.rotate_left(4) ^ c as u32) % MODULUS;
     }
 
     hash as i32

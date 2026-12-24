@@ -40,14 +40,13 @@ func xorHash(key: String) -> Int {
 
 /* 회전 해시 */
 func rotHash(key: String) -> Int {
-    var hash = 0
-    let MODULUS = 1_000_000_007
-    for c in key {
-        for scalar in c.unicodeScalars {
-            hash = ((hash << 4) ^ (hash >> 28) ^ Int(scalar.value)) % MODULUS
-        }
+    var hash: UInt32 = 0
+    let MODULUS: UInt32 = 1_000_000_007
+    for b in key.utf8 {
+        hash = (hash << 4) | (hash >> 28)
+        hash = (hash ^ UInt32(b)) % MODULUS
     }
-    return hash
+    return Int(hash)
 }
 
 @main
