@@ -34,7 +34,7 @@ public class simple_hash {
         for (char c : key.toCharArray()) {
             hash ^= (int) c;
         }
-        return hash & MODULUS;
+        return hash % MODULUS;
     }
 
     /* 旋轉雜湊 */

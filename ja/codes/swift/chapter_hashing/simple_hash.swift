@@ -37,7 +37,7 @@ func xorHash(key: String) -> Int {
             hash ^= Int(scalar.value)
         }
     }
-    return hash & MODULUS
+    return hash % MODULUS
 }
 
 /* 回転ハッシュ */
