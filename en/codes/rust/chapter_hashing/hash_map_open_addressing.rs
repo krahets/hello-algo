@@ -49,32 +49,28 @@ impl HashMapOpenAddressing {
     /* Find the bucket index for key */
     fn find_bucket(&mut self, key: i32) -> usize {
         let mut index = self.hash_func(key);
-        let mut first_tombstone = -1;
-        // Probe linearly until an empty bucket is reached
-        while self.buckets[index].is_some() {
-            // If key is found, return its bucket index
-            if self.buckets[index].as_ref().unwrap().key == key {
+        let mut first_tombstone = None;
+        for _ in 0..self.capacity {
+            let Some(bucket) = &self.buckets[index] else {
+                break;
+            };
+            // Record the first deletion marker encountered
+            if Some(bucket) == self.TOMBSTONE.as_ref() {
+                first_tombstone.get_or_insert(index);
+            } else if bucket.key == key {
                 // If a deletion marker was found earlier, move the pair to that index
-                if first_tombstone != -1 {
-                    self.buckets[first_tombstone as usize] = self.buckets[index].take();
+                if let Some(first) = first_tombstone {
+                    self.buckets[first] = self.buckets[index].take();
                     self.buckets[index] = self.TOMBSTONE.clone();
-                    return first_tombstone as usize; // Return the new bucket index
+                    return first; // Return the new bucket index
                 }
                 return index; // Return the bucket index
-            }
-            // Record the first deletion marker encountered
-            if first_tombstone == -1 && self.buckets[index] == self.TOMBSTONE {
-                first_tombstone = index as i32;
             }
             // Compute the next bucket index, wrapping to the start at the end
             index = (index + 1) % self.capacity;
         }
         // If key is absent, return the index for insertion
-        if first_tombstone == -1 {
-            index
-        } else {
-            first_tombstone as usize
-        }
+        first_tombstone.unwrap_or(index)
     }
 
     /* Look up a value */

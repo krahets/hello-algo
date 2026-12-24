@@ -32,28 +32,26 @@ class HashMapOpenAddressing {
 
     /* Load factor */
     fun loadFactor(): Double {
-        return (size / capacity).toDouble()
+        return size.toDouble() / capacity
     }
 
     /* Find the bucket index for key */
     fun findBucket(key: Int): Int {
         var index = hashFunc(key)
         var firstTombstone = -1
-        // Probe linearly until an empty bucket is reached
-        while (buckets[index] != null) {
-            // If key is found, return its bucket index
-            if (buckets[index]?.key == key) {
+        for (i in 0..<capacity) {
+            val bucket = buckets[index] ?: break
+            // Record the first deletion marker encountered
+            if (bucket === TOMBSTONE) {
+                if (firstTombstone == -1) firstTombstone = index
+            } else if (bucket.key == key) {
                 // If a deletion marker was found earlier, move the pair to that index
                 if (firstTombstone != -1) {
-                    buckets[firstTombstone] = buckets[index]
+                    buckets[firstTombstone] = bucket
                     buckets[index] = TOMBSTONE
                     return firstTombstone // Return the new bucket index
                 }
                 return index // Return the bucket index
-            }
-            // Record the first deletion marker encountered
-            if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                firstTombstone = index
             }
             // Compute the next bucket index, wrapping to the start at the end
             index = (index + 1) % capacity

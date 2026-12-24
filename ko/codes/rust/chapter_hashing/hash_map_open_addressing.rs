@@ -49,32 +49,28 @@ impl HashMapOpenAddressing {
     /* key에 해당하는 버킷 인덱스 찾기 */
     fn find_bucket(&mut self, key: i32) -> usize {
         let mut index = self.hash_func(key);
-        let mut first_tombstone = -1;
-        // 선형 탐사 중 빈 버킷을 만나면 반복 종료
-        while self.buckets[index].is_some() {
-            // key를 만나면 해당 버킷 인덱스 반환
-            if self.buckets[index].as_ref().unwrap().key == key {
+        let mut first_tombstone = None;
+        for _ in 0..self.capacity {
+            let Some(bucket) = &self.buckets[index] else {
+                break;
+            };
+            // 처음 만난 삭제 표시의 위치 기록
+            if Some(bucket) == self.TOMBSTONE.as_ref() {
+                first_tombstone.get_or_insert(index);
+            } else if bucket.key == key {
                 // 앞서 삭제 표시를 만났으면 키-값 쌍을 그 위치로 이동
-                if first_tombstone != -1 {
-                    self.buckets[first_tombstone as usize] = self.buckets[index].take();
+                if let Some(first) = first_tombstone {
+                    self.buckets[first] = self.buckets[index].take();
                     self.buckets[index] = self.TOMBSTONE.clone();
-                    return first_tombstone as usize; // 옮긴 뒤의 버킷 인덱스 반환
+                    return first; // 옮긴 뒤의 버킷 인덱스 반환
                 }
                 return index; // 버킷 인덱스 반환
-            }
-            // 처음 만난 삭제 표시의 위치 기록
-            if first_tombstone == -1 && self.buckets[index] == self.TOMBSTONE {
-                first_tombstone = index as i32;
             }
             // 다음 버킷 인덱스 계산. 끝을 지나면 처음으로 돌아감
             index = (index + 1) % self.capacity;
         }
         // key가 없으면 삽입할 위치의 인덱스 반환
-        if first_tombstone == -1 {
-            index
-        } else {
-            first_tombstone as usize
-        }
+        first_tombstone.unwrap_or(index)
     }
 
     /* 조회 */

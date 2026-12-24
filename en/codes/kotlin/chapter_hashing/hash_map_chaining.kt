@@ -33,7 +33,7 @@ class HashMapChaining {
 
     /* Load factor */
     fun loadFactor(): Double {
-        return (size / capacity).toDouble()
+        return size.toDouble() / capacity
     }
 
     /* Look up a value */

@@ -68,21 +68,24 @@ double loadFactor(HashMapOpenAddressing *hashMap) {
 int findBucket(HashMapOpenAddressing *hashMap, int key) {
     int index = hashFunc(hashMap, key);
     int firstTombstone = -1;
-    // Probe linearly until an empty bucket is reached
-    while (hashMap->buckets[index] != NULL) {
-        // If key is found, return its bucket index
-        if (hashMap->buckets[index]->key == key) {
+    for (int i = 0; i < hashMap->capacity; i++) {
+        Pair *bucket = hashMap->buckets[index];
+        if (bucket == NULL) {
+            break;
+        }
+        // Record the first deletion marker encountered
+        if (bucket == hashMap->TOMBSTONE) {
+            if (firstTombstone == -1) {
+                firstTombstone = index;
+            }
+        } else if (bucket->key == key) {
             // If a deletion marker was found earlier, move the pair to that index
             if (firstTombstone != -1) {
-                hashMap->buckets[firstTombstone] = hashMap->buckets[index];
+                hashMap->buckets[firstTombstone] = bucket;
                 hashMap->buckets[index] = hashMap->TOMBSTONE;
                 return firstTombstone; // Return the new bucket index
             }
             return index; // Return the bucket index
-        }
-        // Record the first deletion marker encountered
-        if (firstTombstone == -1 && hashMap->buckets[index] == hashMap->TOMBSTONE) {
-            firstTombstone = index;
         }
         // Compute the next bucket index, wrapping to the start at the end
         index = (index + 1) % hashMap->capacity;

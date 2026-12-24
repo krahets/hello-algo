@@ -33,7 +33,7 @@ class HashMapChaining {
 
     /* 负载因子 */
     fun loadFactor(): Double {
-        return (size / capacity).toDouble()
+        return size.toDouble() / capacity
     }
 
     /* 查询操作 */

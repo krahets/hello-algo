@@ -45,21 +45,24 @@ class HashMapOpenAddressing {
     int findBucket(int key) {
         int index = hashFunc(key);
         int firstTombstone = -1;
-        // 進行線性探測，遇到空桶就跳出迴圈
-        while (buckets[index] != nullptr) {
-            // 若遇到 key，回傳對應的桶索引
-            if (buckets[index]->key == key) {
+        for (int i = 0; i < capacity; i++) {
+            Pair *bucket = buckets[index];
+            if (bucket == nullptr) {
+                break;
+            }
+            // 記錄遇到的第一個刪除標記
+            if (bucket == TOMBSTONE) {
+                if (firstTombstone == -1) {
+                    firstTombstone = index;
+                }
+            } else if (bucket->key == key) {
                 // 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置
                 if (firstTombstone != -1) {
-                    buckets[firstTombstone] = buckets[index];
+                    buckets[firstTombstone] = bucket;
                     buckets[index] = TOMBSTONE;
                     return firstTombstone; // 回傳移動後的桶索引
                 }
                 return index; // 回傳桶索引
-            }
-            // 記錄遇到的第一個刪除標記
-            if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                firstTombstone = index;
             }
             // 計算桶索引，超過陣列尾端就回到開頭
             index = (index + 1) % capacity;

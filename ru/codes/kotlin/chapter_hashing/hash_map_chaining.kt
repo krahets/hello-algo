@@ -33,7 +33,7 @@ class HashMapChaining {
 
     /* Коэффициент заполнения */
     fun loadFactor(): Double {
-        return (size / capacity).toDouble()
+        return size.toDouble() / capacity
     }
 
     /* Поиск */

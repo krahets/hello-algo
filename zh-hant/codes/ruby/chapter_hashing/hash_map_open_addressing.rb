@@ -33,20 +33,21 @@ class HashMapOpenAddressing
   def find_bucket(key)
     index = hash_func(key)
     first_tombstone = -1
-    # 進行線性探測，遇到空桶就跳出迴圈
-    while !@buckets[index].nil?
-      # 若遇到 key，回傳對應的桶索引
-      if @buckets[index].key == key
+    @capacity.times do
+      bucket = @buckets[index]
+      break if bucket.nil?
+      # 記錄遇到的第一個刪除標記
+      if bucket.equal?(TOMBSTONE)
+        first_tombstone = index if first_tombstone == -1
+      elsif bucket.key == key
         # 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置
         if first_tombstone != -1
-          @buckets[first_tombstone] = @buckets[index]
+          @buckets[first_tombstone] = bucket
           @buckets[index] = TOMBSTONE
           return first_tombstone # 回傳移動後的桶索引
         end
         return index # 回傳桶索引
       end
-      # 記錄遇到的第一個刪除標記
-      first_tombstone = index if first_tombstone == -1 && @buckets[index] == TOMBSTONE
       # 計算桶索引，超過陣列尾端就回到開頭
       index = (index + 1) % @capacity
     end

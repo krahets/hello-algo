@@ -32,28 +32,26 @@ class HashMapOpenAddressing {
 
     /* Коэффициент заполнения */
     fun loadFactor(): Double {
-        return (size / capacity).toDouble()
+        return size.toDouble() / capacity
     }
 
     /* Найти индекс корзины для ключа key */
     fun findBucket(key: Int): Int {
         var index = hashFunc(key)
         var firstTombstone = -1
-        // Линейное пробирование до первой пустой корзины
-        while (buckets[index] != null) {
-            // При совпадении ключа key вернуть индекс его корзины
-            if (buckets[index]?.key == key) {
+        for (i in 0..<capacity) {
+            val bucket = buckets[index] ?: break
+            // Запомнить первую встретившуюся метку удаления
+            if (bucket === TOMBSTONE) {
+                if (firstTombstone == -1) firstTombstone = index
+            } else if (bucket.key == key) {
                 // Если ранее встретилась метка удаления, переместить пару на её место
                 if (firstTombstone != -1) {
-                    buckets[firstTombstone] = buckets[index]
+                    buckets[firstTombstone] = bucket
                     buckets[index] = TOMBSTONE
                     return firstTombstone // Вернуть индекс корзины после перемещения
                 }
                 return index // Вернуть индекс корзины
-            }
-            // Запомнить первую встретившуюся метку удаления
-            if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                firstTombstone = index
             }
             // Вычислить индекс корзины, после конца массива перейти в начало
             index = (index + 1) % capacity

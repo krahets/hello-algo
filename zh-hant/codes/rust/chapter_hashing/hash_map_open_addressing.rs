@@ -49,32 +49,28 @@ impl HashMapOpenAddressing {
     /* 尋找 key 對應的桶索引 */
     fn find_bucket(&mut self, key: i32) -> usize {
         let mut index = self.hash_func(key);
-        let mut first_tombstone = -1;
-        // 進行線性探測，遇到空桶就跳出迴圈
-        while self.buckets[index].is_some() {
-            // 若遇到 key，回傳對應的桶索引
-            if self.buckets[index].as_ref().unwrap().key == key {
+        let mut first_tombstone = None;
+        for _ in 0..self.capacity {
+            let Some(bucket) = &self.buckets[index] else {
+                break;
+            };
+            // 記錄遇到的第一個刪除標記
+            if Some(bucket) == self.TOMBSTONE.as_ref() {
+                first_tombstone.get_or_insert(index);
+            } else if bucket.key == key {
                 // 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置
-                if first_tombstone != -1 {
-                    self.buckets[first_tombstone as usize] = self.buckets[index].take();
+                if let Some(first) = first_tombstone {
+                    self.buckets[first] = self.buckets[index].take();
                     self.buckets[index] = self.TOMBSTONE.clone();
-                    return first_tombstone as usize; // 回傳移動後的桶索引
+                    return first; // 回傳移動後的桶索引
                 }
                 return index; // 回傳桶索引
-            }
-            // 記錄遇到的第一個刪除標記
-            if first_tombstone == -1 && self.buckets[index] == self.TOMBSTONE {
-                first_tombstone = index as i32;
             }
             // 計算桶索引，超過陣列尾端就回到開頭
             index = (index + 1) % self.capacity;
         }
         // 若 key 不存在，回傳可插入位置的索引
-        if first_tombstone == -1 {
-            index
-        } else {
-            first_tombstone as usize
-        }
+        first_tombstone.unwrap_or(index)
     }
 
     /* 查詢操作 */
