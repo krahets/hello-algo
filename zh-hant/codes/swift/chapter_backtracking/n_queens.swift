@@ -36,10 +36,6 @@ func backtrack(row: Int, n: Int, state: inout [[String]], res: inout [[[String]]
 
 /* 求解 n 皇后問題 */
 func nQueens(n: Int) -> [[[String]]] {
-    // 空棋盤只有一種擺法，即不放置任何皇后
-    if n == 0 {
-        return [[]]
-    }
     // 初始化 n*n 棋盤，'Q' 代表皇后，'#' 代表空位
     var state = Array(repeating: Array(repeating: "#", count: n), count: n)
     var cols = Array(repeating: false, count: n) // 記錄各欄是否已有皇后

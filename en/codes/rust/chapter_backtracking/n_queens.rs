@@ -40,10 +40,6 @@ fn backtrack(
 
 /* Solve the n-queens problem */
 fn n_queens(n: usize) -> Vec<Vec<Vec<String>>> {
-    // An empty board has one solution: place no queens
-    if n == 0 {
-        return vec![vec![]];
-    }
     // Set up an n-by-n board with 'Q' for a queen and '#' for an empty square
     let mut state: Vec<Vec<String>> = vec![vec!["#".to_string(); n]; n];
     let mut cols = vec![false; n]; // Track occupied columns

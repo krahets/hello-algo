@@ -40,9 +40,6 @@ public class n_queens {
 
     /* 求解 n 皇后問題 */
     List<List<List<string>>> NQueens(int n) {
-        // 空棋盤只有一種擺法，即不放置任何皇后
-        if (n == 0)
-            return [[]];
         // 初始化 n*n 棋盤，'Q' 代表皇后，'#' 代表空位
         List<List<string>> state = [];
         for (int i = 0; i < n; i++) {

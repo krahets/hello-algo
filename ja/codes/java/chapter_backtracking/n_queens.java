@@ -42,9 +42,6 @@ public class n_queens {
 
     /* n クイーン問題を解く */
     public static List<List<List<String>>> nQueens(int n) {
-        // 空の盤面では、クイーンを 1 つも置かない方法が唯一の解となる
-        if (n == 0)
-            return List.of(List.of());
         // n*n の盤面を初期化する。'Q' はクイーン、'#' は空きマスを表す
         List<List<String>> state = new ArrayList<>();
         for (int i = 0; i < n; i++) {

@@ -38,10 +38,6 @@ func backtrack(row, n int, state *[][]string, res *[][][]string, cols, diags1, d
 
 /* n クイーン問題を解く */
 func nQueens(n int) [][][]string {
-	// 空の盤面では、クイーンを 1 つも置かない方法が唯一の解となる
-	if n == 0 {
-		return [][][]string{{}}
-	}
 	// n*n の盤面を初期化する。'Q' はクイーン、'#' は空きマスを表す
 	state := make([][]string, n)
 	for i := 0; i < n; i++ {

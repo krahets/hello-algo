@@ -48,8 +48,6 @@ void backtrack(
 
 /* n クイーン問題を解く */
 List<List<List<String>>> nQueens(int n) {
-  // 空の盤面では、クイーンを 1 つも置かない方法が唯一の解となる
-  if (n == 0) return [[]];
   // n*n の盤面を初期化する。'Q' はクイーン、'#' は空きマスを表す
   List<List<String>> state = List.generate(n, (index) => List.filled(n, "#"));
   List<bool> cols = List.filled(n, false); // 各列にクイーンがあるか記録する

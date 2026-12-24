@@ -48,8 +48,6 @@ void backtrack(
 
 /* n-퀸 문제 풀기 */
 List<List<List<String>>> nQueens(int n) {
-  // 빈 체스판에는 퀸을 하나도 놓지 않는 한 가지 방법만 있다
-  if (n == 0) return [[]];
   // n*n 크기의 체스판을 초기화한다. 'Q'는 퀸, '#'은 빈칸이다
   List<List<String>> state = List.generate(n, (index) => List.filled(n, "#"));
   List<bool> cols = List.filled(n, false); // 각 열에 퀸이 있는지 기록한다

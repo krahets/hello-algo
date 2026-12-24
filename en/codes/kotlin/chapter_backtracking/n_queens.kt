@@ -50,8 +50,6 @@ fun backtrack(
 
 /* Solve the n-queens problem */
 fun nQueens(n: Int): MutableList<MutableList<MutableList<String>>?> {
-    // An empty board has one solution: place no queens
-    if (n == 0) return mutableListOf(mutableListOf())
     // Set up an n-by-n board with 'Q' for a queen and '#' for an empty square
     val state = mutableListOf<MutableList<String>>()
     for (i in 0..<n) {

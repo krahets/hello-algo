@@ -35,9 +35,6 @@ void backtrack(int row, int n, vector<vector<string>> &state, vector<vector<vect
 
 /* n クイーン問題を解く */
 vector<vector<vector<string>>> nQueens(int n) {
-    // 空の盤面では、クイーンを 1 つも置かない方法が唯一の解となる
-    if (n == 0)
-        return {{}};
     // n*n の盤面を初期化する。'Q' はクイーン、'#' は空きマスを表す
     vector<vector<string>> state(n, vector<string>(n, "#"));
     vector<bool> cols(n, false);           // 各列にクイーンがあるか記録する

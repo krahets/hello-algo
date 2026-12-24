@@ -27,8 +27,8 @@ void backtrack(int row, int n, char state[MAX_SIZE][MAX_SIZE + 1], Solutions *re
             if (res->boards == NULL)
                 exit(EXIT_FAILURE);
         }
-        char **board = n == 0 ? NULL : malloc(n * sizeof(char *));
-        if (n > 0 && board == NULL)
+        char **board = malloc(n * sizeof(char *));
+        if (board == NULL)
             exit(EXIT_FAILURE);
         for (int i = 0; i < n; ++i) {
             board[i] = malloc(n + 1);
@@ -61,7 +61,7 @@ void backtrack(int row, int n, char state[MAX_SIZE][MAX_SIZE + 1], Solutions *re
 /* Solve the n-queens problem */
 char ***nQueens(int n, size_t *returnSize) {
     *returnSize = 0;
-    if (n < 0 || n > MAX_SIZE)
+    if (n < 1 || n > MAX_SIZE)
         return NULL;
     char state[MAX_SIZE][MAX_SIZE + 1];
     // Set up an n-by-n board with 'Q' for a queen and '#' for an empty square

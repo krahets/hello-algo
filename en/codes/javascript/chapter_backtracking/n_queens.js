@@ -32,8 +32,6 @@ function backtrack(row, n, state, res, cols, diags1, diags2) {
 
 /* Solve the n-queens problem */
 function nQueens(n) {
-    // An empty board has one solution: place no queens
-    if (n === 0) return [[]];
     // Set up an n-by-n board with 'Q' for a queen and '#' for an empty square
     const state = Array.from({ length: n }, () => Array(n).fill('#'));
     const cols = Array(n).fill(false); // Track occupied columns

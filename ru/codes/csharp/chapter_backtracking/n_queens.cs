@@ -40,9 +40,6 @@ public class n_queens {
 
     /* Решение задачи о n ферзях */
     List<List<List<string>>> NQueens(int n) {
-        // У пустой доски одно решение — не ставить ни одного ферзя
-        if (n == 0)
-            return [[]];
         // Создаём доску n*n, где 'Q' обозначает ферзя, а '#' — пустую клетку
         List<List<string>> state = [];
         for (int i = 0; i < n; i++) {
