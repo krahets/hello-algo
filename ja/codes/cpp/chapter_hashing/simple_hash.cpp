@@ -48,7 +48,7 @@ int rotHash(string key) {
 
 /* 実行例 */
 int main() {
-    string key = "Hello 算法";
+    string key = "Hello Algo";
 
     int hash = addHash(key);
     cout << "加算ハッシュの値は " << hash << endl;

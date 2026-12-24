@@ -29,7 +29,7 @@ def xor_hash(key)
   hash = 0
   modulus = 1_000_000_007
 
-  key.encode(Encoding::UTF_8).each_byte { |b| hash ^= b }
+  key.each_char { |c| hash ^= c.ord }
 
   hash % modulus
 end
@@ -39,14 +39,14 @@ def rot_hash(key)
   hash = 0
   modulus = 1_000_000_007
 
-  key.each_char { |c| hash = (hash << 4) ^ (hash >> 28) ^ c.ord }
+  key.each_char { |c| hash = ((hash << 4) ^ (hash >> 28) ^ c.ord) % modulus }
 
-  hash % modulus
+  hash
 end
 
 ### Driver code ###
 if __FILE__ == $0
-  key = "Hello 算法"
+  key = "Hello Algo"
 
   hash = add_hash(key)
   puts "Additive hash value: #{hash}"

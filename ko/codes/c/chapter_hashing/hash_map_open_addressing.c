@@ -108,6 +108,11 @@ char *get(HashMapOpenAddressing *hashMap, int key) {
 
 /* 추가 */
 void put(HashMapOpenAddressing *hashMap, int key, char *val) {
+    // 크기 조정이나 갱신으로 원래 값이 무효화되기 전에 val을 복사한다
+    char *valCopy = malloc(strlen(val) + 1);
+    if (valCopy == NULL)
+        exit(EXIT_FAILURE);
+    strcpy(valCopy, val);
     // 적재율이 임계값을 넘으면 용량 늘리기
     if (loadFactor(hashMap) > hashMap->loadThres) {
         extend(hashMap);
@@ -117,17 +122,13 @@ void put(HashMapOpenAddressing *hashMap, int key, char *val) {
     // 키-값 쌍을 찾으면 val을 덮어쓰고 반환
     if (hashMap->buckets[index] != NULL && hashMap->buckets[index] != hashMap->TOMBSTONE) {
         free(hashMap->buckets[index]->val);
-        hashMap->buckets[index]->val = (char *)malloc(strlen(val) + 1);
-        strcpy(hashMap->buckets[index]->val, val);
-        hashMap->buckets[index]->val[strlen(val)] = '\0';
+        hashMap->buckets[index]->val = valCopy;
         return;
     }
     // 키-값 쌍이 없으면 새로 추가
     Pair *pair = (Pair *)malloc(sizeof(Pair));
     pair->key = key;
-    pair->val = (char *)malloc(strlen(val) + 1);
-    strcpy(pair->val, val);
-    pair->val[strlen(val)] = '\0';
+    pair->val = valCopy;
 
     hashMap->buckets[index] = pair;
     hashMap->size++;

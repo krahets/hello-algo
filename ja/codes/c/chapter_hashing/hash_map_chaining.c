@@ -14,7 +14,7 @@
 /* キーと値のペア */
 typedef struct {
     int key;
-    char val[MAX_SIZE];
+    char val[MAX_SIZE + 1];
 } Pair;
 
 /* 連結リストのノード */
@@ -118,6 +118,9 @@ void extend(HashMapChaining *hashMap) {
 
 /* 追加 */
 void put(HashMapChaining *hashMap, int key, const char *val) {
+    // 拡張や更新で元の値が無効になる前に val をコピーする
+    Pair pair = {key, ""};
+    snprintf(pair.val, sizeof(pair.val), "%s", val);
     // 負荷率がしきい値を超えたら表を拡張する
     if (loadFactor(hashMap) > hashMap->loadThres) {
         extend(hashMap);
@@ -127,15 +130,14 @@ void put(HashMapChaining *hashMap, int key, const char *val) {
     Node *cur = hashMap->buckets[index];
     while (cur) {
         if (cur->pair->key == key) {
-            strcpy(cur->pair->val, val); // 指定の key が見つかったら対応する val を更新して処理を終える
+            *cur->pair = pair; // 指定の key が見つかったら対応する val を更新して処理を終える
             return;
         }
         cur = cur->next;
     }
     // key がなければ連結リストの先頭にペアを追加する
     Pair *newPair = (Pair *)malloc(sizeof(Pair));
-    newPair->key = key;
-    strcpy(newPair->val, val);
+    *newPair = pair;
     Node *newNode = (Node *)malloc(sizeof(Node));
     newNode->pair = newPair;
     newNode->next = hashMap->buckets[index];

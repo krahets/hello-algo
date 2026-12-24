@@ -27,8 +27,8 @@ def xor_hash(key: str) -> int:
     """XOR hashing"""
     hash = 0
     modulus = 1000000007
-    for b in key.encode("utf-8"):
-        hash ^= b
+    for c in key:
+        hash ^= ord(c)
     return hash % modulus
 
 
@@ -37,13 +37,13 @@ def rot_hash(key: str) -> int:
     hash = 0
     modulus = 1000000007
     for c in key:
-        hash = (hash << 4) ^ (hash >> 28) ^ ord(c)
-    return hash % modulus
+        hash = ((hash << 4) ^ (hash >> 28) ^ ord(c)) % modulus
+    return hash
 
 
 """Driver Code"""
 if __name__ == "__main__":
-    key = "Hello 算法"
+    key = "Hello Algo"
 
     hash = add_hash(key)
     print(f"Additive hash value: {hash}")

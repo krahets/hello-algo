@@ -39,18 +39,18 @@ Cryptographic applications need stronger security properties to prevent someone 
 
 ## Designing a hash algorithm
 
-Designing a hash algorithm is complex and requires balancing many factors. For less demanding applications, however, we can design simple algorithms.
+Designing a hash algorithm is complex and requires balancing many factors. For less demanding applications, however, we can design simple algorithms. The following four algorithms take ASCII strings as input.
 
 - **Additive hashing** adds the ASCII codes of all the input characters and uses the sum as the hash value.
 - **Multiplicative hashing** mixes the character contributions by multiplying the running hash by a constant each round and accumulating each character’s ASCII code.
-- **XOR hashing** encodes the string as UTF-8, then starts with 0 and applies XOR to each byte in turn.
-- **Rotation hashing** rotates the running hash before incorporating the ASCII code of each character.
+- **XOR hashing** starts at 0 and applies XOR to the running hash and the ASCII code of each character in turn.
+- **Rotation hashing** shifts the current hash 4 bits to the left and, separately, 28 bits to the right. It combines both results and the ASCII code of the current character using XOR.
 
 ```src
 [file]{simple_hash}-[class]{}-[func]{rot_hash}
 ```
 
-Each algorithm takes the result modulo the large prime $1000000007$ as its final step to keep the hash in a suitable range. Why use a prime modulus? What can go wrong with a composite modulus?
+All four algorithms use the large prime $1000000007$ as the modulus to keep the hash in a suitable range. Why use a prime modulus? What can go wrong with a composite modulus?
 
 **A large prime modulus gives the best chance of distributing hash values evenly**. Because a prime shares no nontrivial factor with numbers that are not its multiples, it can reduce periodic patterns introduced by the remainder operation and help avoid collisions.
 

@@ -108,6 +108,11 @@ char *get(HashMapOpenAddressing *hashMap, int key) {
 
 /* Insert a key-value pair */
 void put(HashMapOpenAddressing *hashMap, int key, char *val) {
+    // Copy val before resizing or updating the table can invalidate it
+    char *valCopy = malloc(strlen(val) + 1);
+    if (valCopy == NULL)
+        exit(EXIT_FAILURE);
+    strcpy(valCopy, val);
     // Expand the table when the load factor exceeds the threshold
     if (loadFactor(hashMap) > hashMap->loadThres) {
         extend(hashMap);
@@ -117,17 +122,13 @@ void put(HashMapOpenAddressing *hashMap, int key, char *val) {
     // If the pair is found, overwrite val and return
     if (hashMap->buckets[index] != NULL && hashMap->buckets[index] != hashMap->TOMBSTONE) {
         free(hashMap->buckets[index]->val);
-        hashMap->buckets[index]->val = (char *)malloc(strlen(val) + 1);
-        strcpy(hashMap->buckets[index]->val, val);
-        hashMap->buckets[index]->val[strlen(val)] = '\0';
+        hashMap->buckets[index]->val = valCopy;
         return;
     }
     // If the pair is absent, insert it
     Pair *pair = (Pair *)malloc(sizeof(Pair));
     pair->key = key;
-    pair->val = (char *)malloc(strlen(val) + 1);
-    strcpy(pair->val, val);
-    pair->val[strlen(val)] = '\0';
+    pair->val = valCopy;
 
     hashMap->buckets[index] = pair;
     hashMap->size++;

@@ -4,59 +4,45 @@
  * Author: krahets (krahets163.com)
  */
 
-#include "my_heap.c"
+#include "../utils/common.h"
 
-/* Push an element onto the heap */
-void pushMinHeap(MaxHeap *maxHeap, int val) {
-    // Negate the elements
-    push(maxHeap, -val);
-}
-
-/* Pop an element from the heap */
-int popMinHeap(MaxHeap *maxHeap) {
-    // Negate the elements
-    return -pop(maxHeap);
-}
-
-/* Peek at the root */
-int peekMinHeap(MaxHeap *maxHeap) {
-    // Negate the elements
-    return -peek(maxHeap);
-}
-
-/* Retrieve the elements in the heap */
-int *getMinHeap(MaxHeap *maxHeap) {
-    // Negate each heap element and store it in the res array
-    int *res = (int *)malloc(maxHeap->size * sizeof(int));
-    for (int i = 0; i < maxHeap->size; i++) {
-        res[i] = -maxHeap->data[i];
+/* Sift down from node i */
+void siftDownMin(int *heap, int size, int i) {
+    while (i < size / 2) {
+        // Choose the smaller child
+        int child = 2 * i + 1;
+        if (child + 1 < size && heap[child + 1] < heap[child])
+            child++;
+        if (heap[i] <= heap[child])
+            break;
+        int temp = heap[i];
+        heap[i] = heap[child];
+        heap[child] = temp;
+        i = child;
     }
-    return res;
 }
 
 /* Find the k largest elements in an array using a heap */
 int *topKHeap(int *nums, int sizeNums, int k) {
     if (k == 0)
         return NULL;
-    // Initialize a min-heap
-    // Negate all values so the max-heap acts as a min-heap
-    MaxHeap *maxHeap = newMaxHeap(nums, 0);
-    // Push the first k array elements onto the heap
-    for (int i = 0; i < k; i++) {
-        pushMinHeap(maxHeap, nums[i]);
+    // Build a min-heap from the first k elements
+    int *heap = malloc(k * sizeof(int));
+    if (heap == NULL)
+        exit(EXIT_FAILURE);
+    memcpy(heap, nums, k * sizeof(int));
+    for (int i = k / 2 - 1; i >= 0; i--) {
+        siftDownMin(heap, k, i);
     }
     // Starting with element k+1, keep the heap size at k
     for (int i = k; i < sizeNums; i++) {
-        // If the current element exceeds the root, pop the root and push the current element
-        if (nums[i] > peekMinHeap(maxHeap)) {
-            popMinHeap(maxHeap);
-            pushMinHeap(maxHeap, nums[i]);
+        // If the current element is larger than the root, replace the root and sift down
+        if (nums[i] > heap[0]) {
+            heap[0] = nums[i];
+            siftDownMin(heap, k, 0);
         }
     }
-    int *res = getMinHeap(maxHeap);
-    // Free the memory
-    delMaxHeap(maxHeap);
-    return res;
+    return heap;
 }
 
 /* Driver code */

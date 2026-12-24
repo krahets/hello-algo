@@ -48,7 +48,7 @@ int rotHash(string key) {
 
 /* Driver code */
 int main() {
-    string key = "Hello 算法";
+    string key = "Hello Algo";
 
     int hash = addHash(key);
     cout << "Additive hash value: " << hash << endl;

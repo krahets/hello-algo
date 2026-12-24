@@ -108,6 +108,11 @@ char *get(HashMapOpenAddressing *hashMap, int key) {
 
 /* 添加操作 */
 void put(HashMapOpenAddressing *hashMap, int key, char *val) {
+    // 先复制 val，以免扩容或更新时原值失效
+    char *valCopy = malloc(strlen(val) + 1);
+    if (valCopy == NULL)
+        exit(EXIT_FAILURE);
+    strcpy(valCopy, val);
     // 当负载因子超过阈值时，执行扩容
     if (loadFactor(hashMap) > hashMap->loadThres) {
         extend(hashMap);
@@ -117,17 +122,13 @@ void put(HashMapOpenAddressing *hashMap, int key, char *val) {
     // 若找到键值对，则覆盖 val 并返回
     if (hashMap->buckets[index] != NULL && hashMap->buckets[index] != hashMap->TOMBSTONE) {
         free(hashMap->buckets[index]->val);
-        hashMap->buckets[index]->val = (char *)malloc(strlen(val) + 1);
-        strcpy(hashMap->buckets[index]->val, val);
-        hashMap->buckets[index]->val[strlen(val)] = '\0';
+        hashMap->buckets[index]->val = valCopy;
         return;
     }
     // 若键值对不存在，则添加该键值对
     Pair *pair = (Pair *)malloc(sizeof(Pair));
     pair->key = key;
-    pair->val = (char *)malloc(strlen(val) + 1);
-    strcpy(pair->val, val);
-    pair->val[strlen(val)] = '\0';
+    pair->val = valCopy;
 
     hashMap->buckets[index] = pair;
     hashMap->size++;

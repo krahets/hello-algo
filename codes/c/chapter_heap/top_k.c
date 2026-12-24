@@ -4,59 +4,45 @@
  * Author: krahets (krahets163.com)
  */
 
-#include "my_heap.c"
+#include "../utils/common.h"
 
-/* 元素入堆 */
-void pushMinHeap(MaxHeap *maxHeap, int val) {
-    // 元素取反
-    push(maxHeap, -val);
-}
-
-/* 元素出堆 */
-int popMinHeap(MaxHeap *maxHeap) {
-    // 元素取反
-    return -pop(maxHeap);
-}
-
-/* 访问堆顶元素 */
-int peekMinHeap(MaxHeap *maxHeap) {
-    // 元素取反
-    return -peek(maxHeap);
-}
-
-/* 取出堆中元素 */
-int *getMinHeap(MaxHeap *maxHeap) {
-    // 将堆中所有元素取反并存入 res 数组
-    int *res = (int *)malloc(maxHeap->size * sizeof(int));
-    for (int i = 0; i < maxHeap->size; i++) {
-        res[i] = -maxHeap->data[i];
+/* 从节点 i 开始，从顶至底堆化 */
+void siftDownMin(int *heap, int size, int i) {
+    while (i < size / 2) {
+        // 选出值较小的子节点
+        int child = 2 * i + 1;
+        if (child + 1 < size && heap[child + 1] < heap[child])
+            child++;
+        if (heap[i] <= heap[child])
+            break;
+        int temp = heap[i];
+        heap[i] = heap[child];
+        heap[child] = temp;
+        i = child;
     }
-    return res;
 }
 
 /* 基于堆查找数组中最大的 k 个元素的函数 */
 int *topKHeap(int *nums, int sizeNums, int k) {
     if (k == 0)
         return NULL;
-    // 初始化小顶堆
-    // 请注意：我们将堆中所有元素取反，从而用大顶堆来模拟小顶堆
-    MaxHeap *maxHeap = newMaxHeap(nums, 0);
-    // 将数组的前 k 个元素入堆
-    for (int i = 0; i < k; i++) {
-        pushMinHeap(maxHeap, nums[i]);
+    // 用前 k 个元素构建小顶堆
+    int *heap = malloc(k * sizeof(int));
+    if (heap == NULL)
+        exit(EXIT_FAILURE);
+    memcpy(heap, nums, k * sizeof(int));
+    for (int i = k / 2 - 1; i >= 0; i--) {
+        siftDownMin(heap, k, i);
     }
     // 从第 k+1 个元素开始，保持堆的长度为 k
     for (int i = k; i < sizeNums; i++) {
-        // 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆
-        if (nums[i] > peekMinHeap(maxHeap)) {
-            popMinHeap(maxHeap);
-            pushMinHeap(maxHeap, nums[i]);
+        // 若当前元素大于堆顶元素，则替换堆顶并向下堆化
+        if (nums[i] > heap[0]) {
+            heap[0] = nums[i];
+            siftDownMin(heap, k, 0);
         }
     }
-    int *res = getMinHeap(maxHeap);
-    // 释放内存
-    delMaxHeap(maxHeap);
-    return res;
+    return heap;
 }
 
 /* Driver Code */

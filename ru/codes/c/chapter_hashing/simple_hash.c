@@ -50,7 +50,7 @@ int rotHash(char *key) {
 
 /* Демонстрационный код */
 int main() {
-    char *key = "Hello 算法";
+    char *key = "Hello Algo";
 
     int hash = addHash(key);
     printf("Аддитивный хеш: %d\n", hash);

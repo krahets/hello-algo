@@ -58,7 +58,7 @@ func TestHashMap(t *testing.T) {
 func TestSimpleHash(t *testing.T) {
 	var hash int
 
-	key := "Hello 算法"
+	key := "Hello Algo"
 
 	hash = addHash(key)
 	fmt.Println("加算ハッシュの値は " + strconv.Itoa(hash))

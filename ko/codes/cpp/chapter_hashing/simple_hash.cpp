@@ -48,7 +48,7 @@ int rotHash(string key) {
 
 /* 실행 예제 */
 int main() {
-    string key = "Hello 算法";
+    string key = "Hello Algo";
 
     int hash = addHash(key);
     cout << "덧셈 해시값: " << hash << endl;

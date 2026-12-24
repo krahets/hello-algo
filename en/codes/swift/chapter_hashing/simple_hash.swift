@@ -54,7 +54,7 @@ func rotHash(key: String) -> Int {
 enum SimpleHash {
     /* Driver code */
     static func main() {
-        let key = "Hello 算法"
+        let key = "Hello Algo"
 
         var hash = addHash(key: key)
         print("Additive hash value: \(hash)")

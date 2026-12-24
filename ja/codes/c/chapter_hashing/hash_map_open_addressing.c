@@ -108,6 +108,11 @@ char *get(HashMapOpenAddressing *hashMap, int key) {
 
 /* 追加 */
 void put(HashMapOpenAddressing *hashMap, int key, char *val) {
+    // 拡張や更新で元の値が無効になる前に val をコピーする
+    char *valCopy = malloc(strlen(val) + 1);
+    if (valCopy == NULL)
+        exit(EXIT_FAILURE);
+    strcpy(valCopy, val);
     // 負荷率がしきい値を超えたら表を拡張する
     if (loadFactor(hashMap) > hashMap->loadThres) {
         extend(hashMap);
@@ -117,17 +122,13 @@ void put(HashMapOpenAddressing *hashMap, int key, char *val) {
     // ペアが見つかったら val を上書きして処理を終える
     if (hashMap->buckets[index] != NULL && hashMap->buckets[index] != hashMap->TOMBSTONE) {
         free(hashMap->buckets[index]->val);
-        hashMap->buckets[index]->val = (char *)malloc(strlen(val) + 1);
-        strcpy(hashMap->buckets[index]->val, val);
-        hashMap->buckets[index]->val[strlen(val)] = '\0';
+        hashMap->buckets[index]->val = valCopy;
         return;
     }
     // ペアがなければ新しく追加する
     Pair *pair = (Pair *)malloc(sizeof(Pair));
     pair->key = key;
-    pair->val = (char *)malloc(strlen(val) + 1);
-    strcpy(pair->val, val);
-    pair->val[strlen(val)] = '\0';
+    pair->val = valCopy;
 
     hashMap->buckets[index] = pair;
     hashMap->size++;

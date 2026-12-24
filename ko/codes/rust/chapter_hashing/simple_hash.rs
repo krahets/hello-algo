@@ -54,7 +54,7 @@ fn rot_hash(key: &str) -> i32 {
 
 /* 실행 예제 */
 fn main() {
-    let key = "Hello 算法";
+    let key = "Hello Algo";
 
     let hash = add_hash(key);
     println!("덧셈 해시값: {hash}");
