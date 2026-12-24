@@ -29,7 +29,7 @@ def xor_hash(key)
   hash = 0
   modulus = 1_000_000_007
 
-  key.each_char { |c| hash ^= c.ord }
+  key.encode(Encoding::UTF_8).each_byte { |b| hash ^= b }
 
   hash % modulus
 end

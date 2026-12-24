@@ -31,8 +31,8 @@ public class simple_hash {
     int XorHash(string key) {
         int hash = 0;
         const int MODULUS = 1000000007;
-        foreach (char c in key) {
-            hash ^= c;
+        foreach (byte b in System.Text.Encoding.UTF8.GetBytes(key)) {
+            hash ^= b;
         }
         return hash % MODULUS;
     }

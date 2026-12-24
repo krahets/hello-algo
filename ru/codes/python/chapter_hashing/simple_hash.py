@@ -27,8 +27,8 @@ def xor_hash(key: str) -> int:
     """Хеширование с помощью XOR"""
     hash = 0
     modulus = 1000000007
-    for c in key:
-        hash ^= ord(c)
+    for b in key.encode("utf-8"):
+        hash ^= b
     return hash % modulus
 
 

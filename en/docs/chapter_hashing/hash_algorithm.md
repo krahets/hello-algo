@@ -43,7 +43,7 @@ Designing a hash algorithm is complex and requires balancing many factors. For l
 
 - **Additive hashing** adds the ASCII codes of all the input characters and uses the sum as the hash value.
 - **Multiplicative hashing** mixes the character contributions by multiplying the running hash by a constant each round and accumulating each character’s ASCII code.
-- **XOR hashing** combines each input element with the running hash using XOR.
+- **XOR hashing** encodes the string as UTF-8, then starts with 0 and applies XOR to each byte in turn.
 - **Rotation hashing** rotates the running hash before incorporating the ASCII code of each character.
 
 ```src
