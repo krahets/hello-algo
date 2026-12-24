@@ -14,7 +14,7 @@
 /* Key-value pair */
 typedef struct {
     int key;
-    char val[MAX_SIZE];
+    char val[MAX_SIZE + 1];
 } Pair;
 
 /* Linked list node */
@@ -118,6 +118,9 @@ void extend(HashMapChaining *hashMap) {
 
 /* Insert a key-value pair */
 void put(HashMapChaining *hashMap, int key, const char *val) {
+    // Copy val before resizing or updating the table can invalidate it
+    Pair pair = {key, ""};
+    snprintf(pair.val, sizeof(pair.val), "%s", val);
     // Expand the table when the load factor exceeds the threshold
     if (loadFactor(hashMap) > hashMap->loadThres) {
         extend(hashMap);
@@ -127,15 +130,14 @@ void put(HashMapChaining *hashMap, int key, const char *val) {
     Node *cur = hashMap->buckets[index];
     while (cur) {
         if (cur->pair->key == key) {
-            strcpy(cur->pair->val, val); // If the specified key is found, update its val and return
+            *cur->pair = pair; // If the specified key is found, update its val and return
             return;
         }
         cur = cur->next;
     }
     // If key is absent, insert the pair at the head of the list
     Pair *newPair = (Pair *)malloc(sizeof(Pair));
-    newPair->key = key;
-    strcpy(newPair->val, val);
+    *newPair = pair;
     Node *newNode = (Node *)malloc(sizeof(Node));
     newNode->pair = newPair;
     newNode->next = hashMap->buckets[index];

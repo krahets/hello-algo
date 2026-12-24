@@ -14,7 +14,7 @@
 /* 键值对 */
 typedef struct {
     int key;
-    char val[MAX_SIZE];
+    char val[MAX_SIZE + 1];
 } Pair;
 
 /* 链表节点 */
@@ -118,6 +118,9 @@ void extend(HashMapChaining *hashMap) {
 
 /* 添加操作 */
 void put(HashMapChaining *hashMap, int key, const char *val) {
+    // 先复制 val，以免扩容或更新时原值失效
+    Pair pair = {key, ""};
+    snprintf(pair.val, sizeof(pair.val), "%s", val);
     // 当负载因子超过阈值时，执行扩容
     if (loadFactor(hashMap) > hashMap->loadThres) {
         extend(hashMap);
@@ -127,15 +130,14 @@ void put(HashMapChaining *hashMap, int key, const char *val) {
     Node *cur = hashMap->buckets[index];
     while (cur) {
         if (cur->pair->key == key) {
-            strcpy(cur->pair->val, val); // 若遇到指定 key ，则更新对应 val 并返回
+            *cur->pair = pair; // 若遇到指定 key ，则更新对应 val 并返回
             return;
         }
         cur = cur->next;
     }
     // 若无该 key ，则将键值对添加至链表头部
     Pair *newPair = (Pair *)malloc(sizeof(Pair));
-    newPair->key = key;
-    strcpy(newPair->val, val);
+    *newPair = pair;
     Node *newNode = (Node *)malloc(sizeof(Node));
     newNode->pair = newPair;
     newNode->next = hashMap->buckets[index];

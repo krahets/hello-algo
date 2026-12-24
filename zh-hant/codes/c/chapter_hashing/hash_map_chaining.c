@@ -14,7 +14,7 @@
 /* 鍵值對 */
 typedef struct {
     int key;
-    char val[MAX_SIZE];
+    char val[MAX_SIZE + 1];
 } Pair;
 
 /* 鏈結串列節點 */
@@ -118,6 +118,9 @@ void extend(HashMapChaining *hashMap) {
 
 /* 新增操作 */
 void put(HashMapChaining *hashMap, int key, const char *val) {
+    // 先複製 val，以免擴充容量或更新時原值失效
+    Pair pair = {key, ""};
+    snprintf(pair.val, sizeof(pair.val), "%s", val);
     // 當負載因子超過門檻時，擴充容量
     if (loadFactor(hashMap) > hashMap->loadThres) {
         extend(hashMap);
@@ -127,15 +130,14 @@ void put(HashMapChaining *hashMap, int key, const char *val) {
     Node *cur = hashMap->buckets[index];
     while (cur) {
         if (cur->pair->key == key) {
-            strcpy(cur->pair->val, val); // 若遇到指定的 key，就更新對應的 val 並結束操作
+            *cur->pair = pair; // 若遇到指定的 key，就更新對應的 val 並結束操作
             return;
         }
         cur = cur->next;
     }
     // 若沒有這個 key，就將鍵值對加到鏈結串列的開頭
     Pair *newPair = (Pair *)malloc(sizeof(Pair));
-    newPair->key = key;
-    strcpy(newPair->val, val);
+    *newPair = pair;
     Node *newNode = (Node *)malloc(sizeof(Node));
     newNode->pair = newPair;
     newNode->next = hashMap->buckets[index];

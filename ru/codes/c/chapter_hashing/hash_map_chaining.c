@@ -14,7 +14,7 @@
 /* Пара «ключ — значение» */
 typedef struct {
     int key;
-    char val[MAX_SIZE];
+    char val[MAX_SIZE + 1];
 } Pair;
 
 /* Узел связного списка */
@@ -118,6 +118,9 @@ void extend(HashMapChaining *hashMap) {
 
 /* Вставка */
 void put(HashMapChaining *hashMap, int key, const char *val) {
+    // Копируем val до расширения или обновления таблицы, пока исходное значение доступно
+    Pair pair = {key, ""};
+    snprintf(pair.val, sizeof(pair.val), "%s", val);
     // Расширить таблицу, если коэффициент заполнения превысил порог
     if (loadFactor(hashMap) > hashMap->loadThres) {
         extend(hashMap);
@@ -127,15 +130,14 @@ void put(HashMapChaining *hashMap, int key, const char *val) {
     Node *cur = hashMap->buckets[index];
     while (cur) {
         if (cur->pair->key == key) {
-            strcpy(cur->pair->val, val); // Если найден ключ key, обновить val и завершить операцию
+            *cur->pair = pair; // Если найден ключ key, обновить val и завершить операцию
             return;
         }
         cur = cur->next;
     }
     // Если ключа key нет, добавить пару в начало списка
     Pair *newPair = (Pair *)malloc(sizeof(Pair));
-    newPair->key = key;
-    strcpy(newPair->val, val);
+    *newPair = pair;
     Node *newNode = (Node *)malloc(sizeof(Node));
     newNode->pair = newPair;
     newNode->next = hashMap->buckets[index];
