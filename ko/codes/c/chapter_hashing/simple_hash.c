@@ -50,7 +50,7 @@ int rotHash(char *key) {
 
 /* 실행 예제 */
 int main() {
-    char *key = "Hello 算法";
+    char *key = "Hello Algo";
 
     int hash = addHash(key);
     printf("덧셈 해시값: %d\n", hash);

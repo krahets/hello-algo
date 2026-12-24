@@ -54,7 +54,7 @@ fn rot_hash(key: &str) -> i32 {
 
 /* Driver code */
 fn main() {
-    let key = "Hello 算法";
+    let key = "Hello Algo";
 
     let hash = add_hash(key);
     println!("Additive hash value: {hash}");

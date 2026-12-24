@@ -54,7 +54,7 @@ fn rot_hash(key: &str) -> i32 {
 
 /* 主程式 */
 fn main() {
-    let key = "Hello 算法";
+    let key = "Hello Algo";
 
     let hash = add_hash(key);
     println!("加法雜湊值為 {hash}");

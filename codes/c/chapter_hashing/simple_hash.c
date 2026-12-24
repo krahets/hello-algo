@@ -50,7 +50,7 @@ int rotHash(char *key) {
 
 /* Driver Code */
 int main() {
-    char *key = "Hello 算法";
+    char *key = "Hello Algo";
 
     int hash = addHash(key);
     printf("加法哈希值为 %d\n", hash);

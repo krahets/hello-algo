@@ -50,7 +50,7 @@ int rotHash(char *key) {
 
 /* 実行例 */
 int main() {
-    char *key = "Hello 算法";
+    char *key = "Hello Algo";
 
     int hash = addHash(key);
     printf("加算ハッシュの値は %d\n", hash);

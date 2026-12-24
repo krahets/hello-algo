@@ -48,7 +48,7 @@ int rotHash(string key) {
 
 /* Демонстрационный код */
 int main() {
-    string key = "Hello 算法";
+    string key = "Hello Algo";
 
     int hash = addHash(key);
     cout << "Аддитивный хеш: " << hash << endl;

@@ -54,7 +54,7 @@ func rotHash(key: String) -> Int {
 enum SimpleHash {
     /* 実行例 */
     static func main() {
-        let key = "Hello 算法"
+        let key = "Hello Algo"
 
         var hash = addHash(key: key)
         print("加算ハッシュの値は \(hash)")

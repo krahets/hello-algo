@@ -30,8 +30,8 @@ fun mulHash(key: String): Int {
 fun xorHash(key: String): Int {
     var hash = 0
     val MODULUS = 1000000007
-    for (b in key.toByteArray(Charsets.UTF_8)) {
-        hash = hash xor (b.toInt() and 0xff)
+    for (c in key.toCharArray()) {
+        hash = hash xor c.code
     }
     return hash % MODULUS
 }
@@ -48,7 +48,7 @@ fun rotHash(key: String): Int {
 
 /* 실행 예제 */
 fun main() {
-    val key = "Hello 算法"
+    val key = "Hello Algo"
 
     var hash = addHash(key)
     println("덧셈 해시값: $hash")

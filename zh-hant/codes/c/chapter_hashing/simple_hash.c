@@ -50,7 +50,7 @@ int rotHash(char *key) {
 
 /* 主程式 */
 int main() {
-    char *key = "Hello 算法";
+    char *key = "Hello Algo";
 
     int hash = addHash(key);
     printf("加法雜湊值為 %d\n", hash);

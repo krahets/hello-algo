@@ -28,24 +28,24 @@ function mulHash(key) {
 function xorHash(key) {
     let hash = 0;
     const MODULUS = 1000000007;
-    for (const b of new TextEncoder().encode(key)) {
-        hash ^= b;
+    for (const c of key) {
+        hash ^= c.charCodeAt(0);
     }
     return hash % MODULUS;
 }
 
 /* 회전 해시 */
 function rotHash(key) {
-    let hash = 0;
-    const MODULUS = 1000000007;
+    let hash = 0n;
+    const MODULUS = 1000000007n;
     for (const c of key) {
-        hash = ((hash << 4) ^ (hash >> 28) ^ c.charCodeAt(0)) % MODULUS;
+        hash = ((hash << 4n) ^ (hash >> 28n) ^ BigInt(c.charCodeAt(0))) % MODULUS;
     }
-    return hash;
+    return Number(hash);
 }
 
 /* 실행 예제 */
-const key = 'Hello 算法';
+const key = 'Hello Algo';
 
 let hash = addHash(key);
 console.log('덧셈 해시값: ' + hash);
