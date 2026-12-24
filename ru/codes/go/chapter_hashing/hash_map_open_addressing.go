@@ -44,18 +44,23 @@ func (h *hashMapOpenAddressing) loadFactor() float64 {
 func (h *hashMapOpenAddressing) findBucket(key int) int {
 	index := h.hashFunc(key) // Получить начальный индекс
 	firstTombstone := -1     // Запомнить позицию первой встретившейся метки TOMBSTONE
-	for h.buckets[index] != nil {
-		if h.buckets[index].key == key {
+	for i := 0; i < h.capacity; i++ {
+		bucket := h.buckets[index]
+		if bucket == nil {
+			break
+		}
+		if bucket == h.TOMBSTONE {
+			if firstTombstone == -1 {
+				firstTombstone = index // Запомнить позицию первой встретившейся метки удаления
+			}
+		} else if bucket.key == key {
 			if firstTombstone != -1 {
 				// Если ранее встретилась метка удаления, переместить пару на её место
-				h.buckets[firstTombstone] = h.buckets[index]
+				h.buckets[firstTombstone] = bucket
 				h.buckets[index] = h.TOMBSTONE
 				return firstTombstone // Вернуть индекс корзины после перемещения
 			}
 			return index // Вернуть найденный индекс
-		}
-		if firstTombstone == -1 && h.buckets[index] == h.TOMBSTONE {
-			firstTombstone = index // Запомнить позицию первой встретившейся метки удаления
 		}
 		index = (index + 1) % h.capacity // Линейное пробирование с переходом из конца массива в начало
 	}

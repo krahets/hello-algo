@@ -44,18 +44,23 @@ func (h *hashMapOpenAddressing) loadFactor() float64 {
 func (h *hashMapOpenAddressing) findBucket(key int) int {
 	index := h.hashFunc(key) // Get the starting index
 	firstTombstone := -1     // Record the position of the first TOMBSTONE encountered
-	for h.buckets[index] != nil {
-		if h.buckets[index].key == key {
+	for i := 0; i < h.capacity; i++ {
+		bucket := h.buckets[index]
+		if bucket == nil {
+			break
+		}
+		if bucket == h.TOMBSTONE {
+			if firstTombstone == -1 {
+				firstTombstone = index // Record the position of the first deletion marker encountered
+			}
+		} else if bucket.key == key {
 			if firstTombstone != -1 {
 				// If a deletion marker was found earlier, move the pair to that index
-				h.buckets[firstTombstone] = h.buckets[index]
+				h.buckets[firstTombstone] = bucket
 				h.buckets[index] = h.TOMBSTONE
 				return firstTombstone // Return the new bucket index
 			}
 			return index // Return the index found
-		}
-		if firstTombstone == -1 && h.buckets[index] == h.TOMBSTONE {
-			firstTombstone = index // Record the position of the first deletion marker encountered
 		}
 		index = (index + 1) % h.capacity // Probe linearly, wrapping to the start at the end
 	}

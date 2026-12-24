@@ -44,18 +44,23 @@ func (h *hashMapOpenAddressing) loadFactor() float64 {
 func (h *hashMapOpenAddressing) findBucket(key int) int {
 	index := h.hashFunc(key) // 取得起始索引
 	firstTombstone := -1     // 記錄遇到的第一個 TOMBSTONE 的位置
-	for h.buckets[index] != nil {
-		if h.buckets[index].key == key {
+	for i := 0; i < h.capacity; i++ {
+		bucket := h.buckets[index]
+		if bucket == nil {
+			break
+		}
+		if bucket == h.TOMBSTONE {
+			if firstTombstone == -1 {
+				firstTombstone = index // 記錄遇到的第一個刪除標記的位置
+			}
+		} else if bucket.key == key {
 			if firstTombstone != -1 {
 				// 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置
-				h.buckets[firstTombstone] = h.buckets[index]
+				h.buckets[firstTombstone] = bucket
 				h.buckets[index] = h.TOMBSTONE
 				return firstTombstone // 回傳移動後的桶索引
 			}
 			return index // 回傳找到的索引
-		}
-		if firstTombstone == -1 && h.buckets[index] == h.TOMBSTONE {
-			firstTombstone = index // 記錄遇到的第一個刪除標記的位置
 		}
 		index = (index + 1) % h.capacity // 進行線性探測，超過尾端就回到開頭
 	}
