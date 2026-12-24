@@ -22,14 +22,18 @@ void move(int *src, int *srcSize, int *tar, int *tarSize) {
 
 /* Решение задачи о ханойских башнях f(i) */
 void dfs(int i, int *src, int *srcSize, int *buf, int *bufSize, int *tar, int *tarSize) {
-    // Если с src осталось перенести один диск, кладём его сразу на tar
+    // Если переносить нечего, сразу выходим
+    if (i <= 0) {
+        return;
+    }
+    // Если нужно перенести только один диск, перекладываем его с src сразу на tar
     if (i == 1) {
         move(src, srcSize, tar, tarSize);
         return;
     }
     // Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar
     dfs(i - 1, src, srcSize, tar, tarSize, buf, bufSize);
-    // Подзадача f(1): переносим оставшийся диск с src на tar
+    // Подзадача f(1): переносим верхний диск с src на tar
     move(src, srcSize, tar, tarSize);
     // Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src
     dfs(i - 1, buf, bufSize, src, srcSize, tar, tarSize);

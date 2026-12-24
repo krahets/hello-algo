@@ -17,14 +17,18 @@ void move(vector<int> &src, vector<int> &tar) {
 
 /* 하노이의 탑 문제 f(i)를 푼다 */
 void dfs(int i, vector<int> &src, vector<int> &buf, vector<int> &tar) {
-    // src에 원판 하나만 남으면 바로 tar로 옮긴다
+    // 옮길 원판이 없으면 바로 반환한다
+    if (i <= 0) {
+        return;
+    }
+    // 옮길 원판이 하나뿐이면 src에서 tar로 바로 옮긴다
     if (i == 1) {
         move(src, tar);
         return;
     }
     // 부분 문제 f(i-1): tar를 보조 기둥으로 써서 src 위의 원판 i-1개를 buf로 옮긴다
     dfs(i - 1, src, tar, buf);
-    // 부분 문제 f(1): src에 남은 원판 하나를 tar로 옮긴다
+    // 부분 문제 f(1): src 맨 위의 원판을 tar로 옮긴다
     move(src, tar);
     // 부분 문제 f(i-1): src를 보조 기둥으로 써서 buf 위의 원판 i-1개를 tar로 옮긴다
     dfs(i - 1, buf, src, tar);

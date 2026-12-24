@@ -86,7 +86,7 @@ The recursive function `dfs(i, src, buf, tar)` moves the top $i$ disks from peg 
 [file]{hanota}-[class]{}-[func]{solve_hanota}
 ```
 
-The figure shows the Tower of Hanoi recursion tree, which has height $n$. Each node represents a subproblem and corresponds to a call to `dfs()`. **The time complexity is therefore $O(2^n)$ and the space complexity is $O(n)$**.
+The figure shows the Tower of Hanoi recursion tree, which has height $n$. Each node represents a subproblem. Solving the puzzle for $n$ disks takes $2^n-1$ moves, and the recursion depth is $n$. **The time complexity is therefore $O(2^n)$ and the space complexity is $O(n)$**.
 
 ![Recursion tree for the Tower of Hanoi](hanota_problem.assets/hanota_recursive_tree.svg)
 

@@ -14,7 +14,11 @@ end
 
 ### Solve Tower of Hanoi subproblem f(i) ###
 def dfs(i, src, buf, tar)
-  # If only one disk remains on src, move it directly to tar
+  # If there are no disks to move, return immediately
+  if i <= 0
+    return
+  end
+  # If only one disk needs to be moved, move it directly from src to tar
   if i == 1
     move(src, tar)
     return
@@ -22,7 +26,7 @@ def dfs(i, src, buf, tar)
 
   # Subproblem f(i-1): move the top i-1 disks from src to buf using tar
   dfs(i - 1, src, tar, buf)
-  # Subproblem f(1): move the remaining disk from src to tar
+  # Subproblem f(1): move the top disk from src to tar
   move(src, tar)
   # Subproblem f(i-1): move the top i-1 disks from buf to tar using src
   dfs(i - 1, buf, src, tar)

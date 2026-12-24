@@ -14,14 +14,18 @@ function move(src: number[], tar: number[]): void {
 
 /* Решение задачи о ханойских башнях f(i) */
 function dfs(i: number, src: number[], buf: number[], tar: number[]): void {
-    // Если с src осталось перенести один диск, кладём его сразу на tar
+    // Если переносить нечего, сразу выходим
+    if (i <= 0) {
+        return;
+    }
+    // Если нужно перенести только один диск, перекладываем его с src сразу на tar
     if (i === 1) {
         move(src, tar);
         return;
     }
     // Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar
     dfs(i - 1, src, tar, buf);
-    // Подзадача f(1): переносим оставшийся диск с src на tar
+    // Подзадача f(1): переносим верхний диск с src на tar
     move(src, tar);
     // Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src
     dfs(i - 1, buf, src, tar);

@@ -15,13 +15,16 @@ def move(src: list[int], tar: list[int]):
 
 def dfs(i: int, src: list[int], buf: list[int], tar: list[int]):
     """Solve Tower of Hanoi subproblem f(i)"""
-    # If only one disk remains on src, move it directly to tar
+    # If there are no disks to move, return immediately
+    if i <= 0:
+        return
+    # If only one disk needs to be moved, move it directly from src to tar
     if i == 1:
         move(src, tar)
         return
     # Subproblem f(i-1): move the top i-1 disks from src to buf using tar
     dfs(i - 1, src, tar, buf)
-    # Subproblem f(1): move the remaining disk from src to tar
+    # Subproblem f(1): move the top disk from src to tar
     move(src, tar)
     # Subproblem f(i-1): move the top i-1 disks from buf to tar using src
     dfs(i - 1, buf, src, tar)

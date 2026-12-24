@@ -14,7 +14,11 @@ end
 
 ### 求解河內塔問題 f(i) ###
 def dfs(i, src, buf, tar)
-  # 若 src 只剩一個圓盤，直接將它移到 tar
+  # 若沒有圓盤需要移動，直接返回
+  if i <= 0
+    return
+  end
+  # 若只需移動一個圓盤，直接將它從 src 移到 tar
   if i == 1
     move(src, tar)
     return
@@ -22,7 +26,7 @@ def dfs(i, src, buf, tar)
 
   # 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf
   dfs(i - 1, src, tar, buf)
-  # 子問題 f(1)：將 src 剩下的一個圓盤移到 tar
+  # 子問題 f(1)：將 src 頂端的圓盤移到 tar
   move(src, tar)
   # 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar
   dfs(i - 1, buf, src, tar)

@@ -14,14 +14,18 @@ func move(src: inout [Int], tar: inout [Int]) {
 
 /* 求解河內塔問題 f(i) */
 func dfs(i: Int, src: inout [Int], buf: inout [Int], tar: inout [Int]) {
-    // 若 src 只剩一個圓盤，直接將它移到 tar
+    // 若沒有圓盤需要移動，直接返回
+    if i <= 0 {
+        return
+    }
+    // 若只需移動一個圓盤，直接將它從 src 移到 tar
     if i == 1 {
         move(src: &src, tar: &tar)
         return
     }
     // 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf
     dfs(i: i - 1, src: &src, buf: &tar, tar: &buf)
-    // 子問題 f(1)：將 src 剩下的一個圓盤移到 tar
+    // 子問題 f(1)：將 src 頂端的圓盤移到 tar
     move(src: &src, tar: &tar)
     // 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar
     dfs(i: i - 1, src: &buf, buf: &src, tar: &tar)

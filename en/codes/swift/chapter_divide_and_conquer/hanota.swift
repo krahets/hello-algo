@@ -14,14 +14,18 @@ func move(src: inout [Int], tar: inout [Int]) {
 
 /* Solve Tower of Hanoi subproblem f(i) */
 func dfs(i: Int, src: inout [Int], buf: inout [Int], tar: inout [Int]) {
-    // If only one disk remains on src, move it directly to tar
+    // If there are no disks to move, return immediately
+    if i <= 0 {
+        return
+    }
+    // If only one disk needs to be moved, move it directly from src to tar
     if i == 1 {
         move(src: &src, tar: &tar)
         return
     }
     // Subproblem f(i-1): move the top i-1 disks from src to buf using tar
     dfs(i: i - 1, src: &src, buf: &tar, tar: &buf)
-    // Subproblem f(1): move the remaining disk from src to tar
+    // Subproblem f(1): move the top disk from src to tar
     move(src: &src, tar: &tar)
     // Subproblem f(i-1): move the top i-1 disks from buf to tar using src
     dfs(i: i - 1, src: &buf, buf: &src, tar: &tar)

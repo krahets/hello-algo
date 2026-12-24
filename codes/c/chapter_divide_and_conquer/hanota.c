@@ -22,14 +22,18 @@ void move(int *src, int *srcSize, int *tar, int *tarSize) {
 
 /* 求解汉诺塔问题 f(i) */
 void dfs(int i, int *src, int *srcSize, int *buf, int *bufSize, int *tar, int *tarSize) {
-    // 若 src 只剩下一个圆盘，则直接将其移到 tar
+    // 若没有圆盘需要移动，则直接返回
+    if (i <= 0) {
+        return;
+    }
+    // 若只需移动一个圆盘，则直接将其从 src 移到 tar
     if (i == 1) {
         move(src, srcSize, tar, tarSize);
         return;
     }
     // 子问题 f(i-1) ：将 src 顶部 i-1 个圆盘借助 tar 移到 buf
     dfs(i - 1, src, srcSize, tar, tarSize, buf, bufSize);
-    // 子问题 f(1) ：将 src 剩余一个圆盘移到 tar
+    // 子问题 f(1) ：将 src 顶部的圆盘移到 tar
     move(src, srcSize, tar, tarSize);
     // 子问题 f(i-1) ：将 buf 顶部 i-1 个圆盘借助 src 移到 tar
     dfs(i - 1, buf, bufSize, src, srcSize, tar, tarSize);

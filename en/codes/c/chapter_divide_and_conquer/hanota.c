@@ -22,14 +22,18 @@ void move(int *src, int *srcSize, int *tar, int *tarSize) {
 
 /* Solve Tower of Hanoi subproblem f(i) */
 void dfs(int i, int *src, int *srcSize, int *buf, int *bufSize, int *tar, int *tarSize) {
-    // If only one disk remains on src, move it directly to tar
+    // If there are no disks to move, return immediately
+    if (i <= 0) {
+        return;
+    }
+    // If only one disk needs to be moved, move it directly from src to tar
     if (i == 1) {
         move(src, srcSize, tar, tarSize);
         return;
     }
     // Subproblem f(i-1): move the top i-1 disks from src to buf using tar
     dfs(i - 1, src, srcSize, tar, tarSize, buf, bufSize);
-    // Subproblem f(1): move the remaining disk from src to tar
+    // Subproblem f(1): move the top disk from src to tar
     move(src, srcSize, tar, tarSize);
     // Subproblem f(i-1): move the top i-1 disks from buf to tar using src
     dfs(i - 1, buf, bufSize, src, srcSize, tar, tarSize);

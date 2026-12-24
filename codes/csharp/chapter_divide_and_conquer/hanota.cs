@@ -18,14 +18,18 @@ public class hanota {
 
     /* 求解汉诺塔问题 f(i) */
     void DFS(int i, List<int> src, List<int> buf, List<int> tar) {
-        // 若 src 只剩下一个圆盘，则直接将其移到 tar
+        // 若没有圆盘需要移动，则直接返回
+        if (i <= 0) {
+            return;
+        }
+        // 若只需移动一个圆盘，则直接将其从 src 移到 tar
         if (i == 1) {
             Move(src, tar);
             return;
         }
         // 子问题 f(i-1) ：将 src 顶部 i-1 个圆盘借助 tar 移到 buf
         DFS(i - 1, src, tar, buf);
-        // 子问题 f(1) ：将 src 剩余一个圆盘移到 tar
+        // 子问题 f(1) ：将 src 顶部的圆盘移到 tar
         Move(src, tar);
         // 子问题 f(i-1) ：将 buf 顶部 i-1 个圆盘借助 src 移到 tar
         DFS(i - 1, buf, src, tar);
