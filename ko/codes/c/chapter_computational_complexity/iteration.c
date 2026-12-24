@@ -46,7 +46,7 @@ int whileLoopII(int n) {
 char *nestedForLoop(int n) {
     // 점은 n * n개이고 각 점을 나타내는 "(i, j), "의 길이는 최대 6+10*2이다. 끝의 널 문자 \0을 위한 공간도 더한다
     int size = n * n * 26 + 1;
-    char *res = malloc(size * sizeof(char));
+    char *res = calloc(size, sizeof(char));
     // i = 1, 2, ..., n-1, n에 대해 반복한다
     for (int i = 1; i <= n; i++) {
         // j = 1, 2, ..., n-1, n에 대해 반복한다

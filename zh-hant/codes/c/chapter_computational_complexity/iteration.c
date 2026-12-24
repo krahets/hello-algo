@@ -46,7 +46,7 @@ int whileLoopII(int n) {
 char *nestedForLoop(int n) {
     // 共有 n * n 個點，每個點的字串 "(i, j), " 最長為 6+10*2，最後還要預留一個空字元 \0 的空間
     int size = n * n * 26 + 1;
-    char *res = malloc(size * sizeof(char));
+    char *res = calloc(size, sizeof(char));
     // 迴圈 i = 1, 2, ..., n-1, n
     for (int i = 1; i <= n; i++) {
         // 迴圈 j = 1, 2, ..., n-1, n

@@ -46,7 +46,7 @@ int whileLoopII(int n) {
 char *nestedForLoop(int n) {
     // Всего n * n точек. Строка "(i, j), " занимает до 6+10*2 символов. Ещё один символ нужен для завершающего нуля \0
     int size = n * n * 26 + 1;
-    char *res = malloc(size * sizeof(char));
+    char *res = calloc(size, sizeof(char));
     // Перебрать i = 1, 2, ..., n-1, n
     for (int i = 1; i <= n; i++) {
         // Перебрать j = 1, 2, ..., n-1, n
