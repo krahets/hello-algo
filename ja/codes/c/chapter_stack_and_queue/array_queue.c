@@ -91,6 +91,7 @@ int main() {
     /* キューを初期化する */
     int capacity = 10;
     int queSize;
+    int *arr;
     ArrayQueue *queue = newArrayQueue(capacity);
 
     /* 要素をキューに追加する */
@@ -100,7 +101,9 @@ int main() {
     push(queue, 5);
     push(queue, 4);
     printf("キュー queue = ");
-    printArray(toArray(queue, &queSize), queSize);
+    arr = toArray(queue, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
     /* キューの先頭要素を参照する */
     int peekNum = peek(queue);
@@ -109,7 +112,9 @@ int main() {
     /* キューから要素を取り出す */
     peekNum = pop(queue);
     printf("デキューした要素 pop = %d 、デキュー後の queue = ", peekNum);
-    printArray(toArray(queue, &queSize), queSize);
+    arr = toArray(queue, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
     /* キューの要素数を取得する */
     int queueSize = size(queue);
@@ -124,7 +129,9 @@ int main() {
         push(queue, i);
         pop(queue);
         printf("第 %d 回のエンキューとデキューを終えた後の queue = ", i);
-        printArray(toArray(queue, &queSize), queSize);
+        arr = toArray(queue, &queSize);
+        printArray(arr, queSize);
+        free(arr);
     }
 
     // メモリを解放する

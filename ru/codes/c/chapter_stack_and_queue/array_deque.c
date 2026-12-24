@@ -128,12 +128,15 @@ int main() {
     /* Инициализировать дек */
     int capacity = 10;
     int queSize;
+    int *arr;
     ArrayDeque *deque = newArrayDeque(capacity);
     pushLast(deque, 3);
     pushLast(deque, 2);
     pushLast(deque, 5);
     printf("Дек deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
     /* Посмотреть первый и последний элементы */
     int peekFirstNum = peekFirst(deque);
@@ -144,18 +147,26 @@ int main() {
     /* Добавить элементы в дек */
     pushLast(deque, 4);
     printf("После добавления 4 в конец дека deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
     pushFirst(deque, 1);
     printf("После добавления 1 в начало дека deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
     /* Извлечь элементы из дека */
     int popLastNum = popLast(deque);
     printf("Извлечённый последний элемент = %d, после извлечения deque= ", popLastNum);
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
     int popFirstNum = popFirst(deque);
     printf("Извлечённый первый элемент = %d, после извлечения deque= ", popFirstNum);
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
     /* Получить длину дека */
     int dequeSize = size(deque);

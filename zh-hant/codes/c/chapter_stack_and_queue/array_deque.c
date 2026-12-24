@@ -128,12 +128,15 @@ int main() {
     /* 初始化雙端佇列 */
     int capacity = 10;
     int queSize;
+    int *arr;
     ArrayDeque *deque = newArrayDeque(capacity);
     pushLast(deque, 3);
     pushLast(deque, 2);
     pushLast(deque, 5);
     printf("雙端佇列 deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
     /* 讀取隊首與隊尾元素 */
     int peekFirstNum = peekFirst(deque);
@@ -144,18 +147,26 @@ int main() {
     /* 將元素加入雙端佇列 */
     pushLast(deque, 4);
     printf("將元素 4 加到隊尾後 deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
     pushFirst(deque, 1);
     printf("將元素 1 加到隊首後 deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
     /* 從雙端佇列取出元素 */
     int popLastNum = popLast(deque);
     printf("從隊尾取出的元素 = %d ，取出後 deque= ", popLastNum);
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
     int popFirstNum = popFirst(deque);
     printf("從隊首取出的元素 = %d ，取出後 deque= ", popFirstNum);
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
     /* 取得雙端佇列長度 */
     int dequeSize = size(deque);

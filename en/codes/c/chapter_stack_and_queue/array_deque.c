@@ -128,12 +128,15 @@ int main() {
     /* Initialize the deque */
     int capacity = 10;
     int queSize;
+    int *arr;
     ArrayDeque *deque = newArrayDeque(capacity);
     pushLast(deque, 3);
     pushLast(deque, 2);
     pushLast(deque, 5);
     printf("deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
     /* Peek at the front and rear elements */
     int peekFirstNum = peekFirst(deque);
@@ -144,18 +147,26 @@ int main() {
     /* Add elements to the deque */
     pushLast(deque, 4);
     printf("After adding 4 at the rear, deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
     pushFirst(deque, 1);
     printf("After adding 1 at the front, deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
     /* Remove elements from both ends */
     int popLastNum = popLast(deque);
     printf("Removed from the rear = %d, deque after removal = ", popLastNum);
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
     int popFirstNum = popFirst(deque);
     printf("Removed from the front = %d, deque after removal = ", popFirstNum);
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
     /* Get the deque size */
     int dequeSize = size(deque);
