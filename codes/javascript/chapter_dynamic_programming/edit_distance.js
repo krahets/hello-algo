@@ -16,7 +16,7 @@ function editDistanceDFS(s, t, i, j) {
     if (j === 0) return i;
 
     // 若两字符相等，则直接跳过此两字符
-    if (s.charAt(i - 1) === t.charAt(j - 1))
+    if (s[i - 1] === t[j - 1])
         return editDistanceDFS(s, t, i - 1, j - 1);
 
     // 最少编辑步数 = 插入、删除、替换这三种操作的最少编辑步数 + 1
@@ -42,7 +42,7 @@ function editDistanceDFSMem(s, t, mem, i, j) {
     if (mem[i][j] !== -1) return mem[i][j];
 
     // 若两字符相等，则直接跳过此两字符
-    if (s.charAt(i - 1) === t.charAt(j - 1))
+    if (s[i - 1] === t[j - 1])
         return editDistanceDFSMem(s, t, mem, i - 1, j - 1);
 
     // 最少编辑步数 = 插入、删除、替换这三种操作的最少编辑步数 + 1
@@ -56,6 +56,7 @@ function editDistanceDFSMem(s, t, mem, i, j) {
 
 /* 编辑距离：动态规划 */
 function editDistanceDP(s, t) {
+    // s 和 t 是用 Array.from() 得到的字符数组，每个元素对应一个 Unicode 码点
     const n = s.length,
         m = t.length;
     const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
@@ -69,7 +70,7 @@ function editDistanceDP(s, t) {
     // 状态转移：其余行和列
     for (let i = 1; i <= n; i++) {
         for (let j = 1; j <= m; j++) {
-            if (s.charAt(i - 1) === t.charAt(j - 1)) {
+            if (s[i - 1] === t[j - 1]) {
                 // 若两字符相等，则直接跳过此两字符
                 dp[i][j] = dp[i - 1][j - 1];
             } else {
@@ -84,6 +85,7 @@ function editDistanceDP(s, t) {
 
 /* 编辑距离：空间优化后的动态规划 */
 function editDistanceDPComp(s, t) {
+    // s 和 t 是用 Array.from() 得到的字符数组，每个元素对应一个 Unicode 码点
     const n = s.length,
         m = t.length;
     const dp = new Array(m + 1).fill(0);
@@ -99,7 +101,7 @@ function editDistanceDPComp(s, t) {
         // 状态转移：其余列
         for (let j = 1; j <= m; j++) {
             const temp = dp[j];
-            if (s.charAt(i - 1) === t.charAt(j - 1)) {
+            if (s[i - 1] === t[j - 1]) {
                 // 若两字符相等，则直接跳过此两字符
                 dp[j] = leftup;
             } else {
@@ -112,24 +114,26 @@ function editDistanceDPComp(s, t) {
     return dp[m];
 }
 
-const s = 'bag';
-const t = 'pack';
+const source = 'bag';
+const target = 'pack';
+const s = Array.from(source);
+const t = Array.from(target);
 const n = s.length,
     m = t.length;
 
 // 暴力搜索
 let res = editDistanceDFS(s, t, n, m);
-console.log(`将 ${s} 更改为 ${t} 最少需要编辑 ${res} 步`);
+console.log(`将 ${source} 更改为 ${target} 最少需要编辑 ${res} 步`);
 
 // 记忆化搜索
 const mem = Array.from(new Array(n + 1), () => new Array(m + 1).fill(-1));
 res = editDistanceDFSMem(s, t, mem, n, m);
-console.log(`将 ${s} 更改为 ${t} 最少需要编辑 ${res} 步`);
+console.log(`将 ${source} 更改为 ${target} 最少需要编辑 ${res} 步`);
 
 // 动态规划
 res = editDistanceDP(s, t);
-console.log(`将 ${s} 更改为 ${t} 最少需要编辑 ${res} 步`);
+console.log(`将 ${source} 更改为 ${target} 最少需要编辑 ${res} 步`);
 
 // 空间优化后的动态规划
 res = editDistanceDPComp(s, t);
-console.log(`将 ${s} 更改为 ${t} 最少需要编辑 ${res} 步`);
+console.log(`将 ${source} 更改为 ${target} 最少需要编辑 ${res} 步`);

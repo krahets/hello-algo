@@ -10,6 +10,7 @@ import '../utils/print_util.dart';
 MinHeap topKHeap(List<int> nums, int k) {
   // 初始化最小堆積，將陣列的前 k 個元素加入堆積
   MinHeap heap = MinHeap(nums.sublist(0, k));
+  if (k == 0) return heap;
   // 從第 k+1 個元素開始，讓堆積大小維持在 k
   for (int i = k; i < nums.length; i++) {
     // 若目前元素大於堆積頂端元素，就取出頂端元素，再將目前元素加入堆積

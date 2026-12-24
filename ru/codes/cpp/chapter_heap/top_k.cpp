@@ -10,6 +10,8 @@
 priority_queue<int, vector<int>, greater<int>> topKHeap(vector<int> &nums, int k) {
     // Инициализировать мин-кучу
     priority_queue<int, vector<int>, greater<int>> heap;
+    if (k == 0)
+        return heap;
     // Добавить в кучу первые k элементов массива
     for (int i = 0; i < k; i++) {
         heap.push(nums[i]);

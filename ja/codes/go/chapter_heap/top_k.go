@@ -35,6 +35,9 @@ func topKHeap(nums []int, k int) *minHeap {
 	// 最小ヒープを初期化する
 	h := &minHeap{}
 	heap.Init(h)
+	if k == 0 {
+		return h
+	}
 	// 配列の先頭 k 個の要素をヒープに入れる
 	for i := 0; i < k; i++ {
 		heap.Push(h, nums[i])

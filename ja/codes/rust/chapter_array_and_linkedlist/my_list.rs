@@ -102,8 +102,8 @@ impl MyList {
 
     /* リストの容量を拡張する */
     pub fn extend_capacity(&mut self) {
-        // 元の配列の extend_ratio 倍の長さの配列を作り、元の配列の内容をコピーする
-        let new_capacity = self.capacity * self.extend_ratio;
+        // 容量が 0 なら 1 にし、それ以外の場合は extend_ratio 倍にする
+        let new_capacity = (self.capacity * self.extend_ratio).max(1);
         self.arr.resize(new_capacity, 0);
         // リストの容量を更新する
         self.capacity = new_capacity;

@@ -10,6 +10,8 @@
 priority_queue<int, vector<int>, greater<int>> topKHeap(vector<int> &nums, int k) {
     // 최소 힙 초기화
     priority_queue<int, vector<int>, greater<int>> heap;
+    if (k == 0)
+        return heap;
     // 배열의 처음 k개 원소를 힙에 삽입
     for (int i = 0; i < k; i++) {
         heap.push(nums[i]);

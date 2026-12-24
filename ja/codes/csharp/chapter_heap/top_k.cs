@@ -11,6 +11,7 @@ public class top_k {
     PriorityQueue<int, int> TopKHeap(int[] nums, int k) {
         // 最小ヒープを初期化する
         PriorityQueue<int, int> heap = new();
+        if (k == 0) return heap;
         // 配列の先頭 k 個の要素をヒープに入れる
         for (int i = 0; i < k; i++) {
             heap.Enqueue(nums[i], nums[i]);

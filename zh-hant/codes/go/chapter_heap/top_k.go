@@ -35,6 +35,9 @@ func topKHeap(nums []int, k int) *minHeap {
 	// 初始化最小堆積
 	h := &minHeap{}
 	heap.Init(h)
+	if k == 0 {
+		return h
+	}
 	// 將陣列的前 k 個元素加入堆積
 	for i := 0; i < k; i++ {
 		heap.Push(h, nums[i])

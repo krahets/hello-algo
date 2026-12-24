@@ -10,14 +10,14 @@ import (
 )
 
 func TestEditDistanceDFS(test *testing.T) {
-	s := "bag"
-	t := "pack"
+	s := []rune("bag")
+	t := []rune("pack")
 	n := len(s)
 	m := len(t)
 
 	// Brute-force search
 	res := editDistanceDFS(s, t, n, m)
-	fmt.Printf("Changing %s to %s requires at least %d edits\n", s, t, res)
+	fmt.Printf("Changing %s to %s requires at least %d edits\n", string(s), string(t), res)
 
 	// Memoized search
 	mem := make([][]int, n+1)
@@ -28,13 +28,13 @@ func TestEditDistanceDFS(test *testing.T) {
 		}
 	}
 	res = editDistanceDFSMem(s, t, mem, n, m)
-	fmt.Printf("Changing %s to %s requires at least %d edits\n", s, t, res)
+	fmt.Printf("Changing %s to %s requires at least %d edits\n", string(s), string(t), res)
 
 	// Dynamic programming
 	res = editDistanceDP(s, t)
-	fmt.Printf("Changing %s to %s requires at least %d edits\n", s, t, res)
+	fmt.Printf("Changing %s to %s requires at least %d edits\n", string(s), string(t), res)
 
 	// Space-optimized dynamic programming
 	res = editDistanceDPComp(s, t)
-	fmt.Printf("Changing %s to %s requires at least %d edits\n", s, t, res)
+	fmt.Printf("Changing %s to %s requires at least %d edits\n", string(s), string(t), res)
 }

@@ -16,7 +16,7 @@ function editDistanceDFS(s, t, i, j) {
     if (j === 0) return i;
 
     // 2 文字が等しければ、両方とも読み飛ばす
-    if (s.charAt(i - 1) === t.charAt(j - 1))
+    if (s[i - 1] === t[j - 1])
         return editDistanceDFS(s, t, i - 1, j - 1);
 
     // 最少編集回数 = 挿入・削除・置換の各場合の編集回数の最小値 + 1
@@ -42,7 +42,7 @@ function editDistanceDFSMem(s, t, mem, i, j) {
     if (mem[i][j] !== -1) return mem[i][j];
 
     // 2 文字が等しければ、両方とも読み飛ばす
-    if (s.charAt(i - 1) === t.charAt(j - 1))
+    if (s[i - 1] === t[j - 1])
         return editDistanceDFSMem(s, t, mem, i - 1, j - 1);
 
     // 最少編集回数 = 挿入・削除・置換の各場合の編集回数の最小値 + 1
@@ -56,6 +56,7 @@ function editDistanceDFSMem(s, t, mem, i, j) {
 
 /* 編集距離：動的計画法 */
 function editDistanceDP(s, t) {
+    // s と t は Array.from() で作った配列で、各要素は 1 つの Unicode コードポイントに対応する
     const n = s.length,
         m = t.length;
     const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
@@ -69,7 +70,7 @@ function editDistanceDP(s, t) {
     // 状態遷移：残りの行と列
     for (let i = 1; i <= n; i++) {
         for (let j = 1; j <= m; j++) {
-            if (s.charAt(i - 1) === t.charAt(j - 1)) {
+            if (s[i - 1] === t[j - 1]) {
                 // 2 文字が等しければ、両方とも読み飛ばす
                 dp[i][j] = dp[i - 1][j - 1];
             } else {
@@ -84,6 +85,7 @@ function editDistanceDP(s, t) {
 
 /* 編集距離：使用メモリを削減した動的計画法 */
 function editDistanceDPComp(s, t) {
+    // s と t は Array.from() で作った配列で、各要素は 1 つの Unicode コードポイントに対応する
     const n = s.length,
         m = t.length;
     const dp = new Array(m + 1).fill(0);
@@ -99,7 +101,7 @@ function editDistanceDPComp(s, t) {
         // 状態遷移：残りの列
         for (let j = 1; j <= m; j++) {
             const temp = dp[j];
-            if (s.charAt(i - 1) === t.charAt(j - 1)) {
+            if (s[i - 1] === t[j - 1]) {
                 // 2 文字が等しければ、両方とも読み飛ばす
                 dp[j] = leftup;
             } else {
@@ -112,24 +114,26 @@ function editDistanceDPComp(s, t) {
     return dp[m];
 }
 
-const s = 'bag';
-const t = 'pack';
+const source = 'bag';
+const target = 'pack';
+const s = Array.from(source);
+const t = Array.from(target);
 const n = s.length,
     m = t.length;
 
 // 全探索
 let res = editDistanceDFS(s, t, n, m);
-console.log(`文字列 ${s} を ${t} に変えるには最低 ${res} 回の編集が必要`);
+console.log(`文字列 ${source} を ${target} に変えるには最低 ${res} 回の編集が必要`);
 
 // メモ化探索
 const mem = Array.from(new Array(n + 1), () => new Array(m + 1).fill(-1));
 res = editDistanceDFSMem(s, t, mem, n, m);
-console.log(`文字列 ${s} を ${t} に変えるには最低 ${res} 回の編集が必要`);
+console.log(`文字列 ${source} を ${target} に変えるには最低 ${res} 回の編集が必要`);
 
 // 動的計画法
 res = editDistanceDP(s, t);
-console.log(`文字列 ${s} を ${t} に変えるには最低 ${res} 回の編集が必要`);
+console.log(`文字列 ${source} を ${target} に変えるには最低 ${res} 回の編集が必要`);
 
 // 使用メモリを削減した動的計画法
 res = editDistanceDPComp(s, t);
-console.log(`文字列 ${s} を ${t} に変えるには最低 ${res} 回の編集が必要`);
+console.log(`文字列 ${source} を ${target} に変えるには最低 ${res} 回の編集が必要`);

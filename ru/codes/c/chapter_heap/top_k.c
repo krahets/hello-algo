@@ -36,10 +36,11 @@ int *getMinHeap(MaxHeap *maxHeap) {
 
 /* Функция поиска k наибольших элементов массива с помощью кучи */
 int *topKHeap(int *nums, int sizeNums, int k) {
+    if (k == 0)
+        return NULL;
     // Инициализировать мин-кучу
     // Меняем знак всех элементов, чтобы использовать макс-кучу как мин-кучу
-    int *empty = (int *)malloc(0);
-    MaxHeap *maxHeap = newMaxHeap(empty, 0);
+    MaxHeap *maxHeap = newMaxHeap(nums, 0);
     // Добавить в кучу первые k элементов массива
     for (int i = 0; i < k; i++) {
         pushMinHeap(maxHeap, nums[i]);

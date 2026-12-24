@@ -9,6 +9,9 @@ import utils
 
 /* 힙을 이용해 배열에서 가장 큰 원소 k개 찾기 */
 func topKHeap(nums: [Int], k: Int) -> [Int] {
+    guard k > 0 else {
+        return []
+    }
     // 최소 힙을 초기화하고 처음 k개 원소로 힙 구성
     var heap = Heap(nums.prefix(k))
     // k+1번째 원소부터 힙의 크기를 k로 유지

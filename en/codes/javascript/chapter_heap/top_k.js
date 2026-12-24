@@ -32,6 +32,7 @@ function getMinHeap(maxHeap) {
 
 /* Find the k largest elements in the array using a heap */
 function topKHeap(nums, k) {
+    if (k === 0) return [];
     // Initialize a min-heap
     // Negate all values so the max-heap acts as a min-heap
     const maxHeap = new MaxHeap([]);

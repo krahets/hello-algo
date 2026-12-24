@@ -14,6 +14,8 @@ public class top_k {
     static Queue<Integer> topKHeap(int[] nums, int k) {
         // 최소 힙 초기화
         Queue<Integer> heap = new PriorityQueue<Integer>();
+        if (k == 0)
+            return heap;
         // 배열의 처음 k개 원소를 힙에 삽입
         for (int i = 0; i < k; i++) {
             heap.offer(nums[i]);

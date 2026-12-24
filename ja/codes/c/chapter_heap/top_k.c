@@ -36,10 +36,11 @@ int *getMinHeap(MaxHeap *maxHeap) {
 
 /* ヒープを使って配列の上位 k 個の要素を求める関数 */
 int *topKHeap(int *nums, int sizeNums, int k) {
+    if (k == 0)
+        return NULL;
     // 最小ヒープを初期化する
     // すべての要素の符号を反転し、最大ヒープで最小ヒープを模擬する
-    int *empty = (int *)malloc(0);
-    MaxHeap *maxHeap = newMaxHeap(empty, 0);
+    MaxHeap *maxHeap = newMaxHeap(nums, 0);
     // 配列の先頭 k 個の要素をヒープに入れる
     for (int i = 0; i < k; i++) {
         pushMinHeap(maxHeap, nums[i]);

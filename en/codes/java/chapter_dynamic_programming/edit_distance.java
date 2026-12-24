@@ -10,7 +10,7 @@ import java.util.Arrays;
 
 public class edit_distance {
     /* Edit distance with brute-force search */
-    static int editDistanceDFS(String s, String t, int i, int j) {
+    static int editDistanceDFS(int[] s, int[] t, int i, int j) {
         // Return 0 if both s and t are empty
         if (i == 0 && j == 0)
             return 0;
@@ -21,7 +21,7 @@ public class edit_distance {
         if (j == 0)
             return i;
         // Skip both characters if they match
-        if (s.charAt(i - 1) == t.charAt(j - 1))
+        if (s[i - 1] == t[j - 1])
             return editDistanceDFS(s, t, i - 1, j - 1);
         // Minimum edits = 1 + the smallest remaining edit count after an insertion, deletion, or replacement
         int insert = editDistanceDFS(s, t, i, j - 1);
@@ -32,7 +32,7 @@ public class edit_distance {
     }
 
     /* Edit distance with memoized search */
-    static int editDistanceDFSMem(String s, String t, int[][] mem, int i, int j) {
+    static int editDistanceDFSMem(int[] s, int[] t, int[][] mem, int i, int j) {
         // Return 0 if both s and t are empty
         if (i == 0 && j == 0)
             return 0;
@@ -46,7 +46,7 @@ public class edit_distance {
         if (mem[i][j] != -1)
             return mem[i][j];
         // Skip both characters if they match
-        if (s.charAt(i - 1) == t.charAt(j - 1))
+        if (s[i - 1] == t[j - 1])
             return editDistanceDFSMem(s, t, mem, i - 1, j - 1);
         // Minimum edits = 1 + the smallest remaining edit count after an insertion, deletion, or replacement
         int insert = editDistanceDFSMem(s, t, mem, i, j - 1);
@@ -58,8 +58,8 @@ public class edit_distance {
     }
 
     /* Edit distance with dynamic programming */
-    static int editDistanceDP(String s, String t) {
-        int n = s.length(), m = t.length();
+    static int editDistanceDP(int[] s, int[] t) {
+        int n = s.length, m = t.length;
         int[][] dp = new int[n + 1][m + 1];
         // State transitions for the first row and column
         for (int i = 1; i <= n; i++) {
@@ -71,7 +71,7 @@ public class edit_distance {
         // State transitions for the remaining rows and columns
         for (int i = 1; i <= n; i++) {
             for (int j = 1; j <= m; j++) {
-                if (s.charAt(i - 1) == t.charAt(j - 1)) {
+                if (s[i - 1] == t[j - 1]) {
                     // Skip both characters if they match
                     dp[i][j] = dp[i - 1][j - 1];
                 } else {
@@ -84,8 +84,8 @@ public class edit_distance {
     }
 
     /* Edit distance with space-optimized dynamic programming */
-    static int editDistanceDPComp(String s, String t) {
-        int n = s.length(), m = t.length();
+    static int editDistanceDPComp(int[] s, int[] t) {
+        int n = s.length, m = t.length;
         int[] dp = new int[m + 1];
         // State transitions for the first row
         for (int j = 1; j <= m; j++) {
@@ -99,7 +99,7 @@ public class edit_distance {
             // State transitions for the remaining columns
             for (int j = 1; j <= m; j++) {
                 int temp = dp[j];
-                if (s.charAt(i - 1) == t.charAt(j - 1)) {
+                if (s[i - 1] == t[j - 1]) {
                     // Skip both characters if they match
                     dp[j] = leftup;
                 } else {
@@ -113,27 +113,29 @@ public class edit_distance {
     }
 
     public static void main(String[] args) {
-        String s = "bag";
-        String t = "pack";
-        int n = s.length(), m = t.length();
+        String source = "bag";
+        String target = "pack";
+        int[] s = source.codePoints().toArray();
+        int[] t = target.codePoints().toArray();
+        int n = s.length, m = t.length;
 
         // Brute-force search
         int res = editDistanceDFS(s, t, n, m);
-        System.out.println("Changing " + s + " to " + t + " requires at least " + res + " edits");
+        System.out.println("Changing " + source + " to " + target + " requires at least " + res + " edits");
 
         // Memoized search
         int[][] mem = new int[n + 1][m + 1];
         for (int[] row : mem)
             Arrays.fill(row, -1);
         res = editDistanceDFSMem(s, t, mem, n, m);
-        System.out.println("Changing " + s + " to " + t + " requires at least " + res + " edits");
+        System.out.println("Changing " + source + " to " + target + " requires at least " + res + " edits");
 
         // Dynamic programming
         res = editDistanceDP(s, t);
-        System.out.println("Changing " + s + " to " + t + " requires at least " + res + " edits");
+        System.out.println("Changing " + source + " to " + target + " requires at least " + res + " edits");
 
         // Space-optimized dynamic programming
         res = editDistanceDPComp(s, t);
-        System.out.println("Changing " + s + " to " + t + " requires at least " + res + " edits");
+        System.out.println("Changing " + source + " to " + target + " requires at least " + res + " edits");
     }
 }

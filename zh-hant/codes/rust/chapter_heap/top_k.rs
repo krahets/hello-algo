@@ -13,6 +13,9 @@ use std::collections::BinaryHeap;
 fn top_k_heap(nums: Vec<i32>, k: usize) -> BinaryHeap<Reverse<i32>> {
     // BinaryHeap 是最大堆積，可用 Reverse 反轉元素的比較順序來實作最小堆積
     let mut heap = BinaryHeap::<Reverse<i32>>::new();
+    if k == 0 {
+        return heap;
+    }
     // 將陣列的前 k 個元素加入堆積
     for &num in nums.iter().take(k) {
         heap.push(Reverse(num));

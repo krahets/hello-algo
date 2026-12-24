@@ -7,7 +7,7 @@
 import 'dart:math';
 
 /* 編集距離：全探索 */
-int editDistanceDFS(String s, String t, int i, int j) {
+int editDistanceDFS(List<int> s, List<int> t, int i, int j) {
   // s と t がともに空なら 0 を返す
   if (i == 0 && j == 0) return 0;
   // s が空なら t の長さを返す
@@ -25,7 +25,7 @@ int editDistanceDFS(String s, String t, int i, int j) {
 }
 
 /* 編集距離：メモ化探索 */
-int editDistanceDFSMem(String s, String t, List<List<int>> mem, int i, int j) {
+int editDistanceDFSMem(List<int> s, List<int> t, List<List<int>> mem, int i, int j) {
   // s と t がともに空なら 0 を返す
   if (i == 0 && j == 0) return 0;
   // s が空なら t の長さを返す
@@ -46,7 +46,7 @@ int editDistanceDFSMem(String s, String t, List<List<int>> mem, int i, int j) {
 }
 
 /* 編集距離：動的計画法 */
-int editDistanceDP(String s, String t) {
+int editDistanceDP(List<int> s, List<int> t) {
   int n = s.length, m = t.length;
   List<List<int>> dp = List.generate(n + 1, (_) => List.filled(m + 1, 0));
   // 状態遷移：先頭行と先頭列
@@ -72,7 +72,7 @@ int editDistanceDP(String s, String t) {
 }
 
 /* 編集距離：使用メモリを削減した動的計画法 */
-int editDistanceDPComp(String s, String t) {
+int editDistanceDPComp(List<int> s, List<int> t) {
   int n = s.length, m = t.length;
   List<int> dp = List.filled(m + 1, 0);
   // 状態遷移：先頭行
@@ -102,24 +102,26 @@ int editDistanceDPComp(String s, String t) {
 
 /* 実行例 */
 void main() {
-  String s = "bag";
-  String t = "pack";
+  String source = "bag";
+  String target = "pack";
+  List<int> s = source.runes.toList();
+  List<int> t = target.runes.toList();
   int n = s.length, m = t.length;
 
   // 全探索
   int res = editDistanceDFS(s, t, n, m);
-  print("文字列 " + s + " を " + t + " に変えるには最低 $res 回の編集が必要");
+  print("文字列 " + source + " を " + target + " に変えるには最低 $res 回の編集が必要");
 
   // メモ化探索
   List<List<int>> mem = List.generate(n + 1, (_) => List.filled(m + 1, -1));
   res = editDistanceDFSMem(s, t, mem, n, m);
-  print("文字列 " + s + " を " + t + " に変えるには最低 $res 回の編集が必要");
+  print("文字列 " + source + " を " + target + " に変えるには最低 $res 回の編集が必要");
 
   // 動的計画法
   res = editDistanceDP(s, t);
-  print("文字列 " + s + " を " + t + " に変えるには最低 $res 回の編集が必要");
+  print("文字列 " + source + " を " + target + " に変えるには最低 $res 回の編集が必要");
 
   // 使用メモリを削減した動的計画法
   res = editDistanceDPComp(s, t);
-  print("文字列 " + s + " を " + t + " に変えるには最低 $res 回の編集が必要");
+  print("文字列 " + source + " を " + target + " に変えるには最低 $res 回の編集が必要");
 }

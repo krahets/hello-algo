@@ -35,6 +35,9 @@ func topKHeap(nums []int, k int) *minHeap {
 	// Initialize a min-heap
 	h := &minHeap{}
 	heap.Init(h)
+	if k == 0 {
+		return h
+	}
 	// Push the first k array elements onto the heap
 	for i := 0; i < k; i++ {
 		heap.Push(h, nums[i])

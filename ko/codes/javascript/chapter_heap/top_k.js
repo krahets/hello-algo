@@ -32,6 +32,7 @@ function getMinHeap(maxHeap) {
 
 /* 힙을 이용해 배열에서 가장 큰 원소 k개 찾기 */
 function topKHeap(nums, k) {
+    if (k === 0) return [];
     // 최소 힙 초기화
     // 모든 원소의 부호를 바꾸면 최대 힙을 최소 힙처럼 사용할 수 있음
     const maxHeap = new MaxHeap([]);

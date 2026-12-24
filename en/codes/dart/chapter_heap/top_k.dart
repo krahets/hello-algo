@@ -10,6 +10,7 @@ import '../utils/print_util.dart';
 MinHeap topKHeap(List<int> nums, int k) {
   // Initialize a min-heap and push the first k elements of the array onto it
   MinHeap heap = MinHeap(nums.sublist(0, k));
+  if (k == 0) return heap;
   // Starting with element k+1, keep the heap size at k
   for (int i = k; i < nums.length; i++) {
     // If the current element exceeds the root, pop the root and push the current element

@@ -5,7 +5,7 @@
 package chapter_dynamic_programming
 
 /* 編輯距離：暴力搜尋 */
-func editDistanceDFS(s string, t string, i int, j int) int {
+func editDistanceDFS(s, t []rune, i int, j int) int {
 	// 若 s 和 t 皆為空字串，回傳 0
 	if i == 0 && j == 0 {
 		return 0
@@ -31,7 +31,7 @@ func editDistanceDFS(s string, t string, i int, j int) int {
 }
 
 /* 編輯距離：記憶化搜尋 */
-func editDistanceDFSMem(s string, t string, mem [][]int, i int, j int) int {
+func editDistanceDFSMem(s, t []rune, mem [][]int, i int, j int) int {
 	// 若 s 和 t 皆為空字串，回傳 0
 	if i == 0 && j == 0 {
 		return 0
@@ -62,7 +62,7 @@ func editDistanceDFSMem(s string, t string, mem [][]int, i int, j int) int {
 }
 
 /* 編輯距離：動態規劃 */
-func editDistanceDP(s string, t string) int {
+func editDistanceDP(s, t []rune) int {
 	n := len(s)
 	m := len(t)
 	dp := make([][]int, n+1)
@@ -92,7 +92,7 @@ func editDistanceDP(s string, t string) int {
 }
 
 /* 編輯距離：空間最佳化後的動態規劃 */
-func editDistanceDPComp(s string, t string) int {
+func editDistanceDPComp(s, t []rune) int {
 	n := len(s)
 	m := len(t)
 	dp := make([]int, m+1)

@@ -13,6 +13,7 @@ import java.util.*
 fun topKHeap(nums: IntArray, k: Int): Queue<Int> {
     // 最小ヒープを初期化する
     val heap = PriorityQueue<Int>()
+    if (k == 0) return heap
     // 配列の先頭 k 個の要素をヒープに入れる
     for (i in 0..<k) {
         heap.offer(nums[i])

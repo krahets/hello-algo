@@ -102,8 +102,8 @@ impl MyList {
 
     /* 리스트 용량 늘리기 */
     pub fn extend_capacity(&mut self) {
-        // 원래 배열 길이의 extend_ratio배인 새 배열을 만들고 원래 배열을 복사
-        let new_capacity = self.capacity * self.extend_ratio;
+        // 용량이 0이면 1로 늘리고, 그렇지 않으면 기존 용량의 extend_ratio배로 늘림
+        let new_capacity = (self.capacity * self.extend_ratio).max(1);
         self.arr.resize(new_capacity, 0);
         // 리스트 용량 갱신
         self.capacity = new_capacity;

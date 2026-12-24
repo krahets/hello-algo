@@ -10,6 +10,7 @@ import '../utils/print_util.dart';
 MinHeap topKHeap(List<int> nums, int k) {
   // Инициализировать мин-кучу и добавить в неё первые k элементов массива
   MinHeap heap = MinHeap(nums.sublist(0, k));
+  if (k == 0) return heap;
   // Начиная с (k+1)-го элемента, поддерживать размер кучи равным k
   for (int i = k; i < nums.length; i++) {
     // Если текущий элемент больше корня, извлечь корень и вставить текущий элемент

@@ -10,6 +10,7 @@ import '../utils/print_util.dart';
 MinHeap topKHeap(List<int> nums, int k) {
   // 最小ヒープを初期化し、配列の先頭 k 個の要素を挿入する
   MinHeap heap = MinHeap(nums.sublist(0, k));
+  if (k == 0) return heap;
   // k+1 番目の要素からはヒープのサイズを k に保つ
   for (int i = k; i < nums.length; i++) {
     // 現在の要素が根の要素より大きければ、根の要素を取り出して現在の要素を挿入する

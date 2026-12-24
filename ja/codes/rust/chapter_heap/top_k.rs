@@ -13,6 +13,9 @@ use std::collections::BinaryHeap;
 fn top_k_heap(nums: Vec<i32>, k: usize) -> BinaryHeap<Reverse<i32>> {
     // BinaryHeap は最大ヒープなので、Reverse で要素の大小関係を反転して最小ヒープを実現する
     let mut heap = BinaryHeap::<Reverse<i32>>::new();
+    if k == 0 {
+        return heap;
+    }
     // 配列の先頭 k 個の要素をヒープに入れる
     for &num in nums.iter().take(k) {
         heap.push(Reverse(num));

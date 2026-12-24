@@ -102,8 +102,8 @@ impl MyList {
 
     /* Увеличение ёмкости списка */
     pub fn extend_capacity(&mut self) {
-        // Создать массив в extend_ratio раз длиннее исходного и скопировать в него исходный массив
-        let new_capacity = self.capacity * self.extend_ratio;
+        // Если ёмкость равна 0, увеличить её до 1, иначе умножить на extend_ratio
+        let new_capacity = (self.capacity * self.extend_ratio).max(1);
         self.arr.resize(new_capacity, 0);
         // Обновить ёмкость списка
         self.capacity = new_capacity;

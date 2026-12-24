@@ -5,7 +5,7 @@
  */
 
 /* 编辑距离：暴力搜索 */
-func editDistanceDFS(s: String, t: String, i: Int, j: Int) -> Int {
+func editDistanceDFS(s: [Unicode.Scalar], t: [Unicode.Scalar], i: Int, j: Int) -> Int {
     // 若 s 和 t 都为空，则返回 0
     if i == 0, j == 0 {
         return 0
@@ -19,7 +19,7 @@ func editDistanceDFS(s: String, t: String, i: Int, j: Int) -> Int {
         return i
     }
     // 若两字符相等，则直接跳过此两字符
-    if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+    if s[i - 1] == t[j - 1] {
         return editDistanceDFS(s: s, t: t, i: i - 1, j: j - 1)
     }
     // 最少编辑步数 = 插入、删除、替换这三种操作的最少编辑步数 + 1
@@ -31,7 +31,7 @@ func editDistanceDFS(s: String, t: String, i: Int, j: Int) -> Int {
 }
 
 /* 编辑距离：记忆化搜索 */
-func editDistanceDFSMem(s: String, t: String, mem: inout [[Int]], i: Int, j: Int) -> Int {
+func editDistanceDFSMem(s: [Unicode.Scalar], t: [Unicode.Scalar], mem: inout [[Int]], i: Int, j: Int) -> Int {
     // 若 s 和 t 都为空，则返回 0
     if i == 0, j == 0 {
         return 0
@@ -49,34 +49,34 @@ func editDistanceDFSMem(s: String, t: String, mem: inout [[Int]], i: Int, j: Int
         return mem[i][j]
     }
     // 若两字符相等，则直接跳过此两字符
-    if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
-        return editDistanceDFS(s: s, t: t, i: i - 1, j: j - 1)
+    if s[i - 1] == t[j - 1] {
+        return editDistanceDFSMem(s: s, t: t, mem: &mem, i: i - 1, j: j - 1)
     }
     // 最少编辑步数 = 插入、删除、替换这三种操作的最少编辑步数 + 1
-    let insert = editDistanceDFS(s: s, t: t, i: i, j: j - 1)
-    let delete = editDistanceDFS(s: s, t: t, i: i - 1, j: j)
-    let replace = editDistanceDFS(s: s, t: t, i: i - 1, j: j - 1)
+    let insert = editDistanceDFSMem(s: s, t: t, mem: &mem, i: i, j: j - 1)
+    let delete = editDistanceDFSMem(s: s, t: t, mem: &mem, i: i - 1, j: j)
+    let replace = editDistanceDFSMem(s: s, t: t, mem: &mem, i: i - 1, j: j - 1)
     // 记录并返回最少编辑步数
     mem[i][j] = min(min(insert, delete), replace) + 1
     return mem[i][j]
 }
 
 /* 编辑距离：动态规划 */
-func editDistanceDP(s: String, t: String) -> Int {
-    let n = s.utf8CString.count
-    let m = t.utf8CString.count
+func editDistanceDP(s: [Unicode.Scalar], t: [Unicode.Scalar]) -> Int {
+    let n = s.count
+    let m = t.count
     var dp = Array(repeating: Array(repeating: 0, count: m + 1), count: n + 1)
     // 状态转移：首行首列
-    for i in 1 ... n {
+    for i in 1 ..< (n + 1) {
         dp[i][0] = i
     }
-    for j in 1 ... m {
+    for j in 1 ..< (m + 1) {
         dp[0][j] = j
     }
     // 状态转移：其余行和列
-    for i in 1 ... n {
-        for j in 1 ... m {
-            if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+    for i in 1 ..< (n + 1) {
+        for j in 1 ..< (m + 1) {
+            if s[i - 1] == t[j - 1] {
                 // 若两字符相等，则直接跳过此两字符
                 dp[i][j] = dp[i - 1][j - 1]
             } else {
@@ -89,23 +89,23 @@ func editDistanceDP(s: String, t: String) -> Int {
 }
 
 /* 编辑距离：空间优化后的动态规划 */
-func editDistanceDPComp(s: String, t: String) -> Int {
-    let n = s.utf8CString.count
-    let m = t.utf8CString.count
+func editDistanceDPComp(s: [Unicode.Scalar], t: [Unicode.Scalar]) -> Int {
+    let n = s.count
+    let m = t.count
     var dp = Array(repeating: 0, count: m + 1)
     // 状态转移：首行
-    for j in 1 ... m {
+    for j in 1 ..< (m + 1) {
         dp[j] = j
     }
     // 状态转移：其余行
-    for i in 1 ... n {
+    for i in 1 ..< (n + 1) {
         // 状态转移：首列
         var leftup = dp[0] // 暂存 dp[i-1, j-1]
         dp[0] = i
         // 状态转移：其余列
-        for j in 1 ... m {
+        for j in 1 ..< (m + 1) {
             let temp = dp[j]
-            if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+            if s[i - 1] == t[j - 1] {
                 // 若两字符相等，则直接跳过此两字符
                 dp[j] = leftup
             } else {
@@ -122,26 +122,28 @@ func editDistanceDPComp(s: String, t: String) -> Int {
 enum EditDistance {
     /* Driver Code */
     static func main() {
-        let s = "bag"
-        let t = "pack"
-        let n = s.utf8CString.count
-        let m = t.utf8CString.count
+        let source = "bag"
+        let target = "pack"
+        let s = Array(source.unicodeScalars)
+        let t = Array(target.unicodeScalars)
+        let n = s.count
+        let m = t.count
 
         // 暴力搜索
         var res = editDistanceDFS(s: s, t: t, i: n, j: m)
-        print("将 \(s) 更改为 \(t) 最少需要编辑 \(res) 步")
+        print("将 \(source) 更改为 \(target) 最少需要编辑 \(res) 步")
 
         // 记忆化搜索
         var mem = Array(repeating: Array(repeating: -1, count: m + 1), count: n + 1)
         res = editDistanceDFSMem(s: s, t: t, mem: &mem, i: n, j: m)
-        print("将 \(s) 更改为 \(t) 最少需要编辑 \(res) 步")
+        print("将 \(source) 更改为 \(target) 最少需要编辑 \(res) 步")
 
         // 动态规划
         res = editDistanceDP(s: s, t: t)
-        print("将 \(s) 更改为 \(t) 最少需要编辑 \(res) 步")
+        print("将 \(source) 更改为 \(target) 最少需要编辑 \(res) 步")
 
         // 空间优化后的动态规划
         res = editDistanceDPComp(s: s, t: t)
-        print("将 \(s) 更改为 \(t) 最少需要编辑 \(res) 步")
+        print("将 \(source) 更改为 \(target) 最少需要编辑 \(res) 步")
     }
 }

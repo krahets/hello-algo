@@ -17,6 +17,8 @@ def top_k_heap(nums: list[int], k: int) -> list[int]:
     """ヒープを使って配列の上位 k 個の要素を求める"""
     # 最小ヒープを初期化する
     heap = []
+    if k == 0:
+        return heap
     # 配列の先頭 k 個の要素をヒープに入れる
     for i in range(k):
         heapq.heappush(heap, nums[i])

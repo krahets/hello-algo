@@ -35,6 +35,9 @@ func topKHeap(nums []int, k int) *minHeap {
 	// Инициализировать мин-кучу
 	h := &minHeap{}
 	heap.Init(h)
+	if k == 0 {
+		return h
+	}
 	// Добавить в кучу первые k элементов массива
 	for i := 0; i < k; i++ {
 		heap.Push(h, nums[i])

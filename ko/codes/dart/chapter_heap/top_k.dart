@@ -10,6 +10,7 @@ import '../utils/print_util.dart';
 MinHeap topKHeap(List<int> nums, int k) {
   // 최소 힙을 초기화하고 배열의 처음 k개 원소 삽입
   MinHeap heap = MinHeap(nums.sublist(0, k));
+  if (k == 0) return heap;
   // k+1번째 원소부터 힙의 크기를 k로 유지
   for (int i = k; i < nums.length; i++) {
     // 현재 원소가 루트보다 크면 루트를 꺼내고 현재 원소를 삽입

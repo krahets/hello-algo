@@ -9,6 +9,9 @@ import utils
 
 /* ヒープを使って配列の上位 k 個の要素を求める */
 func topKHeap(nums: [Int], k: Int) -> [Int] {
+    guard k > 0 else {
+        return []
+    }
     // 最小ヒープを初期化し、先頭 k 個の要素からヒープを構築する
     var heap = Heap(nums.prefix(k))
     // k+1 番目の要素からはヒープのサイズを k に保つ

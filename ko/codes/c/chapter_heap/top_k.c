@@ -36,10 +36,11 @@ int *getMinHeap(MaxHeap *maxHeap) {
 
 /* 힙을 이용해 배열에서 가장 큰 원소 k개를 찾는 함수 */
 int *topKHeap(int *nums, int sizeNums, int k) {
+    if (k == 0)
+        return NULL;
     // 최소 힙 초기화
     // 모든 원소의 부호를 바꾸면 최대 힙을 최소 힙처럼 사용할 수 있음
-    int *empty = (int *)malloc(0);
-    MaxHeap *maxHeap = newMaxHeap(empty, 0);
+    MaxHeap *maxHeap = newMaxHeap(nums, 0);
     // 배열의 처음 k개 원소를 힙에 삽입
     for (int i = 0; i < k; i++) {
         pushMinHeap(maxHeap, nums[i]);

@@ -32,6 +32,8 @@ end
 
 ### ヒープを使って配列の上位 k 個の要素を求める ###
 def top_k_heap(nums, k)
+  return [] if k == 0
+
   # 最小ヒープを初期化する
   # すべての要素の符号を反転し、最大ヒープで最小ヒープを模擬する
   max_heap = MaxHeap.new([])

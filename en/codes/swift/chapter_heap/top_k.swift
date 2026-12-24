@@ -9,6 +9,9 @@ import utils
 
 /* Find the k largest elements in the array using a heap */
 func topKHeap(nums: [Int], k: Int) -> [Int] {
+    guard k > 0 else {
+        return []
+    }
     // Initialize a min-heap from the first k elements
     var heap = Heap(nums.prefix(k))
     // Starting with element k+1, keep the heap size at k

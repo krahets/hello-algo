@@ -16,7 +16,7 @@ function editDistanceDFS(s, t, i, j) {
     if (j === 0) return i;
 
     // Skip both characters if they match
-    if (s.charAt(i - 1) === t.charAt(j - 1))
+    if (s[i - 1] === t[j - 1])
         return editDistanceDFS(s, t, i - 1, j - 1);
 
     // Minimum edits = 1 + the smallest remaining edit count after an insertion, deletion, or replacement
@@ -42,7 +42,7 @@ function editDistanceDFSMem(s, t, mem, i, j) {
     if (mem[i][j] !== -1) return mem[i][j];
 
     // Skip both characters if they match
-    if (s.charAt(i - 1) === t.charAt(j - 1))
+    if (s[i - 1] === t[j - 1])
         return editDistanceDFSMem(s, t, mem, i - 1, j - 1);
 
     // Minimum edits = 1 + the smallest remaining edit count after an insertion, deletion, or replacement
@@ -56,6 +56,7 @@ function editDistanceDFSMem(s, t, mem, i, j) {
 
 /* Edit distance with dynamic programming */
 function editDistanceDP(s, t) {
+    // s and t are arrays from Array.from(), with one Unicode code point per element
     const n = s.length,
         m = t.length;
     const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
@@ -69,7 +70,7 @@ function editDistanceDP(s, t) {
     // State transitions for the remaining rows and columns
     for (let i = 1; i <= n; i++) {
         for (let j = 1; j <= m; j++) {
-            if (s.charAt(i - 1) === t.charAt(j - 1)) {
+            if (s[i - 1] === t[j - 1]) {
                 // Skip both characters if they match
                 dp[i][j] = dp[i - 1][j - 1];
             } else {
@@ -84,6 +85,7 @@ function editDistanceDP(s, t) {
 
 /* Edit distance with space-optimized dynamic programming */
 function editDistanceDPComp(s, t) {
+    // s and t are arrays from Array.from(), with one Unicode code point per element
     const n = s.length,
         m = t.length;
     const dp = new Array(m + 1).fill(0);
@@ -99,7 +101,7 @@ function editDistanceDPComp(s, t) {
         // State transitions for the remaining columns
         for (let j = 1; j <= m; j++) {
             const temp = dp[j];
-            if (s.charAt(i - 1) === t.charAt(j - 1)) {
+            if (s[i - 1] === t[j - 1]) {
                 // Skip both characters if they match
                 dp[j] = leftup;
             } else {
@@ -112,24 +114,26 @@ function editDistanceDPComp(s, t) {
     return dp[m];
 }
 
-const s = 'bag';
-const t = 'pack';
+const source = 'bag';
+const target = 'pack';
+const s = Array.from(source);
+const t = Array.from(target);
 const n = s.length,
     m = t.length;
 
 // Brute-force search
 let res = editDistanceDFS(s, t, n, m);
-console.log(`Changing ${s} to ${t} requires at least ${res} edits`);
+console.log(`Changing ${source} to ${target} requires at least ${res} edits`);
 
 // Memoized search
 const mem = Array.from(new Array(n + 1), () => new Array(m + 1).fill(-1));
 res = editDistanceDFSMem(s, t, mem, n, m);
-console.log(`Changing ${s} to ${t} requires at least ${res} edits`);
+console.log(`Changing ${source} to ${target} requires at least ${res} edits`);
 
 // Dynamic programming
 res = editDistanceDP(s, t);
-console.log(`Changing ${s} to ${t} requires at least ${res} edits`);
+console.log(`Changing ${source} to ${target} requires at least ${res} edits`);
 
 // Space-optimized dynamic programming
 res = editDistanceDPComp(s, t);
-console.log(`Changing ${s} to ${t} requires at least ${res} edits`);
+console.log(`Changing ${source} to ${target} requires at least ${res} edits`);

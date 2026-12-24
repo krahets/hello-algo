@@ -11,6 +11,7 @@ public class top_k {
     PriorityQueue<int, int> TopKHeap(int[] nums, int k) {
         // 최소 힙 초기화
         PriorityQueue<int, int> heap = new();
+        if (k == 0) return heap;
         // 배열의 처음 k개 원소를 힙에 삽입
         for (int i = 0; i < k; i++) {
             heap.Enqueue(nums[i], nums[i]);

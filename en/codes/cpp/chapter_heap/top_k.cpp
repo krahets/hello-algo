@@ -10,6 +10,8 @@
 priority_queue<int, vector<int>, greater<int>> topKHeap(vector<int> &nums, int k) {
     // Initialize a min-heap
     priority_queue<int, vector<int>, greater<int>> heap;
+    if (k == 0)
+        return heap;
     // Push the first k array elements onto the heap
     for (int i = 0; i < k; i++) {
         heap.push(nums[i]);

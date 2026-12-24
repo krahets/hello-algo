@@ -36,10 +36,11 @@ int *getMinHeap(MaxHeap *maxHeap) {
 
 /* 以堆積找出陣列中最大 k 個元素的函式 */
 int *topKHeap(int *nums, int sizeNums, int k) {
+    if (k == 0)
+        return NULL;
     // 初始化最小堆積
     // 注意：將堆積裡的所有元素變號，就能用最大堆積模擬最小堆積
-    int *empty = (int *)malloc(0);
-    MaxHeap *maxHeap = newMaxHeap(empty, 0);
+    MaxHeap *maxHeap = newMaxHeap(nums, 0);
     // 將陣列的前 k 個元素加入堆積
     for (int i = 0; i < k; i++) {
         pushMinHeap(maxHeap, nums[i]);

@@ -10,6 +10,8 @@
 priority_queue<int, vector<int>, greater<int>> topKHeap(vector<int> &nums, int k) {
     // 最小ヒープを初期化する
     priority_queue<int, vector<int>, greater<int>> heap;
+    if (k == 0)
+        return heap;
     // 配列の先頭 k 個の要素をヒープに入れる
     for (int i = 0; i < k; i++) {
         heap.push(nums[i]);

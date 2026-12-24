@@ -7,7 +7,7 @@
 import 'dart:math';
 
 /* Редакционное расстояние: полный перебор */
-int editDistanceDFS(String s, String t, int i, int j) {
+int editDistanceDFS(List<int> s, List<int> t, int i, int j) {
   // Если s и t пусты, вернуть 0
   if (i == 0 && j == 0) return 0;
   // Если s пуста, вернуть длину t
@@ -25,7 +25,7 @@ int editDistanceDFS(String s, String t, int i, int j) {
 }
 
 /* Редакционное расстояние: поиск с мемоизацией */
-int editDistanceDFSMem(String s, String t, List<List<int>> mem, int i, int j) {
+int editDistanceDFSMem(List<int> s, List<int> t, List<List<int>> mem, int i, int j) {
   // Если s и t пусты, вернуть 0
   if (i == 0 && j == 0) return 0;
   // Если s пуста, вернуть длину t
@@ -46,7 +46,7 @@ int editDistanceDFSMem(String s, String t, List<List<int>> mem, int i, int j) {
 }
 
 /* Редакционное расстояние: динамическое программирование */
-int editDistanceDP(String s, String t) {
+int editDistanceDP(List<int> s, List<int> t) {
   int n = s.length, m = t.length;
   List<List<int>> dp = List.generate(n + 1, (_) => List.filled(m + 1, 0));
   // Переход: первая строка и первый столбец
@@ -72,7 +72,7 @@ int editDistanceDP(String s, String t) {
 }
 
 /* Редакционное расстояние: динамическое программирование с экономией памяти */
-int editDistanceDPComp(String s, String t) {
+int editDistanceDPComp(List<int> s, List<int> t) {
   int n = s.length, m = t.length;
   List<int> dp = List.filled(m + 1, 0);
   // Переход: первая строка
@@ -102,24 +102,26 @@ int editDistanceDPComp(String s, String t) {
 
 /* Основная программа */
 void main() {
-  String s = "bag";
-  String t = "pack";
+  String source = "bag";
+  String target = "pack";
+  List<int> s = source.runes.toList();
+  List<int> t = target.runes.toList();
   int n = s.length, m = t.length;
 
   // Полный перебор
   int res = editDistanceDFS(s, t, n, m);
-  print("Для преобразования " + s + " в " + t + " требуется минимум правок: $res");
+  print("Для преобразования " + source + " в " + target + " требуется минимум правок: $res");
 
   // Поиск с мемоизацией
   List<List<int>> mem = List.generate(n + 1, (_) => List.filled(m + 1, -1));
   res = editDistanceDFSMem(s, t, mem, n, m);
-  print("Для преобразования " + s + " в " + t + " требуется минимум правок: $res");
+  print("Для преобразования " + source + " в " + target + " требуется минимум правок: $res");
 
   // Динамическое программирование
   res = editDistanceDP(s, t);
-  print("Для преобразования " + s + " в " + t + " требуется минимум правок: $res");
+  print("Для преобразования " + source + " в " + target + " требуется минимум правок: $res");
 
   // Динамическое программирование с экономией памяти
   res = editDistanceDPComp(s, t);
-  print("Для преобразования " + s + " в " + t + " требуется минимум правок: $res");
+  print("Для преобразования " + source + " в " + target + " требуется минимум правок: $res");
 }

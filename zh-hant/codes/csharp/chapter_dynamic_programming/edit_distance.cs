@@ -4,11 +4,13 @@
 * Author: hpstory (hpstory1024@163.com)
 */
 
+using System.Text;
+
 namespace hello_algo.chapter_dynamic_programming;
 
 public class edit_distance {
     /* 編輯距離：暴力搜尋 */
-    int EditDistanceDFS(string s, string t, int i, int j) {
+    int EditDistanceDFS(Rune[] s, Rune[] t, int i, int j) {
         // 若 s 和 t 皆為空字串，回傳 0
         if (i == 0 && j == 0)
             return 0;
@@ -30,7 +32,7 @@ public class edit_distance {
     }
 
     /* 編輯距離：記憶化搜尋 */
-    int EditDistanceDFSMem(string s, string t, int[][] mem, int i, int j) {
+    int EditDistanceDFSMem(Rune[] s, Rune[] t, int[][] mem, int i, int j) {
         // 若 s 和 t 皆為空字串，回傳 0
         if (i == 0 && j == 0)
             return 0;
@@ -56,7 +58,7 @@ public class edit_distance {
     }
 
     /* 編輯距離：動態規劃 */
-    int EditDistanceDP(string s, string t) {
+    int EditDistanceDP(Rune[] s, Rune[] t) {
         int n = s.Length, m = t.Length;
         int[,] dp = new int[n + 1, m + 1];
         // 狀態轉移：第一列和第一欄
@@ -82,7 +84,7 @@ public class edit_distance {
     }
 
     /* 編輯距離：空間最佳化後的動態規劃 */
-    int EditDistanceDPComp(string s, string t) {
+    int EditDistanceDPComp(Rune[] s, Rune[] t) {
         int n = s.Length, m = t.Length;
         int[] dp = new int[m + 1];
         // 狀態轉移：第一列
@@ -112,13 +114,15 @@ public class edit_distance {
 
     [Test]
     public void Test() {
-        string s = "bag";
-        string t = "pack";
+        string source = "bag";
+        string target = "pack";
+        Rune[] s = source.EnumerateRunes().ToArray();
+        Rune[] t = target.EnumerateRunes().ToArray();
         int n = s.Length, m = t.Length;
 
         // 暴力搜尋
         int res = EditDistanceDFS(s, t, n, m);
-        Console.WriteLine("將 " + s + " 改成 " + t + " 至少需要編輯 " + res + " 步");
+        Console.WriteLine("將 " + source + " 改成 " + target + " 至少需要編輯 " + res + " 步");
 
         // 記憶化搜尋
         int[][] mem = new int[n + 1][];
@@ -128,14 +132,14 @@ public class edit_distance {
         }
 
         res = EditDistanceDFSMem(s, t, mem, n, m);
-        Console.WriteLine("將 " + s + " 改成 " + t + " 至少需要編輯 " + res + " 步");
+        Console.WriteLine("將 " + source + " 改成 " + target + " 至少需要編輯 " + res + " 步");
 
         // 動態規劃
         res = EditDistanceDP(s, t);
-        Console.WriteLine("將 " + s + " 改成 " + t + " 至少需要編輯 " + res + " 步");
+        Console.WriteLine("將 " + source + " 改成 " + target + " 至少需要編輯 " + res + " 步");
 
         // 空間最佳化後的動態規劃
         res = EditDistanceDPComp(s, t);
-        Console.WriteLine("將 " + s + " 改成 " + t + " 至少需要編輯 " + res + " 步");
+        Console.WriteLine("將 " + source + " 改成 " + target + " 至少需要編輯 " + res + " 步");
     }
 }

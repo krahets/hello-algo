@@ -17,6 +17,8 @@ def top_k_heap(nums: list[int], k: int) -> list[int]:
     """Найти k наибольших элементов массива с помощью кучи"""
     # Инициализировать мин-кучу
     heap = []
+    if k == 0:
+        return heap
     # Добавить в кучу первые k элементов массива
     for i in range(k):
         heapq.heappush(heap, nums[i])

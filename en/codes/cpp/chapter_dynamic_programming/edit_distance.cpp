@@ -7,7 +7,7 @@
 #include "../utils/common.hpp"
 
 /* Edit distance with brute-force search */
-int editDistanceDFS(string s, string t, int i, int j) {
+int editDistanceDFS(const u32string &s, const u32string &t, int i, int j) {
     // Return 0 if both s and t are empty
     if (i == 0 && j == 0)
         return 0;
@@ -29,7 +29,7 @@ int editDistanceDFS(string s, string t, int i, int j) {
 }
 
 /* Edit distance with memoized search */
-int editDistanceDFSMem(string s, string t, vector<vector<int>> &mem, int i, int j) {
+int editDistanceDFSMem(const u32string &s, const u32string &t, vector<vector<int>> &mem, int i, int j) {
     // Return 0 if both s and t are empty
     if (i == 0 && j == 0)
         return 0;
@@ -55,7 +55,7 @@ int editDistanceDFSMem(string s, string t, vector<vector<int>> &mem, int i, int 
 }
 
 /* Edit distance with dynamic programming */
-int editDistanceDP(string s, string t) {
+int editDistanceDP(const u32string &s, const u32string &t) {
     int n = s.length(), m = t.length();
     vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));
     // State transitions for the first row and column
@@ -81,7 +81,7 @@ int editDistanceDP(string s, string t) {
 }
 
 /* Edit distance with space-optimized dynamic programming */
-int editDistanceDPComp(string s, string t) {
+int editDistanceDPComp(const u32string &s, const u32string &t) {
     int n = s.length(), m = t.length();
     vector<int> dp(m + 1, 0);
     // State transitions for the first row
@@ -111,26 +111,26 @@ int editDistanceDPComp(string s, string t) {
 
 /* Driver code */
 int main() {
-    string s = "bag";
-    string t = "pack";
+    u32string s = U"bag";
+    u32string t = U"pack";
     int n = s.length(), m = t.length();
 
     // Brute-force search
     int res = editDistanceDFS(s, t, n, m);
-    cout << "Changing " << s << " to " << t << " requires at least " << res << " edits\n";
+    cout << "Minimum number of edits: " << res << "\n";
 
     // Memoized search
     vector<vector<int>> mem(n + 1, vector<int>(m + 1, -1));
     res = editDistanceDFSMem(s, t, mem, n, m);
-    cout << "Changing " << s << " to " << t << " requires at least " << res << " edits\n";
+    cout << "Minimum number of edits: " << res << "\n";
 
     // Dynamic programming
     res = editDistanceDP(s, t);
-    cout << "Changing " << s << " to " << t << " requires at least " << res << " edits\n";
+    cout << "Minimum number of edits: " << res << "\n";
 
     // Space-optimized dynamic programming
     res = editDistanceDPComp(s, t);
-    cout << "Changing " << s << " to " << t << " requires at least " << res << " edits\n";
+    cout << "Minimum number of edits: " << res << "\n";
 
     return 0;
 }

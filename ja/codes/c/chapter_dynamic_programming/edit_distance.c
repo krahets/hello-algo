@@ -5,6 +5,7 @@
  */
 
 #include "../utils/common.h"
+#include <stdint.h>
 
 /* 最小値を求める */
 int myMin(int a, int b) {
@@ -12,7 +13,7 @@ int myMin(int a, int b) {
 }
 
 /* 編集距離：全探索 */
-int editDistanceDFS(char *s, char *t, int i, int j) {    
+int editDistanceDFS(const uint32_t *s, const uint32_t *t, int i, int j) {
     // s と t がともに空なら 0 を返す
     if (i == 0 && j == 0)
         return 0;
@@ -34,7 +35,7 @@ int editDistanceDFS(char *s, char *t, int i, int j) {
 }
 
 /* 編集距離：メモ化探索 */
-int editDistanceDFSMem(char *s, char *t, int memCols, int **mem, int i, int j) {
+int editDistanceDFSMem(const uint32_t *s, const uint32_t *t, int memCols, int **mem, int i, int j) {
     // s と t がともに空なら 0 を返す
     if (i == 0 && j == 0)
         return 0;
@@ -60,7 +61,7 @@ int editDistanceDFSMem(char *s, char *t, int memCols, int **mem, int i, int j) {
 }
 
 /* 編集距離：動的計画法 */
-int editDistanceDP(char *s, char *t, int n, int m) {
+int editDistanceDP(const uint32_t *s, const uint32_t *t, int n, int m) {
     int **dp = malloc((n + 1) * sizeof(int *));
     for (int i = 0; i <= n; i++) {
         dp[i] = calloc(m + 1, sizeof(int));
@@ -89,11 +90,12 @@ int editDistanceDP(char *s, char *t, int n, int m) {
     for (int i = 0; i <= n; i++) {
         free(dp[i]);
     }
+    free(dp);
     return res;
 }
 
 /* 編集距離：使用メモリを削減した動的計画法 */
-int editDistanceDPComp(char *s, char *t, int n, int m) {
+int editDistanceDPComp(const uint32_t *s, const uint32_t *t, int n, int m) {
     int *dp = calloc(m + 1, sizeof(int));
     // 状態遷移：先頭行
     for (int j = 1; j <= m; j++) {
@@ -125,13 +127,14 @@ int editDistanceDPComp(char *s, char *t, int n, int m) {
 
 /* 実行例 */
 int main() {
-    char *s = "bag";
-    char *t = "pack";
-    int n = strlen(s), m = strlen(t);
+    const uint32_t s[] = U"bag";
+    const uint32_t t[] = U"pack";
+    int n = sizeof(s) / sizeof(s[0]) - 1;
+    int m = sizeof(t) / sizeof(t[0]) - 1;
 
     // 全探索
     int res = editDistanceDFS(s, t, n, m);
-    printf("文字列 %s を %s に変えるには最低 %d 回の編集が必要\n", s, t, res);
+    printf("最少編集回数は %d 回です\n", res);
 
     // メモ化探索
     int **mem = malloc((n + 1) * sizeof(int *));
@@ -140,7 +143,7 @@ int main() {
         memset(mem[i], -1, (m + 1) * sizeof(int));
     }
     res = editDistanceDFSMem(s, t, m + 1, mem, n, m);
-    printf("文字列 %s を %s に変えるには最低 %d 回の編集が必要\n", s, t, res);
+    printf("最少編集回数は %d 回です\n", res);
     // メモリを解放する
     for (int i = 0; i <= n; i++) {
         free(mem[i]);
@@ -149,11 +152,11 @@ int main() {
 
     // 動的計画法
     res = editDistanceDP(s, t, n, m);
-    printf("文字列 %s を %s に変えるには最低 %d 回の編集が必要\n", s, t, res);
+    printf("最少編集回数は %d 回です\n", res);
 
     // 使用メモリを削減した動的計画法
     res = editDistanceDPComp(s, t, n, m);
-    printf("文字列 %s を %s に変えるには最低 %d 回の編集が必要\n", s, t, res);
+    printf("最少編集回数は %d 回です\n", res);
 
     return 0;
 }

@@ -32,6 +32,7 @@ function getMinHeap(maxHeap: MaxHeap): number[] {
 
 /* 以堆積找出陣列中最大的 k 個元素 */
 function topKHeap(nums: number[], k: number): number[] {
+    if (k === 0) return [];
     // 初始化最小堆積
     // 注意：將堆積裡的所有元素變號，就能用最大堆積模擬最小堆積
     const maxHeap = new MaxHeap([]);

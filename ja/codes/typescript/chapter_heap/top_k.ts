@@ -32,6 +32,7 @@ function getMinHeap(maxHeap: MaxHeap): number[] {
 
 /* ヒープを使って配列の上位 k 個の要素を求める */
 function topKHeap(nums: number[], k: number): number[] {
+    if (k === 0) return [];
     // 最小ヒープを初期化する
     // すべての要素の符号を反転し、最大ヒープで最小ヒープを模擬する
     const maxHeap = new MaxHeap([]);

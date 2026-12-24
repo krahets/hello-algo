@@ -102,8 +102,8 @@ impl MyList {
 
     /* 列表扩容 */
     pub fn extend_capacity(&mut self) {
-        // 新建一个长度为原数组 extend_ratio 倍的新数组，并将原数组复制到新数组
-        let new_capacity = self.capacity * self.extend_ratio;
+        // 容量为 0 时先扩到 1，否则将容量扩大为原来的 extend_ratio 倍
+        let new_capacity = (self.capacity * self.extend_ratio).max(1);
         self.arr.resize(new_capacity, 0);
         // 更新列表容量
         self.capacity = new_capacity;

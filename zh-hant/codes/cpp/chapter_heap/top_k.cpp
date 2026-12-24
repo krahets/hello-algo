@@ -10,6 +10,8 @@
 priority_queue<int, vector<int>, greater<int>> topKHeap(vector<int> &nums, int k) {
     // 初始化最小堆積
     priority_queue<int, vector<int>, greater<int>> heap;
+    if (k == 0)
+        return heap;
     // 將陣列的前 k 個元素加入堆積
     for (int i = 0; i < k; i++) {
         heap.push(nums[i]);

@@ -13,6 +13,7 @@ import java.util.*
 fun topKHeap(nums: IntArray, k: Int): Queue<Int> {
     // Инициализировать мин-кучу
     val heap = PriorityQueue<Int>()
+    if (k == 0) return heap
     // Добавить в кучу первые k элементов массива
     for (i in 0..<k) {
         heap.offer(nums[i])

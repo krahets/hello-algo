@@ -10,14 +10,14 @@ import (
 )
 
 func TestEditDistanceDFS(test *testing.T) {
-	s := "bag"
-	t := "pack"
+	s := []rune("bag")
+	t := []rune("pack")
 	n := len(s)
 	m := len(t)
 
 	// Полный перебор
 	res := editDistanceDFS(s, t, n, m)
-	fmt.Printf("Для преобразования %s в %s требуется минимум правок: %d\n", s, t, res)
+	fmt.Printf("Для преобразования %s в %s требуется минимум правок: %d\n", string(s), string(t), res)
 
 	// Поиск с мемоизацией
 	mem := make([][]int, n+1)
@@ -28,13 +28,13 @@ func TestEditDistanceDFS(test *testing.T) {
 		}
 	}
 	res = editDistanceDFSMem(s, t, mem, n, m)
-	fmt.Printf("Для преобразования %s в %s требуется минимум правок: %d\n", s, t, res)
+	fmt.Printf("Для преобразования %s в %s требуется минимум правок: %d\n", string(s), string(t), res)
 
 	// Динамическое программирование
 	res = editDistanceDP(s, t)
-	fmt.Printf("Для преобразования %s в %s требуется минимум правок: %d\n", s, t, res)
+	fmt.Printf("Для преобразования %s в %s требуется минимум правок: %d\n", string(s), string(t), res)
 
 	// Динамическое программирование с экономией памяти
 	res = editDistanceDPComp(s, t)
-	fmt.Printf("Для преобразования %s в %s требуется минимум правок: %d\n", s, t, res)
+	fmt.Printf("Для преобразования %s в %s требуется минимум правок: %d\n", string(s), string(t), res)
 }

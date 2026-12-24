@@ -5,6 +5,7 @@
  */
 
 #include "../utils/common.h"
+#include <stdint.h>
 
 /* 최솟값 구하기 */
 int myMin(int a, int b) {
@@ -12,7 +13,7 @@ int myMin(int a, int b) {
 }
 
 /* 편집 거리: 완전 탐색 */
-int editDistanceDFS(char *s, char *t, int i, int j) {    
+int editDistanceDFS(const uint32_t *s, const uint32_t *t, int i, int j) {
     // s와 t가 모두 비어 있으면 0을 반환한다
     if (i == 0 && j == 0)
         return 0;
@@ -34,7 +35,7 @@ int editDistanceDFS(char *s, char *t, int i, int j) {
 }
 
 /* 편집 거리: 메모이제이션 탐색 */
-int editDistanceDFSMem(char *s, char *t, int memCols, int **mem, int i, int j) {
+int editDistanceDFSMem(const uint32_t *s, const uint32_t *t, int memCols, int **mem, int i, int j) {
     // s와 t가 모두 비어 있으면 0을 반환한다
     if (i == 0 && j == 0)
         return 0;
@@ -60,7 +61,7 @@ int editDistanceDFSMem(char *s, char *t, int memCols, int **mem, int i, int j) {
 }
 
 /* 편집 거리: 동적 계획법 */
-int editDistanceDP(char *s, char *t, int n, int m) {
+int editDistanceDP(const uint32_t *s, const uint32_t *t, int n, int m) {
     int **dp = malloc((n + 1) * sizeof(int *));
     for (int i = 0; i <= n; i++) {
         dp[i] = calloc(m + 1, sizeof(int));
@@ -89,11 +90,12 @@ int editDistanceDP(char *s, char *t, int n, int m) {
     for (int i = 0; i <= n; i++) {
         free(dp[i]);
     }
+    free(dp);
     return res;
 }
 
 /* 편집 거리: 공간 최적화 동적 계획법 */
-int editDistanceDPComp(char *s, char *t, int n, int m) {
+int editDistanceDPComp(const uint32_t *s, const uint32_t *t, int n, int m) {
     int *dp = calloc(m + 1, sizeof(int));
     // 상태 전이: 첫 행
     for (int j = 1; j <= m; j++) {
@@ -125,13 +127,14 @@ int editDistanceDPComp(char *s, char *t, int n, int m) {
 
 /* 실행 예제 */
 int main() {
-    char *s = "bag";
-    char *t = "pack";
-    int n = strlen(s), m = strlen(t);
+    const uint32_t s[] = U"bag";
+    const uint32_t t[] = U"pack";
+    int n = sizeof(s) / sizeof(s[0]) - 1;
+    int m = sizeof(t) / sizeof(t[0]) - 1;
 
     // 완전 탐색
     int res = editDistanceDFS(s, t, n, m);
-    printf("%s에서 %s까지의 최소 편집 횟수: %d\n", s, t, res);
+    printf("최소 편집 횟수는 %d회입니다\n", res);
 
     // 메모이제이션 탐색
     int **mem = malloc((n + 1) * sizeof(int *));
@@ -140,7 +143,7 @@ int main() {
         memset(mem[i], -1, (m + 1) * sizeof(int));
     }
     res = editDistanceDFSMem(s, t, m + 1, mem, n, m);
-    printf("%s에서 %s까지의 최소 편집 횟수: %d\n", s, t, res);
+    printf("최소 편집 횟수는 %d회입니다\n", res);
     // 메모리 해제
     for (int i = 0; i <= n; i++) {
         free(mem[i]);
@@ -149,11 +152,11 @@ int main() {
 
     // 동적 계획법
     res = editDistanceDP(s, t, n, m);
-    printf("%s에서 %s까지의 최소 편집 횟수: %d\n", s, t, res);
+    printf("최소 편집 횟수는 %d회입니다\n", res);
 
     // 공간 최적화 동적 계획법
     res = editDistanceDPComp(s, t, n, m);
-    printf("%s에서 %s까지의 최소 편집 횟수: %d\n", s, t, res);
+    printf("최소 편집 횟수는 %d회입니다\n", res);
 
     return 0;
 }

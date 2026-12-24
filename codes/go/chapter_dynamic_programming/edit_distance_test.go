@@ -10,14 +10,14 @@ import (
 )
 
 func TestEditDistanceDFS(test *testing.T) {
-	s := "bag"
-	t := "pack"
+	s := []rune("bag")
+	t := []rune("pack")
 	n := len(s)
 	m := len(t)
 
 	// 暴力搜索
 	res := editDistanceDFS(s, t, n, m)
-	fmt.Printf("将 %s 更改为 %s 最少需要编辑 %d 步\n", s, t, res)
+	fmt.Printf("将 %s 更改为 %s 最少需要编辑 %d 步\n", string(s), string(t), res)
 
 	// 记忆化搜索
 	mem := make([][]int, n+1)
@@ -28,13 +28,13 @@ func TestEditDistanceDFS(test *testing.T) {
 		}
 	}
 	res = editDistanceDFSMem(s, t, mem, n, m)
-	fmt.Printf("将 %s 更改为 %s 最少需要编辑 %d 步\n", s, t, res)
+	fmt.Printf("将 %s 更改为 %s 最少需要编辑 %d 步\n", string(s), string(t), res)
 
 	// 动态规划
 	res = editDistanceDP(s, t)
-	fmt.Printf("将 %s 更改为 %s 最少需要编辑 %d 步\n", s, t, res)
+	fmt.Printf("将 %s 更改为 %s 最少需要编辑 %d 步\n", string(s), string(t), res)
 
 	// 空间优化后的动态规划
 	res = editDistanceDPComp(s, t)
-	fmt.Printf("将 %s 更改为 %s 最少需要编辑 %d 步\n", s, t, res)
+	fmt.Printf("将 %s 更改为 %s 最少需要编辑 %d 步\n", string(s), string(t), res)
 }

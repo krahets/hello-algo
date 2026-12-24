@@ -36,10 +36,11 @@ int *getMinHeap(MaxHeap *maxHeap) {
 
 /* Find the k largest elements in an array using a heap */
 int *topKHeap(int *nums, int sizeNums, int k) {
+    if (k == 0)
+        return NULL;
     // Initialize a min-heap
     // Negate all values so the max-heap acts as a min-heap
-    int *empty = (int *)malloc(0);
-    MaxHeap *maxHeap = newMaxHeap(empty, 0);
+    MaxHeap *maxHeap = newMaxHeap(nums, 0);
     // Push the first k array elements onto the heap
     for (int i = 0; i < k; i++) {
         pushMinHeap(maxHeap, nums[i]);

@@ -13,6 +13,9 @@ use std::collections::BinaryHeap;
 fn top_k_heap(nums: Vec<i32>, k: usize) -> BinaryHeap<Reverse<i32>> {
     // BinaryHeap — макс-куча. Обёртка Reverse меняет порядок сравнения элементов и даёт мин-кучу
     let mut heap = BinaryHeap::<Reverse<i32>>::new();
+    if k == 0 {
+        return heap;
+    }
     // Добавить в кучу первые k элементов массива
     for &num in nums.iter().take(k) {
         heap.push(Reverse(num));

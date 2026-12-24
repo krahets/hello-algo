@@ -10,7 +10,7 @@ import java.util.Arrays;
 
 public class edit_distance {
     /* 編集距離：全探索 */
-    static int editDistanceDFS(String s, String t, int i, int j) {
+    static int editDistanceDFS(int[] s, int[] t, int i, int j) {
         // s と t がともに空なら 0 を返す
         if (i == 0 && j == 0)
             return 0;
@@ -21,7 +21,7 @@ public class edit_distance {
         if (j == 0)
             return i;
         // 2 文字が等しければ、両方とも読み飛ばす
-        if (s.charAt(i - 1) == t.charAt(j - 1))
+        if (s[i - 1] == t[j - 1])
             return editDistanceDFS(s, t, i - 1, j - 1);
         // 最少編集回数 = 挿入・削除・置換の各場合の編集回数の最小値 + 1
         int insert = editDistanceDFS(s, t, i, j - 1);
@@ -32,7 +32,7 @@ public class edit_distance {
     }
 
     /* 編集距離：メモ化探索 */
-    static int editDistanceDFSMem(String s, String t, int[][] mem, int i, int j) {
+    static int editDistanceDFSMem(int[] s, int[] t, int[][] mem, int i, int j) {
         // s と t がともに空なら 0 を返す
         if (i == 0 && j == 0)
             return 0;
@@ -46,7 +46,7 @@ public class edit_distance {
         if (mem[i][j] != -1)
             return mem[i][j];
         // 2 文字が等しければ、両方とも読み飛ばす
-        if (s.charAt(i - 1) == t.charAt(j - 1))
+        if (s[i - 1] == t[j - 1])
             return editDistanceDFSMem(s, t, mem, i - 1, j - 1);
         // 最少編集回数 = 挿入・削除・置換の各場合の編集回数の最小値 + 1
         int insert = editDistanceDFSMem(s, t, mem, i, j - 1);
@@ -58,8 +58,8 @@ public class edit_distance {
     }
 
     /* 編集距離：動的計画法 */
-    static int editDistanceDP(String s, String t) {
-        int n = s.length(), m = t.length();
+    static int editDistanceDP(int[] s, int[] t) {
+        int n = s.length, m = t.length;
         int[][] dp = new int[n + 1][m + 1];
         // 状態遷移：先頭行と先頭列
         for (int i = 1; i <= n; i++) {
@@ -71,7 +71,7 @@ public class edit_distance {
         // 状態遷移：残りの行と列
         for (int i = 1; i <= n; i++) {
             for (int j = 1; j <= m; j++) {
-                if (s.charAt(i - 1) == t.charAt(j - 1)) {
+                if (s[i - 1] == t[j - 1]) {
                     // 2 文字が等しければ、両方とも読み飛ばす
                     dp[i][j] = dp[i - 1][j - 1];
                 } else {
@@ -84,8 +84,8 @@ public class edit_distance {
     }
 
     /* 編集距離：使用メモリを削減した動的計画法 */
-    static int editDistanceDPComp(String s, String t) {
-        int n = s.length(), m = t.length();
+    static int editDistanceDPComp(int[] s, int[] t) {
+        int n = s.length, m = t.length;
         int[] dp = new int[m + 1];
         // 状態遷移：先頭行
         for (int j = 1; j <= m; j++) {
@@ -99,7 +99,7 @@ public class edit_distance {
             // 状態遷移：残りの列
             for (int j = 1; j <= m; j++) {
                 int temp = dp[j];
-                if (s.charAt(i - 1) == t.charAt(j - 1)) {
+                if (s[i - 1] == t[j - 1]) {
                     // 2 文字が等しければ、両方とも読み飛ばす
                     dp[j] = leftup;
                 } else {
@@ -113,27 +113,29 @@ public class edit_distance {
     }
 
     public static void main(String[] args) {
-        String s = "bag";
-        String t = "pack";
-        int n = s.length(), m = t.length();
+        String source = "bag";
+        String target = "pack";
+        int[] s = source.codePoints().toArray();
+        int[] t = target.codePoints().toArray();
+        int n = s.length, m = t.length;
 
         // 全探索
         int res = editDistanceDFS(s, t, n, m);
-        System.out.println("文字列 " + s + " を " + t + " に変えるのに必要な最少編集回数は " + res + " 回");
+        System.out.println("文字列 " + source + " を " + target + " に変えるのに必要な最少編集回数は " + res + " 回");
 
         // メモ化探索
         int[][] mem = new int[n + 1][m + 1];
         for (int[] row : mem)
             Arrays.fill(row, -1);
         res = editDistanceDFSMem(s, t, mem, n, m);
-        System.out.println("文字列 " + s + " を " + t + " に変えるのに必要な最少編集回数は " + res + " 回");
+        System.out.println("文字列 " + source + " を " + target + " に変えるのに必要な最少編集回数は " + res + " 回");
 
         // 動的計画法
         res = editDistanceDP(s, t);
-        System.out.println("文字列 " + s + " を " + t + " に変えるのに必要な最少編集回数は " + res + " 回");
+        System.out.println("文字列 " + source + " を " + target + " に変えるのに必要な最少編集回数は " + res + " 回");
 
         // 使用メモリを削減した動的計画法
         res = editDistanceDPComp(s, t);
-        System.out.println("文字列 " + s + " を " + t + " に変えるのに必要な最少編集回数は " + res + " 回");
+        System.out.println("文字列 " + source + " を " + target + " に変えるのに必要な最少編集回数は " + res + " 回");
     }
 }

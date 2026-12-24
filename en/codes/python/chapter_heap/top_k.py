@@ -17,6 +17,8 @@ def top_k_heap(nums: list[int], k: int) -> list[int]:
     """Find the k largest elements in the array using a heap"""
     # Initialize a min-heap
     heap = []
+    if k == 0:
+        return heap
     # Push the first k array elements onto the heap
     for i in range(k):
         heapq.heappush(heap, nums[i])

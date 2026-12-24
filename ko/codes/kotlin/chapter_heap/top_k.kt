@@ -13,6 +13,7 @@ import java.util.*
 fun topKHeap(nums: IntArray, k: Int): Queue<Int> {
     // 최소 힙 초기화
     val heap = PriorityQueue<Int>()
+    if (k == 0) return heap
     // 배열의 처음 k개 원소를 힙에 삽입
     for (i in 0..<k) {
         heap.offer(nums[i])

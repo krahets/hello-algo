@@ -4,11 +4,13 @@
 * Author: hpstory (hpstory1024@163.com)
 */
 
+using System.Text;
+
 namespace hello_algo.chapter_dynamic_programming;
 
 public class edit_distance {
     /* 편집 거리: 완전 탐색 */
-    int EditDistanceDFS(string s, string t, int i, int j) {
+    int EditDistanceDFS(Rune[] s, Rune[] t, int i, int j) {
         // s와 t가 모두 비어 있으면 0을 반환한다
         if (i == 0 && j == 0)
             return 0;
@@ -30,7 +32,7 @@ public class edit_distance {
     }
 
     /* 편집 거리: 메모이제이션 탐색 */
-    int EditDistanceDFSMem(string s, string t, int[][] mem, int i, int j) {
+    int EditDistanceDFSMem(Rune[] s, Rune[] t, int[][] mem, int i, int j) {
         // s와 t가 모두 비어 있으면 0을 반환한다
         if (i == 0 && j == 0)
             return 0;
@@ -56,7 +58,7 @@ public class edit_distance {
     }
 
     /* 편집 거리: 동적 계획법 */
-    int EditDistanceDP(string s, string t) {
+    int EditDistanceDP(Rune[] s, Rune[] t) {
         int n = s.Length, m = t.Length;
         int[,] dp = new int[n + 1, m + 1];
         // 상태 전이: 첫 행과 첫 열
@@ -82,7 +84,7 @@ public class edit_distance {
     }
 
     /* 편집 거리: 공간 최적화 동적 계획법 */
-    int EditDistanceDPComp(string s, string t) {
+    int EditDistanceDPComp(Rune[] s, Rune[] t) {
         int n = s.Length, m = t.Length;
         int[] dp = new int[m + 1];
         // 상태 전이: 첫 행
@@ -112,13 +114,15 @@ public class edit_distance {
 
     [Test]
     public void Test() {
-        string s = "bag";
-        string t = "pack";
+        string source = "bag";
+        string target = "pack";
+        Rune[] s = source.EnumerateRunes().ToArray();
+        Rune[] t = target.EnumerateRunes().ToArray();
         int n = s.Length, m = t.Length;
 
         // 완전 탐색
         int res = EditDistanceDFS(s, t, n, m);
-        Console.WriteLine("시작 문자열: " + s + " → 목표 문자열: " + t + " 최소 편집 횟수: " + res + " 회");
+        Console.WriteLine("시작 문자열: " + source + " → 목표 문자열: " + target + " 최소 편집 횟수: " + res + " 회");
 
         // 메모이제이션 탐색
         int[][] mem = new int[n + 1][];
@@ -128,14 +132,14 @@ public class edit_distance {
         }
 
         res = EditDistanceDFSMem(s, t, mem, n, m);
-        Console.WriteLine("시작 문자열: " + s + " → 목표 문자열: " + t + " 최소 편집 횟수: " + res + " 회");
+        Console.WriteLine("시작 문자열: " + source + " → 목표 문자열: " + target + " 최소 편집 횟수: " + res + " 회");
 
         // 동적 계획법
         res = EditDistanceDP(s, t);
-        Console.WriteLine("시작 문자열: " + s + " → 목표 문자열: " + t + " 최소 편집 횟수: " + res + " 회");
+        Console.WriteLine("시작 문자열: " + source + " → 목표 문자열: " + target + " 최소 편집 횟수: " + res + " 회");
 
         // 공간 최적화 동적 계획법
         res = EditDistanceDPComp(s, t);
-        Console.WriteLine("시작 문자열: " + s + " → 목표 문자열: " + t + " 최소 편집 횟수: " + res + " 회");
+        Console.WriteLine("시작 문자열: " + source + " → 목표 문자열: " + target + " 최소 편집 횟수: " + res + " 회");
     }
 }

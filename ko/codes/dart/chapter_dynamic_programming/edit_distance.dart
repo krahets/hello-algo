@@ -7,7 +7,7 @@
 import 'dart:math';
 
 /* 편집 거리: 완전 탐색 */
-int editDistanceDFS(String s, String t, int i, int j) {
+int editDistanceDFS(List<int> s, List<int> t, int i, int j) {
   // s와 t가 모두 비어 있으면 0을 반환한다
   if (i == 0 && j == 0) return 0;
   // s가 비어 있으면 t의 길이를 반환한다
@@ -25,7 +25,7 @@ int editDistanceDFS(String s, String t, int i, int j) {
 }
 
 /* 편집 거리: 메모이제이션 탐색 */
-int editDistanceDFSMem(String s, String t, List<List<int>> mem, int i, int j) {
+int editDistanceDFSMem(List<int> s, List<int> t, List<List<int>> mem, int i, int j) {
   // s와 t가 모두 비어 있으면 0을 반환한다
   if (i == 0 && j == 0) return 0;
   // s가 비어 있으면 t의 길이를 반환한다
@@ -46,7 +46,7 @@ int editDistanceDFSMem(String s, String t, List<List<int>> mem, int i, int j) {
 }
 
 /* 편집 거리: 동적 계획법 */
-int editDistanceDP(String s, String t) {
+int editDistanceDP(List<int> s, List<int> t) {
   int n = s.length, m = t.length;
   List<List<int>> dp = List.generate(n + 1, (_) => List.filled(m + 1, 0));
   // 상태 전이: 첫 행과 첫 열
@@ -72,7 +72,7 @@ int editDistanceDP(String s, String t) {
 }
 
 /* 편집 거리: 공간 최적화 동적 계획법 */
-int editDistanceDPComp(String s, String t) {
+int editDistanceDPComp(List<int> s, List<int> t) {
   int n = s.length, m = t.length;
   List<int> dp = List.filled(m + 1, 0);
   // 상태 전이: 첫 행
@@ -102,24 +102,26 @@ int editDistanceDPComp(String s, String t) {
 
 /* 실행 예제 */
 void main() {
-  String s = "bag";
-  String t = "pack";
+  String source = "bag";
+  String target = "pack";
+  List<int> s = source.runes.toList();
+  List<int> t = target.runes.toList();
   int n = s.length, m = t.length;
 
   // 완전 탐색
   int res = editDistanceDFS(s, t, n, m);
-  print("시작 문자열: " + s + " → 목표 문자열: " + t + " 최소 편집 횟수: $res");
+  print("시작 문자열: " + source + " → 목표 문자열: " + target + " 최소 편집 횟수: $res");
 
   // 메모이제이션 탐색
   List<List<int>> mem = List.generate(n + 1, (_) => List.filled(m + 1, -1));
   res = editDistanceDFSMem(s, t, mem, n, m);
-  print("시작 문자열: " + s + " → 목표 문자열: " + t + " 최소 편집 횟수: $res");
+  print("시작 문자열: " + source + " → 목표 문자열: " + target + " 최소 편집 횟수: $res");
 
   // 동적 계획법
   res = editDistanceDP(s, t);
-  print("시작 문자열: " + s + " → 목표 문자열: " + t + " 최소 편집 횟수: $res");
+  print("시작 문자열: " + source + " → 목표 문자열: " + target + " 최소 편집 횟수: $res");
 
   // 공간 최적화 동적 계획법
   res = editDistanceDPComp(s, t);
-  print("시작 문자열: " + s + " → 목표 문자열: " + t + " 최소 편집 횟수: $res");
+  print("시작 문자열: " + source + " → 목표 문자열: " + target + " 최소 편집 횟수: $res");
 }

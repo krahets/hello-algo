@@ -14,6 +14,8 @@ public class top_k {
     static Queue<Integer> topKHeap(int[] nums, int k) {
         // 最小ヒープを初期化する
         Queue<Integer> heap = new PriorityQueue<Integer>();
+        if (k == 0)
+            return heap;
         // 配列の先頭 k 個の要素をヒープに入れる
         for (int i = 0; i < k; i++) {
             heap.offer(nums[i]);

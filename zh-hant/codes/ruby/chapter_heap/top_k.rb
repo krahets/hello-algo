@@ -32,6 +32,8 @@ end
 
 ### 以堆積找出陣列中最大的 k 個元素 ###
 def top_k_heap(nums, k)
+  return [] if k == 0
+
   # 初始化最小堆積
   # 注意：將堆積裡的所有元素變號，就能用最大堆積模擬最小堆積
   max_heap = MaxHeap.new([])

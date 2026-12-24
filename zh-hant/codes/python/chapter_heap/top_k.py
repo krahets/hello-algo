@@ -17,6 +17,8 @@ def top_k_heap(nums: list[int], k: int) -> list[int]:
     """以堆積找出陣列中最大的 k 個元素"""
     # 初始化最小堆積
     heap = []
+    if k == 0:
+        return heap
     # 將陣列的前 k 個元素加入堆積
     for i in range(k):
         heapq.heappush(heap, nums[i])

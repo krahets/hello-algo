@@ -10,8 +10,8 @@ import kotlin.math.min
 
 /* Edit distance with brute-force search */
 fun editDistanceDFS(
-    s: String,
-    t: String,
+    s: IntArray,
+    t: IntArray,
     i: Int,
     j: Int
 ): Int {
@@ -33,8 +33,8 @@ fun editDistanceDFS(
 
 /* Edit distance with memoized search */
 fun editDistanceDFSMem(
-    s: String,
-    t: String,
+    s: IntArray,
+    t: IntArray,
     mem: Array<IntArray>,
     i: Int,
     j: Int
@@ -59,9 +59,9 @@ fun editDistanceDFSMem(
 }
 
 /* Edit distance with dynamic programming */
-fun editDistanceDP(s: String, t: String): Int {
-    val n = s.length
-    val m = t.length
+fun editDistanceDP(s: IntArray, t: IntArray): Int {
+    val n = s.size
+    val m = t.size
     val dp = Array(n + 1) { IntArray(m + 1) }
     // State transitions for the first row and column
     for (i in 1..n) {
@@ -86,9 +86,9 @@ fun editDistanceDP(s: String, t: String): Int {
 }
 
 /* Edit distance with space-optimized dynamic programming */
-fun editDistanceDPComp(s: String, t: String): Int {
-    val n = s.length
-    val m = t.length
+fun editDistanceDPComp(s: IntArray, t: IntArray): Int {
+    val n = s.size
+    val m = t.size
     val dp = IntArray(m + 1)
     // State transitions for the first row
     for (j in 1..m) {
@@ -117,27 +117,29 @@ fun editDistanceDPComp(s: String, t: String): Int {
 
 /* Driver code */
 fun main() {
-    val s = "bag"
-    val t = "pack"
-    val n = s.length
-    val m = t.length
+    val source = "bag"
+    val target = "pack"
+    val s = source.codePoints().toArray()
+    val t = target.codePoints().toArray()
+    val n = s.size
+    val m = t.size
 
     // Brute-force search
     var res = editDistanceDFS(s, t, n, m)
-    println("Changing $s to $t requires at least $res edits")
+    println("Changing $source to $target requires at least $res edits")
 
     // Memoized search
     val mem = Array(n + 1) { IntArray(m + 1) }
     for (row in mem)
         row.fill(-1)
     res = editDistanceDFSMem(s, t, mem, n, m)
-    println("Changing $s to $t requires at least $res edits")
+    println("Changing $source to $target requires at least $res edits")
 
     // Dynamic programming
     res = editDistanceDP(s, t)
-    println("Changing $s to $t requires at least $res edits")
+    println("Changing $source to $target requires at least $res edits")
 
     // Space-optimized dynamic programming
     res = editDistanceDPComp(s, t)
-    println("Changing $s to $t requires at least $res edits")
+    println("Changing $source to $target requires at least $res edits")
 }

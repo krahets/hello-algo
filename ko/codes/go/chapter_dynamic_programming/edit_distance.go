@@ -5,7 +5,7 @@
 package chapter_dynamic_programming
 
 /* 편집 거리: 완전 탐색 */
-func editDistanceDFS(s string, t string, i int, j int) int {
+func editDistanceDFS(s, t []rune, i int, j int) int {
 	// s와 t가 모두 비어 있으면 0을 반환한다
 	if i == 0 && j == 0 {
 		return 0
@@ -31,7 +31,7 @@ func editDistanceDFS(s string, t string, i int, j int) int {
 }
 
 /* 편집 거리: 메모이제이션 탐색 */
-func editDistanceDFSMem(s string, t string, mem [][]int, i int, j int) int {
+func editDistanceDFSMem(s, t []rune, mem [][]int, i int, j int) int {
 	// s와 t가 모두 비어 있으면 0을 반환한다
 	if i == 0 && j == 0 {
 		return 0
@@ -62,7 +62,7 @@ func editDistanceDFSMem(s string, t string, mem [][]int, i int, j int) int {
 }
 
 /* 편집 거리: 동적 계획법 */
-func editDistanceDP(s string, t string) int {
+func editDistanceDP(s, t []rune) int {
 	n := len(s)
 	m := len(t)
 	dp := make([][]int, n+1)
@@ -92,7 +92,7 @@ func editDistanceDP(s string, t string) int {
 }
 
 /* 편집 거리: 공간 최적화 동적 계획법 */
-func editDistanceDPComp(s string, t string) int {
+func editDistanceDPComp(s, t []rune) int {
 	n := len(s)
 	m := len(t)
 	dp := make([]int, m+1)

@@ -5,7 +5,7 @@
  */
 
 /* 편집 거리: 완전 탐색 */
-func editDistanceDFS(s: String, t: String, i: Int, j: Int) -> Int {
+func editDistanceDFS(s: [Unicode.Scalar], t: [Unicode.Scalar], i: Int, j: Int) -> Int {
     // s와 t가 모두 비어 있으면 0을 반환한다
     if i == 0, j == 0 {
         return 0
@@ -19,7 +19,7 @@ func editDistanceDFS(s: String, t: String, i: Int, j: Int) -> Int {
         return i
     }
     // 두 문자가 같으면 둘 다 건너뛴다
-    if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+    if s[i - 1] == t[j - 1] {
         return editDistanceDFS(s: s, t: t, i: i - 1, j: j - 1)
     }
     // 최소 편집 횟수 = 삽입, 삭제, 교체 후 남은 편집 횟수의 최솟값 + 1
@@ -31,7 +31,7 @@ func editDistanceDFS(s: String, t: String, i: Int, j: Int) -> Int {
 }
 
 /* 편집 거리: 메모이제이션 탐색 */
-func editDistanceDFSMem(s: String, t: String, mem: inout [[Int]], i: Int, j: Int) -> Int {
+func editDistanceDFSMem(s: [Unicode.Scalar], t: [Unicode.Scalar], mem: inout [[Int]], i: Int, j: Int) -> Int {
     // s와 t가 모두 비어 있으면 0을 반환한다
     if i == 0, j == 0 {
         return 0
@@ -49,34 +49,34 @@ func editDistanceDFSMem(s: String, t: String, mem: inout [[Int]], i: Int, j: Int
         return mem[i][j]
     }
     // 두 문자가 같으면 둘 다 건너뛴다
-    if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
-        return editDistanceDFS(s: s, t: t, i: i - 1, j: j - 1)
+    if s[i - 1] == t[j - 1] {
+        return editDistanceDFSMem(s: s, t: t, mem: &mem, i: i - 1, j: j - 1)
     }
     // 최소 편집 횟수 = 삽입, 삭제, 교체 후 남은 편집 횟수의 최솟값 + 1
-    let insert = editDistanceDFS(s: s, t: t, i: i, j: j - 1)
-    let delete = editDistanceDFS(s: s, t: t, i: i - 1, j: j)
-    let replace = editDistanceDFS(s: s, t: t, i: i - 1, j: j - 1)
+    let insert = editDistanceDFSMem(s: s, t: t, mem: &mem, i: i, j: j - 1)
+    let delete = editDistanceDFSMem(s: s, t: t, mem: &mem, i: i - 1, j: j)
+    let replace = editDistanceDFSMem(s: s, t: t, mem: &mem, i: i - 1, j: j - 1)
     // 최소 편집 횟수를 기록하고 반환한다
     mem[i][j] = min(min(insert, delete), replace) + 1
     return mem[i][j]
 }
 
 /* 편집 거리: 동적 계획법 */
-func editDistanceDP(s: String, t: String) -> Int {
-    let n = s.utf8CString.count
-    let m = t.utf8CString.count
+func editDistanceDP(s: [Unicode.Scalar], t: [Unicode.Scalar]) -> Int {
+    let n = s.count
+    let m = t.count
     var dp = Array(repeating: Array(repeating: 0, count: m + 1), count: n + 1)
     // 상태 전이: 첫 행과 첫 열
-    for i in 1 ... n {
+    for i in 1 ..< (n + 1) {
         dp[i][0] = i
     }
-    for j in 1 ... m {
+    for j in 1 ..< (m + 1) {
         dp[0][j] = j
     }
     // 상태 전이: 나머지 행과 열
-    for i in 1 ... n {
-        for j in 1 ... m {
-            if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+    for i in 1 ..< (n + 1) {
+        for j in 1 ..< (m + 1) {
+            if s[i - 1] == t[j - 1] {
                 // 두 문자가 같으면 둘 다 건너뛴다
                 dp[i][j] = dp[i - 1][j - 1]
             } else {
@@ -89,23 +89,23 @@ func editDistanceDP(s: String, t: String) -> Int {
 }
 
 /* 편집 거리: 공간 최적화 동적 계획법 */
-func editDistanceDPComp(s: String, t: String) -> Int {
-    let n = s.utf8CString.count
-    let m = t.utf8CString.count
+func editDistanceDPComp(s: [Unicode.Scalar], t: [Unicode.Scalar]) -> Int {
+    let n = s.count
+    let m = t.count
     var dp = Array(repeating: 0, count: m + 1)
     // 상태 전이: 첫 행
-    for j in 1 ... m {
+    for j in 1 ..< (m + 1) {
         dp[j] = j
     }
     // 상태 전이: 나머지 행
-    for i in 1 ... n {
+    for i in 1 ..< (n + 1) {
         // 상태 전이: 첫 열
         var leftup = dp[0] // dp[i-1, j-1] 임시 저장
         dp[0] = i
         // 상태 전이: 나머지 열
-        for j in 1 ... m {
+        for j in 1 ..< (m + 1) {
             let temp = dp[j]
-            if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+            if s[i - 1] == t[j - 1] {
                 // 두 문자가 같으면 둘 다 건너뛴다
                 dp[j] = leftup
             } else {
@@ -122,26 +122,28 @@ func editDistanceDPComp(s: String, t: String) -> Int {
 enum EditDistance {
     /* 실행 예제 */
     static func main() {
-        let s = "bag"
-        let t = "pack"
-        let n = s.utf8CString.count
-        let m = t.utf8CString.count
+        let source = "bag"
+        let target = "pack"
+        let s = Array(source.unicodeScalars)
+        let t = Array(target.unicodeScalars)
+        let n = s.count
+        let m = t.count
 
         // 완전 탐색
         var res = editDistanceDFS(s: s, t: t, i: n, j: m)
-        print("문자열 \(s)에서 \(t)까지 최소 편집 횟수는 \(res)회")
+        print("문자열 \(source)에서 \(target)까지 최소 편집 횟수는 \(res)회")
 
         // 메모이제이션 탐색
         var mem = Array(repeating: Array(repeating: -1, count: m + 1), count: n + 1)
         res = editDistanceDFSMem(s: s, t: t, mem: &mem, i: n, j: m)
-        print("문자열 \(s)에서 \(t)까지 최소 편집 횟수는 \(res)회")
+        print("문자열 \(source)에서 \(target)까지 최소 편집 횟수는 \(res)회")
 
         // 동적 계획법
         res = editDistanceDP(s: s, t: t)
-        print("문자열 \(s)에서 \(t)까지 최소 편집 횟수는 \(res)회")
+        print("문자열 \(source)에서 \(target)까지 최소 편집 횟수는 \(res)회")
 
         // 공간 최적화 동적 계획법
         res = editDistanceDPComp(s: s, t: t)
-        print("문자열 \(s)에서 \(t)까지 최소 편집 횟수는 \(res)회")
+        print("문자열 \(source)에서 \(target)까지 최소 편집 횟수는 \(res)회")
     }
 }

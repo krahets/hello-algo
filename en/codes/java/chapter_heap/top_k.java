@@ -14,6 +14,8 @@ public class top_k {
     static Queue<Integer> topKHeap(int[] nums, int k) {
         // Initialize a min-heap
         Queue<Integer> heap = new PriorityQueue<Integer>();
+        if (k == 0)
+            return heap;
         // Push the first k array elements onto the heap
         for (int i = 0; i < k; i++) {
             heap.offer(nums[i]);

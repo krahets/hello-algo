@@ -11,6 +11,7 @@ public class top_k {
     PriorityQueue<int, int> TopKHeap(int[] nums, int k) {
         // Инициализировать мин-кучу
         PriorityQueue<int, int> heap = new();
+        if (k == 0) return heap;
         // Добавить в кучу первые k элементов массива
         for (int i = 0; i < k; i++) {
             heap.Enqueue(nums[i], nums[i]);

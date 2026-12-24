@@ -13,6 +13,9 @@ use std::collections::BinaryHeap;
 fn top_k_heap(nums: Vec<i32>, k: usize) -> BinaryHeap<Reverse<i32>> {
     // BinaryHeap is a max-heap. Use Reverse to reverse the ordering and obtain a min-heap
     let mut heap = BinaryHeap::<Reverse<i32>>::new();
+    if k == 0 {
+        return heap;
+    }
     // Push the first k array elements onto the heap
     for &num in nums.iter().take(k) {
         heap.push(Reverse(num));

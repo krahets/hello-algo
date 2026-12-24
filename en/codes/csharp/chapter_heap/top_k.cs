@@ -11,6 +11,7 @@ public class top_k {
     PriorityQueue<int, int> TopKHeap(int[] nums, int k) {
         // Initialize a min-heap
         PriorityQueue<int, int> heap = new();
+        if (k == 0) return heap;
         // Push the first k array elements onto the heap
         for (int i = 0; i < k; i++) {
             heap.Enqueue(nums[i], nums[i]);

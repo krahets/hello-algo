@@ -9,6 +9,9 @@ import utils
 
 /* 以堆積找出陣列中最大的 k 個元素 */
 func topKHeap(nums: [Int], k: Int) -> [Int] {
+    guard k > 0 else {
+        return []
+    }
     // 初始化最小堆積，以前 k 個元素建立堆積
     var heap = Heap(nums.prefix(k))
     // 從第 k+1 個元素開始，讓堆積大小維持在 k

@@ -102,8 +102,8 @@ impl MyList {
 
     /* 擴充列表容量 */
     pub fn extend_capacity(&mut self) {
-        // 建立長度為原陣列 extend_ratio 倍的新陣列，並將原陣列的內容複製過去
-        let new_capacity = self.capacity * self.extend_ratio;
+        // 容量為 0 時先擴充到 1，否則將容量擴充為原本的 extend_ratio 倍
+        let new_capacity = (self.capacity * self.extend_ratio).max(1);
         self.arr.resize(new_capacity, 0);
         // 更新列表容量
         self.capacity = new_capacity;

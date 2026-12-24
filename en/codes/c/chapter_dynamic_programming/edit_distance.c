@@ -5,6 +5,7 @@
  */
 
 #include "../utils/common.h"
+#include <stdint.h>
 
 /* Find the minimum */
 int myMin(int a, int b) {
@@ -12,7 +13,7 @@ int myMin(int a, int b) {
 }
 
 /* Edit distance with brute-force search */
-int editDistanceDFS(char *s, char *t, int i, int j) {    
+int editDistanceDFS(const uint32_t *s, const uint32_t *t, int i, int j) {
     // Return 0 if both s and t are empty
     if (i == 0 && j == 0)
         return 0;
@@ -34,7 +35,7 @@ int editDistanceDFS(char *s, char *t, int i, int j) {
 }
 
 /* Edit distance with memoized search */
-int editDistanceDFSMem(char *s, char *t, int memCols, int **mem, int i, int j) {
+int editDistanceDFSMem(const uint32_t *s, const uint32_t *t, int memCols, int **mem, int i, int j) {
     // Return 0 if both s and t are empty
     if (i == 0 && j == 0)
         return 0;
@@ -60,7 +61,7 @@ int editDistanceDFSMem(char *s, char *t, int memCols, int **mem, int i, int j) {
 }
 
 /* Edit distance with dynamic programming */
-int editDistanceDP(char *s, char *t, int n, int m) {
+int editDistanceDP(const uint32_t *s, const uint32_t *t, int n, int m) {
     int **dp = malloc((n + 1) * sizeof(int *));
     for (int i = 0; i <= n; i++) {
         dp[i] = calloc(m + 1, sizeof(int));
@@ -89,11 +90,12 @@ int editDistanceDP(char *s, char *t, int n, int m) {
     for (int i = 0; i <= n; i++) {
         free(dp[i]);
     }
+    free(dp);
     return res;
 }
 
 /* Edit distance with space-optimized dynamic programming */
-int editDistanceDPComp(char *s, char *t, int n, int m) {
+int editDistanceDPComp(const uint32_t *s, const uint32_t *t, int n, int m) {
     int *dp = calloc(m + 1, sizeof(int));
     // State transitions for the first row
     for (int j = 1; j <= m; j++) {
@@ -125,13 +127,14 @@ int editDistanceDPComp(char *s, char *t, int n, int m) {
 
 /* Driver code */
 int main() {
-    char *s = "bag";
-    char *t = "pack";
-    int n = strlen(s), m = strlen(t);
+    const uint32_t s[] = U"bag";
+    const uint32_t t[] = U"pack";
+    int n = sizeof(s) / sizeof(s[0]) - 1;
+    int m = sizeof(t) / sizeof(t[0]) - 1;
 
     // Brute-force search
     int res = editDistanceDFS(s, t, n, m);
-    printf("Changing %s to %s requires at least %d edits\n", s, t, res);
+    printf("Minimum number of edits: %d\n", res);
 
     // Memoized search
     int **mem = malloc((n + 1) * sizeof(int *));
@@ -140,7 +143,7 @@ int main() {
         memset(mem[i], -1, (m + 1) * sizeof(int));
     }
     res = editDistanceDFSMem(s, t, m + 1, mem, n, m);
-    printf("Changing %s to %s requires at least %d edits\n", s, t, res);
+    printf("Minimum number of edits: %d\n", res);
     // Free the memory
     for (int i = 0; i <= n; i++) {
         free(mem[i]);
@@ -149,11 +152,11 @@ int main() {
 
     // Dynamic programming
     res = editDistanceDP(s, t, n, m);
-    printf("Changing %s to %s requires at least %d edits\n", s, t, res);
+    printf("Minimum number of edits: %d\n", res);
 
     // Space-optimized dynamic programming
     res = editDistanceDPComp(s, t, n, m);
-    printf("Changing %s to %s requires at least %d edits\n", s, t, res);
+    printf("Minimum number of edits: %d\n", res);
 
     return 0;
 }

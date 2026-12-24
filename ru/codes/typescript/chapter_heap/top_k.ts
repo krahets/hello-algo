@@ -32,6 +32,7 @@ function getMinHeap(maxHeap: MaxHeap): number[] {
 
 /* Найти k наибольших элементов массива с помощью кучи */
 function topKHeap(nums: number[], k: number): number[] {
+    if (k === 0) return [];
     // Инициализировать мин-кучу
     // Меняем знак всех элементов, чтобы использовать макс-кучу как мин-кучу
     const maxHeap = new MaxHeap([]);

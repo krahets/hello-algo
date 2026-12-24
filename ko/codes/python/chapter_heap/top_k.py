@@ -17,6 +17,8 @@ def top_k_heap(nums: list[int], k: int) -> list[int]:
     """힙을 이용해 배열에서 가장 큰 원소 k개 찾기"""
     # 최소 힙 초기화
     heap = []
+    if k == 0:
+        return heap
     # 배열의 처음 k개 원소를 힙에 삽입
     for i in range(k):
         heapq.heappush(heap, nums[i])

@@ -10,14 +10,14 @@ import (
 )
 
 func TestEditDistanceDFS(test *testing.T) {
-	s := "bag"
-	t := "pack"
+	s := []rune("bag")
+	t := []rune("pack")
 	n := len(s)
 	m := len(t)
 
 	// 완전 탐색
 	res := editDistanceDFS(s, t, n, m)
-	fmt.Printf("%s에서 %s까지의 최소 편집 횟수: %d\n", s, t, res)
+	fmt.Printf("%s에서 %s까지의 최소 편집 횟수: %d\n", string(s), string(t), res)
 
 	// 메모이제이션 탐색
 	mem := make([][]int, n+1)
@@ -28,13 +28,13 @@ func TestEditDistanceDFS(test *testing.T) {
 		}
 	}
 	res = editDistanceDFSMem(s, t, mem, n, m)
-	fmt.Printf("%s에서 %s까지의 최소 편집 횟수: %d\n", s, t, res)
+	fmt.Printf("%s에서 %s까지의 최소 편집 횟수: %d\n", string(s), string(t), res)
 
 	// 동적 계획법
 	res = editDistanceDP(s, t)
-	fmt.Printf("%s에서 %s까지의 최소 편집 횟수: %d\n", s, t, res)
+	fmt.Printf("%s에서 %s까지의 최소 편집 횟수: %d\n", string(s), string(t), res)
 
 	// 공간 최적화 동적 계획법
 	res = editDistanceDPComp(s, t)
-	fmt.Printf("%s에서 %s까지의 최소 편집 횟수: %d\n", s, t, res)
+	fmt.Printf("%s에서 %s까지의 최소 편집 횟수: %d\n", string(s), string(t), res)
 }

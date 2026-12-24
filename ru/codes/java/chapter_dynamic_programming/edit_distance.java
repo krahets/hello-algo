@@ -10,7 +10,7 @@ import java.util.Arrays;
 
 public class edit_distance {
     /* Редакционное расстояние: полный перебор */
-    static int editDistanceDFS(String s, String t, int i, int j) {
+    static int editDistanceDFS(int[] s, int[] t, int i, int j) {
         // Если s и t пусты, вернуть 0
         if (i == 0 && j == 0)
             return 0;
@@ -21,7 +21,7 @@ public class edit_distance {
         if (j == 0)
             return i;
         // Если символы совпадают, пропустить оба
-        if (s.charAt(i - 1) == t.charAt(j - 1))
+        if (s[i - 1] == t[j - 1])
             return editDistanceDFS(s, t, i - 1, j - 1);
         // Минимум правок равен 1 плюс минимум по трём вариантам: вставка, удаление и замена
         int insert = editDistanceDFS(s, t, i, j - 1);
@@ -32,7 +32,7 @@ public class edit_distance {
     }
 
     /* Редакционное расстояние: поиск с мемоизацией */
-    static int editDistanceDFSMem(String s, String t, int[][] mem, int i, int j) {
+    static int editDistanceDFSMem(int[] s, int[] t, int[][] mem, int i, int j) {
         // Если s и t пусты, вернуть 0
         if (i == 0 && j == 0)
             return 0;
@@ -46,7 +46,7 @@ public class edit_distance {
         if (mem[i][j] != -1)
             return mem[i][j];
         // Если символы совпадают, пропустить оба
-        if (s.charAt(i - 1) == t.charAt(j - 1))
+        if (s[i - 1] == t[j - 1])
             return editDistanceDFSMem(s, t, mem, i - 1, j - 1);
         // Минимум правок равен 1 плюс минимум по трём вариантам: вставка, удаление и замена
         int insert = editDistanceDFSMem(s, t, mem, i, j - 1);
@@ -58,8 +58,8 @@ public class edit_distance {
     }
 
     /* Редакционное расстояние: динамическое программирование */
-    static int editDistanceDP(String s, String t) {
-        int n = s.length(), m = t.length();
+    static int editDistanceDP(int[] s, int[] t) {
+        int n = s.length, m = t.length;
         int[][] dp = new int[n + 1][m + 1];
         // Переход: первая строка и первый столбец
         for (int i = 1; i <= n; i++) {
@@ -71,7 +71,7 @@ public class edit_distance {
         // Переход: остальные строки и столбцы
         for (int i = 1; i <= n; i++) {
             for (int j = 1; j <= m; j++) {
-                if (s.charAt(i - 1) == t.charAt(j - 1)) {
+                if (s[i - 1] == t[j - 1]) {
                     // Если символы совпадают, пропустить оба
                     dp[i][j] = dp[i - 1][j - 1];
                 } else {
@@ -84,8 +84,8 @@ public class edit_distance {
     }
 
     /* Редакционное расстояние: динамическое программирование с экономией памяти */
-    static int editDistanceDPComp(String s, String t) {
-        int n = s.length(), m = t.length();
+    static int editDistanceDPComp(int[] s, int[] t) {
+        int n = s.length, m = t.length;
         int[] dp = new int[m + 1];
         // Переход: первая строка
         for (int j = 1; j <= m; j++) {
@@ -99,7 +99,7 @@ public class edit_distance {
             // Переход: остальные столбцы
             for (int j = 1; j <= m; j++) {
                 int temp = dp[j];
-                if (s.charAt(i - 1) == t.charAt(j - 1)) {
+                if (s[i - 1] == t[j - 1]) {
                     // Если символы совпадают, пропустить оба
                     dp[j] = leftup;
                 } else {
@@ -113,27 +113,29 @@ public class edit_distance {
     }
 
     public static void main(String[] args) {
-        String s = "bag";
-        String t = "pack";
-        int n = s.length(), m = t.length();
+        String source = "bag";
+        String target = "pack";
+        int[] s = source.codePoints().toArray();
+        int[] t = target.codePoints().toArray();
+        int n = s.length, m = t.length;
 
         // Полный перебор
         int res = editDistanceDFS(s, t, n, m);
-        System.out.println("Для преобразования " + s + " в " + t + " результат равен " + res + " (минимальное число правок).");
+        System.out.println("Для преобразования " + source + " в " + target + " результат равен " + res + " (минимальное число правок).");
 
         // Поиск с мемоизацией
         int[][] mem = new int[n + 1][m + 1];
         for (int[] row : mem)
             Arrays.fill(row, -1);
         res = editDistanceDFSMem(s, t, mem, n, m);
-        System.out.println("Для преобразования " + s + " в " + t + " результат равен " + res + " (минимальное число правок).");
+        System.out.println("Для преобразования " + source + " в " + target + " результат равен " + res + " (минимальное число правок).");
 
         // Динамическое программирование
         res = editDistanceDP(s, t);
-        System.out.println("Для преобразования " + s + " в " + t + " результат равен " + res + " (минимальное число правок).");
+        System.out.println("Для преобразования " + source + " в " + target + " результат равен " + res + " (минимальное число правок).");
 
         // Динамическое программирование с экономией памяти
         res = editDistanceDPComp(s, t);
-        System.out.println("Для преобразования " + s + " в " + t + " результат равен " + res + " (минимальное число правок).");
+        System.out.println("Для преобразования " + source + " в " + target + " результат равен " + res + " (минимальное число правок).");
     }
 }

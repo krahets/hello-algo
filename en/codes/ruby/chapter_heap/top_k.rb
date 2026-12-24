@@ -32,6 +32,8 @@ end
 
 ### Find the k largest elements in the array using a heap ###
 def top_k_heap(nums, k)
+  return [] if k == 0
+
   # Initialize a min-heap
   # Negate all values so the max-heap acts as a min-heap
   max_heap = MaxHeap.new([])

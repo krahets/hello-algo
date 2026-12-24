@@ -35,6 +35,9 @@ func topKHeap(nums []int, k int) *minHeap {
 	// 初始化小顶堆
 	h := &minHeap{}
 	heap.Init(h)
+	if k == 0 {
+		return h
+	}
 	// 将数组的前 k 个元素入堆
 	for i := 0; i < k; i++ {
 		heap.Push(h, nums[i])
