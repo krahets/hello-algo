@@ -45,21 +45,24 @@ class HashMapOpenAddressing {
     int findBucket(int key) {
         int index = hashFunc(key);
         int firstTombstone = -1;
-        // Probe linearly until an empty bucket is reached
-        while (buckets[index] != nullptr) {
-            // If key is found, return its bucket index
-            if (buckets[index]->key == key) {
+        for (int i = 0; i < capacity; i++) {
+            Pair *bucket = buckets[index];
+            if (bucket == nullptr) {
+                break;
+            }
+            // Record the first deletion marker encountered
+            if (bucket == TOMBSTONE) {
+                if (firstTombstone == -1) {
+                    firstTombstone = index;
+                }
+            } else if (bucket->key == key) {
                 // If a deletion marker was found earlier, move the pair to that index
                 if (firstTombstone != -1) {
-                    buckets[firstTombstone] = buckets[index];
+                    buckets[firstTombstone] = bucket;
                     buckets[index] = TOMBSTONE;
                     return firstTombstone; // Return the new bucket index
                 }
                 return index; // Return the bucket index
-            }
-            // Record the first deletion marker encountered
-            if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                firstTombstone = index;
             }
             // Compute the next bucket index, wrapping to the start at the end
             index = (index + 1) % capacity;

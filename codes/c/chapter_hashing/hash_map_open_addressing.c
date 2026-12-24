@@ -68,21 +68,24 @@ double loadFactor(HashMapOpenAddressing *hashMap) {
 int findBucket(HashMapOpenAddressing *hashMap, int key) {
     int index = hashFunc(hashMap, key);
     int firstTombstone = -1;
-    // 线性探测，当遇到空桶时跳出
-    while (hashMap->buckets[index] != NULL) {
-        // 若遇到 key ，返回对应的桶索引
-        if (hashMap->buckets[index]->key == key) {
+    for (int i = 0; i < hashMap->capacity; i++) {
+        Pair *bucket = hashMap->buckets[index];
+        if (bucket == NULL) {
+            break;
+        }
+        // 记录遇到的首个删除标记
+        if (bucket == hashMap->TOMBSTONE) {
+            if (firstTombstone == -1) {
+                firstTombstone = index;
+            }
+        } else if (bucket->key == key) {
             // 若之前遇到了删除标记，则将键值对移动至该索引处
             if (firstTombstone != -1) {
-                hashMap->buckets[firstTombstone] = hashMap->buckets[index];
+                hashMap->buckets[firstTombstone] = bucket;
                 hashMap->buckets[index] = hashMap->TOMBSTONE;
                 return firstTombstone; // 返回移动后的桶索引
             }
             return index; // 返回桶索引
-        }
-        // 记录遇到的首个删除标记
-        if (firstTombstone == -1 && hashMap->buckets[index] == hashMap->TOMBSTONE) {
-            firstTombstone = index;
         }
         // 计算桶索引，越过尾部则返回头部
         index = (index + 1) % hashMap->capacity;

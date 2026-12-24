@@ -33,20 +33,21 @@ class HashMapOpenAddressing
   def find_bucket(key)
     index = hash_func(key)
     first_tombstone = -1
-    # Линейное пробирование до первой пустой корзины
-    while !@buckets[index].nil?
-      # При совпадении ключа key вернуть индекс его корзины
-      if @buckets[index].key == key
+    @capacity.times do
+      bucket = @buckets[index]
+      break if bucket.nil?
+      # Запомнить первую встретившуюся метку удаления
+      if bucket.equal?(TOMBSTONE)
+        first_tombstone = index if first_tombstone == -1
+      elsif bucket.key == key
         # Если ранее встретилась метка удаления, переместить пару на её место
         if first_tombstone != -1
-          @buckets[first_tombstone] = @buckets[index]
+          @buckets[first_tombstone] = bucket
           @buckets[index] = TOMBSTONE
           return first_tombstone # Вернуть индекс корзины после перемещения
         end
         return index # Вернуть индекс корзины
       end
-      # Запомнить первую встретившуюся метку удаления
-      first_tombstone = index if first_tombstone == -1 && @buckets[index] == TOMBSTONE
       # Вычислить индекс корзины, после конца массива перейти в начало
       index = (index + 1) % @capacity
     end

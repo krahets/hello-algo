@@ -39,21 +39,21 @@ class HashMapOpenAddressing {
     func findBucket(key: Int) -> Int {
         var index = hashFunc(key: key)
         var firstTombstone = -1
-        // 線形探索を行い、空のバケットに出会ったらループを抜ける
-        while buckets[index] != nil {
-            // key が見つかったら、そのバケットのインデックスを返す
-            if buckets[index]!.key == key {
+        for _ in 0 ..< capacity {
+            guard let bucket = buckets[index] else { break }
+            // 最初に見つかった削除済みマーカーの位置を記録する
+            if bucket === TOMBSTONE {
+                if firstTombstone == -1 {
+                    firstTombstone = index
+                }
+            } else if bucket.key == key {
                 // それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
                 if firstTombstone != -1 {
-                    buckets[firstTombstone] = buckets[index]
+                    buckets[firstTombstone] = bucket
                     buckets[index] = TOMBSTONE
                     return firstTombstone // 移動先のバケットのインデックスを返す
                 }
                 return index // バケットのインデックスを返す
-            }
-            // 最初に見つかった削除済みマーカーの位置を記録する
-            if firstTombstone == -1 && buckets[index] == TOMBSTONE {
-                firstTombstone = index
             }
             // 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
             index = (index + 1) % capacity
@@ -67,7 +67,7 @@ class HashMapOpenAddressing {
         // key に対応するバケットのインデックスを探す
         let index = findBucket(key: key)
         // ペアが見つかったら対応する val を返す
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             return buckets[index]!.val
         }
         // ペアがなければ null を返す
@@ -83,7 +83,7 @@ class HashMapOpenAddressing {
         // key に対応するバケットのインデックスを探す
         let index = findBucket(key: key)
         // ペアが見つかったら val を上書きして処理を終える
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index]!.val = val
             return
         }
@@ -97,7 +97,7 @@ class HashMapOpenAddressing {
         // key に対応するバケットのインデックスを探す
         let index = findBucket(key: key)
         // ペアが見つかったら削除済みマーカーで置き換える
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index] = TOMBSTONE
             size -= 1
         }
@@ -113,7 +113,7 @@ class HashMapOpenAddressing {
         size = 0
         // 元のハッシュ表から新しい表にペアを移す
         for pair in bucketsTmp {
-            if let pair, pair != TOMBSTONE {
+            if let pair, pair !== TOMBSTONE {
                 put(key: pair.key, val: pair.val)
             }
         }
@@ -124,7 +124,7 @@ class HashMapOpenAddressing {
         for pair in buckets {
             if pair == nil {
                 Swift.print("null")
-            } else if pair == TOMBSTONE {
+            } else if pair === TOMBSTONE {
                 Swift.print("TOMBSTONE")
             } else {
                 Swift.print("\(pair!.key) -> \(pair!.val)")

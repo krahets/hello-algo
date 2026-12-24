@@ -33,7 +33,7 @@ class HashMapChaining {
 
     /* 적재율 */
     fun loadFactor(): Double {
-        return (size / capacity).toDouble()
+        return size.toDouble() / capacity
     }
 
     /* 조회 */

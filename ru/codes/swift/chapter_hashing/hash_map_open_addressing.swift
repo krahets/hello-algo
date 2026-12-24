@@ -39,21 +39,21 @@ class HashMapOpenAddressing {
     func findBucket(key: Int) -> Int {
         var index = hashFunc(key: key)
         var firstTombstone = -1
-        // Линейное пробирование до первой пустой корзины
-        while buckets[index] != nil {
-            // При совпадении ключа key вернуть индекс его корзины
-            if buckets[index]!.key == key {
+        for _ in 0 ..< capacity {
+            guard let bucket = buckets[index] else { break }
+            // Запомнить первую встретившуюся метку удаления
+            if bucket === TOMBSTONE {
+                if firstTombstone == -1 {
+                    firstTombstone = index
+                }
+            } else if bucket.key == key {
                 // Если ранее встретилась метка удаления, переместить пару на её место
                 if firstTombstone != -1 {
-                    buckets[firstTombstone] = buckets[index]
+                    buckets[firstTombstone] = bucket
                     buckets[index] = TOMBSTONE
                     return firstTombstone // Вернуть индекс корзины после перемещения
                 }
                 return index // Вернуть индекс корзины
-            }
-            // Запомнить первую встретившуюся метку удаления
-            if firstTombstone == -1 && buckets[index] == TOMBSTONE {
-                firstTombstone = index
             }
             // Вычислить индекс корзины, после конца массива перейти в начало
             index = (index + 1) % capacity
@@ -67,7 +67,7 @@ class HashMapOpenAddressing {
         // Найти индекс корзины для ключа key
         let index = findBucket(key: key)
         // Если пара найдена, вернуть её значение val
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             return buckets[index]!.val
         }
         // Если пары нет, вернуть null
@@ -83,7 +83,7 @@ class HashMapOpenAddressing {
         // Найти индекс корзины для ключа key
         let index = findBucket(key: key)
         // Если пара найдена, заменить val и завершить операцию
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index]!.val = val
             return
         }
@@ -97,7 +97,7 @@ class HashMapOpenAddressing {
         // Найти индекс корзины для ключа key
         let index = findBucket(key: key)
         // Если пара найдена, заменить её меткой удаления
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index] = TOMBSTONE
             size -= 1
         }
@@ -113,7 +113,7 @@ class HashMapOpenAddressing {
         size = 0
         // Перенести пары из исходной таблицы в новую
         for pair in bucketsTmp {
-            if let pair, pair != TOMBSTONE {
+            if let pair, pair !== TOMBSTONE {
                 put(key: pair.key, val: pair.val)
             }
         }
@@ -124,7 +124,7 @@ class HashMapOpenAddressing {
         for pair in buckets {
             if pair == nil {
                 Swift.print("null")
-            } else if pair == TOMBSTONE {
+            } else if pair === TOMBSTONE {
                 Swift.print("TOMBSTONE")
             } else {
                 Swift.print("\(pair!.key) -> \(pair!.val)")

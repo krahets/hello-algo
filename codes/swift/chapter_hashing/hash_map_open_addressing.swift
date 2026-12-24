@@ -39,21 +39,21 @@ class HashMapOpenAddressing {
     func findBucket(key: Int) -> Int {
         var index = hashFunc(key: key)
         var firstTombstone = -1
-        // 线性探测，当遇到空桶时跳出
-        while buckets[index] != nil {
-            // 若遇到 key ，返回对应的桶索引
-            if buckets[index]!.key == key {
+        for _ in 0 ..< capacity {
+            guard let bucket = buckets[index] else { break }
+            // 记录遇到的首个删除标记
+            if bucket === TOMBSTONE {
+                if firstTombstone == -1 {
+                    firstTombstone = index
+                }
+            } else if bucket.key == key {
                 // 若之前遇到了删除标记，则将键值对移动至该索引处
                 if firstTombstone != -1 {
-                    buckets[firstTombstone] = buckets[index]
+                    buckets[firstTombstone] = bucket
                     buckets[index] = TOMBSTONE
                     return firstTombstone // 返回移动后的桶索引
                 }
                 return index // 返回桶索引
-            }
-            // 记录遇到的首个删除标记
-            if firstTombstone == -1 && buckets[index] == TOMBSTONE {
-                firstTombstone = index
             }
             // 计算桶索引，越过尾部则返回头部
             index = (index + 1) % capacity
@@ -67,7 +67,7 @@ class HashMapOpenAddressing {
         // 搜索 key 对应的桶索引
         let index = findBucket(key: key)
         // 若找到键值对，则返回对应 val
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             return buckets[index]!.val
         }
         // 若键值对不存在，则返回 null
@@ -83,7 +83,7 @@ class HashMapOpenAddressing {
         // 搜索 key 对应的桶索引
         let index = findBucket(key: key)
         // 若找到键值对，则覆盖 val 并返回
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index]!.val = val
             return
         }
@@ -97,7 +97,7 @@ class HashMapOpenAddressing {
         // 搜索 key 对应的桶索引
         let index = findBucket(key: key)
         // 若找到键值对，则用删除标记覆盖它
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index] = TOMBSTONE
             size -= 1
         }
@@ -113,7 +113,7 @@ class HashMapOpenAddressing {
         size = 0
         // 将键值对从原哈希表搬运至新哈希表
         for pair in bucketsTmp {
-            if let pair, pair != TOMBSTONE {
+            if let pair, pair !== TOMBSTONE {
                 put(key: pair.key, val: pair.val)
             }
         }
@@ -124,7 +124,7 @@ class HashMapOpenAddressing {
         for pair in buckets {
             if pair == nil {
                 Swift.print("null")
-            } else if pair == TOMBSTONE {
+            } else if pair === TOMBSTONE {
                 Swift.print("TOMBSTONE")
             } else {
                 Swift.print("\(pair!.key) -> \(pair!.val)")

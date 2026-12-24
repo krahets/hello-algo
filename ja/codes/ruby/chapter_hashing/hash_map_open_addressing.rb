@@ -33,20 +33,21 @@ class HashMapOpenAddressing
   def find_bucket(key)
     index = hash_func(key)
     first_tombstone = -1
-    # 線形探索を行い、空のバケットに出会ったらループを抜ける
-    while !@buckets[index].nil?
-      # key が見つかったら、そのバケットのインデックスを返す
-      if @buckets[index].key == key
+    @capacity.times do
+      bucket = @buckets[index]
+      break if bucket.nil?
+      # 最初に見つかった削除済みマーカーの位置を記録する
+      if bucket.equal?(TOMBSTONE)
+        first_tombstone = index if first_tombstone == -1
+      elsif bucket.key == key
         # それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
         if first_tombstone != -1
-          @buckets[first_tombstone] = @buckets[index]
+          @buckets[first_tombstone] = bucket
           @buckets[index] = TOMBSTONE
           return first_tombstone # 移動先のバケットのインデックスを返す
         end
         return index # バケットのインデックスを返す
       end
-      # 最初に見つかった削除済みマーカーの位置を記録する
-      first_tombstone = index if first_tombstone == -1 && @buckets[index] == TOMBSTONE
       # 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
       index = (index + 1) % @capacity
     end

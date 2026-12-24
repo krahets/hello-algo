@@ -68,21 +68,24 @@ double loadFactor(HashMapOpenAddressing *hashMap) {
 int findBucket(HashMapOpenAddressing *hashMap, int key) {
     int index = hashFunc(hashMap, key);
     int firstTombstone = -1;
-    // Линейное пробирование до первой пустой корзины
-    while (hashMap->buckets[index] != NULL) {
-        // При совпадении ключа key вернуть индекс его корзины
-        if (hashMap->buckets[index]->key == key) {
+    for (int i = 0; i < hashMap->capacity; i++) {
+        Pair *bucket = hashMap->buckets[index];
+        if (bucket == NULL) {
+            break;
+        }
+        // Запомнить первую встретившуюся метку удаления
+        if (bucket == hashMap->TOMBSTONE) {
+            if (firstTombstone == -1) {
+                firstTombstone = index;
+            }
+        } else if (bucket->key == key) {
             // Если ранее встретилась метка удаления, переместить пару на её место
             if (firstTombstone != -1) {
-                hashMap->buckets[firstTombstone] = hashMap->buckets[index];
+                hashMap->buckets[firstTombstone] = bucket;
                 hashMap->buckets[index] = hashMap->TOMBSTONE;
                 return firstTombstone; // Вернуть индекс корзины после перемещения
             }
             return index; // Вернуть индекс корзины
-        }
-        // Запомнить первую встретившуюся метку удаления
-        if (firstTombstone == -1 && hashMap->buckets[index] == hashMap->TOMBSTONE) {
-            firstTombstone = index;
         }
         // Вычислить индекс корзины, после конца массива перейти в начало
         index = (index + 1) % hashMap->capacity;

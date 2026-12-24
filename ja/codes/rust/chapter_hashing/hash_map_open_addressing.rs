@@ -49,32 +49,28 @@ impl HashMapOpenAddressing {
     /* key に対応するバケットのインデックスを探す */
     fn find_bucket(&mut self, key: i32) -> usize {
         let mut index = self.hash_func(key);
-        let mut first_tombstone = -1;
-        // 線形探索を行い、空のバケットに出会ったらループを抜ける
-        while self.buckets[index].is_some() {
-            // key が見つかったら、そのバケットのインデックスを返す
-            if self.buckets[index].as_ref().unwrap().key == key {
+        let mut first_tombstone = None;
+        for _ in 0..self.capacity {
+            let Some(bucket) = &self.buckets[index] else {
+                break;
+            };
+            // 最初に見つかった削除済みマーカーの位置を記録する
+            if Some(bucket) == self.TOMBSTONE.as_ref() {
+                first_tombstone.get_or_insert(index);
+            } else if bucket.key == key {
                 // それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
-                if first_tombstone != -1 {
-                    self.buckets[first_tombstone as usize] = self.buckets[index].take();
+                if let Some(first) = first_tombstone {
+                    self.buckets[first] = self.buckets[index].take();
                     self.buckets[index] = self.TOMBSTONE.clone();
-                    return first_tombstone as usize; // 移動先のバケットのインデックスを返す
+                    return first; // 移動先のバケットのインデックスを返す
                 }
                 return index; // バケットのインデックスを返す
-            }
-            // 最初に見つかった削除済みマーカーの位置を記録する
-            if first_tombstone == -1 && self.buckets[index] == self.TOMBSTONE {
-                first_tombstone = index as i32;
             }
             // 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
             index = (index + 1) % self.capacity;
         }
         // key がなければ挿入位置のインデックスを返す
-        if first_tombstone == -1 {
-            index
-        } else {
-            first_tombstone as usize
-        }
+        first_tombstone.unwrap_or(index)
     }
 
     /* 検索 */

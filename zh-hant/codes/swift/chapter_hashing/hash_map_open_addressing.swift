@@ -39,21 +39,21 @@ class HashMapOpenAddressing {
     func findBucket(key: Int) -> Int {
         var index = hashFunc(key: key)
         var firstTombstone = -1
-        // 進行線性探測，遇到空桶就跳出迴圈
-        while buckets[index] != nil {
-            // 若遇到 key，回傳對應的桶索引
-            if buckets[index]!.key == key {
+        for _ in 0 ..< capacity {
+            guard let bucket = buckets[index] else { break }
+            // 記錄遇到的第一個刪除標記
+            if bucket === TOMBSTONE {
+                if firstTombstone == -1 {
+                    firstTombstone = index
+                }
+            } else if bucket.key == key {
                 // 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置
                 if firstTombstone != -1 {
-                    buckets[firstTombstone] = buckets[index]
+                    buckets[firstTombstone] = bucket
                     buckets[index] = TOMBSTONE
                     return firstTombstone // 回傳移動後的桶索引
                 }
                 return index // 回傳桶索引
-            }
-            // 記錄遇到的第一個刪除標記
-            if firstTombstone == -1 && buckets[index] == TOMBSTONE {
-                firstTombstone = index
             }
             // 計算桶索引，超過陣列尾端就回到開頭
             index = (index + 1) % capacity
@@ -67,7 +67,7 @@ class HashMapOpenAddressing {
         // 尋找 key 對應的桶索引
         let index = findBucket(key: key)
         // 若找到鍵值對，回傳對應的 val
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             return buckets[index]!.val
         }
         // 若鍵值對不存在，回傳 null
@@ -83,7 +83,7 @@ class HashMapOpenAddressing {
         // 尋找 key 對應的桶索引
         let index = findBucket(key: key)
         // 若找到鍵值對，覆寫 val 並結束操作
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index]!.val = val
             return
         }
@@ -97,7 +97,7 @@ class HashMapOpenAddressing {
         // 尋找 key 對應的桶索引
         let index = findBucket(key: key)
         // 若找到鍵值對，以刪除標記取代它
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index] = TOMBSTONE
             size -= 1
         }
@@ -113,7 +113,7 @@ class HashMapOpenAddressing {
         size = 0
         // 將鍵值對從原本的雜湊表移到新表
         for pair in bucketsTmp {
-            if let pair, pair != TOMBSTONE {
+            if let pair, pair !== TOMBSTONE {
                 put(key: pair.key, val: pair.val)
             }
         }
@@ -124,7 +124,7 @@ class HashMapOpenAddressing {
         for pair in buckets {
             if pair == nil {
                 Swift.print("null")
-            } else if pair == TOMBSTONE {
+            } else if pair === TOMBSTONE {
                 Swift.print("TOMBSTONE")
             } else {
                 Swift.print("\(pair!.key) -> \(pair!.val)")

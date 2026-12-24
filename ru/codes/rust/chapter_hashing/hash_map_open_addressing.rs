@@ -49,32 +49,28 @@ impl HashMapOpenAddressing {
     /* Найти индекс корзины для ключа key */
     fn find_bucket(&mut self, key: i32) -> usize {
         let mut index = self.hash_func(key);
-        let mut first_tombstone = -1;
-        // Линейное пробирование до первой пустой корзины
-        while self.buckets[index].is_some() {
-            // При совпадении ключа key вернуть индекс его корзины
-            if self.buckets[index].as_ref().unwrap().key == key {
+        let mut first_tombstone = None;
+        for _ in 0..self.capacity {
+            let Some(bucket) = &self.buckets[index] else {
+                break;
+            };
+            // Запомнить первую встретившуюся метку удаления
+            if Some(bucket) == self.TOMBSTONE.as_ref() {
+                first_tombstone.get_or_insert(index);
+            } else if bucket.key == key {
                 // Если ранее встретилась метка удаления, переместить пару на её место
-                if first_tombstone != -1 {
-                    self.buckets[first_tombstone as usize] = self.buckets[index].take();
+                if let Some(first) = first_tombstone {
+                    self.buckets[first] = self.buckets[index].take();
                     self.buckets[index] = self.TOMBSTONE.clone();
-                    return first_tombstone as usize; // Вернуть индекс корзины после перемещения
+                    return first; // Вернуть индекс корзины после перемещения
                 }
                 return index; // Вернуть индекс корзины
-            }
-            // Запомнить первую встретившуюся метку удаления
-            if first_tombstone == -1 && self.buckets[index] == self.TOMBSTONE {
-                first_tombstone = index as i32;
             }
             // Вычислить индекс корзины, после конца массива перейти в начало
             index = (index + 1) % self.capacity;
         }
         // Если ключа key нет, вернуть индекс для вставки
-        if first_tombstone == -1 {
-            index
-        } else {
-            first_tombstone as usize
-        }
+        first_tombstone.unwrap_or(index)
     }
 
     /* Поиск */

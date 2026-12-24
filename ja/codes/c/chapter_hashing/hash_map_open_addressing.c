@@ -68,21 +68,24 @@ double loadFactor(HashMapOpenAddressing *hashMap) {
 int findBucket(HashMapOpenAddressing *hashMap, int key) {
     int index = hashFunc(hashMap, key);
     int firstTombstone = -1;
-    // 線形探索を行い、空のバケットに出会ったらループを抜ける
-    while (hashMap->buckets[index] != NULL) {
-        // key が見つかったら、そのバケットのインデックスを返す
-        if (hashMap->buckets[index]->key == key) {
+    for (int i = 0; i < hashMap->capacity; i++) {
+        Pair *bucket = hashMap->buckets[index];
+        if (bucket == NULL) {
+            break;
+        }
+        // 最初に見つかった削除済みマーカーの位置を記録する
+        if (bucket == hashMap->TOMBSTONE) {
+            if (firstTombstone == -1) {
+                firstTombstone = index;
+            }
+        } else if (bucket->key == key) {
             // それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
             if (firstTombstone != -1) {
-                hashMap->buckets[firstTombstone] = hashMap->buckets[index];
+                hashMap->buckets[firstTombstone] = bucket;
                 hashMap->buckets[index] = hashMap->TOMBSTONE;
                 return firstTombstone; // 移動先のバケットのインデックスを返す
             }
             return index; // バケットのインデックスを返す
-        }
-        // 最初に見つかった削除済みマーカーの位置を記録する
-        if (firstTombstone == -1 && hashMap->buckets[index] == hashMap->TOMBSTONE) {
-            firstTombstone = index;
         }
         // 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
         index = (index + 1) % hashMap->capacity;

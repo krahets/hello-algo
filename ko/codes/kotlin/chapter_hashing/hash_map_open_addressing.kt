@@ -32,28 +32,26 @@ class HashMapOpenAddressing {
 
     /* 적재율 */
     fun loadFactor(): Double {
-        return (size / capacity).toDouble()
+        return size.toDouble() / capacity
     }
 
     /* key에 해당하는 버킷 인덱스 찾기 */
     fun findBucket(key: Int): Int {
         var index = hashFunc(key)
         var firstTombstone = -1
-        // 선형 탐사 중 빈 버킷을 만나면 반복 종료
-        while (buckets[index] != null) {
-            // key를 만나면 해당 버킷 인덱스 반환
-            if (buckets[index]?.key == key) {
+        for (i in 0..<capacity) {
+            val bucket = buckets[index] ?: break
+            // 처음 만난 삭제 표시의 위치 기록
+            if (bucket === TOMBSTONE) {
+                if (firstTombstone == -1) firstTombstone = index
+            } else if (bucket.key == key) {
                 // 앞서 삭제 표시를 만났으면 키-값 쌍을 그 위치로 이동
                 if (firstTombstone != -1) {
-                    buckets[firstTombstone] = buckets[index]
+                    buckets[firstTombstone] = bucket
                     buckets[index] = TOMBSTONE
                     return firstTombstone // 옮긴 뒤의 버킷 인덱스 반환
                 }
                 return index // 버킷 인덱스 반환
-            }
-            // 처음 만난 삭제 표시의 위치 기록
-            if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                firstTombstone = index
             }
             // 다음 버킷 인덱스 계산. 끝을 지나면 처음으로 돌아감
             index = (index + 1) % capacity
