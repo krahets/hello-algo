@@ -67,7 +67,7 @@ class HashMapOpenAddressing {
         // 尋找 key 對應的桶索引
         let index = findBucket(key: key)
         // 若找到鍵值對，回傳對應的 val
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             return buckets[index]!.val
         }
         // 若鍵值對不存在，回傳 null
@@ -83,7 +83,7 @@ class HashMapOpenAddressing {
         // 尋找 key 對應的桶索引
         let index = findBucket(key: key)
         // 若找到鍵值對，覆寫 val 並結束操作
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index]!.val = val
             return
         }
@@ -97,7 +97,7 @@ class HashMapOpenAddressing {
         // 尋找 key 對應的桶索引
         let index = findBucket(key: key)
         // 若找到鍵值對，以刪除標記取代它
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index] = TOMBSTONE
             size -= 1
         }
@@ -113,7 +113,7 @@ class HashMapOpenAddressing {
         size = 0
         // 將鍵值對從原本的雜湊表移到新表
         for pair in bucketsTmp {
-            if let pair, pair != TOMBSTONE {
+            if let pair, pair !== TOMBSTONE {
                 put(key: pair.key, val: pair.val)
             }
         }
@@ -124,7 +124,7 @@ class HashMapOpenAddressing {
         for pair in buckets {
             if pair == nil {
                 Swift.print("null")
-            } else if pair == TOMBSTONE {
+            } else if pair === TOMBSTONE {
                 Swift.print("TOMBSTONE")
             } else {
                 Swift.print("\(pair!.key) -> \(pair!.val)")

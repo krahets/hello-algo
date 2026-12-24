@@ -67,7 +67,7 @@ class HashMapOpenAddressing {
         // Найти индекс корзины для ключа key
         let index = findBucket(key: key)
         // Если пара найдена, вернуть её значение val
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             return buckets[index]!.val
         }
         // Если пары нет, вернуть null
@@ -83,7 +83,7 @@ class HashMapOpenAddressing {
         // Найти индекс корзины для ключа key
         let index = findBucket(key: key)
         // Если пара найдена, заменить val и завершить операцию
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index]!.val = val
             return
         }
@@ -97,7 +97,7 @@ class HashMapOpenAddressing {
         // Найти индекс корзины для ключа key
         let index = findBucket(key: key)
         // Если пара найдена, заменить её меткой удаления
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index] = TOMBSTONE
             size -= 1
         }
@@ -113,7 +113,7 @@ class HashMapOpenAddressing {
         size = 0
         // Перенести пары из исходной таблицы в новую
         for pair in bucketsTmp {
-            if let pair, pair != TOMBSTONE {
+            if let pair, pair !== TOMBSTONE {
                 put(key: pair.key, val: pair.val)
             }
         }
@@ -124,7 +124,7 @@ class HashMapOpenAddressing {
         for pair in buckets {
             if pair == nil {
                 Swift.print("null")
-            } else if pair == TOMBSTONE {
+            } else if pair === TOMBSTONE {
                 Swift.print("TOMBSTONE")
             } else {
                 Swift.print("\(pair!.key) -> \(pair!.val)")

@@ -67,7 +67,7 @@ class HashMapOpenAddressing {
         // key に対応するバケットのインデックスを探す
         let index = findBucket(key: key)
         // ペアが見つかったら対応する val を返す
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             return buckets[index]!.val
         }
         // ペアがなければ null を返す
@@ -83,7 +83,7 @@ class HashMapOpenAddressing {
         // key に対応するバケットのインデックスを探す
         let index = findBucket(key: key)
         // ペアが見つかったら val を上書きして処理を終える
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index]!.val = val
             return
         }
@@ -97,7 +97,7 @@ class HashMapOpenAddressing {
         // key に対応するバケットのインデックスを探す
         let index = findBucket(key: key)
         // ペアが見つかったら削除済みマーカーで置き換える
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index] = TOMBSTONE
             size -= 1
         }
@@ -113,7 +113,7 @@ class HashMapOpenAddressing {
         size = 0
         // 元のハッシュ表から新しい表にペアを移す
         for pair in bucketsTmp {
-            if let pair, pair != TOMBSTONE {
+            if let pair, pair !== TOMBSTONE {
                 put(key: pair.key, val: pair.val)
             }
         }
@@ -124,7 +124,7 @@ class HashMapOpenAddressing {
         for pair in buckets {
             if pair == nil {
                 Swift.print("null")
-            } else if pair == TOMBSTONE {
+            } else if pair === TOMBSTONE {
                 Swift.print("TOMBSTONE")
             } else {
                 Swift.print("\(pair!.key) -> \(pair!.val)")

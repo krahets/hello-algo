@@ -67,7 +67,7 @@ class HashMapOpenAddressing {
         // key에 해당하는 버킷 인덱스 찾기
         let index = findBucket(key: key)
         // 키-값 쌍을 찾으면 해당 val 반환
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             return buckets[index]!.val
         }
         // 키-값 쌍이 없으면 null 반환
@@ -83,7 +83,7 @@ class HashMapOpenAddressing {
         // key에 해당하는 버킷 인덱스 찾기
         let index = findBucket(key: key)
         // 키-값 쌍을 찾으면 val을 덮어쓰고 반환
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index]!.val = val
             return
         }
@@ -97,7 +97,7 @@ class HashMapOpenAddressing {
         // key에 해당하는 버킷 인덱스 찾기
         let index = findBucket(key: key)
         // 키-값 쌍을 찾으면 삭제 표시로 덮어쓰기
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index] = TOMBSTONE
             size -= 1
         }
@@ -113,7 +113,7 @@ class HashMapOpenAddressing {
         size = 0
         // 기존 해시 테이블의 키-값 쌍을 새 해시 테이블로 이동
         for pair in bucketsTmp {
-            if let pair, pair != TOMBSTONE {
+            if let pair, pair !== TOMBSTONE {
                 put(key: pair.key, val: pair.val)
             }
         }
@@ -124,7 +124,7 @@ class HashMapOpenAddressing {
         for pair in buckets {
             if pair == nil {
                 Swift.print("null")
-            } else if pair == TOMBSTONE {
+            } else if pair === TOMBSTONE {
                 Swift.print("TOMBSTONE")
             } else {
                 Swift.print("\(pair!.key) -> \(pair!.val)")
