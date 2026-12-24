@@ -136,6 +136,7 @@ int main() {
     printf("덱 deque = ");
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* 원소 조회 */
     int peekFirstNum = peekFirst(deque);
@@ -148,20 +149,24 @@ int main() {
     printf("맨 뒤에 원소 4를 삽입한 후 deque = ");
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
     pushFirst(deque, 1);
     printf("맨 앞에 원소 1을 삽입한 후 deque = ");
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* 덱에서 원소 꺼내기 */
     int popLastNum = popLast(deque);
     printf("맨 뒤에서 꺼낸 원소 = %d, 맨 뒤에서 꺼낸 후 deque= ", popLastNum);
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
     int popFirstNum = popFirst(deque);
     printf("맨 앞에서 꺼낸 원소 = %d, 맨 앞에서 꺼낸 후 deque= ", popFirstNum);
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* 덱의 길이 조회 */
     int dequeSize = size(deque);

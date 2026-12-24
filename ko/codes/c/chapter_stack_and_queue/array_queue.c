@@ -103,6 +103,7 @@ int main() {
     printf("큐 queue = ");
     arr = toArray(queue, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* 맨 앞 원소 조회 */
     int peekNum = peek(queue);
@@ -113,6 +114,7 @@ int main() {
     printf("꺼낸 원소 pop = %d, 꺼낸 후 queue = ", peekNum);
     arr = toArray(queue, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* 큐의 길이 조회 */
     int queueSize = size(queue);
@@ -129,6 +131,7 @@ int main() {
         printf("반복 %d — 삽입 + 삭제 후 queue = ", i);
         arr = toArray(queue, &queSize);
         printArray(arr, queSize);
+        free(arr);
     }
 
     // 메모리 해제

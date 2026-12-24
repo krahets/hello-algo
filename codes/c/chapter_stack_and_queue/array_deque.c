@@ -136,6 +136,7 @@ int main() {
     printf("双向队列 deque = ");
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* 访问元素 */
     int peekFirstNum = peekFirst(deque);
@@ -148,20 +149,24 @@ int main() {
     printf("元素 4 队尾入队后 deque = ");
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
     pushFirst(deque, 1);
     printf("元素 1 队首入队后 deque = ");
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* 元素出队 */
     int popLastNum = popLast(deque);
     printf("队尾出队元素 = %d ，队尾出队后 deque= ", popLastNum);
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
     int popFirstNum = popFirst(deque);
     printf("队首出队元素 = %d ，队首出队后 deque= ", popFirstNum);
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* 获取队列的长度 */
     int dequeSize = size(deque);

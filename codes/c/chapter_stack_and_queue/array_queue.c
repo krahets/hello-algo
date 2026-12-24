@@ -103,6 +103,7 @@ int main() {
     printf("队列 queue = ");
     arr = toArray(queue, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* 访问队首元素 */
     int peekNum = peek(queue);
@@ -113,6 +114,7 @@ int main() {
     printf("出队元素 pop = %d ，出队后 queue = ", peekNum);
     arr = toArray(queue, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* 获取队列的长度 */
     int queueSize = size(queue);
@@ -129,6 +131,7 @@ int main() {
         printf("第 %d 轮入队 + 出队后 queue = ", i);
         arr = toArray(queue, &queSize);
         printArray(arr, queSize);
+        free(arr);
     }
 
     // 释放内存

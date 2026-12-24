@@ -103,6 +103,7 @@ int main() {
     printf("queue = ");
     arr = toArray(queue, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* Peek at the front element */
     int peekNum = peek(queue);
@@ -113,6 +114,7 @@ int main() {
     printf("Dequeued element (pop) = %d, queue after removal = ", peekNum);
     arr = toArray(queue, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* Get the queue size */
     int queueSize = size(queue);
@@ -129,6 +131,7 @@ int main() {
         printf("After enqueue/dequeue round %d, queue = ", i);
         arr = toArray(queue, &queSize);
         printArray(arr, queSize);
+        free(arr);
     }
 
     // Free the allocated memory

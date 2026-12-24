@@ -103,6 +103,7 @@ int main() {
     printf("Очередь queue = ");
     arr = toArray(queue, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* Посмотреть первый элемент очереди */
     int peekNum = peek(queue);
@@ -113,6 +114,7 @@ int main() {
     printf("Извлечённый элемент pop = %d, после извлечения queue = ", peekNum);
     arr = toArray(queue, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* Получить длину очереди */
     int queueSize = size(queue);
@@ -129,6 +131,7 @@ int main() {
         printf("В цикле %d после добавления и извлечения элемента queue = ", i);
         arr = toArray(queue, &queSize);
         printArray(arr, queSize);
+        free(arr);
     }
 
     // Освободить память

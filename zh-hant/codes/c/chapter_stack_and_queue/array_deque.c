@@ -136,6 +136,7 @@ int main() {
     printf("雙端佇列 deque = ");
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* 讀取隊首與隊尾元素 */
     int peekFirstNum = peekFirst(deque);
@@ -148,20 +149,24 @@ int main() {
     printf("將元素 4 加到隊尾後 deque = ");
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
     pushFirst(deque, 1);
     printf("將元素 1 加到隊首後 deque = ");
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* 從雙端佇列取出元素 */
     int popLastNum = popLast(deque);
     printf("從隊尾取出的元素 = %d ，取出後 deque= ", popLastNum);
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
     int popFirstNum = popFirst(deque);
     printf("從隊首取出的元素 = %d ，取出後 deque= ", popFirstNum);
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* 取得雙端佇列長度 */
     int dequeSize = size(deque);

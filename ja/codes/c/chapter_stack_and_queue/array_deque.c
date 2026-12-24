@@ -136,6 +136,7 @@ int main() {
     printf("両端キュー deque = ");
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* 要素を参照する */
     int peekFirstNum = peekFirst(deque);
@@ -148,20 +149,24 @@ int main() {
     printf("末尾に 4 を追加した後の deque = ");
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
     pushFirst(deque, 1);
     printf("先頭に 1 を追加した後の deque = ");
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* 両端キューから要素を取り出す */
     int popLastNum = popLast(deque);
     printf("末尾から取り出した要素 = %d 、末尾から取り出した後の deque= ", popLastNum);
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
     int popFirstNum = popFirst(deque);
     printf("先頭から取り出した要素 = %d 、先頭から取り出した後の deque= ", popFirstNum);
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* 両端キューの要素数を取得する */
     int dequeSize = size(deque);

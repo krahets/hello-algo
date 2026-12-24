@@ -136,6 +136,7 @@ int main() {
     printf("Дек deque = ");
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* Посмотреть первый и последний элементы */
     int peekFirstNum = peekFirst(deque);
@@ -148,20 +149,24 @@ int main() {
     printf("После добавления 4 в конец дека deque = ");
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
     pushFirst(deque, 1);
     printf("После добавления 1 в начало дека deque = ");
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* Извлечь элементы из дека */
     int popLastNum = popLast(deque);
     printf("Извлечённый последний элемент = %d, после извлечения deque= ", popLastNum);
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
     int popFirstNum = popFirst(deque);
     printf("Извлечённый первый элемент = %d, после извлечения deque= ", popFirstNum);
     arr = toArray(deque, &queSize);
     printArray(arr, queSize);
+    free(arr);
 
     /* Получить длину дека */
     int dequeSize = size(deque);
