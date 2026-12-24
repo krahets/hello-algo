@@ -4,6 +4,8 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
+import 'dart:convert';
+
 /* 加法雜湊 */
 int addHash(String key) {
   int hash = 0;
@@ -28,10 +30,10 @@ int mulHash(String key) {
 int xorHash(String key) {
   int hash = 0;
   final int MODULUS = 1000000007;
-  for (int i = 0; i < key.length; i++) {
-    hash ^= key.codeUnitAt(i);
+  for (final b in utf8.encode(key)) {
+    hash ^= b;
   }
-  return hash & MODULUS;
+  return hash % MODULUS;
 }
 
 /* 旋轉雜湊 */
@@ -44,9 +46,9 @@ int rotHash(String key) {
   return hash;
 }
 
-/* Dirver Code */
+/* 主程式 */
 void main() {
-  String key = "Hello 演算法";
+  String key = "Hello 算法";
 
   int hash = addHash(key);
   print("加法雜湊值為 $hash");

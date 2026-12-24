@@ -32,28 +32,26 @@ class HashMapOpenAddressing {
 
     /* 负载因子 */
     fun loadFactor(): Double {
-        return (size / capacity).toDouble()
+        return size.toDouble() / capacity
     }
 
     /* 搜索 key 对应的桶索引 */
     fun findBucket(key: Int): Int {
         var index = hashFunc(key)
         var firstTombstone = -1
-        // 线性探测，当遇到空桶时跳出
-        while (buckets[index] != null) {
-            // 若遇到 key ，返回对应的桶索引
-            if (buckets[index]?.key == key) {
+        for (i in 0..<capacity) {
+            val bucket = buckets[index] ?: break
+            // 记录遇到的首个删除标记
+            if (bucket === TOMBSTONE) {
+                if (firstTombstone == -1) firstTombstone = index
+            } else if (bucket.key == key) {
                 // 若之前遇到了删除标记，则将键值对移动至该索引处
                 if (firstTombstone != -1) {
-                    buckets[firstTombstone] = buckets[index]
+                    buckets[firstTombstone] = bucket
                     buckets[index] = TOMBSTONE
                     return firstTombstone // 返回移动后的桶索引
                 }
                 return index // 返回桶索引
-            }
-            // 记录遇到的首个删除标记
-            if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                firstTombstone = index
             }
             // 计算桶索引，越过尾部则返回头部
             index = (index + 1) % capacity

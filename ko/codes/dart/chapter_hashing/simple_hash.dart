@@ -4,6 +4,8 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
+import 'dart:convert';
+
 /* 덧셈 해시 */
 int addHash(String key) {
   int hash = 0;
@@ -28,10 +30,10 @@ int mulHash(String key) {
 int xorHash(String key) {
   int hash = 0;
   final int MODULUS = 1000000007;
-  for (int i = 0; i < key.length; i++) {
-    hash ^= key.codeUnitAt(i);
+  for (final b in utf8.encode(key)) {
+    hash ^= b;
   }
-  return hash & MODULUS;
+  return hash % MODULUS;
 }
 
 /* 회전 해시 */
@@ -44,19 +46,19 @@ int rotHash(String key) {
   return hash;
 }
 
-/* 실행 코드 */
+/* 실행 예제 */
 void main() {
   String key = "Hello 算法";
 
   int hash = addHash(key);
-  print("덧셈 해시값 = $hash");
+  print("덧셈 해시값: $hash");
 
   hash = mulHash(key);
-  print("곱셈 해시값 = $hash");
+  print("곱셈 해시값: $hash");
 
   hash = xorHash(key);
-  print("XOR 해시값 = $hash");
+  print("XOR 해시값: $hash");
 
   hash = rotHash(key);
-  print("회전 해시값 = $hash");
+  print("회전 해시값: $hash");
 }

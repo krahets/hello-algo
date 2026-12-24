@@ -28,16 +28,14 @@ func mulHash(key: String) -> Int {
     return hash
 }
 
-/* XOR-хеширование */
+/* Хеширование с помощью XOR */
 func xorHash(key: String) -> Int {
     var hash = 0
     let MODULUS = 1_000_000_007
-    for c in key {
-        for scalar in c.unicodeScalars {
-            hash ^= Int(scalar.value)
-        }
+    for b in key.utf8 {
+        hash ^= Int(b)
     }
-    return hash & MODULUS
+    return hash % MODULUS
 }
 
 /* Хеширование с циклическим сдвигом */
@@ -54,20 +52,20 @@ func rotHash(key: String) -> Int {
 
 @main
 enum SimpleHash {
-    /* Driver Code */
+    /* Демонстрационный код */
     static func main() {
-        let key = "Hello Algo"
+        let key = "Hello 算法"
 
         var hash = addHash(key: key)
-        print("Хеш-сумма сложением = \(hash)")
+        print("Аддитивный хеш: \(hash)")
 
         hash = mulHash(key: key)
-        print("Хеш-сумма умножением = \(hash)")
+        print("Мультипликативный хеш: \(hash)")
 
         hash = xorHash(key: key)
-        print("Хеш-сумма XOR = \(hash)")
+        print("Хеш на основе XOR: \(hash)")
 
         hash = rotHash(key: key)
-        print("Хеш-сумма с циклическим сдвигом = \(hash)")
+        print("Хеш с циклическим сдвигом: \(hash)")
     }
 }

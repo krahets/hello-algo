@@ -1,10 +1,10 @@
 <p align="center">
   <a href="https://www.hello-algo.com/ja/">
-    <img src="/en/docs/index.assets/hello_algo_header.png" width="450" alt="Hello Algo"></a>
+    <img src="/en/docs/index.assets/hello_algo_header.png" width="450" alt="Hello アルゴリズム"></a>
 </p>
 
 <p align="center">
-  <img style="height: 60px;" src="https://readme-typing-svg.demolab.com?font=Noto+Sans+JP&weight=400&duration=3500&pause=2000&color=21C8B8&center=true&vCenter=true&random=false&width=200&lines=Hello%2C+Algo+!" alt="Hello Algo" />
+  <img style="height: 60px;" src="https://readme-typing-svg.demolab.com?font=Noto+Sans+JP&weight=400&duration=3500&pause=2000&color=21C8B8&center=true&vCenter=true&random=false&width=330&lines=Hello%2C+%E3%82%A2%E3%83%AB%E3%82%B4%E3%83%AA%E3%82%BA%E3%83%A0%EF%BC%81" alt="Hello アルゴリズム" />
   </br>
   アニメーションによる図解とワンクリックで実行できるコードで学ぶ、データ構造とアルゴリズムの入門書
 </p>
@@ -23,7 +23,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-snow?logo=python&logoColor=3776AB" alt="Python" />
-  <img src="https://img.shields.io/badge/Java-snow?logo=coffeescript&logoColor=FC4C02" alt="Java" />
+  <img src="https://img.shields.io/badge/Java-snow?logo=openjdk&logoColor=ED8B00" alt="Java" />
   <img src="https://img.shields.io/badge/C%2B%2B-snow?logo=c%2B%2B&logoColor=00599C" alt="C++" />
   <img src="https://img.shields.io/badge/C-snow?logo=c&logoColor=A8B9CC" alt="C" />
   <img src="https://img.shields.io/badge/C%23-snow?logo=csharp&logoColor=512BD4" alt="C#" />
@@ -69,7 +69,7 @@
 >
 > **—— 邓俊辉、清華大学コンピュータ科学系教授**
 
-> 「私がデータ構造とアルゴリズムを学んでいた頃に『Hello Algo』があれば、学ぶのが 10 倍楽になっていたでしょう！」
+> 「私がデータ構造とアルゴリズムを学んでいた頃に『Hello アルゴリズム』があれば、学ぶのが 10 倍楽になっていたでしょう！」
 >
 > **—— 李沐、Amazon シニア・プリンシパル・サイエンティスト**
 
@@ -78,7 +78,7 @@
 このオープンソースの書籍は、現在も更新を続けています。読者によりよい学習内容を届けられるよう、ぜひプロジェクトにご参加ください。
 
 - [内容の修正](https://www.hello-algo.com/ja/chapter_appendix/contribution/)：文法の誤り、説明の不足、曖昧な表現、リンク切れ、コードのバグなどに気づいたら、修正にご協力いただくか、コメント欄でお知らせください。
-- [コードの移植](https://github.com/krahets/hello-algo/issues/15)：さまざまな言語でのコードの提供をお待ちしています。Python、Java、C++、Go、JavaScript など、12 種類のプログラミング言語に対応しています。
+- [コードの移植](https://github.com/krahets/hello-algo/issues/15)：さまざまな言語でのコードの提供をお待ちしています。Python、Java、C++、Go、JavaScript など、13 種類のプログラミング言語に対応しています。
 - 翻訳と校正：より多くの読者が母語でデータ構造とアルゴリズムを学べるよう、多言語への翻訳や校正にもぜひご参加ください。
 
 ご意見やご提案をお待ちしています。質問がある場合は、Issue を作成するか、WeChat の `krahets-jyd` までご連絡ください。

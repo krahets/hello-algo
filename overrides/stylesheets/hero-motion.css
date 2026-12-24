@@ -54,6 +54,31 @@
   .home-div.home-universe-bg > .hero-div { margin-top: -4rem; }
 }
 
+/* Reserve the original title slot, using the page font even while offline. */
+.home-greeting {
+  --title-height: min(9vh, 12vw);
+  display: inline-block;
+  min-width: calc(4 * var(--title-height));
+  font-size: calc(.44 * var(--title-height));
+  line-height: var(--title-height);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-universe-bg:not(.hero-motion-paused) .home-greeting > span {
+    display: inline-block;
+    animation: reveal-greeting 5.5s linear infinite;
+  }
+}
+
+/* Reveal for 3.5 seconds and hold the complete greeting for 2 seconds. */
+@keyframes reveal-greeting {
+  from { clip-path: inset(0 100% 0 0); }
+  63.64%, to { clip-path: inset(0); }
+}
+
+.home-universe-bg .heading-div p { text-wrap: balance; }
 .home-universe-bg .heading-div .rounded-button { pointer-events: auto; }
 
 /* Preserve the map on phones and short windows; translations grow downward. */

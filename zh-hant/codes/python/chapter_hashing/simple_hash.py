@@ -27,8 +27,8 @@ def xor_hash(key: str) -> int:
     """互斥或雜湊"""
     hash = 0
     modulus = 1000000007
-    for c in key:
-        hash ^= ord(c)
+    for b in key.encode("utf-8"):
+        hash ^= b
     return hash % modulus
 
 
@@ -43,7 +43,7 @@ def rot_hash(key: str) -> int:
 
 """Driver Code"""
 if __name__ == "__main__":
-    key = "Hello 演算法"
+    key = "Hello 算法"
 
     hash = add_hash(key)
     print(f"加法雜湊值為 {hash}")

@@ -4,6 +4,8 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
+import 'dart:convert';
+
 /* Аддитивное хеширование */
 int addHash(String key) {
   int hash = 0;
@@ -24,14 +26,14 @@ int mulHash(String key) {
   return hash;
 }
 
-/* XOR-хеширование */
+/* Хеширование с помощью XOR */
 int xorHash(String key) {
   int hash = 0;
   final int MODULUS = 1000000007;
-  for (int i = 0; i < key.length; i++) {
-    hash ^= key.codeUnitAt(i);
+  for (final b in utf8.encode(key)) {
+    hash ^= b;
   }
-  return hash & MODULUS;
+  return hash % MODULUS;
 }
 
 /* Хеширование с циклическим сдвигом */
@@ -44,19 +46,19 @@ int rotHash(String key) {
   return hash;
 }
 
-/* Dirver Code */
+/* Демонстрационный код */
 void main() {
-  String key = "Hello Algo";
+  String key = "Hello 算法";
 
   int hash = addHash(key);
-  print("Хеш-сумма сложением = $hash");
+  print("Аддитивный хеш: $hash");
 
   hash = mulHash(key);
-  print("Хеш-сумма умножением = $hash");
+  print("Мультипликативный хеш: $hash");
 
   hash = xorHash(key);
-  print("Хеш-сумма XOR = $hash");
+  print("Хеш на основе XOR: $hash");
 
   hash = rotHash(key);
-  print("Хеш-сумма с циклическим сдвигом = $hash");
+  print("Хеш с циклическим сдвигом: $hash");
 }

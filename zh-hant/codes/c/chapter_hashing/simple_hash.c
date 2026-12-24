@@ -34,7 +34,7 @@ int xorHash(char *key) {
     for (int i = 0; i < strlen(key); i++) {
         hash ^= (unsigned char)key[i];
     }
-    return hash & MODULUS;
+    return hash % MODULUS;
 }
 
 /* 旋轉雜湊 */
@@ -48,9 +48,9 @@ int rotHash(char *key) {
     return (int)hash;
 }
 
-/* Driver Code */
+/* 主程式 */
 int main() {
-    char *key = "Hello 演算法";
+    char *key = "Hello 算法";
 
     int hash = addHash(key);
     printf("加法雜湊值為 %d\n", hash);

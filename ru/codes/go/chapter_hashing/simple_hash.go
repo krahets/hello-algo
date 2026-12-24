@@ -4,8 +4,6 @@
 
 package chapter_hashing
 
-import "fmt"
-
 /* Аддитивное хеширование */
 func addHash(key string) int {
 	var hash int64
@@ -30,16 +28,14 @@ func mulHash(key string) int {
 	return int(hash)
 }
 
-/* XOR-хеширование */
+/* Хеширование с помощью XOR */
 func xorHash(key string) int {
 	hash := 0
 	modulus := 1000000007
 	for _, b := range []byte(key) {
-		fmt.Println(int(b))
 		hash ^= int(b)
-		hash = (31*hash + int(b)) % modulus
 	}
-	return hash & modulus
+	return hash % modulus
 }
 
 /* Хеширование с циклическим сдвигом */

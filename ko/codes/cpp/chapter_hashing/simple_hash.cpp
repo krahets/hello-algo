@@ -33,7 +33,7 @@ int xorHash(string key) {
     for (unsigned char c : key) {
         hash ^= (int)c;
     }
-    return hash & MODULUS;
+    return hash % MODULUS;
 }
 
 /* 회전 해시 */
@@ -46,7 +46,7 @@ int rotHash(string key) {
     return (int)hash;
 }
 
-/* 실행 코드 */
+/* 실행 예제 */
 int main() {
     string key = "Hello 算法";
 

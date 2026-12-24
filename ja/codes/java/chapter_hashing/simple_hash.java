@@ -6,6 +6,8 @@
 
 package chapter_hashing;
 
+import java.nio.charset.StandardCharsets;
+
 public class simple_hash {
     /* 加算ハッシュ */
     static int addHash(String key) {
@@ -27,14 +29,14 @@ public class simple_hash {
         return (int) hash;
     }
 
-    /* 排他的論理和ハッシュ */
+    /* XOR ハッシュ */
     static int xorHash(String key) {
         int hash = 0;
         final int MODULUS = 1000000007;
-        for (char c : key.toCharArray()) {
-            hash ^= (int) c;
+        for (byte b : key.getBytes(StandardCharsets.UTF_8)) {
+            hash ^= Byte.toUnsignedInt(b);
         }
-        return hash & MODULUS;
+        return hash % MODULUS;
     }
 
     /* 回転ハッシュ */
@@ -57,7 +59,7 @@ public class simple_hash {
         System.out.println("乗算ハッシュの値は " + hash);
 
         hash = xorHash(key);
-        System.out.println("排他的論理和ハッシュの値は " + hash);
+        System.out.println("XOR ハッシュの値は " + hash);
 
         hash = rotHash(key);
         System.out.println("回転ハッシュの値は " + hash);

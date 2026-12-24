@@ -49,32 +49,28 @@ impl HashMapOpenAddressing {
     /* 搜索 key 对应的桶索引 */
     fn find_bucket(&mut self, key: i32) -> usize {
         let mut index = self.hash_func(key);
-        let mut first_tombstone = -1;
-        // 线性探测，当遇到空桶时跳出
-        while self.buckets[index].is_some() {
-            // 若遇到 key，返回对应的桶索引
-            if self.buckets[index].as_ref().unwrap().key == key {
-                // 若之前遇到了删除标记，则将建值对移动至该索引
-                if first_tombstone != -1 {
-                    self.buckets[first_tombstone as usize] = self.buckets[index].take();
+        let mut first_tombstone = None;
+        for _ in 0..self.capacity {
+            let Some(bucket) = &self.buckets[index] else {
+                break;
+            };
+            // 记录遇到的首个删除标记
+            if Some(bucket) == self.TOMBSTONE.as_ref() {
+                first_tombstone.get_or_insert(index);
+            } else if bucket.key == key {
+                // 若之前遇到了删除标记，则将键值对移动至该索引
+                if let Some(first) = first_tombstone {
+                    self.buckets[first] = self.buckets[index].take();
                     self.buckets[index] = self.TOMBSTONE.clone();
-                    return first_tombstone as usize; // 返回移动后的桶索引
+                    return first; // 返回移动后的桶索引
                 }
                 return index; // 返回桶索引
-            }
-            // 记录遇到的首个删除标记
-            if first_tombstone == -1 && self.buckets[index] == self.TOMBSTONE {
-                first_tombstone = index as i32;
             }
             // 计算桶索引，越过尾部则返回头部
             index = (index + 1) % self.capacity;
         }
         // 若 key 不存在，则返回添加点的索引
-        if first_tombstone == -1 {
-            index
-        } else {
-            first_tombstone as usize
-        }
+        first_tombstone.unwrap_or(index)
     }
 
     /* 查询操作 */

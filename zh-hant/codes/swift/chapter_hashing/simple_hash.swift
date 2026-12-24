@@ -32,12 +32,10 @@ func mulHash(key: String) -> Int {
 func xorHash(key: String) -> Int {
     var hash = 0
     let MODULUS = 1_000_000_007
-    for c in key {
-        for scalar in c.unicodeScalars {
-            hash ^= Int(scalar.value)
-        }
+    for b in key.utf8 {
+        hash ^= Int(b)
     }
-    return hash & MODULUS
+    return hash % MODULUS
 }
 
 /* 旋轉雜湊 */
@@ -54,9 +52,9 @@ func rotHash(key: String) -> Int {
 
 @main
 enum SimpleHash {
-    /* Driver Code */
+    /* 主程式 */
     static func main() {
-        let key = "Hello 演算法"
+        let key = "Hello 算法"
 
         var hash = addHash(key: key)
         print("加法雜湊值為 \(hash)")

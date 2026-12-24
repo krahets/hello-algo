@@ -10,10 +10,10 @@ package chapter_hashing;
 class HashMapOpenAddressing {
     private int size; // Number of key-value pairs
     private int capacity = 4; // Hash table capacity
-    private final double loadThres = 2.0 / 3.0; // Load factor threshold that triggers capacity growth
-    private final int extendRatio = 2; // Capacity growth factor
+    private final double loadThres = 2.0 / 3.0; // Load factor threshold for resizing
+    private final int extendRatio = 2; // Growth factor
     private Pair[] buckets; // Bucket array
-    private final Pair TOMBSTONE = new Pair(-1, "-1"); // Tombstone marker
+    private final Pair TOMBSTONE = new Pair(-1, "-1"); // Deletion marker
 
     /* Constructor */
     public HashMapOpenAddressing() {
@@ -35,79 +35,78 @@ class HashMapOpenAddressing {
     private int findBucket(int key) {
         int index = hashFunc(key);
         int firstTombstone = -1;
-        // Probe linearly until an empty bucket is reached
-        while (buckets[index] != null) {
-            // If key is found, return its bucket index
-            if (buckets[index].key == key) {
-                // If a tombstone was encountered earlier, move the key-value pair to that index
+        for (int i = 0; i < capacity; i++) {
+            Pair bucket = buckets[index];
+            if (bucket == null) break;
+            // Record the first deletion marker encountered
+            if (bucket == TOMBSTONE) {
+                if (firstTombstone == -1) firstTombstone = index;
+            } else if (bucket.key == key) {
+                // If a deletion marker was found earlier, move the pair to that index
                 if (firstTombstone != -1) {
-                    buckets[firstTombstone] = buckets[index];
+                    buckets[firstTombstone] = bucket;
                     buckets[index] = TOMBSTONE;
-                    return firstTombstone; // Return the bucket index after the move
+                    return firstTombstone; // Return the new bucket index
                 }
                 return index; // Return the bucket index
             }
-            // Record the first tombstone encountered
-            if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                firstTombstone = index;
-            }
-            // Calculate the bucket index, wrapping to the beginning after the end
+            // Compute the next bucket index, wrapping to the start at the end
             index = (index + 1) % capacity;
         }
         // If key is absent, return the index for insertion
         return firstTombstone == -1 ? index : firstTombstone;
     }
 
-    /* Lookup operation */
+    /* Look up a value */
     public String get(int key) {
         // Find the bucket index for key
         int index = findBucket(key);
-        // If the key-value pair is found, return its val
+        // If the pair is found, return its val
         if (buckets[index] != null && buckets[index] != TOMBSTONE) {
             return buckets[index].val;
         }
-        // Return null if the key-value pair is absent
+        // Return null if the pair is absent
         return null;
     }
 
-    /* Insert operation */
+    /* Insert a key-value pair */
     public void put(int key, String val) {
-        // Grow the capacity when the load factor exceeds the threshold
+        // Expand the table when the load factor exceeds the threshold
         if (loadFactor() > loadThres) {
             extend();
         }
         // Find the bucket index for key
         int index = findBucket(key);
-        // If the key-value pair is found, overwrite val and return
+        // If the pair is found, overwrite val and return
         if (buckets[index] != null && buckets[index] != TOMBSTONE) {
             buckets[index].val = val;
             return;
         }
-        // If the key-value pair is absent, insert it
+        // If the pair is absent, insert it
         buckets[index] = new Pair(key, val);
         size++;
     }
 
-    /* Remove operation */
+    /* Remove a key-value pair */
     public void remove(int key) {
         // Find the bucket index for key
         int index = findBucket(key);
-        // If the key-value pair is found, replace it with a tombstone
+        // If the pair is found, replace it with a deletion marker
         if (buckets[index] != null && buckets[index] != TOMBSTONE) {
             buckets[index] = TOMBSTONE;
             size--;
         }
     }
 
-    /* Grow the hash table capacity */
+    /* Expand the hash table */
     private void extend() {
-        // Keep a reference to the original hash table
+        // Save the original hash table
         Pair[] bucketsTmp = buckets;
-        // Initialize a new hash table with the expanded capacity
+        // Initialize the larger hash table
         capacity *= extendRatio;
         buckets = new Pair[capacity];
         size = 0;
-        // Move the key-value pairs from the original hash table to the new one
+        // Move the key-value pairs from the old table into the new one
         for (Pair pair : bucketsTmp) {
             if (pair != null && pair != TOMBSTONE) {
                 put(pair.key, pair.val);
@@ -134,23 +133,23 @@ public class hash_map_open_addressing {
         // Initialize the hash table
         HashMapOpenAddressing hashmap = new HashMapOpenAddressing();
 
-        // Insert operation
-        // Insert the key-value pair (key, val) into the hash table
-        hashmap.put(12836, "小哈");
-        hashmap.put(15937, "小啰");
-        hashmap.put(16750, "小算");
-        hashmap.put(13276, "小法");
-        hashmap.put(10583, "小鸭");
+        // Insert a key-value pair
+        // Insert the pair (key, val) into the hash table
+        hashmap.put(12836, "Xiao Ha");
+        hashmap.put(15937, "Xiao Luo");
+        hashmap.put(16750, "Xiao Suan");
+        hashmap.put(13276, "Xiao Fa");
+        hashmap.put(10583, "Xiao Ya");
         System.out.println("\nHash table after insertion:\nKey -> Value");
         hashmap.print();
 
-        // Lookup operation
-        // Look up key in the hash table to obtain val
+        // Look up a value
+        // Look up key in the hash table to get val
         String name = hashmap.get(13276);
-        System.out.println("\nLook up student ID 13276 to obtain the name " + name);
+        System.out.println("\nName for student ID 13276: " + name);
 
-        // Remove operation
-        // Remove the key-value pair (key, val) from the hash table
+        // Remove a key-value pair
+        // Remove the pair (key, val) from the hash table
         hashmap.remove(16750);
         System.out.println("\nHash table after removing 16750:\nKey -> Value");
         hashmap.print();

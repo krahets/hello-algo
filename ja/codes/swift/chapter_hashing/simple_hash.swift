@@ -28,16 +28,14 @@ func mulHash(key: String) -> Int {
     return hash
 }
 
-/* 排他的論理和ハッシュ */
+/* XOR ハッシュ */
 func xorHash(key: String) -> Int {
     var hash = 0
     let MODULUS = 1_000_000_007
-    for c in key {
-        for scalar in c.unicodeScalars {
-            hash ^= Int(scalar.value)
-        }
+    for b in key.utf8 {
+        hash ^= Int(b)
     }
-    return hash & MODULUS
+    return hash % MODULUS
 }
 
 /* 回転ハッシュ */
@@ -54,7 +52,7 @@ func rotHash(key: String) -> Int {
 
 @main
 enum SimpleHash {
-    /* 実行用コード */
+    /* 実行例 */
     static func main() {
         let key = "Hello 算法"
 
@@ -65,7 +63,7 @@ enum SimpleHash {
         print("乗算ハッシュの値は \(hash)")
 
         hash = xorHash(key: key)
-        print("排他的論理和ハッシュの値は \(hash)")
+        print("XOR ハッシュの値は \(hash)")
 
         hash = rotHash(key: key)
         print("回転ハッシュの値は \(hash)")

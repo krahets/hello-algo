@@ -4,7 +4,7 @@
  * Author: yuan0221 (yl1452491917@gmail.com)
  */
 
-/* Additive hash */
+/* Additive hashing */
 function addHash(key) {
     let hash = 0;
     const MODULUS = 1000000007;
@@ -14,7 +14,7 @@ function addHash(key) {
     return hash;
 }
 
-/* Multiplicative hash */
+/* Multiplicative hashing */
 function mulHash(key) {
     let hash = 0;
     const MODULUS = 1000000007;
@@ -24,17 +24,17 @@ function mulHash(key) {
     return hash;
 }
 
-/* XOR hash */
+/* XOR hashing */
 function xorHash(key) {
     let hash = 0;
     const MODULUS = 1000000007;
-    for (const c of key) {
-        hash ^= c.charCodeAt(0);
+    for (const b of new TextEncoder().encode(key)) {
+        hash ^= b;
     }
     return hash % MODULUS;
 }
 
-/* Rotating hash */
+/* Rotation hashing */
 function rotHash(key) {
     let hash = 0;
     const MODULUS = 1000000007;
@@ -57,4 +57,4 @@ hash = xorHash(key);
 console.log('XOR hash value: ' + hash);
 
 hash = rotHash(key);
-console.log('Rotating hash value: ' + hash);
+console.log('Rotation hash value: ' + hash);

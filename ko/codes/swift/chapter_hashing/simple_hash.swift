@@ -32,12 +32,10 @@ func mulHash(key: String) -> Int {
 func xorHash(key: String) -> Int {
     var hash = 0
     let MODULUS = 1_000_000_007
-    for c in key {
-        for scalar in c.unicodeScalars {
-            hash ^= Int(scalar.value)
-        }
+    for b in key.utf8 {
+        hash ^= Int(b)
     }
-    return hash & MODULUS
+    return hash % MODULUS
 }
 
 /* 회전 해시 */
@@ -54,20 +52,20 @@ func rotHash(key: String) -> Int {
 
 @main
 enum SimpleHash {
-    /* 실행 코드 */
+    /* 실행 예제 */
     static func main() {
         let key = "Hello 算法"
 
         var hash = addHash(key: key)
-        print("덧셈 해시값 = \(hash)")
+        print("덧셈 해시값: \(hash)")
 
         hash = mulHash(key: key)
-        print("곱셈 해시값 = \(hash)")
+        print("곱셈 해시값: \(hash)")
 
         hash = xorHash(key: key)
-        print("XOR 해시값 = \(hash)")
+        print("XOR 해시값: \(hash)")
 
         hash = rotHash(key: key)
-        print("회전 해시값 = \(hash)")
+        print("회전 해시값: \(hash)")
     }
 }

@@ -1,10 +1,10 @@
 <p align="center">
   <a href="https://www.hello-algo.com/en/">
-    <img src="/en/docs/index.assets/hello_algo_header.png" width="450"></a>
+    <img src="/en/docs/index.assets/hello_algo_header.png" width="450" alt="Hello Algorithms"></a>
 </p>
 
 <p align="center">
-  <img style="height: 60px;" src="https://readme-typing-svg.demolab.com?font=Noto+Sans&weight=400&duration=3500&pause=2000&color=21C8B8&center=true&vCenter=true&random=false&width=200&lines=Hello%2C+Algo+!" alt="hello-algo-typing-svg" />
+  <img style="height: 60px;" src="https://readme-typing-svg.demolab.com?font=Noto+Sans&weight=400&duration=3500&pause=2000&color=21C8B8&center=true&vCenter=true&random=false&width=272&lines=Hello%2C+Algorithms!" alt="Hello, Algorithms!" />
   </br>
   A data structures and algorithms tutorial with animated illustrations and code you can run with one click
 </p>
@@ -23,7 +23,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-snow?logo=python&logoColor=3776AB" alt="Python" />
-  <img src="https://img.shields.io/badge/Java-snow?logo=coffeescript&logoColor=FC4C02" alt="Java" />
+  <img src="https://img.shields.io/badge/Java-snow?logo=openjdk&logoColor=ED8B00" alt="Java" />
   <img src="https://img.shields.io/badge/C%2B%2B-snow?logo=c%2B%2B&logoColor=00599C" alt="C++" />
   <img src="https://img.shields.io/badge/C-snow?logo=c&logoColor=A8B9CC" alt="C" />
   <img src="https://img.shields.io/badge/C%23-snow?logo=csharp&logoColor=512BD4" alt="C#" />
@@ -67,7 +67,7 @@ If you find this book helpful, please support it by clicking Star :star: at the 
 >
 > **— Junhui Deng, Professor, Department of Computer Science, Tsinghua University**
 
-> “If I had had *Hello Algo* when I was learning data structures and algorithms, it would have been ten times easier!”
+> “If I had had *Hello Algorithms* when I was learning data structures and algorithms, it would have been ten times easier!”
 >
 > **— Mu Li, Senior Principal Scientist, Amazon**
 
@@ -76,7 +76,7 @@ If you find this book helpful, please support it by clicking Star :star: at the 
 This open-source book is continually being updated. You are welcome to join the project and help improve the learning material for readers.
 
 - [Content corrections](https://www.hello-algo.com/en/chapter_appendix/contribution/): Help fix or report grammatical errors, missing content, ambiguous wording, broken links, and code bugs in the comments.
-- [Code ports](https://github.com/krahets/hello-algo/issues/15): Contributions in different programming languages are welcome. The book supports 12 languages, including Python, Java, C++, Go, and JavaScript.
+- [Code ports](https://github.com/krahets/hello-algo/issues/15): Contributions in different programming languages are welcome. The book supports 13 languages, including Python, Java, C++, Go, and JavaScript.
 - Translation and review: Help translate and proofread the book so more readers can learn data structures and algorithms in their own language.
 
 Feedback and suggestions are welcome. If you have questions, open an issue or contact `krahets-jyd` on WeChat.

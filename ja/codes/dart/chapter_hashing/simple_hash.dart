@@ -4,6 +4,8 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
+import 'dart:convert';
+
 /* 加算ハッシュ */
 int addHash(String key) {
   int hash = 0;
@@ -24,14 +26,14 @@ int mulHash(String key) {
   return hash;
 }
 
-/* 排他的論理和ハッシュ */
+/* XOR ハッシュ */
 int xorHash(String key) {
   int hash = 0;
   final int MODULUS = 1000000007;
-  for (int i = 0; i < key.length; i++) {
-    hash ^= key.codeUnitAt(i);
+  for (final b in utf8.encode(key)) {
+    hash ^= b;
   }
-  return hash & MODULUS;
+  return hash % MODULUS;
 }
 
 /* 回転ハッシュ */
@@ -44,7 +46,7 @@ int rotHash(String key) {
   return hash;
 }
 
-/* 実行用コード */
+/* 実行例 */
 void main() {
   String key = "Hello 算法";
 
@@ -55,7 +57,7 @@ void main() {
   print("乗算ハッシュの値は $hash");
 
   hash = xorHash(key);
-  print("排他的論理和ハッシュの値は $hash");
+  print("XOR ハッシュの値は $hash");
 
   hash = rotHash(key);
   print("回転ハッシュの値は $hash");

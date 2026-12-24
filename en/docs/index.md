@@ -1,5 +1,5 @@
-# Hello Algo
+# Hello Algorithms
 
-An introduction to data structures and algorithms, with animated illustrations and code you can run with one click.
+A tutorial on data structures and algorithms with animated diagrams and code you can run with one click.
 
 [Start reading](chapter_hello_algo/)

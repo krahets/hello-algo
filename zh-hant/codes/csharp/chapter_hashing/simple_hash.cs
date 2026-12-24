@@ -31,10 +31,10 @@ public class simple_hash {
     int XorHash(string key) {
         int hash = 0;
         const int MODULUS = 1000000007;
-        foreach (char c in key) {
-            hash ^= c;
+        foreach (byte b in System.Text.Encoding.UTF8.GetBytes(key)) {
+            hash ^= b;
         }
-        return hash & MODULUS;
+        return hash % MODULUS;
     }
 
     /* 旋轉雜湊 */
@@ -49,7 +49,7 @@ public class simple_hash {
 
     [Test]
     public void Test() {
-        string key = "Hello 演算法";
+        string key = "Hello 算法";
 
         int hash = AddHash(key);
         Console.WriteLine("加法雜湊值為 " + hash);

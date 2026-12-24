@@ -28,8 +28,8 @@ function mulHash(key) {
 function xorHash(key) {
     let hash = 0;
     const MODULUS = 1000000007;
-    for (const c of key) {
-        hash ^= c.charCodeAt(0);
+    for (const b of new TextEncoder().encode(key)) {
+        hash ^= b;
     }
     return hash % MODULUS;
 }
@@ -44,7 +44,7 @@ function rotHash(key) {
     return hash;
 }
 
-/* 실행 코드 */
+/* 실행 예제 */
 const key = 'Hello 算法';
 
 let hash = addHash(key);

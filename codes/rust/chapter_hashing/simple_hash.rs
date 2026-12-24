@@ -33,11 +33,11 @@ fn xor_hash(key: &str) -> i32 {
     let mut hash = 0_i64;
     const MODULUS: i64 = 1000000007;
 
-    for c in key.chars() {
-        hash ^= c as i64;
+    for b in key.bytes() {
+        hash ^= b as i64;
     }
 
-    (hash & MODULUS) as i32
+    (hash % MODULUS) as i32
 }
 
 /* 旋转哈希 */
