@@ -48,8 +48,6 @@ void backtrack(
 
 /* Solve the n-queens problem */
 List<List<List<String>>> nQueens(int n) {
-  // An empty board has one solution: place no queens
-  if (n == 0) return [[]];
   // Set up an n-by-n board with 'Q' for a queen and '#' for an empty square
   List<List<String>> state = List.generate(n, (index) => List.filled(n, "#"));
   List<bool> cols = List.filled(n, false); // Track occupied columns

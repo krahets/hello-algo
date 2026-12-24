@@ -36,10 +36,6 @@ func backtrack(row: Int, n: Int, state: inout [[String]], res: inout [[[String]]
 
 /* n-퀸 문제 풀기 */
 func nQueens(n: Int) -> [[[String]]] {
-    // 빈 체스판에는 퀸을 하나도 놓지 않는 한 가지 방법만 있다
-    if n == 0 {
-        return [[]]
-    }
     // n*n 크기의 체스판을 초기화한다. 'Q'는 퀸, '#'은 빈칸이다
     var state = Array(repeating: Array(repeating: "#", count: n), count: n)
     var cols = Array(repeating: false, count: n) // 각 열에 퀸이 있는지 기록한다

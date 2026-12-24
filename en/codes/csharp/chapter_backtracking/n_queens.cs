@@ -40,9 +40,6 @@ public class n_queens {
 
     /* Solve the n-queens problem */
     List<List<List<string>>> NQueens(int n) {
-        // An empty board has one solution: place no queens
-        if (n == 0)
-            return [[]];
         // Set up an n-by-n board with 'Q' for a queen and '#' for an empty square
         List<List<string>> state = [];
         for (int i = 0; i < n; i++) {

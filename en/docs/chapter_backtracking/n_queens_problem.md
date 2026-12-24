@@ -2,7 +2,7 @@
 
 !!! question
 
-    In chess, a queen can attack a piece in the same row, column, or diagonal. Given $n$ queens and an $n \times n$ board, find the arrangements in which no two queens attack each other. When $n = 0$, the empty board is the only solution, since no two queens can attack each other.
+    In chess, a queen can attack a piece in the same row, column, or diagonal. Given $n$ queens ($n \geq 1$) and an $n \times n$ board, find the arrangements in which no two queens attack each other.
 
 As the figure shows, there are two solutions when $n = 4$. In a backtracking search, the $n^2$ squares of the $n \times n$ board constitute the possible choices `choices`. As we place one queen after another, the board changes. Its arrangement at any point is the current state `state`.
 
@@ -42,7 +42,7 @@ Similarly, **the value of $row + col$ is constant along a secondary diagonal**. 
 
 ### Implementation
 
-In a square matrix with $n \ge 1$ rows, $row - col$ ranges over $[-n + 1, n - 1]$, and $row + col$ ranges over $[0, 2n - 2]$. There are $2n - 1$ diagonals in each direction, so `diags1` and `diags2` each need $2n - 1$ flags.
+In a square matrix with $n$ rows, $row - col$ ranges over $[-n + 1, n - 1]$, and $row + col$ ranges over $[0, 2n - 2]$. There are therefore $2n - 1$ diagonals in each direction, so `diags1` and `diags2` each have length $2n - 1$.
 
 ```src
 [file]{n_queens}-[class]{}-[func]{n_queens}

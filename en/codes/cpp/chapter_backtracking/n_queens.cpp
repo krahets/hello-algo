@@ -35,9 +35,6 @@ void backtrack(int row, int n, vector<vector<string>> &state, vector<vector<vect
 
 /* Solve the n-queens problem */
 vector<vector<vector<string>>> nQueens(int n) {
-    // An empty board has one solution: place no queens
-    if (n == 0)
-        return {{}};
     // Set up an n-by-n board with 'Q' for a queen and '#' for an empty square
     vector<vector<string>> state(n, vector<string>(n, "#"));
     vector<bool> cols(n, false);           // Track occupied columns

@@ -38,10 +38,6 @@ func backtrack(row, n int, state *[][]string, res *[][][]string, cols, diags1, d
 
 /* Решение задачи о n ферзях */
 func nQueens(n int) [][][]string {
-	// У пустой доски одно решение — не ставить ни одного ферзя
-	if n == 0 {
-		return [][][]string{{}}
-	}
 	// Создаём доску n*n, где 'Q' обозначает ферзя, а '#' — пустую клетку
 	state := make([][]string, n)
 	for i := 0; i < n; i++ {

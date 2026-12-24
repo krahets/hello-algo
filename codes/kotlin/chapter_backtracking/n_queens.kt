@@ -50,8 +50,6 @@ fun backtrack(
 
 /* 求解 n 皇后 */
 fun nQueens(n: Int): MutableList<MutableList<MutableList<String>>?> {
-    // 空棋盘只有一种摆法，即不放置任何皇后
-    if (n == 0) return mutableListOf(mutableListOf())
     // 初始化 n*n 大小的棋盘，其中 'Q' 代表皇后，'#' 代表空位
     val state = mutableListOf<MutableList<String>>()
     for (i in 0..<n) {

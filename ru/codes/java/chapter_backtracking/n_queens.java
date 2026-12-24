@@ -42,9 +42,6 @@ public class n_queens {
 
     /* Решение задачи о n ферзях */
     public static List<List<List<String>>> nQueens(int n) {
-        // У пустой доски одно решение — не ставить ни одного ферзя
-        if (n == 0)
-            return List.of(List.of());
         // Создаём доску n*n, где 'Q' обозначает ферзя, а '#' — пустую клетку
         List<List<String>> state = new ArrayList<>();
         for (int i = 0; i < n; i++) {

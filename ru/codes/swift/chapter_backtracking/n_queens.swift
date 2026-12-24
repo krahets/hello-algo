@@ -36,10 +36,6 @@ func backtrack(row: Int, n: Int, state: inout [[String]], res: inout [[[String]]
 
 /* Решение задачи о n ферзях */
 func nQueens(n: Int) -> [[[String]]] {
-    // У пустой доски одно решение — не ставить ни одного ферзя
-    if n == 0 {
-        return [[]]
-    }
     // Создаём доску n*n, где 'Q' обозначает ферзя, а '#' — пустую клетку
     var state = Array(repeating: Array(repeating: "#", count: n), count: n)
     var cols = Array(repeating: false, count: n) // Отмечаем столбцы, занятые ферзями

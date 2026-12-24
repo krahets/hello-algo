@@ -42,9 +42,6 @@ public class n_queens {
 
     /* Solve the n-queens problem */
     public static List<List<List<String>>> nQueens(int n) {
-        // An empty board has one solution: place no queens
-        if (n == 0)
-            return List.of(List.of());
         // Set up an n-by-n board with 'Q' for a queen and '#' for an empty square
         List<List<String>> state = new ArrayList<>();
         for (int i = 0; i < n; i++) {

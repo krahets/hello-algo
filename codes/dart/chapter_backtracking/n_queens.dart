@@ -48,8 +48,6 @@ void backtrack(
 
 /* 求解 n 皇后 */
 List<List<List<String>>> nQueens(int n) {
-  // 空棋盘只有一种摆法，即不放置任何皇后
-  if (n == 0) return [[]];
   // 初始化 n*n 大小的棋盘，其中 'Q' 代表皇后，'#' 代表空位
   List<List<String>> state = List.generate(n, (index) => List.filled(n, "#"));
   List<bool> cols = List.filled(n, false); // 记录列是否有皇后

@@ -33,8 +33,6 @@ end
 
 ### Solve the n-queens problem ###
 def n_queens(n)
-  # An empty board has one solution: place no queens
-  return [[]] if n == 0
   # Set up an n-by-n board with 'Q' for a queen and '#' for an empty square
   state = Array.new(n) { Array.new(n, "#") }
   cols = Array.new(n, false) # Track occupied columns
