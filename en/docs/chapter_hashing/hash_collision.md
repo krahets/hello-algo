@@ -68,6 +68,8 @@ To address this, record the index of the first `TOMBSTONE` encountered while pro
 
 The following code implements an open-addressed hash table with linear probing and lazy deletion. To make fuller use of the available space, we treat the table as a circular array: when probing passes the last slot, it continues at the first.
 
+A lookup makes at most one pass around the table, even if every slot holds a deletion marker. If the key is absent and the search encountered any deleted slots, insertion reuses the first one.
+
 ```src
 [file]{hash_map_open_addressing}-[class]{hash_map_open_addressing}-[func]{}
 ```
