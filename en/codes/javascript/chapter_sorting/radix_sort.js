@@ -4,35 +4,35 @@
  * Author: Justin (xiefahit@gmail.com)
  */
 
-/* Get the k-th digit of element num, where exp = 10^(k-1) */
+/* Get digit k of num, where exp = 10^(k-1) */
 function digit(num, exp) {
-    // Passing exp instead of k can avoid repeated expensive exponentiation here
+    // Passing exp instead of k avoids repeating the costly exponentiation here
     return Math.floor(num / exp) % 10;
 }
 
-/* Counting sort (based on nums k-th digit) */
+/* Counting sort by digit k of each element in nums */
 function countingSortDigit(nums, exp) {
-    // Decimal digit range is 0~9, therefore need a bucket array of length 10
+    // Decimal digits range from 0 to 9, so the bucket array needs 10 entries
     const counter = new Array(10).fill(0);
     const n = nums.length;
-    // Count the occurrence of digits 0~9
+    // Count the occurrences of digits 0 through 9
     for (let i = 0; i < n; i++) {
-        const d = digit(nums[i], exp); // Get the k-th digit of nums[i], noted as d
-        counter[d]++; // Count the occurrence of digit d
+        const d = digit(nums[i], exp); // Let d be digit k of nums[i]
+        counter[d]++; // Count this occurrence of digit d
     }
-    // Calculate prefix sum, converting "occurrence count" into "array index"
+    // Compute prefix sums to convert counts into array positions
     for (let i = 1; i < 10; i++) {
         counter[i] += counter[i - 1];
     }
-    // Traverse in reverse, based on bucket statistics, place each element into res
+    // Traverse backward and use the bucket counts to place each element in res
     const res = new Array(n).fill(0);
     for (let i = n - 1; i >= 0; i--) {
         const d = digit(nums[i], exp);
-        const j = counter[d] - 1; // Get the index j for d in the array
+        const j = counter[d] - 1; // Get the array index j for d
         res[j] = nums[i]; // Place the current element at index j
-        counter[d]--; // Decrease the count of d by 1
+        counter[d]--; // Decrement the count for d by 1
     }
-    // Use result to overwrite the original array nums
+    // Copy the result back into nums
     for (let i = 0; i < n; i++) {
         nums[i] = res[i];
     }
@@ -40,14 +40,14 @@ function countingSortDigit(nums, exp) {
 
 /* Radix sort */
 function radixSort(nums) {
-    // Get the maximum element of the array, used to determine the maximum number of digits
+    // Find the largest element to determine the maximum number of digits
     let m = Math.max(... nums);
-    // Traverse from the lowest to the highest digit
+    // Work from the least significant digit to the most significant
     for (let exp = 1; exp <= m; exp *= 10) {
-        // Perform counting sort on the k-th digit of array elements
+        // Apply counting sort to the array elements by digit k
         // k = 1 -> exp = 1
         // k = 2 -> exp = 10
-        // i.e., exp = 10^(k-1)
+        // Here exp = 10^(k-1)
         countingSortDigit(nums, exp);
     }
 }

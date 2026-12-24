@@ -32,12 +32,10 @@ func mulHash(key: String) -> Int {
 func xorHash(key: String) -> Int {
     var hash = 0
     let MODULUS = 1_000_000_007
-    for c in key {
-        for scalar in c.unicodeScalars {
-            hash ^= Int(scalar.value)
-        }
+    for b in key.utf8 {
+        hash ^= Int(b)
     }
-    return hash & MODULUS
+    return hash % MODULUS
 }
 
 /* 旋转哈希 */

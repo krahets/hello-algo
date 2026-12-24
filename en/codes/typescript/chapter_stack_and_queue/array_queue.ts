@@ -4,64 +4,64 @@
  * Author: S-N-O-R-L-A-X (snorlax.xu@outlook.com)
  */
 
-/* Queue based on circular array implementation */
+/* Queue backed by a circular array */
 class ArrayQueue {
-    private nums: number[]; // Array for storing queue elements
-    private front: number; // Front pointer, points to the front of the queue element
-    private queSize: number; // Queue length
+    private nums: number[]; // Array that stores the queue elements
+    private front: number; // Index of the front element
+    private queSize: number; // Queue size
 
     constructor(capacity: number) {
         this.nums = new Array(capacity);
         this.front = this.queSize = 0;
     }
 
-    /* Get the capacity of the queue */
+    /* Get the queue capacity */
     get capacity(): number {
         return this.nums.length;
     }
 
-    /* Get the length of the queue */
+    /* Get the queue size */
     get size(): number {
         return this.queSize;
     }
 
-    /* Check if the queue is empty */
+    /* Check whether the queue is empty */
     isEmpty(): boolean {
         return this.queSize === 0;
     }
 
-    /* Enqueue */
+    /* Enqueue an element */
     push(num: number): void {
         if (this.size === this.capacity) {
             console.log('Queue is full');
             return;
         }
-        // Use modulo operation to wrap rear around to the head after passing the tail of the array
-        // Add num to the rear of the queue
+        // Compute the index one slot past the rear element
+        // Use the remainder to wrap rear back to the start of the array
         const rear = (this.front + this.queSize) % this.capacity;
-        // Front pointer moves one position backward
+        // Add num at the rear
         this.nums[rear] = num;
         this.queSize++;
     }
 
-    /* Dequeue */
+    /* Remove and return the front element */
     pop(): number {
         const num = this.peek();
-        // Move front pointer backward by one position, if it passes the tail, return to array head
+        // Advance the front index by one, wrapping to the start if it passes the end
         this.front = (this.front + 1) % this.capacity;
         this.queSize--;
         return num;
     }
 
-    /* Return list for printing */
+    /* Peek at the front element */
     peek(): number {
         if (this.isEmpty()) throw new Error('Queue is empty');
         return this.nums[this.front];
     }
 
-    /* Return Array */
+    /* Return the elements as an array */
     toArray(): number[] {
-        // Elements enqueue
+        // Copy only the elements currently in the queue
         const arr = new Array(this.size);
         for (let i = 0, j = this.front; i < this.size; i++, j++) {
             arr[i] = this.nums[j % this.capacity];
@@ -70,40 +70,40 @@ class ArrayQueue {
     }
 }
 
-/* Driver Code */
-/* Access front of the queue element */
+/* Driver code */
+/* Initialize the queue */
 const capacity = 10;
 const queue = new ArrayQueue(capacity);
 
-/* Elements enqueue */
+/* Enqueue elements */
 queue.push(1);
 queue.push(3);
 queue.push(2);
 queue.push(5);
 queue.push(4);
-console.log('Queue queue =', queue.toArray());
+console.log('queue =', queue.toArray());
 
-/* Return list for printing */
+/* Peek at the front element */
 const peek = queue.peek();
-console.log('Front element peek = ' + peek);
+console.log('Front element (peek) = ' + peek);
 
-/* Element dequeue */
+/* Dequeue an element */
 const pop = queue.pop();
-console.log('Dequeue element pop = ' + pop + ', after dequeue queue =', queue.toArray());
+console.log('Dequeued element (pop) = ' + pop + ', queue after removal =', queue.toArray());
 
-/* Get the length of the queue */
+/* Get the queue size */
 const size = queue.size;
-console.log('Queue length size = ' + size);
+console.log('Queue size = ' + size);
 
-/* Check if the queue is empty */
+/* Check whether the queue is empty */
 const isEmpty = queue.isEmpty();
 console.log('Queue is empty = ' + isEmpty);
 
-/* Test circular array */
+/* Test the circular array */
 for (let i = 0; i < 10; i++) {
     queue.push(i);
     queue.pop();
-    console.log('Round ' + i + ' rounds of enqueue + dequeue, queue =', queue.toArray());
+    console.log('After round ' + i + ' of enqueueing and dequeueing, queue =', queue.toArray());
 }
 
 export {};

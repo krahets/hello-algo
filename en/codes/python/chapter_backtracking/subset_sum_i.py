@@ -8,32 +8,32 @@ Author: krahets (krahets@163.com)
 def backtrack(
     state: list[int], target: int, choices: list[int], start: int, res: list[list[int]]
 ):
-    """Backtracking algorithm: Subset sum I"""
-    # When the subset sum equals target, record the solution
+    """Backtracking: subset sum I"""
+    # Record a solution when the subset sums to target
     if target == 0:
         res.append(list(state))
         return
-    # Traverse all choices
-    # Pruning 2: start traversing from start to avoid generating duplicate subsets
+    # Try each choice
+    # Pruning rule 2: start at start to avoid duplicate subsets
     for i in range(start, len(choices)):
-        # Pruning 1: if the subset sum exceeds target, end the loop directly
-        # This is because the array is sorted, and later elements are larger, so the subset sum will definitely exceed target
+        # Pruning rule 1: break if the subset sum would exceed target
+        # The array is sorted, so later elements are at least as large and would also take the sum over target
         if target - choices[i] < 0:
             break
-        # Attempt: make choice, update target, start
+        # Make a choice and update target and start
         state.append(choices[i])
-        # Proceed to the next round of selection
+        # Make the next choice
         backtrack(state, target - choices[i], choices, i, res)
-        # Backtrack: undo choice, restore to previous state
+        # Backtrack: undo the choice to restore the previous state
         state.pop()
 
 
 def subset_sum_i(nums: list[int], target: int) -> list[list[int]]:
     """Solve subset sum I"""
-    state = []  # State (subset)
+    state = []  # State (current subset)
     nums.sort()  # Sort nums
-    start = 0  # Start point for traversal
-    res = []  # Result list (subset list)
+    start = 0  # Starting index
+    res = []  # Results (list of subsets)
     backtrack(state, target, nums, start, res)
     return res
 
@@ -45,4 +45,4 @@ if __name__ == "__main__":
     res = subset_sum_i(nums, target)
 
     print(f"Input array nums = {nums}, target = {target}")
-    print(f"All subsets with sum equal to {target} res = {res}")
+    print(f"Subsets that sum to {target}: res = {res}")

@@ -6,7 +6,7 @@
 
 #include "../utils/common.h"
 
-/* Method 1: Brute force enumeration */
+/* Method 1: Brute-force enumeration */
 int *twoSumBruteForce(int *nums, int numsSize, int target, int *returnSize) {
     for (int i = 0; i < numsSize; ++i) {
         for (int j = i + 1; j < numsSize; ++j) {
@@ -29,14 +29,14 @@ typedef struct {
     UT_hash_handle hh; // Implemented using uthash.h
 } HashTable;
 
-/* Hash table lookup */
+/* Look up a hash table entry */
 HashTable *find(HashTable *h, int key) {
     HashTable *tmp;
     HASH_FIND_INT(h, &key, tmp);
     return tmp;
 }
 
-/* Hash table element insertion */
+/* Insert a hash table entry */
 void insert(HashTable **h, int key, int val) {
     HashTable *t = find(*h, key);
     if (t == NULL) {
@@ -65,7 +65,7 @@ int *twoSumHashTable(int *nums, int numsSize, int target, int *returnSize) {
     return NULL;
 }
 
-/* Driver Code */
+/* Driver code */
 int main() {
     // ======= Test Case =======
     int nums[] = {2, 7, 11, 15};
@@ -74,12 +74,12 @@ int main() {
     int returnSize;
     int *res = twoSumBruteForce(nums, sizeof(nums) / sizeof(int), target, &returnSize);
     // Method 1
-    printf("Method 1 res = ");
+    printf("Method 1: res = ");
     printArray(res, returnSize);
 
     // Method 2
     res = twoSumHashTable(nums, sizeof(nums) / sizeof(int), target, &returnSize);
-    printf("Method 2 res = ");
+    printf("Method 2: res = ");
     printArray(res, returnSize);
 
     return 0;

@@ -13,33 +13,33 @@ fun backtrack(
     n: Int,
     res: MutableList<Int>
 ) {
-    // When climbing to the n-th stair, add 1 to the solution count
+    // Count one more way when we reach stair n
     if (state == n)
         res[0] = res[0] + 1
-    // Traverse all choices
+    // Iterate over all choices
     for (choice in choices) {
-        // Pruning: not allowed to go beyond the n-th stair
+        // Prune moves that would overshoot stair n
         if (state + choice > n) continue
-        // Attempt: make choice, update state
+        // Try a choice and update the state
         backtrack(choices, state + choice, n, res)
-        // Backtrack
+        // Undo the choice
     }
 }
 
-/* Climbing stairs: Backtracking */
+/* Climbing stairs with backtracking */
 fun climbingStairsBacktrack(n: Int): Int {
-    val choices = mutableListOf(1, 2) // Can choose to climb up 1 or 2 stairs
-    val state = 0 // Start climbing from the 0-th stair
+    val choices = mutableListOf(1, 2) // Each move can climb 1 or 2 stairs
+    val state = 0 // Start at stair 0
     val res = mutableListOf<Int>()
-    res.add(0) // Use res[0] to record the solution count
+    res.add(0) // Store the number of ways in res[0]
     backtrack(choices, state, n, res)
     return res[0]
 }
 
-/* Driver Code */
+/* Driver code */
 fun main() {
     val n = 9
 
     val res = climbingStairsBacktrack(n)
-    println("Climbing $n stairs has $res solutions")
+    println("Climbing $n stairs: $res ways")
 }

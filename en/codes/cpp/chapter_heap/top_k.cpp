@@ -6,17 +6,19 @@
 
 #include "../utils/common.hpp"
 
-/* Find the largest k elements in array based on heap */
+/* Find the k largest elements in the array using a heap */
 priority_queue<int, vector<int>, greater<int>> topKHeap(vector<int> &nums, int k) {
-    // Python's heapq module implements min heap by default
+    // Initialize a min-heap
     priority_queue<int, vector<int>, greater<int>> heap;
-    // Enter the first k elements of array into heap
+    if (k == 0)
+        return heap;
+    // Push the first k array elements onto the heap
     for (int i = 0; i < k; i++) {
         heap.push(nums[i]);
     }
-    // Starting from the (k+1)th element, maintain heap length as k
+    // Starting with element k+1, keep the heap size at k
     for (int i = k; i < nums.size(); i++) {
-        // If current element is greater than top element, top element exits heap, current element enters heap
+        // If the current element exceeds the root, pop the root and push the current element
         if (nums[i] > heap.top()) {
             heap.pop();
             heap.push(nums[i]);
@@ -25,13 +27,13 @@ priority_queue<int, vector<int>, greater<int>> topKHeap(vector<int> &nums, int k
     return heap;
 }
 
-// Driver Code
+// Driver code
 int main() {
     vector<int> nums = {1, 7, 6, 3, 2};
     int k = 3;
 
     priority_queue<int, vector<int>, greater<int>> res = topKHeap(nums, k);
-    cout << "The largest " << k << " elements are: ";
+    cout << "The top " << k << " elements are: ";
     printHeap(res);
 
     return 0;

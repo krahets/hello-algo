@@ -11,6 +11,7 @@ public class top_k {
     PriorityQueue<int, int> TopKHeap(int[] nums, int k) {
         // 初始化小顶堆
         PriorityQueue<int, int> heap = new();
+        if (k == 0) return heap;
         // 将数组的前 k 个元素入堆
         for (int i = 0; i < k; i++) {
             heap.Enqueue(nums[i], nums[i]);

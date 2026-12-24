@@ -4,10 +4,10 @@
  * Author: Justin (xiefahit@gmail.com)
  */
 
-/* Heap length is n, start heapifying node i, from top to bottom */
+/* Sift down from node i in a heap of size n */
 function siftDown(nums, n, i) {
     while (true) {
-        // If node i is largest or indices l, r are out of bounds, no need to continue heapify, break
+        // Let ma be the index of the largest of nodes i, l, and r
         let l = 2 * i + 1;
         let r = 2 * i + 2;
         let ma = i;
@@ -17,28 +17,28 @@ function siftDown(nums, n, i) {
         if (r < n && nums[r] > nums[ma]) {
             ma = r;
         }
-        // Swap two nodes
+        // Stop if i is the largest or both child indices l and r are out of bounds
         if (ma === i) {
             break;
         }
-        // Swap two nodes
+        // Swap the two nodes
         [nums[i], nums[ma]] = [nums[ma], nums[i]];
-        // Loop downwards heapification
+        // Continue sifting down
         i = ma;
     }
 }
 
 /* Heap sort */
 function heapSort(nums) {
-    // Build heap operation: heapify all nodes except leaves
+    // Build the heap by sifting down from each non-leaf node
     for (let i = Math.floor(nums.length / 2) - 1; i >= 0; i--) {
         siftDown(nums, nums.length, i);
     }
-    // Extract the largest element from the heap and repeat for n-1 rounds
+    // Extract the maximum from the heap in each of n-1 rounds
     for (let i = nums.length - 1; i > 0; i--) {
-        // Delete node
+        // Swap the root and rightmost leaf (the first and last elements)
         [nums[0], nums[i]] = [nums[i], nums[0]];
-        // Start heapifying the root node, from top to bottom
+        // Sift down from the root
         siftDown(nums, i, 0);
     }
 }

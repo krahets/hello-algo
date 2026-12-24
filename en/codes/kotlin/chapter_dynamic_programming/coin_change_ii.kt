@@ -6,12 +6,12 @@
 
 package chapter_dynamic_programming
 
-/* Coin change II: Dynamic programming */
+/* Coin change II with dynamic programming */
 fun coinChangeIIDP(coins: IntArray, amt: Int): Int {
     val n = coins.size
-    // Initialize dp table
+    // Initialize the dp table
     val dp = Array(n + 1) { IntArray(amt + 1) }
-    // Initialize first column
+    // Initialize the first column
     for (i in 0..n) {
         dp[i][0] = 1
     }
@@ -19,10 +19,10 @@ fun coinChangeIIDP(coins: IntArray, amt: Int): Int {
     for (i in 1..n) {
         for (a in 1..amt) {
             if (coins[i - 1] > a) {
-                // If exceeds target amount, don't select coin i
+                // Skip coin i if its value exceeds the target amount
                 dp[i][a] = dp[i - 1][a]
             } else {
-                // Sum of the two options: not selecting and selecting coin i
+                // Add the counts for skipping and taking coin i
                 dp[i][a] = dp[i - 1][a] + dp[i][a - coins[i - 1]]
             }
         }
@@ -30,20 +30,20 @@ fun coinChangeIIDP(coins: IntArray, amt: Int): Int {
     return dp[n][amt]
 }
 
-/* Coin change II: Space-optimized dynamic programming */
+/* Coin change II with space-optimized dynamic programming */
 fun coinChangeIIDPComp(coins: IntArray, amt: Int): Int {
     val n = coins.size
-    // Initialize dp table
+    // Initialize the dp table
     val dp = IntArray(amt + 1)
     dp[0] = 1
     // State transition
     for (i in 1..n) {
         for (a in 1..amt) {
             if (coins[i - 1] > a) {
-                // If exceeds target amount, don't select coin i
+                // Skip coin i if its value exceeds the target amount
                 dp[a] = dp[a]
             } else {
-                // Sum of the two options: not selecting and selecting coin i
+                // Add the counts for skipping and taking coin i
                 dp[a] = dp[a] + dp[a - coins[i - 1]]
             }
         }
@@ -51,16 +51,16 @@ fun coinChangeIIDPComp(coins: IntArray, amt: Int): Int {
     return dp[amt]
 }
 
-/* Driver Code */
+/* Driver code */
 fun main() {
     val coins = intArrayOf(1, 2, 5)
     val amt = 5
 
     // Dynamic programming
     var res = coinChangeIIDP(coins, amt)
-    println("Number of coin combinations to make target amount is $res")
+    println("Number of coin combinations that make the target amount: $res")
 
     // Space-optimized dynamic programming
     res = coinChangeIIDPComp(coins, amt)
-    println("Number of coin combinations to make target amount is $res")
+    println("Number of coin combinations that make the target amount: $res")
 }

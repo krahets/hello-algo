@@ -1,206 +1,206 @@
-# Unbounded Knapsack Problem
+# The unbounded knapsack problem
 
-In this section, we first solve another common knapsack problem: the unbounded knapsack, and then explore a special case of it: the coin change problem.
+In this section, we'll solve another common knapsack problem, unbounded knapsack, and explore a special case: coin change.
 
-## Unbounded Knapsack Problem
+## The unbounded knapsack problem
 
 !!! question
 
-    Given $n$ items, where the weight of the $i$-th item is $wgt[i-1]$ and its value is $val[i-1]$, and a knapsack with capacity $cap$. **Each item can be selected multiple times**. What is the maximum value that can be placed in the knapsack within the capacity limit? An example is shown in the figure below.
+    Given $n$ item types, where type $i$ has weight $wgt[i-1]$ and value $val[i-1]$, and a knapsack of capacity $cap$, **you can take multiple copies of each type**. Find the maximum total value you can pack within the capacity limit. The figure below shows an example.
 
-![Example data for unbounded knapsack problem](unbounded_knapsack_problem.assets/unbounded_knapsack_example.png)
+![Example input for unbounded knapsack](unbounded_knapsack_problem.assets/unbounded_knapsack_example.svg)
 
-### Dynamic Programming Approach
+### A dynamic programming approach
 
-The unbounded knapsack problem is very similar to the 0-1 knapsack problem, **differing only in that there is no limit on the number of times an item can be selected**.
+Unbounded knapsack closely resembles 0-1 knapsack. **The only difference is that a type can be taken any number of times**.
 
-- In the 0-1 knapsack problem, there is only one of each type of item, so after placing item $i$ in the knapsack, we can only choose from the first $i-1$ items.
-- In the unbounded knapsack problem, the quantity of each type of item is unlimited, so after placing item $i$ in the knapsack, **we can still choose from the first $i$ items**.
+- In 0-1 knapsack, each item is available once. After packing item $i$, we can choose only from the first $i-1$ items.
+- In unbounded knapsack, each type has an unlimited supply. After packing item $i$, **we can still choose from the first $i$ types**.
 
-Under the rules of the unbounded knapsack problem, the changes in state $[i, c]$ are divided into two cases.
+Under these rules, state $[i, c]$ has two possible transitions.
 
-- **Not putting item $i$**: Same as the 0-1 knapsack problem, transfer to $[i-1, c]$.
-- **Putting item $i$**: Different from the 0-1 knapsack problem, transfer to $[i, c-wgt[i-1]]$.
+- **Skip item $i$**. As in 0-1 knapsack, the remaining state is $[i-1, c]$.
+- **Take item $i$**. Unlike 0-1 knapsack, the remaining state is $[i, c-wgt[i-1]]$.
 
-Thus, the state transition equation becomes:
+The recurrence therefore becomes:
 
 $$
 dp[i, c] = \max(dp[i-1, c], dp[i, c - wgt[i-1]] + val[i-1])
 $$
 
-### Code Implementation
+### Implementation
 
-Comparing the code for the two problems, there is one change in state transition from $i-1$ to $i$, with everything else identical:
+Comparing the code for the two problems, just one index in the transition changes from $i-1$ to $i$. The rest is identical:
 
 ```src
 [file]{unbounded_knapsack}-[class]{}-[func]{unbounded_knapsack_dp}
 ```
 
-### Space Optimization
+### Space optimization
 
-Since the current state is transferred from states on the left and above, **after space optimization, each row in the $dp$ table should be traversed in forward order**.
+Each state depends on the cells to its left and above it. **After reducing space, traverse each row of the $dp$ table in forward order**.
 
-This traversal order is exactly opposite to the 0-1 knapsack. Please refer to the figure below to understand the difference between the two.
+This is the opposite of the order for 0-1 knapsack. The figure below illustrates the difference.
 
 === "<1>"
-    ![Space-optimized dynamic programming process for unbounded knapsack problem](unbounded_knapsack_problem.assets/unbounded_knapsack_dp_comp_step1.png)
+    ![Solving unbounded knapsack with a space-optimized dp table](unbounded_knapsack_problem.assets/unbounded_knapsack_dp_comp_step1.svg)
 
 === "<2>"
-    ![unbounded_knapsack_dp_comp_step2](unbounded_knapsack_problem.assets/unbounded_knapsack_dp_comp_step2.png)
+    ![unbounded_knapsack_dp_comp_step2](unbounded_knapsack_problem.assets/unbounded_knapsack_dp_comp_step2.svg)
 
 === "<3>"
-    ![unbounded_knapsack_dp_comp_step3](unbounded_knapsack_problem.assets/unbounded_knapsack_dp_comp_step3.png)
+    ![unbounded_knapsack_dp_comp_step3](unbounded_knapsack_problem.assets/unbounded_knapsack_dp_comp_step3.svg)
 
 === "<4>"
-    ![unbounded_knapsack_dp_comp_step4](unbounded_knapsack_problem.assets/unbounded_knapsack_dp_comp_step4.png)
+    ![unbounded_knapsack_dp_comp_step4](unbounded_knapsack_problem.assets/unbounded_knapsack_dp_comp_step4.svg)
 
 === "<5>"
-    ![unbounded_knapsack_dp_comp_step5](unbounded_knapsack_problem.assets/unbounded_knapsack_dp_comp_step5.png)
+    ![unbounded_knapsack_dp_comp_step5](unbounded_knapsack_problem.assets/unbounded_knapsack_dp_comp_step5.svg)
 
 === "<6>"
-    ![unbounded_knapsack_dp_comp_step6](unbounded_knapsack_problem.assets/unbounded_knapsack_dp_comp_step6.png)
+    ![unbounded_knapsack_dp_comp_step6](unbounded_knapsack_problem.assets/unbounded_knapsack_dp_comp_step6.svg)
 
-The code implementation is relatively simple, just delete the first dimension of the array `dp`:
+To implement this, simply remove the first dimension of the array `dp`:
 
 ```src
 [file]{unbounded_knapsack}-[class]{}-[func]{unbounded_knapsack_dp_comp}
 ```
 
-## Coin Change Problem
+## The coin change problem
 
-The knapsack problem represents a large class of dynamic programming problems and has many variants, such as the coin change problem.
+Knapsack represents a large family of dynamic programming problems with many variants, including coin change.
 
 !!! question
 
-    Given $n$ types of coins, where the denomination of the $i$-th type of coin is $coins[i - 1]$, and the target amount is $amt$. **Each type of coin can be selected multiple times**. What is the minimum number of coins needed to make up the target amount? If it is impossible to make up the target amount, return $-1$. An example is shown in the figure below.
+    Given $n$ coin types, where type $i$ has denomination $coins[i - 1]$, and a target amount $amt$, **each denomination can be used repeatedly**. Find the fewest coins that make the target amount. Return $-1$ if the amount cannot be made. The figure below shows an example.
 
-![Example data for coin change problem](unbounded_knapsack_problem.assets/coin_change_example.png)
+![Example input for coin change](unbounded_knapsack_problem.assets/coin_change_example.svg)
 
-### Dynamic Programming Approach
+### A dynamic programming approach
 
-**The coin change problem can be viewed as a special case of the unbounded knapsack problem**, with the following connections and differences.
+**Coin change can be viewed as a special case of unbounded knapsack**. The two problems correspond in the following ways and differ in their goals.
 
-- The two problems can be converted to each other: "item" corresponds to "coin", "item weight" corresponds to "coin denomination", and "knapsack capacity" corresponds to "target amount".
-- The optimization goals are opposite: the unbounded knapsack problem aims to maximize item value, while the coin change problem aims to minimize the number of coins.
-- The unbounded knapsack problem seeks solutions "not exceeding" the knapsack capacity, while the coin change problem seeks solutions that "exactly" make up the target amount.
+- We can map one problem to the other: items correspond to coins, item weights to denominations, and knapsack capacity to the target amount.
+- Their objectives point in opposite directions. Unbounded knapsack maximizes item value, while coin change minimizes coin count.
+- Unbounded knapsack asks for a solution within the capacity limit. Coin change requires the target amount exactly.
 
-**Step 1: Think about the decisions in each round, define the state, and thus obtain the $dp$ table**
+**Step 1: Identify the decision at each step and define the state and $dp$ table**
 
-State $[i, a]$ corresponds to the subproblem: **the minimum number of coins among the first $i$ types of coins that can make up amount $a$**, denoted as $dp[i, a]$.
+The subproblem for state $[i, a]$ is **the fewest coins from the first $i$ types that can make amount $a$**. Write its solution as $dp[i, a]$.
 
-The two-dimensional $dp$ table has size $(n+1) \times (amt+1)$.
+The two-dimensional $dp$ table has dimensions $(n+1) \times (amt+1)$.
 
-**Step 2: Identify the optimal substructure, and then derive the state transition equation**
+**Step 2: Identify optimal substructure and derive the recurrence**
 
-This problem differs from the unbounded knapsack problem in the following two aspects regarding the state transition equation.
+The recurrence differs from unbounded knapsack in two ways.
 
-- This problem seeks the minimum value, so the operator $\max()$ needs to be changed to $\min()$.
-- The optimization target is the number of coins rather than item value, so when a coin is selected, simply execute $+1$.
+- We want a minimum, so replace the operator $\max()$ with $\min()$.
+- We optimize the number of coins rather than item value, so taking a coin contributes $+1$.
 
 $$
 dp[i, a] = \min(dp[i-1, a], dp[i, a - coins[i-1]] + 1)
 $$
 
-**Step 3: Determine boundary conditions and state transition order**
+**Step 3: Determine the boundary conditions and the order of computation**
 
-When the target amount is $0$, the minimum number of coins needed to make it up is $0$, so all $dp[i, 0]$ in the first column equal $0$.
+For target amount $0$, the minimum number of coins is $0$. Thus all entries $dp[i, 0]$ in the first column equal $0$.
 
-When there are no coins, **it is impossible to make up any amount $> 0$**, which is an invalid solution. To enable the $\min()$ function in the state transition equation to identify and filter out invalid solutions, we consider using $+ \infty$ to represent them, i.e., set all $dp[0, a]$ in the first row to $+ \infty$.
+With no coins, **no target amount $> 0$ can be made**. Such a state has no valid solution. To let $\min()$ ignore invalid candidates, we could represent them by $+ \infty$, setting the first-row entries $dp[0, a]$ for positive amounts to $+ \infty$.
 
-### Code Implementation
+### Implementation
 
-Most programming languages do not provide a $+ \infty$ variable, and can only use the maximum value of integer type `int` as a substitute. However, this can lead to large number overflow: the $+ 1$ operation in the state transition equation may cause overflow.
+Most programming languages do not provide an integer value for $+ \infty$. Substituting the largest `int` value can cause overflow in the recurrence's $+ 1$ operation.
 
-For this reason, we use the number $amt + 1$ to represent invalid solutions, because the maximum number of coins needed to make up $amt$ is at most $amt$. Before returning, check whether $dp[n, amt]$ equals $amt + 1$; if so, return $-1$, indicating that the target amount cannot be made up. The code is as follows:
+Instead, use $amt + 1$ for an invalid solution: making amount $amt$ can require at most $amt$ coins. Before returning, check whether $dp[n, amt]$ equals $amt + 1$. If it does, return $-1$ to indicate the target is unreachable. Here is the code:
 
 ```src
 [file]{coin_change}-[class]{}-[func]{coin_change_dp}
 ```
 
-The figure below shows the dynamic programming process for coin change, which is very similar to the unbounded knapsack problem.
+The figure below traces dynamic programming for coin change. It closely resembles unbounded knapsack.
 
 === "<1>"
-    ![Dynamic programming process for coin change problem](unbounded_knapsack_problem.assets/coin_change_dp_step1.png)
+    ![Solving coin change with dynamic programming](unbounded_knapsack_problem.assets/coin_change_dp_step1.svg)
 
 === "<2>"
-    ![coin_change_dp_step2](unbounded_knapsack_problem.assets/coin_change_dp_step2.png)
+    ![coin_change_dp_step2](unbounded_knapsack_problem.assets/coin_change_dp_step2.svg)
 
 === "<3>"
-    ![coin_change_dp_step3](unbounded_knapsack_problem.assets/coin_change_dp_step3.png)
+    ![coin_change_dp_step3](unbounded_knapsack_problem.assets/coin_change_dp_step3.svg)
 
 === "<4>"
-    ![coin_change_dp_step4](unbounded_knapsack_problem.assets/coin_change_dp_step4.png)
+    ![coin_change_dp_step4](unbounded_knapsack_problem.assets/coin_change_dp_step4.svg)
 
 === "<5>"
-    ![coin_change_dp_step5](unbounded_knapsack_problem.assets/coin_change_dp_step5.png)
+    ![coin_change_dp_step5](unbounded_knapsack_problem.assets/coin_change_dp_step5.svg)
 
 === "<6>"
-    ![coin_change_dp_step6](unbounded_knapsack_problem.assets/coin_change_dp_step6.png)
+    ![coin_change_dp_step6](unbounded_knapsack_problem.assets/coin_change_dp_step6.svg)
 
 === "<7>"
-    ![coin_change_dp_step7](unbounded_knapsack_problem.assets/coin_change_dp_step7.png)
+    ![coin_change_dp_step7](unbounded_knapsack_problem.assets/coin_change_dp_step7.svg)
 
 === "<8>"
-    ![coin_change_dp_step8](unbounded_knapsack_problem.assets/coin_change_dp_step8.png)
+    ![coin_change_dp_step8](unbounded_knapsack_problem.assets/coin_change_dp_step8.svg)
 
 === "<9>"
-    ![coin_change_dp_step9](unbounded_knapsack_problem.assets/coin_change_dp_step9.png)
+    ![coin_change_dp_step9](unbounded_knapsack_problem.assets/coin_change_dp_step9.svg)
 
 === "<10>"
-    ![coin_change_dp_step10](unbounded_knapsack_problem.assets/coin_change_dp_step10.png)
+    ![coin_change_dp_step10](unbounded_knapsack_problem.assets/coin_change_dp_step10.svg)
 
 === "<11>"
-    ![coin_change_dp_step11](unbounded_knapsack_problem.assets/coin_change_dp_step11.png)
+    ![coin_change_dp_step11](unbounded_knapsack_problem.assets/coin_change_dp_step11.svg)
 
 === "<12>"
-    ![coin_change_dp_step12](unbounded_knapsack_problem.assets/coin_change_dp_step12.png)
+    ![coin_change_dp_step12](unbounded_knapsack_problem.assets/coin_change_dp_step12.svg)
 
 === "<13>"
-    ![coin_change_dp_step13](unbounded_knapsack_problem.assets/coin_change_dp_step13.png)
+    ![coin_change_dp_step13](unbounded_knapsack_problem.assets/coin_change_dp_step13.svg)
 
 === "<14>"
-    ![coin_change_dp_step14](unbounded_knapsack_problem.assets/coin_change_dp_step14.png)
+    ![coin_change_dp_step14](unbounded_knapsack_problem.assets/coin_change_dp_step14.svg)
 
 === "<15>"
-    ![coin_change_dp_step15](unbounded_knapsack_problem.assets/coin_change_dp_step15.png)
+    ![coin_change_dp_step15](unbounded_knapsack_problem.assets/coin_change_dp_step15.svg)
 
-### Space Optimization
+### Space optimization
 
-The space optimization for the coin change problem is handled in the same way as the unbounded knapsack problem:
+Coin change uses the same space optimization as unbounded knapsack:
 
 ```src
 [file]{coin_change}-[class]{}-[func]{coin_change_dp_comp}
 ```
 
-## Coin Change Problem Ii
+## Coin change II
 
 !!! question
 
-    Given $n$ types of coins, where the denomination of the $i$-th type of coin is $coins[i - 1]$, and the target amount is $amt$. Each type of coin can be selected multiple times. **What is the number of coin combinations that can make up the target amount?** An example is shown in the figure below.
+    Given $n$ denominations, where type $i$ has value $coins[i - 1]$, and a target amount $amt$, each denomination can be used repeatedly. **How many coin combinations make the target amount?** The figure below shows an example.
 
-![Example data for coin change problem II](unbounded_knapsack_problem.assets/coin_change_ii_example.png)
+![Example input for coin change II](unbounded_knapsack_problem.assets/coin_change_ii_example.svg)
 
-### Dynamic Programming Approach
+### A dynamic programming approach
 
-Compared to the previous problem, this problem's goal is to find the number of combinations, so the subproblem becomes: **the number of combinations among the first $i$ types of coins that can make up amount $a$**. The $dp$ table remains a two-dimensional matrix of size $(n+1) \times (amt + 1)$.
+Here we count combinations, so the subproblem becomes **the number of combinations of the first $i$ denominations that make amount $a$**. The $dp$ table is still a two-dimensional matrix of size $(n+1) \times (amt + 1)$.
 
-The number of combinations for the current state equals the sum of the combinations from not selecting the current coin and selecting the current coin. The state transition equation is:
+The number of combinations for a state is the sum of the counts for skipping and taking the current coin. The recurrence is:
 
 $$
 dp[i, a] = dp[i-1, a] + dp[i, a - coins[i-1]]
 $$
 
-When the target amount is $0$, no coins need to be selected to make up the target amount, so all $dp[i, 0]$ in the first column should be initialized to $1$. When there are no coins, it is impossible to make up any amount $>0$, so all $dp[0, a]$ in the first row equal $0$.
+When the target amount is $0$, taking no coins makes it exactly. Initialize all entries $dp[i, 0]$ in the first column to $1$. With no coins, no target amount $>0$ can be made, so all first-row entries $dp[0, a]$ for positive amounts equal $0$.
 
-### Code Implementation
+### Implementation
 
 ```src
 [file]{coin_change_ii}-[class]{}-[func]{coin_change_ii_dp}
 ```
 
-### Space Optimization
+### Space optimization
 
-The space optimization is handled in the same way, just delete the coin dimension:
+Use the same space optimization by removing the coin dimension:
 
 ```src
 [file]{coin_change_ii}-[class]{}-[func]{coin_change_ii_dp_comp}

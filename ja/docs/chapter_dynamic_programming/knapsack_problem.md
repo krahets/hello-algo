@@ -1,167 +1,167 @@
-# 0-1ナップサック問題
+# 0-1 ナップサック問題
 
-ナップサック問題は動的プログラミングの優れた入門問題であり、動的プログラミングで最も一般的な問題タイプです。0-1ナップサック問題、無制限ナップサック問題、複数ナップサック問題など、多くの変種があります。
+ナップサック問題は動的計画法で最もよく見られる形式の問題で、入門に適しています。0-1 ナップサック問題、個数制限なしナップサック問題、個数制限付きナップサック問題など、多くの変種があります。
 
-このセクションでは、まず最も一般的な0-1ナップサック問題を解決します。
+この節ではまず、最も一般的な 0-1 ナップサック問題を解きます。
 
 !!! question
 
-    $n$ 個のアイテムが与えられ、$i$ 番目のアイテムの重量は $wgt[i-1]$ で値は $val[i-1]$ です。容量が $cap$ のナップサックがあります。各アイテムは1回のみ選択できます。容量制限下でナップサックに入れることができるアイテムの最大値は何ですか？
+    $n$ 個の品物と容量 $cap$ のナップサックがあります。$i$ 番目の品物の重さは $wgt[i-1]$、価値は $val[i-1]$ です。各品物は 1 回だけ選べます。容量を超えずに入れられる品物の価値の合計の最大値を求めてください。
 
-下の図を観察すると、アイテム番号 $i$ は1から数え始め、配列インデックスは0から始まるため、アイテム $i$ の重量は $wgt[i-1]$ に対応し、値は $val[i-1]$ に対応します。
+下図では品物番号 $i$ は $1$ から、配列の添字は $0$ から始まります。そのため、品物 $i$ の重さは $wgt[i-1]$、価値は $val[i-1]$ です。
 
-![0-1ナップサックの例データ](knapsack_problem.assets/knapsack_example.png)
+![例：0-1 ナップサック問題のデータ](knapsack_problem.assets/knapsack_example.svg)
 
-0-1ナップサック問題を $n$ ラウンドの決定から構成されるプロセスとして考えることができます。各アイテムについて入れない、または入れるという2つの決定があり、したがって問題は決定木モデルに適合します。
+0-1 ナップサック問題では、$n$ 回にわたって選択を行うと考えられます。各品物には入れない、入れるという 2 つの選択肢があるので、この問題は決定木で表せます。
 
-この問題の目的は「限られた容量の下でナップサックに入れることができるアイテムの値を最大化する」ことであり、動的プログラミング問題である可能性が高いです。
+目標は「容量を超えずに入る品物の価値の合計の最大値」を求めることなので、動的計画法に適している可能性が高いと考えられます。
 
-**第1ステップ：各ラウンドの決定を考え、状態を定義し、それにより $dp$ テーブルを得る**
+**手順 1：各段階の選択を考え、状態を定義して $dp$ テーブルを作る**
 
-各アイテムについて、ナップサックに入れなければ容量は変わらず、入れれば容量は減少します。これから状態定義を得ることができます：現在のアイテム番号 $i$ とナップサック容量 $c$、$[i, c]$ と表記されます。
+品物をナップサックに入れなければ空き容量は変わらず、入れればその分だけ減ります。そこで、現在の品物番号 $i$ とナップサックの容量 $c$ を状態とし、$[i, c]$ と表します。
 
-状態 $[i, c]$ は部分問題に対応します：**容量 $c$ のナップサックでの最初の $i$ 個のアイテムの最大値**、$dp[i, c]$ と表記されます。
+状態 $[i, c]$ の部分問題は、**最初の $i$ 個の品物から選んで容量 $c$ のナップサックに入れられる最大価値**を求めることで、解を $dp[i, c]$ と書きます。
 
-探している解は $dp[n, cap]$ であるため、サイズ $(n+1) \times (cap+1)$ の二次元 $dp$ テーブルが必要です。
+求めるのは $dp[n, cap]$ なので、大きさ $(n+1) \times (cap+1)$ の 2 次元の $dp$ テーブルが必要です。
 
-**第2ステップ：最適部分構造を特定し、状態遷移方程式を導出する**
+**手順 2：最適部分構造を見つけ、状態遷移式を導く**
 
-アイテム $i$ の決定を行った後、残るのは最初の $i-1$ 個のアイテムの決定の部分問題であり、これは2つのケースに分けることができます。
+品物 $i$ について選択を終えると、最初の $i-1$ 個の品物を対象とする部分問題が残ります。選択には次の 2 通りがあります。
 
-- **アイテム $i$ を入れない**：ナップサック容量は変わらず、状態は $[i-1, c]$ に変わります。
-- **アイテム $i$ を入れる**：ナップサック容量は $wgt[i-1]$ だけ減少し、値は $val[i-1]$ だけ増加し、状態は $[i-1, c-wgt[i-1]]$ に変わります。
+- **品物 $i$ を入れない場合**：容量は変わらず、状態は $[i-1, c]$ になります。
+- **品物 $i$ を入れる場合**：空き容量は $wgt[i-1]$ 減り、価値は $val[i-1]$ 増え、状態は $[i-1, c-wgt[i-1]]$ になります。
 
-上記の分析により、この問題の最適部分構造が明らかになります：**最大値 $dp[i, c]$ は、アイテム $i$ を入れない方案とアイテム $i$ を入れる方案の2つのうち、より大きな値に等しい**。これから状態遷移方程式を導出できます：
+ここに最適部分構造があります。**最大価値 $dp[i, c]$ は、品物 $i$ を入れない場合と品物 $i$ を入れる場合のうち、価値が大きい方です**。したがって状態遷移式は次のようになります。
 
 $$
 dp[i, c] = \max(dp[i-1, c], dp[i-1, c - wgt[i-1]] + val[i-1])
 $$
 
-現在のアイテムの重量 $wgt[i - 1]$ が残りのナップサック容量 $c$ を超える場合、唯一の選択肢はナップサックに入れないことであることに注意することが重要です。
+ただし、現在の品物の重さ $wgt[i - 1]$ が空き容量 $c$ を超える場合は、入れないという選択しかありません。
 
-**第3ステップ：境界条件と状態遷移の順序を決定する**
+**手順 3：境界条件と状態遷移の順序を決める**
 
-アイテムがない場合またはナップサック容量が $0$ の場合、最大値は $0$ です。つまり、最初の列 $dp[i, 0]$ と最初の行 $dp[0, c]$ はどちらも $0$ に等しいです。
+品物がない場合も容量が $0$ の場合も、最大価値は $0$ です。つまり、先頭列 $dp[i, 0]$ と先頭行 $dp[0, c]$ はいずれも $0$ です。
 
-現在の状態 $[i, c]$ は直接上の状態 $[i-1, c]$ と左上の状態 $[i-1, c-wgt[i-1]]$ から遷移するため、2層のループを通じて $dp$ テーブル全体を順序通りに走査します。
+現在の状態 $[i, c]$ には、上の状態 $[i-1, c]$ と左上の状態 $[i-1, c-wgt[i-1]]$ から遷移します。そのため二重ループで $dp$ テーブル全体を先頭から順に走査できます。
 
-上記の分析に従って、次に力任せ探索、メモ化探索、動的プログラミングの順序で解法を実装します。
+ここまでの考察をもとに、全探索、メモ化探索、動的計画法の順に実装します。
 
-### 方法1：力任せ探索
+### 方法 1：全探索
 
-探索コードには以下の要素が含まれます。
+探索のコードは次の要素で構成されます。
 
-- **再帰パラメータ**：状態 $[i, c]$。
-- **戻り値**：部分問題 $dp[i, c]$ の解。
-- **終了条件**：アイテム番号が範囲外 $i = 0$ またはナップサックの残り容量が $0$ のとき、再帰を終了し値 $0$ を返す。
-- **枝刈り**：現在のアイテムの重量がナップサックの残り容量を超える場合、唯一の選択肢はナップサックに入れないことです。
+- **再帰関数の引数**：状態 $[i, c]$ です。
+- **戻り値**：部分問題の解 $dp[i, c]$ です。
+- **終了条件**：品物番号が範囲外（$i = 0$）になるか、空き容量が $0$ になったら、再帰を終了して価値 $0$ を返します。
+- **枝刈り**：品物の重さが空き容量を超えたら、ナップサックに入れない選択だけを調べます。
 
 ```src
 [file]{knapsack}-[class]{}-[func]{knapsack_dfs}
 ```
 
-下の図に示すように、各アイテムは選択しないと選択するという2つの探索分岐を生成するため、時間計算量は $O(2^n)$ です。
+下図のように、品物ごとに選ばない場合と選ぶ場合に分岐するので、時間計算量は $O(2^n)$ です。
 
-再帰木を観察すると、$dp[1, 10]$ などの重複する部分問題があることが容易にわかります。アイテムが多く、ナップサック容量が大きい場合、特に同じ重量のアイテムが多い場合、重複する部分問題の数は大幅に増加します。
+再帰木には $dp[1, 10]$ などの重複する部分問題が見つかります。品物が多く容量が大きい場合、特に同じ重さの品物が多いと、重複する部分問題が大幅に増えます。
 
-![0-1ナップサック問題の力任せ探索再帰木](knapsack_problem.assets/knapsack_dfs.png)
+![全探索の再帰木（0-1 ナップサック問題）](knapsack_problem.assets/knapsack_dfs.svg)
 
-### 方法2：メモ化探索
+### 方法 2：メモ化探索
 
-重複する部分問題が一度だけ計算されることを確保するために、部分問題の解を記録するメモ化リスト `mem` を使用します。ここで `mem[i][c]` は $dp[i, c]$ に対応します。
+重複する部分問題を 1 回ずつだけ計算するために、メモ用配列 `mem` に解を記録します。`mem[i][c]` が $dp[i, c]$ に対応します。
 
-メモ化を導入した後、**時間計算量は部分問題の数に依存**し、$O(n \times cap)$ になります。実装コードは以下の通りです：
+メモ化すると、**時間計算量は部分問題の数で決まり**、$O(n \times cap)$ となります。実装は次のとおりです。
 
 ```src
 [file]{knapsack}-[class]{}-[func]{knapsack_dfs_mem}
 ```
 
-下の図はメモ化探索で枝刈りされる探索分岐を示しています。
+下図はメモ化探索で枝刈りされる分岐を示しています。
 
-![0-1ナップサック問題のメモ化探索再帰木](knapsack_problem.assets/knapsack_dfs_mem.png)
+![メモ化探索の再帰木（0-1 ナップサック問題）](knapsack_problem.assets/knapsack_dfs_mem.svg)
 
-### 方法3：動的プログラミング
+### 方法 3：動的計画法
 
-動的プログラミングは本質的に状態遷移中に $dp$ テーブルを埋めることを含みます。コードは下の図に示されています：
+動的計画法では、状態遷移を繰り返しながら $dp$ テーブルを埋めていきます。コードは次のとおりです。
 
 ```src
 [file]{knapsack}-[class]{}-[func]{knapsack_dp}
 ```
 
-下の図に示すように、時間計算量と空間計算量の両方が配列 `dp` のサイズ、つまり $O(n \times cap)$ によって決定されます。
+下図のように、時間計算量と空間計算量はともに配列 `dp` の大きさで決まり、$O(n \times cap)$ です。
 
 === "<1>"
-    ![0-1ナップサック問題の動的プログラミングプロセス](knapsack_problem.assets/knapsack_dp_step1.png)
+    ![動的計画法で 0-1 ナップサック問題を解く手順](knapsack_problem.assets/knapsack_dp_step1.svg)
 
 === "<2>"
-    ![knapsack_dp_step2](knapsack_problem.assets/knapsack_dp_step2.png)
+    ![knapsack_dp_step2](knapsack_problem.assets/knapsack_dp_step2.svg)
 
 === "<3>"
-    ![knapsack_dp_step3](knapsack_problem.assets/knapsack_dp_step3.png)
+    ![knapsack_dp_step3](knapsack_problem.assets/knapsack_dp_step3.svg)
 
 === "<4>"
-    ![knapsack_dp_step4](knapsack_problem.assets/knapsack_dp_step4.png)
+    ![knapsack_dp_step4](knapsack_problem.assets/knapsack_dp_step4.svg)
 
 === "<5>"
-    ![knapsack_dp_step5](knapsack_problem.assets/knapsack_dp_step5.png)
+    ![knapsack_dp_step5](knapsack_problem.assets/knapsack_dp_step5.svg)
 
 === "<6>"
-    ![knapsack_dp_step6](knapsack_problem.assets/knapsack_dp_step6.png)
+    ![knapsack_dp_step6](knapsack_problem.assets/knapsack_dp_step6.svg)
 
 === "<7>"
-    ![knapsack_dp_step7](knapsack_problem.assets/knapsack_dp_step7.png)
+    ![knapsack_dp_step7](knapsack_problem.assets/knapsack_dp_step7.svg)
 
 === "<8>"
-    ![knapsack_dp_step8](knapsack_problem.assets/knapsack_dp_step8.png)
+    ![knapsack_dp_step8](knapsack_problem.assets/knapsack_dp_step8.svg)
 
 === "<9>"
-    ![knapsack_dp_step9](knapsack_problem.assets/knapsack_dp_step9.png)
+    ![knapsack_dp_step9](knapsack_problem.assets/knapsack_dp_step9.svg)
 
 === "<10>"
-    ![knapsack_dp_step10](knapsack_problem.assets/knapsack_dp_step10.png)
+    ![knapsack_dp_step10](knapsack_problem.assets/knapsack_dp_step10.svg)
 
 === "<11>"
-    ![knapsack_dp_step11](knapsack_problem.assets/knapsack_dp_step11.png)
+    ![knapsack_dp_step11](knapsack_problem.assets/knapsack_dp_step11.svg)
 
 === "<12>"
-    ![knapsack_dp_step12](knapsack_problem.assets/knapsack_dp_step12.png)
+    ![knapsack_dp_step12](knapsack_problem.assets/knapsack_dp_step12.svg)
 
 === "<13>"
-    ![knapsack_dp_step13](knapsack_problem.assets/knapsack_dp_step13.png)
+    ![knapsack_dp_step13](knapsack_problem.assets/knapsack_dp_step13.svg)
 
 === "<14>"
-    ![knapsack_dp_step14](knapsack_problem.assets/knapsack_dp_step14.png)
+    ![knapsack_dp_step14](knapsack_problem.assets/knapsack_dp_step14.svg)
 
-### 空間最適化
+### 使用メモリの削減
 
-各状態は上の行の状態のみに関連するため、2つの配列を使用してローリング前進させ、空間計算量を $O(n^2)$ から $O(n)$ に削減できます。
+各状態は 1 行前の状態だけに依存します。そこで 2 つの配列を交互に使えば、空間計算量を $O(n \times cap)$ から $O(cap)$ に減らせます。
 
-さらに考えてみると、1つの配列だけで空間最適化を達成できるでしょうか？各状態が直接上のセルまたは左上のセルから遷移することが観察できます。配列が1つしかない場合、$i$ 行目の走査を開始するとき、その配列はまだ $i-1$ 行目の状態を保存しています。
+配列を 1 つだけにできるでしょうか。各状態は真上か左上のマスから求められます。配列が 1 つなら、$i$ 行目の走査を始める時点では、その配列にはまだ $i-1$ 行目の状態が入っています。
 
-- 通常の順序で走査する場合、$dp[i, j]$ に走査したとき、左上の $dp[i-1, 1]$ ～ $dp[i-1, j-1]$ の値がすでに上書きされている可能性があり、正しい状態遷移結果を得ることができません。
-- 逆順で走査する場合、上書き問題はなく、状態遷移を正しく実行できます。
+- 容量の昇順に更新すると、$dp[i, c]$ の計算に必要な前の行の値 $dp[i-1, c-wgt[i-1]]$ が、すでに今の行の値で上書きされている場合があります。そのため、同じ品物を複数回数えてしまうことがあります。
+- 降順に走査すれば、必要な値が上書きされず、正しく状態を更新できます。
 
-下の図は単一配列での $i = 1$ 行目から $i = 2$ 行目への遷移プロセスを示しています。通常順序走査と逆順走査の違いについて考えてみてください。
+下図は、配列 1 つで $i = 1$ 行目から $i = 2$ 行目に移る過程を示します。昇順と降順の走査の違いを考えてみてください。
 
 === "<1>"
-    ![0-1ナップサックの空間最適化動的プログラミングプロセス](knapsack_problem.assets/knapsack_dp_comp_step1.png)
+    ![使用メモリを削減した 0-1 ナップサック問題の動的計画法](knapsack_problem.assets/knapsack_dp_comp_step1.svg)
 
 === "<2>"
-    ![knapsack_dp_comp_step2](knapsack_problem.assets/knapsack_dp_comp_step2.png)
+    ![knapsack_dp_comp_step2](knapsack_problem.assets/knapsack_dp_comp_step2.svg)
 
 === "<3>"
-    ![knapsack_dp_comp_step3](knapsack_problem.assets/knapsack_dp_comp_step3.png)
+    ![knapsack_dp_comp_step3](knapsack_problem.assets/knapsack_dp_comp_step3.svg)
 
 === "<4>"
-    ![knapsack_dp_comp_step4](knapsack_problem.assets/knapsack_dp_comp_step4.png)
+    ![knapsack_dp_comp_step4](knapsack_problem.assets/knapsack_dp_comp_step4.svg)
 
 === "<5>"
-    ![knapsack_dp_comp_step5](knapsack_problem.assets/knapsack_dp_comp_step5.png)
+    ![knapsack_dp_comp_step5](knapsack_problem.assets/knapsack_dp_comp_step5.svg)
 
 === "<6>"
-    ![knapsack_dp_comp_step6](knapsack_problem.assets/knapsack_dp_comp_step6.png)
+    ![knapsack_dp_comp_step6](knapsack_problem.assets/knapsack_dp_comp_step6.svg)
 
-コード実装では、配列 `dp` の最初の次元 $i$ を削除し、内側のループを逆走査に変更するだけです：
+実装では、配列 `dp` の第 1 の次元 $i$ を取り除き、内側のループを降順に変えるだけです。
 
 ```src
 [file]{knapsack}-[class]{}-[func]{knapsack_dp_comp}

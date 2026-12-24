@@ -6,16 +6,16 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 require_relative './array_hash_map'
 
-### Hash map with open addressing ###
+### Hash table with open addressing ###
 class HashMapOpenAddressing
-  TOMBSTONE = Pair.new(-1, '-1') # Removal marker
+  TOMBSTONE = Pair.new(-1, '-1') # Deletion marker
 
   ### Constructor ###
   def initialize
     @size = 0 # Number of key-value pairs
     @capacity = 4 # Hash table capacity
-    @load_thres = 2.0 / 3.0 # Load factor threshold for triggering expansion
-    @extend_ratio = 2 # Expansion multiplier
+    @load_thres = 2.0 / 3.0 # Load factor threshold for resizing
+    @extend_ratio = 2 # Growth factor
     @buckets = Array.new(@capacity) # Bucket array
   end
 
@@ -26,86 +26,87 @@ class HashMapOpenAddressing
 
   ### Load factor ###
   def load_factor
-    @size / @capacity
+    @size / @capacity.to_f
   end
 
-  ### Search bucket index for key ###
+  ### Find the bucket index for key ###
   def find_bucket(key)
     index = hash_func(key)
     first_tombstone = -1
-    # Linear probing, break when encountering an empty bucket
-    while !@buckets[index].nil?
-      # If key is encountered, return the corresponding bucket index
-      if @buckets[index].key == key
-        # If a removal marker was encountered before, move the key-value pair to that index
+    @capacity.times do
+      bucket = @buckets[index]
+      break if bucket.nil?
+      # Record the first deletion marker encountered
+      if bucket.equal?(TOMBSTONE)
+        first_tombstone = index if first_tombstone == -1
+      elsif bucket.key == key
+        # If a deletion marker was found earlier, move the pair to that index
         if first_tombstone != -1
-          @buckets[first_tombstone] = @buckets[index]
+          @buckets[first_tombstone] = bucket
           @buckets[index] = TOMBSTONE
-          return first_tombstone # Return the moved bucket index
+          return first_tombstone # Return the new bucket index
         end
-        return index # Return bucket index
+        return index # Return the bucket index
       end
-      # Record the first removal marker encountered
-      first_tombstone = index if first_tombstone == -1 && @buckets[index] == TOMBSTONE
-      # Calculate bucket index, wrap around to the head if past the tail
+      # Compute the next bucket index, wrapping to the start at the end
       index = (index + 1) % @capacity
     end
-    # If key does not exist, return the index for insertion
+    # If key is absent, return the index for insertion
     first_tombstone == -1 ? index : first_tombstone
   end
 
-  ### Query operation ###
+  ### Look up a value ###
   def get(key)
-    # Search for bucket index corresponding to key
+    # Find the bucket index for key
     index = find_bucket(key)
-    # If key-value pair is found, return corresponding val
+    # If the pair is found, return its val
     return @buckets[index].val unless [nil, TOMBSTONE].include?(@buckets[index])
-    # Return nil if key-value pair does not exist
+    # Return nil if the pair is absent
     nil
   end
 
-  ### Add operation ###
+  ### Insert a key-value pair ###
   def put(key, val)
-    # When load factor exceeds threshold, perform expansion
+    # Expand the table when the load factor exceeds the threshold
     extend if load_factor > @load_thres
-    # Search for bucket index corresponding to key
+    # Find the bucket index for key
     index = find_bucket(key)
-    # If key-value pair found, overwrite val and return
+    # If the pair is found, overwrite val and return
     unless [nil, TOMBSTONE].include?(@buckets[index])
       @buckets[index].val = val
       return
     end
-    # If key-value pair does not exist, add the key-value pair
+    # If the pair is absent, insert it
     @buckets[index] = Pair.new(key, val)
     @size += 1
   end
 
-  ### Delete operation ###
+  ### Remove a key-value pair ###
   def remove(key)
-    # Search for bucket index corresponding to key
+    # Find the bucket index for key
     index = find_bucket(key)
-    # If key-value pair is found, overwrite it with removal marker
+    # If the pair is found, replace it with a deletion marker
     unless [nil, TOMBSTONE].include?(@buckets[index])
       @buckets[index] = TOMBSTONE
       @size -= 1
     end
   end
 
-  ### Expand hash table ###
+  ### Expand the hash table ###
   def extend
-    # Temporarily store the original hash table
+    # Save the original hash table
     buckets_tmp = @buckets
-    # Initialize expanded new hash table
+    # Initialize the larger hash table
     @capacity *= @extend_ratio
     @buckets = Array.new(@capacity)
     @size = 0
-    # Move key-value pairs from original hash table to new hash table
+    # Move the key-value pairs from the old table into the new one
     for pair in buckets_tmp
       put(pair.key, pair.val) unless [nil, TOMBSTONE].include?(pair)
     end
   end
 
-  ### Print hash table ###
+  ### Print the hash table ###
   def print
     for pair in @buckets
       if pair.nil?
@@ -119,29 +120,29 @@ class HashMapOpenAddressing
   end
 end
 
-### Driver Code ###
+### Driver code ###
 if __FILE__ == $0
-  # Initialize hash table
+  # Initialize the hash table
   hashmap = HashMapOpenAddressing.new
 
-  # Add operation
-  # Add key-value pair (key, val) to the hash table
+  # Insert a key-value pair
+  # Insert the pair (key, val) into the hash table
   hashmap.put(12836, "Xiao Ha")
   hashmap.put(15937, "Xiao Luo")
   hashmap.put(16750, "Xiao Suan")
   hashmap.put(13276, "Xiao Fa")
   hashmap.put(10583, "Xiao Ya")
-  puts "\nAfter adding is complete, hash table is\nKey -> Value"
+  puts "\nHash table after insertion:\nKey -> Value"
   hashmap.print
 
-  # Query operation
-  # Input key into hash table to get value val
+  # Look up a value
+  # Look up key in the hash table to get val
   name = hashmap.get(13276)
-  puts "\nInput student ID 13276, found name #{name}"
+  puts "\nName for student ID 13276: #{name}"
 
-  # Remove operation
-  # Remove key-value pair (key, val) from hash table
+  # Remove a key-value pair
+  # Remove the pair (key, val) from the hash table
   hashmap.remove(16750)
-  puts "\nAfter removing 16750, hash table is\nKey -> Value"
+  puts "\nHash table after removing 16750:\nKey -> Value"
   hashmap.print
 end

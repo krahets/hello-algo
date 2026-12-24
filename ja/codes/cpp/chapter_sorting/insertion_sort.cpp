@@ -8,23 +8,23 @@
 
 /* 挿入ソート */
 void insertionSort(vector<int> &nums) {
-    // 外側ループ：ソート済み範囲は[0, i-1]
+    // 外側のループ：整列済み区間は [0, i-1]
     for (int i = 1; i < nums.size(); i++) {
         int base = nums[i], j = i - 1;
-        // 内側ループ：baseをソート済み範囲[0, i-1]内の正しい位置に挿入
+        // 内側のループ：整列済み区間 [0, i-1] の正しい位置に base を挿入
         while (j >= 0 && nums[j] > base) {
-            nums[j + 1] = nums[j]; // nums[j]を一つ右に移動
+            nums[j + 1] = nums[j]; // nums[j] を 1 つ右に移動
             j--;
         }
-        nums[j + 1] = base; // baseを正しい位置に代入
+        nums[j + 1] = base; // 正しい位置に base を代入
     }
 }
 
-/* ドライバコード */
+/* 実行例 */
 int main() {
     vector<int> nums = {4, 1, 3, 1, 5, 2};
     insertionSort(nums);
-    cout << "挿入ソート後、nums = ";
+    cout << "挿入ソート後の nums = ";
     printVector(nums);
 
     return 0;

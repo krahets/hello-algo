@@ -1,0 +1,102 @@
+/**
+ * File: array.kt
+ * Created Time: 2024-01-25
+ * Author: curtishd (1023632660@qq.com)
+ */
+
+package chapter_array_and_linkedlist
+
+import java.util.concurrent.ThreadLocalRandom
+
+/* Чтение случайного элемента */
+fun randomAccess(nums: IntArray): Int {
+    // Выбрать случайное число из интервала [0, nums.size)
+    val randomIndex = ThreadLocalRandom.current().nextInt(0, nums.size)
+    // Получить и вернуть случайный элемент
+    val randomNum = nums[randomIndex]
+    return randomNum
+}
+
+/* Увеличение длины массива */
+fun extend(nums: IntArray, enlarge: Int): IntArray {
+    // Создать массив увеличенной длины
+    val res = IntArray(nums.size + enlarge)
+    // Скопировать все элементы исходного массива в новый
+    for (i in nums.indices) {
+        res[i] = nums[i]
+    }
+    // Вернуть новый массив увеличенной длины
+    return res
+}
+
+/* Вставить num в массив по индексу index */
+fun insert(nums: IntArray, num: Int, index: Int) {
+    // Сдвинуть на одну позицию вправо все элементы начиная с index
+    for (i in nums.size - 1 downTo index + 1) {
+        nums[i] = nums[i - 1]
+    }
+    // Записать num по индексу index
+    nums[index] = num
+}
+
+/* Удалить элемент по индексу index */
+fun remove(nums: IntArray, index: Int) {
+    // Сдвинуть все элементы после index на одну позицию влево
+    for (i in index..<nums.size - 1) {
+        nums[i] = nums[i + 1]
+    }
+}
+
+/* Обход массива */
+fun traverse(nums: IntArray) {
+    var count = 0
+    // Обойти массив по индексам
+    for (i in nums.indices) {
+        count += nums[i]
+    }
+    // Перебрать элементы массива напрямую
+    for (j in nums) {
+        count += j
+    }
+}
+
+/* Поиск заданного элемента в массиве */
+fun find(nums: IntArray, target: Int): Int {
+    for (i in nums.indices) {
+        if (nums[i] == target)
+            return i
+    }
+    return -1
+}
+
+/* Демонстрационный код */
+fun main() {
+    /* Инициализация массива */
+    val arr = IntArray(5)
+    println("Массив arr = ${arr.contentToString()}")
+    var nums = intArrayOf(1, 3, 2, 5, 4)
+    println("Массив nums = ${nums.contentToString()}")
+
+    /* Чтение случайного элемента */
+    val randomNum: Int = randomAccess(nums)
+    println("Случайный элемент nums: $randomNum")
+
+    /* Увеличение длины */
+    nums = extend(nums, 3)
+    println("После увеличения длины массива до 8 nums = ${nums.contentToString()}")
+
+    /* Вставка элемента */
+    insert(nums, 6, 3)
+    println("После вставки числа 6 по индексу 3 nums = ${nums.contentToString()}")
+
+    /* Удаление элемента */
+    remove(nums, 2)
+    println("После удаления элемента по индексу 2 nums = ${nums.contentToString()}")
+
+    /* Обход массива */
+    traverse(nums)
+
+    /* Поиск элемента */
+    val index: Int = find(nums, 3)
+    println("Индекс элемента 3 в nums = $index")
+}

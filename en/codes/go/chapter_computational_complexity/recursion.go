@@ -8,29 +8,29 @@ import "container/list"
 
 /* Recursion */
 func recur(n int) int {
-	// Termination condition
+	// Base case
 	if n == 1 {
 		return 1
 	}
-	// Recurse: recursive call
+	// Descend: make a recursive call
 	res := recur(n - 1)
-	// Return: return result
+	// Unwind: return the result
 	return n + res
 }
 
-/* Simulate recursion using iteration */
+/* Simulate recursion with iteration */
 func forLoopRecur(n int) int {
-	// Use an explicit stack to simulate the system call stack
+	// Use an explicit stack to simulate the call stack
 	stack := list.New()
 	res := 0
-	// Recurse: recursive call
+	// Descend: make a recursive call
 	for i := n; i > 0; i-- {
-		// Simulate "recurse" with "push"
+		// Push to simulate descending
 		stack.PushBack(i)
 	}
-	// Return: return result
+	// Unwind: return the result
 	for stack.Len() != 0 {
-		// Simulate "return" with "pop"
+		// Pop to simulate unwinding
 		res += stack.Back().Value.(int)
 		stack.Remove(stack.Back())
 	}
@@ -40,22 +40,22 @@ func forLoopRecur(n int) int {
 
 /* Tail recursion */
 func tailRecur(n int, res int) int {
-	// Termination condition
+	// Base case
 	if n == 0 {
 		return res
 	}
-	// Tail recursive call
+	// Tail call
 	return tailRecur(n-1, res+n)
 }
 
-/* Fibonacci sequence: recursion */
+/* Fibonacci sequence using recursion */
 func fib(n int) int {
-	// Termination condition f(1) = 0, f(2) = 1
+	// Base cases: f(1) = 0, f(2) = 1
 	if n == 1 || n == 2 {
 		return n - 1
 	}
-	// Recursive call f(n) = f(n-1) + f(n-2)
+	// Recursive calls: f(n) = f(n-1) + f(n-2)
 	res := fib(n-1) + fib(n-2)
-	// Return result f(n)
+	// Return the result f(n)
 	return res
 }

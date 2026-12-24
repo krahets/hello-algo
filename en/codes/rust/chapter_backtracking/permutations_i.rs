@@ -4,24 +4,24 @@
  * Author: codingonion (coderonion@gmail.com)
  */
 
-/* Backtracking algorithm: Permutations I */
+/* Backtracking: permutations I */
 fn backtrack(mut state: Vec<i32>, choices: &[i32], selected: &mut [bool], res: &mut Vec<Vec<i32>>) {
-    // When the state length equals the number of elements, record the solution
+    // Record a solution when the state contains all the elements
     if state.len() == choices.len() {
         res.push(state);
         return;
     }
-    // Traverse all choices
+    // Try each choice
     for i in 0..choices.len() {
         let choice = choices[i];
-        // Pruning: do not allow repeated selection of elements
+        // Prune: skip elements already in use
         if !selected[i] {
-            // Attempt: make choice, update state
+            // Make a choice and update the state
             selected[i] = true;
             state.push(choice);
-            // Proceed to the next round of selection
+            // Make the next choice
             backtrack(state.clone(), choices, selected, res);
-            // Backtrack: undo choice, restore to previous state
+            // Backtrack: undo the choice to restore the previous state
             selected[i] = false;
             state.pop();
         }
@@ -30,12 +30,12 @@ fn backtrack(mut state: Vec<i32>, choices: &[i32], selected: &mut [bool], res: &
 
 /* Permutations I */
 fn permutations_i(nums: &mut [i32]) -> Vec<Vec<i32>> {
-    let mut res = Vec::new(); // State (subset)
+    let mut res = Vec::new(); // State (current subset)
     backtrack(Vec::new(), nums, &mut vec![false; nums.len()], &mut res);
     res
 }
 
-/* Driver Code */
+/* Driver code */
 pub fn main() {
     let mut nums = [1, 2, 3];
 

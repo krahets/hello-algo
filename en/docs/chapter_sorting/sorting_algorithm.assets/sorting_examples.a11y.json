@@ -1,0 +1,51 @@
+{
+  "context": [
+    "Each row begins with unsorted input on the left. A right-pointing arrow labeled with the ordering rule leads to the sorted result on the right. The diagram compares inputs and outputs without showing the internal operations."
+  ],
+  "description": [
+    "Names are compared character by character in lexicographic order. The five names here begin with different letters, so their first letters determine the order. Grades follow the custom order D < C < B- < B < B+ < A < A+, from lowest to highest, rather than ordinary ASCII lexicographic order. B-, B, and B+ are three distinct grades. The table lists all the data in the same top-to-bottom row order as the figure."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_sorting/sorting_algorithm.assets/sorting_examples.png",
+      "explanation": "Sorting changes only the order of the elements. The chosen comparison rule determines the output.",
+      "id": "source-239",
+      "title": "Ordering rules for different data types"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "Three rows compare inputs and outputs for integers sorted in ascending numeric order, English names in lexicographic order, and grade strings in a custom order from D to A+.",
+  "tables": [
+    {
+      "caption": "Ordering rules and data before and after sorting for all three rows",
+      "headers": [
+        "Figure row and data type",
+        "Rule on the arrow",
+        "Unsorted input",
+        "Sorted result"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "Row 1: 8 integers",
+          "Sort integers by numeric value",
+          "[7, 3, 2, 6, 0, 1, 5, 4]",
+          "[0, 1, 2, 3, 4, 5, 6, 7]"
+        ],
+        [
+          "Row 2: 5 English names",
+          "Sort strings in lexicographic order",
+          "[Kobe, Durant, Curry, Lebron, Harden]",
+          "[Curry, Durant, Harden, Kobe, Lebron]"
+        ],
+        [
+          "Row 3: 7 grades",
+          "Sort strings by a custom rule",
+          "[B-, A+, B, B+, A, D, C]",
+          "[D, C, B-, B, B+, A, A+]"
+        ]
+      ]
+    }
+  ],
+  "title": "Ordering rules for different data types"
+}

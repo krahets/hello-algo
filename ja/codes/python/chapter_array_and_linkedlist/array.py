@@ -8,60 +8,60 @@ import random
 
 
 def random_access(nums: list[int]) -> int:
-    """要素へのランダムアクセス"""
-    # 区間 [0, len(nums)-1] から数値をランダムに選択
+    """要素にランダムにアクセスする"""
+    # 区間 [0, len(nums)-1] から数をランダムに選ぶ
     random_index = random.randint(0, len(nums) - 1)
-    # ランダムな要素を取得して返す
+    # ランダムに選んだ要素を取得して返す
     random_num = nums[random_index]
     return random_num
 
 
-# PythonのlistはextendできるDynamic Arrayであることに注意
-# 学習を容易にするため、この関数ではlistをStatic Arrayとして扱う
+# Python の list は動的配列なので、そのまま拡張できる
+# 学習しやすいように、この関数では list を固定長の配列として扱う
 def extend(nums: list[int], enlarge: int) -> list[int]:
-    """配列の長さを拡張"""
-    # 拡張された長さの配列を初期化
+    """配列の長さを増やす"""
+    # 長さを増やした配列を初期化する
     res = [0] * (len(nums) + enlarge)
-    # 元の配列のすべての要素を新しい配列にコピー
+    # 元の配列の全要素を新しい配列にコピーする
     for i in range(len(nums)):
         res[i] = nums[i]
-    # 拡張後の新しい配列を返す
+    # 長さを増やした新しい配列を返す
     return res
 
 
 def insert(nums: list[int], num: int, index: int):
-    """インデックス index に要素 num を挿入"""
-    # インデックス index より後のすべての要素を1つ後ろに移動
+    """配列のインデックス index に要素 num を挿入する"""
+    # インデックス index 以降の全要素を後ろに 1 つずらす
     for i in range(len(nums) - 1, index, -1):
         nums[i] = nums[i - 1]
-    # num を index の位置の要素に代入
+    # インデックス index の要素に num を代入する
     nums[index] = num
 
 
 def remove(nums: list[int], index: int):
-    """インデックス index の要素を削除"""
-    # インデックス index より後のすべての要素を1つ前に移動
+    """インデックス index の要素を削除する"""
+    # インデックス index より後ろの全要素を前に 1 つずらす
     for i in range(index, len(nums) - 1):
         nums[i] = nums[i + 1]
 
 
 def traverse(nums: list[int]):
-    """配列の走査"""
+    """配列を走査する"""
     count = 0
-    # インデックスによる配列の走査
+    # インデックスを使って配列を走査する
     for i in range(len(nums)):
         count += nums[i]
-    # 配列要素の走査
+    # 配列の要素を直接走査する
     for num in nums:
         count += num
-    # データのインデックスと要素の両方を走査
+    # インデックスと要素を同時にたどる
     for i, num in enumerate(nums):
         count += nums[i]
         count += num
 
 
 def find(nums: list[int], target: int) -> int:
-    """配列内の指定された要素を検索"""
+    """配列から指定した要素を探す"""
     for i in range(len(nums)):
         if nums[i] == target:
             return i
@@ -70,7 +70,7 @@ def find(nums: list[int], target: int) -> int:
 
 """Driver Code"""
 if __name__ == "__main__":
-    # 配列を初期化
+    # 配列を初期化する
     arr = [0] * 5
     print("配列 arr =", arr)
     nums = [1, 3, 2, 5, 4]
@@ -78,23 +78,23 @@ if __name__ == "__main__":
 
     # ランダムアクセス
     random_num: int = random_access(nums)
-    print("nums のランダムな要素を取得", random_num)
+    print("nums からランダムに選んだ要素：", random_num)
 
-    # 長さの拡張
+    # 配列の長さを増やす
     nums: list[int] = extend(nums, 3)
-    print("配列の長さを 8 に拡張、結果は nums =", nums)
+    print("配列の長さを 8 に増やした後の nums =", nums)
 
-    # 要素の挿入
+    # 要素を挿入する
     insert(nums, 6, 3)
-    print("インデックス 3 に数値 6 を挿入、結果は nums =", nums)
+    print("インデックス 3 に 6 を挿入した後の nums =", nums)
 
-    # 要素の削除
+    # 要素を削除する
     remove(nums, 2)
-    print("インデックス 2 の要素を削除、結果は nums =", nums)
+    print("インデックス 2 の要素を削除した後の nums =", nums)
 
-    # 配列の走査
+    # 配列を走査する
     traverse(nums)
 
-    # 要素の検索
+    # 要素を探す
     index: int = find(nums, 3)
-    print("nums で要素 3 を検索、結果は index =", index)
+    print("nums で要素 3 が見つかったインデックス =", index)

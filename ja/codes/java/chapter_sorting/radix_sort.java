@@ -9,33 +9,33 @@ package chapter_sorting;
 import java.util.*;
 
 public class radix_sort {
-    /* 要素 num の k 番目の桁を取得、exp = 10^(k-1) */
+    /* 要素 num の下から k 桁目を取得。ここで exp = 10^(k-1) */
     static int digit(int num, int exp) {
-        // k の代わりに exp を渡すことで、ここでコストの高い累乗計算の繰り返しを避けることができる
+        // k ではなく exp を渡し、負荷の高いべき乗計算の繰り返しを避ける
         return (num / exp) % 10;
     }
 
-    /* 計数ソート（nums の k 番目の桁に基づく） */
+    /* カウントソート（nums の下から k 桁目でソート） */
     static void countingSortDigit(int[] nums, int exp) {
-        // 10進数の桁の範囲は 0~9、したがって長さ 10 のバケット配列が必要
+        // 十進数の各桁は 0～9 なので、長さ 10 のバケット配列を用意
         int[] counter = new int[10];
         int n = nums.length;
-        // 桁 0~9 の出現回数を統計
+        // 0～9 の各数字の出現回数を数える
         for (int i = 0; i < n; i++) {
-            int d = digit(nums[i], exp); // nums[i] の k 番目の桁を取得、d とする
-            counter[d]++;                // 桁 d の出現回数を統計
+            int d = digit(nums[i], exp); // nums[i] の下から k 桁目を d とする
+            counter[d]++;                // 数字 d の出現回数を数える
         }
-        // 累積和を計算し、「出現回数」を「配列インデックス」に変換
+        // 累積和を求め、出現回数を配列のインデックスに対応する値に変換
         for (int i = 1; i < 10; i++) {
             counter[i] += counter[i - 1];
         }
-        // 逆順に走査し、バケット統計に基づいて各要素を res に配置
+        // 配列を逆順に走査し、バケットの集計値を使って各要素を res に書き込む
         int[] res = new int[n];
         for (int i = n - 1; i >= 0; i--) {
             int d = digit(nums[i], exp);
-            int j = counter[d] - 1; // 配列内での d のインデックス j を取得
-            res[j] = nums[i];       // 現在の要素をインデックス j に配置
-            counter[d]--;           // d のカウントを 1 減らす
+            int j = counter[d] - 1; // 配列内での d のインデックス j を求める
+            res[j] = nums[i];       // 現在の要素をインデックス j に書き込む
+            counter[d]--;           // d の個数を 1 減らす
         }
         // 結果で元の配列 nums を上書き
         for (int i = 0; i < n; i++)
@@ -44,14 +44,14 @@ public class radix_sort {
 
     /* 基数ソート */
     static void radixSort(int[] nums) {
-        // 配列の最大要素を取得し、最大桁数を判定するために使用
+        // 配列の最大値から最大桁数を求める
         int m = Integer.MIN_VALUE;
         for (int num : nums)
             if (num > m)
                 m = num;
-        // 最下位桁から最上位桁まで走査
+        // 下位桁から上位桁へ順に走査
         for (int exp = 1; exp <= m; exp *= 10) {
-            // 配列要素の k 番目の桁に対して計数ソートを実行
+            // 配列要素の下から k 桁目にカウントソートを適用
             // k = 1 -> exp = 1
             // k = 2 -> exp = 10
             // すなわち exp = 10^(k-1)
@@ -64,6 +64,6 @@ public class radix_sort {
         int[] nums = { 10546151, 35663510, 42865989, 34862445, 81883077,
                        88906420, 72429244, 30524779, 82060337, 63832996 };
         radixSort(nums);
-        System.out.println("基数ソート後、nums = " + Arrays.toString(nums));
+        System.out.println("基数ソート後の nums = " + Arrays.toString(nums));
     }
 }

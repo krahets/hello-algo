@@ -1,8 +1,18 @@
 [package]
 name = "hello-algo-rust"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
 publish = false
+
+# Run Command: cargo run --bin complexity_exercises
+[[bin]]
+name = "complexity_exercises"
+path = "chapter_computational_complexity/complexity_exercises.rs"
+
+# Run Command: cargo run --bin fast_power
+[[bin]]
+name = "fast_power"
+path = "chapter_divide_and_conquer/fast_power.rs"
 
 # Run Command: cargo run --bin time_complexity
 [[bin]]
@@ -410,4 +420,4 @@ name = "max_product_cutting"
 path = "chapter_greedy/max_product_cutting.rs"
 
 [dependencies]
-rand = "0.9.2"
+rand = "0.8.5"

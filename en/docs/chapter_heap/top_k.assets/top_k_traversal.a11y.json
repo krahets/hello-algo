@@ -1,0 +1,103 @@
+{
+  "animations": {
+    "top-k-traversal": {
+      "kind": "prose",
+      "prose": {
+        "context": [],
+        "description": [
+          "The green outline on the left encloses the unselected candidates. The small blue boxes on the right hold the selected elements. After the initial frame, each step shows the end of an entire round. Individual comparisons within a round are omitted."
+        ],
+        "steps": [
+          {
+            "announcement": "The initial array is [1, 7, 6, 3, 2], and the target is k = 3.",
+            "explanation": "Here k=3 and selection has not begun. The green box on the left holds [1, 7, 6, 3, 2]. The selected region on the right is empty. The prompt reads “Scan for the largest element.”",
+            "id": "step-1",
+            "key_state": "The initial candidates are [1, 7, 6, 3, 2], k = 3, and the selected result is empty.",
+            "title": "Initialize the array and set k = 3"
+          },
+          {
+            "announcement": "The first scan selects the maximum, 7, leaving [1, 6, 3, 2] in the candidate region.",
+            "explanation": "In round one, select the maximum, 7, from the five candidates and move it to the blue box on the right. The left side holds [1, 6, 3, 2], the selected region holds [7], and the extraction order so far is [7]. The prompt reads “Round 1 finds the largest element.”",
+            "id": "step-2",
+            "key_state": "After round one, the left side holds [1, 6, 3, 2], the selected region on the right holds [7], and the extraction order is [7].",
+            "title": "Select the maximum, 7"
+          },
+          {
+            "announcement": "The second scan selects the second largest value, 6, leaving [1, 3, 2] in the candidate region.",
+            "explanation": "In round two, select 6 from the remaining candidates and place it to the left of the selected 7. The left side holds [1, 3, 2], the right side reads [6, 7] from left to right, and the extraction order is [7, 6]. The prompt reads “Round 2 finds the second largest element.”",
+            "id": "step-3",
+            "key_state": "After round two, the left side holds [1, 3, 2], the right side reads [6, 7] from left to right, and the extraction order is [7, 6].",
+            "title": "Select the remaining maximum, 6"
+          },
+          {
+            "announcement": "Round three selects 3. The result on the right is [3, 6, 7]. All three values have been selected, so the remaining [1, 2] on the left need no further comparisons.",
+            "explanation": "In round three, select 3 and place it at the far left of the selected region. The left side holds [1, 2], the right side reads [3, 6, 7] from left to right, and the extraction order is [7, 6, 3]. The prompt reads “Round 3 finds the third largest element.” All k=3 values have been selected, so comparisons stop.",
+            "id": "step-4",
+            "key_state": "After round three, the left side holds [1, 2], the right side reads [3, 6, 7] from left to right, and the extraction order is [7, 6, 3]. Three values have been selected, so stop.",
+            "title": "Select the remaining maximum, 3"
+          }
+        ],
+        "summary": "In each round, find the largest unselected element. Once selected, an element is excluded from later rounds.",
+        "title": "Selecting the top k by repeated scans"
+      }
+    }
+  },
+  "context": [
+    "The example has five inputs and k=3. The four rows show, from top to bottom, the initial array and the states after three rounds of selection. Unselected values are on the left. The blue boxes on the right hold selected values.",
+    "Each newly selected element goes at the left end of the selected region on the right. The displayed left-to-right order is therefore the reverse of the extraction order. This placement involves no additional sorting."
+  ],
+  "description": [
+    "Thick gray downward arrows mark successive rounds. Thin curved arrows mark the maximum extracted each round. The table's unselected and selected columns correspond to the left and right regions in the diagram. “Extraction order so far” lists the values chronologically and does not represent a separate array in the diagram."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_heap/top_k.assets/top_k_traversal.png",
+      "explanation": "In each round, compare only the unselected elements on the left. The 6 selected in round two goes to the left of 7, and the 3 selected in round three goes to the left of 6. Selected values stay on the right.",
+      "id": "source-162",
+      "title": "Selecting the top k by repeated scans"
+    }
+  ],
+  "input_tables": [],
+  "result": "After k linear scans, all k largest elements have been found. The total time complexity is O(nk).",
+  "schema_version": 2,
+  "summary": "In each round, find the largest unselected element. Once selected, an element is excluded from later rounds.",
+  "tables": [
+    {
+      "caption": "Candidates, selected region, and extraction order over three rounds",
+      "headers": [
+        "Stage",
+        "Unselected candidates on the left",
+        "Selected region on the right, from left to right",
+        "Extraction order so far"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "Initial state",
+          "[1, 7, 6, 3, 2]",
+          "Empty",
+          "Empty"
+        ],
+        [
+          "Round 1: find the largest element, 7",
+          "[1, 6, 3, 2]",
+          "[7]",
+          "[7]"
+        ],
+        [
+          "Round 2: find the second largest element, 6",
+          "[1, 3, 2]",
+          "[6, 7]",
+          "[7, 6]"
+        ],
+        [
+          "Round 3: find the third largest element, 3",
+          "[1, 2]",
+          "[3, 6, 7]",
+          "[7, 6, 3]"
+        ]
+      ]
+    }
+  ],
+  "title": "Selecting the top k by repeated scans"
+}

@@ -19,110 +19,110 @@ class AVLTree:
         self._root = None
 
     def get_root(self) -> TreeNode | None:
-        """Get binary tree root node"""
+        """Get the root of the binary tree"""
         return self._root
 
     def height(self, node: TreeNode | None) -> int:
-        """Get node height"""
-        # Empty node height is -1, leaf node height is 0
+        """Get the node height"""
+        # A null node has height -1, and a leaf has height 0
         if node is not None:
             return node.height
         return -1
 
     def update_height(self, node: TreeNode | None):
-        """Update node height"""
-        # Node height equals the height of the tallest subtree + 1
+        """Update the node height"""
+        # Node height is the height of the taller subtree plus 1
         node.height = max([self.height(node.left), self.height(node.right)]) + 1
 
     def balance_factor(self, node: TreeNode | None) -> int:
-        """Get balance factor"""
-        # Empty node balance factor is 0
+        """Get the balance factor"""
+        # A null node has a balance factor of 0
         if node is None:
             return 0
-        # Node balance factor = left subtree height - right subtree height
+        # Balance factor = left subtree height - right subtree height
         return self.height(node.left) - self.height(node.right)
 
     def right_rotate(self, node: TreeNode | None) -> TreeNode | None:
-        """Right rotation operation"""
+        """Right rotation"""
         child = node.left
         grand_child = child.right
-        # Using child as pivot, rotate node to the right
+        # Rotate node to the right around child
         child.right = node
         node.left = grand_child
-        # Update node height
+        # Update the node height
         self.update_height(node)
         self.update_height(child)
-        # Return root node of subtree after rotation
+        # Return the root of the rotated subtree
         return child
 
     def left_rotate(self, node: TreeNode | None) -> TreeNode | None:
-        """Left rotation operation"""
+        """Left rotation"""
         child = node.right
         grand_child = child.left
-        # Using child as pivot, rotate node to the left
+        # Rotate node to the left around child
         child.left = node
         node.right = grand_child
-        # Update node height
+        # Update the node height
         self.update_height(node)
         self.update_height(child)
-        # Return root node of subtree after rotation
+        # Return the root of the rotated subtree
         return child
 
     def rotate(self, node: TreeNode | None) -> TreeNode | None:
-        """Perform rotation operation to restore balance to this subtree"""
-        # Get balance factor of node
+        """Rebalance the subtree by rotating it"""
+        # Get the balance factor of node
         balance_factor = self.balance_factor(node)
-        # Left-leaning tree
+        # Left-heavy tree
         if balance_factor > 1:
             if self.balance_factor(node.left) >= 0:
-                # Right rotation
+                # Rotate right
                 return self.right_rotate(node)
             else:
-                # First left rotation then right rotation
+                # Rotate left, then right
                 node.left = self.left_rotate(node.left)
                 return self.right_rotate(node)
-        # Right-leaning tree
+        # Right-heavy tree
         elif balance_factor < -1:
             if self.balance_factor(node.right) <= 0:
-                # Left rotation
+                # Rotate left
                 return self.left_rotate(node)
             else:
-                # First right rotation then left rotation
+                # Rotate right, then left
                 node.right = self.right_rotate(node.right)
                 return self.left_rotate(node)
-        # Balanced tree, no rotation needed, return directly
+        # The tree is balanced, so return without rotating
         return node
 
     def insert(self, val):
-        """Insert node"""
+        """Insert a node"""
         self._root = self.insert_helper(self._root, val)
 
     def insert_helper(self, node: TreeNode | None, val: int) -> TreeNode:
-        """Recursively insert node (helper method)"""
+        """Insert a node recursively (helper method)"""
         if node is None:
             return TreeNode(val)
-        # 1. Find insertion position and insert node
+        # 1. Find the insertion position and insert the node
         if val < node.val:
             node.left = self.insert_helper(node.left, val)
         elif val > node.val:
             node.right = self.insert_helper(node.right, val)
         else:
-            # Duplicate node not inserted, return directly
+            # Return without inserting a duplicate
             return node
-        # Update node height
+        # Update the node height
         self.update_height(node)
-        # 2. Perform rotation operation to restore balance to this subtree
+        # 2. Rebalance the subtree by rotating it
         return self.rotate(node)
 
     def remove(self, val: int):
-        """Delete node"""
+        """Delete a node"""
         self._root = self.remove_helper(self._root, val)
 
     def remove_helper(self, node: TreeNode | None, val: int) -> TreeNode | None:
-        """Recursively delete node (helper method)"""
+        """Delete a node recursively (helper method)"""
         if node is None:
             return None
-        # 1. Find node and delete
+        # 1. Find the node and delete it
         if val < node.val:
             node.left = self.remove_helper(node.left, val)
         elif val > node.val:
@@ -130,39 +130,39 @@ class AVLTree:
         else:
             if node.left is None or node.right is None:
                 child = node.left or node.right
-                # Number of child nodes = 0, delete node directly and return
+                # No children: delete node and return
                 if child is None:
                     return None
-                # Number of child nodes = 1, delete node directly
+                # One child: delete node
                 else:
                     node = child
             else:
-                # Number of child nodes = 2, delete the next node in inorder traversal and replace current node with it
+                # Two children: delete the inorder successor and use it to replace the current node
                 temp = node.right
                 while temp.left is not None:
                     temp = temp.left
                 node.right = self.remove_helper(node.right, temp.val)
                 node.val = temp.val
-        # Update node height
+        # Update the node height
         self.update_height(node)
-        # 2. Perform rotation operation to restore balance to this subtree
+        # 2. Rebalance the subtree by rotating it
         return self.rotate(node)
 
     def search(self, val: int) -> TreeNode | None:
-        """Search node"""
+        """Search for a node"""
         cur = self._root
-        # Loop search, exit after passing leaf node
+        # Stop the search after passing a leaf
         while cur is not None:
-            # Target node is in cur's right subtree
+            # The target is in the right subtree of cur
             if cur.val < val:
                 cur = cur.right
-            # Target node is in cur's left subtree
+            # The target is in the left subtree of cur
             elif cur.val > val:
                 cur = cur.left
-            # Found target node, exit loop
+            # The target was found, so exit the loop
             else:
                 break
-        # Return target node
+        # Return the target node
         return cur
 
 
@@ -171,30 +171,30 @@ if __name__ == "__main__":
 
     def test_insert(tree: AVLTree, val: int):
         tree.insert(val)
-        print("\nAfter inserting node {}, AVL tree is".format(val))
+        print("\nAVL tree after inserting {}:".format(val))
         print_tree(tree.get_root())
 
     def test_remove(tree: AVLTree, val: int):
         tree.remove(val)
-        print("\nAfter deleting node {}, AVL tree is".format(val))
+        print("\nAVL tree after deleting {}:".format(val))
         print_tree(tree.get_root())
 
-    # Initialize empty AVL tree
+    # Initialize an empty AVL tree
     avl_tree = AVLTree()
 
-    # Insert nodes
-    # Please pay attention to how the AVL tree maintains balance after inserting nodes
+    # Insert a node
+    # Watch how the AVL tree stays balanced after an insertion
     for val in [1, 2, 3, 4, 5, 8, 7, 9, 10, 6]:
         test_insert(avl_tree, val)
 
-    # Insert duplicate node
+    # Insert a duplicate node
     test_insert(avl_tree, 7)
 
-    # Delete nodes
-    # Please pay attention to how the AVL tree maintains balance after deleting nodes
-    test_remove(avl_tree, 8)  # Delete node with degree 0
-    test_remove(avl_tree, 5)  # Delete node with degree 1
-    test_remove(avl_tree, 4)  # Delete node with degree 2
+    # Delete a node
+    # Watch how the AVL tree stays balanced after a deletion
+    test_remove(avl_tree, 8)  # Delete a node with no children
+    test_remove(avl_tree, 5)  # Delete a node with one child
+    test_remove(avl_tree, 4)  # Delete a node with two children
 
     result_node = avl_tree.search(7)
-    print("\nFound node object is {}, node value = {}".format(result_node, result_node.val))
+    print("\nNode found: {}, node value = {}".format(result_node, result_node.val))

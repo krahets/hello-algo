@@ -17,19 +17,19 @@ struct Pair {
     }
 };
 
-/* Hash table based on array implementation */
+/* Array-based hash table */
 class ArrayHashMap {
   private:
     vector<Pair *> buckets;
 
   public:
     ArrayHashMap() {
-        // Initialize array with 100 buckets
+        // Initialize an array with 100 buckets
         buckets = vector<Pair *>(100);
     }
 
     ~ArrayHashMap() {
-        // Free memory
+        // Free the memory
         for (const auto &bucket : buckets) {
             delete bucket;
         }
@@ -42,7 +42,7 @@ class ArrayHashMap {
         return index;
     }
 
-    /* Query operation */
+    /* Look up a value */
     string get(int key) {
         int index = hashFunc(key);
         Pair *pair = buckets[index];
@@ -51,17 +51,17 @@ class ArrayHashMap {
         return pair->val;
     }
 
-    /* Add operation */
+    /* Insert a key-value pair */
     void put(int key, string val) {
         Pair *pair = new Pair(key, val);
         int index = hashFunc(key);
         buckets[index] = pair;
     }
 
-    /* Remove operation */
+    /* Remove a key-value pair */
     void remove(int key) {
         int index = hashFunc(key);
-        // Free memory and set to nullptr
+        // Free the memory and set the pointer to nullptr
         delete buckets[index];
         buckets[index] = nullptr;
     }
@@ -99,7 +99,7 @@ class ArrayHashMap {
         return valueSet;
     }
 
-    /* Print hash table */
+    /* Print the hash table */
     void print() {
         for (Pair *kv : pairSet()) {
             cout << kv->key << " -> " << kv->val << endl;

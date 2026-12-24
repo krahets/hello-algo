@@ -6,10 +6,10 @@
 
 #include "../utils/common.h"
 
-/* Stack based on linked list implementation */
+/* Stack backed by a linked list */
 typedef struct {
-    ListNode *top; // Use head node as stack top
-    int size;      // Stack length
+    ListNode *top; // Use the head node as the top of the stack
+    int size;      // Stack size
 } LinkedListStack;
 
 /* Constructor */
@@ -30,26 +30,26 @@ void delLinkedListStack(LinkedListStack *s) {
     free(s);
 }
 
-/* Get the length of the stack */
+/* Get the stack size */
 int size(LinkedListStack *s) {
     return s->size;
 }
 
-/* Check if the stack is empty */
+/* Check whether the stack is empty */
 bool isEmpty(LinkedListStack *s) {
     return size(s) == 0;
 }
 
-/* Push */
+/* Push an element onto the stack */
 void push(LinkedListStack *s, int num) {
     ListNode *node = (ListNode *)malloc(sizeof(ListNode));
-    node->next = s->top; // Update new node's pointer field
-    node->val = num;     // Update new node's data field
-    s->top = node;       // Update stack top
-    s->size++;           // Update stack size
+    node->next = s->top; // Link the new node to the current top
+    node->val = num;     // Set the value of the new node
+    s->top = node;       // Update the top of the stack
+    s->size++;           // Update the stack size
 }
 
-/* Return list for printing */
+/* Peek at the top element */
 int peek(LinkedListStack *s) {
     if (s->size == 0) {
         printf("Stack is empty\n");
@@ -58,49 +58,49 @@ int peek(LinkedListStack *s) {
     return s->top->val;
 }
 
-/* Pop */
+/* Remove and return the top element */
 int pop(LinkedListStack *s) {
     int val = peek(s);
     ListNode *tmp = s->top;
     s->top = s->top->next;
-    // Free memory
+    // Free the allocated memory
     free(tmp);
     s->size--;
     return val;
 }
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    /* Access top of the stack element */
+    /* Initialize the stack */
     LinkedListStack *stack = newLinkedListStack();
 
-    /* Elements push onto stack */
+    /* Push elements onto the stack */
     push(stack, 1);
     push(stack, 3);
     push(stack, 2);
     push(stack, 5);
     push(stack, 4);
 
-    printf("Stack stack = ");
+    printf("stack = ");
     printLinkedList(stack->top);
 
-    /* Return list for printing */
+    /* Peek at the top element */
     int val = peek(stack);
-    printf("Top element top = %d\r\n", val);
+    printf("Top element (top) = %d\r\n", val);
 
-    /* Element pop from stack */
+    /* Pop the top element */
     val = pop(stack);
-    printf("Pop element pop = %d, stack after pop = ", val);
+    printf("Popped element (pop) = %d, stack after the pop =  ", val);
     printLinkedList(stack->top);
 
-    /* Get the length of the stack */
+    /* Get the stack size */
     printf("Stack size = %d\n", size(stack));
 
-    /* Check if empty */
+    /* Check whether the stack is empty */
     bool empty = isEmpty(stack);
-    printf("Is stack empty = %s\n", empty ? "true" : "false");
+    printf("Stack is empty = %s\n", empty ? "true" : "false");
 
-    // Free memory
+    // Free the allocated memory
     delLinkedListStack(stack);
 
     return 0;

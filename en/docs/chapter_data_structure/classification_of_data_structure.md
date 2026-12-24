@@ -1,48 +1,50 @@
-# Classification of Data Structures
+# Classifying data structures
 
-Common data structures include arrays, linked lists, stacks, queues, hash tables, trees, heaps, and graphs. They can be classified from two dimensions: "logical structure" and "physical structure".
+Common data structures include arrays, linked lists, stacks, queues, hash tables, trees, heaps, and graphs. We can classify them from two perspectives: logical structure and physical structure.
 
-## Logical Structure: Linear and Non-Linear
+## Logical structure: linear and nonlinear
 
-**Logical structure reveals the logical relationships between data elements**. In arrays and linked lists, data is arranged in a certain order, embodying the linear relationship between data; while in trees, data is arranged hierarchically from top to bottom, showing the derived relationship between "ancestors" and "descendants"; graphs are composed of nodes and edges, reflecting complex network relationships.
+**Logical structure describes the relationships between data elements**. In arrays and linked lists, elements follow a sequence, a linear relationship. A tree arranges elements in levels from top to bottom, forming ancestor-descendant relationships. A graph consists of nodes and edges that can express complex networks of relationships.
 
-As shown in the figure below, logical structures can be divided into two major categories: "linear" and "non-linear". Linear structures are more intuitive, indicating that data is linearly arranged in logical relationships; non-linear structures are the opposite, arranged non-linearly.
+As the figure shows, logical structures fall into two broad categories: linear and nonlinear. A linear structure arranges elements logically along a single sequence. A nonlinear structure arranges them in some other way.
 
-- **Linear data structures**: Arrays, linked lists, stacks, queues, hash tables, where elements have a one-to-one sequential relationship.
-- **Non-linear data structures**: Trees, heaps, graphs, hash tables.
+- **Linear data structures** include arrays, linked lists, stacks, and queues. Successive elements have a one-to-one relationship.
+- **Nonlinear data structures** include trees, heaps, and graphs.
 
-Non-linear data structures can be further divided into tree structures and network structures.
+Trees and networks are two common forms of nonlinear structure.
 
-- **Tree structures**: Trees, heaps, hash tables, where elements have a one-to-many relationship.
-- **Network structures**: Graphs, where elements have a many-to-many relationship.
+- **Tree structures**, including trees and heaps, express one-to-many relationships between elements.
+- **Network structures**, such as graphs, express many-to-many relationships between elements.
 
-![Linear and non-linear data structures](classification_of_data_structure.assets/classification_logic_structure.png)
+A hash table looks up values by key. The figure shows this mapping separately.
 
-## Physical Structure: Contiguous and Dispersed
+![Linear and nonlinear data structures](classification_of_data_structure.assets/classification_logic_structure.svg)
 
-**When an algorithm program runs, the data being processed is mainly stored in memory**. The figure below shows a computer memory stick, where each black square contains a memory space. We can imagine memory as a huge Excel spreadsheet, where each cell can store a certain amount of data.
+## Physical structure: contiguous and noncontiguous
 
-**The system accesses data at the target location through memory addresses**. As shown in the figure below, the computer assigns a number to each cell in the spreadsheet according to specific rules, ensuring that each memory space has a unique memory address. With these addresses, the program can access data in memory.
+**When an algorithm runs, the data it is processing is stored mainly in memory**. Each black chip on the memory module below contains a region of memory. Imagine memory as a huge Excel spreadsheet, with each cell able to hold a fixed amount of data.
 
-![Memory stick, memory space, memory address](classification_of_data_structure.assets/computer_memory_location.png)
+**The system uses a memory address to access the data at a particular location**. As shown below, the computer assigns numbers to the cells according to a set of rules so that each location has a unique address. A program uses these addresses to access the data in memory.
 
-!!! tip
-
-    It is worth noting that comparing memory to an Excel spreadsheet is a simplified analogy. The actual working mechanism of memory is quite complex, involving concepts such as address space, memory management, cache mechanisms, virtual memory, and physical memory.
-
-Memory is a shared resource for all programs. When a block of memory is occupied by a program, it usually cannot be used by other programs at the same time. **Therefore, in the design of data structures and algorithms, memory resources are an important consideration**. For example, the peak memory occupied by an algorithm should not exceed the remaining free memory of the system; if there is a lack of contiguous large memory blocks, then the data structure chosen must be able to be stored in dispersed memory spaces.
-
-As shown in the figure below, **physical structure reflects the way data is stored in computer memory**, and can be divided into contiguous space storage (arrays) and dispersed space storage (linked lists). The two physical structures exhibit complementary characteristics in terms of time efficiency and space efficiency.
-
-![Contiguous space storage and dispersed space storage](classification_of_data_structure.assets/classification_phisical_structure.png)
-
-It is worth noting that **all data structures are implemented based on arrays, linked lists, or a combination of both**. For example, stacks and queues can be implemented using either arrays or linked lists; while the implementation of hash tables may include both arrays and linked lists.
-
-- **Can be implemented based on arrays**: Stacks, queues, hash tables, trees, heaps, graphs, matrices, tensors (arrays with dimensions $\geq 3$), etc.
-- **Can be implemented based on linked lists**: Stacks, queues, hash tables, trees, heaps, graphs, etc.
-
-After initialization, linked lists can still adjust their length during program execution, so they are also called "dynamic data structures". After initialization, the length of arrays cannot be changed, so they are also called "static data structures". It is worth noting that arrays can achieve length changes by reallocating memory, thus possessing a certain degree of "dynamism".
+![Memory module, memory space, and memory addresses](classification_of_data_structure.assets/computer_memory_location.svg)
 
 !!! tip
 
-    If you find it difficult to understand physical structure, it is recommended to read the next chapter first, and then review this section.
+    The spreadsheet is a simplified analogy. Actual memory systems are more complex, involving address spaces, memory management, caching, and both virtual and physical memory.
+
+Memory is a resource shared by all programs. A block in use by one program is usually unavailable to other programs at the same time. **Memory is therefore an important consideration when designing data structures and algorithms**. For example, an algorithm's peak memory use should not exceed the system's remaining free memory. If no large contiguous block is available, the chosen structure must be able to use scattered memory.
+
+As shown below, **physical structure describes how data is stored in computer memory**. Storage may be contiguous, as in an array, or noncontiguous, as in a linked list. The underlying layout determines how data is accessed, updated, inserted, and removed. The two layouts have complementary strengths in time and space efficiency.
+
+![Contiguous and noncontiguous storage](classification_of_data_structure.assets/classification_phisical_structure.svg)
+
+**All data structures are implemented using arrays, linked lists, or a combination of the two**. For example, either an array or a linked list can implement a stack or queue, while a hash table may combine both.
+
+- **Arrays can implement** stacks, queues, hash tables, trees, heaps, graphs, matrices, tensors (arrays of dimension $\geq 3$), and more.
+- **Linked lists can implement** stacks, queues, hash tables, trees, heaps, graphs, and more.
+
+A linked list can still change length at runtime after initialization, so it is called a dynamic data structure. An array has a fixed length after initialization, so it is called a static data structure. Reallocating memory can nevertheless give an array some flexibility in length.
+
+!!! tip
+
+    If you find physical structure difficult to visualize, try reading the next chapter and then returning to this section.

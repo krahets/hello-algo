@@ -10,14 +10,14 @@ pub struct Pair {
     pub key: i32,
     pub val: String,
 }
-/* Hash table based on array implementation */
+/* Array-based hash table */
 pub struct ArrayHashMap {
     buckets: Vec<Option<Pair>>,
 }
 
 impl ArrayHashMap {
     pub fn new() -> ArrayHashMap {
-        // Initialize array with 100 buckets
+        // Initialize an array with 100 buckets
         Self {
             buckets: vec![None; 100],
         }
@@ -28,13 +28,13 @@ impl ArrayHashMap {
         key as usize % 100
     }
 
-    /* Query operation */
+    /* Look up a value */
     pub fn get(&self, key: i32) -> Option<&String> {
         let index = self.hash_func(key);
         self.buckets[index].as_ref().map(|pair| &pair.val)
     }
 
-    /* Add operation */
+    /* Insert a key-value pair */
     pub fn put(&mut self, key: i32, val: &str) {
         let index = self.hash_func(key);
         self.buckets[index] = Some(Pair {
@@ -43,10 +43,10 @@ impl ArrayHashMap {
         });
     }
 
-    /* Remove operation */
+    /* Remove a key-value pair */
     pub fn remove(&mut self, key: i32) {
         let index = self.hash_func(key);
-        // Set to None to represent removal
+        // Set the slot to None to remove the entry
         self.buckets[index] = None;
     }
 
@@ -74,7 +74,7 @@ impl ArrayHashMap {
             .collect()
     }
 
-    /* Print hash table */
+    /* Print the hash table */
     pub fn print(&self) {
         for pair in self.entry_set() {
             println!("{} -> {}", pair.key, pair.val);
@@ -83,41 +83,41 @@ impl ArrayHashMap {
 }
 
 fn main() {
-    /* Initialize hash table */
+    /* Initialize the hash table */
     let mut map = ArrayHashMap::new();
-    /* Add operation */
-    // Add key-value pair (key, value) to hash table
+    /*Insert a key-value pair */
+    // Insert the pair (key, value) into the hash table
     map.put(12836, "Xiao Ha");
     map.put(15937, "Xiao Luo");
     map.put(16750, "Xiao Suan");
     map.put(13276, "Xiao Fa");
     map.put(10583, "Xiao Ya");
-    println!("\nAfter adding is complete, hash table is\nKey -> Value");
+    println!("\nHash table after insertion:\nKey -> Value");
     map.print();
 
-    /* Query operation */
-    // Input key into hash table to get value
+    /* Look up a value */
+    // Look up key in the hash table to get value
     let name = map.get(15937).unwrap();
-    println!("\nInput student ID 15937, found name {}", name);
+    println!("\nName for student ID 15937: {}", name);
 
-    /* Remove operation */
-    // Remove key-value pair (key, value) from hash table
+    /* Remove a key-value pair */
+    // Remove the pair (key, value) from the hash table
     map.remove(10583);
-    println!("\nAfter removing 10583, hash table is\nKey -> Value");
+    println!("\nHash table after removing 10583:\nKey -> Value");
     map.print();
 
-    /* Traverse hash table */
-    println!("\nTraverse key-value pairs Key->Value");
+    /* Iterate over the hash table */
+    println!("\nIterate over key-value pairs (Key->Value)");
     for pair in map.entry_set() {
         println!("{} -> {}", pair.key, pair.val);
     }
 
-    println!("\nTraverse keys only Key");
+    println!("\nIterate over keys only");
     for key in map.key_set() {
         println!("{}", key);
     }
 
-    println!("\nTraverse values only Value");
+    println!("\nIterate over values only");
     for val in map.value_set() {
         println!("{}", val);
     }

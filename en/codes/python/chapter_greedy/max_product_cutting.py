@@ -8,19 +8,19 @@ import math
 
 
 def max_product_cutting(n: int) -> int:
-    """Max product cutting: Greedy algorithm"""
-    # When n <= 3, must cut out a 1
+    """Greedy maximum product algorithm"""
+    # When n <= 3, one piece must be 1
     if n <= 3:
         return 1 * (n - 1)
-    # Greedily cut out 3, a is the number of 3s, b is the remainder
+    # Greedily cut off pieces of size 3. Let a be their count and b the remainder
     a, b = n // 3, n % 3
     if b == 1:
-        # When the remainder is 1, convert a pair of 1 * 3 to 2 * 2
+        # If the remainder is 1, replace one pair 1 * 3 with 2 * 2
         return int(math.pow(3, a - 1)) * 2 * 2
     if b == 2:
-        # When the remainder is 2, do nothing
+        # If the remainder is 2, leave it as is
         return int(math.pow(3, a)) * 2
-    # When the remainder is 0, do nothing
+    # If the remainder is 0, no adjustment is needed
     return int(math.pow(3, a))
 
 
@@ -30,4 +30,4 @@ if __name__ == "__main__":
 
     # Greedy algorithm
     res = max_product_cutting(n)
-    print(f"Max product cutting is {res}")
+    print(f"The maximum product after cutting is {res}")

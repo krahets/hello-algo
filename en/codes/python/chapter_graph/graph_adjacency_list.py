@@ -12,11 +12,11 @@ from modules import Vertex, vals_to_vets
 
 
 class GraphAdjList:
-    """Undirected graph class based on adjacency list"""
+    """Undirected graph represented by an adjacency list"""
 
     def __init__(self, edges: list[list[Vertex]]):
         """Constructor"""
-        # Adjacency list, key: vertex, value: all adjacent vertices of that vertex
+        # Adjacency list: each vertex maps to its neighbors
         self.adj_list = dict[Vertex, list[Vertex]]()
         # Add all vertices and edges
         for edge in edges:
@@ -25,45 +25,45 @@ class GraphAdjList:
             self.add_edge(edge[0], edge[1])
 
     def size(self) -> int:
-        """Get the number of vertices"""
+        """Get the vertex count"""
         return len(self.adj_list)
 
     def add_edge(self, vet1: Vertex, vet2: Vertex):
-        """Add edge"""
+        """Add an edge"""
         if vet1 not in self.adj_list or vet2 not in self.adj_list or vet1 == vet2:
             raise ValueError()
-        # Add edge vet1 - vet2
+        # Add the edge vet1 - vet2
         self.adj_list[vet1].append(vet2)
         self.adj_list[vet2].append(vet1)
 
     def remove_edge(self, vet1: Vertex, vet2: Vertex):
-        """Remove edge"""
+        """Remove an edge"""
         if vet1 not in self.adj_list or vet2 not in self.adj_list or vet1 == vet2:
             raise ValueError()
-        # Remove edge vet1 - vet2
+        # Remove the edge vet1 - vet2
         self.adj_list[vet1].remove(vet2)
         self.adj_list[vet2].remove(vet1)
 
     def add_vertex(self, vet: Vertex):
-        """Add vertex"""
+        """Add a vertex"""
         if vet in self.adj_list:
             return
-        # Add a new linked list in the adjacency list
+        # Add a new linked list to the adjacency list
         self.adj_list[vet] = []
 
     def remove_vertex(self, vet: Vertex):
-        """Remove vertex"""
+        """Remove a vertex"""
         if vet not in self.adj_list:
             raise ValueError()
-        # Remove the linked list corresponding to vertex vet in the adjacency list
+        # Remove the linked list for vertex vet from the adjacency list
         self.adj_list.pop(vet)
-        # Traverse the linked lists of other vertices and remove all edges containing vet
+        # Traverse the other vertices' lists and remove every edge incident to vet
         for vertex in self.adj_list:
             if vet in self.adj_list[vertex]:
                 self.adj_list[vertex].remove(vet)
 
     def print(self):
-        """Print adjacency list"""
+        """Print the adjacency list"""
         print("Adjacency list =")
         for vertex in self.adj_list:
             tmp = [v.val for v in self.adj_list[vertex]]
@@ -72,7 +72,7 @@ class GraphAdjList:
 
 """Driver Code"""
 if __name__ == "__main__":
-    # Initialize undirected graph
+    # Initialize an undirected graph
     v = vals_to_vets([1, 3, 2, 5, 4])
     edges = [
         [v[0], v[1]],
@@ -83,29 +83,29 @@ if __name__ == "__main__":
         [v[3], v[4]],
     ]
     graph = GraphAdjList(edges)
-    print("\nAfter initialization, the graph is")
+    print("\nGraph after initialization:")
     graph.print()
 
-    # Add edge
-    # Vertices 1, 2 are v[0], v[2]
+    # Add an edge
+    # Vertices 1 and 2 are v[0] and v[2], respectively
     graph.add_edge(v[0], v[2])
-    print("\nAfter adding edge 1-2, the graph is")
+    print("\nGraph after adding edge 1-2:")
     graph.print()
 
-    # Remove edge
-    # Vertices 1, 3 are v[0], v[1]
+    # Remove an edge
+    # Vertices 1 and 3 are v[0] and v[1], respectively
     graph.remove_edge(v[0], v[1])
-    print("\nAfter removing edge 1-3, the graph is")
+    print("\nGraph after removing edge 1-3:")
     graph.print()
 
-    # Add vertex
+    # Add a vertex
     v5 = Vertex(6)
     graph.add_vertex(v5)
-    print("\nAfter adding vertex 6, the graph is")
+    print("\nGraph after adding vertex 6:")
     graph.print()
 
-    # Remove vertex
+    # Remove a vertex
     # Vertex 3 is v[1]
     graph.remove_vertex(v[1])
-    print("\nAfter removing vertex 3, the graph is")
+    print("\nGraph after removing vertex 3:")
     graph.print()

@@ -4,41 +4,41 @@
  * Author: Zhuo Qinyue (1403450829@qq.com)
  */
 
-/* Driver Code */
-/* Get the length of the double-ended queue */
-// JavaScript has no built-in deque, can only use Array as deque
+/* Driver code */
+/* Initialize the deque */
+// JavaScript has no built-in deque, so use an Array as a deque
 const deque = [];
 
-/* Elements enqueue */
+/* Add elements to the deque */
 deque.push(2);
 deque.push(5);
 deque.push(4);
-// Note: due to array, unshift() method has O(n) time complexity
+// unshift() takes O(n) time because the deque uses an array
 deque.unshift(3);
 deque.unshift(1);
-console.log('Double-ended queue deque = ', deque);
+console.log('deque = ', deque);
 
-/* Update element */
+/* Peek at the front and rear elements */
 const peekFirst = deque[0];
-console.log('Front element peekFirst = ' + peekFirst);
+console.log('Front element (peekFirst) = ' + peekFirst);
 const peekLast = deque[deque.length - 1];
-console.log('Rear element peekLast = ' + peekLast);
+console.log('Rear element (peekLast) = ' + peekLast);
 
-/* Element dequeue */
-// Note: due to array, shift() method has O(n) time complexity
+/* Remove elements from both ends */
+// shift() takes O(n) time because the deque uses an array
 const popFront = deque.shift();
 console.log(
-    'Front dequeue element popFront = ' + popFront + ', after front dequeue, deque = ' + deque
+    'Removed from the front (popFront) = ' + popFront + ', deque after removal = ' + deque
 );
 const popBack = deque.pop();
 console.log(
-    'Dequeue rear element popBack = ' + popBack + ', after rear dequeue, deque = ' + deque
+    'Removed from the rear (popBack) = ' + popBack + ', deque after removal = ' + deque
 );
 
-/* Get the length of the double-ended queue */
+/* Get the deque size */
 const size = deque.length;
-console.log('Double-ended queue length size = ' + size);
+console.log('Deque size = ' + size);
 
-/* Check if the double-ended queue is empty */
+/* Check whether the deque is empty */
 const isEmpty = size === 0;
-console.log('Double-ended queue is empty = ' + isEmpty);
+console.log('Deque is empty = ' + isEmpty);

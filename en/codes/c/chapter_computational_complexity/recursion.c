@@ -8,28 +8,28 @@
 
 /* Recursion */
 int recur(int n) {
-    // Termination condition
+    // Base case
     if (n == 1)
         return 1;
-    // Recurse: recursive call
+    // Descend: make a recursive call
     int res = recur(n - 1);
-    // Return: return result
+    // Unwind: return the result
     return n + res;
 }
 
-/* Simulate recursion using iteration */
+/* Simulate recursion with iteration */
 int forLoopRecur(int n) {
-    int stack[1000]; // Use a large array to simulate stack
-    int top = -1;    // Stack top index
+    int stack[1000]; // Use a large array as a stack
+    int top = -1;    // Index of the top of the stack
     int res = 0;
-    // Recurse: recursive call
+    // Descend: make a recursive call
     for (int i = n; i > 0; i--) {
-        // Simulate "recurse" with "push"
+        // Push to simulate descending
         stack[1 + top++] = i;
     }
-    // Return: return result
+    // Unwind: return the result
     while (top >= 0) {
-        // Simulate "return" with "pop"
+        // Pop to simulate unwinding
         res += stack[top--];
     }
     // res = 1+2+3+...+n
@@ -38,21 +38,21 @@ int forLoopRecur(int n) {
 
 /* Tail recursion */
 int tailRecur(int n, int res) {
-    // Termination condition
+    // Base case
     if (n == 0)
         return res;
-    // Tail recursive call
+    // Tail call
     return tailRecur(n - 1, res + n);
 }
 
-/* Fibonacci sequence: recursion */
+/* Fibonacci sequence using recursion */
 int fib(int n) {
-    // Termination condition f(1) = 0, f(2) = 1
+    // Base cases: f(1) = 0, f(2) = 1
     if (n == 1 || n == 2)
         return n - 1;
-    // Recursive call f(n) = f(n-1) + f(n-2)
+    // Recursive calls: f(n) = f(n-1) + f(n-2)
     int res = fib(n - 1) + fib(n - 2);
-    // Return result f(n)
+    // Return the result f(n)
     return res;
 }
 
@@ -62,16 +62,16 @@ int main() {
     int res;
 
     res = recur(n);
-    printf("\nRecursion sum result res = %d\n", res);
+    printf("\nRecursive sum: res = %d\n", res);
 
     res = forLoopRecur(n);
-    printf("\nUsing iteration to simulate recursion sum result res = %d\n", res);
+    printf("\nSum using simulated recursion: res = %d\n", res);
 
     res = tailRecur(n, 0);
-    printf("\nTail recursion sum result res = %d\n", res);
+    printf("\nTail-recursive sum: res = %d\n", res);
 
     res = fib(n);
-    printf("\nThe %dth Fibonacci number is %d\n", n, res);
+    printf("\nFibonacci term %d is %d\n", n, res);
 
     return 0;
 }

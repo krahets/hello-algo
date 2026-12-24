@@ -6,10 +6,10 @@
 
 #include "../utils/common.hpp"
 
-/* 連結リストに基づくキュークラス */
+/* 連結リストを使ったキュー */
 class LinkedListQueue {
   private:
-    ListNode *front, *rear; // 先頭ノードfront、末尾ノードrear
+    ListNode *front, *rear; // front は先頭ノード、rear は末尾ノードを指す
     int queSize;
 
   public:
@@ -20,30 +20,30 @@ class LinkedListQueue {
     }
 
     ~LinkedListQueue() {
-        // 連結リストを走査、ノードを削除、メモリを解放
+        // 連結リストをたどり、各ノードを削除してメモリを解放する
         freeMemoryLinkedList(front);
     }
 
-    /* キューの長さを取得 */
+    /* キューの要素数を取得する */
     int size() {
         return queSize;
     }
 
-    /* キューが空かどうかを判定 */
+    /* キューが空かどうかを判定する */
     bool isEmpty() {
         return queSize == 0;
     }
 
-    /* エンキュー */
+    /* エンキューする */
     void push(int num) {
-        // 末尾ノードの後ろにnumを追加
+        // 値が num のノードを末尾ノードの後ろに追加する
         ListNode *node = new ListNode(num);
-        // キューが空の場合、先頭と末尾ノードの両方をそのノードに向ける
+        // キューが空なら、先頭と末尾の両方がこのノードを指すようにする
         if (front == nullptr) {
             front = node;
             rear = node;
         }
-        // キューが空でない場合、そのノードを末尾ノードの後ろに追加
+        // キューが空でなければ、このノードを末尾ノードの後ろにつなぐ
         else {
             rear->next = node;
             rear = node;
@@ -51,26 +51,26 @@ class LinkedListQueue {
         queSize++;
     }
 
-    /* デキュー */
+    /* デキューする */
     int pop() {
         int num = peek();
-        // 先頭ノードを削除
+        // 先頭ノードを削除する
         ListNode *tmp = front;
         front = front->next;
-        // メモリを解放
+        // メモリを解放する
         delete tmp;
         queSize--;
         return num;
     }
 
-    /* 先頭要素にアクセス */
+    /* キューの先頭要素を参照する */
     int peek() {
         if (size() == 0)
-            throw out_of_range("Queue is empty");
+            throw out_of_range("キューが空です");
         return front->val;
     }
 
-    /* 連結リストをVectorに変換して返却 */
+    /* 連結リストを vector に変換して返す */
     vector<int> toVector() {
         ListNode *node = front;
         vector<int> res(size());
@@ -82,38 +82,38 @@ class LinkedListQueue {
     }
 };
 
-/* ドライバーコード */
+/* 実行例 */
 int main() {
-    /* キューを初期化 */
+    /* キューを初期化する */
     LinkedListQueue *queue = new LinkedListQueue();
 
-    /* 要素エンキュー */
+    /* 要素をキューに追加する */
     queue->push(1);
     queue->push(3);
     queue->push(2);
     queue->push(5);
     queue->push(4);
-    cout << "Queue queue = ";
+    cout << "キュー queue = ";
     printVector(queue->toVector());
 
-    /* 先頭要素にアクセス */
+    /* キューの先頭要素を参照する */
     int peek = queue->peek();
-    cout << "Front element peek = " << peek << endl;
+    cout << "先頭要素 peek = " << peek << endl;
 
-    /* 要素デキュー */
+    /* キューから要素を取り出す */
     peek = queue->pop();
-    cout << "Element dequeued = " << peek << ", after dequeuing";
+    cout << "デキューした要素 pop = " << peek << "、デキュー後の queue = ";
     printVector(queue->toVector());
 
-    /* キューの長さを取得 */
+    /* キューの要素数を取得する */
     int size = queue->size();
-    cout << "Length of the queue size = " << size << endl;
+    cout << "キューの要素数 size = " << size << endl;
 
-    /* キューが空かどうかを判定 */
+    /* キューが空かどうかを判定する */
     bool empty = queue->isEmpty();
-    cout << "Is the queue empty = " << empty << endl;
+    cout << "キューは空か = " << empty << endl;
 
-    // メモリを解放
+    // メモリを解放する
     delete queue;
 
     return 0;

@@ -6,26 +6,26 @@
 
 import { ListNode } from '../modules/ListNode';
 
-/* Stack based on linked list implementation */
+/* Stack backed by a linked list */
 class LinkedListStack {
-    private stackPeek: ListNode | null; // Use head node as stack top
-    private stkSize: number = 0; // Stack length
+    private stackPeek: ListNode | null; // Use the head node as the top of the stack
+    private stkSize: number = 0; // Stack size
 
     constructor() {
         this.stackPeek = null;
     }
 
-    /* Get the length of the stack */
+    /* Get the stack size */
     get size(): number {
         return this.stkSize;
     }
 
-    /* Check if the stack is empty */
+    /* Check whether the stack is empty */
     isEmpty(): boolean {
         return this.size === 0;
     }
 
-    /* Push */
+    /* Push an element onto the stack */
     push(num: number): void {
         const node = new ListNode(num);
         node.next = this.stackPeek;
@@ -33,7 +33,7 @@ class LinkedListStack {
         this.stkSize++;
     }
 
-    /* Pop */
+    /* Remove and return the top element */
     pop(): number {
         const num = this.peek();
         if (!this.stackPeek) throw new Error('Stack is empty');
@@ -42,13 +42,13 @@ class LinkedListStack {
         return num;
     }
 
-    /* Return list for printing */
+    /* Peek at the top element */
     peek(): number {
         if (!this.stackPeek) throw new Error('Stack is empty');
         return this.stackPeek.val;
     }
 
-    /* Convert linked list to Array and return */
+    /* Return the linked list elements as an array */
     toArray(): number[] {
         let node = this.stackPeek;
         const res = new Array<number>(this.size);
@@ -60,31 +60,31 @@ class LinkedListStack {
     }
 }
 
-/* Driver Code */
-/* Access top of the stack element */
+/* Driver code */
+/* Initialize the stack */
 const stack = new LinkedListStack();
 
-/* Elements push onto stack */
+/* Push elements onto the stack */
 stack.push(1);
 stack.push(3);
 stack.push(2);
 stack.push(5);
 stack.push(4);
-console.log('Stack stack = ' + stack.toArray());
+console.log('stack = ' + stack.toArray());
 
-/* Return list for printing */
+/* Peek at the top element */
 const peek = stack.peek();
-console.log('Stack top element peek = ' + peek);
+console.log('Top element (peek) = ' + peek);
 
-/* Element pop from stack */
+/* Pop the top element */
 const pop = stack.pop();
-console.log('Pop element pop = ' + pop + ', after pop, stack = ' + stack.toArray());
+console.log('Popped element (pop) = ' + pop + ', stack after the pop = ' + stack.toArray());
 
-/* Get the length of the stack */
+/* Get the stack size */
 const size = stack.size;
-console.log('Stack length size = ' + size);
+console.log('Stack size = ' + size);
 
-/* Check if empty */
+/* Check whether the stack is empty */
 const isEmpty = stack.isEmpty();
 console.log('Stack is empty = ' + isEmpty);
 

@@ -6,23 +6,23 @@
 
 #include "../utils/common.hpp"
 
-/* 階段登り：動的プログラミング */
+/* 階段の登り方：動的計画法 */
 int climbingStairsDP(int n) {
     if (n == 1 || n == 2)
         return n;
-    // DPテーブルを初期化し、部分問題の解を格納するために使用
+    // 部分問題の解を格納する dp テーブルを初期化する
     vector<int> dp(n + 1);
-    // 初期状態：最小の部分問題の解を事前設定
+    // 初期状態：最小の部分問題の解を設定する
     dp[1] = 1;
     dp[2] = 2;
-    // 状態遷移：小さな問題から大きな部分問題を段階的に解く
+    // 状態遷移：小さな部分問題から順に大きな部分問題を解く
     for (int i = 3; i <= n; i++) {
         dp[i] = dp[i - 1] + dp[i - 2];
     }
     return dp[n];
 }
 
-/* 階段登り：空間最適化動的プログラミング */
+/* 階段の登り方：使用メモリを削減した動的計画法 */
 int climbingStairsDPComp(int n) {
     if (n == 1 || n == 2)
         return n;
@@ -35,15 +35,15 @@ int climbingStairsDPComp(int n) {
     return b;
 }
 
-/* ドライバーコード */
+/* 実行例 */
 int main() {
     int n = 9;
 
     int res = climbingStairsDP(n);
-    cout << n << "段の階段を登る解は" << res << "通りです" << endl;
+    cout << "全 " << n << " 段の階段の登り方は " << res << " 通り" << endl;
 
     res = climbingStairsDPComp(n);
-    cout << n << "段の階段を登る解は" << res << "通りです" << endl;
+    cout << "全 " << n << " 段の階段の登り方は " << res << " 通り" << endl;
 
     return 0;
 }

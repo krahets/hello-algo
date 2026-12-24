@@ -8,54 +8,54 @@ from math import inf
 
 
 def min_path_sum_dfs(grid: list[list[int]], i: int, j: int) -> int:
-    """Minimum path sum: Brute-force search"""
-    # If it's the top-left cell, terminate the search
+    """Minimum path sum with brute-force search"""
+    # Stop searching at the top-left cell
     if i == 0 and j == 0:
         return grid[0][0]
-    # If row or column index is out of bounds, return +∞ cost
+    # Return a cost of +∞ if either index is out of bounds
     if i < 0 or j < 0:
         return inf
-    # Calculate the minimum path cost from top-left to (i-1, j) and (i, j-1)
+    # Find the minimum path costs from the top left to (i-1, j) and (i, j-1)
     up = min_path_sum_dfs(grid, i - 1, j)
     left = min_path_sum_dfs(grid, i, j - 1)
-    # Return the minimum path cost from top-left to (i, j)
+    # Return the minimum path cost from the top left to (i, j)
     return min(left, up) + grid[i][j]
 
 
 def min_path_sum_dfs_mem(
     grid: list[list[int]], mem: list[list[int]], i: int, j: int
 ) -> int:
-    """Minimum path sum: Memoization search"""
-    # If it's the top-left cell, terminate the search
+    """Minimum path sum with memoized search"""
+    # Stop searching at the top-left cell
     if i == 0 and j == 0:
         return grid[0][0]
-    # If row or column index is out of bounds, return +∞ cost
+    # Return a cost of +∞ if either index is out of bounds
     if i < 0 or j < 0:
         return inf
-    # If there's a record, return it directly
+    # Return the cached result if available
     if mem[i][j] != -1:
         return mem[i][j]
-    # Minimum path cost for left and upper cells
+    # Minimum path costs for the cells to the left and above
     up = min_path_sum_dfs_mem(grid, mem, i - 1, j)
     left = min_path_sum_dfs_mem(grid, mem, i, j - 1)
-    # Record and return the minimum path cost from top-left to (i, j)
+    # Cache and return the minimum path cost from the top left to (i, j)
     mem[i][j] = min(left, up) + grid[i][j]
     return mem[i][j]
 
 
 def min_path_sum_dp(grid: list[list[int]]) -> int:
-    """Minimum path sum: Dynamic programming"""
+    """Minimum path sum with dynamic programming"""
     n, m = len(grid), len(grid[0])
-    # Initialize dp table
+    # Initialize the dp table
     dp = [[0] * m for _ in range(n)]
     dp[0][0] = grid[0][0]
-    # State transition: first row
+    # State transitions for the first row
     for j in range(1, m):
         dp[0][j] = dp[0][j - 1] + grid[0][j]
-    # State transition: first column
+    # State transitions for the first column
     for i in range(1, n):
         dp[i][0] = dp[i - 1][0] + grid[i][0]
-    # State transition: rest of the rows and columns
+    # State transitions for the remaining rows and columns
     for i in range(1, n):
         for j in range(1, m):
             dp[i][j] = min(dp[i][j - 1], dp[i - 1][j]) + grid[i][j]
@@ -63,19 +63,19 @@ def min_path_sum_dp(grid: list[list[int]]) -> int:
 
 
 def min_path_sum_dp_comp(grid: list[list[int]]) -> int:
-    """Minimum path sum: Space-optimized dynamic programming"""
+    """Minimum path sum with space-optimized dynamic programming"""
     n, m = len(grid), len(grid[0])
-    # Initialize dp table
+    # Initialize the dp table
     dp = [0] * m
-    # State transition: first row
+    # State transitions for the first row
     dp[0] = grid[0][0]
     for j in range(1, m):
         dp[j] = dp[j - 1] + grid[0][j]
-    # State transition: rest of the rows
+    # State transitions for the remaining rows
     for i in range(1, n):
-        # State transition: first column
+        # State transitions for the first column
         dp[0] = dp[0] + grid[i][0]
-        # State transition: rest of the columns
+        # State transitions for the remaining columns
         for j in range(1, m):
             dp[j] = min(dp[j - 1], dp[j]) + grid[i][j]
     return dp[m - 1]
@@ -88,17 +88,17 @@ if __name__ == "__main__":
 
     # Brute-force search
     res = min_path_sum_dfs(grid, n - 1, m - 1)
-    print(f"The minimum path sum from top-left to bottom-right is {res}")
+    print(f"Minimum path sum from the top left to the bottom right: {res}")
 
-    # Memoization search
+    # Memoized search
     mem = [[-1] * m for _ in range(n)]
     res = min_path_sum_dfs_mem(grid, mem, n - 1, m - 1)
-    print(f"The minimum path sum from top-left to bottom-right is {res}")
+    print(f"Minimum path sum from the top left to the bottom right: {res}")
 
     # Dynamic programming
     res = min_path_sum_dp(grid)
-    print(f"The minimum path sum from top-left to bottom-right is {res}")
+    print(f"Minimum path sum from the top left to the bottom right: {res}")
 
     # Space-optimized dynamic programming
     res = min_path_sum_dp_comp(grid)
-    print(f"The minimum path sum from top-left to bottom-right is {res}")
+    print(f"Minimum path sum from the top left to the bottom right: {res}")

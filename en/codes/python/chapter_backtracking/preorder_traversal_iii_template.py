@@ -12,60 +12,60 @@ from modules import TreeNode, print_tree, list_to_tree
 
 
 def is_solution(state: list[TreeNode]) -> bool:
-    """Check if the current state is a solution"""
+    """Check whether the current state is a solution"""
     return state and state[-1].val == 7
 
 
 def record_solution(state: list[TreeNode], res: list[list[TreeNode]]):
-    """Record solution"""
+    """Record the solution"""
     res.append(list(state))
 
 
 def is_valid(state: list[TreeNode], choice: TreeNode) -> bool:
-    """Check if the choice is valid under the current state"""
+    """Check whether this choice is valid in the current state"""
     return choice is not None and choice.val != 3
 
 
 def make_choice(state: list[TreeNode], choice: TreeNode):
-    """Update state"""
+    """Update the state"""
     state.append(choice)
 
 
 def undo_choice(state: list[TreeNode], choice: TreeNode):
-    """Restore state"""
+    """Restore the state"""
     state.pop()
 
 
 def backtrack(
     state: list[TreeNode], choices: list[TreeNode], res: list[list[TreeNode]]
 ):
-    """Backtracking algorithm: Example 3"""
-    # Check if it is a solution
+    """Backtracking: example 3"""
+    # Check for a solution
     if is_solution(state):
-        # Record solution
+        # Record the solution
         record_solution(state, res)
-    # Traverse all choices
+    # Try each choice
     for choice in choices:
-        # Pruning: check if the choice is valid
+        # Prune: check whether the choice is valid
         if is_valid(state, choice):
-            # Attempt: make choice, update state
+            # Make a choice and update the state
             make_choice(state, choice)
-            # Proceed to the next round of selection
+            # Make the next choice
             backtrack(state, [choice.left, choice.right], res)
-            # Backtrack: undo choice, restore to previous state
+            # Backtrack: undo the choice to restore the previous state
             undo_choice(state, choice)
 
 
 """Driver Code"""
 if __name__ == "__main__":
     root = list_to_tree([1, 7, 3, 4, 5, 6, 7])
-    print("\nInitialize binary tree")
+    print("\nInitialize the binary tree")
     print_tree(root)
 
-    # Backtracking algorithm
+    # Backtracking
     res = []
     backtrack(state=[], choices=[root], res=res)
 
-    print("\nOutput all paths from root node to node 7, excluding paths with nodes of value 3")
+    print("\nPrint all paths from the root to a node with value 7 that avoid nodes with value 3")
     for path in res:
         print([node.val for node in path])

@@ -1,0 +1,106 @@
+{
+  "context": [
+    "The inputs are a sorted array of positive integers, choices = [3, 4, 5] at indices 0, 1, and 2, and an initial target of target = 9. Elements may be chosen repeatedly, and order does not distinguish combinations. The number inside each circular node is the remaining target: 9 minus the sum of the current prefix. Reaching 0 gives a valid subset."
+  ],
+  "description": [
+    "On entering a call, if the remaining target is 0, record the current combination and return to the previous level, where the loop continues. Otherwise, enumerate candidates choices[i] from index start, subtract each chosen value from the remaining target, and descend one level. Passing start = i to the recursive call allows the current element to be chosen again while skipping earlier indices. Black scissors mark this pruning by index order.",
+    "The candidates are sorted in ascending order. Among indices i ≥ start, the first candidate greater than the remaining target triggers a break as soon as it is compared, ending the current loop. The search makes no recursive call for that candidate or for any larger one that follows. Red scissors mark these branches.",
+    "The figure has 10 circular nodes with nonnegative remaining targets. The table lists the remainder, the restrictions shown, and what happens next for each prefix. The figure does not expand the remainder 1 at [4, 4]. The subsequent break in the table follows from the code."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_backtracking/subset_sum_problem.assets/subset_sum_i.png",
+      "explanation": "The two paths to zero are 9 → 6 → 3 → 0 and 9 → 5 → 0, giving [3, 3, 3] and [4, 5], respectively.",
+      "id": "source-360",
+      "title": "Subset sum I: reaching zero and pruning by index order"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "Start with target 9 and subtract one candidate at each level. Using start=i and a break when a candidate is too large produces [3, 3, 3] and [4, 5].",
+  "tables": [
+    {
+      "caption": "Remaining target and choice restrictions by prefix",
+      "headers": [
+        "Current prefix",
+        "Remaining target",
+        "Available choices",
+        "Restriction or stopping condition shown",
+        "What happens next"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "[]",
+          "9",
+          "3, 4, 5",
+          "None",
+          "The choices leave 6, 5, and 4, respectively"
+        ],
+        [
+          "[3]",
+          "6",
+          "3, 4, 5",
+          "None",
+          "The choices leave 3, 2, and 1, respectively"
+        ],
+        [
+          "[3,3]",
+          "3",
+          "3",
+          "4 and 5 exceed the remainder",
+          "Choose 3 to reach 0. Break on 4."
+        ],
+        [
+          "[3,3,3]",
+          "0",
+          "None",
+          "No further choices",
+          "Record [3,3,3]"
+        ],
+        [
+          "[3,4]",
+          "2",
+          "None",
+          "3 has an earlier index. Both 4 and 5 exceed the remainder.",
+          "Start at 4 and break immediately"
+        ],
+        [
+          "[3,5]",
+          "1",
+          "None",
+          "3 and 4 have earlier indices. 5 exceeds the remainder.",
+          "Start at 5 and break immediately"
+        ],
+        [
+          "[4]",
+          "5",
+          "4, 5",
+          "3 has an earlier index",
+          "Choosing 4 leaves 1. Choosing 5 leaves 0."
+        ],
+        [
+          "[4,4]",
+          "1",
+          "None",
+          "Continuation omitted from the figure",
+          "By the code's rule, start at 4 and break immediately"
+        ],
+        [
+          "[4,5]",
+          "0",
+          "None",
+          "No further choices",
+          "Record [4,5]"
+        ],
+        [
+          "[5]",
+          "4",
+          "None",
+          "3 and 4 have earlier indices. 5 exceeds the remainder.",
+          "Start at 5 and break immediately"
+        ]
+      ]
+    }
+  ],
+  "title": "Subset sum I: reaching zero and pruning by index order"
+}

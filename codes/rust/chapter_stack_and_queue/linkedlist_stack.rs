@@ -4,84 +4,71 @@
  * Author: codingonion (coderonion@gmail.com)
  */
 
-use hello_algo_rust::linked_list::{LinkedList, ListNode};
+use hello_algo_rust::include::{print_util, ListNode};
+
 use std::cell::RefCell;
-use std::fmt;
 use std::rc::Rc;
 
 /* 基于链表实现的栈 */
+#[allow(dead_code)]
 pub struct LinkedListStack<T> {
-    peek: Option<Rc<RefCell<ListNode<T>>>>, // 将头节点作为栈顶
-    size: usize,                            // 栈的长度
+    stack_peek: Option<Rc<RefCell<ListNode<T>>>>, // 将头节点作为栈顶
+    stk_size: usize,                              // 栈的长度
 }
 
-impl<T> LinkedListStack<T> {
-    #[allow(clippy::new_without_default)]
+impl<T: Copy> LinkedListStack<T> {
     pub fn new() -> Self {
         Self {
-            peek: None,
-            size: 0,
+            stack_peek: None,
+            stk_size: 0,
         }
     }
 
     /* 获取栈的长度 */
     pub fn size(&self) -> usize {
-        self.size
+        return self.stk_size;
     }
 
     /* 判断栈是否为空 */
     pub fn is_empty(&self) -> bool {
-        self.size == 0
+        return self.size() == 0;
     }
 
     /* 入栈 */
     pub fn push(&mut self, num: T) {
         let node = ListNode::new(num);
-        node.borrow_mut().next = self.peek.take();
-        self.peek = Some(node);
-        self.size += 1;
+        node.borrow_mut().next = self.stack_peek.take();
+        self.stack_peek = Some(node);
+        self.stk_size += 1;
     }
 
     /* 出栈 */
-    pub fn pop(&mut self) -> Option<T>
-    where
-        T: Clone,
-    {
-        let peek = self.peek.take()?;
-        let val = peek.borrow().val.clone();
-        self.peek = peek.borrow_mut().next.take();
-        self.size -= 1;
-        Some(val)
+    pub fn pop(&mut self) -> Option<T> {
+        self.stack_peek.take().map(|old_head| {
+            self.stack_peek = old_head.borrow_mut().next.take();
+            self.stk_size -= 1;
+
+            old_head.borrow().val
+        })
     }
 
     /* 访问栈顶元素 */
-    pub fn peek(&self) -> &Option<Rc<RefCell<ListNode<T>>>> {
-        &self.peek
+    pub fn peek(&self) -> Option<&Rc<RefCell<ListNode<T>>>> {
+        self.stack_peek.as_ref()
     }
 
     /* 将 List 转化为 Array 并返回 */
-    pub fn to_array(&self) -> Vec<T>
-    where
-        T: Clone,
-    {
-        let mut res = Vec::with_capacity(self.size);
-        let mut next = self.peek.clone();
-        while let Some(node) = next {
-            let borrow = node.borrow();
-            let val = borrow.val.clone();
-            res.push(val);
-            next = borrow.next.clone();
+    pub fn to_array(&self) -> Vec<T> {
+        fn _to_array<T: Sized + Copy>(head: Option<&Rc<RefCell<ListNode<T>>>>) -> Vec<T> {
+            if let Some(node) = head {
+                let mut nums = _to_array(node.borrow().next.as_ref());
+                nums.push(node.borrow().val);
+                return nums;
+            }
+            return Vec::new();
         }
-        res
-    }
-}
 
-impl<T> fmt::Display for LinkedListStack<T>
-where
-    T: fmt::Display,
-{
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", self.peek.display_as_array())
+        _to_array(self.peek())
     }
 }
 
@@ -96,21 +83,23 @@ fn main() {
     stack.push(2);
     stack.push(5);
     stack.push(4);
-    println!("栈 stack = {stack}");
+    print!("栈 stack = ");
+    print_util::print_array(&stack.to_array());
 
     /* 访问栈顶元素 */
-    let peek = stack.peek().as_ref().unwrap().borrow().val;
-    println!("栈顶元素 peek = {peek}");
+    let peek = stack.peek().unwrap().borrow().val;
+    print!("\n栈顶元素 peek = {}", peek);
 
     /* 元素出栈 */
     let pop = stack.pop().unwrap();
-    println!("出栈元素 pop = {pop}，出栈后 stack = {stack}");
+    print!("\n出栈元素 pop = {}，出栈后 stack = ", pop);
+    print_util::print_array(&stack.to_array());
 
     /* 获取栈的长度 */
     let size = stack.size();
-    println!("栈的长度 size = {size}");
+    print!("\n栈的长度 size = {}", size);
 
     /* 判断是否为空 */
     let is_empty = stack.is_empty();
-    println!("栈是否为空 = {is_empty}");
+    print!("\n栈是否为空 = {}", is_empty);
 }

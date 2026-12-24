@@ -6,84 +6,84 @@
 
 /* List class */
 class MyList {
-  late List<int> _arr; // Array (stores list elements)
+  late List<int> _arr; // Array that stores the list elements
   int _capacity = 10; // List capacity
   int _size = 0; // List length (current number of elements)
-  int _extendRatio = 2; // Multiple by which the list capacity is extended each time
+  int _extendRatio = 2; // Factor by which the list capacity grows
 
   /* Constructor */
   MyList() {
     _arr = List.filled(_capacity, 0);
   }
 
-  /* Get list length (current number of elements) */
+  /* Get the list length (current number of elements)*/
   int size() => _size;
 
-  /* Get list capacity */
+  /* Get the list capacity */
   int capacity() => _capacity;
 
-  /* Update element */
+  /* Access an element */
   int get(int index) {
     if (index >= _size) throw RangeError('Index out of bounds');
     return _arr[index];
   }
 
-  /* Add elements at the end */
+  /* Update an element */
   void set(int index, int _num) {
     if (index >= _size) throw RangeError('Index out of bounds');
     _arr[index] = _num;
   }
 
-  /* Direct traversal of list elements */
+  /* Append an element */
   void add(int _num) {
-    // When the number of elements exceeds capacity, trigger the extension mechanism
+    // Increase capacity when the elements would no longer fit
     if (_size == _capacity) extendCapacity();
     _arr[_size] = _num;
-    // Update the number of elements
+    // Update the element count
     _size++;
   }
 
-  /* Sort list */
+  /* Insert an element in the middle */
   void insert(int index, int _num) {
     if (index >= _size) throw RangeError('Index out of bounds');
-    // When the number of elements exceeds capacity, trigger the extension mechanism
+    // Increase capacity when the elements would no longer fit
     if (_size == _capacity) extendCapacity();
-    // Move all elements after index index forward by one position
+    // Shift the elements from index onward one position to the right
     for (var j = _size - 1; j >= index; j--) {
       _arr[j + 1] = _arr[j];
     }
     _arr[index] = _num;
-    // Update the number of elements
+    // Update the element count
     _size++;
   }
 
-  /* Remove element */
+  /* Remove an element */
   int remove(int index) {
     if (index >= _size) throw RangeError('Index out of bounds');
     int _num = _arr[index];
-    // Move all elements after index forward by one position
+    // Shift the elements after index one position to the left
     for (var j = index; j < _size - 1; j++) {
       _arr[j] = _arr[j + 1];
     }
-    // Update the number of elements
+    // Update the element count
     _size--;
     // Return the removed element
     return _num;
   }
 
-  /* Driver Code */
+  /* Increase the list capacity */
   void extendCapacity() {
-    // Create new array with length _extendRatio times original array
+    // Create an array whose length is _extendRatio times the original length
     final _newNums = List.filled(_capacity * _extendRatio, 0);
-    // Copy original array to new array
+    // Copy the original array into the new array
     List.copyRange(_newNums, 0, _arr);
-    // Update _arr reference
+    // Update the reference in _arr
     _arr = _newNums;
-    // Add elements at the end
+    // Update the list capacity
     _capacity = _arr.length;
   }
 
-  /* Convert list to array */
+  /* Convert the list to an array */
   List<int> toArray() {
     List<int> arr = [];
     for (var i = 0; i < _size; i++) {
@@ -95,9 +95,9 @@ class MyList {
 
 /* Driver Code */
 void main() {
-  /* Initialize list */
+  /* Initialize the list */
   MyList nums = MyList();
-  /* Direct traversal of list elements */
+  /* Append an element */
   nums.add(1);
   nums.add(3);
   nums.add(2);
@@ -106,27 +106,27 @@ void main() {
   print(
       'List nums = ${nums.toArray()}, capacity = ${nums.capacity()}, length = ${nums.size()}');
 
-  /* Sort list */
+  /* Insert an element in the middle */
   nums.insert(3, 6);
-  print('Insert number 6 at index 3, get nums = ${nums.toArray()}');
+  print('After inserting 6 at index 3, nums = ${nums.toArray()}');
 
-  /* Remove element */
+  /* Remove an element */
   nums.remove(3);
-  print('Delete element at index 3, get nums = ${nums.toArray()}');
+  print('After removing the element at index 3, nums = ${nums.toArray()}');
 
-  /* Update element */
+  /* Access an element */
   int _num = nums.get(1);
-  print('Access element at index 1, get _num = $_num');
+  print('Reading index 1 gives _num = $_num');
 
-  /* Add elements at the end */
+  /* Update an element */
   nums.set(1, 0);
-  print('Update element at index 1 to 0, get nums = ${nums.toArray()}');
+  print('After setting the element at index 1 to 0, nums = ${nums.toArray()}');
 
-  /* Test capacity expansion mechanism */
+  /* Test capacity growth */
   for (var i = 0; i < 10; i++) {
-    // At i = 5, the list length will exceed the list capacity, triggering the expansion mechanism
+    // At i = 5, the list length would exceed its capacity, so the list grows
     nums.add(i);
   }
   print(
-      'After expansion, list nums = ${nums.toArray()}, capacity = ${nums.capacity()}, length = ${nums.size()}');
+      'After increasing capacity, nums = ${nums.toArray()}, capacity = ${nums.capacity()}, length = ${nums.size()}');
 }

@@ -14,11 +14,11 @@ class Pair:
 
 
 class ArrayHashMap:
-    """Hash table based on array implementation"""
+    """Array-based hash table"""
 
     def __init__(self):
         """Constructor"""
-        # Initialize array with 100 buckets
+        # Initialize an array with 100 buckets
         self.buckets: list[Pair | None] = [None] * 100
 
     def hash_func(self, key: int) -> int:
@@ -27,7 +27,7 @@ class ArrayHashMap:
         return index
 
     def get(self, key: int) -> str | None:
-        """Query operation"""
+        """Look up a value"""
         index: int = self.hash_func(key)
         pair: Pair = self.buckets[index]
         if pair is None:
@@ -35,15 +35,15 @@ class ArrayHashMap:
         return pair.val
 
     def put(self, key: int, val: str):
-        """Add and update operation"""
+        """Insert or update a pair"""
         pair = Pair(key, val)
         index: int = self.hash_func(key)
         self.buckets[index] = pair
 
     def remove(self, key: int):
-        """Remove operation"""
+        """Remove a key-value pair"""
         index: int = self.hash_func(key)
-        # Set to None to represent removal
+        # Set the slot to None to remove the entry
         self.buckets[index] = None
 
     def entry_set(self) -> list[Pair]:
@@ -71,7 +71,7 @@ class ArrayHashMap:
         return result
 
     def print(self):
-        """Print hash table"""
+        """Print the hash table"""
         for pair in self.buckets:
             if pair is not None:
                 print(pair.key, "->", pair.val)
@@ -79,39 +79,39 @@ class ArrayHashMap:
 
 """Driver Code"""
 if __name__ == "__main__":
-    # Initialize hash table
+    # Initialize the hash table
     hmap = ArrayHashMap()
 
-    # Add operation
-    # Add key-value pair (key, value) to the hash table
+    # Insert a key-value pair
+    # Insert the pair (key, value) into the hash table
     hmap.put(12836, "Xiao Ha")
     hmap.put(15937, "Xiao Luo")
     hmap.put(16750, "Xiao Suan")
     hmap.put(13276, "Xiao Fa")
     hmap.put(10583, "Xiao Ya")
-    print("\nAfter adding, the hash table is\nKey -> Value")
+    print("\nHash table after insertion:\nKey -> Value")
     hmap.print()
 
-    # Query operation
-    # Input key into the hash table to get value
+    # Look up a value
+    # Look up key in the hash table to get value
     name = hmap.get(15937)
-    print("\nInput student ID 15937, found name " + name)
+    print("\nName for student ID 15937: " + name)
 
-    # Remove operation
-    # Remove key-value pair (key, value) from the hash table
+    # Remove a key-value pair
+    # Remove the pair (key, value) from the hash table
     hmap.remove(10583)
-    print("\nAfter removing 10583, the hash table is\nKey -> Value")
+    print("\nHash table after removing 10583:\nKey -> Value")
     hmap.print()
 
-    # Traverse hash table
-    print("\nTraverse key-value pairs Key->Value")
+    # Iterate over the hash table
+    print("\nIterate over key-value pairs (Key->Value)")
     for pair in hmap.entry_set():
         print(pair.key, "->", pair.val)
 
-    print("\nTraverse keys only Key")
+    print("\nIterate over keys only")
     for key in hmap.key_set():
         print(key)
 
-    print("\nTraverse values only Value")
+    print("\nIterate over values only")
     for val in hmap.value_set():
         print(val)

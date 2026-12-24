@@ -6,15 +6,15 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 ### Move one disk ###
 def move(src, tar)
-  # Take out a disk from the top of src
+  # Take a disk from the top of src
   pan = src.pop
   # Place the disk on top of tar
   tar << pan
 end
 
-### Solve Tower of Hanoi f(i) ###
+### Solve Tower of Hanoi subproblem f(i) ###
 def dfs(i, src, buf, tar)
-  # If there is only one disk left in src, move it directly to tar
+  # If only one disk remains on src, move it directly to tar
   if i == 1
     move(src, tar)
     return
@@ -28,27 +28,27 @@ def dfs(i, src, buf, tar)
   dfs(i - 1, buf, src, tar)
 end
 
-### Solve Tower of Hanoi ###
+### Solve the Tower of Hanoi ###
 def solve_hanota(_A, _B, _C)
   n = _A.length
   # Move the top n disks from A to C using B
   dfs(n, _A, _B, _C)
 end
 
-### Driver Code ###
+### Driver code ###
 if __FILE__ == $0
-  # The tail of the list is the top of the rod
+  # The end of the list is the top of the peg
   A = [5, 4, 3, 2, 1]
   B = []
   C = []
-  puts "In initial state:"
+  puts "Initial state:"
   puts "A = #{A}"
   puts "B = #{B}"
   puts "C = #{C}"
 
   solve_hanota(A, B, C)
 
-  puts "After disk movement is complete:"
+  puts "After moving the disks:"
   puts "A = #{A}"
   puts "B = #{B}"
   puts "C = #{C}"

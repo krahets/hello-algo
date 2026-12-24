@@ -4,39 +4,39 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
-/* Heap length is n, start heapifying node i, from top to bottom */
+/* Sift down from node i in a heap of size n */
 void siftDown(List<int> nums, int n, int i) {
   while (true) {
-    // If node i is largest or indices l, r are out of bounds, no need to continue heapify, break
+    // Let ma be the index of the largest of nodes i, l, and r
     int l = 2 * i + 1;
     int r = 2 * i + 2;
     int ma = i;
     if (l < n && nums[l] > nums[ma]) ma = l;
     if (r < n && nums[r] > nums[ma]) ma = r;
-    // Swap two nodes
+    // Stop if i is the largest or both child indices l and r are out of bounds
     if (ma == i) break;
-    // Swap two nodes
+    // Swap the two nodes
     int temp = nums[i];
     nums[i] = nums[ma];
     nums[ma] = temp;
-    // Loop downwards heapification
+    // Continue sifting down
     i = ma;
   }
 }
 
 /* Heap sort */
 void heapSort(List<int> nums) {
-  // Build heap operation: heapify all nodes except leaves
+  // Build the heap by sifting down from each non-leaf node
   for (int i = nums.length ~/ 2 - 1; i >= 0; i--) {
     siftDown(nums, nums.length, i);
   }
-  // Extract the largest element from the heap and repeat for n-1 rounds
+  // Extract the maximum from the heap in each of n-1 rounds
   for (int i = nums.length - 1; i > 0; i--) {
-    // Delete node
+    // Swap the root and rightmost leaf (the first and last elements)
     int tmp = nums[0];
     nums[0] = nums[i];
     nums[i] = tmp;
-    // Start heapifying the root node, from top to bottom
+    // Sift down from the root
     siftDown(nums, i, 0);
   }
 }

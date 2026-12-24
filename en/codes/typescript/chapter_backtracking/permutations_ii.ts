@@ -4,30 +4,30 @@
  * Author: Justin (xiefahit@gmail.com)
  */
 
-/* Backtracking algorithm: Permutations II */
+/* Backtracking: permutations II */
 function backtrack(
     state: number[],
     choices: number[],
     selected: boolean[],
     res: number[][]
 ): void {
-    // When the state length equals the number of elements, record the solution
+    // Record a solution when the state contains all the elements
     if (state.length === choices.length) {
         res.push([...state]);
         return;
     }
-    // Traverse all choices
+    // Try each choice
     const duplicated = new Set();
     choices.forEach((choice, i) => {
-        // Pruning: do not allow repeated selection of elements and do not allow repeated selection of equal elements
+        // Skip elements already in use and values already tried at this level
         if (!selected[i] && !duplicated.has(choice)) {
-            // Attempt: make choice, update state
-            duplicated.add(choice); // Record the selected element value
+            // Make a choice and update the state
+            duplicated.add(choice); // Track values already tried
             selected[i] = true;
             state.push(choice);
-            // Proceed to the next round of selection
+            // Make the next choice
             backtrack(state, choices, selected, res);
-            // Backtrack: undo choice, restore to previous state
+            // Backtrack: undo the choice to restore the previous state
             selected[i] = false;
             state.pop();
         }
@@ -41,7 +41,7 @@ function permutationsII(nums: number[]): number[][] {
     return res;
 }
 
-// Driver Code
+// Driver code
 const nums: number[] = [1, 2, 2];
 const res: number[][] = permutationsII(nums);
 

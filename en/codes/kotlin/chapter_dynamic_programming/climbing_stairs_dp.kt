@@ -6,22 +6,22 @@
 
 package chapter_dynamic_programming
 
-/* Climbing stairs: Dynamic programming */
+/* Climbing stairs with dynamic programming */
 fun climbingStairsDP(n: Int): Int {
     if (n == 1 || n == 2) return n
-    // Initialize dp table, used to store solutions to subproblems
+    // Initialize the dp table to store subproblem solutions
     val dp = IntArray(n + 1)
-    // Initial state: preset the solution to the smallest subproblem
+    // Base cases: set the solutions to the smallest subproblems
     dp[1] = 1
     dp[2] = 2
-    // State transition: gradually solve larger subproblems from smaller ones
+    // State transition: solve larger subproblems using smaller ones
     for (i in 3..n) {
         dp[i] = dp[i - 1] + dp[i - 2]
     }
     return dp[n]
 }
 
-/* Climbing stairs: Space-optimized dynamic programming */
+/* Climbing stairs with space-optimized dynamic programming */
 fun climbingStairsDPComp(n: Int): Int {
     if (n == 1 || n == 2) return n
     var a = 1
@@ -34,13 +34,13 @@ fun climbingStairsDPComp(n: Int): Int {
     return b
 }
 
-/* Driver Code */
+/* Driver code */
 fun main() {
     val n = 9
 
     var res = climbingStairsDP(n)
-    println("Climbing $n stairs has $res solutions")
+    println("Climbing $n stairs: $res ways")
 
     res = climbingStairsDPComp(n)
-    println("Climbing $n stairs has $res solutions")
+    println("Climbing $n stairs: $res ways")
 }

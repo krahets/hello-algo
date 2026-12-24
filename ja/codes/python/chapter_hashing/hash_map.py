@@ -12,39 +12,39 @@ from modules import print_dict
 
 """Driver Code"""
 if __name__ == "__main__":
-    # ハッシュテーブルを初期化
+    # ハッシュ表を初期化する
     hmap = dict[int, str]()
 
-    # 追加操作
-    # キー値ペア (key, value) をハッシュテーブルに追加
-    hmap[12836] = "Ha"
-    hmap[15937] = "Luo"
-    hmap[16750] = "Suan"
-    hmap[13276] = "Fa"
-    hmap[10583] = "Ya"
-    print("\n追加後、ハッシュテーブルは\nKey -> Value")
+    # 追加
+    # ハッシュ表にペア (key, value) を追加する
+    hmap[12836] = "小哈"
+    hmap[15937] = "小啰"
+    hmap[16750] = "小算"
+    hmap[13276] = "小法"
+    hmap[10583] = "小鸭"
+    print("\n追加後のハッシュ表\nKey -> Value")
     print_dict(hmap)
 
-    # 照会操作
-    # ハッシュテーブルにキーを入力し、値を取得
+    # 検索
+    # ハッシュ表でキー key に対応する値 value を取得する
     name: str = hmap[15937]
-    print("\n学生ID 15937 を入力、名前 " + name + " が見つかりました")
+    print("\n学籍番号 15937 に対応する名前は " + name)
 
-    # 削除操作
-    # ハッシュテーブルからキー値ペア (key, value) を削除
+    # 削除
+    # ハッシュ表からペア (key, value) を削除する
     hmap.pop(10583)
-    print("\n10583 を削除後、ハッシュテーブルは\nKey -> Value")
+    print("\n10583 を削除した後のハッシュ表\nKey -> Value")
     print_dict(hmap)
 
-    # ハッシュテーブルを走査
-    print("\nキー値ペアを走査 Key->Value")
+    # ハッシュ表を走査する
+    print("\nキーと値のペアを順に表示 Key->Value")
     for key, value in hmap.items():
         print(key, "->", value)
 
-    print("\nキーを個別に走査 Key")
+    print("\nキーだけを順に表示 Key")
     for key in hmap.keys():
         print(key)
 
-    print("\n値を個別に走査 Value")
+    print("\n値だけを順に表示 Value")
     for val in hmap.values():
         print(val)

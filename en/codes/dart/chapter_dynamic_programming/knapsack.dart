@@ -6,24 +6,24 @@
 
 import 'dart:math';
 
-/* 0-1 knapsack: Brute-force search */
+/* 0-1 knapsack with brute-force search */
 int knapsackDFS(List<int> wgt, List<int> val, int i, int c) {
-  // If all items have been selected or knapsack has no remaining capacity, return value 0
+  // Return a value of 0 if all items have been considered or no capacity remains
   if (i == 0 || c == 0) {
     return 0;
   }
-  // If exceeds knapsack capacity, can only choose not to put it in
+  // If the item exceeds the remaining capacity, we can only skip it
   if (wgt[i - 1] > c) {
     return knapsackDFS(wgt, val, i - 1, c);
   }
-  // Calculate the maximum value of not putting in and putting in item i
+  // Compute the maximum values for skipping and taking item i
   int no = knapsackDFS(wgt, val, i - 1, c);
   int yes = knapsackDFS(wgt, val, i - 1, c - wgt[i - 1]) + val[i - 1];
-  // Return the larger value of the two options
+  // Return the larger of the two values
   return max(no, yes);
 }
 
-/* 0-1 knapsack: Memoization search */
+/* 0-1 knapsack with memoized search */
 int knapsackDFSMem(
   List<int> wgt,
   List<int> val,
@@ -31,39 +31,39 @@ int knapsackDFSMem(
   int i,
   int c,
 ) {
-  // If all items have been selected or knapsack has no remaining capacity, return value 0
+  // Return a value of 0 if all items have been considered or no capacity remains
   if (i == 0 || c == 0) {
     return 0;
   }
-  // If there's a record, return it directly
+  // Return the cached result if available
   if (mem[i][c] != -1) {
     return mem[i][c];
   }
-  // If exceeds knapsack capacity, can only choose not to put it in
+  // If the item exceeds the remaining capacity, we can only skip it
   if (wgt[i - 1] > c) {
     return knapsackDFSMem(wgt, val, mem, i - 1, c);
   }
-  // Calculate the maximum value of not putting in and putting in item i
+  // Compute the maximum values for skipping and taking item i
   int no = knapsackDFSMem(wgt, val, mem, i - 1, c);
   int yes = knapsackDFSMem(wgt, val, mem, i - 1, c - wgt[i - 1]) + val[i - 1];
-  // Record and return the larger value of the two options
+  // Cache and return the larger of the two values
   mem[i][c] = max(no, yes);
   return mem[i][c];
 }
 
-/* 0-1 knapsack: Dynamic programming */
+/* 0-1 knapsack with dynamic programming */
 int knapsackDP(List<int> wgt, List<int> val, int cap) {
   int n = wgt.length;
-  // Initialize dp table
+  // Initialize the dp table
   List<List<int>> dp = List.generate(n + 1, (index) => List.filled(cap + 1, 0));
   // State transition
   for (int i = 1; i <= n; i++) {
     for (int c = 1; c <= cap; c++) {
       if (wgt[i - 1] > c) {
-        // If exceeds knapsack capacity, don't select item i
+        // Skip item i if its weight exceeds the capacity
         dp[i][c] = dp[i - 1][c];
       } else {
-        // The larger value between not selecting and selecting item i
+        // Take the larger value from skipping or taking item i
         dp[i][c] = max(dp[i - 1][c], dp[i - 1][c - wgt[i - 1]] + val[i - 1]);
       }
     }
@@ -71,17 +71,17 @@ int knapsackDP(List<int> wgt, List<int> val, int cap) {
   return dp[n][cap];
 }
 
-/* 0-1 knapsack: Space-optimized dynamic programming */
+/* 0-1 knapsack with space-optimized dynamic programming */
 int knapsackDPComp(List<int> wgt, List<int> val, int cap) {
   int n = wgt.length;
-  // Initialize dp table
+  // Initialize the dp table
   List<int> dp = List.filled(cap + 1, 0);
   // State transition
   for (int i = 1; i <= n; i++) {
-    // Traverse in reverse order
+    // Iterate in descending order
     for (int c = cap; c >= 1; c--) {
       if (wgt[i - 1] <= c) {
-        // The larger value between not selecting and selecting item i
+        // Take the larger value from skipping or taking item i
         dp[c] = max(dp[c], dp[c - wgt[i - 1]] + val[i - 1]);
       }
     }
@@ -89,7 +89,7 @@ int knapsackDPComp(List<int> wgt, List<int> val, int cap) {
   return dp[cap];
 }
 
-/* Driver Code */
+/* Driver code */
 void main() {
   List<int> wgt = [10, 20, 30, 40, 50];
   List<int> val = [50, 120, 150, 210, 240];
@@ -98,19 +98,19 @@ void main() {
 
   // Brute-force search
   int res = knapsackDFS(wgt, val, n, cap);
-  print("Maximum item value not exceeding knapsack capacity is $res");
+  print("Maximum total item value within the weight limit: $res");
 
-  // Memoization search
+  // Memoized search
   List<List<int>> mem =
       List.generate(n + 1, (index) => List.filled(cap + 1, -1));
   res = knapsackDFSMem(wgt, val, mem, n, cap);
-  print("Maximum item value not exceeding knapsack capacity is $res");
+  print("Maximum total item value within the weight limit: $res");
 
   // Dynamic programming
   res = knapsackDP(wgt, val, cap);
-  print("Maximum item value not exceeding knapsack capacity is $res");
+  print("Maximum total item value within the weight limit: $res");
 
   // Space-optimized dynamic programming
   res = knapsackDPComp(wgt, val, cap);
-  print("Maximum item value not exceeding knapsack capacity is $res");
+  print("Maximum total item value within the weight limit: $res");
 }

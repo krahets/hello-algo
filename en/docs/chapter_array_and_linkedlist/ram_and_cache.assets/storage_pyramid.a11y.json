@@ -1,0 +1,55 @@
+{
+  "context": [
+    "The five-level pyramid widens from top to bottom. The top three levels sit inside a green box labeled CPU and are grouped under “Cache” on the left. The fourth level is labeled “Main memory” and the fifth “Disk.”"
+  ],
+  "description": [],
+  "frames": [
+    {
+      "book_path": "chapter_array_and_linkedlist/ram_and_cache.assets/storage_pyramid.png",
+      "explanation": "An upward arrow on the right reads “Speed, price”: higher levels provide faster access at a higher cost per unit of storage. A downward arrow reads “Capacity, persistence”: capacity increases toward the bottom, where HDDs and SSDs can retain data long after power is removed. Cache and main memory are volatile and lose their data when power is removed.",
+      "id": "source-54",
+      "title": "Levels of the computer memory and storage hierarchy"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "The pyramid compares speed, capacity, cost per unit of storage, and persistence across levels.",
+  "tables": [
+    {
+      "caption": "The five storage levels from top to bottom",
+      "headers": [
+        "Level",
+        "Label in the diagram",
+        "Category"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "1, top",
+          "L1 Cache",
+          "Cache inside the CPU"
+        ],
+        [
+          "2",
+          "L2 Cache",
+          "Cache inside the CPU"
+        ],
+        [
+          "3",
+          "L3 Cache",
+          "Cache inside the CPU"
+        ],
+        [
+          "4",
+          "RAM",
+          "Main memory"
+        ],
+        [
+          "5, bottom",
+          "HDD/SSD",
+          "Disk"
+        ]
+      ]
+    }
+  ],
+  "title": "Levels of the computer memory and storage hierarchy"
+}

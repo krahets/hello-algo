@@ -4,13 +4,19 @@ on:
   push:
     branches: ["main"]
     paths:
+      - ".github/workflows/kotlin.yml"
       - "codes/kotlin/**/*.kt"
       - "en/codes/kotlin/**/*.kt"
+      - "ja/codes/kotlin/**/*.kt"
+      - "ko/codes/kotlin/**/*.kt"
   pull_request:
     branches: ["main"]
     paths:
+      - ".github/workflows/kotlin.yml"
       - "codes/kotlin/**/*.kt"
       - "en/codes/kotlin/**/*.kt"
+      - "ja/codes/kotlin/**/*.kt"
+      - "ko/codes/kotlin/**/*.kt"
   workflow_dispatch:
 
 jobs:
@@ -19,11 +25,11 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest]
-        code-dir: ["codes/kotlin", "en/codes/kotlin"]
+        code-dir: ["codes/kotlin", "en/codes/kotlin", "ja/codes/kotlin", "ko/codes/kotlin"]
 
     name: Kotlin on ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4.1.2
+      - uses: actions/checkout@v6
 
       - name: Build JAR
         run: kotlinc ${{ matrix.code-dir }}/**/*.kt -include-runtime -d ${{ matrix.code-dir }}/build/test.jar

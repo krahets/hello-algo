@@ -28,8 +28,8 @@ function mulHash(key: string): number {
 function xorHash(key: string): number {
     let hash = 0;
     const MODULUS = 1000000007;
-    for (const c of key) {
-        hash ^= c.charCodeAt(0);
+    for (const b of new TextEncoder().encode(key)) {
+        hash ^= b;
     }
     return hash % MODULUS;
 }
@@ -44,8 +44,8 @@ function rotHash(key: string): number {
     return hash;
 }
 
-/* Driver Code */
-const key = 'Hello 演算法';
+/* 主程式 */
+const key = 'Hello 算法';
 
 let hash = addHash(key);
 console.log('加法雜湊值為 ' + hash);

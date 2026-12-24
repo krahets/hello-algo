@@ -6,31 +6,31 @@
 
 const { printHeap } = require('../modules/PrintUtil');
 
-/* Max heap class */
+/* Max-heap class */
 class MaxHeap {
     #maxHeap;
 
-    /* Constructor, build empty heap or build heap from input list */
+    /* Constructor: create an empty heap or build one from the input list */
     constructor(nums) {
-        // Add list elements to heap as is
+        // Copy the list elements into the heap in their original order
         this.#maxHeap = nums === undefined ? [] : [...nums];
-        // Heapify all nodes except leaf nodes
+        // Heapify all non-leaf nodes
         for (let i = this.#parent(this.size() - 1); i >= 0; i--) {
             this.#siftDown(i);
         }
     }
 
-    /* Get index of left child node */
+    /* Get the left child index */
     #left(i) {
         return 2 * i + 1;
     }
 
-    /* Get index of right child node */
+    /* Get the right child index */
     #right(i) {
         return 2 * i + 2;
     }
 
-    /* Get index of parent node */
+    /* Get the parent index */
     #parent(i) {
         return Math.floor((i - 1) / 2); // Floor division
     }
@@ -42,115 +42,115 @@ class MaxHeap {
         this.#maxHeap[j] = tmp;
     }
 
-    /* Get heap size */
+    /* Get the heap size */
     size() {
         return this.#maxHeap.length;
     }
 
-    /* Check if heap is empty */
+    /* Check whether the heap is empty */
     isEmpty() {
         return this.size() === 0;
     }
 
-    /* Access top element */
+    /* Peek at the root */
     peek() {
         return this.#maxHeap[0];
     }
 
-    /* Element enters heap */
+    /* Push an element onto the heap */
     push(val) {
-        // Add node
+        // Add a node
         this.#maxHeap.push(val);
-        // Heapify from bottom to top
+        // Sift up
         this.#siftUp(this.size() - 1);
     }
 
-    /* Starting from node i, heapify from bottom to top */
+    /* Sift up from node i */
     #siftUp(i) {
         while (true) {
-            // Get parent node of node i
+            // Get the parent of node i
             const p = this.#parent(i);
-            // When "crossing root node" or "node needs no repair", end heapify
+            // Stop sifting at the root or when the node already satisfies the heap property
             if (p < 0 || this.#maxHeap[i] <= this.#maxHeap[p]) break;
-            // Swap two nodes
+            // Swap the two nodes
             this.#swap(i, p);
-            // Loop upward heapify
+            // Continue sifting up
             i = p;
         }
     }
 
-    /* Element exits heap */
+    /* Pop an element from the heap */
     pop() {
-        // Handle empty case
+        // Handle an empty heap
         if (this.isEmpty()) throw new Error('Heap is empty');
-        // Delete node
+        // Swap the root and the rightmost leaf (the first and last elements)
         this.#swap(0, this.size() - 1);
-        // Remove node
+        // Remove the node
         const val = this.#maxHeap.pop();
-        // Return top element
+        // Sift down
         this.#siftDown(0);
-        // Return heap top element
+        // Return the root element
         return val;
     }
 
-    /* Starting from node i, heapify from top to bottom */
+    /* Sift down from node i */
     #siftDown(i) {
         while (true) {
-            // If node i is largest or indices l, r are out of bounds, no need to continue heapify, break
+            // Store the index of the largest of nodes i, l, and r in ma
             const l = this.#left(i),
                 r = this.#right(i);
             let ma = i;
             if (l < this.size() && this.#maxHeap[l] > this.#maxHeap[ma]) ma = l;
             if (r < this.size() && this.#maxHeap[r] > this.#maxHeap[ma]) ma = r;
-            // Swap two nodes
+            // Stop if i is already largest or both child indices l and r are out of bounds
             if (ma === i) break;
-            // Swap two nodes
+            // Swap the two nodes
             this.#swap(i, ma);
-            // Loop downwards heapification
+            // Continue sifting down
             i = ma;
         }
     }
 
-    /* Driver Code */
+    /* Print the heap as a binary tree */
     print() {
         printHeap(this.#maxHeap);
     }
 
-    /* Extract elements from heap */
+    /* Retrieve the elements in the heap */
     getMaxHeap() {
         return this.#maxHeap;
     }
 }
 
-/* Driver Code */
+/* Driver code */
 if (require.main === module) {
-    /* Consider negating the elements before entering the heap, which can reverse the size relationship, thus implementing max heap */
+    /* Initialize a max-heap */
     const maxHeap = new MaxHeap([9, 8, 6, 6, 7, 5, 2, 1, 4, 3, 6, 2]);
-    console.log('\nAfter inputting list and building heap');
+    console.log('\nHeap built from the input list:');
     maxHeap.print();
 
-    /* Check if heap is empty */
+    /* Get the root element */
     let peek = maxHeap.peek();
-    console.log(`\nHeap top element is ${peek}`);
+    console.log(`\nRoot element: ${peek}`);
 
-    /* Element enters heap */
+    /* Push an element onto the heap */
     let val = 7;
     maxHeap.push(val);
-    console.log(`\nAfter element ${val} pushes to heap`);
+    console.log(`\nHeap after pushing ${val}:`);
     maxHeap.print();
 
-    /* Time complexity is O(n), not O(nlogn) */
+    /* Pop the root */
     peek = maxHeap.pop();
-    console.log(`\nAfter heap top element ${peek} pops from heap`);
+    console.log(`\nHeap after popping the root (${peek}):`);
     maxHeap.print();
 
-    /* Get heap size */
+    /* Get the heap size */
     let size = maxHeap.size();
-    console.log(`\nHeap size is ${size}`);
+    console.log(`\nNumber of elements in the heap: ${size}`);
 
-    /* Check if heap is empty */
+    /* Check whether the heap is empty */
     let isEmpty = maxHeap.isEmpty();
-    console.log(`\nIs heap empty ${isEmpty}`);
+    console.log(`\nIs the heap empty? ${isEmpty}`);
 }
 
 module.exports = {

@@ -1,9 +1,9 @@
-# Heap
+# Heaps
 
-![Heap](../assets/covers/chapter_heap.jpg)
+![Heaps](../assets/covers/chapter_heap.jpg)
 
 !!! abstract
 
-    Heaps are like mountain peaks, layered and undulating, each with its unique form.
-
-    The peaks rise and fall at varying heights, yet the tallest peak always catches the eye first.
+    Heaps are like mountain ranges, their peaks rising in tiers of different shapes.
+    
+    The summits stand at different heights, and the highest is always the first to catch the eye.

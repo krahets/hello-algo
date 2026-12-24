@@ -10,7 +10,7 @@
 typedef struct {
     int *nums;       // 用于存储队列元素的数组
     int front;       // 队首指针，指向队首元素
-    int queSize;     // 尾指针，指向队尾 + 1
+    int queSize;     // 双端队列中的元素个数
     int queCapacity; // 队列容量
 } ArrayDeque;
 
@@ -128,12 +128,15 @@ int main() {
     /* 初始化队列 */
     int capacity = 10;
     int queSize;
+    int *arr;
     ArrayDeque *deque = newArrayDeque(capacity);
     pushLast(deque, 3);
     pushLast(deque, 2);
     pushLast(deque, 5);
     printf("双向队列 deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
     /* 访问元素 */
     int peekFirstNum = peekFirst(deque);
@@ -144,18 +147,26 @@ int main() {
     /* 元素入队 */
     pushLast(deque, 4);
     printf("元素 4 队尾入队后 deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
     pushFirst(deque, 1);
     printf("元素 1 队首入队后 deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
     /* 元素出队 */
     int popLastNum = popLast(deque);
     printf("队尾出队元素 = %d ，队尾出队后 deque= ", popLastNum);
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
     int popFirstNum = popFirst(deque);
     printf("队首出队元素 = %d ，队首出队后 deque= ", popFirstNum);
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
     /* 获取队列的长度 */
     int dequeSize = size(deque);

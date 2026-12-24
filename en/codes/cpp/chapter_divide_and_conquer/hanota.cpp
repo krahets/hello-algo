@@ -6,18 +6,18 @@
 
 #include "../utils/common.hpp"
 
-/* Move a disk */
+/* Move one disk */
 void move(vector<int> &src, vector<int> &tar) {
-    // Take out a disk from the top of src
+    // Take a disk from the top of src
     int pan = src.back();
     src.pop_back();
     // Place the disk on top of tar
     tar.push_back(pan);
 }
 
-/* Solve the Tower of Hanoi problem f(i) */
+/* Solve Tower of Hanoi subproblem f(i) */
 void dfs(int i, vector<int> &src, vector<int> &buf, vector<int> &tar) {
-    // If there is only one disk left in src, move it directly to tar
+    // If only one disk remains on src, move it directly to tar
     if (i == 1) {
         move(src, tar);
         return;
@@ -30,16 +30,16 @@ void dfs(int i, vector<int> &src, vector<int> &buf, vector<int> &tar) {
     dfs(i - 1, buf, src, tar);
 }
 
-/* Solve the Tower of Hanoi problem */
+/* Solve the Tower of Hanoi */
 void solveHanota(vector<int> &A, vector<int> &B, vector<int> &C) {
     int n = A.size();
     // Move the top n disks from A to C using B
     dfs(n, A, B, C);
 }
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    // The tail of the list is the top of the rod
+    // The end of the list is the top of the peg
     vector<int> A = {5, 4, 3, 2, 1};
     vector<int> B = {};
     vector<int> C = {};
@@ -54,7 +54,7 @@ int main() {
 
     solveHanota(A, B, C);
 
-    cout << "After disk movement:\n";
+    cout << "After moving the disks:\n";
     cout << "A =";
     printVector(A);
     cout << "B =";

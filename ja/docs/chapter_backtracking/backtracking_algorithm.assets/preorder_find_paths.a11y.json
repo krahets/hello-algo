@@ -1,0 +1,206 @@
+{
+  "animations": {
+    "preorder-find-paths": {
+      "kind": "source-frames",
+      "states": [
+        {
+          "frame_id": "source-342",
+          "id": "step-1"
+        },
+        {
+          "frame_id": "source-343",
+          "id": "step-2"
+        },
+        {
+          "frame_id": "source-344",
+          "id": "step-3"
+        },
+        {
+          "frame_id": "source-345",
+          "id": "step-4"
+        },
+        {
+          "frame_id": "source-346",
+          "id": "step-5"
+        },
+        {
+          "frame_id": "source-347",
+          "id": "step-6"
+        },
+        {
+          "frame_id": "source-348",
+          "id": "step-7"
+        },
+        {
+          "frame_id": "source-349",
+          "id": "step-8"
+        },
+        {
+          "frame_id": "source-350",
+          "id": "step-9"
+        },
+        {
+          "frame_id": "source-351",
+          "id": "step-10"
+        },
+        {
+          "frame_id": "source-352",
+          "id": "step-11"
+        }
+      ]
+    }
+  },
+  "context": [
+    "使う木の親子関係を下の表に示します。左側の 7 は根 1 の左の子で、右側の 7 はノード 3 の右の子です。",
+    "木全体を「根 → 左 → 右」の行きがけ順にたどり、根 1 から値が 7 のすべてのノードまでの経路を探します。",
+    "状態リスト path は常に根から現在のノードまでの経路を表し、結果リスト res には 7 を見つけるたびに経路のコピーを保存します。図の path と res はノードの値で略記していますが、コードで扱うのはノードオブジェクトとリストのコピー list(path) です。左右の 7 は別のオブジェクトです。"
+  ],
+  "description": [
+    "「試行」でノードに入るたびに、そのノードを path の末尾に加えます。値が 7 なら現在の path のコピーを res に加えます。ノードを出て「後戻り」する前に、そのノードを path の末尾から取り除き、入る前の経路に戻します。"
+  ],
+  "frames": [
+    {
+      "announcement": "根 1 に入り、1 を path に加えます。",
+      "book_path": "chapter_backtracking/backtracking_algorithm.assets/preorder_find_paths_step1.png",
+      "explanation": "根 1 から始め、1 を path に加えます。値 1 は目標の 7 ではありません。現在は path = [1]、res = [] です。左右の部分木は未探索で、次に左側の 7 に入ります。",
+      "id": "source-342",
+      "key_state": "根 1 に入り、path = [1]、res = [] です。",
+      "title": "根 1 に入る"
+    },
+    {
+      "announcement": "左側のノード 7 を訪れ、経路のコピー [1, 7] を res に保存します。",
+      "book_path": "chapter_backtracking/backtracking_algorithm.assets/preorder_find_paths_step2.png",
+      "explanation": "根 1 から左側の 7 に入り、7 を追加します。目標に一致するので現在の経路のコピーを res に保存します。現在は path = [1, 7]、res = [[1, 7]] です。続いて左側の 7 の子 4、5 を調べます。",
+      "id": "source-343",
+      "key_state": "左側の 7 を見つけ、path = [1, 7] です。コピーを保存すると res = [[1, 7]] です。",
+      "title": "左側の 7 を見つけて経路を保存"
+    },
+    {
+      "announcement": "左の葉 4 に入り、path は [1, 7, 4] になります。",
+      "book_path": "chapter_backtracking/backtracking_algorithm.assets/preorder_find_paths_step3.png",
+      "explanation": "左側の 7 の左の葉 4 に入り、4 を path に加えます。4 は目標の 7 ではありません。現在は path = [1, 7, 4]、res = [[1, 7]] です。ノード 5 と根の右部分木は未探索です。",
+      "id": "source-344",
+      "key_state": "葉 4 に入り、path = [1, 7, 4]、res = [[1, 7]] です。",
+      "title": "ノード 4 に入る"
+    },
+    {
+      "announcement": "葉 4 から戻って 4 を取り除くと、path は [1, 7] に戻ります。",
+      "book_path": "chapter_backtracking/backtracking_algorithm.assets/preorder_find_paths_step4.png",
+      "explanation": "葉 4 の左右の空の部分木から戻ったら、path の末尾から 4 を取り除き、親である左側の 7 に戻ります。現在は path = [1, 7]、res = [[1, 7]] です。4 の探索は完了し、次は右の子 5 を調べます。",
+      "id": "source-345",
+      "key_state": "4 を取り除いて左側の 7 に戻ると、path は [1, 7] に戻り、res = [[1, 7]] です。",
+      "title": "4 を出て左側の 7 に戻る"
+    },
+    {
+      "announcement": "右の葉 5 に入り、path は [1, 7, 5] になります。",
+      "book_path": "chapter_backtracking/backtracking_algorithm.assets/preorder_find_paths_step5.png",
+      "explanation": "左側の 7 の右の葉 5 に入り、5 を path に加えます。兄弟ノード 4 はすでに取り除いたので残っていません。現在は path = [1, 7, 5]、res = [[1, 7]] です。左部分木の全ノードを訪れ、根の右部分木が残っています。",
+      "id": "source-346",
+      "key_state": "葉 5 に入り、path = [1, 7, 5]、res = [[1, 7]] です。",
+      "title": "ノード 5 に入る"
+    },
+    {
+      "announcement": "5、左側の 7 の順にノードを出ると、path は [1] に戻ります。",
+      "book_path": "chapter_backtracking/backtracking_algorithm.assets/preorder_find_paths_step6.png",
+      "explanation": "5 の訪問が終わったら、まず 5 を取り除いて左側の 7 に戻ります。その左右の部分木を調べ終えたので、左側の 7 も取り除き、根 1 に戻ります。この画面では 2 回の後戻りをまとめています。現在は path = [1]、res = [[1, 7]] です。次は根の右の子 3 に進みます。",
+      "id": "source-347",
+      "key_state": "5、左側の 7 の順に取り除いて根 1 に戻ると、path は [1] に戻り、res は [[1, 7]] のままです。",
+      "title": "5 と左側の 7 を出る"
+    },
+    {
+      "announcement": "根の右の子 3 に入り、path は [1, 3] になります。",
+      "book_path": "chapter_backtracking/backtracking_algorithm.assets/preorder_find_paths_step7.png",
+      "explanation": "根 1 の右の子 3 に入り、3 を path に加えます。3 は目標の 7 ではありません。現在は path = [1, 3]、res = [[1, 7]] です。続いて 3 の左の葉 6 と右の葉 7 を調べます。",
+      "id": "source-348",
+      "key_state": "右の子 3 に入り、path = [1, 3]、res = [[1, 7]] です。",
+      "title": "ノード 3 に入る"
+    },
+    {
+      "announcement": "左の葉 6 に入り、path は [1, 3, 6] になります。",
+      "book_path": "chapter_backtracking/backtracking_algorithm.assets/preorder_find_paths_step8.png",
+      "explanation": "3 の左の葉 6 に入り、6 を path に加えます。6 は目標の 7 ではありません。現在は path = [1, 3, 6]、res = [[1, 7]] です。木全体で未訪問なのは 3 の右の子 7 だけです。",
+      "id": "source-349",
+      "key_state": "葉 6 に入り、path = [1, 3, 6]、res = [[1, 7]] です。",
+      "title": "ノード 6 に入る"
+    },
+    {
+      "announcement": "葉 6 から戻って 6 を取り除くと、path は [1, 3] に戻ります。",
+      "book_path": "chapter_backtracking/backtracking_algorithm.assets/preorder_find_paths_step9.png",
+      "explanation": "葉 6 を訪れ終えたので、path から 6 を取り除いて親 3 に戻ります。現在は path = [1, 3]、res = [[1, 7]] です。6 の探索は完了し、次は右側の 7 を調べます。",
+      "id": "source-350",
+      "key_state": "6 を取り除いてノード 3 に戻ると、path は [1, 3] に戻り、res = [[1, 7]] です。",
+      "title": "6 を出て 3 に戻る"
+    },
+    {
+      "announcement": "右側のノード 7 を訪れ、二つ目の経路のコピー [1, 3, 7] を res に保存します。",
+      "book_path": "chapter_backtracking/backtracking_algorithm.assets/preorder_find_paths_step10.png",
+      "explanation": "3 の右の葉 7 に入り、7 を追加します。二つ目の目標ノードなので、経路のコピーを res に保存します。現在は path = [1, 3, 7]、res = [[1, 7], [1, 3, 7]] です。すべてのノードを訪れ、最後の後戻りだけが残っています。",
+      "id": "source-351",
+      "key_state": "右側の 7 を見つけ、path = [1, 3, 7] です。コピーを保存すると res = [[1, 7], [1, 3, 7]] です。",
+      "title": "右側の 7 を見つけて経路を保存"
+    },
+    {
+      "announcement": "右側の 7、ノード 3、根 1 を順に出ると path は空になり、探索が完了します。",
+      "book_path": "chapter_backtracking/backtracking_algorithm.assets/preorder_find_paths_step11.png",
+      "explanation": "右側の 7 の訪問が終わり、path から右側の 7、親 3、根 1 を順に取り除きます。この画面は最後の 3 回の後戻りをまとめています。探索終了時には path = []、res = [[1, 7], [1, 3, 7]] で、保存済みのコピーはそのままです。",
+      "id": "source-352",
+      "key_state": "右側の 7、3、根 1 を順に取り除き、最後の 3 回の後戻りが完了しました。path = []、res = [[1, 7], [1, 3, 7]] です。",
+      "title": "右側の 7、3、根 1 を出る"
+    }
+  ],
+  "input_tables": [
+    0
+  ],
+  "result": "res が保存するのは、7 を見つけた時点の path の独立したコピーです。後戻りで末尾を取り除いても、変わるのは現在の path だけで、保存済みの解はそのままです。",
+  "schema_version": 2,
+  "summary": "ノードに入るときに path に追加し、出るときに取り除きます。7 を見つける 2 回の時点でそれぞれ経路のコピーを保存し、探索が終わると path は空になります。",
+  "tables": [
+    {
+      "caption": "使用する二分木：値が 7 の二つのノードの区別",
+      "headers": [
+        "ノード",
+        "左の子",
+        "右の子"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "根 1",
+          "左側の 7",
+          "3"
+        ],
+        [
+          "左側の 7",
+          "4",
+          "5"
+        ],
+        [
+          "3",
+          "6",
+          "右側の 7"
+        ],
+        [
+          "4",
+          "なし",
+          "なし"
+        ],
+        [
+          "5",
+          "なし",
+          "なし"
+        ],
+        [
+          "6",
+          "なし",
+          "なし"
+        ],
+        [
+          "右側の 7",
+          "なし",
+          "なし"
+        ]
+      ]
+    }
+  ],
+  "title": "試行と後戻り：7 に至る経路を保存する"
+}

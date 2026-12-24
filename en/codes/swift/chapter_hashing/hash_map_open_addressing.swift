@@ -10,10 +10,10 @@ import utils
 class HashMapOpenAddressing {
     var size: Int // Number of key-value pairs
     var capacity: Int // Hash table capacity
-    var loadThres: Double // Load factor threshold for triggering expansion
-    var extendRatio: Int // Expansion multiplier
+    var loadThres: Double // Load factor threshold for resizing
+    var extendRatio: Int // Growth factor
     var buckets: [Pair?] // Bucket array
-    var TOMBSTONE: Pair // Removal marker
+    var TOMBSTONE: Pair // Deletion marker
 
     /* Constructor */
     init() {
@@ -35,96 +35,96 @@ class HashMapOpenAddressing {
         Double(size) / Double(capacity)
     }
 
-    /* Search for bucket index corresponding to key */
+    /* Find the bucket index for key */
     func findBucket(key: Int) -> Int {
         var index = hashFunc(key: key)
         var firstTombstone = -1
-        // Linear probing, break when encountering an empty bucket
-        while buckets[index] != nil {
-            // If key is encountered, return the corresponding bucket index
-            if buckets[index]!.key == key {
-                // If a removal marker was encountered before, move the key-value pair to that index
-                if firstTombstone != -1 {
-                    buckets[firstTombstone] = buckets[index]
-                    buckets[index] = TOMBSTONE
-                    return firstTombstone // Return the moved bucket index
+        for _ in 0 ..< capacity {
+            guard let bucket = buckets[index] else { break }
+            // Record the first deletion marker encountered
+            if bucket === TOMBSTONE {
+                if firstTombstone == -1 {
+                    firstTombstone = index
                 }
-                return index // Return bucket index
+            } else if bucket.key == key {
+                // If a deletion marker was found earlier, move the pair to that index
+                if firstTombstone != -1 {
+                    buckets[firstTombstone] = bucket
+                    buckets[index] = TOMBSTONE
+                    return firstTombstone // Return the new bucket index
+                }
+                return index // Return the bucket index
             }
-            // Record the first removal marker encountered
-            if firstTombstone == -1 && buckets[index] == TOMBSTONE {
-                firstTombstone = index
-            }
-            // Calculate bucket index, wrap around to the head if past the tail
+            // Compute the next bucket index, wrapping to the start at the end
             index = (index + 1) % capacity
         }
-        // If key does not exist, return the index for insertion
+        // If key is absent, return the index for insertion
         return firstTombstone == -1 ? index : firstTombstone
     }
 
-    /* Query operation */
+    /* Look up a value */
     func get(key: Int) -> String? {
-        // Search for bucket index corresponding to key
+        // Find the bucket index for key
         let index = findBucket(key: key)
-        // If key-value pair is found, return corresponding val
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        // If the pair is found, return its val
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             return buckets[index]!.val
         }
-        // If key-value pair does not exist, return null
+        // Return null if the pair is absent
         return nil
     }
 
-    /* Add operation */
+    /* Insert a key-value pair */
     func put(key: Int, val: String) {
-        // When load factor exceeds threshold, perform expansion
+        // Expand the table when the load factor exceeds the threshold
         if loadFactor() > loadThres {
             extend()
         }
-        // Search for bucket index corresponding to key
+        // Find the bucket index for key
         let index = findBucket(key: key)
-        // If key-value pair is found, overwrite val and return
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        // If the pair is found, overwrite val and return
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index]!.val = val
             return
         }
-        // If key-value pair does not exist, add the key-value pair
+        // If the pair is absent, insert it
         buckets[index] = Pair(key: key, val: val)
         size += 1
     }
 
-    /* Remove operation */
+    /* Remove a key-value pair */
     func remove(key: Int) {
-        // Search for bucket index corresponding to key
+        // Find the bucket index for key
         let index = findBucket(key: key)
-        // If key-value pair is found, overwrite it with removal marker
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        // If the pair is found, replace it with a deletion marker
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index] = TOMBSTONE
             size -= 1
         }
     }
 
-    /* Expand hash table */
+    /* Expand the hash table */
     func extend() {
-        // Temporarily store the original hash table
+        // Save the original hash table
         let bucketsTmp = buckets
-        // Initialize expanded new hash table
+        // Initialize the larger hash table
         capacity *= extendRatio
         buckets = Array(repeating: nil, count: capacity)
         size = 0
-        // Move key-value pairs from original hash table to new hash table
+        // Move the key-value pairs from the old table into the new one
         for pair in bucketsTmp {
-            if let pair, pair != TOMBSTONE {
+            if let pair, pair !== TOMBSTONE {
                 put(key: pair.key, val: pair.val)
             }
         }
     }
 
-    /* Print hash table */
+    /* Print the hash table */
     func print() {
         for pair in buckets {
             if pair == nil {
                 Swift.print("null")
-            } else if pair == TOMBSTONE {
+            } else if pair === TOMBSTONE {
                 Swift.print("TOMBSTONE")
             } else {
                 Swift.print("\(pair!.key) -> \(pair!.val)")
@@ -135,30 +135,30 @@ class HashMapOpenAddressing {
 
 @main
 enum _HashMapOpenAddressing {
-    /* Driver Code */
+    /* Driver code */
     static func main() {
-        /* Initialize hash table */
+        /* Initialize the hash table */
         let map = HashMapOpenAddressing()
 
-        /* Add operation */
-        // Add key-value pair (key, value) to the hash table
+        /* Insert a key-value pair */
+        // Insert the pair (key, value) into the hash table
         map.put(key: 12836, val: "Xiao Ha")
         map.put(key: 15937, val: "Xiao Luo")
         map.put(key: 16750, val: "Xiao Suan")
         map.put(key: 13276, val: "Xiao Fa")
         map.put(key: 10583, val: "Xiao Ya")
-        print("\nAfter adding is complete, hash table is\nKey -> Value")
+        print("\nHash table after insertion:\nKey -> Value")
         map.print()
 
-        /* Query operation */
-        // Input key into hash table to get value
+        /* Look up a value */
+        // Look up key in the hash table to get value
         let name = map.get(key: 13276)
-        print("\nInput student ID 13276, found name \(name!)")
+        print("\nName for student ID 13276: \(name!)")
 
-        /* Remove operation */
-        // Remove key-value pair (key, value) from hash table
+        /* Remove a key-value pair */
+        // Remove the pair (key, value) from the hash table
         map.remove(key: 16750)
-        print("\nAfter removing 16750, hash table is\nKey -> Value")
+        print("\nHash table after removing 16750:\nKey -> Value")
         map.print()
     }
 }

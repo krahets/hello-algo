@@ -1,0 +1,256 @@
+{
+  "hero_class": "hero-div hero-div--ru",
+  "labels": {
+    "astronaut": "Знакомство с алгоритмами",
+    "chapter_computational_complexity": "Анализ сложности",
+    "chapter_array_and_linkedlist": "Массивы и связные списки",
+    "chapter_stack_and_queue": "Стеки и очереди",
+    "chapter_hashing": "Хеш-таблицы",
+    "chapter_tree": "Деревья",
+    "chapter_heap": "Кучи",
+    "chapter_graph": "Графы",
+    "chapter_searching": "Поиск",
+    "chapter_sorting": "Сортировка",
+    "chapter_divide_and_conquer": "Разделяй и властвуй",
+    "chapter_backtracking": "Поиск с возвратом",
+    "chapter_dynamic_programming": "Динамическое программирование",
+    "chapter_greedy": "Жадный подход"
+  },
+  "label_styles": {
+    "astronaut": "left: 52.244%; top: 20.919%;",
+    "chapter_computational_complexity": "left: 39.244%; top: 33.919%;",
+    "chapter_array_and_linkedlist": "left: 83.897%; top: 76.259%;",
+    "chapter_stack_and_queue": "left: 77.571%; top: 91.25%;",
+    "chapter_hashing": "left: 68.862%; top: 46.292%;",
+    "chapter_tree": "left: 96.159%; top: 44.8%;",
+    "chapter_heap": "left: 88.103%; top: 15.422%;",
+    "chapter_graph": "left: 71.195%; top: 6.503%;",
+    "chapter_searching": "left: 14.556%; top: 20.876%;",
+    "chapter_sorting": "left: 28.805%; top: 53.808%;",
+    "chapter_divide_and_conquer": "left: 28.42%; top: 8.679%;",
+    "chapter_backtracking": "left: 4.742%; top: 50.113%;",
+    "chapter_dynamic_programming": "left: 6.561%; top: 75.351%;",
+    "chapter_greedy": "left: 21.619%; top: 86.85%;"
+  },
+  "greeting": "Hello, алгоритмы!",
+  "tagline": "Учебник по структурам данных и алгоритмам с анимациями и примерами кода, которые можно запустить одним нажатием",
+  "start_label": "Начать чтение",
+  "start_href": "chapter_hello_algo/",
+  "reading": [
+    {
+      "asset": "ru_web_mac_iphone",
+      "href": "chapter_hello_algo/",
+      "alt": "",
+      "label": "Читать онлайн",
+      "image_style": "height: 66.31%;",
+      "spacers": [
+        "height: 4.34%;",
+        "height: 4.34%;"
+      ]
+    },
+    {
+      "asset": "en_pdf_ipad",
+      "href": "https://github.com/krahets/hello-algo/releases",
+      "alt": "",
+      "label": "Скачать PDF/EPUB",
+      "image_style": "height: 75%;",
+      "spacers": []
+    }
+  ],
+  "reading_description": "500 анимированных иллюстраций, примеры кода на 14 языках программирования и 3000 вопросов и ответов от сообщества помогут вам быстро освоить основы структур данных и алгоритмов",
+  "endorsement_title": "Рекомендации",
+  "endorsements": [
+    [
+      "«Это доступное введение в структуры данных и алгоритмы. Книга побуждает читателя самостоятельно думать и проверять идеи на практике. Очень рекомендую её всем, кто только начинает изучать алгоритмы».",
+      "— Дэн Цзюньхуэй, профессор кафедры информатики Университета Цинхуа"
+    ],
+    [
+      "«Если бы у меня была книга „Hello алгоритмы“, когда я изучал структуры данных и алгоритмы, учиться, наверное, было бы в 10 раз проще!»",
+      "— Ли Му, старший главный научный сотрудник Amazon"
+    ]
+  ],
+  "features": [
+    {
+      "title": "Анимированные иллюстрации",
+      "description": "Наглядные объяснения помогают осваивать материал постепенно",
+      "quotes": [
+        "\"A picture is worth a thousand words.\"",
+        "«Одна картинка стоит тысячи слов»"
+      ],
+      "video": "ru_animation",
+      "video_label": "Пример анимированной иллюстрации"
+    },
+    {
+      "title": "Запуск в один клик",
+      "description": "Примеры написаны более чем на десяти языках программирования. Запустите код, чтобы увидеть, как он выполняется",
+      "quotes": [
+        "\"Talk is cheap. Show me the code.\"",
+        "«Меньше слов, покажите код»"
+      ],
+      "video": "ru_running_code",
+      "video_label": "Пример выполнения кода"
+    },
+    {
+      "title": "Учимся вместе",
+      "description": "Задавайте вопросы, участвуйте в обсуждениях и помогайте друг другу учиться",
+      "quotes": [
+        "\"Learning by teaching.\"",
+        "«Обучая других, учишься сам»"
+      ],
+      "video": "comment",
+      "video_label": "Пример обсуждения между читателями"
+    }
+  ],
+  "people": [
+    {
+      "title": "Автор",
+      "description": null,
+      "profiles": [
+        {
+          "href": "https://github.com/krahets",
+          "class": "profile-cell",
+          "asset": "avatar_yudongjin",
+          "alt": "Автор: yudongjin",
+          "name": "Цзинь Юйдун (@krahets)",
+          "detail": null
+        }
+      ]
+    },
+    {
+      "title": "Перевод и вычитка русского издания",
+      "description": "Перевод печатного издания на русский язык — И. А. Шевкун. Вычитка ранней русской онлайн-версии — Yuyan Huang. Спасибо за ваш вклад!",
+      "profiles": [
+        {
+          "href": null,
+          "class": "profile-cell translator-profile-cell",
+          "asset": "avatar_shevkun",
+          "alt": "Переводчик русского печатного издания: И. А. Шевкун",
+          "name": "И. А. Шевкун",
+          "detail": null
+        },
+        {
+          "href": "https://github.com/veronicahuang2977",
+          "class": "profile-cell translator-profile-cell",
+          "asset": "avatar_yuyanhuang",
+          "alt": "Вычитка ранней русской онлайн-версии: Yuyan Huang",
+          "name": "Yuyan Huang",
+          "detail": null
+        }
+      ]
+    },
+    {
+      "title": "Рецензенты кода",
+      "description": "Эти разработчики вместе подготовили примеры кода для книги на разных языках программирования. Спасибо им за труд и вклад в проект!",
+      "profiles": [
+        {
+          "href": "https://github.com/coderonion",
+          "class": "profile-cell",
+          "asset": "avatar_coderonion",
+          "alt": "Рецензент кода: coderonion",
+          "name": "coderonion",
+          "detail": "Zig, Rust"
+        },
+        {
+          "href": "https://github.com/curtishd",
+          "class": "profile-cell",
+          "asset": "avatar_curtishd",
+          "alt": "Рецензент кода: curtishd",
+          "name": "curtishd",
+          "detail": "Kotlin"
+        },
+        {
+          "href": "https://github.com/Gonglja",
+          "class": "profile-cell",
+          "asset": "avatar_Gonglja",
+          "alt": "Рецензент кода: Gonglja",
+          "name": "Gonglja",
+          "detail": "C, C++"
+        },
+        {
+          "href": "https://github.com/gvenusleo",
+          "class": "profile-cell",
+          "asset": "avatar_gvenusleo",
+          "alt": "Рецензент кода: gvenusleo",
+          "name": "gvenusleo",
+          "detail": "Dart"
+        },
+        {
+          "href": "https://github.com/hpstory",
+          "class": "profile-cell",
+          "asset": "avatar_hpstory",
+          "alt": "Рецензент кода: hpstory",
+          "name": "hpstory",
+          "detail": "C#"
+        },
+        {
+          "href": "https://github.com/justin-tse",
+          "class": "profile-cell",
+          "asset": "avatar_justin-tse",
+          "alt": "Рецензент кода: justin-tse",
+          "name": "justin-tse",
+          "detail": "JS, TS"
+        },
+        {
+          "href": "https://github.com/khoaxuantu",
+          "class": "profile-cell",
+          "asset": "avatar_khoaxuantu",
+          "alt": "Рецензент кода: khoaxuantu",
+          "name": "khoaxuantu",
+          "detail": "Ruby"
+        },
+        {
+          "href": "https://github.com/krahets",
+          "class": "profile-cell",
+          "asset": "avatar_krahets",
+          "alt": "Рецензент кода: krahets",
+          "name": "krahets",
+          "detail": "Python, Java"
+        },
+        {
+          "href": "https://github.com/night-cruise",
+          "class": "profile-cell",
+          "asset": "avatar_night-cruise",
+          "alt": "Рецензент кода: night-cruise",
+          "name": "night-cruise",
+          "detail": "Rust"
+        },
+        {
+          "href": "https://github.com/nuomi1",
+          "class": "profile-cell",
+          "asset": "avatar_nuomi1",
+          "alt": "Рецензент кода: nuomi1",
+          "name": "nuomi1",
+          "detail": "Swift"
+        },
+        {
+          "href": "https://github.com/Reanon",
+          "class": "profile-cell",
+          "asset": "avatar_Reanon",
+          "alt": "Рецензент кода: Reanon",
+          "name": "Reanon",
+          "detail": "Go, C"
+        },
+        {
+          "href": "https://github.com/rongyi",
+          "class": "profile-cell",
+          "asset": "avatar_rongyi",
+          "alt": "Рецензент кода: rongyi",
+          "name": "rongyi",
+          "detail": "Rust"
+        }
+      ]
+    },
+    {
+      "title": "Участники проекта",
+      "description": "Книга становится лучше благодаря совместной работе более 200 участников сообщества открытого исходного кода. Спасибо им за время и силы, которые они вкладывают в проект!",
+      "profiles": [],
+      "banner": {
+        "href": "https://github.com/krahets/hello-algo/graphs/contributors",
+        "url": "https://contrib.rocks/image?repo=krahets/hello-algo&max=300&columns=12",
+        "alt": "Люди, которые помогали создавать книгу",
+        "style": "width: 100%; max-width: 38.5em;"
+      }
+    }
+  ],
+  "reading_notes": []
+}

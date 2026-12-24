@@ -1,0 +1,57 @@
+{
+  "context": [
+    "The n elements are distinct. The gray root at the top represents the state before any choice. Each level in a dashed box below it fills the next position. The right-hand brace labeled “n levels” spans only the choice levels below the root, excluding the root itself."
+  ],
+  "description": [
+    "The left column gives the number of branches from each node at the preceding level. The right column gives the total nodes on the current level. Ellipses represent intermediate levels. Small n requires only the choice levels that actually occur, so the last row may coincide with an earlier row."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_computational_complexity/time_complexity.assets/time_complexity_factorial.png",
+      "explanation": "The formula at the bottom, n × (n−1) × … × 1 = n!, counts the green leaves on the bottom level. Each leaf represents a complete permutation and contributes one base-case count to the value returned by factorial_recur. The value n! counts leaves only. Even including the root and all intermediate levels, the tree has fewer than 3 times n! nodes. Each call contains a loop, but each loop iteration creates exactly one edge to a child call. The tree has one fewer edge than nodes, so including the loop work still gives O(n!). This counts constant work per edge and excludes the extra cost of copying complete permutations.",
+      "id": "source-32",
+      "title": "Choosing a permutation one position at a time gives factorial growth"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "Each time we fill another position in a permutation, one fewer element remains available. Multiplying the numbers of choices gives the total number of permutations.",
+  "tables": [
+    {
+      "caption": "Branches and nodes at each choice level",
+      "headers": [
+        "Choice level",
+        "Branches per node at the preceding level",
+        "Total nodes on this level"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "1",
+          "n",
+          "n"
+        ],
+        [
+          "2",
+          "n−1",
+          "n(n−1)"
+        ],
+        [
+          "3",
+          "n−2",
+          "n(n−1)(n−2)"
+        ],
+        [
+          "Intermediate levels (if any)",
+          "Decreases by 1 per level",
+          "Continue multiplying"
+        ],
+        [
+          "n, the final level",
+          "1",
+          "n!"
+        ]
+      ]
+    }
+  ],
+  "title": "Choosing a permutation one position at a time gives factorial growth"
+}

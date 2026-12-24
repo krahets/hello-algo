@@ -1,25 +1,25 @@
 # Summary
 
-### Key Review
+### Key points
 
-- Dynamic programming decomposes problems and avoids redundant computation by storing the solutions to subproblems, thereby significantly improving computational efficiency.
-- Without considering time constraints, all dynamic programming problems can be solved using backtracking (brute force search), but the recursion tree contains a large number of overlapping subproblems, resulting in extremely low efficiency. By introducing a memo list, we can store the solutions to all computed subproblems, ensuring that overlapping subproblems are only computed once.
-- Memoization is a top-down recursive solution, while the corresponding dynamic programming is a bottom-up iterative solution, similar to "filling in a table". Since the current state only depends on certain local states, we can eliminate one dimension of the $dp$ table to reduce space complexity.
-- Subproblem decomposition is a general algorithmic approach, with different properties in divide and conquer, dynamic programming, and backtracking.
-- Dynamic programming problems have three major characteristics: overlapping subproblems, optimal substructure, and no aftereffects.
-- If the optimal solution to the original problem can be constructed from the optimal solutions to the subproblems, then it has optimal substructure.
-- No aftereffects means that for a given state, its future development is only related to that state and has nothing to do with all past states. Many combinatorial optimization problems do not have no aftereffects and cannot be quickly solved using dynamic programming.
+- Dynamic programming breaks a problem into subproblems and stores their solutions to avoid repeated work and improve efficiency.
+- Given enough time, backtracking (brute-force search) can solve any dynamic programming problem. The many overlapping subproblems in its recursion tree make it highly inefficient. A cache stores solved subproblems so that each overlapping subproblem is calculated only once.
+- Memoized search is a top-down recursive approach. Its bottom-up dynamic programming counterpart iterates through a recurrence, much like filling a table. When a state depends only on nearby states, we can remove a dimension from the $dp$ table to reduce space complexity.
+- Breaking a problem into subproblems is a general algorithmic technique. Divide and conquer, dynamic programming, and backtracking use it in different ways.
+- Dynamic programming problems have three main properties: overlapping subproblems, optimal substructure, and the no-aftereffect property.
+- A problem has optimal substructure if an optimal solution can be built from optimal solutions to its subproblems.
+- The no-aftereffect property means that what can happen next depends only on the current state, regardless of how we reached it. Many combinatorial optimization problems lack this property and cannot be solved quickly with dynamic programming.
 
-**Knapsack problem**
+**Knapsack problems**
 
-- The knapsack problem is one of the most typical dynamic programming problems, with variants such as the 0-1 knapsack, unbounded knapsack, and multiple knapsack.
-- The state definition for the 0-1 knapsack is the maximum value among the first $i$ items in a knapsack of capacity $c$. Based on the two decisions of not putting an item in the knapsack and putting it in, the optimal substructure can be identified and the state transition equation constructed. In space optimization, since each state depends on the state directly above and to the upper-left, the list needs to be traversed in reverse order to avoid overwriting the upper-left state.
-- The unbounded knapsack problem has no limit on the selection quantity of each type of item, so the state transition for choosing to put in an item differs from the 0-1 knapsack problem. Since the state depends on the state directly above and directly to the left, space optimization should use forward traversal.
-- The coin change problem is a variant of the unbounded knapsack problem. It changes from seeking the "maximum" value to seeking the "minimum" number of coins, so $\max()$ in the state transition equation should be changed to $\min()$. It changes from seeking "not exceeding" the knapsack capacity to seeking "exactly" making up the target amount, so $amt + 1$ is used to represent the invalid solution of "unable to make up the target amount".
-- Coin change problem II changes from seeking the "minimum number of coins" to seeking the "number of coin combinations", so the state transition equation correspondingly changes from $\min()$ to a summation operator.
+- Knapsack is a classic dynamic programming problem. Its variants include 0-1, unbounded, and bounded knapsack.
+- In 0-1 knapsack, the state value is the maximum value from the first $i$ items with capacity $c$. The choices of skipping or taking the current item reveal the optimal substructure and give the recurrence. When reducing space, traverse capacities in reverse because each state needs values directly above and to the upper left. This preserves the upper-left values until they are read.
+- Unbounded knapsack allows unlimited copies of each item, so taking an item leads to a different transition from 0-1 knapsack. Each state depends on the cells above and to its left, so the space-optimized version traverses forward.
+- Coin change is a variant of unbounded knapsack. We minimize the coin count instead of maximizing value, so $\max()$ becomes $\min()$ in the recurrence. We must make the target amount exactly rather than stay within a capacity limit, so $amt + 1$ marks an unreachable amount.
+- Coin change II counts coin combinations rather than minimizing the number of coins. The recurrence replaces $\min()$ with addition.
 
-**Edit distance problem**
+**The edit distance problem**
 
-- Edit distance (Levenshtein distance) is used to measure the similarity between two strings, defined as the minimum number of edit steps from one string to another, with edit operations including insert, delete, and replace.
-- The state definition for the edit distance problem is the minimum number of edit steps required to change the first $i$ characters of $s$ into the first $j$ characters of $t$. When $s[i] \ne t[j]$, there are three decisions: insert, delete, replace, each with corresponding remaining subproblems. From this, the optimal substructure can be identified and the state transition equation constructed. When $s[i] = t[j]$, no edit is required for the current character.
-- In edit distance, the state depends on the state directly above, directly to the left, and to the upper-left, so after space optimization, neither forward nor reverse traversal can correctly perform state transitions. For this reason, we use a variable to temporarily store the upper-left state, thus transforming to a situation equivalent to the unbounded knapsack problem, allowing for forward traversal after space optimization.
+- Edit distance (Levenshtein distance) measures string similarity. It is the fewest insertions, deletions, and replacements needed to change one string into another.
+- An edit distance state gives the minimum edits to change the first $i$ characters of $s$ into the first $j$ characters of $t$. When $s[i-1] \ne t[j-1]$, the three choices are insertion, deletion, and replacement. Each leaves a corresponding subproblem, giving the optimal substructure and recurrence. When $s[i-1] = t[j-1]$, the current character needs no edit.
+- An edit distance state depends on the cells immediately above, to the left, and diagonally above to the left. With one row, neither forward nor reverse traversal alone preserves all three. Saving the upper-left value in a variable leaves the same row dependencies as unbounded knapsack, allowing forward traversal.

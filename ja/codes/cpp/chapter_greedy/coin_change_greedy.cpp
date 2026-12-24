@@ -6,55 +6,55 @@
 
 #include "../utils/common.hpp"
 
-/* 硬貨両替：貪欲法 */
+/* 硬貨の両替（貪欲法） */
 int coinChangeGreedy(vector<int> &coins, int amt) {
-    // 硬貨リストが順序付けされていると仮定
+    // リスト coins はソート済みとする
     int i = coins.size() - 1;
     int count = 0;
-    // 残り金額がなくなるまで貪欲選択をループ
+    // 残額がなくなるまで貪欲選択を繰り返す
     while (amt > 0) {
-        // 残り金額に近く、それ以下の最小硬貨を見つける
+        // 残額以下で額面が最大の硬貨を探す
         while (i > 0 && coins[i] > amt) {
             i--;
         }
-        // coins[i] を選択
+        // coins[i] を選ぶ
         amt -= coins[i];
         count++;
     }
-    // 実行可能な解が見つからない場合、-1 を返す
+    // 解が見つからなければ -1 を返す
     return amt == 0 ? count : -1;
 }
 
-/* ドライバーコード */
+/* 実行例 */
 int main() {
-    // 貪欲法：大域最適解の発見を保証できる
+    // 貪欲法で大域的最適解が必ず求まる例
     vector<int> coins = {1, 5, 10, 20, 50, 100};
     int amt = 186;
     int res = coinChangeGreedy(coins, amt);
     cout << "\ncoins = ";
     printVector(coins);
     cout << "amt = " << amt << endl;
-    cout << amt << " を作るのに必要な最小硬貨数は " << res << " です" << endl;
+    cout << "金額 " << amt << " を作るのに必要な硬貨の最少枚数は " << res << endl;
 
-    // 貪欲法：大域最適解の発見を保証できない
+    // 貪欲法では大域的最適解を保証できない例
     coins = {1, 20, 50};
     amt = 60;
     res = coinChangeGreedy(coins, amt);
     cout << "\ncoins = ";
     printVector(coins);
     cout << "amt = " << amt << endl;
-    cout << amt << " を作るのに必要な最小硬貨数は " << res << " です" << endl;
-    cout << "実際には、最小必要数は 3 です。つまり、20 + 20 + 20" << endl;
+    cout << "金額 " << amt << " を作るのに必要な硬貨の最少枚数は " << res << endl;
+    cout << "実際の最少枚数は 3 枚（20 + 20 + 20）" << endl;
 
-    // 貪欲法：大域最適解の発見を保証できない
+    // 貪欲法では大域的最適解を保証できない例
     coins = {1, 49, 50};
     amt = 98;
     res = coinChangeGreedy(coins, amt);
     cout << "\ncoins = ";
     printVector(coins);
     cout << "amt = " << amt << endl;
-    cout << amt << " を作るのに必要な最小硬貨数は " << res << " です" << endl;
-    cout << "実際には、最小必要数は 2 です。つまり、49 + 49" << endl;
+    cout << "金額 " << amt << " を作るのに必要な硬貨の最少枚数は " << res << endl;
+    cout << "実際の最少枚数は 2 枚（49 + 49）" << endl;
 
     return 0;
 }

@@ -6,13 +6,13 @@ Author: timi (xisunyy@163.com), krahets (krahets@163.com)
 
 
 def merge(nums: list[int], left: int, mid: int, right: int):
-    """Merge left subarray and right subarray"""
-    # Left subarray interval is [left, mid], right subarray interval is [mid+1, right]
-    # Create a temporary array tmp to store the merged results
+    """Merge the left and right subarrays"""
+    # The left subarray spans [left, mid] and the right spans [mid+1, right]
+    # Create a temporary array tmp for the merged result
     tmp = [0] * (right - left + 1)
-    # Initialize the start indices of the left and right subarrays
+    # Initialize the starting indices of the left and right subarrays
     i, j, k = left, mid + 1, 0
-    # While both subarrays still have elements, compare and copy the smaller element into the temporary array
+    # While both subarrays have elements left, compare their front elements and copy the smaller one to the temporary array
     while i <= mid and j <= right:
         if nums[i] <= nums[j]:
             tmp[k] = nums[i]
@@ -21,7 +21,7 @@ def merge(nums: list[int], left: int, mid: int, right: int):
             tmp[k] = nums[j]
             j += 1
         k += 1
-    # Copy the remaining elements of the left and right subarrays into the temporary array
+    # Copy any remaining elements from either subarray to the temporary array
     while i <= mid:
         tmp[k] = nums[i]
         i += 1
@@ -30,21 +30,21 @@ def merge(nums: list[int], left: int, mid: int, right: int):
         tmp[k] = nums[j]
         j += 1
         k += 1
-    # Copy the elements from the temporary array tmp back to the original array nums at the corresponding interval
+    # Copy tmp back into the corresponding range of nums
     for k in range(0, len(tmp)):
         nums[left + k] = tmp[k]
 
 
 def merge_sort(nums: list[int], left: int, right: int):
     """Merge sort"""
-    # Termination condition
+    # Base case
     if left >= right:
-        return  # Terminate recursion when subarray length is 1
-    # Divide and conquer stage
-    mid = (left + right) // 2  # Calculate midpoint
-    merge_sort(nums, left, mid)  # Recursively process the left subarray
-    merge_sort(nums, mid + 1, right)  # Recursively process the right subarray
-    # Merge stage
+        return  # Stop recursing when the subarray has length 1
+    # Divide
+    mid = (left + right) // 2 # Find the midpoint
+    merge_sort(nums, left, mid)  # Recurse on the left subarray
+    merge_sort(nums, mid + 1, right)  # Recurse on the right subarray
+    # Merge
     merge(nums, left, mid, right)
 
 

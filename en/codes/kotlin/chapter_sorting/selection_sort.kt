@@ -9,15 +9,15 @@ package chapter_sorting
 /* Selection sort */
 fun selectionSort(nums: IntArray) {
     val n = nums.size
-    // Outer loop: unsorted interval is [i, n-1]
+    // Outer loop: the unsorted range is [i, n-1]
     for (i in 0..<n - 1) {
         var k = i
-        // Inner loop: find the smallest element within the unsorted interval
+        // Inner loop: find the smallest element in the unsorted range
         for (j in i + 1..<n) {
             if (nums[j] < nums[k])
                 k = j // Record the index of the smallest element
         }
-        // Swap the smallest element with the first element of the unsorted interval
+        // Swap the smallest element with the first element of the unsorted range
         val temp = nums[i]
         nums[i] = nums[k]
         nums[k] = temp

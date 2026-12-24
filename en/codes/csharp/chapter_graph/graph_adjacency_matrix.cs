@@ -6,35 +6,35 @@
 
 namespace hello_algo.chapter_graph;
 
-/* Undirected graph class based on adjacency matrix */
+/* Undirected graph represented by an adjacency matrix */
 class GraphAdjMat {
-    List<int> vertices;     // Vertex list, where the element represents the "vertex value" and the index represents the "vertex index"
-    List<List<int>> adjMat; // Adjacency matrix, where the row and column indices correspond to the "vertex index"
+    List<int> vertices;     // Vertex list: each element holds a vertex value, and its position is the vertex index
+    List<List<int>> adjMat; // Adjacency matrix: row and column indices are vertex indices
 
     /* Constructor */
     public GraphAdjMat(int[] vertices, int[][] edges) {
         this.vertices = [];
         this.adjMat = [];
-        // Add vertex
+        // Add a vertex
         foreach (int val in vertices) {
             AddVertex(val);
         }
-        // Add edge
-        // Note that the edges elements represent vertex indices, i.e., corresponding to the vertices element indices
+        // Add an edge
+        // The entries in edges are vertex indices, that is, indices into vertices
         foreach (int[] e in edges) {
             AddEdge(e[0], e[1]);
         }
     }
 
-    /* Get the number of vertices */
+    /* Get the vertex count */
     int Size() {
         return vertices.Count;
     }
 
-    /* Add vertex */
+    /* Add a vertex */
     public void AddVertex(int val) {
         int n = Size();
-        // Add the value of the new vertex to the vertex list
+        // Append the new vertex value to the vertex list
         vertices.Add(val);
         // Add a row to the adjacency matrix
         List<int> newRow = new(n);
@@ -48,42 +48,42 @@ class GraphAdjMat {
         }
     }
 
-    /* Remove vertex */
+    /* Remove a vertex */
     public void RemoveVertex(int index) {
         if (index >= Size())
             throw new IndexOutOfRangeException();
-        // Remove the vertex at index from the vertex list
+        // Remove the vertex at the specified index from the vertex list
         vertices.RemoveAt(index);
-        // Remove the row at index from the adjacency matrix
+        // Remove the row at the specified index from the adjacency matrix
         adjMat.RemoveAt(index);
-        // Remove the column at index from the adjacency matrix
+        // Remove the column at the specified index from the adjacency matrix
         foreach (List<int> row in adjMat) {
             row.RemoveAt(index);
         }
     }
 
-    /* Add edge */
-    // Parameters i, j correspond to the vertices element indices
+    /* Add an edge */
+    // Parameters i and j are indices into vertices
     public void AddEdge(int i, int j) {
-        // Handle index out of bounds and equality
+        // Check for out-of-bounds or equal indices
         if (i < 0 || j < 0 || i >= Size() || j >= Size() || i == j)
             throw new IndexOutOfRangeException();
-        // In an undirected graph, the adjacency matrix is symmetric about the main diagonal, i.e., (i, j) == (j, i)
+        // An undirected graph has a symmetric adjacency matrix: (i, j) == (j, i)
         adjMat[i][j] = 1;
         adjMat[j][i] = 1;
     }
 
-    /* Remove edge */
-    // Parameters i, j correspond to the vertices element indices
+    /* Remove an edge */
+    // Parameters i and j are indices into vertices
     public void RemoveEdge(int i, int j) {
-        // Handle index out of bounds and equality
+        // Check for out-of-bounds or equal indices
         if (i < 0 || j < 0 || i >= Size() || j >= Size() || i == j)
             throw new IndexOutOfRangeException();
         adjMat[i][j] = 0;
         adjMat[j][i] = 0;
     }
 
-    /* Print adjacency matrix */
+    /* Print the adjacency matrix */
     public void Print() {
         Console.Write("Vertex list = ");
         PrintUtil.PrintList(vertices);
@@ -95,8 +95,8 @@ class GraphAdjMat {
 public class graph_adjacency_matrix {
     [Test]
     public void Test() {
-        /* Add edge */
-        // Note that the edges elements represent vertex indices, i.e., corresponding to the vertices element indices
+        /* Initialize an undirected graph */
+        // The entries in edges are vertex indices, that is, indices into vertices
         int[] vertices = [1, 3, 2, 5, 4];
         int[][] edges = 
         [
@@ -108,30 +108,30 @@ public class graph_adjacency_matrix {
             [3, 4]
         ];
         GraphAdjMat graph = new(vertices, edges);
-        Console.WriteLine("\nAfter initialization, graph is");
+        Console.WriteLine("\nGraph after initialization:");
         graph.Print();
 
-        /* Add edge */
-        // Add vertex
+        /* Add an edge */
+        // Vertices 1 and 2 have indices 0 and 2, respectively
         graph.AddEdge(0, 2);
-        Console.WriteLine("\nAfter adding edge 1-2, graph is");
+        Console.WriteLine("\nGraph after adding edge 1-2:");
         graph.Print();
 
-        /* Remove edge */
-        // Vertices 1, 3 have indices 0, 1 respectively
+        /* Remove an edge */
+        // Vertices 1 and 3 have indices 0 and 1, respectively
         graph.RemoveEdge(0, 1);
-        Console.WriteLine("\nAfter removing edge 1-3, graph is");
+        Console.WriteLine("\nGraph after removing edge 1-3:");
         graph.Print();
 
-        /* Add vertex */
+        /* Add a vertex */
         graph.AddVertex(6);
-        Console.WriteLine("\nAfter adding vertex 6, graph is");
+        Console.WriteLine("\nGraph after adding vertex 6:");
         graph.Print();
 
-        /* Remove vertex */
+        /* Remove a vertex */
         // Vertex 3 has index 1
         graph.RemoveVertex(1);
-        Console.WriteLine("\nAfter removing vertex 3, graph is");
+        Console.WriteLine("\nGraph after removing vertex 3:");
         graph.Print();
     }
 }

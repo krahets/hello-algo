@@ -10,24 +10,24 @@ def recur(n: int) -> int:
     # 終了条件
     if n == 1:
         return 1
-    # 再帰：再帰呼び出し
+    # 行き：再帰呼び出し
     res = recur(n - 1)
-    # 復帰：結果を返す
+    # 帰り：結果を返す
     return n + res
 
 
 def for_loop_recur(n: int) -> int:
-    """反復で再帰をシミュレート"""
-    # 明示的なスタックを使用してシステムコールスタックをシミュレート
+    """反復で再帰を模擬"""
+    # 明示的なスタックでシステムの呼び出しスタックを模擬
     stack = []
     res = 0
-    # 再帰：再帰呼び出し
+    # 行き：再帰呼び出し
     for i in range(n, 0, -1):
-        # 「スタックへのプッシュ」で「再帰」をシミュレート
+        # プッシュで「行き」を模擬
         stack.append(i)
-    # 復帰：結果を返す
+    # 帰り：結果を返す
     while stack:
-        # 「スタックからのポップ」で「復帰」をシミュレート
+        # ポップで「帰り」を模擬
         res += stack.pop()
     # res = 1+2+3+...+n
     return res
@@ -57,13 +57,13 @@ def fib(n: int) -> int:
 if __name__ == "__main__":
     n = 5
     res = recur(n)
-    print(f"\n再帰関数の合計結果 res = {res}")
+    print(f"\n再帰関数による総和 res = {res}")
 
     res = for_loop_recur(n)
-    print(f"\n反復で再帰をシミュレートする合計結果 res = {res}")
+    print(f"\n反復で再帰を模擬して求めた総和 res = {res}")
 
     res = tail_recur(n, 0)
-    print(f"\n末尾再帰関数の合計結果 res = {res}")
+    print(f"\n末尾再帰関数による総和 res = {res}")
 
     res = fib(n)
-    print(f"\nフィボナッチ数列の第 {n} 項は {res} です")
+    print(f"\nフィボナッチ数列の第 {n} 項は {res}")

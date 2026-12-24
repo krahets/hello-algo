@@ -6,79 +6,79 @@
 
 #include "../utils/common.hpp"
 
-/* 配列に基づくスタッククラス */
+/* 配列を使ったスタック */
 class ArrayStack {
   private:
     vector<int> stack;
 
   public:
-    /* スタックの長さを取得 */
+    /* スタックの要素数を取得する */
     int size() {
         return stack.size();
     }
 
-    /* スタックが空かどうかを判定 */
+    /* スタックが空かどうかを判定する */
     bool isEmpty() {
         return stack.size() == 0;
     }
 
-    /* プッシュ */
+    /* プッシュする */
     void push(int num) {
         stack.push_back(num);
     }
 
-    /* ポップ */
+    /* ポップする */
     int pop() {
         int num = top();
         stack.pop_back();
         return num;
     }
 
-    /* スタックトップ要素にアクセス */
+    /* スタックのトップを参照する */
     int top() {
         if (isEmpty())
-            throw out_of_range("Stack is empty");
+            throw out_of_range("スタックが空です");
         return stack.back();
     }
 
-    /* Vectorを返却 */
+    /* vector を返す */
     vector<int> toVector() {
         return stack;
     }
 };
 
-/* ドライバーコード */
+/* 実行例 */
 int main() {
-    /* スタックを初期化 */
+    /* スタックを初期化する */
     ArrayStack *stack = new ArrayStack();
 
-    /* 要素プッシュ */
+    /* 要素をプッシュする */
     stack->push(1);
     stack->push(3);
     stack->push(2);
     stack->push(5);
     stack->push(4);
-    cout << "Stack stack = ";
+    cout << "スタック stack = ";
     printVector(stack->toVector());
 
-    /* スタックトップ要素にアクセス */
+    /* スタックのトップを参照する */
     int top = stack->top();
-    cout << "Top element of the stack top = " << top << endl;
+    cout << "スタックのトップの要素 top = " << top << endl;
 
-    /* 要素ポップ */
+    /* 要素をポップする */
     top = stack->pop();
-    cout << "Element popped from the stack = " << top << ", after popping";
+    cout << "ポップした要素 pop = " << top << "、ポップ後の stack = ";
     printVector(stack->toVector());
 
-    /* スタックの長さを取得 */
+    /* スタックの要素数を取得する */
     int size = stack->size();
-    cout << "Length of the stack size = " << size << endl;
+    cout << "スタックの要素数 size = " << size << endl;
 
-    /* 空かどうかを判定 */
+    /* 空かどうかを判定する */
     bool empty = stack->isEmpty();
-    cout << "Is the stack empty = " << empty << endl;
+    cout << "スタックは空か = " << empty << endl;
 
-    // メモリを解放
+    // メモリを解放する
     delete stack;
 
     return 0;

@@ -9,9 +9,9 @@ package chapter_graph;
 import java.util.*;
 import utils.*;
 
-/* Undirected graph class based on adjacency list */
+/* Undirected graph represented by an adjacency list */
 class GraphAdjList {
-    // Adjacency list, key: vertex, value: all adjacent vertices of that vertex
+    // Adjacency list: each vertex maps to its neighbors
     Map<Vertex, List<Vertex>> adjList;
 
     /* Constructor */
@@ -25,50 +25,50 @@ class GraphAdjList {
         }
     }
 
-    /* Get the number of vertices */
+    /* Get the vertex count */
     public int size() {
         return adjList.size();
     }
 
-    /* Add edge */
+    /* Add an edge */
     public void addEdge(Vertex vet1, Vertex vet2) {
         if (!adjList.containsKey(vet1) || !adjList.containsKey(vet2) || vet1 == vet2)
             throw new IllegalArgumentException();
-        // Add edge vet1 - vet2
+        // Add the edge vet1 - vet2
         adjList.get(vet1).add(vet2);
         adjList.get(vet2).add(vet1);
     }
 
-    /* Remove edge */
+    /* Remove an edge */
     public void removeEdge(Vertex vet1, Vertex vet2) {
         if (!adjList.containsKey(vet1) || !adjList.containsKey(vet2) || vet1 == vet2)
             throw new IllegalArgumentException();
-        // Remove edge vet1 - vet2
+        // Remove the edge vet1 - vet2
         adjList.get(vet1).remove(vet2);
         adjList.get(vet2).remove(vet1);
     }
 
-    /* Add vertex */
+    /* Add a vertex */
     public void addVertex(Vertex vet) {
         if (adjList.containsKey(vet))
             return;
-        // Add a new linked list in the adjacency list
+        // Add a new linked list to the adjacency list
         adjList.put(vet, new ArrayList<>());
     }
 
-    /* Remove vertex */
+    /* Remove a vertex */
     public void removeVertex(Vertex vet) {
         if (!adjList.containsKey(vet))
             throw new IllegalArgumentException();
-        // Remove the linked list corresponding to vertex vet in the adjacency list
+        // Remove the linked list for vertex vet from the adjacency list
         adjList.remove(vet);
-        // Traverse the linked lists of other vertices and remove all edges containing vet
+        // Traverse the other vertices' lists and remove every edge incident to vet
         for (List<Vertex> list : adjList.values()) {
             list.remove(vet);
         }
     }
 
-    /* Print adjacency list */
+    /* Print the adjacency list */
     public void print() {
         System.out.println("Adjacency list =");
         for (Map.Entry<Vertex, List<Vertex>> pair : adjList.entrySet()) {
@@ -82,36 +82,36 @@ class GraphAdjList {
 
 public class graph_adjacency_list {
     public static void main(String[] args) {
-        /* Add edge */
+        /* Initialize an undirected graph */
         Vertex[] v = Vertex.valsToVets(new int[] { 1, 3, 2, 5, 4 });
         Vertex[][] edges = { { v[0], v[1] }, { v[0], v[3] }, { v[1], v[2] },
                              { v[2], v[3] }, { v[2], v[4] }, { v[3], v[4] } };
         GraphAdjList graph = new GraphAdjList(edges);
-        System.out.println("\nAfter initialization, graph is");
+        System.out.println("\nGraph after initialization:");
         graph.print();
 
-        /* Add edge */
-        // Vertices 1, 3 are v[0], v[1]
+        /* Add an edge */
+        // Vertices 1 and 2 are v[0] and v[2], respectively
         graph.addEdge(v[0], v[2]);
-        System.out.println("\nAfter adding edge 1-2, graph is");
+        System.out.println("\nGraph after adding edge 1-2:");
         graph.print();
 
-        /* Remove edge */
-        // Vertex 3 is v[1]
+        /* Remove an edge */
+        // Vertices 1 and 3 are v[0] and v[1], respectively
         graph.removeEdge(v[0], v[1]);
-        System.out.println("\nAfter removing edge 1-3, graph is");
+        System.out.println("\nGraph after removing edge 1-3:");
         graph.print();
 
-        /* Add vertex */
+        /* Add a vertex */
         Vertex v5 = new Vertex(6);
         graph.addVertex(v5);
-        System.out.println("\nAfter adding vertex 6, graph is");
+        System.out.println("\nGraph after adding vertex 6:");
         graph.print();
 
-        /* Remove vertex */
+        /* Remove a vertex */
         // Vertex 3 is v[1]
         graph.removeVertex(v[1]);
-        System.out.println("\nAfter removing vertex 3, graph is");
+        System.out.println("\nGraph after removing vertex 3:");
         graph.print();
     }
 }

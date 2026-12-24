@@ -4,6 +4,6 @@
 
 !!! abstract
 
-    We are like explorers in a maze, and may encounter difficulties on the path forward.
-
-    The power of backtracking allows us to start over, keep trying, and eventually find the exit leading to light.
+    Like explorers in a maze, we may meet obstacles along the way.
+    
+    Backtracking lets us retrace our steps and try again until we find the way out into the light.

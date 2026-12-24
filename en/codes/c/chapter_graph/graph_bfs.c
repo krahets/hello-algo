@@ -6,7 +6,7 @@
 
 #include "graph_adjacency_list.c"
 
-// Assume max node count is 100
+// Assume a maximum of 100 nodes
 #define MAX_SIZE 100
 
 /* Node queue structure */
@@ -22,19 +22,19 @@ Queue *newQueue() {
     return q;
 }
 
-/* Check if the queue is empty */
+/* Check whether the queue is empty */
 int isEmpty(Queue *q) {
     return q->size == 0;
 }
 
-/* Enqueue operation */
+/* Enqueue */
 void enqueue(Queue *q, Vertex *vet) {
     q->vertices[q->rear] = vet;
     q->rear = (q->rear + 1) % MAX_SIZE;
     q->size++;
 }
 
-/* Dequeue operation */
+/* Dequeue */
 Vertex *dequeue(Queue *q) {
     Vertex *vet = q->vertices[q->front];
     q->front = (q->front + 1) % MAX_SIZE;
@@ -42,9 +42,9 @@ Vertex *dequeue(Queue *q) {
     return vet;
 }
 
-/* Check if vertex has been visited */
+/* Check whether a vertex has been visited */
 int isVisited(Vertex **visited, int size, Vertex *vet) {
-    // Traverse to find node using O(n) time
+    // Scan for the node in O(n) time
     for (int i = 0; i < size; i++) {
         if (visited[i] == vet)
             return 1;
@@ -53,34 +53,34 @@ int isVisited(Vertex **visited, int size, Vertex *vet) {
 }
 
 /* Breadth-first traversal */
-// Use adjacency list to represent the graph, in order to obtain all adjacent vertices of a specified vertex
+// Represent the graph with an adjacency list to look up all neighbors of a given vertex
 void graphBFS(GraphAdjList *graph, Vertex *startVet, Vertex **res, int *resSize, Vertex **visited, int *visitedSize) {
-    // Queue used to implement BFS
+    // Use a queue for BFS
     Queue *queue = newQueue();
     enqueue(queue, startVet);
     visited[(*visitedSize)++] = startVet;
-    // Starting from vertex vet, loop until all vertices are visited
+    // Starting at vertex vet, loop until all reachable vertices have been visited
     while (!isEmpty(queue)) {
         Vertex *vet = dequeue(queue); // Dequeue the front vertex
-        res[(*resSize)++] = vet;      // Record visited vertex
-        // Traverse all adjacent vertices of this vertex
+        res[(*resSize)++] = vet;      // Record the visited vertex
+        // Iterate over all neighbors of this vertex
         AdjListNode *node = findNode(graph, vet);
         while (node != NULL) {
-            // Skip vertices that have been visited
+            // Skip visited vertices
             if (!isVisited(visited, *visitedSize, node->vertex)) {
-                enqueue(queue, node->vertex);             // Only enqueue unvisited vertices
-                visited[(*visitedSize)++] = node->vertex; // Mark this vertex as visited
+                enqueue(queue, node->vertex);             // Enqueue only unvisited vertices
+                visited[(*visitedSize)++] = node->vertex; // Mark the vertex as visited
             }
             node = node->next;
         }
     }
-    // Free memory
+    // Free the memory
     free(queue);
 }
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    // Add edge
+    // Initialize an undirected graph
     int vals[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
     int size = sizeof(vals) / sizeof(vals[0]);
     Vertex **v = valsToVets(vals, size);
@@ -95,21 +95,21 @@ int main() {
     for (int i = 0; i < egdeSize; i++) {
         addEdge(graph, edges[i][0], edges[i][1]);
     }
-    printf("\nAfter initialization, graph is\n");
+    printf("\nGraph after initialization:\n");
     printGraph(graph);
 
     // Breadth-first traversal
-    // Vertex traversal sequence
+    // Vertex traversal order
     Vertex *res[MAX_SIZE];
     int resSize = 0;
-    // Used to record visited vertices
+    // Track visited vertices
     Vertex *visited[MAX_SIZE];
     int visitedSize = 0;
     graphBFS(graph, v[0], res, &resSize, visited, &visitedSize);
-    printf("\nBreadth-first traversal (BFS) vertex sequence is\n");
+    printf("\nBreadth-first search (BFS) visits the vertices in this order:\n");
     printArray(vetsToVals(res, resSize), resSize);
 
-    // Free memory
+    // Free the memory
     delGraphAdjList(graph);
     free(v);
     return 0;

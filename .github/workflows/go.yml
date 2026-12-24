@@ -4,13 +4,19 @@ on:
   push:
     branches: ["main"]
     paths:
+      - ".github/workflows/go.yml"
       - "codes/go/**/*.go"
       - "en/codes/go/**/*.go"
+      - "ja/codes/go/**/*.go"
+      - "ko/codes/go/**/*.go"
   pull_request:
     branches: ["main"]
     paths:
+      - ".github/workflows/go.yml"
       - "codes/go/**/*.go"
       - "en/codes/go/**/*.go"
+      - "ja/codes/go/**/*.go"
+      - "ko/codes/go/**/*.go"
   workflow_dispatch:
 
 jobs:
@@ -24,13 +30,13 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         go-version: ["1.19.x"]
-        code-dir: ["codes/go", "en/codes/go"]
+        code-dir: ["codes/go", "en/codes/go", "ja/codes/go", "ko/codes/go"]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Setup Go ${{ matrix.go-version }}
-        uses: actions/setup-go@v3
+        uses: actions/setup-go@v6
         with:
           go-version: ${{ matrix.go-version }}
       - name: Check out code into the Go module directory

@@ -6,17 +6,17 @@
 
 #include "../utils/common.hpp"
 
-/* 循環配列に基づくキュークラス */
+/* 循環配列を使ったキュー */
 class ArrayQueue {
   private:
-    int *nums;       // キュー要素を格納する配列
-    int front;       // 先頭ポインタ、先頭要素を指す
-    int queSize;     // キューの長さ
+    int *nums;       // キューの要素を格納する配列
+    int front;       // キューの先頭要素を指すインデックス
+    int queSize;     // キューの要素数
     int queCapacity; // キューの容量
 
   public:
     ArrayQueue(int capacity) {
-        // 配列を初期化
+        // 配列を初期化する
         nums = new int[capacity];
         queCapacity = capacity;
         front = queSize = 0;
@@ -26,54 +26,54 @@ class ArrayQueue {
         delete[] nums;
     }
 
-    /* キューの容量を取得 */
+    /* キューの容量を取得する */
     int capacity() {
         return queCapacity;
     }
 
-    /* キューの長さを取得 */
+    /* キューの要素数を取得する */
     int size() {
         return queSize;
     }
 
-    /* キューが空かどうかを判定 */
+    /* キューが空かどうかを判定する */
     bool isEmpty() {
         return size() == 0;
     }
 
-    /* エンキュー */
+    /* エンキューする */
     void push(int num) {
         if (queSize == queCapacity) {
-            cout << "Queue is full" << endl;
+            cout << "キューが満杯です" << endl;
             return;
         }
-        // 末尾ポインタを計算、末尾インデックス + 1を指す
-        // 剰余演算を使用して末尾ポインタが配列の末尾から先頭に戻るようにラップ
+        // キューの末尾要素の次の位置を示すインデックスを求める
+        // 剰余を使い、rear が配列の末尾を越えたら先頭に戻るようにする
         int rear = (front + queSize) % queCapacity;
-        // numを末尾に追加
+        // num をキューの末尾に追加する
         nums[rear] = num;
         queSize++;
     }
 
-    /* デキュー */
+    /* デキューする */
     int pop() {
         int num = peek();
-        // 先頭ポインタを1つ後ろに移動、末尾を超えた場合は配列の先頭に戻る
+        // 先頭のインデックスを 1 つ進め、配列の末尾を越えたら先頭に戻す
         front = (front + 1) % queCapacity;
         queSize--;
         return num;
     }
 
-    /* 先頭要素にアクセス */
+    /* キューの先頭要素を参照する */
     int peek() {
         if (isEmpty())
-            throw out_of_range("Queue is empty");
+            throw out_of_range("キューが空です");
         return nums[front];
     }
 
-    /* 配列をVectorに変換して返却 */
+    /* 配列を vector に変換して返す */
     vector<int> toVector() {
-        // 有効な長さ範囲内の要素のみを変換
+        // キューの要素数に当たる範囲だけを変換する
         vector<int> arr(queSize);
         for (int i = 0, j = front; i < queSize; i++, j++) {
             arr[i] = nums[j % queCapacity];
@@ -82,47 +82,47 @@ class ArrayQueue {
     }
 };
 
-/* ドライバーコード */
+/* 実行例 */
 int main() {
-    /* キューを初期化 */
+    /* キューを初期化する */
     int capacity = 10;
     ArrayQueue *queue = new ArrayQueue(capacity);
 
-    /* 要素エンキュー */
+    /* 要素をキューに追加する */
     queue->push(1);
     queue->push(3);
     queue->push(2);
     queue->push(5);
     queue->push(4);
-    cout << "Queue queue = ";
+    cout << "キュー queue = ";
     printVector(queue->toVector());
 
-    /* 先頭要素にアクセス */
+    /* キューの先頭要素を参照する */
     int peek = queue->peek();
-    cout << "Front element peek = " << peek << endl;
+    cout << "先頭要素 peek = " << peek << endl;
 
-    /* 要素デキュー */
+    /* キューから要素を取り出す */
     peek = queue->pop();
-    cout << "Element dequeued = " << peek << ", after dequeuing";
+    cout << "デキューした要素 pop = " << peek << "、デキュー後の queue = ";
     printVector(queue->toVector());
 
-    /* キューの長さを取得 */
+    /* キューの要素数を取得する */
     int size = queue->size();
-    cout << "Length of the queue size = " << size << endl;
+    cout << "キューの要素数 size = " << size << endl;
 
-    /* キューが空かどうかを判定 */
+    /* キューが空かどうかを判定する */
     bool empty = queue->isEmpty();
-    cout << "Is the queue empty = " << empty << endl;
+    cout << "キューは空か = " << empty << endl;
 
-    /* 循環配列をテスト */
+    /* 循環配列の動作を確認する */
     for (int i = 0; i < 10; i++) {
         queue->push(i);
         queue->pop();
-        cout << "After the " << i << "th round of enqueueing + dequeuing, queue = ";
+        cout << "第 " << i << " 回のエンキューとデキューを終えた後の queue = ";
         printVector(queue->toVector());
     }
 
-    // メモリを解放
+    // メモリを解放する
     delete queue;
 
     return 0;

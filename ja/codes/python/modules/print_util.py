@@ -9,7 +9,7 @@ from .list_node import ListNode, linked_list_to_list
 
 
 def print_matrix(mat: list[list[int]]):
-    """行列を出力"""
+    """行列を表示する"""
     s = []
     for arr in mat:
         s.append("  " + str(arr))
@@ -17,7 +17,7 @@ def print_matrix(mat: list[list[int]]):
 
 
 def print_linked_list(head: ListNode | None):
-    """連結リストを出力"""
+    """連結リストを表示する"""
     arr: list[int] = linked_list_to_list(head)
     print(" -> ".join([str(a) for a in arr]))
 
@@ -39,8 +39,8 @@ def print_tree(
     root: TreeNode | None, prev: Trunk | None = None, is_right: bool = False
 ):
     """
-    二分木を出力
-    この木プリンタはTECHIE DELIGHTから借用
+    二分木を表示する
+    木の表示には TECHIE DELIGHT のコードを使用
     https://www.techiedelight.com/c-program-print-binary-tree/
     """
     if root is None:
@@ -68,14 +68,14 @@ def print_tree(
 
 
 def print_dict(hmap: dict):
-    """辞書を出力"""
+    """辞書を表示する"""
     for key, value in hmap.items():
         print(key, "->", value)
 
 
 def print_heap(heap: list[int]):
-    """ヒープを出力"""
-    print("ヒープの配列表現:", heap)
-    print("ヒープの木表現:")
+    """ヒープを表示する"""
+    print("ヒープの配列表現：", heap)
+    print("ヒープの木構造：")
     root: TreeNode | None = list_to_tree(heap)
     print_tree(root)

@@ -4,43 +4,43 @@
 
 package chapter_searching
 
-/* Binary search for insertion point (no duplicate elements) */
+/* Binary search for an insertion point (no duplicates) */
 func binarySearchInsertionSimple(nums []int, target int) int {
-	// Initialize closed interval [0, n-1]
+	// Initialize the closed interval [0, n-1]
 	i, j := 0, len(nums)-1
 	for i <= j {
-		// Calculate the midpoint index m
+		// Compute the midpoint index m
 		m := i + (j-i)/2
 		if nums[m] < target {
-			// target is in the interval [m+1, j]
+			// Any match must lie in [m+1, j]
 			i = m + 1
 		} else if nums[m] > target {
-			// target is in the interval [i, m-1]
+			// Any match must lie in [i, m-1]
 			j = m - 1
 		} else {
-			// Found target, return insertion point m
+			// Found target. Return insertion point m
 			return m
 		}
 	}
-	// Target not found, return insertion point i
+	// Target not found. Return insertion point i
 	return i
 }
 
-/* Binary search for insertion point (with duplicate elements) */
+/* Binary search for an insertion point (duplicates allowed) */
 func binarySearchInsertion(nums []int, target int) int {
-	// Initialize closed interval [0, n-1]
+	// Initialize the closed interval [0, n-1]
 	i, j := 0, len(nums)-1
 	for i <= j {
-		// Calculate the midpoint index m
+		// Compute the midpoint index m
 		m := i + (j-i)/2
 		if nums[m] < target {
-			// target is in the interval [m+1, j]
+			// Any match must lie in [m+1, j]
 			i = m + 1
 		} else if nums[m] > target {
-			// target is in the interval [i, m-1]
+			// Any match must lie in [i, m-1]
 			j = m - 1
 		} else {
-			// The first element less than target is in the interval [i, m-1]
+			// Look in [i, m-1] for the rightmost element less than target
 			j = m - 1
 		}
 	}

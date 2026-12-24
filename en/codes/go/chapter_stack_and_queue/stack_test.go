@@ -12,103 +12,103 @@ import (
 )
 
 func TestStack(t *testing.T) {
-	/* Access top of the stack element */
-	// In Go, recommended to use Slice as stack
+	/* Initialize the stack */
+	// In Go, a slice is the recommended choice for a stack
 	var stack []int
 
-	/* Elements push onto stack */
+	/* Push elements onto the stack */
 	stack = append(stack, 1)
 	stack = append(stack, 3)
 	stack = append(stack, 2)
 	stack = append(stack, 5)
 	stack = append(stack, 4)
-	fmt.Print("Stack stack = ")
+	fmt.Print("stack = ")
 	PrintSlice(stack)
 
-	/* Return list for printing */
+	/* Peek at the top element */
 	peek := stack[len(stack)-1]
-	fmt.Println("Stack top element peek =", peek)
+	fmt.Println("Top element (peek) =", peek)
 
-	/* Element pop from stack */
+	/* Pop the top element */
 	pop := stack[len(stack)-1]
 	stack = stack[:len(stack)-1]
-	fmt.Print("Pop element pop = ", pop, ", after pop, stack = ")
+	fmt.Print("Popped element (pop) = ", pop, ", stack after the pop = ")
 	PrintSlice(stack)
 
-	/* Get the length of the stack */
+	/* Get the stack size */
 	size := len(stack)
-	fmt.Println("Stack length size =", size)
+	fmt.Println("Stack size =", size)
 
-	/* Check if empty */
+	/* Check whether the stack is empty */
 	isEmpty := len(stack) == 0
-	fmt.Println("Is stack empty =", isEmpty)
+	fmt.Println("Stack is empty =", isEmpty)
 }
 
 func TestArrayStack(t *testing.T) {
-	// Initialize stack using interface
+	// Initialize the stack
 	stack := newArrayStack()
 
-	// Elements push onto stack
+	// Push elements onto the stack
 	stack.push(1)
 	stack.push(3)
 	stack.push(2)
 	stack.push(5)
 	stack.push(4)
-	fmt.Print("Stack stack = ")
+	fmt.Print("stack = ")
 	PrintSlice(stack.toSlice())
 
-	// Return list for printing
+	// Peek at the top element
 	peek := stack.peek()
-	fmt.Println("Stack top element peek =", peek)
+	fmt.Println("Top element (peek) =", peek)
 
-	// Element pop from stack
+	// Pop the top element
 	pop := stack.pop()
-	fmt.Print("Pop element pop = ", pop, ", after pop, stack = ")
+	fmt.Print("Popped element (pop) = ", pop, ", stack after the pop = ")
 	PrintSlice(stack.toSlice())
 
-	// Get the length of the stack
+	// Get the stack size
 	size := stack.size()
-	fmt.Println("Stack length size =", size)
+	fmt.Println("Stack size =", size)
 
-	// Check if empty
+	// Check whether the stack is empty
 	isEmpty := stack.isEmpty()
-	fmt.Println("Is stack empty =", isEmpty)
+	fmt.Println("Stack is empty =", isEmpty)
 }
 
 func TestLinkedListStack(t *testing.T) {
-	// Access top of the stack element
+	// Initialize the stack
 	stack := newLinkedListStack()
-	// Elements push onto stack
+	// Push elements onto the stack
 	stack.push(1)
 	stack.push(3)
 	stack.push(2)
 	stack.push(5)
 	stack.push(4)
-	fmt.Print("Stack stack = ")
+	fmt.Print("stack = ")
 	PrintList(stack.toList())
 
-	// Return list for printing
+	// Peek at the top element
 	peek := stack.peek()
-	fmt.Println("Stack top element peek =", peek)
+	fmt.Println("Top element (peek) =", peek)
 
-	// Element pop from stack
+	// Pop the top element
 	pop := stack.pop()
-	fmt.Print("Pop element pop = ", pop, ", after pop, stack = ")
+	fmt.Print("Popped element (pop) = ", pop, ", stack after the pop = ")
 	PrintList(stack.toList())
 
-	// Get the length of the stack
+	// Get the stack size
 	size := stack.size()
-	fmt.Println("Stack length size =", size)
+	fmt.Println("Stack size =", size)
 
-	// Check if empty
+	// Check whether the stack is empty
 	isEmpty := stack.isEmpty()
-	fmt.Println("Is stack empty =", isEmpty)
+	fmt.Println("Stack is empty =", isEmpty)
 }
 
-// BenchmarkArrayStack 8 ns/op in Mac M1 Pro
+// BenchmarkArrayStack took 8 ns/op on a Mac with an M1 Pro
 func BenchmarkArrayStack(b *testing.B) {
 	stack := newArrayStack()
-	// use b.N for looping
+	// Use b.N as the iteration count
 	for i := 0; i < b.N; i++ {
 		stack.push(777)
 	}
@@ -117,10 +117,10 @@ func BenchmarkArrayStack(b *testing.B) {
 	}
 }
 
-// BenchmarkLinkedListStack 65.02 ns/op in Mac M1 Pro
+// BenchmarkLinkedListStack took 65.02 ns/op on a Mac with an M1 Pro
 func BenchmarkLinkedListStack(b *testing.B) {
 	stack := newLinkedListStack()
-	// use b.N for looping
+	// Use b.N as the iteration count
 	for i := 0; i < b.N; i++ {
 		stack.push(777)
 	}

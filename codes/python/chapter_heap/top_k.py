@@ -17,6 +17,8 @@ def top_k_heap(nums: list[int], k: int) -> list[int]:
     """基于堆查找数组中最大的 k 个元素"""
     # 初始化小顶堆
     heap = []
+    if k == 0:
+        return heap
     # 将数组的前 k 个元素入堆
     for i in range(k):
         heapq.heappush(heap, nums[i])

@@ -8,35 +8,35 @@ namespace hello_algo.chapter_graph;
 
 public class graph_bfs {
     /* Breadth-first traversal */
-    // Use adjacency list to represent the graph, in order to obtain all adjacent vertices of a specified vertex
+    // Represent the graph with an adjacency list to look up all neighbors of a given vertex
     List<Vertex> GraphBFS(GraphAdjList graph, Vertex startVet) {
-        // Vertex traversal sequence
+        // Vertex traversal order
         List<Vertex> res = [];
-        // Hash set for recording vertices that have been visited
+        // Use a hash set to track visited vertices
         HashSet<Vertex> visited = [startVet];
-        // Queue used to implement BFS
+        // Use a queue for BFS
         Queue<Vertex> que = new();
         que.Enqueue(startVet);
-        // Starting from vertex vet, loop until all vertices are visited
+        // Starting at vertex vet, loop until all reachable vertices have been visited
         while (que.Count > 0) {
             Vertex vet = que.Dequeue(); // Dequeue the front vertex
-            res.Add(vet);               // Record visited vertex
+            res.Add(vet);               // Record the visited vertex
             foreach (Vertex adjVet in graph.adjList[vet]) {
                 if (visited.Contains(adjVet)) {
-                    continue;          // Skip vertices that have been visited
+                    continue;          // Skip visited vertices
                 }
-                que.Enqueue(adjVet);   // Only enqueue unvisited vertices
-                visited.Add(adjVet);   // Mark this vertex as visited
+                que.Enqueue(adjVet);   // Enqueue only unvisited vertices
+                visited.Add(adjVet);   // Mark the vertex as visited
             }
         }
 
-        // Return vertex traversal sequence
+        // Return the vertex traversal order
         return res;
     }
 
     [Test]
     public void Test() {
-        /* Add edge */
+        /* Initialize an undirected graph */
         Vertex[] v = Vertex.ValsToVets([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
         Vertex[][] edges =
         [
@@ -47,12 +47,12 @@ public class graph_bfs {
         ];
 
         GraphAdjList graph = new(edges);
-        Console.WriteLine("\nAfter initialization, graph is");
+        Console.WriteLine("\nGraph after initialization:");
         graph.Print();
 
         /* Breadth-first traversal */
         List<Vertex> res = GraphBFS(graph, v[0]);
-        Console.WriteLine("\nBreadth-first traversal (BFS) vertex sequence is");
+        Console.WriteLine("\nBreadth-first search (BFS) visits the vertices in this order:");
         Console.WriteLine(string.Join(" ", Vertex.VetsToVals(res)));
     }
 }

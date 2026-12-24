@@ -6,11 +6,11 @@ Author: Peng Chen (pengchzn@gmail.com)
 
 """Driver Code"""
 if __name__ == "__main__":
-    # Initialize stack
-    # Python does not have a built-in stack class, we can use list as a stack
+    # Initialize the stack
+    # Python has no built-in stack class, so use a list as a stack
     stack: list[int] = []
 
-    # Elements push onto stack
+    # Push elements onto the stack
     stack.append(1)
     stack.append(3)
     stack.append(2)
@@ -18,19 +18,19 @@ if __name__ == "__main__":
     stack.append(4)
     print("stack =", stack)
 
-    # Access top of the stack element
+    # Peek at the top element
     peek: int = stack[-1]
-    print("Top of the stack element peek =", peek)
+    print("Top element (peek) =", peek)
 
-    # Element pop from stack
+    # Pop the top element
     pop: int = stack.pop()
-    print("Popped element pop =", pop)
-    print("After pop stack =", stack)
+    print("Popped element (pop) =", pop)
+    print("After the pop, stack =", stack)
 
-    # Get the length of the stack
+    # Get the stack size
     size: int = len(stack)
-    print("Length of the stack size =", size)
+    print("Stack size =", size)
 
-    # Check if it is empty
+    # Check whether the stack is empty
     is_empty: bool = len(stack) == 0
-    print("Is the stack empty =", is_empty)
+    print("Stack is empty =", is_empty)

@@ -8,92 +8,92 @@ package chapter_array_and_linkedlist
 
 /* List class */
 class MyList {
-    private var arr: IntArray = intArrayOf() // Array (stores list elements)
+    private var arr: IntArray = intArrayOf() // Array that stores the list elements
     private var capacity: Int = 10 // List capacity
     private var size: Int = 0 // List length (current number of elements)
-    private var extendRatio: Int = 2 // Multiple by which the list capacity is extended each time
+    private var extendRatio: Int = 2 // Factor by which the list capacity grows
 
     /* Constructor */
     init {
         arr = IntArray(capacity)
     }
 
-    /* Get list length (current number of elements) */
+    /* Get the list length (current number of elements) */
     fun size(): Int {
         return size
     }
 
-    /* Get list capacity */
+    /* Get the list capacity */
     fun capacity(): Int {
         return capacity
     }
 
-    /* Update element */
+    /* Access an element */
     fun get(index: Int): Int {
-        // If the index is out of bounds, throw an exception, as below
+        // Throw an exception if the index is out of bounds, here and below
         if (index < 0 || index >= size)
             throw IndexOutOfBoundsException("Index out of bounds")
         return arr[index]
     }
 
-    /* Add elements at the end */
+    /* Update an element */
     fun set(index: Int, num: Int) {
         if (index < 0 || index >= size)
             throw IndexOutOfBoundsException("Index out of bounds")
         arr[index] = num
     }
 
-    /* Direct traversal of list elements */
+    /* Append an element */
     fun add(num: Int) {
-        // When the number of elements exceeds capacity, trigger the extension mechanism
+        // Increase capacity when the elements would no longer fit
         if (size == capacity())
             extendCapacity()
         arr[size] = num
-        // Update the number of elements
+        // Update the element count
         size++
     }
 
-    /* Sort list */
+    /* Insert an element in the middle */
     fun insert(index: Int, num: Int) {
         if (index < 0 || index >= size)
             throw IndexOutOfBoundsException("Index out of bounds")
-        // When the number of elements exceeds capacity, trigger the extension mechanism
+        // Increase capacity when the elements would no longer fit
         if (size == capacity())
             extendCapacity()
-        // Move all elements after index index forward by one position
+        // Shift the elements from index onward one position to the right
         for (j in size - 1 downTo index)
             arr[j + 1] = arr[j]
         arr[index] = num
-        // Update the number of elements
+        // Update the element count
         size++
     }
 
-    /* Remove element */
+    /* Remove an element */
     fun remove(index: Int): Int {
         if (index < 0 || index >= size)
             throw IndexOutOfBoundsException("Index out of bounds")
         val num = arr[index]
-        // Move all elements after index forward by one position
+        // Shift the elements after index one position to the left
         for (j in index..<size - 1)
             arr[j] = arr[j + 1]
-        // Update the number of elements
+        // Update the element count
         size--
         // Return the removed element
         return num
     }
 
-    /* Driver Code */
+    /* Increase the list capacity */
     fun extendCapacity() {
-        // Create a new array with length extendRatio times the original array and copy the original array to the new array
+        // Create an array extendRatio times as long and copy the original array into it
         arr = arr.copyOf(capacity() * extendRatio)
-        // Add elements at the end
+        // Update the list capacity
         capacity = arr.size
     }
 
-    /* Convert list to array */
+    /* Convert the list to an array */
     fun toArray(): IntArray {
         val size = size()
-        // Elements enqueue
+        // Convert only the elements within the current list length
         val arr = IntArray(size)
         for (i in 0..<size) {
             arr[i] = get(i)
@@ -104,9 +104,9 @@ class MyList {
 
 /* Driver Code */
 fun main() {
-    /* Initialize list */
+    /* Initialize the list */
     val nums = MyList()
-    /* Direct traversal of list elements */
+    /* Append an element */
     nums.add(1)
     nums.add(3)
     nums.add(2)
@@ -114,26 +114,26 @@ fun main() {
     nums.add(4)
     println("List nums = ${nums.toArray().contentToString()}, capacity = ${nums.capacity()}, length = ${nums.size()}")
 
-    /* Sort list */
+    /* Insert an element in the middle */
     nums.insert(3, 6)
-    println("Insert number 6 at index 3, get nums = ${nums.toArray().contentToString()}")
+    println("After inserting 6 at index 3, nums = ${nums.toArray().contentToString()}")
 
-    /* Remove element */
+    /* Remove an element */
     nums.remove(3)
-    println("Delete element at index 3, get nums = ${nums.toArray().contentToString()}")
+    println("After removing the element at index 3, nums = ${nums.toArray().contentToString()}")
 
-    /* Update element */
+    /* Access an element */
     val num = nums.get(1)
-    println("Access element at index 1, get num = $num")
+    println("Reading index 1 gives num = $num")
 
-    /* Add elements at the end */
+    /* Update an element */
     nums.set(1, 0)
-    println("Update element at index 1 to 0, get nums = ${nums.toArray().contentToString()}")
+    println("After setting the element at index 1 to 0, nums = ${nums.toArray().contentToString()}")
 
-    /* Test capacity expansion mechanism */
+    /* Test capacity growth */
     for (i in 0..9) {
-        // At i = 5, the list length will exceed the list capacity, triggering the expansion mechanism
+        // At i = 5, the list length would exceed its capacity, so the list grows
         nums.add(i)
     }
-    println("After expansion, list nums = ${nums.toArray().contentToString()}, capacity = ${nums.capacity()}, length =  ${nums.size()}")
+    println("After increasing capacity, nums = ${nums.toArray().contentToString()}, capacity = ${nums.capacity()}, length = ${nums.size()}")
 }

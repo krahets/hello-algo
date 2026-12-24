@@ -37,7 +37,7 @@ List<Vertex> graphBFS(GraphAdjList graph, Vertex startVet) {
   return res;
 }
 
-/* Dirver Code */
+/* Driver Code */
 void main() {
   /* 初始化无向图 */
   List<Vertex> v = Vertex.valsToVets([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);

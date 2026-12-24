@@ -18,19 +18,19 @@ if __name__ == "__main__":
 
     bol = True
     hash_bol = hash(bol)
-    print(f"ブール値 {bol} のハッシュ値は {hash_bol}")
+    print(f"真偽値 {bol} のハッシュ値は {hash_bol}")
 
     dec = 3.14159
     hash_dec = hash(dec)
-    print(f"小数 {dec} のハッシュ値は {hash_dec}")
+    print(f"浮動小数点数 {dec} のハッシュ値は {hash_dec}")
 
-    str = "Hello algorithm"
+    str = "Hello 算法"
     hash_str = hash(str)
     print(f"文字列 {str} のハッシュ値は {hash_str}")
 
-    tup = (12836, "Ha")
+    tup = (12836, "小哈")
     hash_tup = hash(tup)
-    print(f"タプル {tup} のハッシュ値は {hash(hash_tup)}")
+    print(f"タプル {tup} のハッシュ値は {hash_tup}")
 
     obj = ListNode(0)
     hash_obj = hash(obj)

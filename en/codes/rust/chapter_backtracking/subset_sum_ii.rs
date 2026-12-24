@@ -4,7 +4,7 @@
  * Author: codingonion (coderonion@gmail.com)
  */
 
-/* Backtracking algorithm: Subset sum II */
+/* Backtracking: subset sum II */
 fn backtrack(
     state: &mut Vec<i32>,
     target: i32,
@@ -12,44 +12,44 @@ fn backtrack(
     start: usize,
     res: &mut Vec<Vec<i32>>,
 ) {
-    // When the subset sum equals target, record the solution
+    // Record a solution when the subset sums to target
     if target == 0 {
         res.push(state.clone());
         return;
     }
-    // Traverse all choices
-    // Pruning 2: start traversing from start to avoid generating duplicate subsets
-    // Pruning 3: start traversing from start to avoid repeatedly selecting the same element
+    // Try each choice
+    // Pruning rule 2: start at start to avoid duplicate subsets
+    // Pruning rule 3: start at start to avoid reusing the same element
     for i in start..choices.len() {
-        // Pruning 1: if the subset sum exceeds target, end the loop directly
-        // This is because the array is sorted, and later elements are larger, so the subset sum will definitely exceed target
+        // Pruning rule 1: break if the subset sum would exceed target
+        // The array is sorted, so later elements are at least as large and would also take the sum over target
         if target - choices[i] < 0 {
             break;
         }
-        // Pruning 4: if this element equals the left element, it means this search branch is duplicate, skip it directly
+        // Pruning rule 4: skip a value equal to its left neighbor, since its search branch is a duplicate
         if i > start && choices[i] == choices[i - 1] {
             continue;
         }
-        // Attempt: make choice, update target, start
+        // Make a choice and update target and start
         state.push(choices[i]);
-        // Proceed to the next round of selection
+        // Make the next choice
         backtrack(state, target - choices[i], choices, i + 1, res);
-        // Backtrack: undo choice, restore to previous state
+        // Backtrack: undo the choice to restore the previous state
         state.pop();
     }
 }
 
 /* Solve subset sum II */
 fn subset_sum_ii(nums: &mut [i32], target: i32) -> Vec<Vec<i32>> {
-    let mut state = Vec::new(); // State (subset)
+    let mut state = Vec::new(); // State (current subset)
     nums.sort(); // Sort nums
-    let start = 0; // Start point for traversal
-    let mut res = Vec::new(); // Result list (subset list)
+    let start = 0; // Starting index
+    let mut res = Vec::new(); // Results (list of subsets)
     backtrack(&mut state, target, nums, start, &mut res);
     res
 }
 
-/* Driver Code */
+/* Driver code */
 pub fn main() {
     let mut nums = [4, 4, 5];
     let target = 9;
@@ -57,5 +57,5 @@ pub fn main() {
     let res = subset_sum_ii(&mut nums, target);
 
     println!("Input array nums = {:?}, target = {}", &nums, target);
-    println!("All subsets with sum equal to {} res = {:?}", target, &res);
+    println!("Subsets that sum to {}: res = {:?}", target, &res);
 }

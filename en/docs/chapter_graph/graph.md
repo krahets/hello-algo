@@ -1,6 +1,6 @@
 # Graph
 
-A <u>graph</u> is a nonlinear data structure consisting of <u>vertices</u> and <u>edges</u>. We can abstractly represent a graph $G$ as a set of vertices $V$ and a set of edges $E$. The following example shows a graph containing 5 vertices and 7 edges.
+A <u>graph</u> is a nonlinear data structure made up of <u>vertices</u> and <u>edges</u>. We can describe a graph $G$ in terms of a set of vertices $V$ and a set of edges $E$. The following example shows a graph with five vertices and seven edges.
 
 $$
 \begin{aligned}
@@ -10,74 +10,74 @@ G & = \{ V, E \} \newline
 \end{aligned}
 $$
 
-If we view vertices as nodes and edges as references (pointers) connecting the nodes, we can see graphs as a data structure extended from linked lists. As shown in the figure below, **compared to linear relationships (linked lists) and divide-and-conquer relationships (trees), network relationships (graphs) have a higher degree of freedom and are therefore more complex**.
+If we think of vertices as nodes and edges as references (pointers) connecting them, we can view a graph as an extension of a linked list. As the figure below shows, **a network (graph) allows more flexible connections than a linear structure (linked list) or a branching, divide-and-conquer structure (tree)**, making it more complex.
 
-![Relationships among linked lists, trees, and graphs](graph.assets/linkedlist_tree_graph.png)
+![Relationships among linked lists, trees, and graphs](graph.assets/linkedlist_tree_graph.svg)
 
-## Common Types and Terminology of Graphs
+## Common graph types and terminology
 
-Graphs can be divided into <u>undirected graphs</u> and <u>directed graphs</u> based on whether edges have direction, as shown in the figure below.
+We distinguish between <u>undirected graphs</u> and <u>directed graphs</u> according to whether their edges have a direction, as shown below.
 
-- In undirected graphs, edges represent a "bidirectional" connection between two vertices, such as the "friend relationship" on WeChat or QQ.
-- In directed graphs, edges have directionality, meaning edges $A \rightarrow B$ and $A \leftarrow B$ are independent of each other, such as the "follow" and "be followed" relationships on Weibo or TikTok.
+- In an undirected graph, each edge represents a two-way connection between two vertices, such as a friendship on WeChat or QQ.
+- In a directed graph, each edge has a direction. An edge $A \rightarrow B$ is independent of an edge $A \leftarrow B$, just as following someone on Weibo or Douyin is independent of being followed by them.
 
-![Directed and undirected graphs](graph.assets/directed_graph.png)
+![Directed and undirected graphs](graph.assets/directed_graph.svg)
 
-Graphs can be divided into <u>connected graphs</u> and <u>disconnected graphs</u> based on whether all vertices are connected, as shown in the figure below.
+Depending on whether all vertices are mutually reachable, a graph is either a <u>connected graph</u> or a <u>disconnected graph</u>, as shown below.
 
-- For connected graphs, starting from any vertex, all other vertices can be reached.
-- For disconnected graphs, starting from a certain vertex, at least one vertex cannot be reached.
+- In a connected graph, you can start at any vertex and reach every other vertex.
+- In a disconnected graph, at least one vertex is unreachable from a given starting vertex.
 
-![Connected and disconnected graphs](graph.assets/connected_graph.png)
+![Connected and disconnected graphs](graph.assets/connected_graph.svg)
 
-We can also add a "weight" variable to edges, resulting in <u>weighted graphs</u> as shown in the figure below. For example, in mobile games like "Honor of Kings", the system calculates the "intimacy" between players based on their shared game time, and such intimacy networks can be represented using weighted graphs.
+We can also assign a weight to each edge to obtain a <u>weighted graph</u>, as shown below. For example, mobile games such as Honor of Kings calculate how close two players are based on how long they play together. A weighted graph can represent this network of relationships.
 
-![Weighted and unweighted graphs](graph.assets/weighted_graph.png)
+![Weighted and unweighted graphs](graph.assets/weighted_graph.svg)
 
-Graph data structures include the following commonly used terms.
+The following terms are commonly used to describe graphs.
 
-- <u>Adjacency</u>: When two vertices are connected by an edge, these two vertices are said to be "adjacent". In the figure above, the adjacent vertices of vertex 1 are vertices 2, 3, and 5.
-- <u>Path</u>: The sequence of edges from vertex A to vertex B is called a "path" from A to B. In the figure above, the edge sequence 1-5-2-4 is a path from vertex 1 to vertex 4.
-- <u>Degree</u>: The number of edges a vertex has. For directed graphs, <u>in-degree</u> indicates how many edges point to the vertex, and <u>out-degree</u> indicates how many edges point out from the vertex.
+- <u>Adjacency</u>: Two vertices are adjacent if an edge connects them. In the graph above, vertices 2, 3, and 5 are adjacent to vertex 1.
+- <u>Path</u>: A path from A to B is a sequence of edges that takes you from vertex A to vertex B. In the graph above, 1-5-2-4 describes a path from vertex 1 to vertex 4.
+- <u>Degree</u>: The number of edges incident to a vertex. In a directed graph, the <u>in-degree</u> counts the edges pointing into the vertex, and the <u>out-degree</u> counts the edges pointing out of it.
 
-## Representation of Graphs
+## Graph representations
 
-Common representations of graphs include "adjacency matrices" and "adjacency lists". The following uses undirected graphs as examples.
+Two common ways to represent a graph are an adjacency matrix and an adjacency list. We use undirected graphs in the following examples.
 
-### Adjacency Matrix
+### Adjacency matrix
 
-Given a graph with $n$ vertices, an <u>adjacency matrix</u> uses an $n \times n$ matrix to represent the graph, where each row (column) represents a vertex, and matrix elements represent edges, using $1$ or $0$ to indicate whether an edge exists between two vertices.
+For a graph with $n$ vertices, an <u>adjacency matrix</u> uses a matrix of size $n \times n$. Each row and each column represents a vertex. The entries represent edges, with $1$ or $0$ indicating whether an edge exists between two vertices.
 
-As shown in the figure below, let the adjacency matrix be $M$ and the vertex list be $V$. Then matrix element $M[i, j] = 1$ indicates that an edge exists between vertex $V[i]$ and vertex $V[j]$, whereas $M[i, j] = 0$ indicates no edge between the two vertices.
+In the figure below, $M$ is the adjacency matrix and $V$ is the vertex list. The entry $M[i, j] = 1$ means there is an edge from vertex $V[i]$ to vertex $V[j]$, while $M[i, j] = 0$ means there is no edge between them.
 
-![Adjacency matrix representation of a graph](graph.assets/adjacency_matrix.png)
+![Adjacency matrix representation of a graph](graph.assets/adjacency_matrix.svg)
 
-Adjacency matrices have the following properties.
+An adjacency matrix has the following properties.
 
-- In simple graphs, vertices cannot connect to themselves, so the elements on the main diagonal of the adjacency matrix are meaningless.
-- For undirected graphs, edges in both directions are equivalent, so the adjacency matrix is symmetric about the main diagonal.
-- Replacing the elements of the adjacency matrix from $1$ and $0$ to weights allows representation of weighted graphs.
+- In a simple graph, vertices cannot connect to themselves, so the main diagonal carries no information about connections.
+- In an undirected graph, an edge is equivalent in either direction, so the adjacency matrix is symmetric across its main diagonal.
+- Replacing the entries $1$ and $0$ with weights lets the matrix represent a weighted graph.
 
-When using adjacency matrices to represent graphs, we can directly access matrix elements to obtain edges, resulting in highly efficient addition, deletion, lookup, and modification operations, all with a time complexity of $O(1)$. However, the space complexity of the matrix is $O(n^2)$, which consumes significant memory.
+An adjacency matrix gives direct access to the entry for an edge, so adding, removing, looking up, or updating an edge takes $O(1)$ time. However, the matrix takes $O(n^2)$ space, which can require substantial memory.
 
-### Adjacency List
+### Adjacency list
 
-An <u>adjacency list</u> uses $n$ linked lists to represent a graph, with linked list nodes representing vertices. The $i$-th linked list corresponds to vertex $i$ and stores all adjacent vertices of that vertex (vertices connected to that vertex). The figure below shows an example of a graph stored using an adjacency list.
+An <u>adjacency list</u> represents a graph using $n$ linked lists whose nodes represent vertices. List $i$ corresponds to vertex $i$ and stores all its neighbors (vertices connected to it by an edge). The figure below shows a graph stored as an adjacency list.
 
-![Adjacency list representation of a graph](graph.assets/adjacency_list.png)
+![Adjacency list representation of a graph](graph.assets/adjacency_list.svg)
 
-Adjacency lists only store edges that actually exist, and the total number of edges is typically much less than $n^2$, making them more space-efficient. However, finding edges in an adjacency list requires traversing the linked list, so its time efficiency is inferior to that of adjacency matrices.
+An adjacency list stores only edges that exist. Since the number of edges is usually much smaller than $n^2$, this representation saves space. Looking up an edge, however, requires scanning a linked list, which takes longer than a lookup in an adjacency matrix.
 
-Observing the figure above, **the structure of adjacency lists is very similar to "chaining" in hash tables, so we can adopt similar methods to optimize efficiency**. For example, when linked lists are long, they can be converted to AVL trees or red-black trees, thereby optimizing time efficiency from $O(n)$ to $O(\log n)$; linked lists can also be converted to hash tables, thereby reducing time complexity to $O(1)$.
+As the figure above shows, **an adjacency list resembles separate chaining in a hash table, so similar optimizations apply**. For example, replacing a long linked list with an AVL tree or a red-black tree can reduce lookup time from $O(n)$ to $O(\log n)$. Replacing it with a hash table can reduce lookup time to $O(1)$.
 
-## Common Applications of Graphs
+## Common applications of graphs
 
-As shown in the table below, many real-world systems can be modeled using graphs, and corresponding problems can be reduced to graph computation problems.
+As the table below shows, many real-world systems can be modeled as graphs, and problems involving those systems can be expressed as graph computations.
 
-<p align="center"> Table <id> &nbsp; Common graphs in real life </p>
+<p align="center"> Table <id> &nbsp; Graphs in everyday life </p>
 
-|                | Vertices        | Edges                                  | Graph Computation Problem     |
-| -------------- | --------------- | -------------------------------------- | ----------------------------- |
-| Social network | Users           | Friend relationships                   | Potential friend recommendation |
-| Subway lines   | Stations        | Connectivity between stations          | Shortest route recommendation |
-| Solar system   | Celestial bodies | Gravitational forces between celestial bodies | Planetary orbit calculation   |
+|          | Vertex | Edge                   | Graph problem   |
+| -------- | ---- | -------------------- | ------------ |
+| Social network | User | Friendship             | Suggest potential friends |
+| Subway network | Station | Connection between stations       | Recommend the shortest route |
+| Solar system   | Celestial body | Gravitational attraction between bodies | Calculate planetary orbits |

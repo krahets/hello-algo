@@ -1,0 +1,130 @@
+# https://www.toptal.com/developers/gitignore/api/objective-c,swift,swiftpackagemanager で生成
+# 編集先：https://www.toptal.com/developers/gitignore?templates=objective-c,swift,swiftpackagemanager
+
+### Objective-C ###
+# Xcode
+#
+# gitignore の編集時は Global/Xcode.gitignore、Objective-C.gitignore、Swift.gitignore も更新すること
+
+## ユーザー設定
+xcuserdata/
+
+## Xcode 8 以前との互換性のための設定（Xcode 9 以降では除外不要）
+*.xcscmblueprint
+*.xccheckout
+
+## Xcode 3 以前との互換性のための設定（Xcode 4 以降では除外不要）
+build/
+DerivedData/
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+## Objective-C と Swift に固有の項目
+*.hmap
+
+## アプリのパッケージ化
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# CocoaPods
+# Pods ディレクトリを .gitignore に追加することは推奨しません。ただし、
+# 以下に挙げた利点と欠点を踏まえて、ご自身で判断してください。
+# https://guides.cocoapods.org/using/using-cocoapods.html#should-i-check-the-pods-directory-into-source-control
+# Pods/
+# Xcode ワークスペースのソースコードをコミット対象から除外する場合は、次の行を追加します。
+# *.xcworkspace
+
+# Carthage
+# Carthage で管理する依存関係のソースコードをコミット対象から除外する場合は、次の行を追加します。
+# Carthage/Checkouts
+
+Carthage/Build/
+
+# fastlane
+# スクリーンショットは Git リポジトリに保存しないことを推奨します。
+# 必要なときに fastlane でスクリーンショットを再生成してください。
+# 推奨設定の詳細は以下を参照してください。
+# https://docs.fastlane.tools/best-practices/source-control/#source-control
+
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# コードインジェクション
+# 新しいコードインジェクションツールを使うと、フォルダ /iOSInjectionProject が生成されます。
+# https://github.com/johnno1962/injectionforxcode
+
+iOSInjectionProject/
+
+### Objective-C 用の補足設定 ###
+
+### Swift ###
+# Xcode
+# gitignore の編集時は Global/Xcode.gitignore、Objective-C.gitignore、Swift.gitignore も更新すること
+
+
+
+
+
+
+## プレイグラウンド
+timeline.xctimeline
+playground.xcworkspace
+
+# Swift Package Manager
+# Swift Package Manager で管理する依存関係のソースコードをコミット対象から除外する場合は、次の行を追加します。
+# Packages/
+# Package.pins
+# Package.resolved
+# *.xcodeproj
+# Xcode は .xcworkspacedata ファイルと xcuserdata を含むこのディレクトリを自動生成します。
+# そのため、プロジェクトにパッケージ設定ファイルを追加した場合を除き、このディレクトリをコミットする必要はありません。
+# .swiftpm
+
+.build/
+
+# CocoaPods
+# Pods ディレクトリを .gitignore に追加することは推奨しません。ただし、
+# 以下に挙げた利点と欠点を踏まえて、ご自身で判断してください。
+# https://guides.cocoapods.org/using/using-cocoapods.html#should-i-check-the-pods-directory-into-source-control
+# Pods/
+# Xcode ワークスペースのソースコードをコミット対象から除外する場合は、次の行を追加します。
+# *.xcworkspace
+
+# Carthage
+# Carthage で管理する依存関係のソースコードをコミット対象から除外する場合は、次の行を追加します。
+# Carthage/Checkouts
+
+
+# Accio による依存関係の管理
+Dependencies/
+.accio/
+
+# fastlane
+# スクリーンショットは Git リポジトリに保存しないことを推奨します。
+# 必要なときに fastlane でスクリーンショットを再生成してください。
+# 推奨設定の詳細は以下を参照してください。
+# https://docs.fastlane.tools/best-practices/source-control/#source-control
+
+
+# コードインジェクション
+# 新しいコードインジェクションツールを使うと、フォルダ /iOSInjectionProject が生成されます。
+# https://github.com/johnno1962/injectionforxcode
+
+
+### SwiftPackageManager ###
+Packages
+xcuserdata
+*.xcodeproj
+
+
+# https://www.toptal.com/developers/gitignore/api/objective-c,swift,swiftpackagemanager の生成内容はここまで

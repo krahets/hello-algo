@@ -12,50 +12,50 @@ int func() {
     return 0;
 }
 
-/* Constant order */
+/* Constant space */
 void constant(int n) {
-    // Constants, variables, objects occupy O(1) space
+    // Constants, variables, and objects use O(1) space
     const int a = 0;
     int b = 0;
     vector<int> nums(10000);
     ListNode node(0);
-    // Variables in the loop occupy O(1) space
+    // Variables in the loop use O(1) space
     for (int i = 0; i < n; i++) {
         int c = 0;
     }
-    // Functions in the loop occupy O(1) space
+    // Function calls in the loop use O(1) space
     for (int i = 0; i < n; i++) {
         func();
     }
 }
 
-/* Linear order */
+/* Linear space */
 void linear(int n) {
-    // Array of length n uses O(n) space
+    // An array of length n uses O(n) space
     vector<int> nums(n);
-    // A list of length n occupies O(n) space
+    // A list of length n uses O(n) space
     vector<ListNode> nodes;
     for (int i = 0; i < n; i++) {
         nodes.push_back(ListNode(i));
     }
-    // A hash table of length n occupies O(n) space
+    // A hash table with n entries uses O(n) space
     unordered_map<int, string> map;
     for (int i = 0; i < n; i++) {
         map[i] = to_string(i);
     }
 }
 
-/* Linear order (recursive implementation) */
+/* Linear space (recursive) */
 void linearRecur(int n) {
-    cout << "Recursion n = " << n << endl;
+    cout << "Recursive call: n = " << n << endl;
     if (n == 1)
         return;
     linearRecur(n - 1);
 }
 
-/* Exponential order */
+/* Quadratic space */
 void quadratic(int n) {
-    // 2D list uses O(n^2) space
+    // A two-dimensional list uses O(n^2) space
     vector<vector<int>> numMatrix;
     for (int i = 0; i < n; i++) {
         vector<int> tmp;
@@ -66,16 +66,16 @@ void quadratic(int n) {
     }
 }
 
-/* Quadratic order (recursive implementation) */
+/* Quadratic space (recursive) */
 int quadraticRecur(int n) {
     if (n <= 0)
         return 0;
     vector<int> nums(n);
-    cout << "In recursion n = " << n << ", nums length = " << nums.size() << endl;
+    cout << "Recursive call: n = " << n << " with length of nums = " << nums.size() << endl;
     return quadraticRecur(n - 1);
 }
 
-/* Driver Code */
+/* Exponential space (build a perfect binary tree) */
 TreeNode *buildTree(int n) {
     if (n == 0)
         return nullptr;
@@ -88,19 +88,19 @@ TreeNode *buildTree(int n) {
 /* Driver Code */
 int main() {
     int n = 5;
-    // Constant order
+    // Constant space
     constant(n);
-    // Linear order
+    // Linear space
     linear(n);
     linearRecur(n);
-    // Exponential order
+    // Quadratic space
     quadratic(n);
     quadraticRecur(n);
-    // Exponential order
+    // Exponential space
     TreeNode *root = buildTree(n);
     printTree(root);
 
-    // Free memory
+    // Free the memory
     freeMemoryTree(root);
 
     return 0;

@@ -1,17 +1,17 @@
 # Summary
 
-### Key Review
+### Key points
 
-- A heap is a complete binary tree that can be categorized as a max heap or min heap based on its property. The heap top element of a max heap (min heap) is the largest (smallest).
-- A priority queue is defined as a queue with priority sorting, typically implemented using heaps.
-- Common heap operations and their corresponding time complexities include: element insertion $O(\log n)$, heap top element removal $O(\log n)$, and accessing the heap top element $O(1)$.
-- Complete binary trees are well-suited for array representation, so we typically use arrays to store heaps.
-- Heapify operations are used to maintain the heap property and are employed in both element insertion and removal operations.
-- The time complexity of building a heap with $n$ input elements can be optimized to $O(n)$, which is highly efficient.
-- Top-k is a classic algorithm problem that can be efficiently solved using the heap data structure, with a time complexity of $O(n \log k)$.
+- A heap is a complete binary tree. Its ordering rule makes it either a max-heap, whose root holds the maximum, or a min-heap, whose root holds the minimum.
+- A priority queue removes elements in priority order. A heap is a common implementation.
+- Common heap operations include pushing an element in $O(\log n)$ time, popping the root in $O(\log n)$ time, and accessing the root in $O(1)$ time.
+- Arrays are well suited to complete binary trees, so heaps are usually stored in arrays.
+- Heapifying maintains the heap property and is used both when pushing and when popping.
+- Building a heap from $n$ input elements can take as little as $O(n)$ time.
+- The top-k problem is a classic algorithm problem that a heap can solve efficiently in $O(n \log k)$ time.
 
 ### Q & A
 
-**Q**: Are the "heap" in data structures and the "heap" in memory management the same concept?
+**Q**: Is the heap data structure the same as the heap used in memory management?
 
-The two are not the same concept; they just happen to share the name "heap." The heap in computer system memory is part of dynamic memory allocation, where programs can use it to store data during runtime. Programs can request a certain amount of heap memory to store complex structures such as objects and arrays. When this data is no longer needed, the program needs to release this memory to prevent memory leaks. Compared to stack memory, heap memory management and usage require more caution, as improper use can lead to issues such as memory leaks and dangling pointers.
+The two concepts just happen to share a name. In a computer system, heap memory supports dynamic allocation: a running program can request space for data such as objects and arrays. When the data is no longer needed, the allocated memory must be released to prevent leaks. Heap memory requires more care to manage and use than stack memory. Misuse can lead to memory leaks and dangling pointers.

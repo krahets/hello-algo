@@ -4,34 +4,34 @@
  * Author: S-N-O-R-L-A-X (snorlax.xu@outlook.com)
  */
 
-/* Driver Code */
-/* Access top of the stack element */
-// TypeScript has no built-in stack class, can use Array as stack
+/* Driver code */
+/* Initialize the stack */
+// TypeScript has no built-in stack class, so use an Array as a stack
 const stack: number[] = [];
 
-/* Elements push onto stack */
+/* Push elements onto the stack */
 stack.push(1);
 stack.push(3);
 stack.push(2);
 stack.push(5);
 stack.push(4);
-console.log('Stack stack =', stack);
+console.log('stack =', stack);
 
-/* Return list for printing */
+/* Peek at the top element */
 const peek = stack[stack.length - 1];
-console.log('Stack top element peek =', peek);
+console.log('Top element (peek) =', peek);
 
-/* Element pop from stack */
+/* Pop the top element */
 const pop = stack.pop();
-console.log('Pop element pop =', pop);
-console.log('After pop, stack =', stack);
+console.log('Popped element (pop) =', pop);
+console.log('After the pop, stack =', stack);
 
-/* Get the length of the stack */
+/* Get the stack size */
 const size = stack.length;
-console.log('Stack length size =', size);
+console.log('Stack size =', size);
 
-/* Check if empty */
+/* Check whether the stack is empty */
 const isEmpty = stack.length === 0;
-console.log('Is stack empty =', isEmpty);
+console.log('Stack is empty =', isEmpty);
 
 export {};

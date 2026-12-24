@@ -6,14 +6,14 @@
 
 package chapter_computational_complexity.worst_best_time_complexity
 
-/* Generate an array with elements { 1, 2, ..., n }, order shuffled */
+/* Generate a shuffled array containing { 1, 2, ..., n } */
 fun randomNumbers(n: Int): Array<Int?> {
     val nums = IntArray(n)
-    // Generate array nums = { 1, 2, 3, ..., n }
+    // Generate the array nums = { 1, 2, 3, ..., n }
     for (i in 0..<n) {
         nums[i] = i + 1
     }
-    // Randomly shuffle array elements
+    // Shuffle the array elements at random
     nums.shuffle()
     val res = arrayOfNulls<Int>(n)
     for (i in 0..<n) {
@@ -22,11 +22,11 @@ fun randomNumbers(n: Int): Array<Int?> {
     return res
 }
 
-/* Find the index of number 1 in array nums */
+/* Find the index of 1 in the array nums */
 fun findOne(nums: Array<Int?>): Int {
     for (i in nums.indices) {
-        // When element 1 is at the head of the array, best time complexity O(1) is achieved
-        // When element 1 is at the tail of the array, worst time complexity O(n) is achieved
+        // Best case: 1 is the first element, so the search takes O(1) time
+        // Worst case: 1 is the last element, so the search takes O(n) time
         if (nums[i] == 1)
             return i
     }
@@ -39,7 +39,7 @@ fun main() {
         val n = 100
         val nums = randomNumbers(n)
         val index = findOne(nums)
-        println("\nArray [ 1, 2, ..., n ] after shuffling = ${nums.contentToString()}")
-        println("Index of number 1 is $index")
+        println("\nShuffled array [ 1, 2, ..., n ] = ${nums.contentToString()}")
+        println("Index of 1 = $index")
     }
 }

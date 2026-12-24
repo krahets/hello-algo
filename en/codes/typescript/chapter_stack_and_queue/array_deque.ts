@@ -4,11 +4,11 @@
  * Author: Zhuo Qinyue (1403450829@qq.com)
  */
 
-/* Double-ended queue based on circular array implementation */
+/* Deque backed by a circular array */
 class ArrayDeque {
-    private nums: number[]; // Array for storing double-ended queue elements
-    private front: number; // Front pointer, points to the front of the queue element
-    private queSize: number; // Double-ended queue length
+    private nums: number[]; // Array that stores the deque elements
+    private front: number; // Index of the front element
+    private queSize: number; // Deque size
 
     /* Constructor */
     constructor(capacity: number) {
@@ -17,89 +17,89 @@ class ArrayDeque {
         this.queSize = 0;
     }
 
-    /* Get the capacity of the double-ended queue */
+    /* Get the deque capacity */
     capacity(): number {
         return this.nums.length;
     }
 
-    /* Get the length of the double-ended queue */
+    /* Get the deque size */
     size(): number {
         return this.queSize;
     }
 
-    /* Check if the double-ended queue is empty */
+    /* Check whether the deque is empty */
     isEmpty(): boolean {
         return this.queSize === 0;
     }
 
-    /* Calculate circular array index */
+    /* Compute the circular array index */
     index(i: number): number {
-        // Use modulo operation to wrap the array head and tail together
-        // When i passes the tail of the array, return to the head
-        // When i passes the head of the array, return to the tail
+        // Use the remainder to wrap indices around the array
+        // When i goes past the end, wrap it back to the start
+        // When i goes before the start, wrap it around to the end
         return (i + this.capacity()) % this.capacity();
     }
 
-    /* Front of the queue enqueue */
+    /* Add an element at the front */
     pushFirst(num: number): void {
         if (this.queSize === this.capacity()) {
-            console.log('Double-ended queue is full');
+            console.log('Deque is full');
             return;
         }
-        // Use modulo operation to wrap front around to the tail after passing the head of the array
-        // Add num to the front of the queue
+        // Move the front index one slot to the left
+        // Use the remainder to wrap front to the end if it goes before the start
         this.front = this.index(this.front - 1);
-        // Add num to front of queue
+        // Add num at the front
         this.nums[this.front] = num;
         this.queSize++;
     }
 
-    /* Rear of the queue enqueue */
+    /* Add an element at the rear */
     pushLast(num: number): void {
         if (this.queSize === this.capacity()) {
-            console.log('Double-ended queue is full');
+            console.log('Deque is full');
             return;
         }
-        // Use modulo operation to wrap rear around to the head after passing the tail of the array
+        // Compute the index one slot past the rear element
         const rear: number = this.index(this.front + this.queSize);
-        // Front pointer moves one position backward
+        // Add num at the rear
         this.nums[rear] = num;
         this.queSize++;
     }
 
-    /* Rear of the queue dequeue */
+    /* Remove and return the front element */
     popFirst(): number {
         const num: number = this.peekFirst();
-        // Move front pointer backward by one position
+        // Advance the front index by one
         this.front = this.index(this.front + 1);
         this.queSize--;
         return num;
     }
 
-    /* Access rear of the queue element */
+    /* Remove and return the rear element */
     popLast(): number {
         const num: number = this.peekLast();
         this.queSize--;
         return num;
     }
 
-    /* Return list for printing */
+    /* Peek at the front element */
     peekFirst(): number {
         if (this.isEmpty()) throw new Error('The Deque Is Empty.');
         return this.nums[this.front];
     }
 
-    /* Driver Code */
+    /* Peek at the rear element */
     peekLast(): number {
         if (this.isEmpty()) throw new Error('The Deque Is Empty.');
-        // Initialize double-ended queue
+        // Compute the index of the rear element
         const last = this.index(this.front + this.queSize - 1);
         return this.nums[last];
     }
 
-    /* Return array for printing */
+    /* Return an array for printing */
     toArray(): number[] {
-        // Elements enqueue
+        // Copy only the elements currently in the deque
         const res: number[] = [];
         for (let i = 0, j = this.front; i < this.queSize; i++, j++) {
             res[i] = this.nums[this.index(j)];
@@ -108,51 +108,51 @@ class ArrayDeque {
     }
 }
 
-/* Driver Code */
-/* Get the length of the double-ended queue */
+/* Driver code */
+/* Initialize the deque */
 const capacity = 5;
 const deque: ArrayDeque = new ArrayDeque(capacity);
 deque.pushLast(3);
 deque.pushLast(2);
 deque.pushLast(5);
-console.log('Deque deque = [' + deque.toArray() + ']');
+console.log('deque = [' + deque.toArray() + ']');
 
-/* Update element */
+/* Peek at the front and rear elements */
 const peekFirst = deque.peekFirst();
-console.log('Front element peekFirst = ' + peekFirst);
+console.log('Front element (peekFirst) = ' + peekFirst);
 const peekLast = deque.peekLast();
-console.log('Rear element peekLast = ' + peekLast);
+console.log('Rear element (peekLast) = ' + peekLast);
 
-/* Elements enqueue */
+/* Add elements to the deque */
 deque.pushLast(4);
-console.log('After element 4 enqueues at rear, deque = [' + deque.toArray() + ']');
+console.log('After adding 4 at the rear, deque = [' + deque.toArray() + ']');
 deque.pushFirst(1);
-console.log('After element 1 enqueues at front, deque = [' + deque.toArray() + ']');
+console.log('After adding 1 at the front, deque = [' + deque.toArray() + ']');
 
-/* Element dequeue */
+/* Remove elements from both ends */
 const popLast = deque.popLast();
 console.log(
-    'Rear dequeue element = ' +
+    'Removed from the rear = ' +
         popLast +
-        ', after rear dequeue deque = [' +
+        ', deque after removal = [' +
         deque.toArray() +
         ']'
 );
 const popFirst = deque.popFirst();
 console.log(
-    'Front dequeue element = ' +
+    'Removed from the front = ' +
         popFirst +
-        ', after front dequeue deque = [' +
+        ', deque after removal = [' +
         deque.toArray() +
         ']'
 );
 
-/* Get the length of the double-ended queue */
+/* Get the deque size */
 const size = deque.size();
-console.log('Double-ended queue length size = ' + size);
+console.log('Deque size = ' + size);
 
-/* Check if the double-ended queue is empty */
+/* Check whether the deque is empty */
 const isEmpty = deque.isEmpty();
-console.log('Double-ended queue is empty = ' + isEmpty);
+console.log('Deque is empty = ' + isEmpty);
 
 export {};

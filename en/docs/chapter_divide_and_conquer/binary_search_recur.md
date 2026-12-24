@@ -1,44 +1,44 @@
-# Divide and Conquer Search Strategy
+# Divide-and-conquer search
 
-We have already learned that search algorithms are divided into two major categories.
+As we have seen, search algorithms fall into two broad categories.
 
-- **Brute-force search**: Implemented by traversing the data structure, with a time complexity of $O(n)$.
-- **Adaptive search**: Utilizes unique data organization forms or prior information, with time complexity reaching $O(\log n)$ or even $O(1)$.
+- **Brute-force search** traverses the data structure and takes $O(n)$ time.
+- **Adaptive search** exploits the way the data is organized or uses prior information. It can take as little as $O(\log n)$ or even $O(1)$ time.
 
-In fact, **search algorithms with time complexity of $O(\log n)$ are typically implemented based on the divide and conquer strategy**, such as binary search and trees.
+In fact, **search algorithms that run in $O(\log n)$ time commonly use divide and conquer**. Examples include binary search and searches in trees.
 
-- Each step of binary search divides the problem (searching for a target element in an array) into a smaller problem (searching for the target element in half of the array), continuing until the array is empty or the target element is found.
-- Trees are representative of the divide and conquer idea. In data structures such as binary search trees, AVL trees, and heaps, the time complexity of various operations is $O(\log n)$.
+- At each step, binary search reduces the problem of searching an array to that of searching one half of it. This continues until the search interval is empty or the target is found.
+- Trees illustrate divide and conquer. In data structures such as binary search trees, AVL trees, and heaps, the various operations all take $O(\log n)$ time.
 
-The divide and conquer strategy of binary search is as follows.
+Here is how binary search uses divide and conquer.
 
-- **The problem can be decomposed**: Binary search recursively decomposes the original problem (searching in an array) into subproblems (searching in half of the array), achieved by comparing the middle element with the target element.
-- **Subproblems are independent**: In binary search, each round only processes one subproblem, which is not affected by other subproblems.
-- **Solutions of subproblems do not need to be merged**: Binary search aims to find a specific element, so there is no need to merge the solutions of subproblems. When a subproblem is solved, the original problem is also solved.
+- **The problem can be divided**. Comparing the middle element with the target recursively reduces a search of the whole array to a search of one half.
+- **The subproblems are independent**. Each round of binary search handles just one subproblem, independently of the others.
+- **There are no subproblem results to combine**. Binary search looks for a single element. Solving the remaining subproblem also solves the original problem.
 
-Divide and conquer can improve search efficiency because brute-force search can only eliminate one option per round, **while divide and conquer search can eliminate half of the options per round**.
+Divide and conquer speeds up search because a brute-force scan rules out only one candidate per step, **whereas divide-and-conquer search can rule out half the candidates at once**.
 
-### Implementing Binary Search Based on Divide and Conquer
+### Implementing binary search with divide and conquer
 
-In previous sections, binary search was implemented based on iteration. Now we implement it based on divide and conquer (recursion).
+In an earlier chapter, we implemented binary search iteratively. Now we will implement it recursively using divide and conquer.
 
 !!! question
 
-    Given a sorted array `nums` of length $n$, where all elements are unique, find the element `target`.
+    Given a sorted array `nums` of length $n$ with distinct elements, find `target`.
 
-From a divide and conquer perspective, we denote the subproblem corresponding to the search interval $[i, j]$ as $f(i, j)$.
+Let $f(i, j)$ denote the subproblem of searching the closed interval $[i, j]$.
 
-Starting from the original problem $f(0, n-1)$, perform binary search through the following steps.
+Start with the original problem $f(0, n-1)$ and perform binary search as follows.
 
-1. Calculate the midpoint $m$ of the search interval $[i, j]$, and use it to eliminate half of the search interval.
-2. Recursively solve the subproblem reduced by half in size, which could be $f(i, m-1)$ or $f(m+1, j)$.
-3. Repeat steps `1.` and `2.` until `target` is found or the interval is empty and return.
+1. Compute the midpoint $m$ of the search interval $[i, j]$ and use it to rule out half the interval.
+2. Recursively solve the subproblem on the remaining half, either $f(i, m-1)$ or $f(m+1, j)$.
+3. Repeat steps `1.` and `2.` until you find `target` or the interval is empty, then return.
 
-The figure below shows the divide and conquer process of binary search for element $6$ in an array.
+The figure traces this divide-and-conquer search for $6$ in an array.
 
-![Divide and conquer process of binary search](binary_search_recur.assets/binary_search_recur.png)
+![Divide and conquer in binary search](binary_search_recur.assets/binary_search_recur.svg)
 
-In the implementation code, we declare a recursive function `dfs()` to solve the problem $f(i, j)$:
+The implementation defines a recursive function `dfs()` to solve $f(i, j)$:
 
 ```src
 [file]{binary_search_recur}-[class]{}-[func]{binary_search}

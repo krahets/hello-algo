@@ -13,51 +13,51 @@ public class space_complexity {
         return 0;
     }
 
-    /* Constant order */
+    /* Constant space */
     void Constant(int n) {
-        // Constants, variables, objects occupy O(1) space
+        // Constants, variables, and objects use O(1) space
         int a = 0;
         int b = 0;
         int[] nums = new int[10000];
         ListNode node = new(0);
-        // Variables in the loop occupy O(1) space
+        // Variables in the loop use O(1) space
         for (int i = 0; i < n; i++) {
             int c = 0;
         }
-        // Functions in the loop occupy O(1) space
+        // Function calls in the loop use O(1) space
         for (int i = 0; i < n; i++) {
             Function();
         }
     }
 
-    /* Linear order */
+    /* Linear space */
     void Linear(int n) {
-        // Array of length n uses O(n) space
+        // An array of length n uses O(n) space
         int[] nums = new int[n];
-        // A list of length n occupies O(n) space
+        // A list of length n uses O(n) space
         List<ListNode> nodes = [];
         for (int i = 0; i < n; i++) {
             nodes.Add(new ListNode(i));
         }
-        // A hash table of length n occupies O(n) space
+        // A hash table with n entries uses O(n) space
         Dictionary<int, string> map = [];
         for (int i = 0; i < n; i++) {
             map.Add(i, i.ToString());
         }
     }
 
-    /* Linear order (recursive implementation) */
+    /* Linear space (recursive) */
     void LinearRecur(int n) {
-        Console.WriteLine("Recursion n = " + n);
+        Console.WriteLine("Recursive call: n = " + n);
         if (n == 1) return;
         LinearRecur(n - 1);
     }
 
-    /* Exponential order */
+    /* Quadratic space */
     void Quadratic(int n) {
-        // Matrix uses O(n^2) space
+        // A matrix uses O(n^2) space
         int[,] numMatrix = new int[n, n];
-        // 2D list uses O(n^2) space
+        // A two-dimensional list uses O(n^2) space
         List<List<int>> numList = [];
         for (int i = 0; i < n; i++) {
             List<int> tmp = [];
@@ -68,15 +68,15 @@ public class space_complexity {
         }
     }
 
-    /* Quadratic order (recursive implementation) */
+    /* Quadratic space (recursive) */
     int QuadraticRecur(int n) {
         if (n <= 0) return 0;
         int[] nums = new int[n];
-        Console.WriteLine("Recursion n = " + n + ", nums length = " + nums.Length);
+        Console.WriteLine("Recursive call: n = " + n + " with length of nums = " + nums.Length);
         return QuadraticRecur(n - 1);
     }
 
-    /* Driver Code */
+    /* Exponential space (build a perfect binary tree) */
     TreeNode? BuildTree(int n) {
         if (n == 0) return null;
         TreeNode root = new(0) {
@@ -89,15 +89,15 @@ public class space_complexity {
     [Test]
     public void Test() {
         int n = 5;
-        // Constant order
+        // Constant space
         Constant(n);
-        // Linear order
+        // Linear space
         Linear(n);
         LinearRecur(n);
-        // Exponential order
+        // Quadratic space
         Quadratic(n);
         QuadraticRecur(n);
-        // Exponential order
+        // Exponential space
         TreeNode? root = BuildTree(n);
         PrintUtil.PrintTree(root);
     }

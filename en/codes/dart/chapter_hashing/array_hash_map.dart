@@ -11,12 +11,12 @@ class Pair {
   Pair(this.key, this.val);
 }
 
-/* Hash table based on array implementation */
+/* Array-based hash table */
 class ArrayHashMap {
   late List<Pair?> _buckets;
 
   ArrayHashMap() {
-    // Initialize array with 100 buckets
+    // Initialize an array with 100 buckets
     _buckets = List.filled(100, null);
   }
 
@@ -26,7 +26,7 @@ class ArrayHashMap {
     return index;
   }
 
-  /* Query operation */
+  /* Look up a value */
   String? get(int key) {
     final int index = _hashFunc(key);
     final Pair? pair = _buckets[index];
@@ -36,14 +36,14 @@ class ArrayHashMap {
     return pair.val;
   }
 
-  /* Add operation */
+  /* Insert a key-value pair */
   void put(int key, String val) {
     final Pair pair = Pair(key, val);
     final int index = _hashFunc(key);
     _buckets[index] = pair;
   }
 
-  /* Remove operation */
+  /* Remove a key-value pair */
   void remove(int key) {
     final int index = _hashFunc(key);
     _buckets[index] = null;
@@ -82,7 +82,7 @@ class ArrayHashMap {
     return valueSet;
   }
 
-  /* Print hash table */
+  /* Print the hash table */
   void printHashMap() {
     for (final Pair kv in pairSet()) {
       print("${kv.key} -> ${kv.val}");
@@ -90,37 +90,37 @@ class ArrayHashMap {
   }
 }
 
-/* Driver Code */
+/* Driver code */
 void main() {
-  /* Initialize hash table */
+  /* Initialize the hash table */
   final ArrayHashMap map = ArrayHashMap();
 
-  /* Add operation */
-  // Add key-value pair (key, value) to the hash table
+  /* Insert a key-value pair */
+  // Insert the pair (key, value) into the hash table
   map.put(12836, "Xiao Ha");
   map.put(15937, "Xiao Luo");
   map.put(16750, "Xiao Suan");
   map.put(13276, "Xiao Fa");
   map.put(10583, "Xiao Ya");
-  print("\nAfter adding is complete, hash table is\nKey -> Value");
+  print("\nHash table after insertion:\nKey -> Value");
   map.printHashMap();
 
-  /* Query operation */
-  // Input key into hash table to get value
+  /* Look up a value */
+  // Look up key in the hash table to get value
   String? name = map.get(15937);
-  print("\nInput student ID 15937, found name $name");
+  print("\nName for student ID 15937: $name");
 
-  /* Remove operation */
-  // Remove key-value pair (key, value) from hash table
+  /* Remove a key-value pair */
+  // Remove the pair (key, value) from the hash table
   map.remove(10583);
-  print("\nAfter removing 10583, hash table is\nKey -> Value");
+  print("\nHash table after removing 10583:\nKey -> Value");
   map.printHashMap();
 
-  /* Traverse hash table */
-  print("\nTraverse key-value pairs Key->Value");
+  /* Iterate over the hash table */
+  print("\nIterate over key-value pairs (Key->Value)");
   map.pairSet().forEach((kv) => print("${kv.key} -> ${kv.val}"));
-  print("\nTraverse keys only Key");
+  print("\nIterate over keys only");
   map.keySet().forEach((key) => print("$key"));
-  print("\nTraverse values only Value");
+  print("\nIterate over values only");
   map.values().forEach((val) => print("$val"));
 }

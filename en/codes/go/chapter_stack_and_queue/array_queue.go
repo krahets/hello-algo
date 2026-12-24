@@ -4,15 +4,15 @@
 
 package chapter_stack_and_queue
 
-/* Queue based on circular array implementation */
+/* Queue backed by a circular array */
 type arrayQueue struct {
-	nums        []int // Array for storing queue elements
-	front       int   // Front pointer, points to the front of the queue element
-	queSize     int   // Queue length
-	queCapacity int   // Queue capacity (maximum number of elements)
+	nums        []int // Array that stores the queue elements
+	front       int   // Index of the front element
+	queSize     int   // Queue size
+	queCapacity int   // Queue capacity (the maximum number of elements it can hold)
 }
 
-/* Access front of the queue element */
+/* Initialize the queue */
 func newArrayQueue(queCapacity int) *arrayQueue {
 	return &arrayQueue{
 		nums:        make([]int, queCapacity),
@@ -22,44 +22,44 @@ func newArrayQueue(queCapacity int) *arrayQueue {
 	}
 }
 
-/* Get the length of the queue */
+/* Get the queue size */
 func (q *arrayQueue) size() int {
 	return q.queSize
 }
 
-/* Check if the queue is empty */
+/* Check whether the queue is empty */
 func (q *arrayQueue) isEmpty() bool {
 	return q.queSize == 0
 }
 
-/* Enqueue */
+/* Enqueue an element */
 func (q *arrayQueue) push(num int) {
-	// When rear == queCapacity, queue is full
+	// The queue is full when queSize == queCapacity
 	if q.queSize == q.queCapacity {
 		return
 	}
-	// Use modulo operation to wrap rear around to the head after passing the tail of the array
-	// Add num to the rear of the queue
+	// Compute the index one slot past the rear element
+	// Use the remainder to wrap rear back to the start of the array
 	rear := (q.front + q.queSize) % q.queCapacity
-	// Front pointer moves one position backward
+	// Add num at the rear
 	q.nums[rear] = num
 	q.queSize++
 }
 
-/* Dequeue */
+/* Remove and return the front element */
 func (q *arrayQueue) pop() any {
 	num := q.peek()
 	if num == nil {
 		return nil
 	}
 
-	// Move front pointer backward by one position, if it passes the tail, return to array head
+	// Advance the front index by one, wrapping to the start if it passes the end
 	q.front = (q.front + 1) % q.queCapacity
 	q.queSize--
 	return num
 }
 
-/* Return list for printing */
+/* Peek at the front element */
 func (q *arrayQueue) peek() any {
 	if q.isEmpty() {
 		return nil
@@ -67,7 +67,7 @@ func (q *arrayQueue) peek() any {
 	return q.nums[q.front]
 }
 
-/* Get Slice for printing */
+/* Return a slice for printing */
 func (q *arrayQueue) toSlice() []int {
 	rear := (q.front + q.queSize)
 	if rear >= q.queCapacity {

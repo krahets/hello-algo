@@ -4,11 +4,11 @@
  * Author: WSL0809 (wslzzy@outlook.com)
  */
 
-/* Queue based on circular array implementation */
+/* Queue backed by a circular array */
 struct ArrayQueue<T> {
-    nums: Vec<T>,      // Array for storing queue elements
-    front: i32,        // Front pointer, points to the front of the queue element
-    que_size: i32,     // Queue length
+    nums: Vec<T>,      // Array that stores the queue elements
+    front: i32,        // Index of the front element
+    que_size: i32,     // Queue size
     que_capacity: i32, // Queue capacity
 }
 
@@ -23,45 +23,45 @@ impl<T: Copy + Default> ArrayQueue<T> {
         }
     }
 
-    /* Get the capacity of the queue */
+    /* Get the queue capacity */
     fn capacity(&self) -> i32 {
         self.que_capacity
     }
 
-    /* Get the length of the queue */
+    /* Get the queue size */
     fn size(&self) -> i32 {
         self.que_size
     }
 
-    /* Check if the queue is empty */
+    /* Check whether the queue is empty */
     fn is_empty(&self) -> bool {
         self.que_size == 0
     }
 
-    /* Enqueue */
+    /* Enqueue an element */
     fn push(&mut self, num: T) {
         if self.que_size == self.capacity() {
             println!("Queue is full");
             return;
         }
-        // Use modulo operation to wrap rear around to the head after passing the tail of the array
-        // Add num to the rear of the queue
+        // Compute the index one slot past the rear element
+        // Use the remainder to wrap rear back to the start of the array
         let rear = (self.front + self.que_size) % self.que_capacity;
-        // Front pointer moves one position backward
+        // Add num at the rear
         self.nums[rear as usize] = num;
         self.que_size += 1;
     }
 
-    /* Dequeue */
+    /* Remove and return the front element */
     fn pop(&mut self) -> T {
         let num = self.peek();
-        // Move front pointer backward by one position, if it passes the tail, return to array head
+        // Advance the front index by one, wrapping to the start if it passes the end
         self.front = (self.front + 1) % self.que_capacity;
         self.que_size -= 1;
         num
     }
 
-    /* Return list for printing */
+    /* Peek at the front element */
     fn peek(&self) -> T {
         if self.is_empty() {
             panic!("index out of bounds");
@@ -69,7 +69,7 @@ impl<T: Copy + Default> ArrayQueue<T> {
         self.nums[self.front as usize]
     }
 
-    /* Return array */
+    /* Return a vector containing the queue elements */
     fn to_vector(&self) -> Vec<T> {
         let cap = self.que_capacity;
         let mut j = self.front;
@@ -82,44 +82,44 @@ impl<T: Copy + Default> ArrayQueue<T> {
     }
 }
 
-/* Driver Code */
+/* Driver code */
 fn main() {
-    /* Access front of the queue element */
+    /* Initialize the queue */
     let capacity = 10;
     let mut queue = ArrayQueue::new(capacity);
 
-    /* Elements enqueue */
+    /* Enqueue elements */
     queue.push(1);
     queue.push(3);
     queue.push(2);
     queue.push(5);
     queue.push(4);
-    println!("Queue queue = {:?}", queue.to_vector());
+    println!("queue = {:?}", queue.to_vector());
 
-    /* Return list for printing */
+    /* Peek at the front element */
     let peek = queue.peek();
-    println!("Front element peek = {}", peek);
+    println!("Front element (peek) = {}", peek);
 
-    /* Element dequeue */
+    /* Dequeue an element */
     let pop = queue.pop();
     println!(
-        "Dequeue element pop = {:?}, after dequeue queue = {:?}",
+        "Dequeued element (pop) = {:?}, queue after removal = {:?}",
         pop,
         queue.to_vector()
     );
 
-    /* Get the length of the queue */
+    /* Get the queue size */
     let size = queue.size();
-    println!("Queue length size = {}", size);
+    println!("Queue size = {}", size);
 
-    /* Check if the queue is empty */
+    /* Check whether the queue is empty */
     let is_empty = queue.is_empty();
-    println!("Is queue empty = {}", is_empty);
+    println!("Queue is empty = {}", is_empty);
 
-    /* Test circular array */
+    /* Test the circular array */
     for i in 0..10 {
         queue.push(i);
         queue.pop();
-        println!("After round {:?} of enqueue + dequeue, queue = {:?}", i, queue.to_vector());
+        println!("After enqueue/dequeue round {:?}, queue = {:?}", i, queue.to_vector());
     }
 }

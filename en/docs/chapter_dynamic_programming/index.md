@@ -1,9 +1,9 @@
-# Dynamic Programming
+# Dynamic programming
 
 ![Dynamic programming](../assets/covers/chapter_dynamic_programming.jpg)
 
 !!! abstract
 
-    Streams converge into rivers, rivers converge into the sea.
-
-    Dynamic programming gathers solutions to small problems into answers to large problems, step by step guiding us to the shore of problem-solving.
+    Streams flow into rivers, and rivers flow into the sea.
+    
+    Dynamic programming brings the solutions to small problems together, carrying us step by step toward the answer to a larger one.

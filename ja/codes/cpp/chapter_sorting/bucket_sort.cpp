@@ -8,22 +8,22 @@
 
 /* バケットソート */
 void bucketSort(vector<float> &nums) {
-    // k = n/2個のバケットを初期化、各バケットに2つの要素を割り当てることを期待
+    // k = n/2 個のバケットを初期化。各バケットには平均 2 要素が入る想定
     int k = nums.size() / 2;
     vector<vector<float>> buckets(k);
-    // 1. 配列要素を各バケットに分配
+    // 1. 配列の要素を各バケットに振り分ける
     for (float num : nums) {
-        // 入力データ範囲は[0, 1)、num * kを使用してインデックス範囲[0, k-1]にマップ
+        // 入力範囲は [0, 1)。num * k でインデックスの範囲 [0, k-1] に写す
         int i = num * k;
-        // bucket_idxバケットに数値を追加
+        // num をバケット bucket_idx に追加
         buckets[i].push_back(num);
     }
-    // 2. 各バケットをソート
+    // 2. 各バケットをソートする
     for (vector<float> &bucket : buckets) {
-        // 組み込みソート関数を使用、他のソートアルゴリズムに置き換えることも可能
+        // 組み込みのソート関数を使用。他のソートアルゴリズムでもよい
         sort(bucket.begin(), bucket.end());
     }
-    // 3. バケットを走査して結果をマージ
+    // 3. バケットを順に連結
     int i = 0;
     for (vector<float> &bucket : buckets) {
         for (float num : bucket) {
@@ -32,12 +32,12 @@ void bucketSort(vector<float> &nums) {
     }
 }
 
-/* ドライバコード */
+/* 実行例 */
 int main() {
-    // 入力データが浮動小数点数、範囲[0, 1)と仮定
+    // 入力は [0, 1) の範囲の浮動小数点数とする
     vector<float> nums = {0.49f, 0.96f, 0.82f, 0.09f, 0.57f, 0.43f, 0.91f, 0.75f, 0.15f, 0.37f};
     bucketSort(nums);
-    cout << "バケットソート後、nums = ";
+    cout << "バケットソート後の nums = ";
     printVector(nums);
 
     return 0;

@@ -6,39 +6,39 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 require_relative '../utils/print_util'
 
-### Driver Code ###
+### Driver code ###
 if __FILE__ == $0
-  # Initialize hash table
+  # Initialize the hash table
   hmap = {}
 
-  # Add operation
-  # Add key-value pair (key, value) to the hash table
+  # Insert a key-value pair
+  # Insert the pair (key, value) into the hash table
   hmap[12836] = "Xiao Ha"
   hmap[15937] = "Xiao Luo"
   hmap[16750] = "Xiao Suan"
   hmap[13276] = "Xiao Fa"
   hmap[10583] = "Xiao Ya"
-  puts "\nAfter adding is complete, hash table is\nKey -> Value"
+  puts "\nHash table after insertion:\nKey -> Value"
   print_hash_map(hmap)
 
-  # Query operation
-  # Input key into hash table to get value
+  # Look up a value
+  # Look up key in the hash table to get value
   name = hmap[15937]
-  puts "\nInput student ID 15937, found name #{name}"
+  puts "\nName for student ID 15937: #{name}"
 
-  # Remove operation
-  # Remove key-value pair (key, value) from hash table
+  # Remove a key-value pair
+  # Remove the pair (key, value) from the hash table
   hmap.delete(10583)
-  puts "\nAfter removing 10583, hash table is\nKey -> Value"
+  puts "\nHash table after removing 10583:\nKey -> Value"
   print_hash_map(hmap)
 
-  # Traverse hash table
-  puts "\nTraverse key-value pairs Key->Value"
+  # Iterate over the hash table
+  puts "\nIterate over key-value pairs (Key->Value)"
   hmap.entries.each { |key, value| puts "#{key} -> #{value}" }
 
-  puts "\nTraverse keys only Key"
+  puts "\nIterate over keys only"
   hmap.keys.each { |key| puts key }
 
-  puts "\nTraverse values only Value"
+  puts "\nIterate over values only"
   hmap.values.each { |val| puts val }
 end

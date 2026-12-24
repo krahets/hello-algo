@@ -4,30 +4,30 @@
 
 package chapter_dynamic_programming
 
-/* Climbing stairs: Dynamic programming */
+/* Climbing stairs with dynamic programming */
 func climbingStairsDP(n int) int {
 	if n == 1 || n == 2 {
 		return n
 	}
-	// Initialize dp table, used to store solutions to subproblems
+	// Initialize the dp table to store subproblem solutions
 	dp := make([]int, n+1)
-	// Initial state: preset the solution to the smallest subproblem
+	// Base cases: set the solutions to the smallest subproblems
 	dp[1] = 1
 	dp[2] = 2
-	// State transition: gradually solve larger subproblems from smaller ones
+	// State transition: solve larger subproblems using smaller ones
 	for i := 3; i <= n; i++ {
 		dp[i] = dp[i-1] + dp[i-2]
 	}
 	return dp[n]
 }
 
-/* Climbing stairs: Space-optimized dynamic programming */
+/* Climbing stairs with space-optimized dynamic programming */
 func climbingStairsDPComp(n int) int {
 	if n == 1 || n == 2 {
 		return n
 	}
 	a, b := 1, 2
-	// State transition: gradually solve larger subproblems from smaller ones
+	// State transition: solve larger subproblems using smaller ones
 	for i := 3; i <= n; i++ {
 		a, b = b, a+b
 	}

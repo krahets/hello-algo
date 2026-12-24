@@ -7,7 +7,7 @@ Author: krahets (krahets@163.com)
 
 def dfs(i: int) -> int:
     """Search"""
-    # Known dp[1] and dp[2], return them
+    # Return the known value for dp[1] or dp[2]
     if i == 1 or i == 2:
         return i
     # dp[i] = dp[i-1] + dp[i-2]
@@ -16,7 +16,7 @@ def dfs(i: int) -> int:
 
 
 def climbing_stairs_dfs(n: int) -> int:
-    """Climbing stairs: Search"""
+    """Climbing stairs with search"""
     return dfs(n)
 
 
@@ -25,4 +25,4 @@ if __name__ == "__main__":
     n = 9
 
     res = climbing_stairs_dfs(n)
-    print(f"Climbing {n} stairs has {res} solutions")
+    print(f"Climbing {n} stairs: {res} ways")

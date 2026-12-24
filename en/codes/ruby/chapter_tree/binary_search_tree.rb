@@ -11,28 +11,28 @@ require_relative '../utils/print_util'
 class BinarySearchTree
   ### Constructor ###
   def initialize
-    # Initialize empty tree
+    # Initialize an empty tree
     @root = nil
   end
 
-  ### Get binary tree root node ###
+  ### Get the root of the binary tree ###
   def get_root
     @root
   end
 
-  ### Search node ###
+  ### Search for a node ###
   def search(num)
     cur = @root
 
-    # Loop search, exit after passing leaf node
+    # Stop the search after passing a leaf
     while !cur.nil?
-      # Target node is in cur's right subtree
+      # The target is in the right subtree of cur
       if cur.val < num
         cur = cur.right
-      # Target node is in cur's left subtree
+      # The target is in the left subtree of cur
       elsif cur.val > num
         cur = cur.left
-      # Found target node, exit loop
+      # The target was found, so exit the loop
       else
         break
       end
@@ -41,31 +41,31 @@ class BinarySearchTree
     cur
   end
 
-  ### Insert node ###
+  ### Insert a node ###
   def insert(num)
-    # If tree is empty, initialize root node
+    # If the tree is empty, initialize the root
     if @root.nil?
       @root = TreeNode.new(num)
       return
     end
 
-    # Loop search, exit after passing leaf node
+    # Stop the search after passing a leaf
     cur, pre = @root, nil
     while !cur.nil?
-      # Found duplicate node, return directly
+      # Return if a duplicate is found
       return if cur.val == num
 
       pre = cur
-      # Insertion position is in cur's right subtree
+      # The insertion position is in the right subtree of cur
       if cur.val < num
         cur = cur.right
-      # Insertion position is in cur's left subtree
+      # The insertion position is in the left subtree of cur
       else
         cur = cur.left
       end
     end
 
-    # Insert node
+    # Insert a node
     node = TreeNode.new(num)
     if pre.val < num
       pre.right = node
@@ -74,32 +74,32 @@ class BinarySearchTree
     end
   end
 
-  ### Delete node ###
+  ### Delete a node ###
   def remove(num)
-    # If tree is empty, return directly
+    # Return immediately if the tree is empty
     return if @root.nil?
 
-    # Loop search, exit after passing leaf node
+    # Stop the search after passing a leaf
     cur, pre = @root, nil
     while !cur.nil?
-      # Found node to delete, exit loop
+      # The node to delete was found, so exit the loop
       break if cur.val == num
 
       pre = cur
-      # Node to delete is in cur's right subtree
+      # The node to delete is in the right subtree of cur
       if cur.val < num
         cur = cur.right
-      # Node to delete is in cur's left subtree
+      # The node to delete is in the left subtree of cur
       else
         cur = cur.left
       end
     end
-    # If no node to delete, return directly
+    # Return if the node to delete does not exist
     return if cur.nil?
 
-    # Number of child nodes = 0 or 1
+    # Number of children = 0 or 1
     if cur.left.nil? || cur.right.nil?
-      # When number of child nodes = 0 / 1, child = null / that child node
+      # With no children, child = null. With one child, child is that child.
       child = cur.left || cur.right
       # Delete node cur
       if cur != @root
@@ -109,53 +109,53 @@ class BinarySearchTree
           pre.right = child
         end
       else
-        # If deleted node is root node, reassign root node
+        # If deleting the root, assign a new root
         @root = child
       end
-    # Number of child nodes = 2
+    # Number of children = 2
     else
-      # Get next node of cur in inorder traversal
+      # Get the inorder successor of cur
       tmp = cur.right
       while !tmp.left.nil?
         tmp = tmp.left
       end
       # Recursively delete node tmp
       remove(tmp.val)
-      # Replace cur with tmp
+      # Replace the value of cur with that of tmp
       cur.val = tmp.val
     end
   end
 end
 
-### Driver Code ###
+### Driver code ###
 if __FILE__ == $0
-  # Initialize binary search tree
+  # Initialize the binary search tree
   bst = BinarySearchTree.new
   nums = [8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15]
-  # Please note that different insertion orders will generate different binary trees, this sequence can generate a perfect binary tree
+  # Different insertion orders produce different tree shapes. This sequence produces a perfect binary tree.
   nums.each { |num| bst.insert(num) }
-  puts "\nInitialized binary tree is\n"
+  puts "\nInitial binary tree:\n"
   print_tree(bst.get_root)
 
-  # Search node
+  # Search for a node
   node = bst.search(7)
-  puts "\nFound node object: #{node}, node value = #{node.val}"
+  puts "\nNode found: #{node}, node value = #{node.val}"
 
-  # Insert node
+  # Insert a node
   bst.insert(16)
-  puts "\nAfter inserting node 16, binary tree is\n"
+  puts "\nBinary tree after inserting node 16:\n"
   print_tree(bst.get_root)
 
-  # Remove node
+  # Delete a node
   bst.remove(1)
-  puts "\nAfter removing node 1, binary tree is\n"
+  puts "\nBinary tree after deleting node 1:\n"
   print_tree(bst.get_root)
 
   bst.remove(2)
-  puts "\nAfter removing node 2, binary tree is\n"
+  puts "\nBinary tree after deleting node 2:\n"
   print_tree(bst.get_root)
 
   bst.remove(4)
-  puts "\nAfter removing node 4, binary tree is\n"
+  puts "\nBinary tree after deleting node 4:\n"
   print_tree(bst.get_root)
 end

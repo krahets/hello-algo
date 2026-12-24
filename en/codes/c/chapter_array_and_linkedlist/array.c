@@ -6,60 +6,60 @@
 
 #include "../utils/common.h"
 
-/* Random access to element */
+/* Access a random element */
 int randomAccess(int *nums, int size) {
-    // Randomly select a number from interval [0, size)
+    // Pick a random index in [0, size)
     int randomIndex = rand() % size;
-    // Retrieve and return the random element
+    // Get and return the element at that index
     int randomNum = nums[randomIndex];
     return randomNum;
 }
 
-/* Extend array length */
+/* Extend the array */
 int *extend(int *nums, int size, int enlarge) {
-    // Initialize an array with extended length
+    // Initialize an array with the new length
     int *res = (int *)malloc(sizeof(int) * (size + enlarge));
-    // Copy all elements from the original array to the new array
+    // Copy all elements from the original array into the new array
     for (int i = 0; i < size; i++) {
         res[i] = nums[i];
     }
-    // Initialize expanded space
+    // Initialize the extra space
     for (int i = size; i < size + enlarge; i++) {
         res[i] = 0;
     }
-    // Return the extended new array
+    // Return the new, longer array
     return res;
 }
 
-/* Insert element num at index index in the array */
+/* Insert num at the specified array index */
 void insert(int *nums, int size, int num, int index) {
-    // Move all elements at and after index index backward by one position
+    // Shift the elements from index onward one position to the right
     for (int i = size - 1; i > index; i--) {
         nums[i] = nums[i - 1];
     }
-    // Assign num to the element at index index
+    // Store num at the specified index
     nums[index] = num;
 }
 
-/* Remove the element at index index */
-// Note: stdio.h occupies the remove keyword
+/* Remove the element at the specified index */
+// Note: stdio.h already uses the name remove
 void removeItem(int *nums, int size, int index) {
-    // Move all elements after index index forward by one position
+    // Shift all elements after index one position to the left
     for (int i = index; i < size - 1; i++) {
         nums[i] = nums[i + 1];
     }
 }
 
-/* Traverse array */
+/* Traverse the array */
 void traverse(int *nums, int size) {
     int count = 0;
-    // Traverse array by index
+    // Traverse the array by index
     for (int i = 0; i < size; i++) {
         count += nums[i];
     }
 }
 
-/* Find the specified element in the array */
+/* Find a given element in the array */
 int find(int *nums, int size, int target) {
     for (int i = 0; i < size; i++) {
         if (nums[i] == target)
@@ -70,9 +70,12 @@ int find(int *nums, int size, int target) {
 
 /* Driver Code */
 int main() {
-    /* Initialize array */
+    /* Initialize the random seed (only once) */
+    srand((unsigned)time(NULL));
+
+    /* Initialize the array */
     int size = 5;
-    int arr[5];
+    int arr[5] = {0};
     printf("Array arr = ");
     printArray(arr, size);
 
@@ -80,33 +83,33 @@ int main() {
     printf("Array nums = ");
     printArray(nums, size);
 
-    /* Insert element */
+    /* Random access */
     int randomNum = randomAccess(nums, size);
-    printf("Get random element %d from nums", randomNum);
+    printf("Random element from nums: %d", randomNum);
 
-    /* Traverse array */
+    /* Extend the array */
     int enlarge = 3;
     int *res = extend(nums, size, enlarge);
     size += enlarge;
-    printf("Extend array length to 8, resulting in nums = ");
+    printf("After extending the array to length 8, nums = ");
     printArray(res, size);
 
-    /* Insert element */
+    /* Insert an element */
     insert(res, size, 6, 3);
-    printf("Insert number 6 at index 3, resulting in nums = ");
+    printf("After inserting 6 at index 3, nums = ");
     printArray(res, size);
 
-    /* Remove element */
+    /* Remove an element */
     removeItem(res, size, 2);
-    printf("Remove element at index 2, resulting in nums = ");
+    printf("After removing the element at index 2, nums = ");
     printArray(res, size);
 
-    /* Traverse array */
+    /* Traverse the array */
     traverse(res, size);
 
-    /* Find element */
+    /* Find an element */
     int index = find(res, size, 3);
-    printf("Find element 3 in res, index = %d\n", index);
+    printf("Index of 3 in res = %d\n", index);
 
     /* Free memory */
     free(res);

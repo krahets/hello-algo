@@ -6,12 +6,12 @@
 
 namespace hello_algo.chapter_hashing;
 
-/* Hash table with separate chaining */
+/* Hash table with chaining */
 class HashMapChaining {
     int size; // Number of key-value pairs
     int capacity; // Hash table capacity
-    double loadThres; // Load factor threshold for triggering expansion
-    int extendRatio; // Expansion multiplier
+    double loadThres; // Load factor threshold for resizing
+    int extendRatio; // Growth factor
     List<List<Pair>> buckets; // Bucket array
 
     /* Constructor */
@@ -36,42 +36,42 @@ class HashMapChaining {
         return (double)size / capacity;
     }
 
-    /* Query operation */
+    /* Look up a value */
     public string? Get(int key) {
         int index = HashFunc(key);
-        // Traverse bucket, if key is found, return corresponding val
+        // Scan the bucket and return the corresponding val if key is found
         foreach (Pair pair in buckets[index]) {
             if (pair.key == key) {
                 return pair.val;
             }
         }
-        // If key is not found, return null
+        // Return null if key is absent
         return null;
     }
 
-    /* Add operation */
+    /* Insert a key-value pair */
     public void Put(int key, string val) {
-        // When load factor exceeds threshold, perform expansion
+        // Expand the table when the load factor exceeds the threshold
         if (LoadFactor() > loadThres) {
             Extend();
         }
         int index = HashFunc(key);
-        // Traverse bucket, if specified key is encountered, update corresponding val and return
+        // Scan the bucket. If the specified key is found, update its val and return
         foreach (Pair pair in buckets[index]) {
             if (pair.key == key) {
                 pair.val = val;
                 return;
             }
         }
-        // If key does not exist, append key-value pair to the end
+        // If key is absent, append the pair to the end of the list
         buckets[index].Add(new Pair(key, val));
         size++;
     }
 
-    /* Remove operation */
+    /* Remove a key-value pair */
     public void Remove(int key) {
         int index = HashFunc(key);
-        // Traverse bucket and remove key-value pair from it
+        // Scan the bucket and remove the pair
         foreach (Pair pair in buckets[index].ToList()) {
             if (pair.key == key) {
                 buckets[index].Remove(pair);
@@ -81,18 +81,18 @@ class HashMapChaining {
         }
     }
 
-    /* Expand hash table */
+    /* Expand the hash table */
     void Extend() {
-        // Temporarily store the original hash table
+        // Save the original hash table
         List<List<Pair>> bucketsTmp = buckets;
-        // Initialize expanded new hash table
+        // Initialize the larger hash table
         capacity *= extendRatio;
         buckets = new List<List<Pair>>(capacity);
         for (int i = 0; i < capacity; i++) {
             buckets.Add([]);
         }
         size = 0;
-        // Move key-value pairs from original hash table to new hash table
+        // Move the key-value pairs from the old table into the new one
         foreach (List<Pair> bucket in bucketsTmp) {
             foreach (Pair pair in bucket) {
                 Put(pair.key, pair.val);
@@ -100,7 +100,7 @@ class HashMapChaining {
         }
     }
 
-    /* Print hash table */
+    /* Print the hash table */
     public void Print() {
         foreach (List<Pair> bucket in buckets) {
             List<string> res = [];
@@ -117,28 +117,28 @@ class HashMapChaining {
 public class hash_map_chaining {
     [Test]
     public void Test() {
-        /* Initialize hash table */
+        /* Initialize the hash table */
         HashMapChaining map = new();
 
-        /* Add operation */
-        // Add key-value pair (key, value) to the hash table
+        /* Insert a key-value pair */
+        // Insert the pair (key, value) into the hash table
         map.Put(12836, "Xiao Ha");
         map.Put(15937, "Xiao Luo");
         map.Put(16750, "Xiao Suan");
         map.Put(13276, "Xiao Fa");
         map.Put(10583, "Xiao Ya");
-        Console.WriteLine("\nAfter adding is complete, hash table is\nKey -> Value");
+        Console.WriteLine("\nHash table after insertion:\nKey -> Value");
         map.Print();
 
-        /* Query operation */
-        // Input key into hash table to get value
+        /* Look up a value */
+        // Look up key in the hash table to get value
         string? name = map.Get(13276);
-        Console.WriteLine("\nInput student ID 13276, query name " + name);
+        Console.WriteLine("\nName for student ID 13276: " + name);
 
-        /* Remove operation */
-        // Remove key-value pair (key, value) from hash table
+        /* Remove a key-value pair */
+        // Remove the pair (key, value) from the hash table
         map.Remove(12836);
-        Console.WriteLine("\nAfter removing 12836, hash table is\nKey -> Value");
+        Console.WriteLine("\nHash table after removing 12836:\nKey -> Value");
         map.Print();
     }
 }

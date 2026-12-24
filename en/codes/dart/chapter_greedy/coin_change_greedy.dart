@@ -4,14 +4,14 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
-/* Coin change: Greedy algorithm */
+/* Greedy coin change */
 int coinChangeGreedy(List<int> coins, int amt) {
-  // Assume coins list is sorted
+  // Assume the coins list is sorted
   int i = coins.length - 1;
   int count = 0;
-  // Loop to make greedy choices until no remaining amount
+  // Make greedy choices until no amount remains
   while (amt > 0) {
-    // Find the coin that is less than and closest to the remaining amount
+    // Find the largest denomination that does not exceed the remaining amount
     while (i > 0 && coins[i] > amt) {
       i--;
     }
@@ -19,32 +19,32 @@ int coinChangeGreedy(List<int> coins, int amt) {
     amt -= coins[i];
     count++;
   }
-  // If no feasible solution is found, return -1
+  // Return -1 if no feasible solution was found
   return amt == 0 ? count : -1;
 }
 
-/* Driver Code */
+/* Driver code */
 void main() {
-  // Greedy algorithm: Can guarantee finding the global optimal solution
+  // Greedy choices are guaranteed to give a global optimum here
   List<int> coins = [1, 5, 10, 20, 50, 100];
   int amt = 186;
   int res = coinChangeGreedy(coins, amt);
   print("\ncoins = $coins, amt = $amt");
-  print("Minimum coins needed to make $amt is $res");
+  print("The minimum number of coins needed to make $amt is $res");
 
-  // Greedy algorithm: Cannot guarantee finding the global optimal solution
+  // Greedy choices do not guarantee a global optimum here
   coins = [1, 20, 50];
   amt = 60;
   res = coinChangeGreedy(coins, amt);
   print("\ncoins = $coins, amt = $amt");
-  print("Minimum coins needed to make $amt is $res");
-  print("Actually the minimum number needed is 3, i.e., 20 + 20 + 20");
+  print("The minimum number of coins needed to make $amt is $res");
+  print("The actual minimum is 3 coins: 20 + 20 + 20");
 
-  // Greedy algorithm: Cannot guarantee finding the global optimal solution
+  // Greedy choices do not guarantee a global optimum here
   coins = [1, 49, 50];
   amt = 98;
   res = coinChangeGreedy(coins, amt);
   print("\ncoins = $coins, amt = $amt");
-  print("Minimum coins needed to make $amt is $res");
-  print("Actually the minimum number needed is 2, i.e., 49 + 49");
+  print("The minimum number of coins needed to make $amt is $res");
+  print("The actual minimum is 2 coins: 49 + 49");
 }

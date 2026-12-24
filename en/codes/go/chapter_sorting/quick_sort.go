@@ -4,127 +4,127 @@
 
 package chapter_sorting
 
-// Quick sort
+// Quicksort
 type quickSort struct{}
 
-// Quick sort (recursion depth optimization)
+// Quicksort with median-of-three pivot selection
 type quickSortMedian struct{}
 
-// Quick sort (recursion depth optimization)
+// Quicksort with reduced recursion depth
 type quickSortTailCall struct{}
 
-/* Sentinel partition */
+/* Partition with two pointers */
 func (q *quickSort) partition(nums []int, left, right int) int {
 	// Use nums[left] as the pivot
 	i, j := left, right
 	for i < j {
 		for i < j && nums[j] >= nums[left] {
-			j-- // Search from right to left for the first element smaller than the pivot
+			j-- // Scan from right to left for the first element smaller than the pivot
 		}
 		for i < j && nums[i] <= nums[left] {
-			i++ // Search from left to right for the first element greater than the pivot
+			i++ // Scan from left to right for the first element larger than the pivot
 		}
 		// Swap elements
 		nums[i], nums[j] = nums[j], nums[i]
 	}
-	// Swap the pivot to the boundary between the two subarrays
+	// Swap the pivot into place between the two subarrays
 	nums[i], nums[left] = nums[left], nums[i]
-	return i // Return the index of the pivot
+	return i // Return the pivot index
 }
 
-/* Quick sort */
+/* Quicksort */
 func (q *quickSort) quickSort(nums []int, left, right int) {
-	// Terminate recursion when subarray length is 1
+	// Stop recursing when the subarray has length 1
 	if left >= right {
 		return
 	}
-	// Sentinel partition
+	// Partition with two pointers
 	pivot := q.partition(nums, left, right)
-	// Recursively process the left subarray and right subarray
+	// Recurse on the left and right subarrays
 	q.quickSort(nums, left, pivot-1)
 	q.quickSort(nums, pivot+1, right)
 }
 
-/* Select the median of three candidate elements */
+/* Select the median of three candidates */
 func (q *quickSortMedian) medianThree(nums []int, left, mid, right int) int {
 	l, m, r := nums[left], nums[mid], nums[right]
 	if (l <= m && m <= r) || (r <= m && m <= l) {
-		return mid // m is between l and r
+		return mid // m lies between l and r
 	}
 	if (m <= l && l <= r) || (r <= l && l <= m) {
-		return left // l is between m and r
+		return left // l lies between m and r
 	}
 	return right
 }
 
-/* Sentinel partition (median of three) */
+/* Partition with two pointers (median of three)*/
 func (q *quickSortMedian) partition(nums []int, left, right int) int {
 	// Use nums[left] as the pivot
 	med := q.medianThree(nums, left, (left+right)/2, right)
-	// Swap the median to the array's leftmost position
+	// Swap the median into the leftmost position
 	nums[left], nums[med] = nums[med], nums[left]
 	// Use nums[left] as the pivot
 	i, j := left, right
 	for i < j {
 		for i < j && nums[j] >= nums[left] {
-			j-- // Search from right to left for the first element smaller than the pivot
+			j-- //Scan from right to left for the first element smaller than the pivot
 		}
 		for i < j && nums[i] <= nums[left] {
-			i++ // Search from left to right for the first element greater than the pivot
+			i++ //Scan from left to right for the first element larger than the pivot
 		}
-		// Swap elements
+		//Swap elements
 		nums[i], nums[j] = nums[j], nums[i]
 	}
-	// Swap the pivot to the boundary between the two subarrays
+	//Swap the pivot into place between the two subarrays
 	nums[i], nums[left] = nums[left], nums[i]
-	return i // Return the index of the pivot
+	return i //Return the pivot index
 }
 
-/* Quick sort */
+/* Quicksort */
 func (q *quickSortMedian) quickSort(nums []int, left, right int) {
-	// Terminate recursion when subarray length is 1
+	// Stop recursing when the subarray has length 1
 	if left >= right {
 		return
 	}
-	// Sentinel partition
+	// Partition with two pointers
 	pivot := q.partition(nums, left, right)
-	// Recursively process the left subarray and right subarray
+	// Recurse on the left and right subarrays
 	q.quickSort(nums, left, pivot-1)
 	q.quickSort(nums, pivot+1, right)
 }
 
-/* Sentinel partition */
+/* Partition with two pointers */
 func (q *quickSortTailCall) partition(nums []int, left, right int) int {
 	// Use nums[left] as the pivot
 	i, j := left, right
 	for i < j {
 		for i < j && nums[j] >= nums[left] {
-			j-- // Search from right to left for the first element smaller than the pivot
+			j-- // Scan from right to left for the first element smaller than the pivot
 		}
 		for i < j && nums[i] <= nums[left] {
-			i++ // Search from left to right for the first element greater than the pivot
+			i++ // Scan from left to right for the first element larger than the pivot
 		}
 		// Swap elements
 		nums[i], nums[j] = nums[j], nums[i]
 	}
-	// Swap the pivot to the boundary between the two subarrays
+	// Swap the pivot into place between the two subarrays
 	nums[i], nums[left] = nums[left], nums[i]
-	return i // Return the index of the pivot
+	return i // Return the pivot index
 }
 
-/* Quick sort (recursion depth optimization) */
+/* Quicksort with reduced recursion depth*/
 func (q *quickSortTailCall) quickSort(nums []int, left, right int) {
-	// Terminate when subarray length is 1
+	// Stop when the subarray has length 1
 	for left < right {
-		// Sentinel partition operation
+		// Partition with two pointers
 		pivot := q.partition(nums, left, right)
-		// Perform quick sort on the shorter of the two subarrays
+		// Apply quicksort to the shorter of the two subarrays
 		if pivot-left < right-pivot {
 			q.quickSort(nums, left, pivot-1) // Recursively sort the left subarray
-			left = pivot + 1                 // Remaining unsorted interval is [pivot + 1, right]
+			left = pivot + 1                 // The remaining unsorted range is [pivot + 1, right]
 		} else {
 			q.quickSort(nums, pivot+1, right) // Recursively sort the right subarray
-			right = pivot - 1                 // Remaining unsorted interval is [left, pivot - 1]
+			right = pivot - 1                 // The remaining unsorted range is [left, pivot - 1]
 		}
 	}
 }

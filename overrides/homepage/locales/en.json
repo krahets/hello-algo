@@ -1,0 +1,231 @@
+{
+  "hero_class": "hero-div hero-div--en",
+  "labels": {
+    "astronaut": "Introduction to algorithms",
+    "chapter_computational_complexity": "Complexity analysis",
+    "chapter_array_and_linkedlist": "Arrays and linked lists",
+    "chapter_stack_and_queue": "Stacks and queues",
+    "chapter_hashing": "Hash tables",
+    "chapter_tree": "Trees",
+    "chapter_heap": "Heaps",
+    "chapter_graph": "Graphs",
+    "chapter_searching": "Searching",
+    "chapter_sorting": "Sorting",
+    "chapter_divide_and_conquer": "Divide and conquer",
+    "chapter_backtracking": "Backtracking",
+    "chapter_dynamic_programming": "Dynamic programming",
+    "chapter_greedy": "The greedy approach"
+  },
+  "label_styles": {
+    "astronaut": "left: 52.244%; top: 20.919%;",
+    "chapter_computational_complexity": "left: 39.244%; top: 33.919%;",
+    "chapter_array_and_linkedlist": "left: 90.897%; top: 76.259%;",
+    "chapter_stack_and_queue": "left: 77.571%; top: 91.25%;",
+    "chapter_hashing": "left: 68.862%; top: 46.292%;",
+    "chapter_tree": "left: 96.159%; top: 44.8%;",
+    "chapter_heap": "left: 88.103%; top: 15.422%;",
+    "chapter_graph": "left: 71.195%; top: 6.503%;",
+    "chapter_searching": "left: 14.556%; top: 20.876%;",
+    "chapter_sorting": "left: 28.805%; top: 53.808%;",
+    "chapter_divide_and_conquer": "left: 31.42%; top: 8.679%;",
+    "chapter_backtracking": "left: 4.742%; top: 50.113%;",
+    "chapter_dynamic_programming": "left: 8.561%; top: 75.351%;",
+    "chapter_greedy": "left: 21.619%; top: 86.85%;"
+  },
+  "greeting": "Hello, Algorithms!",
+  "tagline": "Learn data structures and algorithms with animated diagrams and code you can run in one click",
+  "start_label": "Start reading",
+  "start_href": "chapter_hello_algo/",
+  "reading": [
+    {
+      "asset": "en_web_mac_iphone",
+      "href": "chapter_hello_algo/",
+      "alt": "Reading online on a computer and a phone",
+      "label": "Read online",
+      "image_style": "height: 66.31%;",
+      "spacers": [
+        "height: 4.34%;",
+        "height: 4.34%;"
+      ]
+    },
+    {
+      "asset": "en_pdf_ipad",
+      "href": "https://github.com/krahets/hello-algo/releases",
+      "alt": "Reading a PDF on a tablet",
+      "label": "Download PDF/EPUB",
+      "image_style": "height: 75%;",
+      "spacers": []
+    }
+  ],
+  "reading_description": "Get up to speed on data structures and algorithms with 500 animated diagrams, code in 14 programming languages, and 3,000 questions and answers from the community.",
+  "endorsement_title": "Endorsements",
+  "endorsements": [
+    [
+      "“This approachable introduction to data structures and algorithms encourages readers to think things through and try them out. I highly recommend it to anyone just getting started with algorithms.”",
+      "— Junhui Deng, professor of computer science at Tsinghua University"
+    ],
+    [
+      "“If I’d had Hello Algorithms when I was learning data structures and algorithms, it would probably have been ten times easier!”",
+      "— Mu Li, senior principal scientist at Amazon"
+    ]
+  ],
+  "features": [
+    {
+      "title": "Animated diagrams",
+      "description": "Clear explanations ease you into the material.",
+      "quotes": [
+        "\"A picture is worth a thousand words.\""
+      ],
+      "video": "en_animation",
+      "video_label": "Example of an animated diagram"
+    },
+    {
+      "title": "Run code in one click",
+      "description": "Watch code run step by step in more than ten programming languages.",
+      "quotes": [
+        "\"Talk is cheap. Show me the code.\""
+      ],
+      "video": "en_running_code",
+      "video_label": "Example of code in action"
+    },
+    {
+      "title": "Learn together",
+      "description": "Ask questions and join the discussion to learn alongside other readers.",
+      "quotes": [
+        "\"Learning by teaching.\""
+      ],
+      "video": "en_comment",
+      "video_label": "Sample reader discussion"
+    }
+  ],
+  "people": [
+    {
+      "title": "Author",
+      "description": null,
+      "profiles": [
+        {
+          "href": "https://github.com/krahets",
+          "class": "profile-cell",
+          "asset": "avatar_yudongjin",
+          "alt": "Author: yudongjin",
+          "name": "Yudong Jin (@krahets)",
+          "detail": null
+        }
+      ]
+    },
+    {
+      "title": "Code reviewers",
+      "description": "These developers worked together to write the book’s code in several programming languages. Thank you all for your time and contributions!",
+      "profiles": [
+        {
+          "href": "https://github.com/coderonion",
+          "class": "profile-cell",
+          "asset": "avatar_coderonion",
+          "alt": "Code reviewer: coderonion",
+          "name": "coderonion",
+          "detail": "Zig, Rust"
+        },
+        {
+          "href": "https://github.com/curtishd",
+          "class": "profile-cell",
+          "asset": "avatar_curtishd",
+          "alt": "Code reviewer: curtishd",
+          "name": "curtishd",
+          "detail": "Kotlin"
+        },
+        {
+          "href": "https://github.com/Gonglja",
+          "class": "profile-cell",
+          "asset": "avatar_Gonglja",
+          "alt": "Code reviewer: Gonglja",
+          "name": "Gonglja",
+          "detail": "C, C++"
+        },
+        {
+          "href": "https://github.com/gvenusleo",
+          "class": "profile-cell",
+          "asset": "avatar_gvenusleo",
+          "alt": "Code reviewer: gvenusleo",
+          "name": "gvenusleo",
+          "detail": "Dart"
+        },
+        {
+          "href": "https://github.com/hpstory",
+          "class": "profile-cell",
+          "asset": "avatar_hpstory",
+          "alt": "Code reviewer: hpstory",
+          "name": "hpstory",
+          "detail": "C#"
+        },
+        {
+          "href": "https://github.com/justin-tse",
+          "class": "profile-cell",
+          "asset": "avatar_justin-tse",
+          "alt": "Code reviewer: justin-tse",
+          "name": "justin-tse",
+          "detail": "JS, TS"
+        },
+        {
+          "href": "https://github.com/khoaxuantu",
+          "class": "profile-cell",
+          "asset": "avatar_khoaxuantu",
+          "alt": "Code reviewer: khoaxuantu",
+          "name": "khoaxuantu",
+          "detail": "Ruby"
+        },
+        {
+          "href": "https://github.com/krahets",
+          "class": "profile-cell",
+          "asset": "avatar_krahets",
+          "alt": "Code reviewer: krahets",
+          "name": "krahets",
+          "detail": "Python, Java"
+        },
+        {
+          "href": "https://github.com/night-cruise",
+          "class": "profile-cell",
+          "asset": "avatar_night-cruise",
+          "alt": "Code reviewer: night-cruise",
+          "name": "night-cruise",
+          "detail": "Rust"
+        },
+        {
+          "href": "https://github.com/nuomi1",
+          "class": "profile-cell",
+          "asset": "avatar_nuomi1",
+          "alt": "Code reviewer: nuomi1",
+          "name": "nuomi1",
+          "detail": "Swift"
+        },
+        {
+          "href": "https://github.com/Reanon",
+          "class": "profile-cell",
+          "asset": "avatar_Reanon",
+          "alt": "Code reviewer: Reanon",
+          "name": "Reanon",
+          "detail": "Go, C"
+        },
+        {
+          "href": "https://github.com/rongyi",
+          "class": "profile-cell",
+          "asset": "avatar_rongyi",
+          "alt": "Code reviewer: rongyi",
+          "name": "rongyi",
+          "detail": "Rust"
+        }
+      ]
+    },
+    {
+      "title": "Contributors",
+      "description": "More than 200 contributors from the open source community continue to improve this book together. Thank you all for your time and effort!",
+      "profiles": [],
+      "banner": {
+        "href": "https://github.com/krahets/hello-algo/graphs/contributors",
+        "url": "https://contrib.rocks/image?repo=krahets/hello-algo&max=300&columns=12",
+        "alt": "Contributors to this book",
+        "style": "width: 100%; max-width: 38.5em;"
+      }
+    }
+  ],
+  "reading_notes": []
+}

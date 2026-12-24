@@ -6,9 +6,9 @@
 
 /* Bubble sort */
 func bubbleSort(nums: inout [Int]) {
-    // Outer loop: unsorted range is [0, i]
+    // Outer loop: the unsorted range is [0, i]
     for i in nums.indices.dropFirst().reversed() {
-        // Inner loop: swap the largest element in the unsorted range [0, i] to the rightmost end of that range
+        // Inner loop: swap the largest element in [0, i] to the right end of the range
         for j in 0 ..< i {
             if nums[j] > nums[j + 1] {
                 // Swap nums[j] and nums[j + 1]
@@ -18,19 +18,19 @@ func bubbleSort(nums: inout [Int]) {
     }
 }
 
-/* Bubble sort (flag optimization) */
+/* Bubble sort with an early-exit flag*/
 func bubbleSortWithFlag(nums: inout [Int]) {
-    // Outer loop: unsorted range is [0, i]
+    // Outer loop: the unsorted range is [0, i]
     for i in nums.indices.dropFirst().reversed() {
-        var flag = false // Initialize flag
+        var flag = false // Initialize the flag
         for j in 0 ..< i {
             if nums[j] > nums[j + 1] {
                 // Swap nums[j] and nums[j + 1]
                 nums.swapAt(j, j + 1)
-                flag = true // Record element swap
+                flag = true // Record that a swap occurred
             }
         }
-        if !flag { // No elements were swapped in this round of "bubbling", exit directly
+        if !flag { // Stop if this pass made no swaps
             break
         }
     }

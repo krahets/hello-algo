@@ -1,0 +1,67 @@
+{
+  "animations": {
+    "avl-right-left": {
+      "kind": "prose",
+      "prose": {
+        "context": [
+          "The overall root, 2, has left child 1 and right child 3, the unbalanced node. Node 3 has only right child 5, and 5 has only left child 4. The figure labels the unbalanced node 3 as node and its right child 5 as child.",
+          "The balance factor is the height of the left subtree minus the height of the right. A leaf has height 0 and an empty subtree has height −1. A tree is balanced only if the absolute value of every node's balance factor is at most 1. The factors below follow from the connections in the figure.",
+          "These connections give node (3) a balance factor of −2 and child (5) a balance factor of 1. The overall root 2 also has balance factor −2. The repair starts at the lowest unbalanced node, 3. Once it is complete, the overall root is balanced again too."
+        ],
+        "description": [
+          "From left to right, the three panels show the tree before rotation, after the first rotation, and after the second.",
+          "First, rotate child (node 5) to the right. Node 4 rises to the root of this small subtree, node 5 becomes its right child, and node 3 now has 4 as its right child. In the middle panel, the bent path has straightened into a rightward chain, 3 → 4 → 5.",
+          "Next, rotate the originally unbalanced node (node 3) to the left. Node 4 rises again to become the local root. Node 3 moves down to become its left child, and node 5 remains its right child. The outer parent, 2, now has right child 4 and still has left child 1."
+        ],
+        "result": "After both rotations the entire tree is balanced, and the inorder sequence is still [1, 2, 3, 4, 5].",
+        "steps": [
+          {
+            "announcement": "Locate the right-left imbalance at node 3 and prepare to rotate its right child, 5, to the right.",
+            "explanation": "Before rotation, the overall root 2 has left leaf 1 and right child 3. Node 3 has only right child 5, and 5 has only left leaf 4. The orange label node points to 3, with balance factor −2. The blue label child points to 5, with balance factor 1. The green grandchild is 4. The prompt “Rotate child to the right” addresses the right-left bend first.",
+            "id": "step-1",
+            "key_state": "Initially, root 2 has left child 1 and right child 3. Node 3 has right child 5, and 5 has left child 4. With node=3 and child=5, rotate 5 to the right first.",
+            "title": "Identify the right-left imbalance at node 3"
+          },
+          {
+            "announcement": "The right rotation at 5 is complete. Node 4 has risen to become the right child of 3. Prepare to rotate node 3 to the left.",
+            "explanation": "After the right rotation at child (5), the overall root 2 still has left leaf 1 and right child 3. Node 3 now has only right child 4, and 4 has only right leaf 5. Green node 4 rises and blue node 5 moves down, forming the local rightward chain 3 → 4 → 5. The prompt changes to “Rotate node to the left,” and a curved arrow indicates the left rotation at 3.",
+            "id": "step-2",
+            "key_state": "After the right rotation at 5, root 2 has left child 1 and right child 3. Node 3 has right child 4, and 4 has right child 5. Next, rotate 3 to the left.",
+            "title": "Complete the right rotation at node 5"
+          },
+          {
+            "announcement": "Rotate node 3 to the left. Node 4 takes over as the subtree root and the entire tree regains balance.",
+            "explanation": "Rotate node (3) to the left. Green node 4 becomes the right child of the overall root 2, whose left child remains 1. Node 4 has orange left child 3 and blue right child 5. Nodes 1, 3, and 5 are leaves. The label “Balance restored” beside 4 marks the end of the double rotation.",
+            "id": "step-3",
+            "key_state": "After the left rotation at 3, root 2 has left child 1 and right child 4, and 4 has left child 3 and right child 5. The whole tree is balanced.",
+            "title": "Complete the left rotation at node 3"
+          }
+        ],
+        "summary": "The path 3 → 5 → 4 bends right and then left. Rotate child (5) to the right, then rotate node (3) to the left. Node 4 becomes the new local root.",
+        "title": "Right-left rotation in an AVL tree"
+      }
+    }
+  },
+  "context": [
+    "The overall root, 2, has left child 1 and right child 3, the unbalanced node. Node 3 has only right child 5, and 5 has only left child 4. The figure labels the unbalanced node 3 as node and its right child 5 as child.",
+    "The balance factor is the height of the left subtree minus the height of the right. A leaf has height 0 and an empty subtree has height −1. A tree is balanced only if the absolute value of every node's balance factor is at most 1. The factors below follow from the connections in the figure.",
+    "These connections give node (3) a balance factor of −2 and child (5) a balance factor of 1. The overall root 2 also has balance factor −2. The repair starts at the lowest unbalanced node, 3. Once it is complete, the overall root is balanced again too."
+  ],
+  "description": [
+    "From left to right, the three panels show the tree before rotation, after the first rotation, and after the second.",
+    "First, rotate child (node 5) to the right. Node 4 rises to the root of this small subtree, node 5 becomes its right child, and node 3 now has 4 as its right child. In the middle panel, the bent path has straightened into a rightward chain, 3 → 4 → 5.",
+    "Next, rotate the originally unbalanced node (node 3) to the left. Node 4 rises again to become the local root. Node 3 moves down to become its left child, and node 5 remains its right child. The outer parent, 2, now has right child 4 and still has left child 1."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_tree/avl_tree.assets/avltree_right_left_rotate.png",
+      "explanation": "This mirrors the left-right rotation: first straighten the bend in the child's subtree so that it leans in the direction of the imbalance, then rotate the unbalanced node. This restores balance while preserving the ordering of all nodes.",
+      "id": "source-138",
+      "title": "Right-left rotation in an AVL tree"
+    }
+  ],
+  "result": "After both rotations the entire tree is balanced, and the inorder sequence is still [1, 2, 3, 4, 5].",
+  "schema_version": 2,
+  "summary": "The path 3 → 5 → 4 bends right and then left. Rotate child (5) to the right, then rotate node (3) to the left. Node 4 becomes the new local root.",
+  "title": "Right-left rotation in an AVL tree"
+}

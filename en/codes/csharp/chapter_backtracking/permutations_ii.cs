@@ -7,26 +7,26 @@
 namespace hello_algo.chapter_backtracking;
 
 public class permutations_ii {
-    /* Backtracking algorithm: Permutations II */
+    /* Backtracking: permutations II */
     void Backtrack(List<int> state, int[] choices, bool[] selected, List<List<int>> res) {
-        // When the state length equals the number of elements, record the solution
+        // Record a solution when the state contains all the elements
         if (state.Count == choices.Length) {
             res.Add(new List<int>(state));
             return;
         }
-        // Traverse all choices
+        // Try each choice
         HashSet<int> duplicated = [];
         for (int i = 0; i < choices.Length; i++) {
             int choice = choices[i];
-            // Pruning: do not allow repeated selection of elements and do not allow repeated selection of equal elements
+            // Skip elements already in use and values already tried at this level
             if (!selected[i] && !duplicated.Contains(choice)) {
-                // Attempt: make choice, update state
-                duplicated.Add(choice); // Record the selected element value
+                // Make a choice and update the state
+                duplicated.Add(choice); // Track values already tried
                 selected[i] = true;
                 state.Add(choice);
-                // Proceed to the next round of selection
+                // Make the next choice
                 Backtrack(state, choices, selected, res);
-                // Backtrack: undo choice, restore to previous state
+                // Backtrack: undo the choice to restore the previous state
                 selected[i] = false;
                 state.RemoveAt(state.Count - 1);
             }

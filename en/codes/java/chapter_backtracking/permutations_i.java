@@ -9,24 +9,24 @@ package chapter_backtracking;
 import java.util.*;
 
 public class permutations_i {
-    /* Backtracking algorithm: Permutations I */
+    /* Backtracking: permutations I */
     public static void backtrack(List<Integer> state, int[] choices, boolean[] selected, List<List<Integer>> res) {
-        // When the state length equals the number of elements, record the solution
+        // Record a solution when the state contains all the elements
         if (state.size() == choices.length) {
             res.add(new ArrayList<Integer>(state));
             return;
         }
-        // Traverse all choices
+        // Try each choice
         for (int i = 0; i < choices.length; i++) {
             int choice = choices[i];
-            // Pruning: do not allow repeated selection of elements
+            // Prune: skip elements already in use
             if (!selected[i]) {
-                // Attempt: make choice, update state
+                // Make a choice and update the state
                 selected[i] = true;
                 state.add(choice);
-                // Proceed to the next round of selection
+                // Make the next choice
                 backtrack(state, choices, selected, res);
-                // Backtrack: undo choice, restore to previous state
+                // Backtrack: undo the choice to restore the previous state
                 selected[i] = false;
                 state.remove(state.size() - 1);
             }

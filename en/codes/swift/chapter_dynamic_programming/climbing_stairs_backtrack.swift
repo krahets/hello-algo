@@ -6,39 +6,39 @@
 
 /* Backtracking */
 func backtrack(choices: [Int], state: Int, n: Int, res: inout [Int]) {
-    // When climbing to the n-th stair, add 1 to the solution count
+    // Count one more way when we reach stair n
     if state == n {
         res[0] += 1
     }
-    // Traverse all choices
+    // Iterate over all choices
     for choice in choices {
-        // Pruning: not allowed to go beyond the n-th stair
+        // Prune moves that would overshoot stair n
         if state + choice > n {
             continue
         }
-        // Attempt: make choice, update state
+        // Try a choice and update the state
         backtrack(choices: choices, state: state + choice, n: n, res: &res)
-        // Backtrack
+        // Undo the choice
     }
 }
 
-/* Climbing stairs: Backtracking */
+/* Climbing stairs with backtracking */
 func climbingStairsBacktrack(n: Int) -> Int {
-    let choices = [1, 2] // Can choose to climb up 1 or 2 stairs
-    let state = 0 // Start climbing from the 0-th stair
+    let choices = [1, 2] // Each move can climb 1 or 2 stairs
+    let state = 0 // Start at stair 0
     var res: [Int] = []
-    res.append(0) // Use res[0] to record the solution count
+    res.append(0) // Store the number of ways in res[0]
     backtrack(choices: choices, state: state, n: n, res: &res)
     return res[0]
 }
 
 @main
 enum ClimbingStairsBacktrack {
-    /* Driver Code */
+    /* Driver code */
     static func main() {
         let n = 9
 
         let res = climbingStairsBacktrack(n: n)
-        print("Climbing \(n) stairs has \(res) solutions")
+        print("Climbing \(n) stairs: \(res) ways")
     }
 }

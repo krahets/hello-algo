@@ -28,8 +28,8 @@ function mulHash(key) {
 function xorHash(key) {
     let hash = 0;
     const MODULUS = 1000000007;
-    for (const c of key) {
-        hash ^= c.charCodeAt(0);
+    for (const b of new TextEncoder().encode(key)) {
+        hash ^= b;
     }
     return hash % MODULUS;
 }

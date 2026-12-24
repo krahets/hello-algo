@@ -2,10 +2,10 @@
 // Created Time: 2023-01-07
 // Author: codingonion (coderonion@gmail.com), CreatorMetaSky (creator_meta_sky@163.com)
 
-//! Zig Version: 0.14.1
-//! Build Command:          zig build
-//! Run Command:            zig build run | zig build run_*
-//! Test Command:           zig build test | zig build test -Dtest-filter=*
+//! Zig 版本：0.14.1
+//! 建置指令：      zig build
+//! 執行指令：      zig build run | zig build run_*
+//! 測試指令：      zig build test | zig build test -Dtest-filter=*
 
 const std = @import("std");
 
@@ -16,13 +16,6 @@ pub fn build(b: *std.Build) void {
     const chapters = [_][]const u8{
         "chapter_computational_complexity",
         "chapter_array_and_linkedlist",
-        "chapter_stack_and_queue",
-        "chapter_hashing",
-        "chapter_tree",
-        "chapter_heap",
-        "chapter_searching",
-        "chapter_sorting",
-        "chapter_dynamic_programming",
     };
 
     const test_step = b.step("test", "Run unit tests");
@@ -41,14 +34,13 @@ fn buildChapterExeModules(
     test_filters: []const []const u8,
 ) void {
     for (chapter_dirs) |chapter_dir_name| {
-        const chapter_dir_path = std.fs.path.join(b.allocator, &[_][]const u8{chapter_dir_name}) catch continue;
-        var chapter_dir = std.fs.cwd().openDir(chapter_dir_path, .{ .iterate = true }) catch continue;
+        var chapter_dir = std.fs.cwd().openDir(chapter_dir_name, .{ .iterate = true }) catch |err| @panic(@errorName(err));
         defer chapter_dir.close();
 
         var it = chapter_dir.iterate();
-        while (it.next() catch continue) |chapter_dir_entry| {
+        while (it.next() catch |err| @panic(@errorName(err))) |chapter_dir_entry| {
             if (chapter_dir_entry.kind != .file or !std.mem.endsWith(u8, chapter_dir_entry.name, ".zig")) continue;
-            const exe_mod = buildExeModuleFromChapterDirEntry(b, target, optimize, chapter_dir_name, chapter_dir_entry) catch continue;
+            const exe_mod = buildExeModuleFromChapterDirEntry(b, target, optimize, chapter_dir_name, chapter_dir_entry) catch |err| @panic(@errorName(err));
             addTestStepToExeModule(b, test_step, exe_mod, test_filters);
         }
     }
@@ -62,31 +54,7 @@ fn buildExeModuleFromChapterDirEntry(
     chapter_dir_entry: std.fs.Dir.Entry,
 ) !*std.Build.Module {
     const zig_file_path = try std.fs.path.join(b.allocator, &[_][]const u8{ chapter_dir_name, chapter_dir_entry.name });
-    const zig_file_name = chapter_dir_entry.name[0 .. chapter_dir_entry.name.len - 4]; // abstract zig file name from xxx.zig
-
-    // 這裡臨時只新增陣列和鏈結串列章節部分，後續修改完後全部放開
-    const new_algo_names = [_][]const u8{
-        "array",
-        "linked_list",
-        "list",
-        "my_list",
-        "iteration",
-        "recursion",
-        "space_complexity",
-        "time_complexity",
-        "worst_best_time_complexity",
-    };
-    var can_run = false;
-    for (new_algo_names) |name| {
-        if (std.mem.eql(u8, zig_file_name, name)) {
-            can_run = true;
-        }
-    }
-    if (!can_run) {
-        return error.CanNotRunUseOldZigCodes;
-    }
-
-    // std.debug.print("now run zig file name = {s}\n", .{zig_file_name});
+    const zig_file_name = chapter_dir_entry.name[0 .. chapter_dir_entry.name.len - 4]; // 取出 xxx.zig 的檔名，省略 .zig 副檔名
 
     const exe_mod = b.createModule(.{
         .root_source_file = b.path(zig_file_path),

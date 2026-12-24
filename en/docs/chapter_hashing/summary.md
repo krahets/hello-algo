@@ -1,47 +1,51 @@
 # Summary
 
-### Key Review
+### Key takeaways
 
-- Given an input `key`, a hash table can retrieve the corresponding `value` in $O(1)$ time, which is highly efficient.
-- Common hash table operations include querying, adding key-value pairs, deleting key-value pairs, and traversing the hash table.
-- The hash function maps a `key` to an array index, allowing access to the corresponding bucket and retrieval of the `value`.
-- Two different keys may end up with the same array index after hashing, leading to erroneous query results. This phenomenon is known as hash collision.
-- The larger the capacity of the hash table, the lower the probability of hash collisions. Therefore, hash table expansion can mitigate hash collisions. Similar to array expansion, hash table expansion is costly.
-- The load factor, defined as the number of elements divided by the number of buckets, reflects the severity of hash collisions and is often used as a condition to trigger hash table expansion.
-- Separate chaining addresses hash collisions by converting each element into a linked list, storing all colliding elements in the same linked list. However, excessively long linked lists can reduce query efficiency, which can be improved by converting the linked lists into red-black trees.
-- Open addressing handles hash collisions through multiple probing. Linear probing uses a fixed step size but cannot delete elements and is prone to clustering. Double hashing uses multiple hash functions for probing, which reduces clustering compared to linear probing but increases computational overhead.
-- Different programming languages adopt various hash table implementations. For example, Java's `HashMap` uses separate chaining, while Python's `dict` employs open addressing.
-- In hash tables, we desire hash algorithms with determinism, high efficiency, and uniform distribution. In cryptography, hash algorithms should also possess collision resistance and the avalanche effect.
-- Hash algorithms typically use large prime numbers as moduli to maximize the uniform distribution of hash values and reduce hash collisions.
-- Common hash algorithms include MD5, SHA-1, SHA-2, and SHA-3. MD5 is often used for file integrity checks, while SHA-2 is commonly used in secure applications and protocols.
-- Programming languages usually provide built-in hash algorithms for data types to calculate bucket indices in hash tables. Generally, only immutable objects are hashable.
+- Given a `key`, a hash table can look up its `value` in $O(1)$ time, making lookups highly efficient.
+- Common hash table operations include looking up values, inserting and removing key-value pairs, and iterating over the table.
+- The hash function maps `key` to an array index so we can access the corresponding bucket and retrieve `value`.
+- Two different inputs for `key` may hash to the same array index, which can give an incorrect lookup result. This is called a hash collision.
+- A larger hash table makes collisions less likely, so expanding a table can help reduce collisions. As with growing an array, expanding a hash table is expensive.
+- The load factor is the number of elements divided by the number of buckets. It indicates how severe collisions are likely to be and often determines when the table grows.
+- With chaining, a linked list replaces a single entry and holds all the elements that collide in its bucket. Long lists slow down lookups. Replacing a long list with a red-black tree can improve performance.
+- Open addressing handles collisions by probing multiple positions. Linear probing uses a fixed step size, makes it unsafe to simply clear a deleted entry, and is prone to clustering. Probing with multiple hash functions is less prone to clustering, but computing the extra hashes takes more work.
+- Hash table implementations vary across programming languages. For example, Java’s `HashMap` uses chaining, while Python’s `dict` uses open addressing.
+- For hash tables, we want deterministic, efficient hash algorithms that distribute values evenly. In cryptography, a hash algorithm should also provide collision resistance and exhibit the avalanche effect.
+- Hash algorithms often use a large prime modulus to distribute hash values as evenly as possible and reduce collisions.
+- Common hash algorithms include MD5, SHA-1, SHA-2, and SHA-3. MD5 is often used to check file integrity, and SHA-2 is widely used in security applications and protocols.
+- Programming languages typically provide built-in hash algorithms for data types so hash tables can compute bucket indices. As a general rule, only immutable objects are hashable.
 
 ### Q & A
 
-**Q**: When does the time complexity of a hash table degrade to $O(n)$?
+**Q**: When do hash table operations take $O(n)$ time?
 
-The time complexity of a hash table can degrade to $O(n)$ when hash collisions are severe. When the hash function is well-designed, the capacity is set appropriately, and collisions are evenly distributed, the time complexity is $O(1)$. We usually consider the time complexity to be $O(1)$ when using built-in hash tables in programming languages.
+When collisions become severe, operations can degrade to $O(n)$ time. With a well-designed hash function, suitable capacity, and collisions spread evenly across buckets, operations take $O(1)$ time. We generally assume $O(1)$ time when using a language’s built-in hash table.
 
-**Q**: Why not use the hash function $f(x) = x$? This would eliminate collisions.
+**Q**: Why not use $f(x) = x$ as the hash function? Wouldn’t that eliminate collisions?
 
-Under the hash function $f(x) = x$, each element corresponds to a unique bucket index, which is equivalent to an array. However, the input space is usually much larger than the output space (array length), so the last step of a hash function is often to take the modulo of the array length. In other words, the goal of a hash table is to map a larger state space to a smaller one while providing $O(1)$ query efficiency.
+With $f(x) = x$, each element corresponds to a unique bucket index, which is equivalent to using an array. However, the input space is typically much larger than the output space (the array length), so the final step of a hash function often takes the remainder modulo the array length. A hash table aims to map a large space of possible inputs into a smaller space while providing $O(1)$ lookup.
 
-**Q**: Why can hash tables be more efficient than arrays, linked lists, or binary trees, even though hash tables are implemented using these structures?
+**Q**: If hash tables are built from arrays, linked lists, and binary trees, how can they be faster than those structures?
 
-Firstly, hash tables have higher time efficiency but lower space efficiency. A significant portion of memory in hash tables remains unused.
+First, a hash table trades space for speed. A considerable part of its allocated memory goes unused.
 
-Secondly, hash tables are only more time-efficient in specific use cases. If a feature can be implemented with the same time complexity using an array or a linked list, it's usually faster than using a hash table. This is because the computation of the hash function incurs overhead, making the constant factor in the time complexity larger.
+Second, the speed advantage depends on the task. If an array or linked list can perform the same operation with the same time complexity, it is usually faster. Computing the hash adds overhead, giving the hash table a larger constant factor.
 
-Lastly, the time complexity of hash tables can degrade. For example, in separate chaining, we perform search operations in a linked list or red-black tree, which still risks degrading to $O(n)$ time.
+Finally, hash table performance can degrade. For example, chaining requires searching a linked list or a red-black tree, and there is still a risk of lookup taking $O(n)$ time.
 
-**Q**: Does double hashing also have the flaw of not being able to delete elements directly? Can space marked as deleted be reused?
+**Q**: Does probing with multiple hash functions also prevent us from simply clearing a deleted slot? Can a slot marked as deleted be reused?
 
-Double hashing is a form of open addressing, and all open addressing methods have the drawback of not being able to delete elements directly; they require marking elements as deleted. Marked spaces can be reused. When inserting new elements into the hash table, and the hash function points to a position marked as deleted, that position can be used by the new element. This maintains the probing sequence of the hash table while ensuring efficient use of space.
+Probing with multiple hash functions is a form of open addressing. In all such methods, clearing a slot directly can break lookups, so deletions need markers. A marked slot can be reused. When inserting an element, if a hash function leads to a slot marked as deleted, the new element can occupy it. This preserves the probe sequence and makes effective use of the available space.
 
-**Q**: Why do hash collisions occur during the search process in linear probing?
+**Q**: Why can a lookup encounter a collision during linear probing?
 
-During the search process, the hash function points to the corresponding bucket and key-value pair. If the `key` doesn't match, it indicates a hash collision. Therefore, linear probing will search downward at a predetermined step size until the correct key-value pair is found or the search fails.
+The hash function leads to a bucket and its key-value pair. If the stored `key` does not match the key we are looking for, we have encountered a collision. Linear probing then moves forward by the preset step size until it finds the correct pair or reaches a stopping point without finding it.
 
-**Q**: Why can expanding a hash table alleviate hash collisions?
+**Q**: Why does expanding a hash table help reduce collisions?
 
-The last step of a hash function often involves taking the modulo of the array length $n$, to keep the output within the array index range. When expanding, the array length $n$ changes, and the indices corresponding to the keys may also change. Keys that were previously mapped to the same bucket might be distributed across multiple buckets after expansion, thereby mitigating hash collisions.
+The final step of a hash function often takes the remainder modulo the array length $n$ to keep the result within the range of array indices. Expanding the table changes the length $n$, so the index for a given `key` may change as well. Several `key` inputs that shared a bucket can now land in different buckets, reducing collisions.
+
+**Q**: If we want efficient access, why not just use an array?
+
+When `key` ranges over a small set of consecutive integers, using an array directly is simple and efficient. When `key` has another type, such as a string, a hash function must map `key` to an array index so the bucket array can store the elements. This structure is a hash table.

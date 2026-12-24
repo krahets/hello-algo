@@ -1,231 +1,38 @@
-# AVL木 *
+# AVL 木 *
 
-「二分探索木」の節では、複数の挿入と削除の後、二分探索木が連結リストに退化する可能性があることを述べました。このような場合、すべての操作の時間計算量が$O(\log n)$から$O(n)$に悪化します。
+「二分探索木」の節で見たように、挿入や削除を繰り返すと、二分探索木は連結リストに退化することがあります。その場合、各操作の時間計算量は $O(\log n)$ から $O(n)$ に悪化します。
 
-下図に示すように、2つのノード削除操作の後、この二分探索木は連結リストに退化します。
+下図の二分探索木では、ノードを 2 回削除するだけで連結リストに退化します。
 
-![ノード削除後のAVL木の退化](avl_tree.assets/avltree_degradation_from_removing_node.png)
+![ノードの削除による AVL 木の退化](avl_tree.assets/avltree_degradation_from_removing_node.svg)
 
-例えば、下図に示す完全二分木では、2つのノードを挿入した後、木が左に大きく傾き、検索操作の時間計算量も悪化します。
+もう一つの例を見ましょう。下図の完璧二分木にノードを 2 個挿入すると、木は大きく左に傾き、探索の時間計算量も悪化します。
 
-![ノード挿入後のAVL木の退化](avl_tree.assets/avltree_degradation_from_inserting_node.png)
+![ノードの挿入による AVL 木の退化](avl_tree.assets/avltree_degradation_from_inserting_node.svg)
 
-1962年、G. M. Adelson-VelskyとE. M. Landisが論文「An algorithm for the organization of information」で<u>AVL木</u>を提案しました。この論文では、ノードの継続的な追加と削除の後もAVL木が退化しないことを保証する一連の操作について詳述し、さまざまな操作の時間計算量を$O(\log n)$レベルに維持しました。つまり、頻繁な追加、削除、検索、変更が必要なシナリオで、AVL木は常に効率的なデータ操作性能を維持でき、大きな応用価値があります。
+1962 年、G. M. Adelson-Velsky と E. M. Landis は論文「An algorithm for the organization of information」で <u>AVL 木</u>を提案しました。論文では、ノードの追加と削除を繰り返しても AVL 木が退化せず、各操作の時間計算量を $O(\log n)$ に保つための一連の操作を詳しく述べています。つまり、挿入・削除・探索・更新が頻繁に必要な場面でも、一貫して効率よくデータを扱えるため、AVL 木は実用上も価値があります。
 
-## AVL木の一般的な用語
+## AVL 木の用語
 
-AVL木は二分探索木でありかつ平衡二分木でもあり、これら2つの種類の二分木のすべての性質を満たしているため、<u>平衡二分探索木</u>です。
+AVL 木は二分探索木であると同時に平衡二分木でもあり、両方の性質をすべて満たします。このような木を<u>平衡二分探索木（balanced binary search tree）</u>と呼びます。
 
 ### ノードの高さ
 
-AVL木に関連する操作ではノードの高さを取得する必要があるため、ノードクラスに`height`変数を追加する必要があります：
+AVL 木の操作ではノードの高さを取得する必要があるので、ノードのクラスに変数 `height` を追加します。
 
-=== "Python"
+```snippet
+avl_tree_node
+```
 
-    ```python title=""
-    class TreeNode:
-        """AVL木ノード"""
-        def __init__(self, val: int):
-            self.val: int = val                 # ノード値
-            self.height: int = 0                # ノードの高さ
-            self.left: TreeNode | None = None   # 左の子への参照
-            self.right: TreeNode | None = None  # 右の子への参照
-    ```
-
-=== "C++"
-
-    ```cpp title=""
-    /* AVL木ノード */
-    struct TreeNode {
-        int val{};          // ノード値
-        int height = 0;     // ノードの高さ
-        TreeNode *left{};   // 左の子
-        TreeNode *right{};  // 右の子
-        TreeNode() = default;
-        explicit TreeNode(int x) : val(x){}
-    };
-    ```
-
-=== "Java"
-
-    ```java title=""
-    /* AVL木ノード */
-    class TreeNode {
-        public int val;        // ノード値
-        public int height;     // ノードの高さ
-        public TreeNode left;  // 左の子
-        public TreeNode right; // 右の子
-        public TreeNode(int x) { val = x; }
-    }
-    ```
-
-=== "C#"
-
-    ```csharp title=""
-    /* AVL木ノード */
-    class TreeNode(int? x) {
-        public int? val = x;    // ノード値
-        public int height;      // ノードの高さ
-        public TreeNode? left;  // 左の子への参照
-        public TreeNode? right; // 右の子への参照
-    }
-    ```
-
-=== "Go"
-
-    ```go title=""
-    /* AVL木ノード */
-    type TreeNode struct {
-        Val    int       // ノード値
-        Height int       // ノードの高さ
-        Left   *TreeNode // 左の子への参照
-        Right  *TreeNode // 右の子への参照
-    }
-    ```
-
-=== "Swift"
-
-    ```swift title=""
-    /* AVL木ノード */
-    class TreeNode {
-        var val: Int // ノード値
-        var height: Int // ノードの高さ
-        var left: TreeNode? // 左の子
-        var right: TreeNode? // 右の子
-
-        init(x: Int) {
-            val = x
-            height = 0
-        }
-    }
-    ```
-
-=== "JS"
-
-    ```javascript title=""
-    /* AVL木ノード */
-    class TreeNode {
-        val; // ノード値
-        height; // ノードの高さ
-        left; // 左の子ポインタ
-        right; // 右の子ポインタ
-        constructor(val, left, right, height) {
-            this.val = val === undefined ? 0 : val;
-            this.height = height === undefined ? 0 : height;
-            this.left = left === undefined ? null : left;
-            this.right = right === undefined ? null : right;
-        }
-    }
-    ```
-
-=== "TS"
-
-    ```typescript title=""
-    /* AVL木ノード */
-    class TreeNode {
-        val: number;            // ノード値
-        height: number;         // ノードの高さ
-        left: TreeNode | null;  // 左の子ポインタ
-        right: TreeNode | null; // 右の子ポインタ
-        constructor(val?: number, height?: number, left?: TreeNode | null, right?: TreeNode | null) {
-            this.val = val === undefined ? 0 : val;
-            this.height = height === undefined ? 0 : height;
-            this.left = left === undefined ? null : left;
-            this.right = right === undefined ? null : right;
-        }
-    }
-    ```
-
-=== "Dart"
-
-    ```dart title=""
-    /* AVL木ノード */
-    class TreeNode {
-      int val;         // ノード値
-      int height;      // ノードの高さ
-      TreeNode? left;  // 左の子
-      TreeNode? right; // 右の子
-      TreeNode(this.val, [this.height = 0, this.left, this.right]);
-    }
-    ```
-
-=== "Rust"
-
-    ```rust title=""
-    use std::rc::Rc;
-    use std::cell::RefCell;
-
-    /* AVL木ノード */
-    struct TreeNode {
-        val: i32,                               // ノード値
-        height: i32,                            // ノードの高さ
-        left: Option<Rc<RefCell<TreeNode>>>,    // 左の子
-        right: Option<Rc<RefCell<TreeNode>>>,   // 右の子
-    }
-
-    impl TreeNode {
-        /* コンストラクタ */
-        fn new(val: i32) -> Rc<RefCell<Self>> {
-            Rc::new(RefCell::new(Self {
-                val,
-                height: 0,
-                left: None,
-                right: None
-            }))
-        }
-    }
-    ```
-
-=== "C"
-
-    ```c title=""
-    /* AVL木ノード */
-    TreeNode struct TreeNode {
-        int val;
-        int height;
-        struct TreeNode *left;
-        struct TreeNode *right;
-    } TreeNode;
-
-    /* コンストラクタ */
-    TreeNode *newTreeNode(int val) {
-        TreeNode *node;
-
-        node = (TreeNode *)malloc(sizeof(TreeNode));
-        node->val = val;
-        node->height = 0;
-        node->left = NULL;
-        node->right = NULL;
-        return node;
-    }
-    ```
-
-=== "Kotlin"
-
-    ```kotlin title=""
-    /* AVL木ノード */
-    class TreeNode(val _val: Int) {  // ノード値
-        val height: Int = 0          // ノードの高さ
-        val left: TreeNode? = null   // 左の子
-        val right: TreeNode? = null  // 右の子
-    }
-    ```
-
-=== "Ruby"
-
-    ```ruby title=""
-
-    ```
-
-「ノードの高さ」とは、そのノードから最も遠い葉ノードまでの距離、つまり通過する「辺」の数を指します。重要なのは、葉ノードの高さは$0$で、nullノードの高さは$-1$であることです。ノードの高さを取得し、更新するための2つのユーティリティ関数を作成します：
+ノードの高さとは、そのノードから最も遠い葉までの距離、すなわち経路上の辺の本数です。葉の高さは $0$、空のノードの高さは $-1$ であることに注意してください。ノードの高さを取得する関数と、更新する関数を用意します。
 
 ```src
 [file]{avl_tree}-[class]{avl_tree}-[func]{update_height}
 ```
 
-### ノードの平衡因子
+### ノードの平衡係数
 
-ノードの<u>平衡因子</u>は、そのノードの左部分木の高さから右部分木の高さを引いた値として定義され、nullノードの平衡因子は$0$として定義されます。後で使いやすくするため、ノードの平衡因子を取得する機能も関数にカプセル化します：
+ノードの<u>平衡係数（balance factor）</u>は、左部分木の高さから右部分木の高さを引いた値です。空のノードの平衡係数は $0$ と定めます。後で使いやすいように、平衡係数の取得も関数にまとめます。
 
 ```src
 [file]{avl_tree}-[class]{avl_tree}-[func]{balance_factor}
@@ -233,35 +40,35 @@ AVL木に関連する操作ではノードの高さを取得する必要があ�
 
 !!! tip
 
-    平衡因子を$f$とすると、AVL木の任意のノードの平衡因子は$-1 \le f \le 1$を満たします。
+    平衡係数を $f$ とすると、AVL 木のどのノードでも $-1 \le f \le 1$ が成り立ちます。
 
-## AVL木の回転
+## AVL 木の回転
 
-AVL木の特徴的な機能は「回転」操作で、これは二分木の中順探索シーケンスに影響を与えることなく、不平衡なノードのバランスを回復できます。つまり、**回転操作は「二分探索木」の性質を維持しながら、木を「平衡二分木」に戻すことができます**。
+AVL 木の特徴は「回転」という操作です。二分木の通りがけ順の列を変えずに、平衡が崩れたノードを平衡に戻せます。つまり、**回転によって二分探索木の性質を保ったまま、木を再び平衡二分木にできます**。
 
-絶対平衡因子が$> 1$のノードを「不平衡ノード」と呼びます。不平衡のタイプに応じて、4種類の回転があります：右回転、左回転、右左回転、左右回転です。以下、これらの回転操作について詳しく説明します。
+平衡係数の絶対値が $> 1$ となるノードを「平衡が崩れたノード」と呼びます。崩れ方に応じて、右回転、左回転、右回転してから左回転、左回転してから右回転の 4 通りを使い分けます。それぞれ詳しく見ていきましょう。
 
 ### 右回転
 
-下図に示すように、二分木で下から上への最初の不平衡ノードは「ノード3」です。この不平衡ノードを根とする部分木に焦点を当て、これを`node`とし、その左の子を`child`として、「右回転」を実行します。右回転後、部分木は再びバランスが取れ、同時に二分探索木の性質も維持されます。
+下図の各ノードの下にある数は平衡係数です。下から上に見ると、最初に平衡が崩れているのはノード 3 です。これを根とする部分木に注目し、その根を `node`、左の子を `child` として右回転します。回転が終わると、部分木は平衡に戻り、二分探索木の性質も保たれます。
 
 === "<1>"
-    ![右回転の手順](avl_tree.assets/avltree_right_rotate_step1.png)
+    ![右回転の手順](avl_tree.assets/avltree_right_rotate_step1.svg)
 
 === "<2>"
-    ![avltree_right_rotate_step2](avl_tree.assets/avltree_right_rotate_step2.png)
+    ![avltree_right_rotate_step2](avl_tree.assets/avltree_right_rotate_step2.svg)
 
 === "<3>"
-    ![avltree_right_rotate_step3](avl_tree.assets/avltree_right_rotate_step3.png)
+    ![avltree_right_rotate_step3](avl_tree.assets/avltree_right_rotate_step3.svg)
 
 === "<4>"
-    ![avltree_right_rotate_step4](avl_tree.assets/avltree_right_rotate_step4.png)
+    ![avltree_right_rotate_step4](avl_tree.assets/avltree_right_rotate_step4.svg)
 
-下図に示すように、`child`ノードに右の子（`grand_child`と表記）がある場合、右回転で手順を追加する必要があります：`grand_child`を`node`の左の子に設定します。
+下図のように `child` に右の子（`grand_child` とします）がある場合、右回転にもう一つ操作を加え、`grand_child` を `node` の左の子にします。
 
-![grand_childがある右回転](avl_tree.assets/avltree_right_rotate_with_grandchild.png)
+![grand_child がある場合の右回転](avl_tree.assets/avltree_right_rotate_with_grandchild.svg)
 
-「右回転」は比喩的な用語で、実際にはノードポインタを変更することで実現されます。以下のコードで示されます：
+「右に回転する」というのは見た目を表した言い方です。実際には、次のコードのようにノードのポインタを書き換えて実現します。
 
 ```src
 [file]{avl_tree}-[class]{avl_tree}-[func]{right_rotate}
@@ -269,60 +76,60 @@ AVL木の特徴的な機能は「回転」操作で、これは二分木の中�
 
 ### 左回転
 
-対応して、上記の不平衡二分木の「鏡像」を考慮すると、下図に示す「左回転」操作を実行する必要があります。
+先ほどの不平衡な二分木を左右反転した場合には、下図のように左回転が必要です。
 
-![左回転操作](avl_tree.assets/avltree_left_rotate.png)
+![左回転](avl_tree.assets/avltree_left_rotate.svg)
 
-同様に、下図に示すように、`child`ノードに左の子（`grand_child`と表記）がある場合、左回転で手順を追加する必要があります：`grand_child`を`node`の右の子に設定します。
+同様に、下図のように `child` に左の子（`grand_child` とします）がある場合、左回転にもう一つ操作を加え、`grand_child` を `node` の右の子にします。
 
-![grand_childがある左回転](avl_tree.assets/avltree_left_rotate_with_grandchild.png)
+![grand_child がある場合の左回転](avl_tree.assets/avltree_left_rotate_with_grandchild.svg)
 
-**右回転と左回転の操作は論理的に対称であり、2つの対称的な不平衡タイプを解決します**ことが観察できます。対称性に基づいて、右回転の実装コードですべての`left`を`right`に、すべての`right`を`left`に置き換えることで、左回転の実装コードを得ることができます：
+**右回転と左回転の処理は左右対称で、それぞれが修正する不平衡な形も左右対称です**。この対称性を利用し、右回転のコードで `left` をすべて `right` に、元の `right` をすべて `left` に置き換えると、左回転のコードが得られます。
 
 ```src
 [file]{avl_tree}-[class]{avl_tree}-[func]{left_rotate}
 ```
 
-### 左右回転
+### 左回転してから右回転
 
-下図に示す不平衡ノード3の場合、左回転または右回転のいずれかだけでは部分木のバランスを回復できません。この場合、まず`child`に対して「左回転」を実行し、次に`node`に対して「右回転」を実行する必要があります。
+下図のノード 3 では、左回転と右回転のどちらか一方だけでは部分木の平衡は回復しません。まず `child` を左回転し、次に `node` を右回転します。
 
-![左右回転](avl_tree.assets/avltree_left_right_rotate.png)
+![左回転してから右回転](avl_tree.assets/avltree_left_right_rotate.svg)
 
-### 右左回転
+### 右回転してから左回転
 
-下図に示すように、上記の不平衡二分木の鏡像ケースでは、まず`child`に対して「右回転」を実行し、次に`node`に対して「左回転」を実行する必要があります。
+先ほどの不平衡な二分木を左右反転した下図では、まず `child` を右回転し、次に `node` を左回転します。
 
-![右左回転](avl_tree.assets/avltree_right_left_rotate.png)
+![右回転してから左回転](avl_tree.assets/avltree_right_left_rotate.svg)
 
-### 回転の選択
+### 回転の選び方
 
-下図に示す4種類の不平衡は、それぞれ上記で説明したケースに対応し、右回転、左右回転、右左回転、左回転が必要です。
+下図の 4 種類の不平衡はこれまでの例に対応します。左から順に、右回転、左回転してから右回転、右回転してから左回転、左回転が必要です。
 
-![AVL木の4つの回転ケース](avl_tree.assets/avltree_rotation_cases.png)
+![AVL 木の回転の 4 つの場合](avl_tree.assets/avltree_rotation_cases.svg)
 
-下表に示すように、不平衡ノードの平衡因子とその高い側の子の平衡因子の符号を判断することで、不平衡ノードが上記のどのケースに属するかを決定します。
+下表のように、平衡が崩れたノードの平衡係数と、高い側の子の平衡係数の符号から、上図のどの場合に当たるかを判定できます。
 
-<p align="center"> 表 <id> &nbsp; 4つの回転ケースの選択条件 </p>
+<p align="center"> 表 <id> &nbsp; 4 種類の回転を選ぶ条件 </p>
 
-| 不平衡ノードの平衡因子 | 子ノードの平衡因子 | 使用する回転方法             |
-| --------------------- | ----------------- | --------------------------- |
-| $> 1$（左に傾いた木）  | $\geq 0$          | 右回転                      |
-| $> 1$（左に傾いた木）  | $<0$              | 左回転してから右回転        |
-| $< -1$（右に傾いた木） | $\leq 0$          | 左回転                      |
-| $< -1$（右に傾いた木） | $>0$              | 右回転してから左回転        |
+| 平衡が崩れたノードの平衡係数 | 子の平衡係数 | 選ぶ回転 |
+| ------------------ | ---------------- | ---------------- |
+| $> 1$（左に偏った木）   | $\geq 0$         | 右回転             |
+| $> 1$（左に偏った木）   | $<0$             | 左回転してから右回転     |
+| $< -1$（右に偏った木）  | $\leq 0$         | 左回転             |
+| $< -1$（右に偏った木）  | $>0$             | 右回転してから左回転     |
 
-便宜上、回転操作を関数にカプセル化します。**この関数により、さまざまな種類の不平衡に対して回転を実行し、不平衡ノードのバランスを回復できます**。コードは以下の通りです：
+使いやすいように回転を一つの関数にまとめます。**この関数があれば、どの形の不平衡にも適切な回転を行い、そのノードを平衡に戻せます**。コードは次のとおりです。
 
 ```src
 [file]{avl_tree}-[class]{avl_tree}-[func]{rotate}
 ```
 
-## AVL木の一般的な操作
+## AVL 木の基本操作
 
 ### ノードの挿入
 
-AVL木のノード挿入操作は二分探索木のそれと似ています。唯一の違いは、AVL木でノードを挿入した後、そのノードから根ノードまでのパス上に一連の不平衡ノードが現れる可能性があることです。したがって、**このノードから始めて上向きに回転操作を実行し、すべての不平衡ノードのバランスを回復する必要があります**。コードは以下の通りです：
+AVL 木への挿入は、基本的に二分探索木への挿入と同じです。唯一の違いは、挿入したノードから根までの経路上に、平衡が崩れたノードがいくつも生じ得ることです。そこで、**挿入したノードから上へとたどって回転を行い、平衡が崩れたすべてのノードを平衡に戻します**。コードは次のとおりです。
 
 ```src
 [file]{avl_tree}-[class]{avl_tree}-[func]{insert_helper}
@@ -330,18 +137,18 @@ AVL木のノード挿入操作は二分探索木のそれと似ています。�
 
 ### ノードの削除
 
-同様に、二分探索木でのノード削除方法に基づいて、下から上へ回転操作を実行してすべての不平衡ノードのバランスを回復する必要があります。コードは以下の通りです：
+同様に、二分探索木のノードを削除する処理に加え、下から上に回転を行い、平衡が崩れたすべてのノードを平衡に戻します。コードは次のとおりです。
 
 ```src
 [file]{avl_tree}-[class]{avl_tree}-[func]{remove_helper}
 ```
 
-### ノードの検索
+### ノードの探索
 
-AVL木でのノード検索操作は二分探索木のそれと一致しており、ここでは詳述しません。
+AVL 木のノードの探索は二分探索木の場合と同じなので、ここでは説明を省きます。
 
-## AVL木の典型的な応用
+## AVL 木の代表的な用途
 
-- 大量のデータの整理と格納に使用され、検索頻度が高く、挿入と削除の頻度が低いシナリオに適しています。
-- データベースのインデックスシステムの構築に使用されます。
-- 赤黒木も一般的な平衡二分探索木の一種です。AVL木と比較して、赤黒木はより緩い平衡条件を持ち、ノードの挿入と削除にかかる回転数が少なく、ノードの追加と削除操作の平均効率が高くなります。
+- 大量のデータを整理して格納します。探索の頻度が高く、挿入や削除の頻度が低い場面に適しています。
+- データベースのインデックスの構築に使われます。
+- 赤黒木も、よく使われる平衡二分探索木です。AVL 木よりも平衡条件が緩く、ノードの挿入や削除に必要な回転が少ないため、平均すると挿入や削除の効率が高くなります。

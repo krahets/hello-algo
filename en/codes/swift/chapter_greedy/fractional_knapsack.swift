@@ -15,24 +15,24 @@ class Item {
     }
 }
 
-/* Fractional knapsack: Greedy algorithm */
+/* Greedy fractional knapsack */
 func fractionalKnapsack(wgt: [Int], val: [Int], cap: Int) -> Double {
-    // Create item list with two attributes: weight, value
+    // Create a list of items, each with a weight and a value
     var items = zip(wgt, val).map { Item(w: $0, v: $1) }
-    // Sort by unit value item.v / item.w from high to low
+    // Sort by value per unit of weight, item.v / item.w, in descending order
     items.sort { -(Double($0.v) / Double($0.w)) < -(Double($1.v) / Double($1.w)) }
-    // Loop for greedy selection
+    // Make greedy choices in a loop
     var res = 0.0
     var cap = cap
     for item in items {
         if item.w <= cap {
-            // If remaining capacity is sufficient, put the entire current item into the knapsack
+            // If the whole item fits, put it in the knapsack
             res += Double(item.v)
             cap -= item.w
         } else {
-            // If remaining capacity is insufficient, put part of the current item into the knapsack
+            // If the whole item does not fit, take a fraction of it
             res += Double(item.v) / Double(item.w) * Double(cap)
-            // No remaining capacity, so break out of the loop
+            // The knapsack is full, so exit the loop
             break
         }
     }
@@ -41,7 +41,7 @@ func fractionalKnapsack(wgt: [Int], val: [Int], cap: Int) -> Double {
 
 @main
 enum FractionalKnapsack {
-    /* Driver Code */
+    /* Driver code */
     static func main() {
         // Item weight
         let wgt = [10, 20, 30, 40, 50]
@@ -52,6 +52,6 @@ enum FractionalKnapsack {
 
         // Greedy algorithm
         let res = fractionalKnapsack(wgt: wgt, val: val, cap: cap)
-        print("Maximum item value not exceeding knapsack capacity is \(res)")
+        print("The maximum total value within the weight limit is \(res)")
     }
 }

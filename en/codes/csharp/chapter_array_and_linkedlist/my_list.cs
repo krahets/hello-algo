@@ -8,93 +8,93 @@ namespace hello_algo.chapter_array_and_linkedlist;
 
 /* List class */
 class MyList {
-    private int[] arr;           // Array (stores list elements)
+    private int[] arr;           // Array that stores the list elements
     private int arrCapacity = 10;    // List capacity
     private int arrSize = 0;         // List length (current number of elements)
-    private readonly int extendRatio = 2;  // Multiple by which the list capacity is extended each time
+    private readonly int extendRatio = 2;  // Factor by which the list capacity grows
 
     /* Constructor */
     public MyList() {
         arr = new int[arrCapacity];
     }
 
-    /* Get list length (current number of elements) */
+    /* Get the list length (current number of elements)*/
     public int Size() {
         return arrSize;
     }
 
-    /* Get list capacity */
+    /* Get the list capacity */
     public int Capacity() {
         return arrCapacity;
     }
 
-    /* Update element */
+    /* Access an element */
     public int Get(int index) {
-        // If the index is out of bounds, throw an exception, as below
+        // Throw an exception if the index is out of bounds, here and below
         if (index < 0 || index >= arrSize)
             throw new IndexOutOfRangeException("Index out of bounds");
         return arr[index];
     }
 
-    /* Add elements at the end */
+    /* Update an element */
     public void Set(int index, int num) {
         if (index < 0 || index >= arrSize)
             throw new IndexOutOfRangeException("Index out of bounds");
         arr[index] = num;
     }
 
-    /* Direct traversal of list elements */
+    /* Append an element */
     public void Add(int num) {
-        // When the number of elements exceeds capacity, trigger the extension mechanism
+        // Increase capacity when the elements would no longer fit
         if (arrSize == arrCapacity)
             ExtendCapacity();
         arr[arrSize] = num;
-        // Update the number of elements
+        // Update the element count
         arrSize++;
     }
 
-    /* Sort list */
+    /* Insert an element in the middle */
     public void Insert(int index, int num) {
         if (index < 0 || index >= arrSize)
             throw new IndexOutOfRangeException("Index out of bounds");
-        // When the number of elements exceeds capacity, trigger the extension mechanism
+        // Increase capacity when the elements would no longer fit
         if (arrSize == arrCapacity)
             ExtendCapacity();
-        // Move all elements after index index forward by one position
+        // Shift the elements from index onward one position to the right
         for (int j = arrSize - 1; j >= index; j--) {
             arr[j + 1] = arr[j];
         }
         arr[index] = num;
-        // Update the number of elements
+        // Update the element count
         arrSize++;
     }
 
-    /* Remove element */
+    /* Remove an element */
     public int Remove(int index) {
         if (index < 0 || index >= arrSize)
             throw new IndexOutOfRangeException("Index out of bounds");
         int num = arr[index];
-        // Move all elements after index forward by one position
+        // Shift the elements after index one position to the left
         for (int j = index; j < arrSize - 1; j++) {
             arr[j] = arr[j + 1];
         }
-        // Update the number of elements
+        // Update the element count
         arrSize--;
         // Return the removed element
         return num;
     }
 
-    /* Driver Code */
+    /* Increase the list capacity */
     public void ExtendCapacity() {
-        // Create new array of length arrCapacity * extendRatio and copy original array to new array
+        // Create an array of length arrCapacity * extendRatio and copy the original array into it
         Array.Resize(ref arr, arrCapacity * extendRatio);
-        // Add elements at the end
+        // Update the list capacity
         arrCapacity = arr.Length;
     }
 
-    /* Convert list to array */
+    /* Convert the list to an array */
     public int[] ToArray() {
-        // Elements enqueue
+        // Convert only the elements within the current list length
         int[] arr = new int[arrSize];
         for (int i = 0; i < arrSize; i++) {
             arr[i] = Get(i);
@@ -106,39 +106,39 @@ class MyList {
 public class my_list {
     [Test]
     public void Test() {
-        /* Initialize list */
+        /* Initialize the list */
         MyList nums = new();
-        /* Direct traversal of list elements */
+        /* Append an element */
         nums.Add(1);
         nums.Add(3);
         nums.Add(2);
         nums.Add(5);
         nums.Add(4);
         Console.WriteLine("List nums = " + string.Join(",", nums.ToArray()) +
-                           ", capacity = " + nums.Capacity() + ", length = " + nums.Size());
+                           " with capacity = " + nums.Capacity() + " and length = " + nums.Size());
 
-        /* Sort list */
+        /* Insert an element in the middle */
         nums.Insert(3, 6);
-        Console.WriteLine("Insert number 6 at index 3, resulting in nums = " + string.Join(",", nums.ToArray()));
+        Console.WriteLine("After inserting 6 at index 3, nums = " + string.Join(",", nums.ToArray()));
 
-        /* Remove element */
+        /* Remove an element */
         nums.Remove(3);
-        Console.WriteLine("Remove element at index 3, resulting in nums = " + string.Join(",", nums.ToArray()));
+        Console.WriteLine("After removing the element at index 3, nums = " + string.Join(",", nums.ToArray()));
 
-        /* Update element */
+        /* Access an element */
         int num = nums.Get(1);
-        Console.WriteLine("Access element at index 1, get num = " + num);
+        Console.WriteLine("Reading index 1 gives num = " + num);
 
-        /* Add elements at the end */
+        /* Update an element */
         nums.Set(1, 0);
-        Console.WriteLine("Update element at index 1 to 0, resulting in nums = " + string.Join(",", nums.ToArray()));
+        Console.WriteLine("After setting the element at index 1 to 0, nums = " + string.Join(",", nums.ToArray()));
 
-        /* Test capacity expansion mechanism */
+        /* Test capacity growth */
         for (int i = 0; i < 10; i++) {
-            // At i = 5, the list length will exceed the list capacity, triggering the expansion mechanism
+            // At i = 5, the list length would exceed its capacity, so the list grows
             nums.Add(i);
         }
-        Console.WriteLine("List nums after expansion = " + string.Join(",", nums.ToArray()) +
-                           ", capacity = " + nums.Capacity() + ", length = " + nums.Size());
+        Console.WriteLine("After increasing capacity, nums = " + string.Join(",", nums.ToArray()) +
+                           " with capacity = " + nums.Capacity() + " and length = " + nums.Size());
     }
 }

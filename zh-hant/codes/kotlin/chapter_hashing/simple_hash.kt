@@ -30,10 +30,10 @@ fun mulHash(key: String): Int {
 fun xorHash(key: String): Int {
     var hash = 0
     val MODULUS = 1000000007
-    for (c in key.toCharArray()) {
-        hash = hash xor c.code
+    for (b in key.toByteArray(Charsets.UTF_8)) {
+        hash = hash xor (b.toInt() and 0xff)
     }
-    return hash and MODULUS
+    return hash % MODULUS
 }
 
 /* 旋轉雜湊 */
@@ -46,9 +46,9 @@ fun rotHash(key: String): Int {
     return hash.toInt()
 }
 
-/* Driver Code */
+/* 主程式 */
 fun main() {
-    val key = "Hello 演算法"
+    val key = "Hello 算法"
 
     var hash = addHash(key)
     println("加法雜湊值為 $hash")

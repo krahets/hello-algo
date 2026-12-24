@@ -9,157 +9,136 @@
 /* クイックソートクラス */
 class QuickSort {
   private:
-    /* 要素を交換 */
-    static void swap(vector<int> &nums, int i, int j) {
-        int tmp = nums[i];
-        nums[i] = nums[j];
-        nums[j] = tmp;
-    }
-
-    /* 分割 */
+    /* 左右から走査して分割 */
     static int partition(vector<int> &nums, int left, int right) {
-        // nums[left]をピボットとして使用
+        // nums[left] をピボットとする
         int i = left, j = right;
         while (i < j) {
             while (i < j && nums[j] >= nums[left])
-                j--; // 右から左へピボットより小さい最初の要素を検索
+                j--;                // 右から左へ走査し、ピボットより小さい最初の要素を探す
             while (i < j && nums[i] <= nums[left])
-                i++;          // 左から右へピボットより大きい最初の要素を検索
-            swap(nums, i, j); // これら二つの要素を交換
+                i++;                // 左から右へ走査し、ピボットより大きい最初の要素を探す
+            swap(nums[i], nums[j]); // この 2 要素を交換
         }
-        swap(nums, i, left); // ピボットを二つのサブ配列の境界に交換
-        return i;            // ピボットのインデックスを返す
+        swap(nums[i], nums[left]);  // ピボットを交換して左右の部分配列の境界に移す
+        return i;                   // ピボットのインデックスを返す
     }
 
   public:
     /* クイックソート */
     static void quickSort(vector<int> &nums, int left, int right) {
-        // サブ配列の長さが1の時、再帰を終了
+        // 部分配列の長さが 1 になったら再帰を終了
         if (left >= right)
             return;
-        // 分割
+        // 左右から走査して分割
         int pivot = partition(nums, left, right);
-        // 左サブ配列と右サブ配列を再帰的に処理
+        // 左右の部分配列を再帰的に処理
         quickSort(nums, left, pivot - 1);
         quickSort(nums, pivot + 1, right);
     }
 };
 
-/* クイックソートクラス（中央値ピボット最適化） */
+/* クイックソートクラス（中央値をピボットに使用） */
 class QuickSortMedian {
   private:
-    /* 要素を交換 */
-    static void swap(vector<int> &nums, int i, int j) {
-        int tmp = nums[i];
-        nums[i] = nums[j];
-        nums[j] = tmp;
-    }
-
-    /* 三つの候補要素の中央値を選択 */
+    /* 3 つの候補の中央値を選ぶ */
     static int medianThree(vector<int> &nums, int left, int mid, int right) {
         int l = nums[left], m = nums[mid], r = nums[right];
         if ((l <= m && m <= r) || (r <= m && m <= l))
-            return mid; // mはlとrの間
+            return mid; // m の値は l と r の値の間にある
         if ((m <= l && l <= r) || (r <= l && l <= m))
-            return left; // lはmとrの間
+            return left; // l の値は m と r の値の間にある
         return right;
     }
 
-    /* 分割（三つの中央値） */
+    /* 左右から走査して分割（3 要素の中央値を使用） */
     static int partition(vector<int> &nums, int left, int right) {
-        // 三つの候補要素の中央値を選択
+        // 3 つの候補の中央値を選ぶ
         int med = medianThree(nums, left, (left + right) / 2, right);
-        // 中央値を配列の最左位置に交換
-        swap(nums, left, med);
-        // nums[left]をピボットとして使用
+        // 中央値の要素を配列の左端に移す
+        swap(nums[left], nums[med]);
+        // nums[left] をピボットとする
         int i = left, j = right;
         while (i < j) {
             while (i < j && nums[j] >= nums[left])
-                j--; // 右から左へピボットより小さい最初の要素を検索
+                j--;                // 右から左へ走査し、ピボットより小さい最初の要素を探す
             while (i < j && nums[i] <= nums[left])
-                i++;          // 左から右へピボットより大きい最初の要素を検索
-            swap(nums, i, j); // これら二つの要素を交換
+                i++;                // 左から右へ走査し、ピボットより大きい最初の要素を探す
+            swap(nums[i], nums[j]); // この 2 要素を交換
         }
-        swap(nums, i, left); // ピボットを二つのサブ配列の境界に交換
-        return i;            // ピボットのインデックスを返す
+        swap(nums[i], nums[left]);  // ピボットを交換して左右の部分配列の境界に移す
+        return i;                   // ピボットのインデックスを返す
     }
 
   public:
     /* クイックソート */
     static void quickSort(vector<int> &nums, int left, int right) {
-        // サブ配列の長さが1の時、再帰を終了
+        // 部分配列の長さが 1 になったら再帰を終了
         if (left >= right)
             return;
-        // 分割
+        // 左右から走査して分割
         int pivot = partition(nums, left, right);
-        // 左サブ配列と右サブ配列を再帰的に処理
+        // 左右の部分配列を再帰的に処理
         quickSort(nums, left, pivot - 1);
         quickSort(nums, pivot + 1, right);
     }
 };
 
-/* クイックソートクラス（末尾再帰最適化） */
+/* クイックソートクラス（再帰の深さを最適化） */
 class QuickSortTailCall {
   private:
-    /* 要素を交換 */
-    static void swap(vector<int> &nums, int i, int j) {
-        int tmp = nums[i];
-        nums[i] = nums[j];
-        nums[j] = tmp;
-    }
-
-    /* 分割 */
+    /* 左右から走査して分割 */
     static int partition(vector<int> &nums, int left, int right) {
-        // nums[left]をピボットとして使用
+        // nums[left] をピボットとする
         int i = left, j = right;
         while (i < j) {
             while (i < j && nums[j] >= nums[left])
-                j--; // 右から左へピボットより小さい最初の要素を検索
+                j--;                // 右から左へ走査し、ピボットより小さい最初の要素を探す
             while (i < j && nums[i] <= nums[left])
-                i++;          // 左から右へピボットより大きい最初の要素を検索
-            swap(nums, i, j); // これら二つの要素を交換
+                i++;                // 左から右へ走査し、ピボットより大きい最初の要素を探す
+            swap(nums[i], nums[j]); // この 2 要素を交換
         }
-        swap(nums, i, left); // ピボットを二つのサブ配列の境界に交換
-        return i;            // ピボットのインデックスを返す
+        swap(nums[i], nums[left]);  // ピボットを交換して左右の部分配列の境界に移す
+        return i;                   // ピボットのインデックスを返す
     }
 
   public:
-    /* クイックソート（末尾再帰最適化） */
+    /* クイックソート（再帰の深さを最適化） */
     static void quickSort(vector<int> &nums, int left, int right) {
-        // サブ配列の長さが1の時終了
+        // 部分配列の長さが 1 になったら終了
         while (left < right) {
-            // 分割操作
+            // 左右から走査して分割
             int pivot = partition(nums, left, right);
-            // 二つのサブ配列のうち短い方でクイックソートを実行
+            // 短いほうの部分配列にクイックソートを適用
             if (pivot - left < right - pivot) {
-                quickSort(nums, left, pivot - 1); // 左サブ配列を再帰的にソート
-                left = pivot + 1;                 // 残りの未ソート区間は[pivot + 1, right]
+                quickSort(nums, left, pivot - 1); // 左の部分配列を再帰的にソート
+                left = pivot + 1;                 // 残りの未整列区間は [pivot + 1, right]
             } else {
-                quickSort(nums, pivot + 1, right); // 右サブ配列を再帰的にソート
-                right = pivot - 1;                 // 残りの未ソート区間は[left, pivot - 1]
+                quickSort(nums, pivot + 1, right); // 右の部分配列を再帰的にソート
+                right = pivot - 1;                 // 残りの未整列区間は [left, pivot - 1]
             }
         }
     }
 };
 
-/* ドライバコード */
+/* 実行例 */
 int main() {
     /* クイックソート */
     vector<int> nums{2, 4, 1, 0, 3, 5};
     QuickSort::quickSort(nums, 0, nums.size() - 1);
-    cout << "クイックソート後、nums = ";
+    cout << "クイックソート後の nums = ";
     printVector(nums);
 
-    /* クイックソート（中央値ピボット最適化） */
+    /* クイックソート（中央値をピボットに使用） */
     vector<int> nums1 = {2, 4, 1, 0, 3, 5};
     QuickSortMedian::quickSort(nums1, 0, nums1.size() - 1);
-    cout << "クイックソート（中央値ピボット最適化）完了、nums = ";
+    cout << "クイックソート（中央値をピボットに使用）後の nums = ";
     printVector(nums1);
 
-    /* クイックソート（末尾再帰最適化） */
+    /* クイックソート（再帰の深さを最適化） */
     vector<int> nums2 = {2, 4, 1, 0, 3, 5};
     QuickSortTailCall::quickSort(nums2, 0, nums2.size() - 1);
-    cout << "クイックソート（末尾再帰最適化）完了、nums = ";
+    cout << "クイックソート（再帰の深さを最適化）後の nums = ";
     printVector(nums2);
 
     return 0;

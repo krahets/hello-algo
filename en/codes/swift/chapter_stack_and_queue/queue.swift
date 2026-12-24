@@ -6,35 +6,35 @@
 
 @main
 enum Queue {
-    /* Driver Code */
+    /* Driver code */
     static func main() {
-        /* Access front of the queue element */
-        // Swift has no built-in queue class, can use Array as queue
+        /* Initialize the queue */
+        // Swift has no built-in queue class, so use an Array as a queue
         var queue: [Int] = []
 
-        /* Elements enqueue */
+        /* Enqueue elements */
         queue.append(1)
         queue.append(3)
         queue.append(2)
         queue.append(5)
         queue.append(4)
-        print("Queue queue = \(queue)")
+        print("queue = \(queue)")
 
-        /* Return list for printing */
+        /* Peek at the front element */
         let peek = queue.first!
-        print("Front element peek = \(peek)")
+        print("Front element (peek) = \(peek)")
 
-        /* Element dequeue */
-        // When simulating with Array, pop complexity is O(n)
-        let pool = queue.removeFirst()
-        print("Dequeue element pop = \(pool), after dequeue queue = \(queue)")
+        /* Dequeue an element */
+        // With an Array, removeFirst takes O(n) time
+        let pop = queue.removeFirst()
+        print("Dequeued element (pop) = \(pop), queue after removal = \(queue)")
 
-        /* Get the length of the queue */
+        /* Get the queue size */
         let size = queue.count
-        print("Queue length size = \(size)")
+        print("Queue size = \(size)")
 
-        /* Check if the queue is empty */
+        /* Check whether the queue is empty */
         let isEmpty = queue.isEmpty
-        print("Is queue empty = \(isEmpty)")
+        print("Queue is empty = \(isEmpty)")
     }
 }

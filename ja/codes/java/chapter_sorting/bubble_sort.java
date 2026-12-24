@@ -11,9 +11,9 @@ import java.util.*;
 public class bubble_sort {
     /* バブルソート */
     static void bubbleSort(int[] nums) {
-        // 外側ループ: 未ソート範囲は [0, i]
+        // 外側のループ：未整列区間は [0, i]
         for (int i = nums.length - 1; i > 0; i--) {
-            // 内側ループ: 未ソート範囲 [0, i] の最大要素を範囲の右端に交換
+            // 内側のループ：交換を繰り返し、未整列区間 [0, i] の最大要素を右端に移す
             for (int j = 0; j < i; j++) {
                 if (nums[j] > nums[j + 1]) {
                     // nums[j] と nums[j + 1] を交換
@@ -27,31 +27,31 @@ public class bubble_sort {
 
     /* バブルソート（フラグによる最適化） */
     static void bubbleSortWithFlag(int[] nums) {
-        // 外側ループ: 未ソート範囲は [0, i]
+        // 外側のループ：未整列区間は [0, i]
         for (int i = nums.length - 1; i > 0; i--) {
             boolean flag = false; // フラグを初期化
-            // 内側ループ: 未ソート範囲 [0, i] の最大要素を範囲の右端に交換
+            // 内側のループ：交換を繰り返し、未整列区間 [0, i] の最大要素を右端に移す
             for (int j = 0; j < i; j++) {
                 if (nums[j] > nums[j + 1]) {
                     // nums[j] と nums[j + 1] を交換
                     int tmp = nums[j];
                     nums[j] = nums[j + 1];
                     nums[j + 1] = tmp;
-                    flag = true; // 交換された要素を記録
+                    flag = true; // 交換があったことを記録
                 }
             }
             if (!flag)
-                break; // この「バブリング」ラウンドで要素が交換されなかった場合、終了
+                break; // この走査で交換がなければループを終了
         }
     }
 
     public static void main(String[] args) {
         int[] nums = { 4, 1, 3, 1, 5, 2 };
         bubbleSort(nums);
-        System.out.println("バブルソート後、nums = " + Arrays.toString(nums));
+        System.out.println("バブルソート後の nums = " + Arrays.toString(nums));
 
         int[] nums1 = { 4, 1, 3, 1, 5, 2 };
         bubbleSortWithFlag(nums1);
-        System.out.println("バブルソート後、nums1 = " + Arrays.toString(nums1));
+        System.out.println("バブルソート後の nums1 = " + Arrays.toString(nums1));
     }
 }

@@ -9,10 +9,10 @@
 /* リストクラス */
 class MyList {
   private:
-    int *arr;             // 配列（リスト要素を格納）
+    int *arr;             // 配列（リストの要素を格納）
     int arrCapacity = 10; // リストの容量
     int arrSize = 0;      // リストの長さ（現在の要素数）
-    int extendRatio = 2;   // リスト拡張時の倍率
+    int extendRatio = 2;   // リストの容量を拡張する際の倍率
 
   public:
     /* コンストラクタ */
@@ -25,90 +25,90 @@ class MyList {
         delete[] arr;
     }
 
-    /* リストの長さを取得（現在の要素数）*/
+    /* リストの長さ（現在の要素数）を取得する*/
     int size() {
         return arrSize;
     }
 
-    /* リストの容量を取得 */
+    /* リストの容量を取得する */
     int capacity() {
         return arrCapacity;
     }
 
-    /* 要素にアクセス */
+    /* 要素にアクセスする */
     int get(int index) {
-        // インデックスが範囲外の場合、例外をスロー（以下同様）
+        // インデックスが範囲外なら例外を送出する。以下も同様
         if (index < 0 || index >= size())
-            throw out_of_range("Index out of bounds");
+            throw out_of_range("インデックスが範囲外です");
         return arr[index];
     }
 
-    /* 要素を更新 */
+    /* 要素を更新する */
     void set(int index, int num) {
         if (index < 0 || index >= size())
-            throw out_of_range("Index out of bounds");
+            throw out_of_range("インデックスが範囲外です");
         arr[index] = num;
     }
 
-    /* 末尾に要素を追加 */
+    /* 末尾に要素を追加する */
     void add(int num) {
-        // 要素数が容量を超えた場合、拡張メカニズムをトリガー
+        // 要素数が容量を超えるときは容量を拡張する
         if (size() == capacity())
             extendCapacity();
         arr[size()] = num;
-        // 要素数を更新
+        // 要素数を更新する
         arrSize++;
     }
 
-    /* 中間に要素を挿入 */
+    /* 途中に要素を挿入する */
     void insert(int index, int num) {
         if (index < 0 || index >= size())
-            throw out_of_range("Index out of bounds");
-        // 要素数が容量を超えた場合、拡張メカニズムをトリガー
+            throw out_of_range("インデックスが範囲外です");
+        // 要素数が容量を超えるときは容量を拡張する
         if (size() == capacity())
             extendCapacity();
-        // `index`より後のすべての要素を1つ後ろに移動
+        // インデックス index 以降の要素をすべて後ろに 1 つずらす
         for (int j = size() - 1; j >= index; j--) {
             arr[j + 1] = arr[j];
         }
         arr[index] = num;
-        // 要素数を更新
+        // 要素数を更新する
         arrSize++;
     }
 
-    /* 要素を削除 */
+    /* 要素を削除する */
     int remove(int index) {
         if (index < 0 || index >= size())
-            throw out_of_range("Index out of bounds");
+            throw out_of_range("インデックスが範囲外です");
         int num = arr[index];
-        // `index`より後のすべての要素を1つ前に移動
+        // インデックス index より後ろの要素をすべて前に 1 つずらす
         for (int j = index; j < size() - 1; j++) {
             arr[j] = arr[j + 1];
         }
-        // 要素数を更新
+        // 要素数を更新する
         arrSize--;
-        // 削除された要素を返却
+        // 削除した要素を返す
         return num;
     }
 
-    /* リストを拡張 */
+    /* リストの容量を拡張する */
     void extendCapacity() {
-        // 元の配列のextendRatio倍の長さで新しい配列を作成
+        // 元の配列の extendRatio 倍の長さの配列を作る
         int newCapacity = capacity() * extendRatio;
         int *tmp = arr;
         arr = new int[newCapacity];
-        // 元の配列のすべての要素を新しい配列にコピー
+        // 元の配列の全要素を新しい配列にコピーする
         for (int i = 0; i < size(); i++) {
             arr[i] = tmp[i];
         }
-        // メモリを解放
+        // メモリを解放する
         delete[] tmp;
         arrCapacity = newCapacity;
     }
 
-    /* リストをVectorに変換して印刷用に使用 */
+    /* 表示用にリストを Vector に変換する */
     vector<int> toVector() {
-        // 有効な長さ範囲内の要素のみを変換
+        // 有効な範囲内のリスト要素だけを変換する
         vector<int> vec(size());
         for (int i = 0; i < size(); i++) {
             vec[i] = arr[i];
@@ -117,54 +117,54 @@ class MyList {
     }
 };
 
-/* ドライバーコード */
+/* ドライバコード */
 int main() {
-    /* リストを初期化 */
+    /* リストを初期化する */
     MyList *nums = new MyList();
-    /* 末尾に要素を追加 */
+    /* 末尾に要素を追加する */
     nums->add(1);
     nums->add(3);
     nums->add(2);
     nums->add(5);
     nums->add(4);
-    cout << "List nums = ";
+    cout << "リスト nums = ";
     vector<int> vec = nums->toVector();
     printVector(vec);
-    cout << "Capacity = " << nums->capacity() << ", length = " << nums->size() << endl;
+    cout << "容量 = " << nums->capacity() << " 、長さ = " << nums->size() << endl;
 
-    /* 中間に要素を挿入 */
+    /* 途中に要素を挿入する */
     nums->insert(3, 6);
-    cout << "Insert the number 6 at index 3, resulting in nums = ";
+    cout << "インデックス 3 に 6 を挿入した後の nums = ";
     vec = nums->toVector();
     printVector(vec);
 
-    /* 要素を削除 */
+    /* 要素を削除する */
     nums->remove(3);
-    cout << "Remove the element at index 3, resulting in nums = ";
+    cout << "インデックス 3 の要素を削除した後の nums = ";
     vec = nums->toVector();
     printVector(vec);
 
-    /* 要素にアクセス */
+    /* 要素にアクセスする */
     int num = nums->get(1);
-    cout << "Access the element at index 1, obtained num = " << num << endl;
+    cout << "インデックス 1 の要素を読み出した結果 num = " << num << endl;
 
-    /* 要素を更新 */
+    /* 要素を更新する */
     nums->set(1, 0);
-    cout << "Update the element at index 1 to 0, resulting in nums = ";
+    cout << "インデックス 1 の要素を 0 に更新した後の nums = ";
     vec = nums->toVector();
     printVector(vec);
 
-    /* 拡張メカニズムをテスト */
+    /* 容量拡張の動作を確認する */
     for (int i = 0; i < 10; i++) {
-        // i = 5の時、リストの長さがリストの容量を超え、この時点で拡張メカニズムがトリガーされる
+        // i = 5 でリストの長さが容量を超えるため、容量を拡張する
         nums->add(i);
     }
-    cout << "After extending, list nums = ";
+    cout << "容量拡張後のリスト nums = ";
     vec = nums->toVector();
     printVector(vec);
-    cout << "Capacity = " << nums->capacity() << ", length = " << nums->size() << endl;
+    cout << "容量 = " << nums->capacity() << " 、長さ = " << nums->size() << endl;
 
-    // メモリを解放
+    // メモリを解放する
     delete nums;
 
     return 0;

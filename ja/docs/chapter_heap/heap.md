@@ -1,528 +1,163 @@
 # ヒープ
 
-<u>ヒープ</u>は特定の条件を満たす完備二分木で、主に次の2つのタイプに分類されます（下図参照）。
+<u>ヒープ（heap）</u>は特定の条件を満たす完全二分木で、下図のように主に 2 種類に分けられます。
 
-- <u>最小ヒープ</u>：任意のノードの値 $\leq$ その子ノードの値。
-- <u>最大ヒープ</u>：任意のノードの値 $\geq$ その子ノードの値。
+- <u>最小ヒープ（min heap）</u>：どのノードでも「ノードの値 $\leq$ その子の値」が成り立ちます。
+- <u>最大ヒープ（max heap）</u>：どのノードでも「ノードの値 $\geq$ その子の値」が成り立ちます。
 
-![最小ヒープと最大ヒープ](heap.assets/min_heap_and_max_heap.png)
+![最小ヒープと最大ヒープ](heap.assets/min_heap_and_max_heap.svg)
 
-完備二分木の特別なケースとして、ヒープには以下の特性があります：
+ヒープは完全二分木の一種で、次の性質があります。
 
-- 最下位層のノードは左から右に埋められ、他の層のノードは完全に埋められています。
-- 二分木の根ノードをヒープの「先頭」と呼び、最も右下のノードをヒープの「末尾」と呼びます。
-- 最大ヒープ（最小ヒープ）の場合、先頭要素（根）の値はすべての要素の中で最大（最小）です。
+- 最下段ではノードが左から順に詰まり、他の段はすべて埋まっています。
+- 二分木の根ノードを「ヒープの根」、最下段の最も右にあるノードを「ヒープの末尾」と呼びます。
+- 最大ヒープ（最小ヒープ）では、根にある要素の値が最大（最小）です。
 
-## ヒープの一般的な操作
+## ヒープの主な操作
 
-多くのプログラミング言語が<u>優先度キュー</u>を提供していることに注意してください。これは優先度付きソートを持つキューとして定義される抽象データ構造です。
+多くのプログラミング言語が提供しているのは<u>優先度付きキュー（priority queue）</u>です。これは、優先度によって順序が決まるキューとして定義される抽象データ構造です。
 
-実際には、**ヒープは優先度キューを実装するためによく使用されます。最大ヒープは、要素が降順でデキューされる優先度キューに対応します**。使用の観点から、「優先度キュー」と「ヒープ」を同等のデータ構造と考えることができます。したがって、この本では両者を特別に区別せず、統一して「ヒープ」と呼びます。
+**優先度付きキューの実装にはヒープがよく使われます。最大ヒープは、値が大きい要素から順に取り出す優先度付きキューに相当します**。使う側からは「優先度付きキュー」と「ヒープ」を同等のデータ構造と見なせます。そこで本書では両者を特に区別せず、まとめて「ヒープ」と呼びます。
 
-ヒープの一般的な操作を下表に示します。メソッド名はプログラミング言語によって異なる場合があります。
+ヒープの主な操作を下の表に示します。実際のメソッド名はプログラミング言語によって異なります。
 
 <p align="center"> 表 <id> &nbsp; ヒープ操作の効率 </p>
 
-| メソッド名   | 説明                                               | 時間計算量   |
-| ----------- | ------------------------------------------------- | ----------- |
-| `push()`    | ヒープに要素を追加                                 | $O(\log n)$ |
-| `pop()`     | ヒープから先頭要素を削除                           | $O(\log n)$ |
-| `peek()`    | 先頭要素にアクセス（最大/最小ヒープの場合、最大/最小値） | $O(1)$      |
-| `size()`    | ヒープ内の要素数を取得                             | $O(1)$      |
-| `isEmpty()` | ヒープが空かどうかをチェック                       | $O(1)$      |
+| メソッド名      | 説明                                             | 時間計算量  |
+| ----------- | ------------------------------------------------ | ----------- |
+| `push()`    | 要素をヒープに挿入する                                         | $O(\log n)$ |
+| `pop()`     | 根の要素を取り出す                                     | $O(\log n)$ |
+| `peek()`    | 根の要素を参照する（最大ヒープなら最大値、最小ヒープなら最小値） | $O(1)$      |
+| `size()`    | ヒープの要素数を取得する                                 | $O(1)$      |
+| `isEmpty()` | ヒープが空か判定する                                   | $O(1)$      |
 
-実際には、プログラミング言語によって提供されるヒープクラス（または優先度キュークラス）を直接使用できます。
+実際のアプリケーションでは、プログラミング言語が提供するヒープクラス（または優先度付きキューのクラス）をそのまま使えます。
 
-ソートアルゴリズムで「昇順」と「降順」があるように、`flag`を設定するか`Comparator`を変更することで「最小ヒープ」と「最大ヒープ」を切り替えることができます。コードは以下の通りです：
+ソートで昇順と降順を選ぶのと同様に、`flag` を設定したり `Comparator` を変更したりして、最小ヒープと最大ヒープを切り替えられます。次のコードを見てください。
 
-=== "Python"
+```snippet
+heap_operations
+```
 
-    ```python title="heap.py"
-    # 最小ヒープの初期化
-    min_heap, flag = [], 1
-    # 最大ヒープの初期化
-    max_heap, flag = [], -1
+??? pythontutor "実行の様子を見る"
 
-    # Pythonのheapqモジュールはデフォルトで最小ヒープを実装
-    # 要素をヒープにプッシュする前に負の値にすることで、順序を反転させ、最大ヒープを実装
-    # この例では、flag = 1は最小ヒープに対応し、flag = -1は最大ヒープに対応
-
-    # ヒープに要素をプッシュ
-    heapq.heappush(max_heap, flag * 1)
-    heapq.heappush(max_heap, flag * 3)
-    heapq.heappush(max_heap, flag * 2)
-    heapq.heappush(max_heap, flag * 5)
-    heapq.heappush(max_heap, flag * 4)
-
-    # ヒープの先頭要素を取得
-    peek: int = flag * max_heap[0] # 5
-
-    # ヒープの先頭要素をポップ
-    # ポップされた要素は降順のシーケンスを形成
-    val = flag * heapq.heappop(max_heap) # 5
-    val = flag * heapq.heappop(max_heap) # 4
-    val = flag * heapq.heappop(max_heap) # 3
-    val = flag * heapq.heappop(max_heap) # 2
-    val = flag * heapq.heappop(max_heap) # 1
-
-    # ヒープのサイズを取得
-    size: int = len(max_heap)
-
-    # ヒープが空かどうかをチェック
-    is_empty: bool = not max_heap
-
-    # リストからヒープを作成
-    min_heap: list[int] = [1, 3, 2, 5, 4]
-    heapq.heapify(min_heap)
-    ```
-
-=== "C++"
-
-    ```cpp title="heap.cpp"
-    /* ヒープの初期化 */
-    // 最小ヒープの初期化
-    priority_queue<int, vector<int>, greater<int>> minHeap;
-    // 最大ヒープの初期化
-    priority_queue<int, vector<int>, less<int>> maxHeap;
-
-    /* ヒープに要素をプッシュ */
-    maxHeap.push(1);
-    maxHeap.push(3);
-    maxHeap.push(2);
-    maxHeap.push(5);
-    maxHeap.push(4);
-
-    /* ヒープの先頭要素を取得 */
-    int peek = maxHeap.top(); // 5
-
-    /* ヒープの先頭要素をポップ */
-    // ポップされた要素は降順のシーケンスを形成
-    maxHeap.pop(); // 5
-    maxHeap.pop(); // 4
-    maxHeap.pop(); // 3
-    maxHeap.pop(); // 2
-    maxHeap.pop(); // 1
-
-    /* ヒープのサイズを取得 */
-    int size = maxHeap.size();
-
-    /* ヒープが空かどうかをチェック */
-    bool isEmpty = maxHeap.empty();
-
-    /* リストからヒープを作成 */
-    vector<int> input{1, 3, 2, 5, 4};
-    priority_queue<int, vector<int>, greater<int>> minHeap(input.begin(), input.end());
-    ```
-
-=== "Java"
-
-    ```java title="heap.java"
-    /* ヒープの初期化 */
-    // 最小ヒープの初期化
-    Queue<Integer> minHeap = new PriorityQueue<>();
-    // 最大ヒープの初期化（ラムダ式でComparatorを変更するだけ）
-    Queue<Integer> maxHeap = new PriorityQueue<>((a, b) -> b - a);
-
-    /* ヒープに要素をプッシュ */
-    maxHeap.offer(1);
-    maxHeap.offer(3);
-    maxHeap.offer(2);
-    maxHeap.offer(5);
-    maxHeap.offer(4);
-
-    /* ヒープの先頭要素を取得 */
-    int peek = maxHeap.peek(); // 5
-
-    /* ヒープの先頭要素をポップ */
-    // ポップされた要素は降順のシーケンスを形成
-    peek = maxHeap.poll(); // 5
-    peek = maxHeap.poll(); // 4
-    peek = maxHeap.poll(); // 3
-    peek = maxHeap.poll(); // 2
-    peek = maxHeap.poll(); // 1
-
-    /* ヒープのサイズを取得 */
-    int size = maxHeap.size();
-
-    /* ヒープが空かどうかをチェック */
-    boolean isEmpty = maxHeap.isEmpty();
-
-    /* リストからヒープを作成 */
-    minHeap = new PriorityQueue<>(Arrays.asList(1, 3, 2, 5, 4));
-    ```
-
-=== "C#"
-
-    ```csharp title="heap.cs"
-    /* ヒープの初期化 */
-    // 最小ヒープの初期化
-    PriorityQueue<int, int> minHeap = new();
-    // 最大ヒープの初期化（ラムダ式でComparatorを変更するだけ）
-    PriorityQueue<int, int> maxHeap = new(Comparer<int>.Create((x, y) => y - x));
-
-    /* ヒープに要素をプッシュ */
-    maxHeap.Enqueue(1, 1);
-    maxHeap.Enqueue(3, 3);
-    maxHeap.Enqueue(2, 2);
-    maxHeap.Enqueue(5, 5);
-    maxHeap.Enqueue(4, 4);
-
-    /* ヒープの先頭要素を取得 */
-    int peek = maxHeap.Peek();//5
-
-    /* ヒープの先頭要素をポップ */
-    // ポップされた要素は降順のシーケンスを形成
-    peek = maxHeap.Dequeue();  // 5
-    peek = maxHeap.Dequeue();  // 4
-    peek = maxHeap.Dequeue();  // 3
-    peek = maxHeap.Dequeue();  // 2
-    peek = maxHeap.Dequeue();  // 1
-
-    /* ヒープのサイズを取得 */
-    int size = maxHeap.Count;
-
-    /* ヒープが空かどうかをチェック */
-    bool isEmpty = maxHeap.Count == 0;
-
-    /* リストからヒープを作成 */
-    minHeap = new PriorityQueue<int, int>([(1, 1), (3, 3), (2, 2), (5, 5), (4, 4)]);
-    ```
-
-=== "Go"
-
-    ```go title="heap.go"
-    // Goでは、heap.Interfaceを実装することで整数の最大ヒープを構築できます
-    // heap.Interfaceを実装するには、sort.Interfaceも実装する必要があります
-    type intHeap []any
-
-    // heap.InterfaceのPushメソッド、要素をヒープにプッシュ
-    func (h *intHeap) Push(x any) {
-        // PushとPopの両方でポインタレシーバーを使用
-        // スライスの要素を調整するだけでなく、その長さも変更するため
-        *h = append(*h, x.(int))
-    }
-
-    // heap.InterfaceのPopメソッド、ヒープの先頭要素を削除
-    func (h *intHeap) Pop() any {
-        // ヒープからポップする要素は末尾に格納
-        last := (*h)[len(*h)-1]
-        *h = (*h)[:len(*h)-1]
-        return last
-    }
-
-    // sort.InterfaceのLenメソッド
-    func (h *intHeap) Len() int {
-        return len(*h)
-    }
-
-    // sort.InterfaceのLessメソッド
-    func (h *intHeap) Less(i, j int) bool {
-        // 最小ヒープを実装したい場合は、これを小なり比較に変更
-        return (*h)[i].(int) > (*h)[j].(int)
-    }
-
-    // sort.InterfaceのSwapメソッド
-    func (h *intHeap) Swap(i, j int) {
-        (*h)[i], (*h)[j] = (*h)[j], (*h)[i]
-    }
-
-    // Top ヒープの先頭要素を取得
-    func (h *intHeap) Top() any {
-        return (*h)[0]
-    }
-
-    /* ドライバーコード */
-    func TestHeap(t *testing.T) {
-        /* ヒープの初期化 */
-        // 最大ヒープの初期化
-        maxHeap := &intHeap{}
-        heap.Init(maxHeap)
-        /* ヒープに要素をプッシュ */
-        // heap.Interfaceのメソッドを呼び出して要素を追加
-        heap.Push(maxHeap, 1)
-        heap.Push(maxHeap, 3)
-        heap.Push(maxHeap, 2)
-        heap.Push(maxHeap, 4)
-        heap.Push(maxHeap, 5)
-
-        /* ヒープの先頭要素を取得 */
-        top := maxHeap.Top()
-        fmt.Printf("ヒープの先頭要素は %d\n", top)
-
-        /* ヒープの先頭要素をポップ */
-        // heap.Interfaceのメソッドを呼び出して要素を削除
-        heap.Pop(maxHeap) // 5
-        heap.Pop(maxHeap) // 4
-        heap.Pop(maxHeap) // 3
-        heap.Pop(maxHeap) // 2
-        heap.Pop(maxHeap) // 1
-
-        /* ヒープのサイズを取得 */
-        size := len(*maxHeap)
-        fmt.Printf("ヒープ内の要素数は %d\n", size)
-
-        /* ヒープが空かどうかをチェック */
-        isEmpty := len(*maxHeap) == 0
-        fmt.Printf("ヒープは空ですか？ %t\n", isEmpty)
-    }
-    ```
-
-=== "Swift"
-
-    ```swift title="heap.swift"
-    /* ヒープの初期化 */
-    // SwiftのHeap型は最大ヒープと最小ヒープの両方をサポートし、swift-collectionsライブラリが必要
-    var heap = Heap<Int>()
-
-    /* ヒープに要素をプッシュ */
-    heap.insert(1)
-    heap.insert(3)
-    heap.insert(2)
-    heap.insert(5)
-    heap.insert(4)
-
-    /* ヒープの先頭要素を取得 */
-    var peek = heap.max()!
-
-    /* ヒープの先頭要素をポップ */
-    peek = heap.removeMax() // 5
-    peek = heap.removeMax() // 4
-    peek = heap.removeMax() // 3
-    peek = heap.removeMax() // 2
-    peek = heap.removeMax() // 1
-
-    /* ヒープのサイズを取得 */
-    let size = heap.count
-
-    /* ヒープが空かどうかをチェック */
-    let isEmpty = heap.isEmpty
-
-    /* リストからヒープを作成 */
-    let heap2 = Heap([1, 3, 2, 5, 4])
-    ```
-
-=== "JS"
-
-    ```javascript title="heap.js"
-    // JavaScriptは組み込みのHeapクラスを提供していません
-    ```
-
-=== "TS"
-
-    ```typescript title="heap.ts"
-    // TypeScriptは組み込みのHeapクラスを提供していません
-    ```
-
-=== "Dart"
-
-    ```dart title="heap.dart"
-    // Dartは組み込みのHeapクラスを提供していません
-    ```
-
-=== "Rust"
-
-    ```rust title="heap.rs"
-    use std::collections::BinaryHeap;
-    use std::cmp::Reverse;
-
-    /* ヒープの初期化 */
-    // 最小ヒープの初期化
-    let mut min_heap = BinaryHeap::<Reverse<i32>>::new();
-    // 最大ヒープの初期化
-    let mut max_heap = BinaryHeap::new();
-
-    /* ヒープに要素をプッシュ */
-    max_heap.push(1);
-    max_heap.push(3);
-    max_heap.push(2);
-    max_heap.push(5);
-    max_heap.push(4);
-
-    /* ヒープの先頭要素を取得 */
-    let peek = max_heap.peek().unwrap();  // 5
-
-    /* ヒープの先頭要素をポップ */
-    // ポップされた要素は降順のシーケンスを形成
-    let peek = max_heap.pop().unwrap();   // 5
-    let peek = max_heap.pop().unwrap();   // 4
-    let peek = max_heap.pop().unwrap();   // 3
-    let peek = max_heap.pop().unwrap();   // 2
-    let peek = max_heap.pop().unwrap();   // 1
-
-    /* ヒープのサイズを取得 */
-    let size = max_heap.len();
-
-    /* ヒープが空かどうかをチェック */
-    let is_empty = max_heap.is_empty();
-
-    /* リストからヒープを作成 */
-    let min_heap = BinaryHeap::from(vec![Reverse(1), Reverse(3), Reverse(2), Reverse(5), Reverse(4)]);
-    ```
-
-=== "C"
-
-    ```c title="heap.c"
-    // Cは組み込みのHeapクラスを提供していません
-    ```
-
-=== "Kotlin"
-
-    ```kotlin title="heap.kt"
-    /* ヒープの初期化 */
-    // 最小ヒープの初期化
-    var minHeap = PriorityQueue<Int>()
-    // 最大ヒープの初期化（ラムダ式でComparatorを変更するだけ）
-    val maxHeap = PriorityQueue { a: Int, b: Int -> b - a }
-
-    /* ヒープに要素をプッシュ */
-    maxHeap.offer(1)
-    maxHeap.offer(3)
-    maxHeap.offer(2)
-    maxHeap.offer(5)
-    maxHeap.offer(4)
-
-    /* ヒープの先頭要素を取得 */
-    var peek = maxHeap.peek() // 5
-
-    /* ヒープの先頭要素をポップ */
-    // ポップされた要素は降順のシーケンスを形成
-    peek = maxHeap.poll() // 5
-    peek = maxHeap.poll() // 4
-    peek = maxHeap.poll() // 3
-    peek = maxHeap.poll() // 2
-    peek = maxHeap.poll() // 1
-
-    /* ヒープのサイズを取得 */
-    val size = maxHeap.size
-
-    /* ヒープが空かどうかをチェック */
-    val isEmpty = maxHeap.isEmpty()
-
-    /* リストからヒープを作成 */
-    minHeap = PriorityQueue(mutableListOf(1, 3, 2, 5, 4))
-    ```
-
-=== "Ruby"
-
-    ```ruby title="heap.rb"
-
-    ```
+    @tutor heap_operations_tutor
 
 ## ヒープの実装
 
-以下の実装は最大ヒープです。最小ヒープに変換するには、すべてのサイズ論理比較を反転させるだけです（例えば、$\geq$を$\leq$に置き換える）。興味のある読者は自分で実装することをお勧めします。
+以下では最大ヒープを実装します。最小ヒープに変えるには、大小の判定をすべて逆にするだけです（たとえば $\geq$ を $\leq$ に置き換えます）。興味があれば実装してみてください。
 
 ### ヒープの格納と表現
 
-「二分木」の節で述べたように、完備二分木は配列表現に非常に適しています。ヒープは完備二分木の一種なので、**配列を使用してヒープを格納します**。
+「二分木」の章で見たように、完全二分木は配列表現に適しています。ヒープはまさに完全二分木なので、**ここでは配列に格納します**。
 
-配列を使用して二分木を表現する場合、要素はノード値を表し、インデックスは二分木内のノード位置を表します。**ノードポインタはインデックスマッピング公式を通じて実装されます**。
+配列で二分木を表すとき、各要素はノードの値を、インデックスは木の中での位置を表します。**ノード間の参照は、インデックスを対応付ける計算式で実現します**。
 
-下図に示すように、インデックス$i$が与えられた場合、その左の子のインデックスは$2i + 1$、右の子のインデックスは$2i + 2$、親のインデックスは$(i - 1) / 2$（床除算）です。インデックスが範囲外の場合、nullノードまたはノードが存在しないことを意味します。
+下図のように、インデックス $i$ のノードの左の子はインデックス $2i + 1$、右の子は $2i + 2$、親は $(i - 1) / 2$（商の小数点以下を切り捨て）にあります。インデックスが範囲外なら、その位置は空でノードが存在しません。
 
-![ヒープの表現と格納](heap.assets/representation_of_heap.png)
+![ヒープの表現と格納方法](heap.assets/representation_of_heap.svg)
 
-後で便利に使用するため、インデックスマッピング公式を関数にカプセル化できます：
+インデックスの対応式を関数にまとめておくと、後から簡単に使えます。
 
 ```src
 [file]{my_heap}-[class]{max_heap}-[func]{parent}
 ```
 
-### ヒープの先頭要素へのアクセス
+### ヒープの根の要素を参照する
 
-ヒープの先頭要素は二分木の根ノードで、リストの最初の要素でもあります：
+ヒープの根の要素は二分木の根ノード、つまりリストの先頭要素です。
 
 ```src
 [file]{my_heap}-[class]{max_heap}-[func]{peek}
 ```
 
-### ヒープへの要素挿入
+### 要素をヒープに挿入する
 
-要素`val`が与えられた場合、まずそれをヒープの底に追加します。追加後、`val`がヒープ内の他の要素より大きい可能性があるため、ヒープの完全性が損なわれる可能性があります。**したがって、挿入されたノードから根ノードまでのパスを修復する必要があります**。この操作は<u>ヒープ化</u>と呼ばれます。
+要素 `val` をまずヒープの末尾に追加します。追加した `val` はヒープ内の他の要素より大きいかもしれず、ヒープの条件が崩れる可能性があります。**そこで、挿入したノードから根までの経路上にあるノードを調整する必要があります**。この操作を<u>ヒープ化（heapify）</u>と呼びます。
 
-挿入されたノードから開始して、**下から上にヒープ化を実行します**。下図に示すように、挿入されたノードの値をその親ノードと比較し、挿入されたノードが大きい場合はそれらを交換します。次にこの操作を続行し、根に到達するか、交換が不要なノードに遭遇するまで、下から上にヒープ内の各ノードを修復します。
+挿入したノードから始めて、**上に向かってヒープ化します**。下図のように、挿入したノードの値と親の値を比べ、挿入したノードのほうが大きければ交換します。この操作を繰り返し、下から上へ順にノードを調整します。根を越えるか、交換が不要なノードに達した時点で終了します。
 
 === "<1>"
-    ![ヒープへの要素挿入の手順](heap.assets/heap_push_step1.png)
+    ![ヒープに要素を挿入する手順](heap.assets/heap_push_step1.svg)
 
 === "<2>"
-    ![heap_push_step2](heap.assets/heap_push_step2.png)
+    ![heap_push_step2](heap.assets/heap_push_step2.svg)
 
 === "<3>"
-    ![heap_push_step3](heap.assets/heap_push_step3.png)
+    ![heap_push_step3](heap.assets/heap_push_step3.svg)
 
 === "<4>"
-    ![heap_push_step4](heap.assets/heap_push_step4.png)
+    ![heap_push_step4](heap.assets/heap_push_step4.svg)
 
 === "<5>"
-    ![heap_push_step5](heap.assets/heap_push_step5.png)
+    ![heap_push_step5](heap.assets/heap_push_step5.svg)
 
 === "<6>"
-    ![heap_push_step6](heap.assets/heap_push_step6.png)
+    ![heap_push_step6](heap.assets/heap_push_step6.svg)
 
 === "<7>"
-    ![heap_push_step7](heap.assets/heap_push_step7.png)
+    ![heap_push_step7](heap.assets/heap_push_step7.svg)
 
 === "<8>"
-    ![heap_push_step8](heap.assets/heap_push_step8.png)
+    ![heap_push_step8](heap.assets/heap_push_step8.svg)
 
 === "<9>"
-    ![heap_push_step9](heap.assets/heap_push_step9.png)
+    ![heap_push_step9](heap.assets/heap_push_step9.svg)
 
-総ノード数を$n$とすると、木の高さは$O(\log n)$です。したがって、ヒープ化操作のループ反復回数は最大$O(\log n)$で、**要素挿入操作の時間計算量は$O(\log n)$になります**。コードは以下の通りです：
+ノード数を $n$ とすると、木の高さは $O(\log n)$ です。したがってヒープ化の反復回数は最大 $O(\log n)$ で、**ヒープへの挿入の時間計算量は $O(\log n)$ です**。コードは次のとおりです。
 
 ```src
 [file]{my_heap}-[class]{max_heap}-[func]{sift_up}
 ```
 
-### ヒープからの先頭要素削除
+### 根の要素を取り出す
 
-ヒープの先頭要素は二分木の根ノード、つまりリストの最初の要素です。リストから最初の要素を直接削除すると、二分木内のすべてのノードインデックスが変更され、後続の修復にヒープ化を使用することが困難になります。要素インデックスの変更を最小限に抑えるため、次の手順を使用します。
+ヒープの根の要素は二分木の根ノード、つまりリストの先頭要素です。リストの先頭を直接削除すると、木の全ノードのインデックスが変わり、その後でヒープ化して修復するのが難しくなります。インデックスの変化を最小限に抑えるため、次の手順を取ります。
 
-1. ヒープの先頭要素と底の要素を交換します（根ノードと最も右の葉ノードを交換）。
-2. 交換後、リストからヒープの底を削除します（交換されているため、実際には元の先頭要素が削除される）。
-3. 根ノードから開始して、**上から下にヒープ化を実行します**。
+1. 根の要素と末尾の要素を交換します（根ノードと最も右の葉を交換します）。
+2. 交換した後、末尾の要素をリストから削除します（交換済みなので、実際に削除するのは元の根の要素です）。
+3. 根ノードから始めて、**下に向かってヒープ化します**。
 
-下図に示すように、**「上から下のヒープ化」の方向は「下から上のヒープ化」と反対です**。根ノードの値をその2つの子と比較し、最大の子と交換します。次に、葉ノードに到達するか、交換が不要なノードに遭遇するまで、この操作を繰り返します。
+下図のように、**下向きのヒープ化では、上向きのヒープ化とは逆方向に進みます**。根の値と 2 つの子の値を比べ、大きいほうの子が根より大きければ交換します。同じ操作を繰り返し、葉を越えるか、交換が不要なノードに達したら終了します。
 
 === "<1>"
-    ![ヒープからの先頭要素削除の手順](heap.assets/heap_pop_step1.png)
+    ![ヒープの根の要素を取り出す手順](heap.assets/heap_pop_step1.svg)
 
 === "<2>"
-    ![heap_pop_step2](heap.assets/heap_pop_step2.png)
+    ![heap_pop_step2](heap.assets/heap_pop_step2.svg)
 
 === "<3>"
-    ![heap_pop_step3](heap.assets/heap_pop_step3.png)
+    ![heap_pop_step3](heap.assets/heap_pop_step3.svg)
 
 === "<4>"
-    ![heap_pop_step4](heap.assets/heap_pop_step4.png)
+    ![heap_pop_step4](heap.assets/heap_pop_step4.svg)
 
 === "<5>"
-    ![heap_pop_step5](heap.assets/heap_pop_step5.png)
+    ![heap_pop_step5](heap.assets/heap_pop_step5.svg)
 
 === "<6>"
-    ![heap_pop_step6](heap.assets/heap_pop_step6.png)
+    ![heap_pop_step6](heap.assets/heap_pop_step6.svg)
 
 === "<7>"
-    ![heap_pop_step7](heap.assets/heap_pop_step7.png)
+    ![heap_pop_step7](heap.assets/heap_pop_step7.svg)
 
 === "<8>"
-    ![heap_pop_step8](heap.assets/heap_pop_step8.png)
+    ![heap_pop_step8](heap.assets/heap_pop_step8.svg)
 
 === "<9>"
-    ![heap_pop_step9](heap.assets/heap_pop_step9.png)
+    ![heap_pop_step9](heap.assets/heap_pop_step9.svg)
 
 === "<10>"
-    ![heap_pop_step10](heap.assets/heap_pop_step10.png)
+    ![heap_pop_step10](heap.assets/heap_pop_step10.svg)
 
-要素挿入操作と同様に、先頭要素削除操作の時間計算量も$O(\log n)$です。コードは以下の通りです：
+挿入と同じく、根の要素を取り出す操作の時間計算量も $O(\log n)$ です。コードは次のとおりです。
 
 ```src
 [file]{my_heap}-[class]{max_heap}-[func]{sift_down}
 ```
 
-## ヒープの一般的な応用
+## ヒープの主な用途
 
-- **優先度キュー**：ヒープは優先度キューを実装するための好ましいデータ構造で、エンキュー操作とデキュー操作の両方の時間計算量が$O(\log n)$、キュー構築の時間計算量が$O(n)$で、すべて非常に効率的です。
-- **ヒープソート**：データセットが与えられた場合、それらからヒープを作成し、次に要素削除操作を継続的に実行して順序付けされたデータを取得できます。ただし、ヒープソートを実装するより洗練された方法があり、「ヒープソート」の章で説明されています。
-- **最大$k$個の要素の発見**：これは古典的なアルゴリズム問題であり、一般的な使用例でもあります。Weiboホット検索のトップ10ホットニュースの選択や、トップ10の売れ筋商品の選択などです。
+- **優先度付きキュー**：優先度付きキューの実装には、通常ヒープが第一の選択肢になります。挿入と取り出しはいずれも時間計算量が $O(\log n)$ で、ヒープの構築は $O(n)$ と、どの操作も効率的です。
+- **ヒープソート**：データの集合からヒープを構築し、要素を繰り返し取り出せば、整列したデータが得られます。ただし、通常はもっと巧妙な方法でヒープソートを実装します。詳しくは「ヒープソート」の章を参照してください。
+- **上位 $k$ 個の要素の取得**：古典的なアルゴリズム問題であり、ヒープの代表的な用途でもあります。たとえば Weibo の話題の検索として人気のニュース上位 10 件を選んだり、販売数上位 10 商品を選んだりする場合です。

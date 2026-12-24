@@ -8,36 +8,32 @@
 
 vector<TreeNode *> res;
 
-/* 前順走査：例１ */
+/* 行きがけ順走査：例題 1 */
 void preOrder(TreeNode *root) {
     if (root == nullptr) {
         return;
     }
     if (root->val == 7) {
-        // 解を記録
+        // 解を記録する
         res.push_back(root);
     }
     preOrder(root->left);
     preOrder(root->right);
 }
 
-/* ドライバーコード */
+/* 実行例 */
 int main() {
-    vector<int> arr = {1, 7, 3, 4, 5, 6, 7};
-    TreeNode *root = vecToTree(arr);
+    TreeNode *root = vectorToTree(vector<int>{1, 7, 3, 4, 5, 6, 7});
     cout << "\n二分木を初期化" << endl;
     printTree(root);
 
-    // 前順走査
-    res.clear();
+    // 行きがけ順走査
     preOrder(root);
 
-    cout << "\n値7のノードをすべて出力" << endl;
+    cout << "\n値が 7 のノードをすべて出力" << endl;
     vector<int> vals;
     for (TreeNode *node : res) {
         vals.push_back(node->val);
     }
     printVector(vals);
-
-    return 0;
 }

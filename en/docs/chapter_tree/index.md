@@ -1,9 +1,9 @@
-# Tree
+# Trees
 
-![Tree](../assets/covers/chapter_tree.jpg)
+![Trees](../assets/covers/chapter_tree.jpg)
 
 !!! abstract
 
-    Towering trees are full of vitality, with deep roots and lush leaves, spreading branches and flourishing.
-
-    They show us the vivid form of divide and conquer in data.
+    A towering tree teems with life, its roots deep, its foliage dense, its branches spreading.
+    
+    Its branching form shows how data can be divided and conquered.

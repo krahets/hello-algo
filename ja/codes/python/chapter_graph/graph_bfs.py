@@ -14,31 +14,31 @@ from graph_adjacency_list import GraphAdjList
 
 
 def graph_bfs(graph: GraphAdjList, start_vet: Vertex) -> list[Vertex]:
-    """幅優先走査"""
-    # 隣接リストを使用してグラフを表現し、指定された頂点のすべての隣接頂点を取得
-    # 頂点走査シーケンス
+    """幅優先探索"""
+    # 指定した頂点の隣接頂点をすべて取得できるよう、グラフを隣接リストで表す
+    # 頂点の訪問順
     res = []
-    # ハッシュセット、訪問済み頂点を記録するために使用
+    # 訪問済みの頂点を記録するハッシュ集合
     visited = set[Vertex]([start_vet])
-    # BFSを実装するために使用されるキュー
+    # BFS にキューを使う
     que = deque[Vertex]([start_vet])
-    # 頂点vetから開始し、すべての頂点が訪問されるまでループ
+    # 頂点 vet から開始し、すべての頂点を訪問するまで繰り返す
     while len(que) > 0:
-        vet = que.popleft()  # キューの先頭の頂点をデキュー
-        res.append(vet)  # 訪問済み頂点を記録
-        # その頂点のすべての隣接頂点を走査
+        vet = que.popleft()  # キューの先頭から頂点を取り出す
+        res.append(vet)  # 訪問した頂点を記録する
+        # この頂点の隣接頂点をすべて調べる
         for adj_vet in graph.adj_list[vet]:
             if adj_vet in visited:
-                continue  # 既に訪問済みの頂点をスキップ
-            que.append(adj_vet)  # 未訪問の頂点のみをエンキュー
-            visited.add(adj_vet)  # 頂点を訪問済みとしてマーク
-    # 頂点走査シーケンスを返す
+                continue  # 訪問済みの頂点を飛ばす
+            que.append(adj_vet)  # 未訪問の頂点だけをキューに追加する
+            visited.add(adj_vet)  # この頂点を訪問済みにする
+    # 頂点を訪問順に返す
     return res
 
 
-"""ドライバコード"""
+"""Driver Code"""
 if __name__ == "__main__":
-    # 無向グラフを初期化
+    # 無向グラフを初期化する
     v = vals_to_vets([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
     edges = [
         [v[0], v[1]],
@@ -55,10 +55,10 @@ if __name__ == "__main__":
         [v[7], v[8]],
     ]
     graph = GraphAdjList(edges)
-    print("\n初期化後、グラフは")
+    print("\n初期化後のグラフ：")
     graph.print()
 
-    # 幅優先走査
+    # 幅優先探索
     res = graph_bfs(graph, v[0])
-    print("\n幅優先走査（BFS）の頂点シーケンスは")
+    print("\n幅優先探索（BFS）での頂点の訪問順：")
     print(vets_to_vals(res))

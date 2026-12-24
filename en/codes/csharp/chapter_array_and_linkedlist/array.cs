@@ -5,60 +5,60 @@
 namespace hello_algo.chapter_array_and_linkedlist;
 
 public class array {
-    /* Random access to element */
+    /* Access a random element */
     int RandomAccess(int[] nums) {
         Random random = new();
-        // Randomly select a number in interval [0, nums.Length)
+        // Pick a random index in [0, nums.Length)
         int randomIndex = random.Next(nums.Length);
-        // Retrieve and return the random element
+        // Get and return the element at that index
         int randomNum = nums[randomIndex];
         return randomNum;
     }
 
-    /* Extend array length */
+    /* Extend the array */
     int[] Extend(int[] nums, int enlarge) {
-        // Initialize an array with extended length
+        // Initialize an array with the new length
         int[] res = new int[nums.Length + enlarge];
-        // Copy all elements from the original array to the new array
+        // Copy all elements from the original array into the new array
         for (int i = 0; i < nums.Length; i++) {
             res[i] = nums[i];
         }
-        // Return the extended new array
+        // Return the new, longer array
         return res;
     }
 
-    /* Insert element num at index index in the array */
+    /* Insert num at the specified array index */
     void Insert(int[] nums, int num, int index) {
-        // Move all elements at and after index index backward by one position
+        // Shift the elements from index onward one position to the right
         for (int i = nums.Length - 1; i > index; i--) {
             nums[i] = nums[i - 1];
         }
-        // Assign num to the element at index index
+        // Store num at the specified index
         nums[index] = num;
     }
 
-    /* Remove the element at index index */
+    /* Remove the element at the specified index */
     void Remove(int[] nums, int index) {
-        // Move all elements after index index forward by one position
+        // Shift all elements after index one position to the left
         for (int i = index; i < nums.Length - 1; i++) {
             nums[i] = nums[i + 1];
         }
     }
 
-    /* Traverse array */
+    /* Traverse the array */
     void Traverse(int[] nums) {
         int count = 0;
-        // Traverse array by index
+        // Traverse the array by index
         for (int i = 0; i < nums.Length; i++) {
             count += nums[i];
         }
-        // Direct traversal of array elements
+        // Iterate directly over the array elements
         foreach (int num in nums) {
             count += num;
         }
     }
 
-    /* Find the specified element in the array */
+    /* Find a given element in the array */
     int Find(int[] nums, int target) {
         for (int i = 0; i < nums.Length; i++) {
             if (nums[i] == target)
@@ -67,7 +67,7 @@ public class array {
         return -1;
     }
 
-    /* Helper function, convert array to string */
+    /* Helper function to convert an array to a string */
     string ToString(int[] nums) {
         return string.Join(",", nums);
     }
@@ -75,33 +75,33 @@ public class array {
 
     [Test]
     public void Test() {
-        // Initialize array
+        // Initialize the array
         int[] arr = new int[5];
         Console.WriteLine("Array arr = " + ToString(arr));
         int[] nums = [1, 3, 2, 5, 4];
         Console.WriteLine("Array nums = " + ToString(nums));
 
-        // Insert element
+        // Random access
         int randomNum = RandomAccess(nums);
-        Console.WriteLine("Get random element in nums " + randomNum);
+        Console.WriteLine("Random element from nums: " + randomNum);
 
-        // Traverse array
+        // Extend the array
         nums = Extend(nums, 3);
-        Console.WriteLine("Extend array length to 8, resulting in nums = " + ToString(nums));
+        Console.WriteLine("After extending the array to length 8, nums = " + ToString(nums));
 
-        // Insert element
+        // Insert an element
         Insert(nums, 6, 3);
-        Console.WriteLine("Insert number 6 at index 3, resulting in nums = " + ToString(nums));
+        Console.WriteLine("After inserting 6 at index 3, nums = " + ToString(nums));
 
-        // Remove element
+        // Remove an element
         Remove(nums, 2);
-        Console.WriteLine("Remove element at index 2, resulting in nums = " + ToString(nums));
+        Console.WriteLine("After removing the element at index 2, nums = " + ToString(nums));
 
-        // Traverse array
+        // Traverse the array
         Traverse(nums);
 
-        // Find element
+        // Find an element 
         int index = Find(nums, 3);
-        Console.WriteLine("Find element 3 in nums, get index = " + index);
+        Console.WriteLine("Index of 3 in nums = " + index);
     }
 }

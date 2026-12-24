@@ -6,22 +6,22 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 ### Backtracking: permutations I ###
 def backtrack(state, choices, selected, res)
-  # When the state length equals the number of elements, record the solution
+  # Record a solution when the state contains all the elements
   if state.length == choices.length
     res << state.dup
     return
   end
 
-  # Traverse all choices
+  # Try each choice
   choices.each_with_index do |choice, i|
-    # Pruning: do not allow repeated selection of elements
+    # Prune: skip elements already in use
     unless selected[i]
-      # Attempt: make choice, update state
+      # Make a choice and update the state
       selected[i] = true
       state << choice
-      # Proceed to the next round of selection
+      # Make the next choice
       backtrack(state, choices, selected, res)
-      # Backtrack: undo choice, restore to previous state
+      # Backtrack: undo the choice to restore the previous state
       selected[i] = false
       state.pop
     end
@@ -35,7 +35,7 @@ def permutations_i(nums)
   res
 end
 
-### Driver Code ###
+### Driver code ###
 if __FILE__ == $0
   nums = [1, 2, 3]
 

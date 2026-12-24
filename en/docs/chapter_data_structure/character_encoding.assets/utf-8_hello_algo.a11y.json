@@ -1,0 +1,82 @@
+{
+  "context": [
+    "The string is Hello算法 with no spaces. The figure writes its seven code points in 16 bits because they are all at or below U+FFFF. The full Unicode range extends to U+10FFFF and requires 21 bits, so 16 bits cannot represent every code point."
+  ],
+  "description": [],
+  "frames": [
+    {
+      "book_path": "chapter_data_structure/character_encoding.assets/utf-8_hello_algo.png",
+      "explanation": "The English letters use the one-byte pattern 0xxxxxxx, with the code point in the low 7 bits. 算 and 法 use the three-byte pattern 1110xxxx 10xxxxxx 10xxxxxx. The first byte starts with 1110, including the 0 after the three 1s. Both continuation bytes start with 10. The remaining 4 + 6 + 6 data bits hold the code point in order. For 算, the groups are 0111, 101110, and 010111. For 法, they are 0110, 110011, and 010101.",
+      "id": "source-45",
+      "title": "UTF-8 encoding of Hello算法"
+    }
+  ],
+  "result": "These prefixes distinguish a single-byte character, the start of a multibyte character, and a continuation byte. Each of the five English letters takes 1 byte, and each of the two Chinese characters takes 3 bytes, for a total of 5 × 1 + 2 × 3 = 11 bytes.",
+  "schema_version": 2,
+  "summary": "Compare one-byte and three-byte encodings across seven characters and identify leading and continuation bytes.",
+  "tables": [
+    {
+      "caption": "Code points and UTF-8 bytes for each character",
+      "headers": [
+        "Position and character",
+        "Unicode code point converted from binary",
+        "16-bit code point shown",
+        "UTF-8 bytes in binary",
+        "Byte count"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "1: H",
+          "U+0048",
+          "00000000 01001000",
+          "01001000",
+          "1"
+        ],
+        [
+          "2: e",
+          "U+0065",
+          "00000000 01100101",
+          "01100101",
+          "1"
+        ],
+        [
+          "3: l",
+          "U+006C",
+          "00000000 01101100",
+          "01101100",
+          "1"
+        ],
+        [
+          "4: l",
+          "U+006C",
+          "00000000 01101100",
+          "01101100",
+          "1"
+        ],
+        [
+          "5: o",
+          "U+006F",
+          "00000000 01101111",
+          "01101111",
+          "1"
+        ],
+        [
+          "6: 算",
+          "U+7B97",
+          "01111011 10010111",
+          "11100111 10101110 10010111",
+          "3"
+        ],
+        [
+          "7: 法",
+          "U+6CD5",
+          "01101100 11010101",
+          "11100110 10110011 10010101",
+          "3"
+        ]
+      ]
+    }
+  ],
+  "title": "UTF-8 encoding of Hello算法"
+}

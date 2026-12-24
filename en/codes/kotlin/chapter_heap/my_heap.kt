@@ -9,32 +9,32 @@ package chapter_heap
 import utils.printHeap
 import java.util.*
 
-/* Max heap */
+/* Max-heap */
 class MaxHeap(nums: MutableList<Int>?) {
-    // Use list instead of array, no need to consider capacity expansion
+    // Use a list instead of an array so it can grow as needed
     private val maxHeap = mutableListOf<Int>()
 
-    /* Constructor, build heap based on input list */
+    /* Constructor: build a heap from the input list */
     init {
-        // Add list elements to heap as is
+        // Copy the list elements into the heap in their original order
         maxHeap.addAll(nums!!)
-        // Heapify all nodes except leaf nodes
+        // Heapify all non-leaf nodes
         for (i in parent(size() - 1) downTo 0) {
             siftDown(i)
         }
     }
 
-    /* Get index of left child node */
+    /* Get the left child index */
     private fun left(i: Int): Int {
         return 2 * i + 1
     }
 
-    /* Get index of right child node */
+    /* Get the right child index */
     private fun right(i: Int): Int {
         return 2 * i + 2
     }
 
-    /* Get index of parent node */
+    /* Get the parent index */
     private fun parent(i: Int): Int {
         return (i - 1) / 2 // Floor division
     }
@@ -46,81 +46,81 @@ class MaxHeap(nums: MutableList<Int>?) {
         maxHeap[j] = temp
     }
 
-    /* Get heap size */
+    /* Get the heap size */
     fun size(): Int {
         return maxHeap.size
     }
 
-    /* Check if heap is empty */
+    /* Check whether the heap is empty */
     fun isEmpty(): Boolean {
-        /* Check if heap is empty */
+        /* Check whether the heap is empty */
         return size() == 0
     }
 
-    /* Access top element */
+    /* Peek at the root */
     fun peek(): Int {
         return maxHeap[0]
     }
 
-    /* Element enters heap */
+    /* Push an element onto the heap */
     fun push(_val: Int) {
-        // Add node
+        // Add a node
         maxHeap.add(_val)
-        // Heapify from bottom to top
+        // Sift up
         siftUp(size() - 1)
     }
 
-    /* Starting from node i, heapify from bottom to top */
+    /* Sift up from node i */
     private fun siftUp(it: Int) {
-        // Kotlin function parameters are immutable, so create temporary variable
+        // Kotlin function parameters are read-only, so create a temporary variable
         var i = it
         while (true) {
-            // Get parent node of node i
+            // Get the parent of node i
             val p = parent(i)
-            // When "crossing root node" or "node needs no repair", end heapify
+            // Stop sifting at the root or when the node already satisfies the heap property
             if (p < 0 || maxHeap[i] <= maxHeap[p]) break
-            // Swap two nodes
+            // Swap the two nodes
             swap(i, p)
-            // Loop upward heapify
+            // Continue sifting up
             i = p
         }
     }
 
-    /* Element exits heap */
+    /* Pop an element from the heap */
     fun pop(): Int {
-        // Handle empty case
+        // Handle an empty heap
         if (isEmpty()) throw IndexOutOfBoundsException()
-        // Delete node
+        // Swap the root and the rightmost leaf (the first and last elements)
         swap(0, size() - 1)
-        // Remove node
+        // Remove the node
         val _val = maxHeap.removeAt(size() - 1)
-        // Return top element
+        // Sift down
         siftDown(0)
-        // Return heap top element
+        // Return the root element
         return _val
     }
 
-    /* Starting from node i, heapify from top to bottom */
+    /* Sift down from node i */
     private fun siftDown(it: Int) {
-        // Kotlin function parameters are immutable, so create temporary variable
+        // Kotlin function parameters are read-only, so create a temporary variable
         var i = it
         while (true) {
-            // If node i is largest or indices l, r are out of bounds, no need to continue heapify, break
+            // Store the index of the largest of nodes i, l, and r in ma
             val l = left(i)
             val r = right(i)
             var ma = i
             if (l < size() && maxHeap[l] > maxHeap[ma]) ma = l
             if (r < size() && maxHeap[r] > maxHeap[ma]) ma = r
-            // Swap two nodes
+            // Stop if i is already largest or both child indices l and r are out of bounds
             if (ma == i) break
-            // Swap two nodes
+            // Swap the two nodes
             swap(i, ma)
-            // Loop downwards heapification
+            // Continue sifting down
             i = ma
         }
     }
 
-    /* Driver Code */
+    /* Print the heap as a binary tree */
     fun print() {
         val queue = PriorityQueue { a: Int, b: Int -> b - a }
         queue.addAll(maxHeap)
@@ -128,33 +128,33 @@ class MaxHeap(nums: MutableList<Int>?) {
     }
 }
 
-/* Driver Code */
+/* Driver code */
 fun main() {
-    /* Consider negating the elements before entering the heap, which can reverse the size relationship, thus implementing max heap */
+    /* Initialize a max-heap */
     val maxHeap = MaxHeap(mutableListOf(9, 8, 6, 6, 7, 5, 2, 1, 4, 3, 6, 2))
-    println("\nAfter inputting list and building heap")
+    println("\nHeap built from the input list:")
     maxHeap.print()
 
-    /* Check if heap is empty */
+    /* Get the root element */
     var peek = maxHeap.peek()
-    print("\nHeap top element is $peek\n")
+    print("\nRoot element: $peek\n")
 
-    /* Element enters heap */
+    /* Push an element onto the heap */
     val _val = 7
     maxHeap.push(_val)
-    print("\nAfter element $_val pushes to heap\n")
+    print("\nHeap after pushing $_val:\n")
     maxHeap.print()
 
-    /* Time complexity is O(n), not O(nlogn) */
+    /* Pop the root */
     peek = maxHeap.pop()
-    print("\nAfter heap top element $peek pops from heap\n")
+    print("\nHeap after popping the root ($peek):\n")
     maxHeap.print()
 
-    /* Get heap size */
+    /* Get the heap size */
     val size = maxHeap.size()
-    print("\nHeap size is $size\n")
+    print("\nNumber of elements in the heap: $size\n")
 
-    /* Check if heap is empty */
+    /* Check whether the heap is empty */
     val isEmpty = maxHeap.isEmpty()
-    print("\nIs heap empty $isEmpty\n")
+    print("\nIs the heap empty? $isEmpty\n")
 }

@@ -10,35 +10,35 @@ import utils.Vertex
 import java.util.*
 
 /* Breadth-first traversal */
-// Use adjacency list to represent the graph, in order to obtain all adjacent vertices of a specified vertex
+// Represent the graph with an adjacency list to look up all neighbors of a given vertex
 fun graphBFS(graph: GraphAdjList, startVet: Vertex): MutableList<Vertex?> {
-    // Vertex traversal sequence
+    // Vertex traversal order
     val res = mutableListOf<Vertex?>()
-    // Hash set for recording vertices that have been visited
+    // Use a hash set to track visited vertices
     val visited = HashSet<Vertex>()
     visited.add(startVet)
-    // Queue used to implement BFS
+    // Use a queue for BFS
     val que = LinkedList<Vertex>()
     que.offer(startVet)
-    // Starting from vertex vet, loop until all vertices are visited
+    // Starting at vertex vet, loop until all reachable vertices have been visited
     while (!que.isEmpty()) {
         val vet = que.poll() // Dequeue the front vertex
-        res.add(vet)         // Record visited vertex
-        // Traverse all adjacent vertices of this vertex
+        res.add(vet)         // Record the visited vertex
+        // Iterate over all neighbors of this vertex
         for (adjVet in graph.adjList[vet]!!) {
             if (visited.contains(adjVet))
-                continue        // Skip vertices that have been visited
-            que.offer(adjVet)   // Only enqueue unvisited vertices
-            visited.add(adjVet) // Mark this vertex as visited
+                continue        // Skip visited vertices
+            que.offer(adjVet)   // Enqueue only unvisited vertices
+            visited.add(adjVet) // Mark the vertex as visited
         }
     }
-    // Return vertex traversal sequence
+    // Return the vertex traversal order
     return res
 }
 
-/* Driver Code */
+/* Driver code */
 fun main() {
-    /* Add edge */
+    /* Initialize an undirected graph */
     val v = Vertex.valsToVets(intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9))
     val edges = arrayOf(
         arrayOf(v[0], v[1]),
@@ -55,11 +55,11 @@ fun main() {
         arrayOf(v[7], v[8])
     )
     val graph = GraphAdjList(edges)
-    println("\nAfter initialization, graph is")
+    println("\nGraph after initialization:")
     graph.print()
 
     /* Breadth-first traversal */
     val res = graphBFS(graph, v[0]!!)
-    println("\nBreadth-first traversal (BFS) vertex sequence is")
+    println("\nBreadth-first search (BFS) visits the vertices in this order:")
     println(Vertex.vetsToVals(res))
 }

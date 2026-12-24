@@ -6,9 +6,9 @@ Author: krahets (krahets@163.com)
 
 
 def sift_down(nums: list[int], n: int, i: int):
-    """Heap length is n, start heapifying node i, from top to bottom"""
+    """Sift down from node i in a heap of size n"""
     while True:
-        # Determine the largest node among i, l, r, noted as ma
+        # Let ma be the index of the largest of nodes i, l, and r
         l = 2 * i + 1
         r = 2 * i + 2
         ma = i
@@ -16,25 +16,25 @@ def sift_down(nums: list[int], n: int, i: int):
             ma = l
         if r < n and nums[r] > nums[ma]:
             ma = r
-        # If node i is the largest or indices l, r are out of bounds, no further heapification needed, break
+        # Stop if i is the largest or both child indices l and r are out of bounds
         if ma == i:
             break
-        # Swap two nodes
+        # Swap the two nodes
         nums[i], nums[ma] = nums[ma], nums[i]
-        # Loop downwards heapification
+        # Continue sifting down
         i = ma
 
 
 def heap_sort(nums: list[int]):
     """Heap sort"""
-    # Build heap operation: heapify all nodes except leaves
+    # Build the heap by sifting down from each non-leaf node
     for i in range(len(nums) // 2 - 1, -1, -1):
         sift_down(nums, len(nums), i)
-    # Extract the largest element from the heap and repeat for n-1 rounds
+    # Extract the maximum from the heap in each of n-1 rounds
     for i in range(len(nums) - 1, 0, -1):
-        # Swap the root node with the rightmost leaf node (swap the first element with the last element)
+        # Swap the root and rightmost leaf (the first and last elements)
         nums[0], nums[i] = nums[i], nums[0]
-        # Start heapifying the root node, from top to bottom
+        # Sift down from the root
         sift_down(nums, i, 0)
 
 

@@ -7,38 +7,38 @@
 import '../utils/vertex.dart';
 import 'graph_adjacency_list.dart';
 
-/* Depth-first traversal helper function */
+/* Helper for depth-first traversal */
 void dfs(
   GraphAdjList graph,
   Set<Vertex> visited,
   List<Vertex> res,
   Vertex vet,
 ) {
-  res.add(vet); // Record visited vertex
-  visited.add(vet); // Mark this vertex as visited
-  // Traverse all adjacent vertices of this vertex
+  res.add(vet); // Record the visited vertex
+  visited.add(vet); // Mark the vertex as visited
+  // Iterate over all neighbors of this vertex
   for (Vertex adjVet in graph.adjList[vet]!) {
     if (visited.contains(adjVet)) {
-      continue; // Skip vertices that have been visited
+      continue; // Skip visited vertices
     }
-    // Recursively visit adjacent vertices
+    // Visit neighbors recursively
     dfs(graph, visited, res, adjVet);
   }
 }
 
 /* Depth-first traversal */
 List<Vertex> graphDFS(GraphAdjList graph, Vertex startVet) {
-  // Vertex traversal sequence
+  // Vertex traversal order
   List<Vertex> res = [];
-  // Hash set for recording vertices that have been visited
+  // Use a hash set to track visited vertices
   Set<Vertex> visited = {};
   dfs(graph, visited, res, startVet);
   return res;
 }
 
-/* Driver Code */
+/* Driver code */
 void main() {
-  /* Add edge */
+  /* Initialize an undirected graph */
   List<Vertex> v = Vertex.valsToVets([0, 1, 2, 3, 4, 5, 6]);
   List<List<Vertex>> edges = [
     [v[0], v[1]],
@@ -49,11 +49,11 @@ void main() {
     [v[5], v[6]],
   ];
   GraphAdjList graph = GraphAdjList(edges);
-  print("\nAfter initialization, graph is");
+  print("\nGraph after initialization:");
   graph.printAdjList();
 
   /* Depth-first traversal */
   List<Vertex> res = graphDFS(graph, v[0]);
-  print("\nDepth-first traversal (DFS) vertex sequence is");
+  print("\nDepth-first search (DFS) visits the vertices in this order:");
   print(Vertex.vetsToVals(res));
 }

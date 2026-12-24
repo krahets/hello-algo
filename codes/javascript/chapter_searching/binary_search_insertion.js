@@ -33,7 +33,7 @@ function binarySearchInsertion(nums, target) {
         } else if (nums[m] > target) {
             j = m - 1; // target 在区间 [i, m-1] 中
         } else {
-            j = m - 1; // 首个小于 target 的元素在区间 [i, m-1] 中
+            j = m - 1; // 最右一个小于 target 的元素在区间 [i, m-1] 中
         }
     }
     // 返回插入点 i
@@ -41,22 +41,24 @@ function binarySearchInsertion(nums, target) {
 }
 
 /* Driver Code */
-// 无重复元素的数组
-let nums = [1, 3, 6, 8, 12, 15, 23, 26, 31, 35];
-console.log('\n数组 nums = ' + nums);
-// 二分查找插入点
-for (const target of [6, 9]) {
-    const index = binarySearchInsertionSimple(nums, target);
-    console.log('元素 ' + target + ' 的插入点的索引为 ' + index);
-}
+if (require.main === module) {
+    // 无重复元素的数组
+    let nums = [1, 3, 6, 8, 12, 15, 23, 26, 31, 35];
+    console.log('\n数组 nums = ' + nums);
+    // 二分查找插入点
+    for (const target of [6, 9]) {
+        const index = binarySearchInsertionSimple(nums, target);
+        console.log('元素 ' + target + ' 的插入点的索引为 ' + index);
+    }
 
-// 包含重复元素的数组
-nums = [1, 3, 6, 6, 6, 6, 6, 10, 12, 15];
-console.log('\n数组 nums = ' + nums);
-// 二分查找插入点
-for (const target of [2, 6, 20]) {
-    const index = binarySearchInsertion(nums, target);
-    console.log('元素 ' + target + ' 的插入点的索引为 ' + index);
+    // 包含重复元素的数组
+    nums = [1, 3, 6, 6, 6, 6, 6, 10, 12, 15];
+    console.log('\n数组 nums = ' + nums);
+    // 二分查找插入点
+    for (const target of [2, 6, 20]) {
+        const index = binarySearchInsertion(nums, target);
+        console.log('元素 ' + target + ' 的插入点的索引为 ' + index);
+    }
 }
 
 module.exports = {

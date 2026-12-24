@@ -48,24 +48,20 @@ class HashMapOpenAddressing {
     private findBucket(key: number): number {
         let index = this.hashFunc(key);
         let firstTombstone = -1;
-        // 线性探测，当遇到空桶时跳出
-        while (this.buckets[index] !== null) {
-            // 若遇到 key ，返回对应的桶索引
-            if (this.buckets[index]!.key === key) {
+        for (let i = 0; i < this.capacity; i++) {
+            const bucket = this.buckets[index];
+            if (bucket === null) break;
+            // 记录遇到的首个删除标记
+            if (bucket === this.TOMBSTONE) {
+                if (firstTombstone === -1) firstTombstone = index;
+            } else if (bucket.key === key) {
                 // 若之前遇到了删除标记，则将键值对移动至该索引处
                 if (firstTombstone !== -1) {
-                    this.buckets[firstTombstone] = this.buckets[index];
+                    this.buckets[firstTombstone] = bucket;
                     this.buckets[index] = this.TOMBSTONE;
                     return firstTombstone; // 返回移动后的桶索引
                 }
                 return index; // 返回桶索引
-            }
-            // 记录遇到的首个删除标记
-            if (
-                firstTombstone === -1 &&
-                this.buckets[index] === this.TOMBSTONE
-            ) {
-                firstTombstone = index;
             }
             // 计算桶索引，越过尾部则返回头部
             index = (index + 1) % this.capacity;

@@ -6,36 +6,36 @@
 
 #include "../utils/common.hpp"
 
-/* ドライバーコード */
+/* 実行例 */
 int main() {
-    /* キューを初期化 */
+    /* キューを初期化する */
     queue<int> queue;
 
-    /* 要素エンキュー */
+    /* 要素をキューに追加する */
     queue.push(1);
     queue.push(3);
     queue.push(2);
     queue.push(5);
     queue.push(4);
-    cout << "Queue queue = ";
+    cout << "キュー queue = ";
     printQueue(queue);
 
-    /* 先頭要素にアクセス */
+    /* キューの先頭要素を参照する */
     int front = queue.front();
-    cout << "Front element of the queue front = " << front << endl;
+    cout << "先頭要素 front = " << front << endl;
 
-    /* 要素デキュー */
+    /* キューから要素を取り出す */
     queue.pop();
-    cout << "Element dequeued = " << front << ", after dequeuing";
+    cout << "デキューした要素 front = " << front << "、デキュー後の queue = ";
     printQueue(queue);
 
-    /* キューの長さを取得 */
+    /* キューの要素数を取得する */
     int size = queue.size();
-    cout << "Length of the queue size = " << size << endl;
+    cout << "キューの要素数 size = " << size << endl;
 
-    /* キューが空かどうかを判定 */
+    /* キューが空かどうかを判定する */
     bool empty = queue.empty();
-    cout << "Is the queue empty = " << empty << endl;
+    cout << "キューは空か = " << empty << endl;
 
     return 0;
 }

@@ -10,42 +10,42 @@ import (
 )
 
 func TestArrayHashMap(t *testing.T) {
-	/* Initialize hash table */
+	/* Initialize the hash table */
 	hmap := newArrayHashMap()
 
-	/* Add operation */
-	// Add key-value pair (key, value) to the hash table
+	/* Insert a key-value pair */
+	// Insert the pair (key, value) into the hash table
 	hmap.put(12836, "Xiao Ha")
 	hmap.put(15937, "Xiao Luo")
 	hmap.put(16750, "Xiao Suan")
 	hmap.put(13276, "Xiao Fa")
 	hmap.put(10583, "Xiao Ya")
-	fmt.Println("\nAfter adding is complete, hash table is\nKey -> Value")
+	fmt.Println("\nHash table after insertion:\nKey -> Value")
 	hmap.print()
 
-	/* Query operation */
-	// Input key into hash table to get value
+	/* Look up a value */
+	// Look up key in the hash table to get value
 	name := hmap.get(15937)
-	fmt.Println("\nInput student ID 15937, query name " + name)
+	fmt.Println("\nName for student ID 15937: " + name)
 
-	/* Remove operation */
-	// Remove key-value pair (key, value) from hash table
+	/* Remove a key-value pair */
+	// Remove the pair (key, value) from the hash table
 	hmap.remove(10583)
-	fmt.Println("\nAfter removing 10583, hash table is\nKey -> Value")
+	fmt.Println("\nHash table after removing 10583:\nKey -> Value")
 	hmap.print()
 
-	/* Traverse hash table */
-	fmt.Println("\nTraverse key-value pairs Key->Value")
+	/* Iterate over the hash table */
+	fmt.Println("\nIterate over key-value pairs (Key->Value)")
 	for _, kv := range hmap.pairSet() {
 		fmt.Println(kv.key, " -> ", kv.val)
 	}
 
-	fmt.Println("\nTraverse keys only Key")
+	fmt.Println("\nIterate over keys only")
 	for _, key := range hmap.keySet() {
 		fmt.Println(key)
 	}
 
-	fmt.Println("\nTraverse values only Value")
+	fmt.Println("\nIterate over values only")
 	for _, val := range hmap.valueSet() {
 		fmt.Println(val)
 	}

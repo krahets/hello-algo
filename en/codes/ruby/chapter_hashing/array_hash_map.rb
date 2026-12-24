@@ -14,11 +14,11 @@ class Pair
   end
 end
 
-### Hash map based on array ###
+### Array-based hash table ###
 class ArrayHashMap
   ### Constructor ###
   def initialize
-    # Initialize array with 100 buckets
+    # Initialize an array with 100 buckets
     @buckets = Array.new(100)
   end
 
@@ -27,7 +27,7 @@ class ArrayHashMap
     index = key % 100
   end
 
-  ### Query operation ###
+  ### Look up a value ###
   def get(key)
     index = hash_func(key)
     pair = @buckets[index]
@@ -36,17 +36,17 @@ class ArrayHashMap
     pair.val
   end
 
-  ### Add operation ###
+  ### Insert a key-value pair ###
   def put(key, val)
     pair = Pair.new(key, val)
     index = hash_func(key)
     @buckets[index] = pair
   end
 
-  ### Delete operation ###
+  ### Remove a key-value pair ###
   def remove(key)
     index = hash_func(key)
-    # Set to nil to delete
+    # Set the slot to nil to remove the entry
     @buckets[index] = nil
   end
 
@@ -71,50 +71,50 @@ class ArrayHashMap
     result
   end
 
-  ### Print hash table ###
+  ### Print the hash table ###
   def print
     @buckets.each { |pair| puts "#{pair.key} -> #{pair.val}" unless pair.nil? }
   end
 end
 
-### Driver Code ###
+### Driver code ###
 if __FILE__ == $0
-  # Initialize hash table
+  # Initialize the hash table
   hmap = ArrayHashMap.new
 
-  # Add operation
-  # Add key-value pair (key, value) to the hash table
+  # Insert a key-value pair
+  # Insert the pair (key, value) into the hash table
   hmap.put(12836, "Xiao Ha")
   hmap.put(15937, "Xiao Luo")
   hmap.put(16750, "Xiao Suan")
   hmap.put(13276, "Xiao Fa")
   hmap.put(10583, "Xiao Ya")
-  puts "\nAfter adding is complete, hash table is\nKey -> Value"
+  puts "\nHash table after insertion:\nKey -> Value"
   hmap.print
 
-  # Query operation
-  # Input key to hash table, get value
+  # Look up a value
+  # Look up key in the hash table to get value
   name = hmap.get(15937)
-  puts "\nInput student ID 15937, found name #{name}"
+  puts "\nName for student ID 15937: #{name}"
 
-  # Remove operation
-  # Delete key-value pair (key, value) from hash table
+  # Remove a key-value pair
+  # Remove the pair (key, value) from the hash table
   hmap.remove(10583)
-  puts "\nAfter removing 10583, hash table is\nKey -> Value"
+  puts "\nHash table after removing 10583:\nKey -> Value"
   hmap.print
 
-  # Traverse hash table
-  puts "\nTraverse key-value pairs Key->Value"
+  # Iterate over the hash table
+  puts "\nIterate over key-value pairs (Key->Value)"
   for pair in hmap.entry_set
     puts "#{pair.key} -> #{pair.val}"
   end
 
-  puts "\nTraverse keys separately"
+  puts "\nIterate over keys only"
   for key in hmap.key_set
     puts key
   end
 
-  puts "\nTraverse values only Value"
+  puts "\nIterate over values only"
   for val in hmap.value_set
     puts val
   end

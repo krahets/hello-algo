@@ -7,24 +7,24 @@ Author: krahets (krahets@163.com)
 
 def backtrack(choices: list[int], state: int, n: int, res: list[int]) -> int:
     """Backtracking"""
-    # When climbing to the n-th stair, add 1 to the solution count
+    # Count one more way when we reach stair n
     if state == n:
         res[0] += 1
-    # Traverse all choices
+    # Iterate over all choices
     for choice in choices:
-        # Pruning: not allowed to go beyond the n-th stair
+        # Prune moves that would overshoot stair n
         if state + choice > n:
             continue
-        # Attempt: make a choice, update state
+        # Try a choice and update the state
         backtrack(choices, state + choice, n, res)
-        # Backtrack
+        # Undo the choice
 
 
 def climbing_stairs_backtrack(n: int) -> int:
-    """Climbing stairs: Backtracking"""
-    choices = [1, 2]  # Can choose to climb up 1 or 2 stairs
-    state = 0  # Start climbing from the 0-th stair
-    res = [0]  # Use res[0] to record the solution count
+    """Climbing stairs with backtracking"""
+    choices = [1, 2]  # Each move can climb 1 or 2 stairs
+    state = 0  # Start at stair 0
+    res = [0]  # Store the number of ways in res[0]
     backtrack(choices, state, n, res)
     return res[0]
 
@@ -34,4 +34,4 @@ if __name__ == "__main__":
     n = 9
 
     res = climbing_stairs_backtrack(n)
-    print(f"Climbing {n} stairs has {res} solutions")
+    print(f"Climbing {n} stairs: {res} ways")

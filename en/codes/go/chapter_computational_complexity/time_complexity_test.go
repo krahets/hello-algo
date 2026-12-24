@@ -11,38 +11,38 @@ import (
 
 func TestTimeComplexity(t *testing.T) {
 	n := 8
-	fmt.Println("Input data size n =", n)
+	fmt.Println("Input size n =", n)
 
 	count := constant(n)
-	fmt.Println("Number of constant-order operations =", count)
+	fmt.Println("Constant operation count =", count)
 
 	count = linear(n)
-	fmt.Println("Number of linear-order operations =", count)
+	fmt.Println("Linear operation count =", count)
 	count = arrayTraversal(make([]int, n))
-	fmt.Println("Number of linear-order (array traversal) operations =", count)
+	fmt.Println("Linear operation count (array traversal) =", count)
 
 	count = quadratic(n)
-	fmt.Println("Number of quadratic-order operations =", count)
+	fmt.Println("Quadratic operation count =", count)
 	nums := make([]int, n)
 	for i := 0; i < n; i++ {
 		nums[i] = n - i
 	}
 	count = bubbleSort(nums)
-	fmt.Println("Number of quadratic-order (bubble sort) operations =", count)
+	fmt.Println("Quadratic operation count (bubble sort) =", count)
 
 	count = exponential(n)
-	fmt.Println("Number of exponential-order (loop implementation) operations =", count)
+	fmt.Println("Exponential operation count (iterative) =", count)
 	count = expRecur(n)
-	fmt.Println("Number of exponential-order (recursive implementation) operations =", count)
+	fmt.Println("Exponential operation count (recursive) =", count)
 
 	count = logarithmic(n)
-	fmt.Println("Number of logarithmic-order (loop implementation) operations =", count)
+	fmt.Println("Logarithmic operation count (iterative) =", count)
 	count = logRecur(n)
-	fmt.Println("Number of logarithmic-order (recursive implementation) operations =", count)
+	fmt.Println("Logarithmic operation count (recursive) =", count)
 
 	count = linearLogRecur(n)
-	fmt.Println("Number of linearithmic-order (recursive implementation) operations =", count)
+	fmt.Println("Linearithmic operation count (recursive) =", count)
 
 	count = factorialRecur(n)
-	fmt.Println("Number of factorial-order (recursive implementation) operations =", count)
+	fmt.Println("Factorial operation count (recursive) =", count)
 }

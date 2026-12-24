@@ -9,112 +9,114 @@ package chapter_stack_and_queue
 /* Doubly linked list node */
 class ListNode(var _val: Int) {
     // Node value
-    var next: ListNode? = null // Successor node reference
-    var prev: ListNode? = null // Predecessor node reference
+    var next: ListNode? = null // Reference to the next node
+    var prev: ListNode? = null // Reference to the previous node
 }
 
-/* Double-ended queue based on doubly linked list implementation */
+/* Deque backed by a doubly linked list */
 class LinkedListDeque {
-    private var front: ListNode? = null // Head node front
-    private var rear: ListNode? = null // Tail node rear
-    private var queSize: Int = 0 // Length of the double-ended queue
+    private var front: ListNode? = null // Head node (front)
+    private var rear: ListNode? = null // Tail node (rear)
+    private var queSize: Int = 0 // Deque size
 
-    /* Get the length of the double-ended queue */
+    /* Get the deque size */
     fun size(): Int {
         return queSize
     }
 
-    /* Check if the double-ended queue is empty */
+    /* Check whether the deque is empty */
     fun isEmpty(): Boolean {
         return size() == 0
     }
 
-    /* Enqueue operation */
+    /* Add an element at either end */
     fun push(num: Int, isFront: Boolean) {
         val node = ListNode(num)
-        // If the linked list is empty, make both front and rear point to node
+        // If the list is empty, point both front and rear at node
         if (isEmpty()) {
             rear = node
             front = rear
-            // Front of the queue enqueue operation
+            // Add at the front
         } else if (isFront) {
-            // Add node to the head of the linked list
+            // Link node at the head of the list
             front?.prev = node
             node.next = front
-            front = node // Update head node
-            // Rear of the queue enqueue operation
+            front = node // Update the head
+            // Add at the rear
         } else {
-            // Add node to the tail of the linked list
+            // Link node at the tail of the list
             rear?.next = node
             node.prev = rear
-            rear = node // Update tail node
+            rear = node // Update the tail
         }
-        queSize++ // Update queue length
+        queSize++ // Update the deque size
     }
 
-    /* Front of the queue enqueue */
+    /* Add an element at the front */
     fun pushFirst(num: Int) {
         push(num, true)
     }
 
-    /* Rear of the queue enqueue */
+    /* Add an element at the rear */
     fun pushLast(num: Int) {
         push(num, false)
     }
 
-    /* Dequeue operation */
+    /* Remove an element from either end */
     fun pop(isFront: Boolean): Int {
         if (isEmpty()) 
             throw IndexOutOfBoundsException()
         val _val: Int
-        // Temporarily store head node value
-        if (isFront) {
-            _val = front!!._val // Delete head node
-            // Delete head node
-            val fNext = front!!.next
-            if (fNext != null) {
-                fNext.prev = null
-                front!!.next = null
-            }
-            front = fNext // Update head node
-            // Temporarily store tail node value
-        } else {
-            _val = rear!!._val // Delete tail node
-            // Update tail node
-            val rPrev = rear!!.prev
-            if (rPrev != null) {
-                rPrev.next = null
-                rear!!.prev = null
-            }
-            rear = rPrev // Update tail node
+        // When the deque contains one element, the head and tail point to the same node
+        if (queSize == 1) {
+            _val = front!!._val
+            front = null
+            rear = null
         }
-        queSize-- // Update queue length
+        // Remove from the front
+        else if (isFront) {
+            _val = front!!._val // Save the head node's value
+            // Remove the head node
+            val fNext = front!!.next
+            fNext!!.prev = null
+            front!!.next = null
+            front = fNext // Update the head
+            // Remove from the rear
+        } else {
+            _val = rear!!._val // Save the tail node's value
+            // Remove the tail node
+            val rPrev = rear!!.prev
+            rPrev!!.next = null
+            rear!!.prev = null
+            rear = rPrev // Update the tail
+        }
+        queSize-- // Update the deque size
         return _val
     }
 
-    /* Rear of the queue dequeue */
+    /* Remove and return the front element */
     fun popFirst(): Int {
         return pop(true)
     }
 
-    /* Access rear of the queue element */
+    /* Remove and return the rear element */
     fun popLast(): Int {
         return pop(false)
     }
 
-    /* Return list for printing */
+    /* Peek at the front element */
     fun peekFirst(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return front!!._val
     }
 
-    /* Driver Code */
+    /* Peek at the rear element */
     fun peekLast(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return rear!!._val
     }
 
-    /* Return array for printing */
+    /* Return an array for printing */
     fun toArray(): IntArray {
         var node = front
         val res = IntArray(size())
@@ -126,38 +128,38 @@ class LinkedListDeque {
     }
 }
 
-/* Driver Code */
+/* Driver code */
 fun main() {
-    /* Get the length of the double-ended queue */
+    /* Initialize the deque */
     val deque = LinkedListDeque()
     deque.pushLast(3)
     deque.pushLast(2)
     deque.pushLast(5)
-    println("Deque deque = ${deque.toArray().contentToString()}")
+    println("deque = ${deque.toArray().contentToString()}")
 
-    /* Update element */
+    /* Peek at the front and rear elements */
     val peekFirst = deque.peekFirst()
-    println("Front element peekFirst = $peekFirst")
+    println("Front element (peekFirst) = $peekFirst")
     val peekLast = deque.peekLast()
-    println("Rear element peekLast = $peekLast")
+    println("Rear element (peekLast) = $peekLast")
 
-    /* Elements enqueue */
+    /* Add elements to the deque */
     deque.pushLast(4)
-    println("After element 4 enqueues at rear, deque = ${deque.toArray().contentToString()}")
+    println("After adding 4 at the rear, deque = ${deque.toArray().contentToString()}")
     deque.pushFirst(1)
-    println("After element 1 enqueues at front, deque = ${deque.toArray().contentToString()}")
+    println("After adding 1 at the front, deque = ${deque.toArray().contentToString()}")
 
-    /* Element dequeue */
+    /* Remove elements from both ends */
     val popLast = deque.popLast()
-    println("Dequeue rear element = ${popLast}, after rear dequeue deque = ${deque.toArray().contentToString()}")
+    println("Removed from the rear = ${popLast}, deque after removal = ${deque.toArray().contentToString()}")
     val popFirst = deque.popFirst()
-    println("Dequeue front element = ${popFirst}, after front dequeue deque = ${deque.toArray().contentToString()}")
+    println("Removed from the front = ${popFirst}, deque after removal = ${deque.toArray().contentToString()}")
 
-    /* Get the length of the double-ended queue */
+    /* Get the deque size */
     val size = deque.size()
-    println("Deque length size = $size")
+    println("Deque size = $size")
 
-    /* Check if the double-ended queue is empty */
+    /* Check whether the deque is empty */
     val isEmpty = deque.isEmpty()
-    println("Is deque empty = $isEmpty")
+    println("Deque is empty = $isEmpty")
 }

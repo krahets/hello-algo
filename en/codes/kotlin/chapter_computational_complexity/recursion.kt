@@ -10,28 +10,28 @@ import java.util.*
 
 /* Recursion */
 fun recur(n: Int): Int {
-    // Termination condition
+    // Base case
     if (n == 1)
         return 1
-    // Descend: recursive call
+    // Descend: make a recursive call
     val res = recur(n - 1)
-    // Return: return result
+    // Unwind: return the result
     return n + res
 }
 
-/* Simulate recursion using iteration */
+/* Simulate recursion with iteration */
 fun forLoopRecur(n: Int): Int {
-    // Use an explicit stack to simulate the system call stack
+    // Use an explicit stack to simulate the call stack
     val stack = Stack<Int>()
     var res = 0
-    // Descend: recursive call
+    // Descend: make a recursive call
     for (i in n downTo 0) {
-        // Simulate "recurse" with "push"
+        // Push to simulate descending
         stack.push(i)
     }
-    // Return: return result
+    // Unwind: return the result
     while (stack.isNotEmpty()) {
-        // Simulate "return" with "pop"
+        // Pop to simulate unwinding
         res += stack.pop()
     }
     // res = 1+2+3+...+n
@@ -40,22 +40,22 @@ fun forLoopRecur(n: Int): Int {
 
 /* Tail recursion */
 tailrec fun tailRecur(n: Int, res: Int): Int {
-    // Add tailrec keyword to enable tail recursion optimization
-    // Termination condition
+    // Add the tailrec keyword to enable tail-call optimization
+    // Base case
     if (n == 0)
         return res
-    // Tail recursive call
+    // Tail call
     return tailRecur(n - 1, res + n)
 }
 
-/* Fibonacci sequence: recursion */
+/* Fibonacci sequence using recursion */
 fun fib(n: Int): Int {
-    // Termination condition f(1) = 0, f(2) = 1
+    // Base cases: f(1) = 0, f(2) = 1
     if (n == 1 || n == 2)
         return n - 1
-    // Recursive call f(n) = f(n-1) + f(n-2)
+    // Recursive calls: f(n) = f(n-1) + f(n-2)
     val res = fib(n - 1) + fib(n - 2)
-    // Return result f(n)
+    // Return the result f(n)
     return res
 }
 
@@ -65,14 +65,14 @@ fun main() {
     var res: Int
 
     res = recur(n)
-    println("\nRecursion sum result res = $res")
+    println("\nRecursive sum: res = $res")
 
     res = forLoopRecur(n)
-    println("\nUsing iteration to simulate recursion sum result res = $res")
+    println("\nSum using simulated recursion: res = $res")
 
     res = tailRecur(n, 0)
-    println("\nTail recursion sum result res = $res")
+    println("\nTail-recursive sum: res = $res")
 
     res = fib(n)
-    println("\nThe ${n}th Fibonacci number is $res")
+    println("\nFibonacci term $n is $res")
 }

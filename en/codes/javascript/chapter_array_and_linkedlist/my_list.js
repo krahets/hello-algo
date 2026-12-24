@@ -6,94 +6,94 @@
 
 /* List class */
 class MyList {
-    #arr = new Array(); // Array (stores list elements)
+    #arr = new Array(); // Array that stores the list elements
     #capacity = 10; // List capacity
     #size = 0; // List length (current number of elements)
-    #extendRatio = 2; // Multiple by which the list capacity is extended each time
+    #extendRatio = 2; // Factor by which the list capacity grows
 
     /* Constructor */
     constructor() {
         this.#arr = new Array(this.#capacity);
     }
 
-    /* Get list length (current number of elements) */
+    /* Get the list length (current number of elements)*/
     size() {
         return this.#size;
     }
 
-    /* Get list capacity */
+    /* Get the list capacity */
     capacity() {
         return this.#capacity;
     }
 
-    /* Update element */
+    /* Access an element */
     get(index) {
-        // If the index is out of bounds, throw an exception, as below
+        // Throw an exception if the index is out of bounds, here and below
         if (index < 0 || index >= this.#size) throw new Error('Index out of bounds');
         return this.#arr[index];
     }
 
-    /* Add elements at the end */
+    /* Update an element */
     set(index, num) {
         if (index < 0 || index >= this.#size) throw new Error('Index out of bounds');
         this.#arr[index] = num;
     }
 
-    /* Direct traversal of list elements */
+    /* Append an element */
     add(num) {
-        // If length equals capacity, need to expand
+        // Increase capacity if the length equals the capacity
         if (this.#size === this.#capacity) {
             this.extendCapacity();
         }
-        // Add new element to end of list
+        // Append the new element to the list
         this.#arr[this.#size] = num;
         this.#size++;
     }
 
-    /* Sort list */
+    /* Insert an element in the middle */
     insert(index, num) {
         if (index < 0 || index >= this.#size) throw new Error('Index out of bounds');
-        // When the number of elements exceeds capacity, trigger the extension mechanism
+        // Increase capacity when the elements would no longer fit
         if (this.#size === this.#capacity) {
             this.extendCapacity();
         }
-        // Move all elements after index index forward by one position
+        // Shift the elements from index onward one position to the right
         for (let j = this.#size - 1; j >= index; j--) {
             this.#arr[j + 1] = this.#arr[j];
         }
-        // Update the number of elements
+        // Update the element count
         this.#arr[index] = num;
         this.#size++;
     }
 
-    /* Remove element */
+    /* Remove an element */
     remove(index) {
         if (index < 0 || index >= this.#size) throw new Error('Index out of bounds');
         let num = this.#arr[index];
-        // Create a new array with length _extend_ratio times the original array, and copy the original array to the new array
+        // Shift the elements after index one position to the left
         for (let j = index; j < this.#size - 1; j++) {
             this.#arr[j] = this.#arr[j + 1];
         }
-        // Update the number of elements
+        // Update the element count
         this.#size--;
         // Return the removed element
         return num;
     }
 
-    /* Driver Code */
+    /* Increase the list capacity */
     extendCapacity() {
-        // Create a new array with length extendRatio times the original array and copy the original array to the new array
+        // Create an array extendRatio times as long and copy the original array into it
         this.#arr = this.#arr.concat(
             new Array(this.capacity() * (this.#extendRatio - 1))
         );
-        // Add elements at the end
+        // Update the list capacity
         this.#capacity = this.#arr.length;
     }
 
-    /* Convert list to array */
+    /* Convert the list to an array */
     toArray() {
         let size = this.size();
-        // Elements enqueue
+        // Convert only the elements within the current list length
         const arr = new Array(size);
         for (let i = 0; i < size; i++) {
             arr[i] = this.get(i);
@@ -103,9 +103,9 @@ class MyList {
 }
 
 /* Driver Code */
-/* Initialize list */
+/* Initialize the list */
 const nums = new MyList();
-/* Direct traversal of list elements */
+/* Append an element */
 nums.add(1);
 nums.add(3);
 nums.add(2);
@@ -115,27 +115,27 @@ console.log(
     `List nums = ${nums.toArray()}, capacity = ${nums.capacity()}, length = ${nums.size()}`
 );
 
-/* Sort list */
+/* Insert an element in the middle */
 nums.insert(3, 6);
-console.log(`Insert number 6 at index 3, get nums = ${nums.toArray()}`);
+console.log(`After inserting 6 at index 3, nums = ${nums.toArray()}`);
 
-/* Remove element */
+/* Remove an element */
 nums.remove(3);
-console.log(`Delete element at index 3, get nums = ${nums.toArray()}`);
+console.log(`After removing the element at index 3, nums = ${nums.toArray()}`);
 
-/* Update element */
+/* Access an element */
 const num = nums.get(1);
-console.log(`Access element at index 1, get num = ${num}`);
+console.log(`Reading index 1 gives num = ${num}`);
 
-/* Add elements at the end */
+/* Update an element */
 nums.set(1, 0);
-console.log(`Update element at index 1 to 0, get nums = ${nums.toArray()}`);
+console.log(`After setting the element at index 1 to 0, nums = ${nums.toArray()}`);
 
-/* Test capacity expansion mechanism */
+/* Test capacity growth */
 for (let i = 0; i < 10; i++) {
-    // At i = 5, the list length will exceed the list capacity, triggering the expansion mechanism
+    // At i = 5, the list length would exceed its capacity, so the list grows
     nums.add(i);
 }
 console.log(
-    `After expansion, list nums = ${nums.toArray()}, capacity = ${nums.capacity()}, length = ${nums.size()}`
+    `After increasing capacity, nums = ${nums.toArray()}, capacity = ${nums.capacity()}, length = ${nums.size()}`
 );

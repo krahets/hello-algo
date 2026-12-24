@@ -8,42 +8,42 @@ import utils
 
 @main
 enum HashMap {
-    /* Driver Code */
+    /* Driver code */
     static func main() {
-        /* Initialize hash table */
+        /* Initialize the hash table */
         var map: [Int: String] = [:]
 
-        /* Add operation */
-        // Add key-value pair (key, value) to the hash table
+        /* Insert a key-value pair */
+        // Insert the pair (key, value) into the hash table
         map[12836] = "Xiao Ha"
         map[15937] = "Xiao Luo"
         map[16750] = "Xiao Suan"
         map[13276] = "Xiao Fa"
         map[10583] = "Xiao Ya"
-        print("\nAfter adding is complete, hash table is\nKey -> Value")
+        print("\nHash table after insertion:\nKey -> Value")
         PrintUtil.printHashMap(map: map)
 
-        /* Query operation */
-        // Input key into hash table to get value
+        /* Look up a value */
+        // Look up key in the hash table to get value
         let name = map[15937]!
-        print("\nInput student ID 15937, found name \(name)")
+        print("\nName for student ID 15937: \(name)")
 
-        /* Remove operation */
-        // Remove key-value pair (key, value) from hash table
+        /* Remove a key-value pair */
+        // Remove the pair (key, value) from the hash table
         map.removeValue(forKey: 10583)
-        print("\nAfter removing 10583, hash table is\nKey -> Value")
+        print("\nHash table after removing 10583:\nKey -> Value")
         PrintUtil.printHashMap(map: map)
 
-        /* Traverse hash table */
-        print("\nTraverse key-value pairs Key->Value")
+        /* Iterate over the hash table */
+        print("\nIterate over key-value pairs (Key->Value)")
         for (key, value) in map {
             print("\(key) -> \(value)")
         }
-        print("\nTraverse keys only Key")
+        print("\nIterate over keys only")
         for key in map.keys {
             print(key)
         }
-        print("\nTraverse values only Value")
+        print("\nIterate over values only")
         for value in map.values {
             print(value)
         }

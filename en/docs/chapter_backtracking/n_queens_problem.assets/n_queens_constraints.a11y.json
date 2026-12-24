@@ -1,0 +1,79 @@
+{
+  "context": [
+    "A chess queen can attack a piece at any distance along its row, column, or either diagonal. On this 4×4 board, rows are numbered from top to bottom and columns from left to right, both starting at 1."
+  ],
+  "description": [
+    "The left board has a queen at row 2, column 2, or (2, 2). No other queen can occupy a square in that row, column, or either diagonal. These four lines rule out 11 other squares in all.",
+    "The right board shows a valid placement. The first table lists the squares ruled out by the queen on the left board. The second gives the chosen column in each row of the right board."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_backtracking/n_queens_problem.assets/n_queens_constraints.png",
+      "explanation": "A valid placement satisfies all four constraints at once: no shared row, column, upper-left to lower-right diagonal, or upper-right to lower-left diagonal. Placing one queen per row automatically prevents row conflicts, but the column and both diagonals still need checking.",
+      "id": "source-364",
+      "title": "Queens cannot share a row, column, or diagonal"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "The left board shows the 11 squares that a single queen rules out along its row, column, and two diagonals. The right board shows a four-queens solution that satisfies every constraint.",
+  "tables": [
+    {
+      "caption": "Squares ruled out by the queen at (2,2), using coordinates starting at 1",
+      "headers": [
+        "Direction",
+        "Squares under attack",
+        "Number of squares"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "Same row",
+          "(2,1), (2,3), (2,4)",
+          "3"
+        ],
+        [
+          "Same column",
+          "(1,2), (3,2), (4,2)",
+          "3"
+        ],
+        [
+          "Main diagonal (upper left to lower right)",
+          "(1,1), (3,3), (4,4)",
+          "3"
+        ],
+        [
+          "Other diagonal (upper right to lower left)",
+          "(1,3), (3,1)",
+          "2"
+        ]
+      ]
+    },
+    {
+      "caption": "Valid placement on the right board",
+      "headers": [
+        "Row",
+        "Column containing the queen"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "2",
+          "4"
+        ],
+        [
+          "3",
+          "1"
+        ],
+        [
+          "4",
+          "3"
+        ]
+      ]
+    }
+  ],
+  "title": "Queens cannot share a row, column, or diagonal"
+}

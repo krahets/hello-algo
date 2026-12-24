@@ -4,7 +4,9 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
-/* Additive hash */
+import 'dart:convert';
+
+/* Additive hashing */
 int addHash(String key) {
   int hash = 0;
   final int MODULUS = 1000000007;
@@ -14,7 +16,7 @@ int addHash(String key) {
   return hash;
 }
 
-/* Multiplicative hash */
+/* Multiplicative hashing */
 int mulHash(String key) {
   int hash = 0;
   final int MODULUS = 1000000007;
@@ -24,17 +26,17 @@ int mulHash(String key) {
   return hash;
 }
 
-/* XOR hash */
+/* XOR hashing */
 int xorHash(String key) {
   int hash = 0;
   final int MODULUS = 1000000007;
-  for (int i = 0; i < key.length; i++) {
-    hash ^= key.codeUnitAt(i);
+  for (final b in utf8.encode(key)) {
+    hash ^= b;
   }
-  return hash & MODULUS;
+  return hash % MODULUS;
 }
 
-/* Rotational hash */
+/* Rotation hashing */
 int rotHash(String key) {
   int hash = 0;
   final int MODULUS = 1000000007;
@@ -44,19 +46,19 @@ int rotHash(String key) {
   return hash;
 }
 
-/* Dirver Code */
+/* Driver code */
 void main() {
-  String key = "Hello Algo";
+  String key = "Hello 算法";
 
   int hash = addHash(key);
-  print("Additive hash value is $hash");
+  print("Additive hash value: $hash");
 
   hash = mulHash(key);
-  print("Multiplicative hash value is $hash");
+  print("Multiplicative hash value: $hash");
 
   hash = xorHash(key);
-  print("XOR hash value is $hash");
+  print("XOR hash value: $hash");
 
   hash = rotHash(key);
-  print("Rotational hash value is $hash");
+  print("Rotation hash value: $hash");
 }

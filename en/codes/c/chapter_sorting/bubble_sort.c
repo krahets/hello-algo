@@ -8,9 +8,9 @@
 
 /* Bubble sort */
 void bubbleSort(int nums[], int size) {
-    // Outer loop: unsorted range is [0, i]
+    // Outer loop: the unsorted range is [0, i]
     for (int i = size - 1; i > 0; i--) {
-        // Inner loop: swap the largest element in the unsorted range [0, i] to the rightmost end of that range
+        // Inner loop: swap the largest element in [0, i] to the right end of the range
         for (int j = 0; j < i; j++) {
             if (nums[j] > nums[j + 1]) {
                 int temp = nums[j];
@@ -21,12 +21,12 @@ void bubbleSort(int nums[], int size) {
     }
 }
 
-/* Bubble sort (flag optimization) */
+/* Bubble sort with an early-exit flag*/
 void bubbleSortWithFlag(int nums[], int size) {
-    // Outer loop: unsorted range is [0, i]
+    // Outer loop: the unsorted range is [0, i]
     for (int i = size - 1; i > 0; i--) {
         bool flag = false;
-        // Inner loop: swap the largest element in the unsorted range [0, i] to the rightmost end of that range
+        // Inner loop: swap the largest element in [0, i] to the right end of the range
         for (int j = 0; j < i; j++) {
             if (nums[j] > nums[j + 1]) {
                 int temp = nums[j];

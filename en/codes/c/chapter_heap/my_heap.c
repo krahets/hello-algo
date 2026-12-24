@@ -8,27 +8,27 @@
 
 #define MAX_SIZE 5000
 
-/* Max heap */
+/* Max-heap */
 typedef struct {
-    // size represents the actual number of elements
+    // size is the actual number of elements
     int size;
-    // Use pre-allocated array to avoid expansion
+    // Use a preallocated array to avoid resizing
     int data[MAX_SIZE];
 } MaxHeap;
 
-// Function declaration
+// Function declarations
 void siftDown(MaxHeap *maxHeap, int i);
 void siftUp(MaxHeap *maxHeap, int i);
 int parent(MaxHeap *maxHeap, int i);
 
-/* Constructor, build heap from slice */
+/* Constructor: build a heap from a slice */
 MaxHeap *newMaxHeap(int nums[], int size) {
-    // Push all elements to heap
+    // Push all elements onto the heap
     MaxHeap *maxHeap = (MaxHeap *)malloc(sizeof(MaxHeap));
     maxHeap->size = size;
     memcpy(maxHeap->data, nums, size * sizeof(int));
     for (int i = parent(maxHeap, size - 1); i >= 0; i--) {
-        // Heapify all nodes except leaf nodes
+        // Heapify all non-leaf nodes
         siftDown(maxHeap, i);
     }
     return maxHeap;
@@ -36,21 +36,21 @@ MaxHeap *newMaxHeap(int nums[], int size) {
 
 /* Destructor */
 void delMaxHeap(MaxHeap *maxHeap) {
-    // Free memory
+    // Free the memory
     free(maxHeap);
 }
 
-/* Get index of left child node */
+/* Get the left child index */
 int left(MaxHeap *maxHeap, int i) {
     return 2 * i + 1;
 }
 
-/* Get index of right child node */
+/* Get the right child index */
 int right(MaxHeap *maxHeap, int i) {
     return 2 * i + 2;
 }
 
-/* Get index of parent node */
+/* Get the parent index */
 int parent(MaxHeap *maxHeap, int i) {
     return (i - 1) / 2; // Round down
 }
@@ -62,59 +62,59 @@ void swap(MaxHeap *maxHeap, int i, int j) {
     maxHeap->data[j] = temp;
 }
 
-/* Get heap size */
+/* Get the heap size */
 int size(MaxHeap *maxHeap) {
     return maxHeap->size;
 }
 
-/* Check if heap is empty */
+/* Check whether the heap is empty */
 int isEmpty(MaxHeap *maxHeap) {
     return maxHeap->size == 0;
 }
 
-/* Access top element */
+/* Peek at the root */
 int peek(MaxHeap *maxHeap) {
     return maxHeap->data[0];
 }
 
-/* Element enters heap */
+/* Push an element onto the heap */
 void push(MaxHeap *maxHeap, int val) {
-    // By default, should not add this many nodes
+    // The default capacity should be enough for the expected number of nodes
     if (maxHeap->size == MAX_SIZE) {
         printf("heap is full!");
         return;
     }
-    // Add node
+    // Add a node
     maxHeap->data[maxHeap->size] = val;
     maxHeap->size++;
 
-    // Heapify from bottom to top
+    // Sift up
     siftUp(maxHeap, maxHeap->size - 1);
 }
 
-/* Element exits heap */
+/* Pop an element from the heap */
 int pop(MaxHeap *maxHeap) {
-    // Handle empty case
+    // Handle an empty heap
     if (isEmpty(maxHeap)) {
         printf("heap is empty!");
         return INT_MAX;
     }
-    // Delete node
+    // Swap the root and the rightmost leaf (the first and last elements)
     swap(maxHeap, 0, size(maxHeap) - 1);
-    // Remove node
+    // Remove the node
     int val = maxHeap->data[maxHeap->size - 1];
     maxHeap->size--;
-    // Return top element
+    // Sift down
     siftDown(maxHeap, 0);
 
-    // Return heap top element
+    // Return the root element
     return val;
 }
 
-/* Starting from node i, heapify from top to bottom */
+/* Sift down from node i */
 void siftDown(MaxHeap *maxHeap, int i) {
     while (true) {
-        // Find node with maximum value among nodes i, l, r, denoted as max
+        // Store the index of the largest of nodes i, l, and r in max
         int l = left(maxHeap, i);
         int r = right(maxHeap, i);
         int max = i;
@@ -124,29 +124,29 @@ void siftDown(MaxHeap *maxHeap, int i) {
         if (r < size(maxHeap) && maxHeap->data[r] > maxHeap->data[max]) {
             max = r;
         }
-        // Swap two nodes
+        // Stop if i is already largest or both child indices l and r are out of bounds
         if (max == i) {
             break;
         }
-        // Swap two nodes
+        // Swap the two nodes
         swap(maxHeap, i, max);
-        // Loop downwards heapification
+        // Continue sifting down
         i = max;
     }
 }
 
-/* Starting from node i, heapify from bottom to top */
+/* Sift up from node i */
 void siftUp(MaxHeap *maxHeap, int i) {
     while (true) {
-        // Get parent node of node i
+        // Get the parent of node i
         int p = parent(maxHeap, i);
-        // When "crossing root node" or "node needs no repair", end heapify
+        // Stop sifting at the root or when the node already satisfies the heap property
         if (p < 0 || maxHeap->data[i] <= maxHeap->data[p]) {
             break;
         }
-        // Swap two nodes
+        // Swap the two nodes
         swap(maxHeap, i, p);
-        // Loop upward heapify
+        // Continue sifting up
         i = p;
     }
 }

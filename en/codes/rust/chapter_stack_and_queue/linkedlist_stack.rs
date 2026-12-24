@@ -9,11 +9,11 @@ use hello_algo_rust::include::{print_util, ListNode};
 use std::cell::RefCell;
 use std::rc::Rc;
 
-/* Stack based on linked list implementation */
+/* Stack backed by a linked list */
 #[allow(dead_code)]
 pub struct LinkedListStack<T> {
-    stack_peek: Option<Rc<RefCell<ListNode<T>>>>, // Use head node as stack top
-    stk_size: usize,                              // Stack length
+    stack_peek: Option<Rc<RefCell<ListNode<T>>>>, // Use the head node as the top of the stack
+    stk_size: usize,                              // Stack size
 }
 
 impl<T: Copy> LinkedListStack<T> {
@@ -24,17 +24,17 @@ impl<T: Copy> LinkedListStack<T> {
         }
     }
 
-    /* Get the length of the stack */
+    /* Get the stack size */
     pub fn size(&self) -> usize {
         return self.stk_size;
     }
 
-    /* Check if the stack is empty */
+    /* Check whether the stack is empty */
     pub fn is_empty(&self) -> bool {
         return self.size() == 0;
     }
 
-    /* Push */
+    /* Push an element onto the stack */
     pub fn push(&mut self, num: T) {
         let node = ListNode::new(num);
         node.borrow_mut().next = self.stack_peek.take();
@@ -42,7 +42,7 @@ impl<T: Copy> LinkedListStack<T> {
         self.stk_size += 1;
     }
 
-    /* Pop */
+    /* Remove and return the top element */
     pub fn pop(&mut self) -> Option<T> {
         self.stack_peek.take().map(|old_head| {
             self.stack_peek = old_head.borrow_mut().next.take();
@@ -52,12 +52,12 @@ impl<T: Copy> LinkedListStack<T> {
         })
     }
 
-    /* Return list for printing */
+    /* Get a reference to the top node */
     pub fn peek(&self) -> Option<&Rc<RefCell<ListNode<T>>>> {
         self.stack_peek.as_ref()
     }
 
-    /* Convert List to Array and return */
+    /* Return the linked list elements as a vector */
     pub fn to_array(&self) -> Vec<T> {
         fn _to_array<T: Sized + Copy>(head: Option<&Rc<RefCell<ListNode<T>>>>) -> Vec<T> {
             if let Some(node) = head {
@@ -72,34 +72,34 @@ impl<T: Copy> LinkedListStack<T> {
     }
 }
 
-/* Driver Code */
+/* Driver code */
 fn main() {
-    /* Access top of the stack element */
+    /* Initialize the stack */
     let mut stack = LinkedListStack::new();
 
-    /* Elements push onto stack */
+    /* Push elements onto the stack */
     stack.push(1);
     stack.push(3);
     stack.push(2);
     stack.push(5);
     stack.push(4);
-    print!("Stack stack = ");
+    print!("stack = ");
     print_util::print_array(&stack.to_array());
 
-    /* Return list for printing */
+    /* Peek at the top element */
     let peek = stack.peek().unwrap().borrow().val;
-    print!("\nTop element peek = {}", peek);
+    print!("\nTop element (peek) = {}", peek);
 
-    /* Element pop from stack */
+    /* Pop the top element */
     let pop = stack.pop().unwrap();
-    print!("\nPop element pop = {}, after pop stack = ", pop);
+    print!("\nPopped element (pop) = {}, stack after the pop = ", pop);
     print_util::print_array(&stack.to_array());
 
-    /* Get the length of the stack */
+    /* Get the stack size */
     let size = stack.size();
-    print!("\nStack length size = {}", size);
+    print!("\nStack size = {}", size);
 
-    /* Check if empty */
+    /* Check whether the stack is empty */
     let is_empty = stack.is_empty();
-    print!("\nIs stack empty = {}", is_empty);
+    print!("\nStack is empty = {}", is_empty);
 }

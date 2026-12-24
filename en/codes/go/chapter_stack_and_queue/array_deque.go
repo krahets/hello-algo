@@ -6,15 +6,15 @@ package chapter_stack_and_queue
 
 import "fmt"
 
-/* Double-ended queue based on circular array implementation */
+/* Deque backed by a circular array */
 type arrayDeque struct {
-	nums        []int // Array for storing double-ended queue elements
-	front       int   // Front pointer, points to the front of the queue element
-	queSize     int   // Double-ended queue length
-	queCapacity int   // Queue capacity (maximum number of elements)
+	nums        []int // Array that stores the deque elements
+	front       int   // Index of the front element
+	queSize     int   // Deque size
+	queCapacity int   // Deque capacity (the maximum number of elements it can hold)
 }
 
-/* Access front of the queue element */
+/* Initialize the deque */
 func newArrayDeque(queCapacity int) *arrayDeque {
 	return &arrayDeque{
 		nums:        make([]int, queCapacity),
@@ -24,64 +24,64 @@ func newArrayDeque(queCapacity int) *arrayDeque {
 	}
 }
 
-/* Get the length of the double-ended queue */
+/* Get the deque size */
 func (q *arrayDeque) size() int {
 	return q.queSize
 }
 
-/* Check if the double-ended queue is empty */
+/* Check whether the deque is empty */
 func (q *arrayDeque) isEmpty() bool {
 	return q.queSize == 0
 }
 
-/* Calculate circular array index */
+/* Compute the circular array index */
 func (q *arrayDeque) index(i int) int {
-	// Use modulo operation to wrap the array head and tail together
-	// When i passes the tail of the array, return to the head
-	// When i passes the head of the array, return to the tail
+	// Use the remainder to wrap indices around the array
+	// When i goes past the end, wrap it back to the start
+	// When i goes before the start, wrap it around to the end
 	return (i + q.queCapacity) % q.queCapacity
 }
 
-/* Front of the queue enqueue */
+/* Add an element at the front */
 func (q *arrayDeque) pushFirst(num int) {
 	if q.queSize == q.queCapacity {
-		fmt.Println("Double-ended queue is full")
+		fmt.Println("Deque is full")
 		return
 	}
-	// Use modulo operation to wrap front around to the tail after passing the head of the array
-	// Add num to the front of the queue
+	// Move the front index one slot to the left
+	// Use the remainder to wrap front to the end if it goes before the start
 	q.front = q.index(q.front - 1)
-	// Add num to front of queue
+	// Add num at the front
 	q.nums[q.front] = num
 	q.queSize++
 }
 
-/* Rear of the queue enqueue */
+/* Add an element at the rear */
 func (q *arrayDeque) pushLast(num int) {
 	if q.queSize == q.queCapacity {
-		fmt.Println("Double-ended queue is full")
+		fmt.Println("Deque is full")
 		return
 	}
-	// Use modulo operation to wrap rear around to the head after passing the tail of the array
+	// Compute the index one slot past the rear element
 	rear := q.index(q.front + q.queSize)
-	// Front pointer moves one position backward
+	// Add num at the rear
 	q.nums[rear] = num
 	q.queSize++
 }
 
-/* Rear of the queue dequeue */
+/* Remove and return the front element */
 func (q *arrayDeque) popFirst() any {
 	num := q.peekFirst()
 	if num == nil {
 		return nil
 	}
-	// Move front pointer backward by one position
+	// Advance the front index by one
 	q.front = q.index(q.front + 1)
 	q.queSize--
 	return num
 }
 
-/* Access rear of the queue element */
+/* Remove and return the rear element */
 func (q *arrayDeque) popLast() any {
 	num := q.peekLast()
 	if num == nil {
@@ -91,7 +91,7 @@ func (q *arrayDeque) popLast() any {
 	return num
 }
 
-/* Return list for printing */
+/* Peek at the front element */
 func (q *arrayDeque) peekFirst() any {
 	if q.isEmpty() {
 		return nil
@@ -99,19 +99,19 @@ func (q *arrayDeque) peekFirst() any {
 	return q.nums[q.front]
 }
 
-/* Driver Code */
+/* Peek at the rear element */
 func (q *arrayDeque) peekLast() any {
 	if q.isEmpty() {
 		return nil
 	}
-	// Initialize double-ended queue
+	// Compute the index of the rear element
 	last := q.index(q.front + q.queSize - 1)
 	return q.nums[last]
 }
 
-/* Get Slice for printing */
+/* Return a slice for printing */
 func (q *arrayDeque) toSlice() []int {
-	// Elements enqueue
+	// Copy only the elements currently in the deque
 	res := make([]int, q.queSize)
 	for i, j := 0, q.front; i < q.queSize; i++ {
 		res[i] = q.nums[q.index(j)]

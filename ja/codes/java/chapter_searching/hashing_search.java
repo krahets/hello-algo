@@ -12,15 +12,15 @@ import java.util.*;
 public class hashing_search {
     /* ハッシュ探索（配列） */
     static int hashingSearchArray(Map<Integer, Integer> map, int target) {
-        // ハッシュテーブルのキー: 目標要素、値: インデックス
-        // ハッシュテーブルにこのキーが含まれていない場合、-1 を返す
+        // ハッシュテーブルのキーは目標の要素、値はインデックス
+        // このキーがハッシュテーブルになければ -1 を返す
         return map.getOrDefault(target, -1);
     }
 
     /* ハッシュ探索（連結リスト） */
     static ListNode hashingSearchLinkedList(Map<Integer, ListNode> map, int target) {
-        // ハッシュテーブルのキー: 目標ノードの値、値: ノードオブジェクト
-        // キーがハッシュテーブルにない場合、null を返す
+        // ハッシュテーブルのキーは目標ノードの値、値はノードオブジェクト
+        // このキーがハッシュテーブルになければ null を返す
         return map.getOrDefault(target, null);
     }
 
@@ -29,23 +29,23 @@ public class hashing_search {
 
         /* ハッシュ探索（配列） */
         int[] nums = { 1, 5, 3, 2, 4, 7, 5, 9, 10, 8 };
-        // ハッシュテーブルを初期化
+        // ハッシュテーブルを初期化する
         Map<Integer, Integer> map = new HashMap<>();
         for (int i = 0; i < nums.length; i++) {
-            map.put(nums[i], i); // キー: 要素、値: インデックス
+            map.put(nums[i], i); // キーは要素、値はインデックス
         }
         int index = hashingSearchArray(map, target);
-        System.out.println("目標要素 3 のインデックスは " + index);
+        System.out.println("目標値 3 のインデックス = " + index);
 
         /* ハッシュ探索（連結リスト） */
         ListNode head = ListNode.arrToLinkedList(nums);
-        // ハッシュテーブルを初期化
+        // ハッシュテーブルを初期化する
         Map<Integer, ListNode> map1 = new HashMap<>();
         while (head != null) {
-            map1.put(head.val, head); // キー: ノードの値、値: ノード
+            map1.put(head.val, head); // キーはノードの値、値はノード
             head = head.next;
         }
         ListNode node = hashingSearchLinkedList(map1, target);
-        System.out.println("目標ノード値 3 に対応するノードオブジェクトは " + node);
+        System.out.println("目標値 3 に対応するノードオブジェクトは " + node);
     }
 }

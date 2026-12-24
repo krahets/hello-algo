@@ -6,7 +6,7 @@
 
 package chapter_computational_complexity.time_complexity
 
-/* Constant order */
+/* Constant time */
 fun constant(n: Int): Int {
     var count = 0
     val size = 100000
@@ -15,7 +15,7 @@ fun constant(n: Int): Int {
     return count
 }
 
-/* Linear order */
+/* Linear time */
 fun linear(n: Int): Int {
     var count = 0
     for (i in 0..<n)
@@ -23,20 +23,20 @@ fun linear(n: Int): Int {
     return count
 }
 
-/* Linear order (traversing array) */
+/* Linear time (array traversal) */
 fun arrayTraversal(nums: IntArray): Int {
     var count = 0
-    // Number of iterations is proportional to the array length
+    // The iteration count is proportional to the array length
     for (num in nums) {
         count++
     }
     return count
 }
 
-/* Exponential order */
+/* Quadratic time */
 fun quadratic(n: Int): Int {
     var count = 0
-    // Number of iterations is quadratically related to the data size n
+    // The iteration count grows quadratically with input size n
     for (i in 0..<n) {
         for (j in 0..<n) {
             count++
@@ -45,30 +45,30 @@ fun quadratic(n: Int): Int {
     return count
 }
 
-/* Quadratic order (bubble sort) */
+/* Quadratic time (bubble sort) */
 fun bubbleSort(nums: IntArray): Int {
     var count = 0 // Counter
-    // Outer loop: unsorted range is [0, i]
+    // Outer loop: the unsorted range is the closed interval [0, i]
     for (i in nums.size - 1 downTo 1) {
-        // Inner loop: swap the largest element in the unsorted range [0, i] to the rightmost end of that range
+        // Inner loop: swap adjacent elements to move the largest in [0, i] to index i
         for (j in 0..<i) {
             if (nums[j] > nums[j + 1]) {
                 // Swap nums[j] and nums[j + 1]
                 val temp = nums[j]
                 nums[j] = nums[j + 1]
                 nums[j + 1] = temp
-                count += 3 // Element swap includes 3 unit operations
+                count += 3 // Swapping two elements takes 3 elementary operations
             }
         }
     }
     return count
 }
 
-/* Exponential order (loop implementation) */
+/* Exponential time (iterative) */
 fun exponential(n: Int): Int {
     var count = 0
     var base = 1
-    // Cells divide into two every round, forming sequence 1, 2, 4, 8, ..., 2^(n-1)
+    // Each cell divides in two per round, giving 1, 2, 4, 8, ..., 2^(n-1)
     for (i in 0..<n) {
         for (j in 0..<base) {
             count++
@@ -79,7 +79,7 @@ fun exponential(n: Int): Int {
     return count
 }
 
-/* Exponential order (recursive implementation) */
+/* Exponential time (recursive) */
 fun expRecur(n: Int): Int {
     if (n == 1) {
         return 1
@@ -87,7 +87,7 @@ fun expRecur(n: Int): Int {
     return expRecur(n - 1) + expRecur(n - 1) + 1
 }
 
-/* Logarithmic order (loop implementation) */
+/* Logarithmic time (iterative) */
 fun logarithmic(n: Int): Int {
     var n1 = n
     var count = 0
@@ -98,14 +98,14 @@ fun logarithmic(n: Int): Int {
     return count
 }
 
-/* Logarithmic order (recursive implementation) */
+/* Logarithmic time (recursive) */
 fun logRecur(n: Int): Int {
     if (n <= 1)
         return 0
     return logRecur(n / 2) + 1
 }
 
-/* Linearithmic order */
+/* Linearithmic time */
 fun linearLogRecur(n: Int): Int {
     if (n <= 1)
         return 1
@@ -116,12 +116,12 @@ fun linearLogRecur(n: Int): Int {
     return count
 }
 
-/* Factorial order (recursive implementation) */
+/* Factorial time (recursive) */
 fun factorialRecur(n: Int): Int {
     if (n == 0)
         return 1
     var count = 0
-    // Split from 1 into n
+    // Split one problem into n subproblems
     for (i in 0..<n) {
         count += factorialRecur(n - 1)
     }
@@ -130,39 +130,39 @@ fun factorialRecur(n: Int): Int {
 
 /* Driver Code */
 fun main() {
-    // You can modify n to run and observe the trend of the number of operations for various complexities
+    // Try different values of n to see how the operation count grows for each complexity
     val n = 8
-    println("Input data size n = $n")
+    println("Input size n = $n")
 
     var count = constant(n)
-    println("Constant-time operations count = $count")
+    println("Constant operation count = $count")
 
     count = linear(n)
-    println("Linear-time operations count = $count")
+    println("Linear operation count = $count")
     count = arrayTraversal(IntArray(n))
-    println("Linear-time (array traversal) operations count = $count")
+    println("Linear operation count (array traversal) = $count")
 
     count = quadratic(n)
-    println("Quadratic-time operations count = $count")
+    println("Quadratic operation count = $count")
     val nums = IntArray(n)
     for (i in 0..<n)
         nums[i] = n - i // [n,n-1,...,2,1]
     count = bubbleSort(nums)
-    println("Quadratic-time (bubble sort) operations count = $count")
+    println("Quadratic operation count (bubble sort) = $count")
 
     count = exponential(n)
-    println("Exponential-time (iterative) operations count = $count")
+    println("Exponential operation count (iterative) = $count")
     count = expRecur(n)
-    println("Exponential-time (recursive) operations count = $count")
+    println("Exponential operation count (recursive) = $count")
 
     count = logarithmic(n)
-    println("Logarithmic-time (iterative) operations count = $count")
+    println("Logarithmic operation count (iterative) = $count")
     count = logRecur(n)
-    println("Logarithmic-time (recursive) operations count = $count")
+    println("Logarithmic operation count (recursive) = $count")
 
     count = linearLogRecur(n)
-    println("Linearithmic-time (recursive) operations count = $count")
+    println("Linearithmic operation count (recursive) = $count")
 
     count = factorialRecur(n)
-    println("Factorial-time (recursive) operations count = $count")
+    println("Factorial operation count (recursive) = $count")
 }

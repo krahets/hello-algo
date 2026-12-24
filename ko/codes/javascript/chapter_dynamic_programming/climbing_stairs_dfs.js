@@ -1,0 +1,24 @@
+/**
+ * File: climbing_stairs_dfs.js
+ * Created Time: 2023-07-26
+ * Author: yuan0221 (yl1452491917@gmail.com)
+ */
+
+/* 탐색 */
+function dfs(i) {
+    // 이미 아는 dp[1]과 dp[2]의 값 중 해당 값을 반환한다
+    if (i === 1 || i === 2) return i;
+    // dp[i] = dp[i-1] + dp[i-2]
+    const count = dfs(i - 1) + dfs(i - 2);
+    return count;
+}
+
+/* 계단 오르기: 탐색 */
+function climbingStairsDFS(n) {
+    return dfs(n);
+}
+
+/* 실행 예제 */
+const n = 9;
+const res = climbingStairsDFS(n);
+console.log(`계단 ${n}개를 오르는 방법은 ${res}가지`);

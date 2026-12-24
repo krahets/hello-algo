@@ -18,25 +18,25 @@ def dfs(
     l: int,
     r: int,
 ) -> TreeNode | None:
-    """Build binary tree: divide and conquer"""
-    # Terminate when the subtree interval is empty
+    """Build a binary tree using divide and conquer"""
+    # Stop when the subtree interval is empty
     if r - l < 0:
         return None
-    # Initialize the root node
+    # Initialize the root
     root = TreeNode(preorder[i])
-    # Query m to divide the left and right subtrees
+    # Look up m to separate the left and right subtrees
     m = inorder_map[preorder[i]]
     # Subproblem: build the left subtree
     root.left = dfs(preorder, inorder_map, i + 1, l, m - 1)
     # Subproblem: build the right subtree
     root.right = dfs(preorder, inorder_map, i + 1 + m - l, m + 1, r)
-    # Return the root node
+    # Return the root
     return root
 
 
 def build_tree(preorder: list[int], inorder: list[int]) -> TreeNode | None:
-    """Build binary tree"""
-    # Initialize hash map, storing the mapping from inorder elements to indices
+    """Build a binary tree"""
+    # Map each inorder value to its index in a hash table
     inorder_map = {val: i for i, val in enumerate(inorder)}
     root = dfs(preorder, inorder_map, 0, 0, len(inorder) - 1)
     return root
@@ -50,5 +50,5 @@ if __name__ == "__main__":
     print(f"Inorder traversal = {inorder}")
 
     root = build_tree(preorder, inorder)
-    print("The built binary tree is:")
+    print("Reconstructed binary tree:")
     print_tree(root)

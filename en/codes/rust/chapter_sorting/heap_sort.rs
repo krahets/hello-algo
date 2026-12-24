@@ -6,10 +6,10 @@
 
 use hello_algo_rust::include::print_util;
 
-/* Heap length is n, start heapifying node i, from top to bottom */
+/* Sift down from node i in a heap of size n */
 fn sift_down(nums: &mut [i32], n: usize, mut i: usize) {
     loop {
-        // If node i is largest or indices l, r are out of bounds, no need to continue heapify, break
+        // Let ma be the index of the largest of nodes i, l, and r
         let l = 2 * i + 1;
         let r = 2 * i + 2;
         let mut ma = i;
@@ -19,28 +19,28 @@ fn sift_down(nums: &mut [i32], n: usize, mut i: usize) {
         if r < n && nums[r] > nums[ma] {
             ma = r;
         }
-        // Swap two nodes
+        // Stop if i is the largest or both child indices l and r are out of bounds
         if ma == i {
             break;
         }
-        // Swap two nodes
+        // Swap the two nodes
         nums.swap(i, ma);
-        // Loop downwards heapification
+        // Continue sifting down
         i = ma;
     }
 }
 
 /* Heap sort */
 fn heap_sort(nums: &mut [i32]) {
-    // Build heap operation: heapify all nodes except leaves
+    // Build the heap by sifting down from each non-leaf node
     for i in (0..nums.len() / 2).rev() {
         sift_down(nums, nums.len(), i);
     }
-    // Extract the largest element from the heap and repeat for n-1 rounds
+    // Extract the maximum from the heap in each of n-1 rounds
     for i in (1..nums.len()).rev() {
-        // Delete node
+        // Swap the root and rightmost leaf (the first and last elements)
         nums.swap(0, i);
-        // Start heapifying the root node, from top to bottom
+        // Sift down from the root
         sift_down(nums, i, 0);
     }
 }
@@ -49,6 +49,6 @@ fn heap_sort(nums: &mut [i32]) {
 fn main() {
     let mut nums = [4, 1, 3, 1, 5, 2];
     heap_sort(&mut nums);
-    print!("After heap sort completes, nums = ");
+    print!("After heap sort, nums = ");
     print_util::print_array(&nums);
 }

@@ -10,7 +10,7 @@
 typedef struct {
     int *nums;       // 用于存储队列元素的数组
     int front;       // 队首指针，指向队首元素
-    int queSize;     // 尾指针，指向队尾 + 1
+    int queSize;     // 当前队列的元素数量
     int queCapacity; // 队列容量
 } ArrayQueue;
 
@@ -91,6 +91,7 @@ int main() {
     /* 初始化队列 */
     int capacity = 10;
     int queSize;
+    int *arr;
     ArrayQueue *queue = newArrayQueue(capacity);
 
     /* 元素入队 */
@@ -100,7 +101,9 @@ int main() {
     push(queue, 5);
     push(queue, 4);
     printf("队列 queue = ");
-    printArray(toArray(queue, &queSize), queSize);
+    arr = toArray(queue, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
     /* 访问队首元素 */
     int peekNum = peek(queue);
@@ -109,7 +112,9 @@ int main() {
     /* 元素出队 */
     peekNum = pop(queue);
     printf("出队元素 pop = %d ，出队后 queue = ", peekNum);
-    printArray(toArray(queue, &queSize), queSize);
+    arr = toArray(queue, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
     /* 获取队列的长度 */
     int queueSize = size(queue);
@@ -124,7 +129,9 @@ int main() {
         push(queue, i);
         pop(queue);
         printf("第 %d 轮入队 + 出队后 queue = ", i);
-        printArray(toArray(queue, &queSize), queSize);
+        arr = toArray(queue, &queSize);
+        printArray(arr, queSize);
+        free(arr);
     }
 
     // 释放内存

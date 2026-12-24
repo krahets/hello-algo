@@ -14,10 +14,10 @@ use array_hash_map::Pair;
 struct HashMapOpenAddressing {
     size: usize,                // Number of key-value pairs
     capacity: usize,            // Hash table capacity
-    load_thres: f64,            // Load factor threshold for triggering expansion
-    extend_ratio: usize,        // Expansion multiplier
+    load_thres: f64,            // Load factor threshold for resizing
+    extend_ratio: usize,        // Growth factor
     buckets: Vec<Option<Pair>>, // Bucket array
-    TOMBSTONE: Option<Pair>,    // Removal marker
+    TOMBSTONE: Option<Pair>,    // Deletion marker
 }
 
 impl HashMapOpenAddressing {
@@ -46,88 +46,84 @@ impl HashMapOpenAddressing {
         self.size as f64 / self.capacity as f64
     }
 
-    /* Search for bucket index corresponding to key */
+    /* Find the bucket index for key */
     fn find_bucket(&mut self, key: i32) -> usize {
         let mut index = self.hash_func(key);
-        let mut first_tombstone = -1;
-        // Linear probing, break when encountering an empty bucket
-        while self.buckets[index].is_some() {
-            // If key is found, return corresponding bucket index
-            if self.buckets[index].as_ref().unwrap().key == key {
-                // If deletion marker was encountered before, move key-value pair to that index
-                if first_tombstone != -1 {
-                    self.buckets[first_tombstone as usize] = self.buckets[index].take();
+        let mut first_tombstone = None;
+        for _ in 0..self.capacity {
+            let Some(bucket) = &self.buckets[index] else {
+                break;
+            };
+            // Record the first deletion marker encountered
+            if Some(bucket) == self.TOMBSTONE.as_ref() {
+                first_tombstone.get_or_insert(index);
+            } else if bucket.key == key {
+                // If a deletion marker was found earlier, move the pair to that index
+                if let Some(first) = first_tombstone {
+                    self.buckets[first] = self.buckets[index].take();
                     self.buckets[index] = self.TOMBSTONE.clone();
-                    return first_tombstone as usize; // Return the moved bucket index
+                    return first; // Return the new bucket index
                 }
-                return index; // Return bucket index
+                return index; // Return the bucket index
             }
-            // Record the first removal marker encountered
-            if first_tombstone == -1 && self.buckets[index] == self.TOMBSTONE {
-                first_tombstone = index as i32;
-            }
-            // Calculate bucket index, wrap around to the head if past the tail
+            // Compute the next bucket index, wrapping to the start at the end
             index = (index + 1) % self.capacity;
         }
-        // If key does not exist, return the index for insertion
-        if first_tombstone == -1 {
-            index
-        } else {
-            first_tombstone as usize
-        }
+        // If key is absent, return the index for insertion
+        first_tombstone.unwrap_or(index)
     }
 
-    /* Query operation */
+    /* Look up a value */
     fn get(&mut self, key: i32) -> Option<&str> {
-        // Search for bucket index corresponding to key
+        // Find the bucket index for key
         let index = self.find_bucket(key);
-        // If key-value pair is found, return corresponding val
+        // If the pair is found, return its val
         if self.buckets[index].is_some() && self.buckets[index] != self.TOMBSTONE {
             return self.buckets[index].as_ref().map(|pair| &pair.val as &str);
         }
-        // If key-value pair does not exist, return null
+        // Return null if the pair is absent
         None
     }
 
-    /* Add operation */
+    /* Insert a key-value pair */
     fn put(&mut self, key: i32, val: String) {
-        // When load factor exceeds threshold, perform expansion
+        // Expand the table when the load factor exceeds the threshold
         if self.load_factor() > self.load_thres {
             self.extend();
         }
-        // Search for bucket index corresponding to key
+        // Find the bucket index for key
         let index = self.find_bucket(key);
-        // If key-value pair is found, overwrite val and return
+        // If the pair is found, overwrite val and return
         if self.buckets[index].is_some() && self.buckets[index] != self.TOMBSTONE {
             self.buckets[index].as_mut().unwrap().val = val;
             return;
         }
-        // If key-value pair does not exist, add the key-value pair
+        // If the pair is absent, insert it
         self.buckets[index] = Some(Pair { key, val });
         self.size += 1;
     }
 
-    /* Remove operation */
+    /* Remove a key-value pair */
     fn remove(&mut self, key: i32) {
-        // Search for bucket index corresponding to key
+        // Find the bucket index for key
         let index = self.find_bucket(key);
-        // If key-value pair is found, overwrite it with removal marker
+        // If the pair is found, replace it with a deletion marker
         if self.buckets[index].is_some() && self.buckets[index] != self.TOMBSTONE {
             self.buckets[index] = self.TOMBSTONE.clone();
             self.size -= 1;
         }
     }
 
-    /* Expand hash table */
+    /* Expand the hash table */
     fn extend(&mut self) {
-        // Temporarily store the original hash table
+        // Save the original hash table
         let buckets_tmp = self.buckets.clone();
-        // Initialize expanded new hash table
+        // Initialize the larger hash table
         self.capacity *= self.extend_ratio;
         self.buckets = vec![None; self.capacity];
         self.size = 0;
 
-        // Move key-value pairs from original hash table to new hash table
+        // Move the key-value pairs from the old table into the new one
         for pair in buckets_tmp {
             if pair.is_none() || pair == self.TOMBSTONE {
                 continue;
@@ -137,7 +133,7 @@ impl HashMapOpenAddressing {
             self.put(pair.key, pair.val);
         }
     }
-    /* Print hash table */
+    /* Print the hash table */
     fn print(&self) {
         for pair in &self.buckets {
             if pair.is_none() {
@@ -152,30 +148,30 @@ impl HashMapOpenAddressing {
     }
 }
 
-/* Driver Code */
+/* Driver code */
 fn main() {
-    /* Initialize hash table */
+    /* Initialize the hash table */
     let mut hashmap = HashMapOpenAddressing::new();
 
-    /* Add operation */
-    // Add key-value pair (key, value) to the hash table
+    /* Insert a key-value pair */
+    // Insert the pair (key, value) into the hash table
     hashmap.put(12836, "Xiao Ha".to_string());
     hashmap.put(15937, "Xiao Luo".to_string());
     hashmap.put(16750, "Xiao Suan".to_string());
     hashmap.put(13276, "Xiao Fa".to_string());
     hashmap.put(10583, "Xiao Ya".to_string());
 
-    println!("\nAfter adding is complete, hash table is\nKey -> Value");
+    println!("\nHash table after insertion:\nKey -> Value");
     hashmap.print();
 
-    /* Query operation */
-    // Input key into hash table to get value val
+    /* Look up a value */
+    // Look up key in the hash table to get val
     let name = hashmap.get(13276).unwrap();
-    println!("\nInput student ID 13276, found name {}", name);
+    println!("\nName for student ID 13276: {}", name);
 
-    /* Remove operation */
-    // Remove key-value pair (key, val) from hash table
+    /* Remove a key-value pair */
+    // Remove the pair (key, val) from the hash table
     hashmap.remove(16750);
-    println!("\nAfter removing 16750, hash table is\nKey -> Value");
+    println!("\nHash table after removing 16750:\nKey -> Value");
     hashmap.print();
 }

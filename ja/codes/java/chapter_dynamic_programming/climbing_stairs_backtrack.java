@@ -9,28 +9,28 @@ package chapter_dynamic_programming;
 import java.util.*;
 
 public class climbing_stairs_backtrack {
-    /* バックトラッキング */
+    /* バックトラック */
     public static void backtrack(List<Integer> choices, int state, int n, List<Integer> res) {
-        // n段目に到達したとき、解の数に1を加える
+        // n 段目に着いたら、登り方の数を 1 増やす
         if (state == n)
             res.set(0, res.get(0) + 1);
-        // すべての選択肢を走査
+        // すべての選択肢を調べる
         for (Integer choice : choices) {
-            // 剪定：n段を超えて登ることを許可しない
+            // 枝刈り：n 段目を越えないようにする
             if (state + choice > n)
                 continue;
-            // 試行：選択を行い、状態を更新
+            // 選択肢を試し、状態を更新する
             backtrack(choices, state + choice, n, res);
-            // 撤回
+            // 選択を取り消す
         }
     }
 
-    /* 階段登り：バックトラッキング */
+    /* 階段の登り方：バックトラック */
     public static int climbingStairsBacktrack(int n) {
-        List<Integer> choices = Arrays.asList(1, 2); // 1段または2段登ることを選択可能
-        int state = 0; // 0段目から登り始める
+        List<Integer> choices = Arrays.asList(1, 2); // 1 段または 2 段登れる
+        int state = 0; // 0 段目から登り始める
         List<Integer> res = new ArrayList<>();
-        res.add(0); // res[0] を使用して解の数を記録
+        res.add(0); // res[0] に登り方の数を記録する
         backtrack(choices, state, n, res);
         return res.get(0);
     }
@@ -39,6 +39,6 @@ public class climbing_stairs_backtrack {
         int n = 9;
 
         int res = climbingStairsBacktrack(n);
-        System.out.println(String.format("%d段の階段を登る解は%d通りです", n, res));
+        System.out.println(String.format("全 %d 段の階段の登り方は %d 通り", n, res));
     }
 }

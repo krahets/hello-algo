@@ -1,5 +1,5 @@
-# Hello Algo
+# Hello Algorithms
 
-Data structures and algorithms crash course with animated illustrations and off-the-shelf code
+A tutorial on data structures and algorithms with animated diagrams and code you can run with one click.
 
-[Dive in](chapter_hello_algo/)
+[Start reading](chapter_hello_algo/)

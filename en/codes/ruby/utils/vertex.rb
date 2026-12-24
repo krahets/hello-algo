@@ -13,12 +13,12 @@ class Vertex
   end
 end
 
-### Input value list vals, return vertex list vets ###
+### Given the array of values vals, return the array of vertices vets ###
 def vals_to_vets(vals)
   Array.new(vals.length) { |i| Vertex.new(vals[i]) }
 end
 
-### Input vertex list vets, return value list vals ###
+### Given the array of vertices vets, return the array of values vals ###
 def vets_to_vals(vets)
   Array.new(vets.length) { |i| vets[i].val }
 end

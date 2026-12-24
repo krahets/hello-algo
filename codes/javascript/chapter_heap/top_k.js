@@ -32,6 +32,7 @@ function getMinHeap(maxHeap) {
 
 /* 基于堆查找数组中最大的 k 个元素 */
 function topKHeap(nums, k) {
+    if (k === 0) return [];
     // 初始化小顶堆
     // 请注意：我们将堆中所有元素取反，从而用大顶堆来模拟小顶堆
     const maxHeap = new MaxHeap([]);

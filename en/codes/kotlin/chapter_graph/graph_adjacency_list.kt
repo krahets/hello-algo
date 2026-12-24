@@ -8,9 +8,9 @@ package chapter_graph
 
 import utils.Vertex
 
-/* Undirected graph class based on adjacency list */
+/* Undirected graph represented by an adjacency list */
 class GraphAdjList(edges: Array<Array<Vertex?>>) {
-    // Adjacency list, key: vertex, value: all adjacent vertices of that vertex
+    // Adjacency list: each vertex maps to its neighbors
     val adjList = HashMap<Vertex, MutableList<Vertex>>()
 
     /* Constructor */
@@ -23,50 +23,50 @@ class GraphAdjList(edges: Array<Array<Vertex?>>) {
         }
     }
 
-    /* Get the number of vertices */
+    /* Get the vertex count */
     fun size(): Int {
         return adjList.size
     }
 
-    /* Add edge */
+    /* Add an edge */
     fun addEdge(vet1: Vertex, vet2: Vertex) {
         if (!adjList.containsKey(vet1) || !adjList.containsKey(vet2) || vet1 == vet2)
             throw IllegalArgumentException()
-        // Add edge vet1 - vet2
+        // Add the edge vet1 - vet2
         adjList[vet1]?.add(vet2)
         adjList[vet2]?.add(vet1)
     }
 
-    /* Remove edge */
+    /* Remove an edge */
     fun removeEdge(vet1: Vertex, vet2: Vertex) {
         if (!adjList.containsKey(vet1) || !adjList.containsKey(vet2) || vet1 == vet2)
             throw IllegalArgumentException()
-        // Remove edge vet1 - vet2
+        // Remove the edge vet1 - vet2
         adjList[vet1]?.remove(vet2)
         adjList[vet2]?.remove(vet1)
     }
 
-    /* Add vertex */
+    /* Add a vertex */
     fun addVertex(vet: Vertex) {
         if (adjList.containsKey(vet))
             return
-        // Add a new linked list in the adjacency list
+        // Add a new linked list to the adjacency list
         adjList[vet] = mutableListOf()
     }
 
-    /* Remove vertex */
+    /* Remove a vertex */
     fun removeVertex(vet: Vertex) {
         if (!adjList.containsKey(vet))
             throw IllegalArgumentException()
-        // Remove the linked list corresponding to vertex vet in the adjacency list
+        // Remove the linked list for vertex vet from the adjacency list
         adjList.remove(vet)
-        // Traverse the linked lists of other vertices and remove all edges containing vet
+        // Traverse the other vertices' lists and remove every edge incident to vet
         for (list in adjList.values) {
             list.remove(vet)
         }
     }
 
-    /* Print adjacency list */
+    /* Print the adjacency list */
     fun print() {
         println("Adjacency list =")
         for (pair in adjList.entries) {
@@ -79,9 +79,9 @@ class GraphAdjList(edges: Array<Array<Vertex?>>) {
     }
 }
 
-/* Driver Code */
+/* Driver code */
 fun main() {
-    /* Add edge */
+    /* Initialize an undirected graph */
     val v = Vertex.valsToVets(intArrayOf(1, 3, 2, 5, 4))
     val edges = arrayOf(
         arrayOf(v[0], v[1]),
@@ -92,30 +92,30 @@ fun main() {
         arrayOf(v[3], v[4])
     )
     val graph = GraphAdjList(edges)
-    println("\nAfter initialization, graph is")
+    println("\nGraph after initialization:")
     graph.print()
 
-    /* Add edge */
-    // Vertices 1, 3 are v[0], v[1]
+    /* Add an edge */
+    // Vertices 1 and 2 are v[0] and v[2], respectively
     graph.addEdge(v[0]!!, v[2]!!)
-    println("\nAfter adding edge 1-2, graph is")
+    println("\nGraph after adding edge 1-2:")
     graph.print()
 
-    /* Remove edge */
-    // Vertex 3 is v[1]
+    /* Remove an edge */
+    // Vertices 1 and 3 are v[0] and v[1], respectively
     graph.removeEdge(v[0]!!, v[1]!!)
-    println("\nAfter removing edge 1-3, graph is")
+    println("\nGraph after removing edge 1-3:")
     graph.print()
 
-    /* Add vertex */
+    /* Add a vertex */
     val v5 = Vertex(6)
     graph.addVertex(v5)
-    println("\nAfter adding vertex 6, graph is")
+    println("\nGraph after adding vertex 6:")
     graph.print()
 
-    /* Remove vertex */
+    /* Remove a vertex */
     // Vertex 3 is v[1]
     graph.removeVertex(v[1]!!)
-    println("\nAfter removing vertex 3, graph is")
+    println("\nGraph after removing vertex 3:")
     graph.print()
 }

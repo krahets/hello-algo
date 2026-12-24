@@ -4,36 +4,36 @@
  * Author: codingonion (coderonion@gmail.com)
  */
 
-use hello_algo_rust::linked_list::{LinkedList, ListNode};
+use hello_algo_rust::include::{print_util, ListNode};
+
 use std::cell::RefCell;
-use std::fmt;
 use std::rc::Rc;
 
 /* 基于链表实现的队列 */
+#[allow(dead_code)]
 pub struct LinkedListQueue<T> {
-    front: Option<Rc<RefCell<ListNode<T>>>>, // 头节点
-    rear: Option<Rc<RefCell<ListNode<T>>>>,  // 尾节点
-    size: usize,                             // 队列的长度
+    front: Option<Rc<RefCell<ListNode<T>>>>, // 头节点 front
+    rear: Option<Rc<RefCell<ListNode<T>>>>,  // 尾节点 rear
+    que_size: usize,                         // 队列的长度
 }
 
-impl<T> LinkedListQueue<T> {
-    #[allow(clippy::new_without_default)]
+impl<T: Copy> LinkedListQueue<T> {
     pub fn new() -> Self {
         Self {
             front: None,
             rear: None,
-            size: 0,
+            que_size: 0,
         }
     }
 
     /* 获取队列的长度 */
     pub fn size(&self) -> usize {
-        self.size
+        return self.que_size;
     }
 
     /* 判断队列是否为空 */
     pub fn is_empty(&self) -> bool {
-        self.size == 0
+        return self.que_size == 0;
     }
 
     /* 入队 */
@@ -52,56 +52,44 @@ impl<T> LinkedListQueue<T> {
                 self.rear = Some(new_rear);
             }
         }
-        self.size += 1;
+        self.que_size += 1;
     }
 
     /* 出队 */
-    pub fn pop(&mut self) -> Option<T>
-    where
-        T: Clone,
-    {
-        let old_front = self.front.take()?;
-        match old_front.borrow_mut().next.take() {
-            Some(new_front) => {
-                self.front = Some(new_front);
+    pub fn pop(&mut self) -> Option<T> {
+        self.front.take().map(|old_front| {
+            match old_front.borrow_mut().next.take() {
+                Some(new_front) => {
+                    self.front = Some(new_front);
+                }
+                None => {
+                    self.rear.take();
+                }
             }
-            None => {
-                self.rear = None;
-            }
-        }
-        self.size -= 1;
-        let val = old_front.borrow().val.clone();
-        Some(val)
+            self.que_size -= 1;
+            old_front.borrow().val
+        })
     }
 
     /* 访问队首元素 */
-    pub fn peek(&self) -> &Option<Rc<RefCell<ListNode<T>>>> {
-        &self.front
+    pub fn peek(&self) -> Option<&Rc<RefCell<ListNode<T>>>> {
+        self.front.as_ref()
     }
 
     /* 将链表转化为 Array 并返回 */
-    pub fn to_array(&self) -> Vec<T>
-    where
-        T: Clone,
-    {
-        let mut res = Vec::with_capacity(self.size);
-        let mut next = self.front.clone();
-        while let Some(node) = next {
-            let borrow = node.borrow();
-            let val = borrow.val.clone();
-            res.push(val);
-            next = borrow.next.clone();
-        }
-        res
-    }
-}
+    pub fn to_array(&self, head: Option<&Rc<RefCell<ListNode<T>>>>) -> Vec<T> {
+        let mut res: Vec<T> = Vec::new();
 
-impl<T> fmt::Display for LinkedListQueue<T>
-where
-    T: fmt::Display,
-{
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", self.front.display_as_array())
+        fn recur<T: Copy>(cur: Option<&Rc<RefCell<ListNode<T>>>>, res: &mut Vec<T>) {
+            if let Some(cur) = cur {
+                res.push(cur.borrow().val);
+                recur(cur.borrow().next.as_ref(), res);
+            }
+        }
+
+        recur(head, &mut res);
+
+        res
     }
 }
 
@@ -116,21 +104,23 @@ fn main() {
     queue.push(2);
     queue.push(5);
     queue.push(4);
-    println!("队列 queue = {queue}");
+    print!("队列 queue = ");
+    print_util::print_array(&queue.to_array(queue.peek()));
 
     /* 访问队首元素 */
-    let peek = queue.peek().as_ref().unwrap().borrow().val;
-    println!("队首元素 peek = {peek}");
+    let peek = queue.peek().unwrap().borrow().val;
+    print!("\n队首元素 peek = {}", peek);
 
     /* 元素出队 */
     let pop = queue.pop().unwrap();
-    println!("出队元素 pop = {pop}，出队后 queue = {queue}");
+    print!("\n出队元素 pop = {}，出队后 queue = ", pop);
+    print_util::print_array(&queue.to_array(queue.peek()));
 
     /* 获取队列的长度 */
     let size = queue.size();
-    println!("队列长度 size = {size}");
+    print!("\n队列长度 size = {}", size);
 
     /* 判断队列是否为空 */
     let is_empty = queue.is_empty();
-    println!("队列是否为空 = {is_empty}");
+    print!("\n队列是否为空 = {}", is_empty);
 }

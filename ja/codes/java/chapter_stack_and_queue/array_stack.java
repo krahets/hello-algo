@@ -8,45 +8,45 @@ package chapter_stack_and_queue;
 
 import java.util.*;
 
-/* 配列に基づくスタッククラス */
+/* 配列を使ったスタック */
 class ArrayStack {
     private ArrayList<Integer> stack;
 
     public ArrayStack() {
-        // リスト（動的配列）を初期化
+        // リスト（動的配列）を初期化する
         stack = new ArrayList<>();
     }
 
-    /* スタックの長さを取得 */
+    /* スタックの要素数を取得する */
     public int size() {
         return stack.size();
     }
 
-    /* スタックが空かどうかを判定 */
+    /* スタックが空かどうかを判定する */
     public boolean isEmpty() {
         return size() == 0;
     }
 
-    /* プッシュ */
+    /* プッシュする */
     public void push(int num) {
         stack.add(num);
     }
 
-    /* ポップ */
+    /* ポップする */
     public int pop() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
         return stack.remove(size() - 1);
     }
 
-    /* スタックトップ要素にアクセス */
+    /* スタックのトップを参照する */
     public int peek() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
         return stack.get(size() - 1);
     }
 
-    /* List を Array に変換して返す */
+    /* リストを配列に変換して返す */
     public Object[] toArray() {
         return stack.toArray();
     }
@@ -54,10 +54,10 @@ class ArrayStack {
 
 public class array_stack {
     public static void main(String[] args) {
-        /* スタックを初期化 */
+        /* スタックを初期化する */
         ArrayStack stack = new ArrayStack();
 
-        /* 要素をプッシュ */
+        /* 要素をプッシュする */
         stack.push(1);
         stack.push(3);
         stack.push(2);
@@ -65,20 +65,20 @@ public class array_stack {
         stack.push(4);
         System.out.println("スタック stack = " + Arrays.toString(stack.toArray()));
 
-        /* スタックトップ要素にアクセス */
+        /* スタックのトップを参照する */
         int peek = stack.peek();
-        System.out.println("スタックトップ要素 peek = " + peek);
+        System.out.println("スタックのトップの要素 peek = " + peek);
 
-        /* 要素をポップ */
+        /* 要素をポップする */
         int pop = stack.pop();
-        System.out.println("ポップした要素 = " + pop + "、ポップ後 " + Arrays.toString(stack.toArray()));
+        System.out.println("ポップした要素 pop = " + pop + "、ポップ後の stack = " + Arrays.toString(stack.toArray()));
 
-        /* スタックの長さを取得 */
+        /* スタックの要素数を取得する */
         int size = stack.size();
-        System.out.println("スタックの長さ size = " + size);
+        System.out.println("スタックの要素数 size = " + size);
 
-        /* 空かどうかを判定 */
+        /* 空かどうかを判定する */
         boolean isEmpty = stack.isEmpty();
-        System.out.println("スタックが空か = " + isEmpty);
+        System.out.println("スタックは空か = " + isEmpty);
     }
 }

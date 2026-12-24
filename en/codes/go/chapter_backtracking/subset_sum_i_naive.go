@@ -4,34 +4,34 @@
 
 package chapter_backtracking
 
-/* Backtracking algorithm: Subset sum I */
+/* Backtracking: subset sum I */
 func backtrackSubsetSumINaive(total, target int, state, choices *[]int, res *[][]int) {
-	// When the subset sum equals target, record the solution
+	// Record a solution when the subset sums to target
 	if target == total {
 		newState := append([]int{}, *state...)
 		*res = append(*res, newState)
 		return
 	}
-	// Traverse all choices
+	// Try each choice
 	for i := 0; i < len(*choices); i++ {
-		// Pruning: if the subset sum exceeds target, skip this choice
+		// Prune: skip choices that would take the subset sum over target
 		if total+(*choices)[i] > target {
 			continue
 		}
-		// Attempt: make choice, update element sum total
+		// Make a choice and update the running sum total
 		*state = append(*state, (*choices)[i])
-		// Proceed to the next round of selection
+		// Make the next choice
 		backtrackSubsetSumINaive(total+(*choices)[i], target, state, choices, res)
-		// Backtrack: undo choice, restore to previous state
+		// Backtrack: undo the choice to restore the previous state
 		*state = (*state)[:len(*state)-1]
 	}
 }
 
 /* Solve subset sum I (including duplicate subsets) */
 func subsetSumINaive(nums []int, target int) [][]int {
-	state := make([]int, 0) // State (subset)
+	state := make([]int, 0) // State (current subset)
 	total := 0              // Subset sum
-	res := make([][]int, 0) // Result list (subset list)
+	res := make([][]int, 0) // Results (list of subsets)
 	backtrackSubsetSumINaive(total, target, &state, &nums, &res)
 	return res
 }

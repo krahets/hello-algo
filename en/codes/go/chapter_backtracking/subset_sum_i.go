@@ -6,37 +6,37 @@ package chapter_backtracking
 
 import "sort"
 
-/* Backtracking algorithm: Subset sum I */
+/* Backtracking: subset sum I */
 func backtrackSubsetSumI(start, target int, state, choices *[]int, res *[][]int) {
-	// When the subset sum equals target, record the solution
+	// Record a solution when the subset sums to target
 	if target == 0 {
 		newState := append([]int{}, *state...)
 		*res = append(*res, newState)
 		return
 	}
-	// Traverse all choices
-	// Pruning 2: start traversing from start to avoid generating duplicate subsets
+	// Try each choice
+	// Pruning rule 2: start at start to avoid duplicate subsets
 	for i := start; i < len(*choices); i++ {
-		// Pruning 1: if the subset sum exceeds target, end the loop directly
-		// This is because the array is sorted, and later elements are larger, so the subset sum will definitely exceed target
+		// Pruning rule 1: break if the subset sum would exceed target
+		// The array is sorted, so later elements are at least as large and would also take the sum over target
 		if target-(*choices)[i] < 0 {
 			break
 		}
-		// Attempt: make choice, update target, start
+		// Make a choice and update target and start
 		*state = append(*state, (*choices)[i])
-		// Proceed to the next round of selection
+		// Make the next choice
 		backtrackSubsetSumI(i, target-(*choices)[i], state, choices, res)
-		// Backtrack: undo choice, restore to previous state
+		// Backtrack: undo the choice to restore the previous state
 		*state = (*state)[:len(*state)-1]
 	}
 }
 
 /* Solve subset sum I */
 func subsetSumI(nums []int, target int) [][]int {
-	state := make([]int, 0) // State (subset)
+	state := make([]int, 0) // State (current subset)
 	sort.Ints(nums)         // Sort nums
-	start := 0              // Start point for traversal
-	res := make([][]int, 0) // Result list (subset list)
+	start := 0              // Starting index
+	res := make([][]int, 0) // Results (list of subsets)
 	backtrackSubsetSumI(start, target, &state, &nums, &res)
 	return res
 }

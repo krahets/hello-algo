@@ -4,14 +4,14 @@
  * Author: Justin (xiefahit@gmail.com)
  */
 
-/* Coin change: Greedy algorithm */
+/* Greedy coin change */
 function coinChangeGreedy(coins, amt) {
-    // Assume coins array is sorted
+    // Assume the coins array is sorted
     let i = coins.length - 1;
     let count = 0;
-    // Loop to make greedy choices until no remaining amount
+    // Make greedy choices until no amount remains
     while (amt > 0) {
-        // Find the coin that is less than and closest to the remaining amount
+        // Find the largest denomination that does not exceed the remaining amount
         while (i > 0 && coins[i] > amt) {
             i--;
         }
@@ -19,30 +19,30 @@ function coinChangeGreedy(coins, amt) {
         amt -= coins[i];
         count++;
     }
-    // If no feasible solution is found, return -1
+    // Return -1 if no feasible solution was found
     return amt === 0 ? count : -1;
 }
 
-/* Driver Code */
-// Greedy algorithm: Can guarantee finding the global optimal solution
+/* Driver code */
+// Greedy choices are guaranteed to give a global optimum here
 let coins = [1, 5, 10, 20, 50, 100];
 let amt = 186;
 let res = coinChangeGreedy(coins, amt);
 console.log(`\ncoins = ${coins}, amt = ${amt}`);
-console.log(`Minimum coins needed to make ${amt} is ${res}`);
+console.log(`The minimum number of coins needed to make ${amt} is ${res}`);
 
-// Greedy algorithm: Cannot guarantee finding the global optimal solution
+// Greedy choices do not guarantee a global optimum here
 coins = [1, 20, 50];
 amt = 60;
 res = coinChangeGreedy(coins, amt);
 console.log(`\ncoins = ${coins}, amt = ${amt}`);
-console.log(`Minimum coins needed to make ${amt} is ${res}`);
-console.log('Actually the minimum number needed is 3, i.e., 20 + 20 + 20');
+console.log(`The minimum number of coins needed to make ${amt} is ${res}`);
+console.log('The actual minimum is 3 coins: 20 + 20 + 20');
 
-// Greedy algorithm: Cannot guarantee finding the global optimal solution
+// Greedy choices do not guarantee a global optimum here
 coins = [1, 49, 50];
 amt = 98;
 res = coinChangeGreedy(coins, amt);
 console.log(`\ncoins = ${coins}, amt = ${amt}`);
-console.log(`Minimum coins needed to make ${amt} is ${res}`);
-console.log('Actually the minimum number needed is 2, i.e., 49 + 49');
+console.log(`The minimum number of coins needed to make ${amt} is ${res}`);
+console.log('The actual minimum is 2 coins: 49 + 49');

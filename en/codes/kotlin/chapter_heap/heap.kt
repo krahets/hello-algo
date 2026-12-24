@@ -10,57 +10,57 @@ import utils.printHeap
 import java.util.*
 
 fun testPush(heap: Queue<Int>, _val: Int) {
-    heap.offer(_val) // Element enters heap
-    print("\nAfter element $_val pushes to heap\n")
+    heap.offer(_val) // Push an element onto the heap
+    print("\nHeap after pushing $_val:\n")
     printHeap(heap)
 }
 
 fun testPop(heap: Queue<Int>) {
-    val _val = heap.poll() // Time complexity is O(n), not O(nlogn)
-    print("\nAfter heap top element $_val pops from heap\n")
+    val _val = heap.poll() // Pop the root
+    print("\nHeap after popping the root ($_val):\n")
     printHeap(heap)
 }
 
-/* Driver Code */
+/* Driver code */
 fun main() {
-    /* Initialize heap */
-    // Python's heapq module implements min heap by default
+    /* Initialize the heap */
+    // Initialize a min-heap
     var minHeap = PriorityQueue<Int>()
 
-    // Initialize max heap (modify Comparator using lambda expression)
+    // Initialize a max-heap using a lambda expression to customize the Comparator
     val maxHeap = PriorityQueue { a: Int, b: Int -> b - a }
 
-    println("\nThe following test cases are for max heap")
+    println("\nThe following example uses a max-heap")
 
-    /* Element enters heap */
+    /* Push an element onto the heap */
     testPush(maxHeap, 1)
     testPush(maxHeap, 3)
     testPush(maxHeap, 2)
     testPush(maxHeap, 5)
     testPush(maxHeap, 4)
 
-    /* Check if heap is empty */
+    /* Get the root element */
     val peek = maxHeap.peek()
-    print("\nHeap top element is $peek\n")
+    print("\nRoot element: $peek\n")
 
-    /* Time complexity is O(n), not O(nlogn) */
+    /* Pop the root */
     testPop(maxHeap)
     testPop(maxHeap)
     testPop(maxHeap)
     testPop(maxHeap)
     testPop(maxHeap)
 
-    /* Get heap size */
+    /* Get the heap size */
     val size = maxHeap.size
-    print("\nHeap size is $size\n")
+    print("\nNumber of elements in the heap: $size\n")
 
-    /* Check if heap is empty */
+    /* Check whether the heap is empty */
     val isEmpty = maxHeap.isEmpty()
-    print("\nIs heap empty $isEmpty\n")
+    print("\nIs the heap empty? $isEmpty\n")
 
-    /* Input list and build heap */
-    // Time complexity is O(n), not O(nlogn)
+    /* Build a heap from the input list */
+    // The time complexity is O(n), rather than O(nlogn)
     minHeap = PriorityQueue(mutableListOf<Int?>(1, 3, 2, 5, 4))
-    println("\nAfter inputting list and building min heap")
+    println("\nMin-heap built from the input list:")
     printHeap(minHeap)
 }

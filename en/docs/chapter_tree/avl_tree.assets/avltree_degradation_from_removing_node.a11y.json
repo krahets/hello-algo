@@ -1,0 +1,57 @@
+{
+  "animations": {
+    "bst-degrade-removal": {
+      "kind": "prose",
+      "prose": {
+        "context": [
+          "The balance factor is the height of the left subtree minus the height of the right. A leaf has height 0 and an empty subtree has height −1. A tree is balanced only if the absolute value of every node's balance factor is at most 1. The factors below follow from the connections in the figure.",
+          "The three panels show the removal of 5 and then 3. The node count drops from 5 to 4 to 3. The panels are labeled “Balanced binary tree,” “Binary tree,” and “Linked list.” No rotations are performed."
+        ],
+        "description": [],
+        "result": "The values still satisfy the search ordering, but the tree is now a chain. An AVL tree must maintain balance after deletion.",
+        "steps": [
+          {
+            "announcement": "The initial balanced binary search tree contains 5 nodes.",
+            "explanation": "Root 4 initially has left child 2 and right child 5, and 2 has left child 1 and right child 3. Nodes 1, 3, and 5 are leaves, for a total of 5 nodes. The root's left and right subtree heights are 1 and 0, giving it a balance factor of 1. Every other balance factor is 0, so the entire tree is balanced.",
+            "id": "step-1",
+            "key_state": "Root 4 initially has left child 2 and right child 5, and 2 has left child 1 and right child 3. The tree has 5 nodes, and the root's balance factor is 1.",
+            "title": "Initial balanced tree"
+          },
+          {
+            "announcement": "Delete right leaf 5. Root 4's balance factor rises to 2, leaving it unbalanced.",
+            "explanation": "After right leaf 5 is deleted, root 4 has only a left child, 2. Node 2 still has left child 1 and right child 3, for a total of 4 nodes. The root's left subtree has height 1 and its empty right subtree has height −1. Its balance factor is 2, so the tree is already unbalanced.",
+            "id": "step-2",
+            "key_state": "After 5 is deleted, root 4 has only left child 2, and 2 has left child 1 and right child 3. Four nodes remain, and the root's balance factor is 2.",
+            "title": "Delete right leaf 5"
+          },
+          {
+            "announcement": "Delete leaf 3 next. The remaining nodes form the leftward chain 4 → 2 → 1.",
+            "explanation": "Next delete node 2's right leaf, 3. Root 4 now has only left child 2, and 2 has only left child 1. Node 1 is a leaf. The 3 remaining nodes form the leftward chain 4 → 2 → 1.",
+            "id": "step-3",
+            "key_state": "Deleting 5 and 3 leaves a leftward chain of 3 nodes: 4 → 2 → 1.",
+            "title": "Deleting node 3 leaves only a left chain"
+          }
+        ],
+        "summary": "Repeatedly deleting nodes on one side of a binary search tree without rebalancing can make the subtree heights differ too much and reduce the tree to a one-sided chain.",
+        "title": "Deletions can turn a search tree into a chain"
+      }
+    }
+  },
+  "context": [
+    "The balance factor is the height of the left subtree minus the height of the right. A leaf has height 0 and an empty subtree has height −1. A tree is balanced only if the absolute value of every node's balance factor is at most 1. The factors below follow from the connections in the figure.",
+    "The three panels show the removal of 5 and then 3. The node count drops from 5 to 4 to 3. The panels are labeled “Balanced binary tree,” “Binary tree,” and “Linked list.” No rotations are performed."
+  ],
+  "description": [],
+  "frames": [
+    {
+      "book_path": "chapter_tree/avl_tree.assets/avltree_degradation_from_removing_node.png",
+      "explanation": "Root 4 initially has left child 2 and right child 5, and 2 has left child 1 and right child 3. Deleting the right leaf 5 leaves root 4 with a left subtree of height 1 and an empty right subtree of height −1. Its balance factor is 1 − (−1) = 2, so the tree is already unbalanced. Deleting node 2's right leaf, 3, leaves only the leftward chain 4 → 2 → 1.",
+      "id": "source-128",
+      "title": "Deletions can turn a search tree into a chain"
+    }
+  ],
+  "result": "The values still satisfy the search ordering, but the tree is now a chain. An AVL tree must maintain balance after deletion.",
+  "schema_version": 2,
+  "summary": "Repeatedly deleting nodes on one side of a binary search tree without rebalancing can make the subtree heights differ too much and reduce the tree to a one-sided chain.",
+  "title": "Deletions can turn a search tree into a chain"
+}

@@ -6,11 +6,11 @@
 
 #include "../utils/common.hpp"
 
-/* Stack based on linked list implementation */
+/* Stack backed by a linked list */
 class LinkedListStack {
   private:
-    ListNode *stackTop; // Use head node as stack top
-    int stkSize;        // Stack length
+    ListNode *stackTop; // Use the head node as the top of the stack
+    int stkSize;        // Stack size
 
   public:
     LinkedListStack() {
@@ -19,21 +19,21 @@ class LinkedListStack {
     }
 
     ~LinkedListStack() {
-        // Traverse linked list to delete nodes and free memory
+        // Walk the list and delete each node to free its memory
         freeMemoryLinkedList(stackTop);
     }
 
-    /* Get the length of the stack */
+    /* Get the stack size */
     int size() {
         return stkSize;
     }
 
-    /* Check if the stack is empty */
+    /* Check whether the stack is empty */
     bool isEmpty() {
         return size() == 0;
     }
 
-    /* Push */
+    /* Push an element onto the stack */
     void push(int num) {
         ListNode *node = new ListNode(num);
         node->next = stackTop;
@@ -41,25 +41,25 @@ class LinkedListStack {
         stkSize++;
     }
 
-    /* Pop */
+    /* Remove and return the top element */
     int pop() {
         int num = top();
         ListNode *tmp = stackTop;
         stackTop = stackTop->next;
-        // Free memory
+        // Free the allocated memory
         delete tmp;
         stkSize--;
         return num;
     }
 
-    /* Return list for printing */
+    /* Peek at the top element */
     int top() {
         if (isEmpty())
             throw out_of_range("Stack is empty");
         return stackTop->val;
     }
 
-    /* Convert List to Array and return */
+    /* Return the linked list elements as a vector */
     vector<int> toVector() {
         ListNode *node = stackTop;
         vector<int> res(size());
@@ -71,38 +71,38 @@ class LinkedListStack {
     }
 };
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    /* Access top of the stack element */
+    /* Initialize the stack */
     LinkedListStack *stack = new LinkedListStack();
 
-    /* Elements push onto stack */
+    /* Push elements onto the stack */
     stack->push(1);
     stack->push(3);
     stack->push(2);
     stack->push(5);
     stack->push(4);
-    cout << "Stack stack = ";
+    cout << "stack = ";
     printVector(stack->toVector());
 
-    /* Return list for printing */
+    /* Peek at the top element */
     int top = stack->top();
-    cout << "Stack top element top = " << top << endl;
+    cout << "Top element (top) = " << top << endl;
 
-    /* Element pop from stack */
+    /* Pop the top element */
     top = stack->pop();
-    cout << "Pop element pop = " << top << ", after pop, stack = ";
+    cout << "Popped element (pop) = " << top << ", stack after the pop = ";
     printVector(stack->toVector());
 
-    /* Get the length of the stack */
+    /* Get the stack size */
     int size = stack->size();
-    cout << "Stack length size = " << size << endl;
+    cout << "Stack size = " << size << endl;
 
-    /* Check if empty */
+    /* Check whether the stack is empty */
     bool empty = stack->isEmpty();
     cout << "Stack is empty = " << empty << endl;
 
-    // Free memory
+    // Free the allocated memory
     delete stack;
 
     return 0;

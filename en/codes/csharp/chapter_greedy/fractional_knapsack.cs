@@ -13,26 +13,26 @@ class Item(int w, int v) {
 }
 
 public class fractional_knapsack {
-    /* Fractional knapsack: Greedy algorithm */
+    /* Greedy fractional knapsack */
     double FractionalKnapsack(int[] wgt, int[] val, int cap) {
-        // Create item list with two attributes: weight, value
+        // Create a list of items, each with a weight and a value
         Item[] items = new Item[wgt.Length];
         for (int i = 0; i < wgt.Length; i++) {
             items[i] = new Item(wgt[i], val[i]);
         }
-        // Sort by unit value item.v / item.w from high to low
-        Array.Sort(items, (x, y) => (y.v / y.w).CompareTo(x.v / x.w));
-        // Loop for greedy selection
+        // Sort by value per unit of weight, item.v / item.w, in descending order
+        Array.Sort(items, (x, y) => ((double)y.v / y.w).CompareTo((double)x.v / x.w));
+        // Make greedy choices in a loop
         double res = 0;
         foreach (Item item in items) {
             if (item.w <= cap) {
-                // If remaining capacity is sufficient, put the entire current item into the knapsack
+                // If the whole item fits, put it in the knapsack
                 res += item.v;
                 cap -= item.w;
             } else {
-                // If remaining capacity is insufficient, put part of the current item into the knapsack
+                // If the whole item does not fit, take a fraction of it
                 res += (double)item.v / item.w * cap;
-                // No remaining capacity, so break out of the loop
+                // The knapsack is full, so exit the loop
                 break;
             }
         }
@@ -47,6 +47,6 @@ public class fractional_knapsack {
 
         // Greedy algorithm
         double res = FractionalKnapsack(wgt, val, cap);
-        Console.WriteLine("Maximum item value not exceeding knapsack capacity is " + res);
+        Console.WriteLine("The maximum total value within the weight limit is " + res);
     }
 }

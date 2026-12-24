@@ -6,13 +6,13 @@
 
 #include "./array_hash_map.cpp"
 
-/* Hash table with separate chaining */
+/* Hash table with chaining */
 class HashMapChaining {
   private:
     int size;                       // Number of key-value pairs
     int capacity;                   // Hash table capacity
-    double loadThres;               // Load factor threshold for triggering expansion
-    int extendRatio;                // Expansion multiplier
+    double loadThres;               // Load factor threshold for resizing
+    int extendRatio;                // Growth factor
     vector<vector<Pair *>> buckets; // Bucket array
 
   public:
@@ -25,7 +25,7 @@ class HashMapChaining {
     ~HashMapChaining() {
         for (auto &bucket : buckets) {
             for (Pair *pair : bucket) {
-                // Free memory
+                // Free the memory
                 delete pair;
             }
         }
@@ -41,74 +41,74 @@ class HashMapChaining {
         return (double)size / (double)capacity;
     }
 
-    /* Query operation */
+    /* Look up a value */
     string get(int key) {
         int index = hashFunc(key);
-        // Traverse bucket, if key is found, return corresponding val
+        // Scan the bucket and return the corresponding val if key is found
         for (Pair *pair : buckets[index]) {
             if (pair->key == key) {
                 return pair->val;
             }
         }
-        // Return empty string if key not found
+        // Return an empty string if key is absent
         return "";
     }
 
-    /* Add operation */
+    /* Insert a key-value pair */
     void put(int key, string val) {
-        // When load factor exceeds threshold, perform expansion
+        // Expand the table when the load factor exceeds the threshold
         if (loadFactor() > loadThres) {
             extend();
         }
         int index = hashFunc(key);
-        // Traverse bucket, if specified key is encountered, update corresponding val and return
+        // Scan the bucket. If the specified key is found, update its val and return
         for (Pair *pair : buckets[index]) {
             if (pair->key == key) {
                 pair->val = val;
                 return;
             }
         }
-        // If key does not exist, append key-value pair to the end
+        // If key is absent, append the pair to the end of the list
         buckets[index].push_back(new Pair(key, val));
         size++;
     }
 
-    /* Remove operation */
+    /* Remove a key-value pair */
     void remove(int key) {
         int index = hashFunc(key);
         auto &bucket = buckets[index];
-        // Traverse bucket and remove key-value pair from it
+        // Scan the bucket and remove the pair
         for (int i = 0; i < bucket.size(); i++) {
             if (bucket[i]->key == key) {
                 Pair *tmp = bucket[i];
-                bucket.erase(bucket.begin() + i); // Remove key-value pair from it
-                delete tmp;                       // Free memory
+                bucket.erase(bucket.begin() + i); // Remove the pair from the list
+                delete tmp;                       // Free the memory
                 size--;
                 return;
             }
         }
     }
 
-    /* Expand hash table */
+    /* Expand the hash table */
     void extend() {
-        // Temporarily store the original hash table
+        // Save the original hash table
         vector<vector<Pair *>> bucketsTmp = buckets;
-        // Initialize expanded new hash table
+        // Initialize the larger hash table
         capacity *= extendRatio;
         buckets.clear();
         buckets.resize(capacity);
         size = 0;
-        // Move key-value pairs from original hash table to new hash table
+        // Move the key-value pairs from the old table into the new one
         for (auto &bucket : bucketsTmp) {
             for (Pair *pair : bucket) {
                 put(pair->key, pair->val);
-                // Free memory
+                // Free the memory
                 delete pair;
             }
         }
     }
 
-    /* Print hash table */
+    /* Print the hash table */
     void print() {
         for (auto &bucket : buckets) {
             cout << "[";
@@ -120,30 +120,30 @@ class HashMapChaining {
     }
 };
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    /* Initialize hash table */
+    /* Initialize the hash table */
     HashMapChaining map = HashMapChaining();
 
-    /* Add operation */
-    // Add key-value pair (key, value) to the hash table
+    /* Insert a key-value pair */
+    // Insert the pair (key, value) into the hash table
     map.put(12836, "Xiao Ha");
     map.put(15937, "Xiao Luo");
     map.put(16750, "Xiao Suan");
     map.put(13276, "Xiao Fa");
     map.put(10583, "Xiao Ya");
-    cout << "\nAfter adding is complete, hash table is\nKey -> Value" << endl;
+    cout << "\nHash table after insertion:\nKey -> Value" << endl;
     map.print();
 
-    /* Query operation */
-    // Input key into hash table to get value
+    /* Look up a value */
+    // Look up key in the hash table to get value
     string name = map.get(13276);
-    cout << "\nInput student ID 13276, query name " << name << endl;
+    cout << "\nName for student ID 13276: " << name << endl;
 
-    /* Remove operation */
-    // Remove key-value pair (key, value) from hash table
+    /* Remove a key-value pair */
+    // Remove the pair (key, value) from the hash table
     map.remove(12836);
-    cout << "\nAfter removing 12836, hash table is\nKey -> Value" << endl;
+    cout << "\nHash table after removing 12836:\nKey -> Value" << endl;
     map.print();
 
     return 0;

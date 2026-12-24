@@ -6,42 +6,42 @@
 
 const { ListNode, arrToLinkedList } = require('../modules/ListNode');
 
-/* Linear search (array) */
+/* Linear search in an array */
 function linearSearchArray(nums, target) {
-    // Traverse array
+    // Traverse the array
     for (let i = 0; i < nums.length; i++) {
-        // Found the target element, return its index
+        // Found the target. Return its index
         if (nums[i] === target) {
             return i;
         }
     }
-    // Target element not found, return -1
+    // Target not found. Return -1
     return -1;
 }
 
-/* Linear search (linked list) */
+/* Linear search in a linked list*/
 function linearSearchLinkedList(head, target) {
     // Traverse the linked list
     while (head) {
-        // Found the target node, return it
+        // Found the target node. Return it
         if (head.val === target) {
             return head;
         }
         head = head.next;
     }
-    // Target node not found, return null
+    // Target node not found. Return null
     return null;
 }
 
-/* Driver Code */
+/* Driver code */
 const target = 3;
 
-/* Perform linear search in array */
+/* Run linear search on the array */
 const nums = [1, 5, 3, 2, 4, 7, 5, 9, 10, 8];
 const index = linearSearchArray(nums, target);
-console.log('Index of target element 3 = ' + index);
+console.log('Index of target 3 = ' + index);
 
-/* Perform linear search in linked list */
+/* Run linear search on the linked list */
 const head = arrToLinkedList(nums);
 const node = linearSearchLinkedList(head, target);
-console.log('Node object corresponding to target node value 3 is ', node);
+console.log('Node object for target value 3 = ', node);

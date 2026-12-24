@@ -6,10 +6,10 @@
 
 #include "../utils/common.hpp"
 
-/* Heap length is n, start heapifying node i, from top to bottom */
+/* Sift down from node i in a heap of size n */
 void siftDown(vector<int> &nums, int n, int i) {
     while (true) {
-        // If node i is largest or indices l, r are out of bounds, no need to continue heapify, break
+        // Let ma be the index of the largest of nodes i, l, and r
         int l = 2 * i + 1;
         int r = 2 * i + 2;
         int ma = i;
@@ -17,28 +17,28 @@ void siftDown(vector<int> &nums, int n, int i) {
             ma = l;
         if (r < n && nums[r] > nums[ma])
             ma = r;
-        // Swap two nodes
+        // Stop if i is the largest or both child indices l and r are out of bounds
         if (ma == i) {
             break;
         }
-        // Swap two nodes
+        // Swap the two nodes
         swap(nums[i], nums[ma]);
-        // Loop downwards heapification
+        // Continue sifting down
         i = ma;
     }
 }
 
 /* Heap sort */
 void heapSort(vector<int> &nums) {
-    // Build heap operation: heapify all nodes except leaves
+    // Build the heap by sifting down from each non-leaf node
     for (int i = nums.size() / 2 - 1; i >= 0; --i) {
         siftDown(nums, nums.size(), i);
     }
-    // Extract the largest element from the heap and repeat for n-1 rounds
+    // Extract the maximum from the heap in each of n-1 rounds
     for (int i = nums.size() - 1; i > 0; --i) {
-        // Delete node
+        // Swap the root and rightmost leaf (the first and last elements)
         swap(nums[0], nums[i]);
-        // Start heapifying the root node, from top to bottom
+        // Sift down from the root
         siftDown(nums, i, 0);
     }
 }
@@ -47,7 +47,7 @@ void heapSort(vector<int> &nums) {
 int main() {
     vector<int> nums = {4, 1, 3, 1, 5, 2};
     heapSort(nums);
-    cout << "After heap sort completes, nums = ";
+    cout << "After heap sort, nums = ";
     printVector(nums);
 
     return 0;

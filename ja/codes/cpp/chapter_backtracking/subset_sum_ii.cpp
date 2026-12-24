@@ -6,46 +6,46 @@
 
 #include "../utils/common.hpp"
 
-/* バックトラッキングアルゴリズム：部分集合和 II */
+/* バックトラッキングによる部分和問題 II */
 void backtrack(vector<int> &state, int target, vector<int> &choices, int start, vector<vector<int>> &res) {
-    // 部分集合の和がtargetと等しいとき、解を記録
+    // 部分集合の要素の和が target に等しくなったら解を記録する
     if (target == 0) {
         res.push_back(state);
         return;
     }
-    // すべての選択肢を走査
-    // 剪定二：startから走査を開始し、重複する部分集合の生成を回避
-    // 剪定三：startから走査を開始し、同じ要素の繰り返し選択を回避
+    // すべての選択肢を調べる
+    // 枝刈り 2：start から調べて部分集合の重複を防ぐ
+    // 枝刈り 3：start から調べて同じ要素を二度選ばないようにする
     for (int i = start; i < choices.size(); i++) {
-        // 剪定一：部分集合の和がtargetを超えた場合、即座にループを終了
-        // 配列がソートされているため、後の要素はさらに大きく、部分集合の和は必ずtargetを超える
+        // 枝刈り 1：部分集合の要素の和が target を超えたらループを終了する
+        // 配列はソート済みで、後の要素ほど大きく、和は必ず target を超えるため
         if (target - choices[i] < 0) {
             break;
         }
-        // 剪定四：要素が左の要素と等しい場合、検索ブランチの重複を示すのでスキップ
+        // 枝刈り 4：左隣の要素と値が等しければ、探索の枝が重複するので飛ばす
         if (i > start && choices[i] == choices[i - 1]) {
             continue;
         }
-        // 試行：選択を行い、target、startを更新
+        // 試行：選択して target と start を更新する
         state.push_back(choices[i]);
-        // 次のラウンドの選択に進む
+        // 次の選択に進む
         backtrack(state, target - choices[i], choices, i + 1, res);
-        // 回退：選択を取り消し、前の状態に復元
+        // 後戻り：選択を取り消し、元の状態に戻す
         state.pop_back();
     }
 }
 
-/* 部分集合和 II を解く */
-vector<vector<int>> subsetSumII(vector<int> nums, int target) {
+/* 部分和問題 II を解く */
+vector<vector<int>> subsetSumII(vector<int> &nums, int target) {
     vector<int> state;              // 状態（部分集合）
-    sort(nums.begin(), nums.end()); // nums をソート
-    int start = 0;                  // 走査の開始点
-    vector<vector<int>> res;        // 結果リスト（部分集合リスト）
+    sort(nums.begin(), nums.end()); // nums をソートする
+    int start = 0;                  // 走査の開始位置
+    vector<vector<int>> res;        // 結果のリスト（部分集合のリスト）
     backtrack(state, target, nums, start, res);
     return res;
 }
 
-/* ドライバーコード */
+/* 実行例 */
 int main() {
     vector<int> nums = {4, 4, 5};
     int target = 9;
@@ -55,7 +55,7 @@ int main() {
     cout << "入力配列 nums = ";
     printVector(nums);
     cout << "target = " << target << endl;
-    cout << "和が " << target << " のすべての部分集合 res = " << endl;
+    cout << "要素の和が " << target << " となるすべての部分集合 res = " << endl;
     printVectorMatrix(res);
 
     return 0;

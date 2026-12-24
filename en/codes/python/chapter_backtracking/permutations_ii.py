@@ -8,23 +8,23 @@ Author: krahets (krahets@163.com)
 def backtrack(
     state: list[int], choices: list[int], selected: list[bool], res: list[list[int]]
 ):
-    """Backtracking algorithm: Permutations II"""
-    # When the state length equals the number of elements, record the solution
+    """Backtracking: permutations II"""
+    # Record a solution when the state contains all the elements
     if len(state) == len(choices):
         res.append(list(state))
         return
-    # Traverse all choices
+    # Try each choice
     duplicated = set[int]()
     for i, choice in enumerate(choices):
-        # Pruning: do not allow repeated selection of elements and do not allow repeated selection of equal elements
+        # Skip elements already in use and values already tried at this level
         if not selected[i] and choice not in duplicated:
-            # Attempt: make choice, update state
-            duplicated.add(choice)  # Record the selected element value
+            # Make a choice and update the state
+            duplicated.add(choice)  # Track values already tried
             selected[i] = True
             state.append(choice)
-            # Proceed to the next round of selection
+            # Make the next choice
             backtrack(state, choices, selected, res)
-            # Backtrack: undo choice, restore to previous state
+            # Backtrack: undo the choice to restore the previous state
             selected[i] = False
             state.pop()
 

@@ -12,14 +12,14 @@ type pair struct {
 	val string
 }
 
-/* Hash table based on array implementation */
+/* Array-based hash table */
 type arrayHashMap struct {
 	buckets []*pair
 }
 
-/* Initialize hash table */
+/* Initialize the hash table */
 func newArrayHashMap() *arrayHashMap {
-	// Initialize array with 100 buckets
+	// Initialize an array with 100 buckets
 	buckets := make([]*pair, 100)
 	return &arrayHashMap{buckets: buckets}
 }
@@ -30,7 +30,7 @@ func (a *arrayHashMap) hashFunc(key int) int {
 	return index
 }
 
-/* Query operation */
+/* Look up a value */
 func (a *arrayHashMap) get(key int) string {
 	index := a.hashFunc(key)
 	pair := a.buckets[index]
@@ -40,21 +40,21 @@ func (a *arrayHashMap) get(key int) string {
 	return pair.val
 }
 
-/* Add operation */
+/* Insert a key-value pair */
 func (a *arrayHashMap) put(key int, val string) {
 	pair := &pair{key: key, val: val}
 	index := a.hashFunc(key)
 	a.buckets[index] = pair
 }
 
-/* Remove operation */
+/* Remove a key-value pair */
 func (a *arrayHashMap) remove(key int) {
 	index := a.hashFunc(key)
-	// Set to nil to delete
+	// Set the slot to nil to remove the entry
 	a.buckets[index] = nil
 }
 
-/* Get all key pairs */
+/* Get all key-value pairs */
 func (a *arrayHashMap) pairSet() []*pair {
 	var pairs []*pair
 	for _, pair := range a.buckets {
@@ -87,7 +87,7 @@ func (a *arrayHashMap) valueSet() []string {
 	return values
 }
 
-/* Print hash table */
+/* Print the hash table */
 func (a *arrayHashMap) print() {
 	for _, pair := range a.buckets {
 		if pair != nil {

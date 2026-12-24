@@ -6,23 +6,23 @@ package chapter_greedy
 
 import "math"
 
-/* Max product cutting: Greedy algorithm */
+/* Greedy maximum product algorithm */
 func maxProductCutting(n int) int {
-	// When n <= 3, must cut out a 1
+	// When n <= 3, one piece must be 1
 	if n <= 3 {
 		return 1 * (n - 1)
 	}
-	// Greedily cut out 3, a is the number of 3s, b is the remainder
+	// Greedily cut off pieces of size 3. Let a be their count and b the remainder
 	a := n / 3
 	b := n % 3
 	if b == 1 {
-		// When the remainder is 1, convert a pair of 1 * 3 to 2 * 2
+		// If the remainder is 1, replace one pair 1 * 3 with 2 * 2
 		return int(math.Pow(3, float64(a-1))) * 2 * 2
 	}
 	if b == 2 {
-		// When the remainder is 2, do nothing
+		// If the remainder is 2, leave it as is
 		return int(math.Pow(3, float64(a))) * 2
 	}
-	// When the remainder is 0, do nothing
+	// If the remainder is 0, no adjustment is needed
 	return int(math.Pow(3, float64(a)))
 }

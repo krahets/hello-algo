@@ -4,33 +4,33 @@
  * Author: S-N-O-R-L-A-X (snorlax.xu@outlook.com)
  */
 
-/* Driver Code */
-/* Access front of the queue element */
-// TypeScript has no built-in queue, can use Array as queue
+/* Driver code */
+/* Initialize the queue */
+// TypeScript has no built-in queue, so use an Array as a queue
 const queue: number[] = [];
 
-/* Elements enqueue */
+/* Enqueue elements */
 queue.push(1);
 queue.push(3);
 queue.push(2);
 queue.push(5);
 queue.push(4);
-console.log('Queue queue =', queue);
+console.log('queue =', queue);
 
-/* Return list for printing */
+/* Peek at the front element */
 const peek = queue[0];
-console.log('Front element peek =', peek);
+console.log('Front element (peek) =', peek);
 
-/* Element dequeue */
-// Underlying is array, so shift() method has O(n) time complexity
+/* Dequeue an element */
+// shift() takes O(n) time because the queue uses an array
 const pop = queue.shift();
-console.log('Dequeue element pop =', pop, ', after dequeue, queue = ', queue);
+console.log('Dequeued element (pop) =', pop, '| queue after removal = ', queue);
 
-/* Get the length of the queue */
+/* Get the queue size */
 const size = queue.length;
-console.log('Queue length size =', size);
+console.log('Queue size =', size);
 
-/* Check if the queue is empty */
+/* Check whether the queue is empty */
 const isEmpty = queue.length === 0;
 console.log('Queue is empty = ', isEmpty);
 

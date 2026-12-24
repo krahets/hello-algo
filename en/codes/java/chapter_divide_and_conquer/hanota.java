@@ -9,17 +9,17 @@ package chapter_divide_and_conquer;
 import java.util.*;
 
 public class hanota {
-    /* Move a disk */
+    /* Move one disk */
     static void move(List<Integer> src, List<Integer> tar) {
-        // Take out a disk from the top of src
+        // Take a disk from the top of src
         Integer pan = src.remove(src.size() - 1);
         // Place the disk on top of tar
         tar.add(pan);
     }
 
-    /* Solve the Tower of Hanoi problem f(i) */
+    /* Solve Tower of Hanoi subproblem f(i) */
     static void dfs(int i, List<Integer> src, List<Integer> buf, List<Integer> tar) {
-        // If there is only one disk left in src, move it directly to tar
+        // If only one disk remains on src, move it directly to tar
         if (i == 1) {
             move(src, tar);
             return;
@@ -32,7 +32,7 @@ public class hanota {
         dfs(i - 1, buf, src, tar);
     }
 
-    /* Solve the Tower of Hanoi problem */
+    /* Solve the Tower of Hanoi */
     static void solveHanota(List<Integer> A, List<Integer> B, List<Integer> C) {
         int n = A.size();
         // Move the top n disks from A to C using B
@@ -40,18 +40,18 @@ public class hanota {
     }
 
     public static void main(String[] args) {
-        // The tail of the list is the top of the rod
+        // The end of the list is the top of the peg
         List<Integer> A = new ArrayList<>(Arrays.asList(5, 4, 3, 2, 1));
         List<Integer> B = new ArrayList<>();
         List<Integer> C = new ArrayList<>();
-        System.out.println("In initial state:");
+        System.out.println("Initial state:");
         System.out.println("A = " + A);
         System.out.println("B = " + B);
         System.out.println("C = " + C);
 
         solveHanota(A, B, C);
 
-        System.out.println("After disk movement is complete:");
+        System.out.println("After moving the disks:");
         System.out.println("A = " + A);
         System.out.println("B = " + B);
         System.out.println("C = " + C);

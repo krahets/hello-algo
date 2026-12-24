@@ -1,23 +1,23 @@
 # Summary
 
-### Key Review
+### Key takeaways
 
-- The backtracking algorithm is fundamentally an exhaustive search method. It finds solutions that meet specified conditions by performing a depth-first traversal of the solution space. During the search process, when a solution satisfying the conditions is found, it is recorded. The search ends either after finding all solutions or when the traversal is complete.
-- The backtracking algorithm search process consists of two parts: attempting and backtracking. It tries various choices through depth-first search. When encountering situations that violate constraints, it reverts the previous choice, returns to the previous state, and continues exploring other options. Attempting and backtracking are operations in opposite directions.
-- Backtracking problems typically contain multiple constraints, which can be utilized to implement pruning operations. Pruning can terminate unnecessary search branches early, significantly improving search efficiency.
-- The backtracking algorithm is primarily used to solve search problems and constraint satisfaction problems. While combinatorial optimization problems can be solved with backtracking, there are often more efficient or better-performing solutions available.
-- The permutation problem aims to find all possible permutations of elements in a given set. We use an array to record whether each element has been selected, thereby pruning search branches that attempt to select the same element repeatedly, ensuring each element is selected exactly once.
-- In the permutation problem, if the set contains duplicate elements, the final result will contain duplicate permutations. We need to impose a constraint so that equal elements can only be selected once per round, which is typically achieved using a hash set.
-- The subset-sum problem aims to find all subsets of a given set that sum to a target value. Since the set is unordered but the search process outputs results in all orders, duplicate subsets are generated. We sort the data before backtracking and use a variable to indicate the starting point of each round's traversal, thereby pruning search branches that generate duplicate subsets.
-- For the subset-sum problem, equal elements in the array produce duplicate sets. We leverage the precondition that the array is sorted by checking whether adjacent elements are equal to implement pruning, ensuring that equal elements can only be selected once per round.
-- The $n$ queens problem aims to find placements of $n$ queens on an $n \times n$ chessboard such that no two queens can attack each other. The constraints of this problem include row constraints, column constraints, and main and anti-diagonal constraints. To satisfy row constraints, we adopt a row-by-row placement strategy, ensuring exactly one queen is placed in each row.
-- The handling of column constraints and diagonal constraints is similar. For column constraints, we use an array to record whether each column has a queen, thereby indicating whether a selected cell is valid. For diagonal constraints, we use two arrays to separately record whether queens exist on each main or anti-diagonal. The challenge lies in finding the row-column index pattern that characterizes cells on the same main (anti-)diagonal.
+- Backtracking is a form of exhaustive search. It explores the solution space depth first, recording each solution that satisfies the conditions, until it has found all solutions or exhausted the search.
+- The search alternates between trying choices and backtracking. It explores choices depth first. If a constraint fails, it undoes the last choice, restores the previous state, and tries another choice. Trying a choice and undoing it move in opposite directions.
+- Backtracking problems often have several constraints that can serve as pruning rules. Cutting off unproductive branches early can make the search much more efficient.
+- Backtracking is especially useful for search and constraint satisfaction problems. It can also solve combinatorial optimization problems, although other methods often run faster or give better results.
+- The permutations problem asks for every ordering of a given collection of elements. An array tracks which elements have already been chosen. Pruning branches that would reuse an element ensures that each element is chosen only once.
+- If the input contains equal values, the permutation search can produce duplicates. Try each distinct value only once per round, typically by tracking the values tried in a hash set.
+- Subset sum asks for every subset whose elements add up to a target. Order does not matter in a subset, but the search generates different orderings and thus duplicates. Sort the input before backtracking and use a variable to mark the starting index for each round. This prunes branches that would generate duplicate subsets.
+- Equal array elements can also produce duplicate subsets. Because the array is sorted, we can prune by comparing adjacent elements, ensuring that each distinct value is tried only once per round.
+- The $n$-queens problem asks how to place $n$ queens on an $n \times n$ board so that no two attack each other. We must check rows, columns, main diagonals, and secondary diagonals. Placing one queen per row enforces the row constraint.
+- The column and diagonal constraints work similarly. Track occupied columns in an array to check whether a candidate square is valid. Two more arrays track occupied main and secondary diagonals. The challenge is to identify the relationship between the row and column indices of squares on the same diagonal in each direction.
 
 ### Q & A
 
-**Q**: How should we understand the relationship between backtracking and recursion?
+**Q**: How are backtracking and recursion related?
 
-Overall, backtracking is an "algorithm strategy", while recursion is more like a "tool".
+Backtracking is an algorithmic strategy. Recursion is a tool for implementing algorithms.
 
-- The backtracking algorithm is typically implemented based on recursion. However, backtracking is one application scenario of recursion and represents the application of recursion in search problems.
-- The structure of recursion embodies the "subproblem decomposition" problem-solving paradigm, commonly used to solve problems involving divide-and-conquer, backtracking, and dynamic programming (memoized recursion).
+- Backtracking is usually implemented with recursion. It is one application of recursion, specifically to search problems.
+- Recursion expresses a problem in terms of subproblems. It is common in divide and conquer, backtracking, and dynamic programming (through memoized recursion).

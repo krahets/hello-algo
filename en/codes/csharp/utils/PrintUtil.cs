@@ -12,7 +12,7 @@ public class Trunk(Trunk? prev, string str) {
 };
 
 public static class PrintUtil {
-    /* Print list */
+    /* Print a list */
     public static void PrintList<T>(IList<T> list) {
         Console.WriteLine("[" + string.Join(", ", list) + "]");
     }
@@ -21,7 +21,7 @@ public static class PrintUtil {
         return $"[ {string.Join(", ", list.Select(x => x?.ToString() ?? "null"))} ]";
     }
 
-    /* Print matrix (Array) */
+    /* Print an array-based matrix */
     public static void PrintMatrix<T>(T[][] matrix) {
         Console.WriteLine("[");
         foreach (T[] row in matrix) {
@@ -30,7 +30,7 @@ public static class PrintUtil {
         Console.WriteLine("]");
     }
 
-    /* Print matrix (List) */
+    /* Print a list-based matrix */
     public static void PrintMatrix<T>(List<List<T>> matrix) {
         Console.WriteLine("[");
         foreach (List<T> row in matrix) {
@@ -39,7 +39,7 @@ public static class PrintUtil {
         Console.WriteLine("]");
     }
 
-    /* Print linked list */
+    /* Print a linked list */
     public static void PrintLinkedList(ListNode? head) {
         List<string> list = [];
         while (head != null) {
@@ -50,15 +50,15 @@ public static class PrintUtil {
     }
 
     /**
-     * Print binary tree
-     * This tree printer is borrowed from TECHIE DELIGHT
+     * Print a binary tree
+     * This tree printer comes from Techie Delight
      * https://www.techiedelight.com/c-program-print-binary-tree/
      */
     public static void PrintTree(TreeNode? root) {
         PrintTree(root, null, false);
     }
 
-    /* Print binary tree */
+    /* Print a binary tree */
     public static void PrintTree(TreeNode? root, Trunk? prev, bool isRight) {
         if (root == null) {
             return;
@@ -99,33 +99,33 @@ public static class PrintUtil {
         Console.Write(p.str);
     }
 
-    /* Print hash table */
+    /* Print a hash table */
     public static void PrintHashMap<K, V>(Dictionary<K, V> map) where K : notnull {
         foreach (var kv in map.Keys) {
             Console.WriteLine(kv.ToString() + " -> " + map[kv]?.ToString());
         }
     }
 
-    /* Print heap */
+    /* Print a heap */
     public static void PrintHeap(Queue<int> queue) {
-        Console.Write("Heap array representation:");
+        Console.Write("Array representation of the heap: ");
         List<int> list = [.. queue];
         Console.WriteLine(string.Join(',', list));
-        Console.WriteLine("Heap tree representation:");
+        Console.WriteLine("Tree representation of the heap:");
         TreeNode? tree = TreeNode.ListToTree(list.Cast<int?>().ToList());
         PrintTree(tree);
     }
 
-    /* Print priority queue */
+    /* Print a priority queue */
     public static void PrintHeap(PriorityQueue<int, int> queue) {
         var newQueue = new PriorityQueue<int, int>(queue.UnorderedItems, queue.Comparer);
-        Console.Write("Heap array representation:");
+        Console.Write("Array representation of the heap: ");
         List<int> list = [];
         while (newQueue.TryDequeue(out int element, out _)) {
             list.Add(element);
         }
-        Console.WriteLine("Heap tree representation:");
         Console.WriteLine(string.Join(',', list.ToList()));
+        Console.WriteLine("Tree representation of the heap:");
         TreeNode? tree = TreeNode.ListToTree(list.Cast<int?>().ToList());
         PrintTree(tree);
     }

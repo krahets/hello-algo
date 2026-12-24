@@ -1,503 +1,173 @@
-# Backtracking Algorithm
+# Backtracking
 
-<u>The backtracking algorithm</u> is a method for solving problems through exhaustive search. Its core idea is to start from an initial state and exhaustively search all possible solutions. When a correct solution is found, it is recorded. This process continues until a solution is found or all possible choices have been tried without finding a solution.
+A <u>backtracking algorithm</u> solves a problem by exhaustive search. Starting from an initial state, it explores possible solutions and records each valid solution it finds. The search can stop when it finds the solution it needs or when it has tried every choice without success.
 
-The backtracking algorithm typically employs "depth-first search" to traverse the solution space. In the "Binary Tree" chapter, we mentioned that preorder, inorder, and postorder traversals all belong to depth-first search. Next, we will construct a backtracking problem using preorder traversal to progressively understand how the backtracking algorithm works.
+Backtracking usually explores the solution space using depth-first search. In the chapter on binary trees, we saw three forms of depth-first search: preorder, inorder, and postorder traversal. Let’s build a backtracking problem around preorder traversal to see how the algorithm works.
 
 !!! question "Example 1"
 
-    Given a binary tree, search and record all nodes with value $7$, and return a list of these nodes.
+    Given a binary tree, find every node with value $7$ and return the list of matching nodes.
 
-For this problem, we perform a preorder traversal of the tree and check whether the current node's value is $7$. If it is, we add the node to the result list `res`. The relevant implementation is shown in the following figure and code:
+Traverse the tree in preorder and check whether the current node’s value is $7$. If it is, add the node’s value to the result list `res`. The figure and code below show the process:
 
 ```src
 [file]{preorder_traversal_i_compact}-[class]{}-[func]{pre_order}
 ```
 
-![Search for nodes in preorder traversal](backtracking_algorithm.assets/preorder_find_nodes.png)
+![Searching for nodes during preorder traversal](backtracking_algorithm.assets/preorder_find_nodes.svg)
 
-## Attempt and Backtrack
+## Trying a choice and backtracking
 
-**The reason it is called a backtracking algorithm is that it employs "attempt" and "backtrack" strategies when searching the solution space**. When the algorithm encounters a state where it cannot continue forward or cannot find a solution that satisfies the constraints, it will undo the previous choice, return to a previous state, and try other possible choices.
+**Backtracking gets its name from the way it tries choices and then retraces its steps as it explores the solution space**. Whenever the search reaches a state from which it cannot proceed or produce a valid solution, it undoes the last choice, returns to the previous state, and tries another choice.
 
-For Example 1, visiting each node represents an "attempt", while skipping over a leaf node or a function `return` from the parent node represents a "backtrack".
+In example 1, each node visit is an attempt. A `return` after stepping past a leaf or when going back to a parent is a backtracking step.
 
-It is worth noting that **backtracking is not limited to function returns alone**. To illustrate this, let's extend Example 1 slightly.
+However, **backtracking can involve more than returning from a function**. A small extension of example 1 illustrates this point.
 
 !!! question "Example 2"
 
-    In a binary tree, search all nodes with value $7$, **and return the paths from the root node to these nodes**.
+    Find all nodes with value $7$ in a binary tree and **return the paths from the root to those nodes**.
 
-Based on the code from Example 1, we need to use a list `path` to record the visited node path. When we reach a node with value $7$, we copy `path` and add it to the result list `res`. After traversal is complete, `res` contains all the solutions. The code is as follows:
+Extend the code from example 1 with a list `path` that tracks the nodes along the current path. When a node has value $7$, copy `path` and append the copy to the result list `res`. Once traversal ends, `res` holds all solutions. Here is the code:
 
 ```src
 [file]{preorder_traversal_ii_compact}-[class]{}-[func]{pre_order}
 ```
 
-In each "attempt", we record the path by adding the current node to `path`; before "backtracking", we need to remove the node from `path`, **to restore the state before this attempt**.
+When trying a choice, append the current node to `path` to record the path. Before returning, pop that node from `path` to **restore the state from before the attempt**.
 
-Observing the process shown in the following figure, **we can understand attempt and backtrack as "advance" and "undo"**, two operations that are the reverse of each other.
+In the figure below, **trying a choice is a step forward and backtracking undoes that step**. The two operations are inverses.
 
 === "<1>"
-    ![Attempt and backtrack](backtracking_algorithm.assets/preorder_find_paths_step1.png)
+    ![Trying a choice and backtracking](backtracking_algorithm.assets/preorder_find_paths_step1.svg)
 
 === "<2>"
-    ![preorder_find_paths_step2](backtracking_algorithm.assets/preorder_find_paths_step2.png)
+    ![preorder_find_paths_step2](backtracking_algorithm.assets/preorder_find_paths_step2.svg)
 
 === "<3>"
-    ![preorder_find_paths_step3](backtracking_algorithm.assets/preorder_find_paths_step3.png)
+    ![preorder_find_paths_step3](backtracking_algorithm.assets/preorder_find_paths_step3.svg)
 
 === "<4>"
-    ![preorder_find_paths_step4](backtracking_algorithm.assets/preorder_find_paths_step4.png)
+    ![preorder_find_paths_step4](backtracking_algorithm.assets/preorder_find_paths_step4.svg)
 
 === "<5>"
-    ![preorder_find_paths_step5](backtracking_algorithm.assets/preorder_find_paths_step5.png)
+    ![preorder_find_paths_step5](backtracking_algorithm.assets/preorder_find_paths_step5.svg)
 
 === "<6>"
-    ![preorder_find_paths_step6](backtracking_algorithm.assets/preorder_find_paths_step6.png)
+    ![preorder_find_paths_step6](backtracking_algorithm.assets/preorder_find_paths_step6.svg)
 
 === "<7>"
-    ![preorder_find_paths_step7](backtracking_algorithm.assets/preorder_find_paths_step7.png)
+    ![preorder_find_paths_step7](backtracking_algorithm.assets/preorder_find_paths_step7.svg)
 
 === "<8>"
-    ![preorder_find_paths_step8](backtracking_algorithm.assets/preorder_find_paths_step8.png)
+    ![preorder_find_paths_step8](backtracking_algorithm.assets/preorder_find_paths_step8.svg)
 
 === "<9>"
-    ![preorder_find_paths_step9](backtracking_algorithm.assets/preorder_find_paths_step9.png)
+    ![preorder_find_paths_step9](backtracking_algorithm.assets/preorder_find_paths_step9.svg)
 
 === "<10>"
-    ![preorder_find_paths_step10](backtracking_algorithm.assets/preorder_find_paths_step10.png)
+    ![preorder_find_paths_step10](backtracking_algorithm.assets/preorder_find_paths_step10.svg)
 
 === "<11>"
-    ![preorder_find_paths_step11](backtracking_algorithm.assets/preorder_find_paths_step11.png)
+    ![preorder_find_paths_step11](backtracking_algorithm.assets/preorder_find_paths_step11.svg)
 
 ## Pruning
 
-Complex backtracking problems usually contain one or more constraints. **Constraints can typically be used for "pruning"**.
+More complex backtracking problems typically have one or more constraints. **These constraints often let us prune the search**.
 
 !!! question "Example 3"
 
-    In a binary tree, search all nodes with value $7$ and return the paths from the root node to these nodes, **but require that the paths do not contain nodes with value $3$**.
+    Find all nodes with value $7$ in a binary tree and return the paths from the root to those nodes, **excluding any path that contains a node with value $3$**.
 
-To satisfy the above constraints, **we need to add pruning operations**: during the search process, if we encounter a node with value $3$, we return early and do not continue searching. The code is as follows:
+To enforce this constraint, **add a pruning step**. When the search encounters a node with value $3$, return immediately and stop exploring that branch. Here is the code:
 
 ```src
 [file]{preorder_traversal_iii_compact}-[class]{}-[func]{pre_order}
 ```
 
-"Pruning" is a vivid term. As shown in the following figure, during the search process, **we "prune" search branches that do not satisfy the constraints**, avoiding many meaningless attempts and thus improving search efficiency.
+The image of pruning a tree fits the operation well. As the figure shows, **we cut off search branches that violate the constraint**. This saves fruitless attempts and makes the search more efficient.
 
-![Pruning according to constraints](backtracking_algorithm.assets/preorder_find_constrained_paths.png)
+![Pruning branches using constraints](backtracking_algorithm.assets/preorder_find_constrained_paths.svg)
 
-## Framework Code
+## A backtracking framework
 
-Next, we attempt to extract the main framework of backtracking's "attempt, backtrack, and pruning", to improve code generality.
+We can make the code more widely applicable by extracting the steps that backtracking problems share: try a choice, undo it, and prune invalid branches.
 
-In the following framework code, `state` represents the current state of the problem, and `choices` represents the choices available in the current state:
+In the framework below, `state` describes the current state of the problem, and `choices` contains the choices available in that state:
 
-=== "Python"
+```snippet
+backtrack_framework
+```
 
-    ```python title=""
-    def backtrack(state: State, choices: list[choice], res: list[state]):
-        """Backtracking algorithm framework"""
-        # Check if it is a solution
-        if is_solution(state):
-            # Record the solution
-            record_solution(state, res)
-            # Stop searching
-            return
-        # Traverse all choices
-        for choice in choices:
-            # Pruning: check if the choice is valid
-            if is_valid(state, choice):
-                # Attempt: make a choice and update the state
-                make_choice(state, choice)
-                backtrack(state, choices, res)
-                # Backtrack: undo the choice and restore to the previous state
-                undo_choice(state, choice)
-    ```
-
-=== "C++"
-
-    ```cpp title=""
-    /* Backtracking algorithm framework */
-    void backtrack(State *state, vector<Choice *> &choices, vector<State *> &res) {
-        // Check if it is a solution
-        if (isSolution(state)) {
-            // Record the solution
-            recordSolution(state, res);
-            // Stop searching
-            return;
-        }
-        // Traverse all choices
-        for (Choice choice : choices) {
-            // Pruning: check if the choice is valid
-            if (isValid(state, choice)) {
-                // Attempt: make a choice and update the state
-                makeChoice(state, choice);
-                backtrack(state, choices, res);
-                // Backtrack: undo the choice and restore to the previous state
-                undoChoice(state, choice);
-            }
-        }
-    }
-    ```
-
-=== "Java"
-
-    ```java title=""
-    /* Backtracking algorithm framework */
-    void backtrack(State state, List<Choice> choices, List<State> res) {
-        // Check if it is a solution
-        if (isSolution(state)) {
-            // Record the solution
-            recordSolution(state, res);
-            // Stop searching
-            return;
-        }
-        // Traverse all choices
-        for (Choice choice : choices) {
-            // Pruning: check if the choice is valid
-            if (isValid(state, choice)) {
-                // Attempt: make a choice and update the state
-                makeChoice(state, choice);
-                backtrack(state, choices, res);
-                // Backtrack: undo the choice and restore to the previous state
-                undoChoice(state, choice);
-            }
-        }
-    }
-    ```
-
-=== "C#"
-
-    ```csharp title=""
-    /* Backtracking algorithm framework */
-    void Backtrack(State state, List<Choice> choices, List<State> res) {
-        // Check if it is a solution
-        if (IsSolution(state)) {
-            // Record the solution
-            RecordSolution(state, res);
-            // Stop searching
-            return;
-        }
-        // Traverse all choices
-        foreach (Choice choice in choices) {
-            // Pruning: check if the choice is valid
-            if (IsValid(state, choice)) {
-                // Attempt: make a choice and update the state
-                MakeChoice(state, choice);
-                Backtrack(state, choices, res);
-                // Backtrack: undo the choice and restore to the previous state
-                UndoChoice(state, choice);
-            }
-        }
-    }
-    ```
-
-=== "Go"
-
-    ```go title=""
-    /* Backtracking algorithm framework */
-    func backtrack(state *State, choices []Choice, res *[]State) {
-        // Check if it is a solution
-        if isSolution(state) {
-            // Record the solution
-            recordSolution(state, res)
-            // Stop searching
-            return
-        }
-        // Traverse all choices
-        for _, choice := range choices {
-            // Pruning: check if the choice is valid
-            if isValid(state, choice) {
-                // Attempt: make a choice and update the state
-                makeChoice(state, choice)
-                backtrack(state, choices, res)
-                // Backtrack: undo the choice and restore to the previous state
-                undoChoice(state, choice)
-            }
-        }
-    }
-    ```
-
-=== "Swift"
-
-    ```swift title=""
-    /* Backtracking algorithm framework */
-    func backtrack(state: inout State, choices: [Choice], res: inout [State]) {
-        // Check if it is a solution
-        if isSolution(state: state) {
-            // Record the solution
-            recordSolution(state: state, res: &res)
-            // Stop searching
-            return
-        }
-        // Traverse all choices
-        for choice in choices {
-            // Pruning: check if the choice is valid
-            if isValid(state: state, choice: choice) {
-                // Attempt: make a choice and update the state
-                makeChoice(state: &state, choice: choice)
-                backtrack(state: &state, choices: choices, res: &res)
-                // Backtrack: undo the choice and restore to the previous state
-                undoChoice(state: &state, choice: choice)
-            }
-        }
-    }
-    ```
-
-=== "JS"
-
-    ```javascript title=""
-    /* Backtracking algorithm framework */
-    function backtrack(state, choices, res) {
-        // Check if it is a solution
-        if (isSolution(state)) {
-            // Record the solution
-            recordSolution(state, res);
-            // Stop searching
-            return;
-        }
-        // Traverse all choices
-        for (let choice of choices) {
-            // Pruning: check if the choice is valid
-            if (isValid(state, choice)) {
-                // Attempt: make a choice and update the state
-                makeChoice(state, choice);
-                backtrack(state, choices, res);
-                // Backtrack: undo the choice and restore to the previous state
-                undoChoice(state, choice);
-            }
-        }
-    }
-    ```
-
-=== "TS"
-
-    ```typescript title=""
-    /* Backtracking algorithm framework */
-    function backtrack(state: State, choices: Choice[], res: State[]): void {
-        // Check if it is a solution
-        if (isSolution(state)) {
-            // Record the solution
-            recordSolution(state, res);
-            // Stop searching
-            return;
-        }
-        // Traverse all choices
-        for (let choice of choices) {
-            // Pruning: check if the choice is valid
-            if (isValid(state, choice)) {
-                // Attempt: make a choice and update the state
-                makeChoice(state, choice);
-                backtrack(state, choices, res);
-                // Backtrack: undo the choice and restore to the previous state
-                undoChoice(state, choice);
-            }
-        }
-    }
-    ```
-
-=== "Dart"
-
-    ```dart title=""
-    /* Backtracking algorithm framework */
-    void backtrack(State state, List<Choice>, List<State> res) {
-      // Check if it is a solution
-      if (isSolution(state)) {
-        // Record the solution
-        recordSolution(state, res);
-        // Stop searching
-        return;
-      }
-      // Traverse all choices
-      for (Choice choice in choices) {
-        // Pruning: check if the choice is valid
-        if (isValid(state, choice)) {
-          // Attempt: make a choice and update the state
-          makeChoice(state, choice);
-          backtrack(state, choices, res);
-          // Backtrack: undo the choice and restore to the previous state
-          undoChoice(state, choice);
-        }
-      }
-    }
-    ```
-
-=== "Rust"
-
-    ```rust title=""
-    /* Backtracking algorithm framework */
-    fn backtrack(state: &mut State, choices: &Vec<Choice>, res: &mut Vec<State>) {
-        // Check if it is a solution
-        if is_solution(state) {
-            // Record the solution
-            record_solution(state, res);
-            // Stop searching
-            return;
-        }
-        // Traverse all choices
-        for choice in choices {
-            // Pruning: check if the choice is valid
-            if is_valid(state, choice) {
-                // Attempt: make a choice and update the state
-                make_choice(state, choice);
-                backtrack(state, choices, res);
-                // Backtrack: undo the choice and restore to the previous state
-                undo_choice(state, choice);
-            }
-        }
-    }
-    ```
-
-=== "C"
-
-    ```c title=""
-    /* Backtracking algorithm framework */
-    void backtrack(State *state, Choice *choices, int numChoices, State *res, int numRes) {
-        // Check if it is a solution
-        if (isSolution(state)) {
-            // Record the solution
-            recordSolution(state, res, numRes);
-            // Stop searching
-            return;
-        }
-        // Traverse all choices
-        for (int i = 0; i < numChoices; i++) {
-            // Pruning: check if the choice is valid
-            if (isValid(state, &choices[i])) {
-                // Attempt: make a choice and update the state
-                makeChoice(state, &choices[i]);
-                backtrack(state, choices, numChoices, res, numRes);
-                // Backtrack: undo the choice and restore to the previous state
-                undoChoice(state, &choices[i]);
-            }
-        }
-    }
-    ```
-
-=== "Kotlin"
-
-    ```kotlin title=""
-    /* Backtracking algorithm framework */
-    fun backtrack(state: State?, choices: List<Choice?>, res: List<State?>?) {
-        // Check if it is a solution
-        if (isSolution(state)) {
-            // Record the solution
-            recordSolution(state, res)
-            // Stop searching
-            return
-        }
-        // Traverse all choices
-        for (choice in choices) {
-            // Pruning: check if the choice is valid
-            if (isValid(state, choice)) {
-                // Attempt: make a choice and update the state
-                makeChoice(state, choice)
-                backtrack(state, choices, res)
-                // Backtrack: undo the choice and restore to the previous state
-                undoChoice(state, choice)
-            }
-        }
-    }
-    ```
-
-=== "Ruby"
-
-    ```ruby title=""
-    ### Backtracking algorithm framework ###
-    def backtrack(state, choices, res)
-        # Check if it is a solution
-        if is_solution?(state)
-            # Record the solution
-            record_solution(state, res)
-            return
-        end
-
-        # Traverse all choices
-        for choice in choices
-            # Pruning: check if the choice is valid
-            if is_valid?(state, choice)
-                # Attempt: make a choice and update the state
-                make_choice(state, choice)
-                backtrack(state, choices, res)
-                # Backtrack: undo the choice and restore to the previous state
-                undo_choice(state, choice)
-            end
-        end
-    end
-    ```
-
-Next, we solve Example 3 based on the framework code. The state `state` is the node traversal path, the choices `choices` are the left and right child nodes of the current node, and the result `res` is a list of paths:
+We can now use this framework to solve example 3. The state `state` is the current path of nodes, the choices `choices` are the current node’s left and right children, and the result `res` is a list of paths:
 
 ```src
 [file]{preorder_traversal_iii_template}-[class]{}-[func]{backtrack}
 ```
 
-As per the problem statement, we should continue searching after finding a node with value $7$. **Therefore, we need to remove the `return` statement after recording the solution**. The following figure compares the search process with and without the `return` statement.
+The problem requires us to keep searching after reaching a node with value $7$, so **remove the `return` statement that follows the step that records a solution**. The figure compares the search with and without `return`.
 
-![Comparison of search process with and without return statement](backtracking_algorithm.assets/backtrack_remove_return_or_not.png)
+![Search with and without return](backtracking_algorithm.assets/backtrack_remove_return_or_not.svg)
 
-Compared to code based on preorder traversal, code based on the backtracking algorithm framework appears more verbose, but has better generality. In fact, **many backtracking problems can be solved within this framework**. We only need to define `state` and `choices` for the specific problem and implement each method in the framework.
+The framework takes more code than the preorder implementation, but it applies more broadly. In fact, **many backtracking problems fit this framework**. For each problem, define `state` and `choices` and implement the individual methods accordingly.
 
-## Common Terminology
+## Common terms
 
-To analyze algorithmic problems more clearly, we summarize the meanings of common terminology used in backtracking algorithms and provide corresponding examples from Example 3, as shown in the following table.
+The table summarizes common backtracking terms and illustrates each one using example 3. These terms will help us describe algorithms more precisely.
 
-<p align="center"> Table <id> &nbsp; Common Backtracking Algorithm Terminology </p>
+<p align="center"> Table <id> &nbsp; Common backtracking terms </p>
 
-| Term                      | Definition                                                                                                                   | Example 3                                                                          |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Solution (solution)       | A solution is an answer that satisfies the specific conditions of a problem; there may be one or more solutions             | All paths from root to nodes with value $7$ that satisfy the constraint            |
-| Constraint (constraint)   | A constraint is a condition in the problem that limits the feasibility of solutions, typically used for pruning              | Paths do not contain nodes with value $3$                                          |
-| State (state)             | State represents the situation of a problem at a certain moment, including the choices already made                           | The currently visited node path, i.e., the `path` list of nodes                    |
-| Attempt (attempt)         | An attempt is the process of exploring the solution space according to available choices, including making choices, updating state, and checking if it is a solution | Recursively visit left (right) child nodes, add nodes to `path`, check if node value is $7$ |
-| Backtrack (backtracking)  | Backtracking refers to undoing previous choices and returning to a previous state when encountering a state that does not satisfy constraints | Stop searching when passing over leaf nodes, ending node visits, or encountering nodes with value $3$; function returns |
-| Pruning (pruning)         | Pruning is a method of avoiding meaningless search paths according to problem characteristics and constraints, which can improve search efficiency | When encountering a node with value $3$, do not continue searching                 |
+| Term                   | Definition                                                                       | Example 3                                                               |
+| ---------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Solution         | An answer that satisfies the problem’s conditions. A problem may have one or more solutions.                               | All paths from the root to a node with value $7$ that satisfy the constraint                            |
+| Constraint | A condition that limits which solutions are valid. Constraints often help prune the search.                         | The path must contain no node with value $3$                                                 |
+| State          | The situation at a particular point in the search, including choices already made                           | The current path of visited nodes, stored in the list `path`                             |
+| Attempt        | Exploring the solution space by making an available choice, updating the state, and checking for a solution | Recursively visit the left or right child, add it to `path`, and check whether its value is $7$ |
+| Backtracking   | Undoing a previous choice and returning to the preceding state when the current state violates a constraint       | Stop searching and return when the traversal passes a leaf, finishes visiting a node, or encounters a node with value $3$  |
+| Pruning        | Using the problem’s properties and constraints to skip unproductive search paths and improve efficiency     | Stop exploring a branch upon reaching a node with value $3$                              |
 
 !!! tip
 
-    The concepts of problem, solution, state, etc. are universal and are involved in divide-and-conquer, backtracking, dynamic programming, greedy and other algorithms.
+    Concepts such as problems, solutions, and states also appear in divide and conquer, dynamic programming, and greedy algorithms.
 
-## Advantages and Limitations
+## Advantages and limitations
 
-The backtracking algorithm is essentially a depth-first search algorithm that tries all possible solutions until it finds one that satisfies the conditions. The advantage of this approach is that it can find all possible solutions, and with reasonable pruning operations, it achieves high efficiency.
+Backtracking is essentially a depth-first search. It tries possible solutions until it finds one that meets the requirements. It can find every solution and can be highly efficient with well-chosen pruning rules.
 
-However, when dealing with large-scale or complex problems, **the running efficiency of the backtracking algorithm may be unacceptable**.
+For large or complex problems, however, **backtracking may be prohibitively expensive**.
 
-- **Time**: The backtracking algorithm usually needs to traverse all possibilities in the solution space, and the time complexity can reach exponential or factorial order.
-- **Space**: During recursive calls, the current state needs to be saved (such as paths, auxiliary variables used for pruning, etc.), and when the depth is large, the space requirement can become very large.
+- **Time**: Backtracking often has to explore every possibility in the state space. Its time complexity can be exponential or even factorial.
+- **Space**: Recursive calls must preserve the current state, such as the path and auxiliary variables used for pruning. Deep recursion can require considerable space.
 
-Nevertheless, **the backtracking algorithm is still the best solution for certain search problems and constraint satisfaction problems**. For these problems, since we cannot predict which choices will generate valid solutions, we must traverse all possible choices. In this case, **the key is how to optimize efficiency**. There are two common efficiency optimization methods.
+Even so, **backtracking remains the best approach for some search and constraint satisfaction problems**. When we cannot predict which choices will lead to a valid solution, we must explore every possibility. The question then becomes **how to make the search more efficient**. Two common approaches follow.
 
-- **Pruning**: Avoid searching paths that are guaranteed not to produce solutions, thereby saving time and space.
-- **Heuristic search**: Introduce certain strategies or estimation values during the search process to prioritize searching paths that are most likely to produce valid solutions.
+- **Pruning**: Skip paths that cannot produce a solution to save time and space.
+- **Heuristic search**: Use a strategy or estimate to explore the most promising paths first.
 
-## Typical Backtracking Examples
+## Typical backtracking problems
 
-The backtracking algorithm can be used to solve many search problems, constraint satisfaction problems, and combinatorial optimization problems.
+Backtracking can solve many search, constraint satisfaction, and combinatorial optimization problems.
 
-**Search problems**: The goal of these problems is to find solutions that satisfy specific conditions.
+**Search problems** ask for solutions that meet specified conditions.
 
-- Permutation problem: Given a set, find all possible permutations and combinations.
-- Subset sum problem: Given a set and a target sum, find all subsets in the set whose elements sum to the target.
-- Tower of Hanoi: Given three pegs and a series of disks of different sizes, move all disks from one peg to another, moving only one disk at a time, and never placing a larger disk on a smaller disk.
+- Permutations: Given a set, find every possible ordering of its elements.
+- Subset sum: Given a set and a target sum, find all subsets whose elements add up to the target.
+- Tower of Hanoi: Given three pegs and disks of different sizes, move all disks from one peg to another. Move only one disk at a time and never place a larger disk on a smaller one.
 
-**Constraint satisfaction problems**: The goal of these problems is to find solutions that satisfy all constraints.
+**Constraint satisfaction problems** ask for solutions that satisfy every constraint.
 
-- N-Queens: Place $n$ queens on an $n \times n$ chessboard such that they do not attack each other.
-- Sudoku: Fill numbers $1$ to $9$ in a $9 \times 9$ grid such that each row, column, and $3 \times 3$ subgrid contains no repeated digits.
-- Graph coloring: Given an undirected graph, color each vertex with the minimum number of colors such that adjacent vertices have different colors.
+- $n$-queens: On an $n \times n$ board, place $n$ queens so that no two attack each other.
+- Sudoku: Fill a $9 \times 9$ grid with the digits $1$ through $9$ so that no digit repeats in any row, column, or $3 \times 3$ box.
+- Graph coloring: Given an undirected graph, color its vertices using as few colors as possible while giving adjacent vertices different colors.
 
-**Combinatorial optimization problems**: The goal of these problems is to find an optimal solution that satisfies certain conditions in a combinatorial space.
+**Combinatorial optimization problems** ask for the best combination that satisfies specified conditions.
 
-- 0-1 Knapsack: Given a set of items and a knapsack, each item has a value and weight. Under the knapsack capacity constraint, select items to maximize total value.
-- Traveling Salesman Problem: Starting from a point in a graph, visit all other points exactly once and return to the starting point, finding the shortest path.
-- Maximum Clique: Given an undirected graph, find the largest complete subgraph, i.e., a subgraph where any two vertices are connected by an edge.
+- 0-1 knapsack: Given items with specified values and weights, choose the items of greatest total value that fit within a knapsack’s weight capacity.
+- Traveling salesperson: Find the shortest route in a graph that starts at one vertex, visits every other vertex exactly once, and returns to the start.
+- Maximum clique: Given an undirected graph, find its largest complete subgraph, one in which every pair of vertices is connected by an edge.
 
-Note that for many combinatorial optimization problems, backtracking is not the optimal solution.
+For many combinatorial optimization problems, other approaches are preferable to backtracking.
 
-- The 0-1 Knapsack problem is usually solved using dynamic programming to achieve higher time efficiency.
-- The Traveling Salesman Problem is a famous NP-Hard problem; common solutions include genetic algorithms and ant colony algorithms.
-- The Maximum Clique problem is a classical problem in graph theory and can be solved using heuristic algorithms such as greedy algorithms.
+- Dynamic programming usually solves the 0-1 knapsack problem more efficiently.
+- The traveling salesperson problem is a well-known NP-hard problem. Common approaches include genetic algorithms and ant colony optimization.
+- The maximum clique problem is a classic problem in graph theory. Heuristics such as greedy algorithms can be used to tackle it.

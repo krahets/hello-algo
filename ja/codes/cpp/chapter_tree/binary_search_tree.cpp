@@ -14,7 +14,7 @@ class BinarySearchTree {
   public:
     /* コンストラクタ */
     BinarySearchTree() {
-        // 空の木を初期化
+        // 空の木を初期化する
         root = nullptr;
     }
 
@@ -23,52 +23,52 @@ class BinarySearchTree {
         freeMemoryTree(root);
     }
 
-    /* 二分木のルートノードを取得 */
+    /* 二分木の根を取得する */
     TreeNode *getRoot() {
         return root;
     }
 
-    /* ノードを検索 */
+    /* ノードを探索する */
     TreeNode *search(int num) {
         TreeNode *cur = root;
-        // ループで検索、葉ノードを通り過ぎたら終了
+        // ループで探索し、葉を越えたら終了する
         while (cur != nullptr) {
-            // 目標ノードはcurの右部分木にある
+            // 目的のノードは cur の右部分木にある
             if (cur->val < num)
                 cur = cur->right;
-            // 目標ノードはcurの左部分木にある
+            // 目的のノードは cur の左部分木にある
             else if (cur->val > num)
                 cur = cur->left;
-            // 目標ノードを見つけた、ループを抜ける
+            // 目的のノードが見つかったのでループを抜ける
             else
                 break;
         }
-        // 目標ノードを返す
+        // 目的のノードを返す
         return cur;
     }
 
-    /* ノードを挿入 */
+    /* ノードを挿入する */
     void insert(int num) {
-        // 木が空の場合、ルートノードを初期化
+        // 木が空なら根を初期化する
         if (root == nullptr) {
             root = new TreeNode(num);
             return;
         }
         TreeNode *cur = root, *pre = nullptr;
-        // ループで検索、葉ノードを通り過ぎたら終了
+        // ループで探索し、葉を越えたら終了する
         while (cur != nullptr) {
-            // 重複ノードを見つけた場合、戻る
+            // 値が重複するノードが見つかったらそのまま戻る
             if (cur->val == num)
                 return;
             pre = cur;
-            // 挿入位置はcurの右部分木にある
+            // 挿入位置は cur の右部分木にある
             if (cur->val < num)
                 cur = cur->right;
-            // 挿入位置はcurの左部分木にある
+            // 挿入位置は cur の左部分木にある
             else
                 cur = cur->left;
         }
-        // ノードを挿入
+        // ノードを挿入する
         TreeNode *node = new TreeNode(num);
         if (pre->val < num)
             pre->right = node;
@@ -76,94 +76,94 @@ class BinarySearchTree {
             pre->left = node;
     }
 
-    /* ノードを削除 */
+    /* ノードを削除する */
     void remove(int num) {
-        // 木が空の場合、戻る
+        // 木が空ならすぐに戻る
         if (root == nullptr)
             return;
         TreeNode *cur = root, *pre = nullptr;
-        // ループで検索、葉ノードを通り過ぎたら終了
+        // ループで探索し、葉を越えたら終了する
         while (cur != nullptr) {
-            // 削除するノードを見つけた、ループを抜ける
+            // 削除対象のノードが見つかったのでループを抜ける
             if (cur->val == num)
                 break;
             pre = cur;
-            // 削除するノードはcurの右部分木にある
+            // 削除対象は cur の右部分木にある
             if (cur->val < num)
                 cur = cur->right;
-            // 削除するノードはcurの左部分木にある
+            // 削除対象は cur の左部分木にある
             else
                 cur = cur->left;
         }
-        // 削除するノードがない場合、戻る
+        // 削除対象が見つからなければそのまま戻る
         if (cur == nullptr)
             return;
-        // 子ノード数 = 0 または 1
+        // 子が 0 個または 1 個
         if (cur->left == nullptr || cur->right == nullptr) {
-            // 子ノード数 = 0 / 1の場合、child = nullptr / その子ノード
+            // 子が 0 個なら child = nullptr、1 個なら child はその子
             TreeNode *child = cur->left != nullptr ? cur->left : cur->right;
-            // ノードcurを削除
+            // ノード cur を削除する
             if (cur != root) {
                 if (pre->left == cur)
                     pre->left = child;
                 else
                     pre->right = child;
             } else {
-                // 削除されるノードがルートの場合、ルートを再割り当て
+                // 削除対象が根なら根を設定し直す
                 root = child;
             }
-            // メモリを解放
+            // メモリを解放する
             delete cur;
         }
-        // 子ノード数 = 2
+        // 子が 2 個
         else {
-            // curの中順走査の次のノードを取得
+            // 通りがけ順で cur の次に来るノードを取得する
             TreeNode *tmp = cur->right;
             while (tmp->left != nullptr) {
                 tmp = tmp->left;
             }
             int tmpVal = tmp->val;
-            // ノードtmpを再帰的に削除
+            // ノード tmp を再帰的に削除する
             remove(tmp->val);
-            // curをtmpで置き換え
+            // tmp の値で cur の値を上書きする
             cur->val = tmpVal;
         }
     }
 };
 
-/* ドライバーコード */
+/* 実行例 */
 int main() {
-    /* 二分探索木を初期化 */
+    /* 二分探索木を初期化する */
     BinarySearchTree *bst = new BinarySearchTree();
-    // 異なる挿入順序は様々な木構造を生み出すことに注意。この特定の順序は完全二分木を作成します
+    // 挿入順によって木の形は変わる。この順に挿入すると完璧二分木になる
     vector<int> nums = {8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15};
     for (int num : nums) {
         bst->insert(num);
     }
-    cout << endl << "初期化された二分木は\n" << endl;
+    cout << endl << "初期化した二分木：\n" << endl;
     printTree(bst->getRoot());
 
-    /* ノードを検索 */
+    /* ノードを探索する */
     TreeNode *node = bst->search(7);
-    cout << endl << "見つかったノードオブジェクトは " << node << "、ノード値 =" << node->val << endl;
+    cout << endl << "見つかったノードのオブジェクト： " << node << "、ノードの値 = " << node->val << endl;
 
-    /* ノードを挿入 */
+    /* ノードを挿入する */
     bst->insert(16);
-    cout << endl << "ノード 16 を挿入後、二分木は\n" << endl;
+    cout << endl << "ノード 16 を挿入した後の二分木：\n" << endl;
     printTree(bst->getRoot());
 
-    /* ノードを削除 */
+    /* ノードを削除する */
     bst->remove(1);
-    cout << endl << "ノード 1 を削除後、二分木は\n" << endl;
+    cout << endl << "ノード 1 を削除した後の二分木：\n" << endl;
     printTree(bst->getRoot());
     bst->remove(2);
-    cout << endl << "ノード 2 を削除後、二分木は\n" << endl;
+    cout << endl << "ノード 2 を削除した後の二分木：\n" << endl;
     printTree(bst->getRoot());
     bst->remove(4);
-    cout << endl << "ノード 4 を削除後、二分木は\n" << endl;
+    cout << endl << "ノード 4 を削除した後の二分木：\n" << endl;
     printTree(bst->getRoot());
 
-    // メモリを解放
+    // メモリを解放する
     delete bst;
 
     return 0;

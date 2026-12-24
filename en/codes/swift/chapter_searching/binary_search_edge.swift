@@ -6,46 +6,46 @@
 
 import binary_search_insertion_target
 
-/* Binary search for the leftmost target */
+/* Use binary search to find the leftmost occurrence of target */
 func binarySearchLeftEdge(nums: [Int], target: Int) -> Int {
-    // Equivalent to finding the insertion point of target
+    // Equivalent to finding the insertion point for target
     let i = binarySearchInsertion(nums: nums, target: target)
-    // Target not found, return -1
+    // Target not found. Return -1
     if i == nums.endIndex || nums[i] != target {
         return -1
     }
-    // Found target, return index i
+    // Found target. Return index i
     return i
 }
 
-/* Binary search for the rightmost target */
+/* Use binary search to find the rightmost occurrence of target */
 func binarySearchRightEdge(nums: [Int], target: Int) -> Int {
-    // Convert to finding the leftmost target + 1
+    // Search for the leftmost occurrence of target + 1
     let i = binarySearchInsertion(nums: nums, target: target + 1)
-    // j points to the rightmost target, i points to the first element greater than target
+    // j points to the rightmost occurrence of target, and i to the first larger element
     let j = i - 1
-    // Target not found, return -1
+    // Target not found. Return -1
     if j == -1 || nums[j] != target {
         return -1
     }
-    // Found target, return index j
+    // Found target. Return index j
     return j
 }
 
 @main
 enum BinarySearchEdge {
-    /* Driver Code */
+    /* Driver code */
     static func main() {
-        // Array with duplicate elements
+        // Array with duplicates
         let nums = [1, 3, 6, 6, 6, 6, 6, 10, 12, 15]
         print("\nArray nums = \(nums)")
 
-        // Binary search left and right boundaries
+        // Find the left and right boundaries using binary search
         for target in [6, 7] {
             var index = binarySearchLeftEdge(nums: nums, target: target)
-            print("Leftmost element \(target) index is \(index)")
+            print("Index of the leftmost occurrence of \(target) = \(index)")
             index = binarySearchRightEdge(nums: nums, target: target)
-            print("Rightmost element \(target) index is \(index)")
+            print("Index of the rightmost occurrence of \(target) = \(index)")
         }
     }
 }

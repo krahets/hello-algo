@@ -6,8 +6,8 @@ Author: krahets (krahets@163.com)
 
 
 def two_sum_brute_force(nums: list[int], target: int) -> list[int]:
-    """Method 1: Brute force enumeration"""
-    # Two nested loops, time complexity is O(n^2)
+    """Method 1: Brute-force enumeration"""
+    # Two nested loops take O(n^2) time
     for i in range(len(nums) - 1):
         for j in range(i + 1, len(nums)):
             if nums[i] + nums[j] == target:
@@ -17,9 +17,9 @@ def two_sum_brute_force(nums: list[int], target: int) -> list[int]:
 
 def two_sum_hash_table(nums: list[int], target: int) -> list[int]:
     """Method 2: Auxiliary hash table"""
-    # Auxiliary hash table, space complexity is O(n)
+    # The auxiliary hash table uses O(n) space
     dic = {}
-    # Single loop, time complexity is O(n)
+    # A single loop takes O(n) time
     for i in range(len(nums)):
         if target - nums[i] in dic:
             return [dic[target - nums[i]], i]
@@ -36,7 +36,7 @@ if __name__ == "__main__":
     # ====== Driver Code ======
     # Method 1
     res: list[int] = two_sum_brute_force(nums, target)
-    print("Method 1 res =", res)
+    print("Method 1: res =", res)
     # Method 2
     res: list[int] = two_sum_hash_table(nums, target)
-    print("Method 2 res =", res)
+    print("Method 2: res =", res)

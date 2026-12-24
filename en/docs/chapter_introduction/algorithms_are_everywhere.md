@@ -1,56 +1,56 @@
-# Algorithms Are Everywhere
+# Algorithms are everywhere
 
-When we hear the term "algorithm," we naturally think of mathematics. However, many algorithms do not involve complex mathematics but rely more on basic logic, which can be seen everywhere in our daily lives.
+When we hear the word “algorithm,” we naturally think of mathematics. Yet many algorithms require little advanced math. They rely on basic reasoning that we use every day.
 
-Before we start discussing about algorithms officially, there's an interesting fact worth sharing: **you've learned many algorithms unconsciously and are used to applying them in your daily life**. Here, I will give a few specific examples to prove this point.
+Before we explore algorithms formally, consider this: **you have already learned many algorithms without realizing it, and you routinely apply them in daily life**. Let's look at a few examples.
 
-**Example 1: Looking Up a Dictionary**. In an English dictionary, words are listed alphabetically. Assuming we're searching for a word that starts with the letter $r$, this is typically done in the following way:
+**Example 1: Looking up a character in a dictionary**. In a Chinese dictionary ordered by pinyin, each character has a pinyin spelling, and entries follow alphabetical order by that spelling. To find a character whose pinyin begins with $r$, we might proceed as shown in the figure.
 
-1. Open the dictionary to about halfway and check the first vocabulary of the page, let's say the letter starts with $m$.
-2. Since $r$ comes after $m$ in the alphabet, the first half can be ignored and the search space is narrowed down to the second half.
-3. Repeat steps `1.` and `2.` until you find the page where the word starts with $r$.
+1. Open the dictionary roughly halfway through and check the initial letter on that page. Suppose it is $m$.
+2. Since $r$ comes after $m$ in the pinyin alphabet, rule out the first half of the dictionary and narrow the search to the second half.
+3. Repeat steps `1.` and `2.` until you find a page with the initial $r$.
 
 === "<1>"
-    ![Process of looking up a dictionary](algorithms_are_everywhere.assets/binary_search_dictionary_step1.png)
+    ![Dictionary search steps](algorithms_are_everywhere.assets/binary_search_dictionary_step1.svg)
 
 === "<2>"
-    ![Binary search in dictionary step 2](algorithms_are_everywhere.assets/binary_search_dictionary_step2.png)
+    ![binary_search_dictionary_step2](algorithms_are_everywhere.assets/binary_search_dictionary_step2.svg)
 
 === "<3>"
-    ![Binary search in dictionary step 3](algorithms_are_everywhere.assets/binary_search_dictionary_step3.png)
+    ![binary_search_dictionary_step3](algorithms_are_everywhere.assets/binary_search_dictionary_step3.svg)
 
 === "<4>"
-    ![Binary search in dictionary step 4](algorithms_are_everywhere.assets/binary_search_dictionary_step4.png)
+    ![binary_search_dictionary_step4](algorithms_are_everywhere.assets/binary_search_dictionary_step4.svg)
 
 === "<5>"
-    ![Binary search in dictionary step 5](algorithms_are_everywhere.assets/binary_search_dictionary_step5.png)
+    ![binary_search_dictionary_step5](algorithms_are_everywhere.assets/binary_search_dictionary_step5.svg)
 
-Looking up a dictionary, an essential skill for elementary school students is actually the famous "Binary Search" algorithm. From a data structure perspective, we can consider the dictionary as a sorted "array"; from an algorithmic perspective, the series of actions taken to look up a word in the dictionary can be viewed as the algorithm "Binary Search."
+This elementary-school skill is an example of the famous binary search algorithm. In terms of data structures, we can think of the dictionary as a sorted array. In terms of algorithms, the steps we use to look up a character form a binary search.
 
-**Example 2: Organizing Card Deck**. When playing cards, we need to arrange the cards in our hands in ascending order, as shown in the following process.
+**Example 2: Sorting playing cards**. At the start of a round of cards, we arrange our hand from lowest to highest. The figure shows one way to do it.
 
-1. Divide the playing cards into "ordered" and "unordered" sections, assuming initially the leftmost card is already in order.
-2. Take out a card from the unordered section and insert it into the correct position in the ordered section; after this, the leftmost two cards are in order.
-3. Repeat step `2` until all cards are in order.
+1. Divide the hand into a sorted section and an unsorted section. Initially, treat the single leftmost card as sorted.
+2. Take a card from the unsorted section and insert it in the correct position in the sorted section. The two leftmost cards are now in order.
+3. Repeat step `2.`, inserting one unsorted card into the sorted section each time, until the entire hand is sorted.
 
-![Process of sorting a deck of cards](algorithms_are_everywhere.assets/playing_cards_sorting.png)
+![Card sorting steps](algorithms_are_everywhere.assets/playing_cards_sorting.svg)
 
-The above method of organizing playing cards is practically the "Insertion Sort" algorithm, which is very efficient for small datasets. Many programming languages' sorting functions include the insertion sort.
+This method of arranging cards is insertion sort. It is efficient on small data sets, and many programming languages use it as part of their library sorting routines.
 
-**Example 3: Making Change**. Assume making a purchase of $69$ at a supermarket. If you give the cashier $100$, they will need to provide you with $31$ in change. This process can be clearly understood as illustrated in the figure below.
+**Example 3: Making change**. Suppose you buy an item for $69$ yuan and hand the cashier $100$ yuan. The cashier owes you $31$ yuan and might reason through the steps in the figure almost without thinking.
 
-1. The options are currencies valued below $31$, including $1$, $5$, $10$, and $20$.
-2. Take out the largest $20$ from the options, leaving $31 - 20 = 11$.
-3. Take out the largest $10$ from the remaining options, leaving $11 - 10 = 1$.
-4. Take out the largest $1$ from the remaining options, leaving $1 - 1 = 0$.
-5. Complete change-making, the solution is $20 + 10 + 1 = 31$.
+1. The available bills smaller than $31$ yuan have denominations of $1$, $5$, $10$, and $20$ yuan.
+2. Take the largest bill that fits, $20$ yuan. That leaves $31 - 20 = 11$ yuan.
+3. Of the bills that now fit, take the largest, $10$ yuan. That leaves $11 - 10 = 1$ yuan.
+4. Of the bills that now fit, take the largest, $1$ yuan. That leaves $1 - 1 = 0$ yuan.
+5. Complete the change with bills totaling $20 + 10 + 1 = 31$ yuan.
 
-![Process of making change](algorithms_are_everywhere.assets/greedy_change.png)
+![Steps for making change](algorithms_are_everywhere.assets/greedy_change.svg)
 
-In the steps described, we choose the best option at each stage by utilizing the largest denomination available, which leads to an effective change-making strategy. From a data structures and algorithms perspective, this approach is known as a "Greedy" algorithm.
+At every step we made the choice that looked best at that moment: use the largest bill that fits. This gave us a valid way to make change. In algorithmic terms, this is a greedy algorithm.
 
-From cooking a meal to interstellar travel, almost all problem-solving involves algorithms. The advent of computers allows us to store data structures in memory and write code to call the CPU and GPU to execute algorithms. In this way, we can transfer real-life problems to computers and solve various complex issues in a more efficient way.
+From cooking a meal to navigating between stars, almost every problem involves an algorithm. With computers, we can write programs that store data structures in memory and use CPUs and GPUs to execute algorithms. This lets us bring real-world problems to a computer and solve a variety of complex tasks more efficiently.
 
 !!! tip
 
-    If you are still confused about concepts like data structures, algorithms, arrays, and binary searches, I encourage you to keep reading. This book will gently guide you into the realm of understanding data structures and algorithms.
+    If data structures, algorithms, arrays, and binary search still feel unfamiliar, read on. This book will guide you into the world of data structures and algorithms.

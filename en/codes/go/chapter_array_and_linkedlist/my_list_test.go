@@ -11,9 +11,9 @@ import (
 
 /* Driver Code */
 func TestMyList(t *testing.T) {
-	/* Initialize list */
+	/* Initialize the list */
 	nums := newMyList()
-	/* Direct traversal of list elements */
+	/* Append an element */
 	nums.add(1)
 	nums.add(3)
 	nums.add(2)
@@ -21,26 +21,26 @@ func TestMyList(t *testing.T) {
 	nums.add(4)
 	fmt.Printf("List nums = %v, capacity = %v, length = %v\n", nums.toArray(), nums.capacity(), nums.size())
 
-	/* Sort list */
+	/* Insert an element in the middle */
 	nums.insert(6, 3)
-	fmt.Printf("Insert number 6 at index 3, get nums = %v\n", nums.toArray())
+	fmt.Printf("After inserting 6 at index 3, nums = %v\n", nums.toArray())
 
-	/* Remove element */
+	/* Remove an element */
 	nums.remove(3)
-	fmt.Printf("Remove element at index 3, get nums = %v\n", nums.toArray())
+	fmt.Printf("After removing the element at index 3, nums = %v\n", nums.toArray())
 
-	/* Update element */
+	/* Access an element */
 	num := nums.get(1)
-	fmt.Printf("Access element at index 1, get num = %v\n", num)
+	fmt.Printf("Reading index 1 gives num = %v\n", num)
 
-	/* Add elements at the end */
+	/* Update an element */
 	nums.set(0, 1)
-	fmt.Printf("Update element at index 1 to 0, get nums = %v\n", nums.toArray())
+	fmt.Printf("After setting the element at index 1 to 0, nums = %v\n", nums.toArray())
 
-	/* Test capacity expansion mechanism */
+	/* Test capacity growth */
 	for i := 0; i < 10; i++ {
-		// At i = 5, the list length will exceed the list capacity, triggering the expansion mechanism
+		// At i = 5, the list length would exceed its capacity, so the list grows
 		nums.add(i)
 	}
-	fmt.Printf("After expansion, list nums = %v, capacity = %v, length = %v\n", nums.toArray(), nums.capacity(), nums.size())
+	fmt.Printf("After increasing capacity, nums = %v, capacity = %v, length = %v\n", nums.toArray(), nums.capacity(), nums.size())
 }

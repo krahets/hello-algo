@@ -4,25 +4,25 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* Backtracking algorithm: Permutations II */
+/* Backtracking: permutations II */
 func backtrack(state: inout [Int], choices: [Int], selected: inout [Bool], res: inout [[Int]]) {
-    // When the state length equals the number of elements, record the solution
+    // Record a solution when the state contains all the elements
     if state.count == choices.count {
         res.append(state)
         return
     }
-    // Traverse all choices
+    // Try each choice
     var duplicated: Set<Int> = []
     for (i, choice) in choices.enumerated() {
-        // Pruning: do not allow repeated selection of elements and do not allow repeated selection of equal elements
+        // Skip elements already in use and values already tried at this level
         if !selected[i], !duplicated.contains(choice) {
-            // Attempt: make choice, update state
-            duplicated.insert(choice) // Record the selected element value
+            // Make a choice and update the state
+            duplicated.insert(choice) // Track values already tried
             selected[i] = true
             state.append(choice)
-            // Proceed to the next round of selection
+            // Make the next choice
             backtrack(state: &state, choices: choices, selected: &selected, res: &res)
-            // Backtrack: undo choice, restore to previous state
+            // Backtrack: undo the choice to restore the previous state
             selected[i] = false
             state.removeLast()
         }
@@ -40,7 +40,7 @@ func permutationsII(nums: [Int]) -> [[Int]] {
 
 @main
 enum PermutationsII {
-    /* Driver Code */
+    /* Driver code */
     static func main() {
         let nums = [1, 2, 3]
 

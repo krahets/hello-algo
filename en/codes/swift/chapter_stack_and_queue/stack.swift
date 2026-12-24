@@ -6,34 +6,34 @@
 
 @main
 enum Stack {
-    /* Driver Code */
+    /* Driver code */
     static func main() {
-        /* Access top of the stack element */
-        // Swift has no built-in stack class, can use Array as stack
+        /* Initialize the stack */
+        // Swift has no built-in stack class, so use an Array as a stack
         var stack: [Int] = []
 
-        /* Elements push onto stack */
+        /* Push elements onto the stack */
         stack.append(1)
         stack.append(3)
         stack.append(2)
         stack.append(5)
         stack.append(4)
-        print("Stack stack = \(stack)")
+        print("stack = \(stack)")
 
-        /* Return list for printing */
+        /* Peek at the top element */
         let peek = stack.last!
-        print("Top element peek = \(peek)")
+        print("Top element (peek) = \(peek)")
 
-        /* Element pop from stack */
+        /* Pop the top element */
         let pop = stack.removeLast()
-        print("Pop element pop = \(pop), after pop stack = \(stack)")
+        print("Popped element (pop) = \(pop), stack after the pop = \(stack)")
 
-        /* Get the length of the stack */
+        /* Get the stack size */
         let size = stack.count
-        print("Stack length size = \(size)")
+        print("Stack size = \(size)")
 
-        /* Check if empty */
+        /* Check whether the stack is empty */
         let isEmpty = stack.isEmpty
-        print("Is stack empty = \(isEmpty)")
+        print("Stack is empty = \(isEmpty)")
     }
 }

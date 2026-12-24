@@ -8,9 +8,9 @@ package chapter_sorting
 
 /* Bubble sort */
 fun bubbleSort(nums: IntArray) {
-    // Outer loop: unsorted range is [0, i]
+    // Outer loop: the unsorted range is [0, i]
     for (i in nums.size - 1 downTo 1) {
-        // Inner loop: swap the largest element in the unsorted range [0, i] to the rightmost end of that range
+        // Inner loop: swap the largest element in [0, i] to the right end of the range
         for (j in 0..<i) {
             if (nums[j] > nums[j + 1]) {
                 // Swap nums[j] and nums[j + 1]
@@ -22,22 +22,22 @@ fun bubbleSort(nums: IntArray) {
     }
 }
 
-/* Bubble sort (flag optimization) */
+/* Bubble sort with an early-exit flag */
 fun bubbleSortWithFlag(nums: IntArray) {
-    // Outer loop: unsorted range is [0, i]
+    // Outer loop: the unsorted range is [0, i]
     for (i in nums.size - 1 downTo 1) {
-        var flag = false // Initialize flag
-        // Inner loop: swap the largest element in the unsorted range [0, i] to the rightmost end of that range
+        var flag = false // Initialize the flag
+        // Inner loop: swap the largest element in [0, i] to the right end of the range
         for (j in 0..<i) {
             if (nums[j] > nums[j + 1]) {
                 // Swap nums[j] and nums[j + 1]
                 val temp = nums[j]
                 nums[j] = nums[j + 1]
                 nums[j + 1] = temp
-                flag = true // Record element swap
+                flag = true // Record that a swap occurred
             }
         }
-        if (!flag) break // No elements were swapped in this round of "bubbling", exit directly
+        if (!flag) break // Stop if this pass made no swaps
     }
 }
 

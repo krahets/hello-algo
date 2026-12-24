@@ -14,6 +14,8 @@ public class top_k {
     static Queue<Integer> topKHeap(int[] nums, int k) {
         // 初始化小顶堆
         Queue<Integer> heap = new PriorityQueue<Integer>();
+        if (k == 0)
+            return heap;
         // 将数组的前 k 个元素入堆
         for (int i = 0; i < k; i++) {
             heap.offer(nums[i]);

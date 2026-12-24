@@ -6,7 +6,7 @@
 
 import utils
 
-/* Queue based on linked list implementation */
+/* Queue backed by a linked list */
 class LinkedListQueue {
     private var front: ListNode? // Head node
     private var rear: ListNode? // Tail node
@@ -16,26 +16,26 @@ class LinkedListQueue {
         _size = 0
     }
 
-    /* Get the length of the queue */
+    /* Get the queue size */
     func size() -> Int {
         _size
     }
 
-    /* Check if the queue is empty */
+    /* Check whether the queue is empty */
     func isEmpty() -> Bool {
         size() == 0
     }
 
-    /* Enqueue */
+    /* Enqueue an element */
     func push(num: Int) {
-        // Add num after the tail node
+        // Add a node containing num after the tail
         let node = ListNode(x: num)
-        // If the queue is empty, make both front and rear point to the node
+        // If the queue is empty, point both the head and tail at the new node
         if front == nil {
             front = node
             rear = node
         }
-        // If the queue is not empty, add the node after the tail node
+        // If the queue has elements, link the new node after the tail
         else {
             rear?.next = node
             rear = node
@@ -43,17 +43,17 @@ class LinkedListQueue {
         _size += 1
     }
 
-    /* Dequeue */
+    /* Remove and return the front element */
     @discardableResult
     func pop() -> Int {
         let num = peek()
-        // Delete head node
+        // Remove the head node
         front = front?.next
         _size -= 1
         return num
     }
 
-    /* Return list for printing */
+    /* Peek at the front element */
     func peek() -> Int {
         if isEmpty() {
             fatalError("Queue is empty")
@@ -61,7 +61,7 @@ class LinkedListQueue {
         return front!.val
     }
 
-    /* Convert linked list to Array and return */
+    /* Return the linked list elements as an array */
     func toArray() -> [Int] {
         var node = front
         var res = Array(repeating: 0, count: size())
@@ -75,33 +75,33 @@ class LinkedListQueue {
 
 @main
 enum _LinkedListQueue {
-    /* Driver Code */
+    /* Driver code */
     static func main() {
-        /* Access front of the queue element */
+        /* Initialize the queue */
         let queue = LinkedListQueue()
 
-        /* Elements enqueue */
+        /* Enqueue elements */
         queue.push(num: 1)
         queue.push(num: 3)
         queue.push(num: 2)
         queue.push(num: 5)
         queue.push(num: 4)
-        print("Queue queue = \(queue.toArray())")
+        print("queue = \(queue.toArray())")
 
-        /* Return list for printing */
+        /* Peek at the front element */
         let peek = queue.peek()
-        print("Front element peek = \(peek)")
+        print("Front element (peek) = \(peek)")
 
-        /* Element dequeue */
+        /* Dequeue an element */
         let pop = queue.pop()
-        print("Dequeue element pop = \(pop), after dequeue queue = \(queue.toArray())")
+        print("Dequeued element (pop) = \(pop), queue after removal = \(queue.toArray())")
 
-        /* Get the length of the queue */
+        /* Get the queue size */
         let size = queue.size()
-        print("Queue length size = \(size)")
+        print("Queue size = \(size)")
 
-        /* Check if the queue is empty */
+        /* Check whether the queue is empty */
         let isEmpty = queue.isEmpty()
-        print("Is queue empty = \(isEmpty)")
+        print("Queue is empty = \(isEmpty)")
     }
 }

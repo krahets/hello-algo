@@ -6,18 +6,18 @@
 
 #include "../utils/common.h"
 
-/* Double-ended queue based on circular array implementation */
+/* Deque backed by a circular array */
 typedef struct {
-    int *nums;       // Array for storing queue elements
-    int front;       // Front pointer, points to the front of the queue element
-    int queSize;     // Rear pointer, points to rear + 1
-    int queCapacity; // Queue capacity
+    int *nums;       // Array that stores the deque elements
+    int front;       // Index of the front element
+    int queSize;     // Number of elements in the deque
+    int queCapacity; // Deque capacity
 } ArrayDeque;
 
 /* Constructor */
 ArrayDeque *newArrayDeque(int capacity) {
     ArrayDeque *deque = (ArrayDeque *)malloc(sizeof(ArrayDeque));
-    // Initialize array
+    // Initialize the array
     deque->queCapacity = capacity;
     deque->nums = (int *)malloc(sizeof(int) * deque->queCapacity);
     deque->front = deque->queSize = 0;
@@ -30,88 +30,88 @@ void delArrayDeque(ArrayDeque *deque) {
     free(deque);
 }
 
-/* Get the capacity of the double-ended queue */
+/* Get the deque capacity */
 int capacity(ArrayDeque *deque) {
     return deque->queCapacity;
 }
 
-/* Get the length of the double-ended queue */
+/* Get the deque size */
 int size(ArrayDeque *deque) {
     return deque->queSize;
 }
 
-/* Check if the double-ended queue is empty */
+/* Check whether the deque is empty */
 bool empty(ArrayDeque *deque) {
     return deque->queSize == 0;
 }
 
-/* Calculate circular array index */
+/* Compute the circular array index */
 int dequeIndex(ArrayDeque *deque, int i) {
-    // Use modulo operation to wrap the array head and tail together
-    // When i exceeds array end, wrap to head
-    // When i passes the head of the array, return to the tail
+    // Use the remainder to wrap indices around the array
+    // When i goes past the end, wrap it back to the start
+    // When i goes before the start, wrap it around to the end
     return ((i + capacity(deque)) % capacity(deque));
 }
 
-/* Front of the queue enqueue */
+/* Add an element at the front */
 void pushFirst(ArrayDeque *deque, int num) {
     if (deque->queSize == capacity(deque)) {
         printf("Deque is full\r\n");
         return;
     }
-    // Use modulo operation to wrap front around to the tail after passing the head of the array
-    // Use modulo to wrap front from array head to rear
+    // Move the front index one slot to the left
+    // Use the remainder to wrap front to the end if it goes before the start
     deque->front = dequeIndex(deque, deque->front - 1);
-    // Add num to queue front
+    // Add num at the front
     deque->nums[deque->front] = num;
     deque->queSize++;
 }
 
-/* Rear of the queue enqueue */
+/* Add an element at the rear */
 void pushLast(ArrayDeque *deque, int num) {
     if (deque->queSize == capacity(deque)) {
         printf("Deque is full\r\n");
         return;
     }
-    // Use modulo operation to wrap rear around to the head after passing the tail of the array
+    // Compute the index one slot past the rear element
     int rear = dequeIndex(deque, deque->front + deque->queSize);
-    // Front pointer moves one position backward
+    // Add num at the rear
     deque->nums[rear] = num;
     deque->queSize++;
 }
 
-/* Return list for printing */
+/* Peek at the front element */
 int peekFirst(ArrayDeque *deque) {
-    // Access error: Deque is empty
+    // Cannot access an element in an empty deque
     assert(empty(deque) == 0);
     return deque->nums[deque->front];
 }
 
-/* Driver Code */
+/* Peek at the rear element */
 int peekLast(ArrayDeque *deque) {
-    // Access error: Deque is empty
+    // Cannot access an element in an empty deque
     assert(empty(deque) == 0);
     int last = dequeIndex(deque, deque->front + deque->queSize - 1);
     return deque->nums[last];
 }
 
-/* Rear of the queue dequeue */
+/* Remove and return the front element */
 int popFirst(ArrayDeque *deque) {
     int num = peekFirst(deque);
-    // Move front pointer backward by one position
+    // Advance the front index by one
     deque->front = dequeIndex(deque, deque->front + 1);
     deque->queSize--;
     return num;
 }
 
-/* Access rear of the queue element */
+/* Remove and return the rear element */
 int popLast(ArrayDeque *deque) {
     int num = peekLast(deque);
     deque->queSize--;
     return num;
 }
 
-/* Return array for printing */
+/* Return an array for printing */
 int *toArray(ArrayDeque *deque, int *queSize) {
     *queSize = deque->queSize;
     int *res = (int *)calloc(deque->queSize, sizeof(int));
@@ -123,49 +123,60 @@ int *toArray(ArrayDeque *deque, int *queSize) {
     return res;
 }
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    /* Access front of the queue element */
+    /* Initialize the deque */
     int capacity = 10;
     int queSize;
+    int *arr;
     ArrayDeque *deque = newArrayDeque(capacity);
     pushLast(deque, 3);
     pushLast(deque, 2);
     pushLast(deque, 5);
-    printf("Double-ended queue deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    printf("deque = ");
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
-    /* Update element */
+    /* Peek at the front and rear elements */
     int peekFirstNum = peekFirst(deque);
-    printf("Front element peekFirst = %d\r\n", peekFirstNum);
+    printf("Front element (peekFirst) = %d\r\n", peekFirstNum);
     int peekLastNum = peekLast(deque);
-    printf("Rear element peekLast = %d\r\n", peekLastNum);
+    printf("Rear element (peekLast) = %d\r\n", peekLastNum);
 
-    /* Elements enqueue */
+    /* Add elements to the deque */
     pushLast(deque, 4);
-    printf("After element 4 enqueues at rear, deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    printf("After adding 4 at the rear, deque = ");
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
     pushFirst(deque, 1);
-    printf("After element 1 enqueues at front, deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    printf("After adding 1 at the front, deque = ");
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
-    /* Element dequeue */
+    /* Remove elements from both ends */
     int popLastNum = popLast(deque);
-    printf("Dequeue from rear = %d, deque after rear dequeue = ", popLastNum);
-    printArray(toArray(deque, &queSize), queSize);
+    printf("Removed from the rear = %d, deque after removal = ", popLastNum);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
     int popFirstNum = popFirst(deque);
-    printf("Dequeue from front = %d, deque after front dequeue = ", popFirstNum);
-    printArray(toArray(deque, &queSize), queSize);
+    printf("Removed from the front = %d, deque after removal = ", popFirstNum);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
-    /* Get the length of the queue */
+    /* Get the deque size */
     int dequeSize = size(deque);
     printf("Deque size = %d\r\n", dequeSize);
 
-    /* Check if the queue is empty */
+    /* Check whether the deque is empty */
     bool isEmpty = empty(deque);
-    printf("Is queue empty = %s\r\n", isEmpty ? "true" : "false");
+    printf("Deque is empty = %s\r\n", isEmpty ? "true" : "false");
 
-    // Free memory
+    // Free the allocated memory
     delArrayDeque(deque);
 
     return 0;

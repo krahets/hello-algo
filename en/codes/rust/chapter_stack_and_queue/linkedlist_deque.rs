@@ -12,8 +12,8 @@ use std::rc::Rc;
 /* Doubly linked list node */
 pub struct ListNode<T> {
     pub val: T,                                 // Node value
-    pub next: Option<Rc<RefCell<ListNode<T>>>>, // Successor node pointer
-    pub prev: Option<Rc<RefCell<ListNode<T>>>>, // Predecessor node pointer
+    pub next: Option<Rc<RefCell<ListNode<T>>>>, // Shared pointer to the next node
+    pub prev: Option<Rc<RefCell<ListNode<T>>>>, // Shared pointer to the previous node
 }
 
 impl<T> ListNode<T> {
@@ -26,12 +26,12 @@ impl<T> ListNode<T> {
     }
 }
 
-/* Double-ended queue based on doubly linked list implementation */
+/* Deque backed by a doubly linked list */
 #[allow(dead_code)]
 pub struct LinkedListDeque<T> {
-    front: Option<Rc<RefCell<ListNode<T>>>>, // Head node front
-    rear: Option<Rc<RefCell<ListNode<T>>>>,  // Tail node rear
-    que_size: usize,                         // Length of the double-ended queue
+    front: Option<Rc<RefCell<ListNode<T>>>>, // Head node (front)
+    rear: Option<Rc<RefCell<ListNode<T>>>>,  // Tail node (rear)
+    que_size: usize,                         // Deque size
 }
 
 impl<T: Copy> LinkedListDeque<T> {
@@ -43,125 +43,125 @@ impl<T: Copy> LinkedListDeque<T> {
         }
     }
 
-    /* Get the length of the double-ended queue */
+    /* Get the deque size */
     pub fn size(&self) -> usize {
         return self.que_size;
     }
 
-    /* Check if the double-ended queue is empty */
+    /* Check whether the deque is empty */
     pub fn is_empty(&self) -> bool {
         return self.que_size == 0;
     }
 
-    /* Enqueue operation */
+    /* Add an element at either end */
     fn push(&mut self, num: T, is_front: bool) {
         let node = ListNode::new(num);
-        // Front of the queue enqueue operation
+        // Add at the front
         if is_front {
             match self.front.take() {
-                // If the linked list is empty, make both front and rear point to node
+                // If the list is empty, point both front and rear at node
                 None => {
                     self.rear = Some(node.clone());
                     self.front = Some(node);
                 }
-                // Add node to the head of the linked list
+                // Link node at the head of the list
                 Some(old_front) => {
                     old_front.borrow_mut().prev = Some(node.clone());
                     node.borrow_mut().next = Some(old_front);
-                    self.front = Some(node); // Update head node
+                    self.front = Some(node); // Update the head
                 }
             }
         }
-        // Rear of the queue enqueue operation
+        // Add at the rear
         else {
             match self.rear.take() {
-                // If the linked list is empty, make both front and rear point to node
+                // If the list is empty, point both front and rear at node
                 None => {
                     self.front = Some(node.clone());
                     self.rear = Some(node);
                 }
-                // Add node to the tail of the linked list
+                // Link node at the tail of the list
                 Some(old_rear) => {
                     old_rear.borrow_mut().next = Some(node.clone());
                     node.borrow_mut().prev = Some(old_rear);
-                    self.rear = Some(node); // Update tail node
+                    self.rear = Some(node); // Update the tail
                 }
             }
         }
-        self.que_size += 1; // Update queue length
+        self.que_size += 1; // Update the deque size
     }
 
-    /* Front of the queue enqueue */
+    /* Add an element at the front */
     pub fn push_first(&mut self, num: T) {
         self.push(num, true);
     }
 
-    /* Rear of the queue enqueue */
+    /* Add an element at the rear */
     pub fn push_last(&mut self, num: T) {
         self.push(num, false);
     }
 
-    /* Dequeue operation */
+    /* Remove an element from either end */
     fn pop(&mut self, is_front: bool) -> Option<T> {
-        // If queue is empty, return None directly
+        // If the deque is empty, return None immediately
         if self.is_empty() {
             return None;
         };
-        // Temporarily store head node value
+        // Remove from the front
         if is_front {
             self.front.take().map(|old_front| {
                 match old_front.borrow_mut().next.take() {
                     Some(new_front) => {
                         new_front.borrow_mut().prev.take();
-                        self.front = Some(new_front); // Update head node
+                        self.front = Some(new_front); // Update the head
                     }
                     None => {
                         self.rear.take();
                     }
                 }
-                self.que_size -= 1; // Update queue length
+                self.que_size -= 1; // Update the deque size
                 old_front.borrow().val
             })
         }
-        // Temporarily store tail node value
+        // Remove from the rear
         else {
             self.rear.take().map(|old_rear| {
                 match old_rear.borrow_mut().prev.take() {
                     Some(new_rear) => {
                         new_rear.borrow_mut().next.take();
-                        self.rear = Some(new_rear); // Update tail node
+                        self.rear = Some(new_rear); // Update the tail
                     }
                     None => {
                         self.front.take();
                     }
                 }
-                self.que_size -= 1; // Update queue length
+                self.que_size -= 1; // Update the deque size
                 old_rear.borrow().val
             })
         }
     }
 
-    /* Rear of the queue dequeue */
+    /* Remove and return the front element */
     pub fn pop_first(&mut self) -> Option<T> {
         return self.pop(true);
     }
 
-    /* Access rear of the queue element */
+    /* Remove and return the rear element */
     pub fn pop_last(&mut self) -> Option<T> {
         return self.pop(false);
     }
 
-    /* Return list for printing */
+    /* Get a reference to the front node */
     pub fn peek_first(&self) -> Option<&Rc<RefCell<ListNode<T>>>> {
         self.front.as_ref()
     }
 
-    /* Driver Code */
+    /* Get a reference to the rear node */
     pub fn peek_last(&self) -> Option<&Rc<RefCell<ListNode<T>>>> {
         self.rear.as_ref()
     }
 
-    /* Return array for printing */
+    /* Return a vector for printing */
     pub fn to_array(&self, head: Option<&Rc<RefCell<ListNode<T>>>>) -> Vec<T> {
         let mut res: Vec<T> = Vec::new();
         fn recur<T: Copy>(cur: Option<&Rc<RefCell<ListNode<T>>>>, res: &mut Vec<T>) {
@@ -176,43 +176,43 @@ impl<T: Copy> LinkedListDeque<T> {
     }
 }
 
-/* Driver Code */
+/* Driver code */
 fn main() {
-    /* Get the length of the double-ended queue */
+    /* Initialize the deque */
     let mut deque = LinkedListDeque::new();
     deque.push_last(3);
     deque.push_last(2);
     deque.push_last(5);
-    print!("Double-ended queue deque = ");
+    print!("deque = ");
     print_util::print_array(&deque.to_array(deque.peek_first()));
 
-    /* Update element */
+    /* Peek at the front and rear elements */
     let peek_first = deque.peek_first().unwrap().borrow().val;
-    print!("\nFront element peek_first = {}", peek_first);
+    print!("\nFront element (peek_first) = {}", peek_first);
     let peek_last = deque.peek_last().unwrap().borrow().val;
-    print!("\nRear element peek_last = {}", peek_last);
+    print!("\nRear element (peek_last) = {}", peek_last);
 
-    /* Elements enqueue */
+    /* Add elements to the deque */
     deque.push_last(4);
-    print!("\nAfter element 4 enqueues at rear, deque = ");
+    print!("\nAfter adding 4 at the rear, deque = ");
     print_util::print_array(&deque.to_array(deque.peek_first()));
     deque.push_first(1);
-    print!("\nAfter element 1 enqueues at front, deque = ");
+    print!("\nAfter adding 1 at the front, deque = ");
     print_util::print_array(&deque.to_array(deque.peek_first()));
 
-    /* Element dequeue */
+    /* Remove elements from both ends */
     let pop_last = deque.pop_last().unwrap();
-    print!("\nDequeue rear element = {}, after dequeue deque = ", pop_last);
+    print!("\nRemoved from the rear = {}, deque after removal = ", pop_last);
     print_util::print_array(&deque.to_array(deque.peek_first()));
     let pop_first = deque.pop_first().unwrap();
-    print!("\nDequeue front element = {}, after dequeue deque = ", pop_first);
+    print!("\nRemoved from the front = {}, deque after removal = ", pop_first);
     print_util::print_array(&deque.to_array(deque.peek_first()));
 
-    /* Get the length of the double-ended queue */
+    /* Get the deque size */
     let size = deque.size();
-    print!("\nDeque length size = {}", size);
+    print!("\nDeque size = {}", size);
 
-    /* Check if the double-ended queue is empty */
+    /* Check whether the deque is empty */
     let is_empty = deque.is_empty();
-    print!("\nIs deque empty = {}", is_empty);
+    print!("\nDeque is empty = {}", is_empty);
 }

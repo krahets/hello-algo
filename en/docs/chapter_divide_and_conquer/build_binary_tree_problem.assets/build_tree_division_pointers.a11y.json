@@ -1,0 +1,54 @@
+{
+  "context": [
+    "The inputs are the traversals preorder = [3, 9, 2, 1, 7] and inorder = [9, 3, 1, 2, 7], with distinct node values.",
+    "Array indices start at 0. The index i locates the current subtree’s root in preorder. The closed interval [l, r] spans that subtree in inorder, and m locates its root in inorder. Look up m by root value in inorder or a hash table. It need not be the midpoint of [l, r]."
+  ],
+  "description": [
+    "The diagram labels the top-level indices symbolically. Counting positions from 0 gives preorder index i = 0 for root 3, closed inorder interval [l, r] = [0, 4], and inorder root index m = 1. The left subtree therefore has m − l = 1 node. These numerical indices come from the positions shown.",
+    "The left subtree’s root immediately follows the current root in preorder, at i + 1. To find the right subtree’s root, skip the current root and all m − l left-subtree nodes. Its preorder index is i + 1 + (m − l).",
+    "The tree on the left has root 3, left child 9, and right child 2. Node 2 has children 1 and 7. Nodes 9, 1, and 7 are leaves. An empty inorder interval (l > r) returns an empty subtree immediately. In the table’s formulas, i, l, m, and r refer to the current parent call. The last column gives the actual preorder root index and inorder interval for each subproblem."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_divide_and_conquer/build_binary_tree_problem.assets/build_tree_division_pointers.png",
+      "explanation": "The relationships among i, l, m, and r let each call specify both subtrees precisely with integer indices, without copying array slices.",
+      "id": "source-315",
+      "title": "Index ranges in recursive tree construction using i, l, m, and r"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "The preorder root indices are i+1 for the left subtree and i+1+(m−l) for the right subtree, where m−l is the number of nodes in the left subtree.",
+  "tables": [
+    {
+      "caption": "Recursive parameters: formulas and example values",
+      "headers": [
+        "Subproblem",
+        "Preorder root index",
+        "Closed inorder interval",
+        "In this example"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "Current tree",
+          "i",
+          "[l,r]",
+          "Preorder root index 0, inorder interval [0, 4], root value 3, inorder root index m = 1"
+        ],
+        [
+          "Left subtree",
+          "i+1",
+          "[l,m−1]",
+          "Preorder root index 1, inorder interval [0, 0], root value 9"
+        ],
+        [
+          "Right subtree",
+          "i+1+(m−l)",
+          "[m+1,r]",
+          "Preorder root index 2, inorder interval [2, 4], root value 2"
+        ]
+      ]
+    }
+  ],
+  "title": "Index ranges in recursive tree construction using i, l, m, and r"
+}

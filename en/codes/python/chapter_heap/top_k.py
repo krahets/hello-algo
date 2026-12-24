@@ -14,15 +14,17 @@ import heapq
 
 
 def top_k_heap(nums: list[int], k: int) -> list[int]:
-    """Find the largest k elements in array based on heap"""
-    # Initialize min heap
+    """Find the k largest elements in the array using a heap"""
+    # Initialize a min-heap
     heap = []
-    # Enter the first k elements of array into heap
+    if k == 0:
+        return heap
+    # Push the first k array elements onto the heap
     for i in range(k):
         heapq.heappush(heap, nums[i])
-    # Starting from the (k+1)th element, maintain heap length as k
+    # Starting with element k+1, keep the heap size at k
     for i in range(k, len(nums)):
-        # If current element is greater than top element, top element exits heap, current element enters heap
+        # If the current element exceeds the root, pop the root and push the current element
         if nums[i] > heap[0]:
             heapq.heappop(heap)
             heapq.heappush(heap, nums[i])
@@ -35,5 +37,5 @@ if __name__ == "__main__":
     k = 3
 
     res = top_k_heap(nums, k)
-    print(f"The largest {k} elements are")
+    print(f"The {k} largest elements are:")
     print_heap(res)

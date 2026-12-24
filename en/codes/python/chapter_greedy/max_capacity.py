@@ -6,17 +6,17 @@ Author: krahets (krahets@163.com)
 
 
 def max_capacity(ht: list[int]) -> int:
-    """Max capacity: Greedy algorithm"""
-    # Initialize i, j to be at both ends of the array
+    """Greedy maximum capacity algorithm"""
+    # Start i and j at opposite ends of the array
     i, j = 0, len(ht) - 1
-    # Initial max capacity is 0
+    # The initial maximum capacity is 0
     res = 0
-    # Loop for greedy selection until the two boards meet
+    # Make greedy choices until the two pointers meet
     while i < j:
-        # Update max capacity
+        # Update the maximum capacity
         cap = min(ht[i], ht[j]) * (j - i)
         res = max(res, cap)
-        # Move the shorter board inward
+        # Move the pointer at the shorter board inward
         if ht[i] < ht[j]:
             i += 1
         else:
@@ -30,4 +30,4 @@ if __name__ == "__main__":
 
     # Greedy algorithm
     res = max_capacity(ht)
-    print(f"Max capacity is {res}")
+    print(f"The maximum capacity is {res}")

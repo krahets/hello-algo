@@ -1,28 +1,28 @@
-# Max Product Cutting Problem
+# Maximum product after cutting
 
 !!! question
 
-    Given a positive integer $n$, split it into the sum of at least two positive integers, and find the maximum product of all integers after splitting, as shown in the figure below.
+    Given a positive integer $n$, write it as a sum of at least two positive integers. What is the largest possible product of those integers? The figure below illustrates the problem.
 
-![Problem definition of max product cutting](max_product_cutting_problem.assets/max_product_cutting_definition.png)
+![Defining the maximum product after cutting](max_product_cutting_problem.assets/max_product_cutting_definition.svg)
 
-Suppose we split $n$ into $m$ integer factors, where the $i$-th factor is denoted as $n_i$, that is
+Suppose we split $n$ into $m$ integer pieces, with piece $i$ denoted by $n_i$. Then
 
 $$
 n = \sum_{i=1}^{m}n_i
 $$
 
-The goal of this problem is to find the maximum product of all integer factors, namely
+Our goal is to maximize the product of all the pieces:
 
 $$
 \max(\prod_{i=1}^{m}n_i)
 $$
 
-We need to think about: how large should the splitting count $m$ be, and what should each $n_i$ be?
+How many pieces should we make ($m$), and how large should each piece $n_i$ be?
 
-### Greedy Strategy Determination
+### Choosing a greedy strategy
 
-Based on experience, the product of two integers is often greater than their sum. Suppose we split out a factor of $2$ from $n$, then their product is $2(n-2)$. We compare this product with $n$:
+The product of two integers is often greater than their sum. If we cut a piece of size $2$ from $n$, the two pieces have product $2(n-2)$. Let's compare this product with $n$:
 
 $$
 \begin{aligned}
@@ -32,54 +32,54 @@ n & \geq 4
 \end{aligned}
 $$
 
-As shown in the figure below, when $n \geq 4$, splitting out a $2$ will increase the product, **which indicates that integers greater than or equal to $4$ should all be split**.
+As the figure below shows, when $n \geq 4$, cutting off a piece of size $2$ increases the product. **This suggests that every integer greater than or equal to $4$ should be split**.
 
-**Greedy strategy one**: If the splitting scheme includes factors $\geq 4$, then they should continue to be split. The final splitting scheme should only contain factors $1$, $2$, and $3$.
+**First greedy rule**. If a split contains a factor $\geq 4$, split it again. The final split should contain only factors of $1$, $2$, and $3$.
 
-![Splitting causes product to increase](max_product_cutting_problem.assets/max_product_cutting_greedy_infer1.png)
+![Cutting increases the product](max_product_cutting_problem.assets/max_product_cutting_greedy_infer1.svg)
 
-Next, consider which factor is optimal. Among the three factors $1$, $2$, and $3$, clearly $1$ is the worst, because $1 \times (n-1) < n$ always holds, meaning splitting out $1$ will actually decrease the product.
+Which factor is best? Of $1$, $2$, and $3$, the worst is $1$, because $1 \times (n-1) < n$ always holds. Cutting off a piece of size $1$ actually reduces the product.
 
-As shown in the figure below, when $n = 6$, we have $3 \times 3 > 2 \times 2 \times 2$. **This means that splitting out $3$ is better than splitting out $2$**.
+As shown below, when $n = 6$, we have $3 \times 3 > 2 \times 2 \times 2$. **This means pieces of size $3$ are preferable to pieces of size $2$**.
 
-**Greedy strategy two**: In the splitting scheme, there should be at most two $2$s. Because three $2$s can always be replaced by two $3$s to obtain a larger product.
+**Second greedy rule**. A split should contain at most two factors of $2$. Three factors of $2$ can always be replaced by two factors of $3$ to obtain a larger product.
 
-![Optimal splitting factor](max_product_cutting_problem.assets/max_product_cutting_greedy_infer2.png)
+![Optimal factors for the split](max_product_cutting_problem.assets/max_product_cutting_greedy_infer2.svg)
 
-In summary, the following greedy strategies can be derived.
+These observations give us the following greedy strategy.
 
-1. Input integer $n$, continuously split out factor $3$ until the remainder is $0$, $1$, or $2$.
-2. When the remainder is $0$, it means $n$ is a multiple of $3$, so no further action is needed.
-3. When the remainder is $2$, do not continue splitting, keep it.
-4. When the remainder is $1$, since $2 \times 2 > 1 \times 3$, the last $3$ should be replaced with $2$.
+1. Given the integer $n$, repeatedly cut off pieces of size $3$ until the remainder is $0$, $1$, or $2$.
+2. If the remainder is $0$, then $n$ is a multiple of $3$, so no adjustment is needed.
+3. If the remainder is $2$, keep it as a piece without splitting it further.
+4. If the remainder is $1$, then because $2 \times 2 > 1 \times 3$, replace the last $3$ and the leftover $1$ with two pieces of size $2$.
 
-### Code Implementation
+### Implementation
 
-As shown in the figure below, we don't need to use loops to split the integer, but can use integer division to get the count of $3$s as $a$, and modulo operation to get the remainder as $b$, at which point we have:
+As the figure below shows, we can skip the loop that cuts individual pieces. Floor division gives the number $a$ of pieces of size $3$, and the remainder operation gives the leftover amount $b$. Thus:
 
 $$
 n = 3 a + b
 $$
 
-Please note that for the edge case of $n \leq 3$, a $1$ must be split out, with product $1 \times (n - 1)$.
+For the boundary cases $n \leq 3$, we must cut off a piece of size $1$, giving a product of $1 \times (n - 1)$.
 
 ```src
 [file]{max_product_cutting}-[class]{}-[func]{max_product_cutting}
 ```
 
-![Calculation method for max product cutting](max_product_cutting_problem.assets/max_product_cutting_greedy_calculation.png)
+![Calculating the maximum product after cutting](max_product_cutting_problem.assets/max_product_cutting_greedy_calculation.svg)
 
-**The time complexity depends on the implementation of the exponentiation operation in the programming language**. Taking Python as an example, there are three commonly used power calculation functions.
+**The time complexity depends on how the programming language implements exponentiation**. Python, for example, offers three common ways to compute a power.
 
-- Both the operator `**` and the function `pow()` have time complexity $O(\log⁡ a)$.
-- The function `math.pow()` internally calls the C library's `pow()` function, which performs floating-point exponentiation, with time complexity $O(1)$.
+- The `**` operator and the `pow()` function both take $O(\log⁡ a)$ time.
+- The `math.pow()` function calls the C library's `pow()` function, which performs floating-point exponentiation in $O(1)$ time.
 
-Variables $a$ and $b$ use a constant amount of extra space, **therefore the space complexity is $O(1)$**.
+The variables $a$ and $b$ use a constant amount of extra space, **so the space complexity is $O(1)$**.
 
-### Correctness Proof
+### Proof of correctness
 
-Using proof by contradiction, only analyzing the case where $n \geq 4$.
+We use proof by contradiction and consider only $n \geq 4$.
 
-1. **All factors $\leq 3$**: Suppose the optimal splitting scheme includes a factor $x \geq 4$, then it can definitely continue to be split into $2(x-2)$ to obtain a larger (or equal) product. This contradicts the assumption.
-2. **The splitting scheme does not contain $1$**: Suppose the optimal splitting scheme includes a factor of $1$, then it can definitely be merged into another factor to obtain a larger product. This contradicts the assumption.
-3. **The splitting scheme contains at most two $2$s**: Suppose the optimal splitting scheme includes three $2$s, then they can definitely be replaced by two $3$s for a larger product. This contradicts the assumption.
+1. **All factors are $\leq 3$**. Suppose an optimal split contains a factor $x$ that is $\geq 4$. We can split it again to obtain the product $2(x-2)$, giving a larger or equal product. This contradicts the assumption.
+2. **The split contains no factor of $1$**. Suppose an optimal split contains a factor of $1$. We can merge it into another piece to obtain a larger product, contradicting optimality.
+3. **The split contains at most two factors of $2$**. Suppose an optimal split contains three factors of $2$. Replacing them with two factors of $3$ gives a larger product, contradicting optimality.

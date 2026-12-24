@@ -6,12 +6,12 @@
 
 #include "../utils/common.hpp"
 
-/* Double-ended queue based on circular array implementation */
+/* Deque backed by a circular array */
 class ArrayDeque {
   private:
-    vector<int> nums; // Array for storing double-ended queue elements
-    int front;        // Front pointer, points to the front of the queue element
-    int queSize;      // Double-ended queue length
+    vector<int> nums; // Array that stores the deque elements
+    int front;        // Index of the front element
+    int queSize;      // Deque size
 
   public:
     /* Constructor */
@@ -20,91 +20,91 @@ class ArrayDeque {
         front = queSize = 0;
     }
 
-    /* Get the capacity of the double-ended queue */
+    /* Get the deque capacity */
     int capacity() {
         return nums.size();
     }
 
-    /* Get the length of the double-ended queue */
+    /* Get the deque size */
     int size() {
         return queSize;
     }
 
-    /* Check if the double-ended queue is empty */
+    /* Check whether the deque is empty */
     bool isEmpty() {
         return queSize == 0;
     }
 
-    /* Calculate circular array index */
+    /* Compute the circular array index */
     int index(int i) {
-        // Use modulo operation to wrap the array head and tail together
-        // When i passes the tail of the array, return to the head
-        // When i passes the head of the array, return to the tail
+        // Use the remainder to wrap indices around the array
+        // When i goes past the end, wrap it back to the start
+        // When i goes before the start, wrap it around to the end
         return (i + capacity()) % capacity();
     }
 
-    /* Front of the queue enqueue */
+    /* Add an element at the front */
     void pushFirst(int num) {
         if (queSize == capacity()) {
-            cout << "Double-ended queue is full" << endl;
+            cout << "Deque is full" << endl;
             return;
         }
-        // Use modulo operation to wrap front around to the tail after passing the head of the array
-        // Add num to the front of the queue
+        // Move the front index one slot to the left
+        // Use the remainder to wrap front to the end if it goes before the start
         front = index(front - 1);
-        // Add num to front of queue
+        // Add num at the front
         nums[front] = num;
         queSize++;
     }
 
-    /* Rear of the queue enqueue */
+    /* Add an element at the rear */
     void pushLast(int num) {
         if (queSize == capacity()) {
-            cout << "Double-ended queue is full" << endl;
+            cout << "Deque is full" << endl;
             return;
         }
-        // Use modulo operation to wrap rear around to the head after passing the tail of the array
+        // Compute the index one slot past the rear element
         int rear = index(front + queSize);
-        // Front pointer moves one position backward
+        // Add num at the rear
         nums[rear] = num;
         queSize++;
     }
 
-    /* Rear of the queue dequeue */
+    /* Remove and return the front element */
     int popFirst() {
         int num = peekFirst();
-        // Move front pointer backward by one position
+        // Advance the front index by one
         front = index(front + 1);
         queSize--;
         return num;
     }
 
-    /* Access rear of the queue element */
+    /* Remove and return the rear element */
     int popLast() {
         int num = peekLast();
         queSize--;
         return num;
     }
 
-    /* Return list for printing */
+    /* Peek at the front element */
     int peekFirst() {
         if (isEmpty())
             throw out_of_range("Deque is empty");
         return nums[front];
     }
 
-    /* Driver Code */
+    /* Peek at the rear element */
     int peekLast() {
         if (isEmpty())
             throw out_of_range("Deque is empty");
-        // Initialize double-ended queue
+        // Compute the index of the rear element
         int last = index(front + queSize - 1);
         return nums[last];
     }
 
-    /* Return array for printing */
+    /* Return a vector for printing */
     vector<int> toVector() {
-        // Elements enqueue
+        // Copy only the elements currently in the deque
         vector<int> res(queSize);
         for (int i = 0, j = front; i < queSize; i++, j++) {
             res[i] = nums[index(j)];
@@ -113,44 +113,44 @@ class ArrayDeque {
     }
 };
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    /* Get the length of the double-ended queue */
+    /* Initialize the deque */
     ArrayDeque *deque = new ArrayDeque(10);
     deque->pushLast(3);
     deque->pushLast(2);
     deque->pushLast(5);
-    cout << "Double-ended queue deque = ";
+    cout << "deque = ";
     printVector(deque->toVector());
 
-    /* Update element */
+    /* Peek at the front and rear elements */
     int peekFirst = deque->peekFirst();
-    cout << "Front element peekFirst = " << peekFirst << endl;
+    cout << "Front element (peekFirst) = " << peekFirst << endl;
     int peekLast = deque->peekLast();
-    cout << "Rear element peekLast = " << peekLast << endl;
+    cout << "Rear element (peekLast) = " << peekLast << endl;
 
-    /* Elements enqueue */
+    /* Add elements to the deque */
     deque->pushLast(4);
-    cout << "After element 4 enqueues at rear, deque = ";
+    cout << "After adding 4 at the rear, deque = ";
     printVector(deque->toVector());
     deque->pushFirst(1);
-    cout << "After element 1 enqueues at front, deque = ";
+    cout << "After adding 1 at the front, deque = ";
     printVector(deque->toVector());
 
-    /* Element dequeue */
+    /* Remove elements from both ends */
     int popLast = deque->popLast();
-    cout << "Rear dequeue element = " << popLast << ", after rear dequeue, deque = ";
+    cout << "Removed from the rear = " << popLast << ", deque after removal = ";
     printVector(deque->toVector());
     int popFirst = deque->popFirst();
-    cout << "Front dequeue element = " << popFirst << ", after front dequeue, deque = ";
+    cout << "Removed from the front = " << popFirst << ", deque after removal = ";
     printVector(deque->toVector());
 
-    /* Get the length of the double-ended queue */
+    /* Get the deque size */
     int size = deque->size();
-    cout << "Double-ended queue length size = " << size << endl;
+    cout << "Deque size = " << size << endl;
 
-    /* Check if the double-ended queue is empty */
+    /* Check whether the deque is empty */
     bool isEmpty = deque->isEmpty();
-    cout << "Double-ended queue is empty = " << boolalpha << isEmpty << endl;
+    cout << "Deque is empty = " << boolalpha << isEmpty << endl;
     return 0;
 }

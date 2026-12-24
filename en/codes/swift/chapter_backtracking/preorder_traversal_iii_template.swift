@@ -6,46 +6,46 @@
 
 import utils
 
-/* Check if the current state is a solution */
+/* Check whether the current state is a solution */
 func isSolution(state: [TreeNode]) -> Bool {
     !state.isEmpty && state.last!.val == 7
 }
 
-/* Record solution */
+/* Record the solution */
 func recordSolution(state: [TreeNode], res: inout [[TreeNode]]) {
     res.append(state)
 }
 
-/* Check if the choice is valid under the current state */
+/* Check whether this choice is valid in the current state */
 func isValid(state: [TreeNode], choice: TreeNode?) -> Bool {
     choice != nil && choice!.val != 3
 }
 
-/* Update state */
+/* Update the state */
 func makeChoice(state: inout [TreeNode], choice: TreeNode) {
     state.append(choice)
 }
 
-/* Restore state */
+/* Restore the state */
 func undoChoice(state: inout [TreeNode], choice: TreeNode) {
     state.removeLast()
 }
 
-/* Backtracking algorithm: Example 3 */
+/* Backtracking: example 3 */
 func backtrack(state: inout [TreeNode], choices: [TreeNode], res: inout [[TreeNode]]) {
-    // Check if it is a solution
+    // Check for a solution
     if isSolution(state: state) {
         recordSolution(state: state, res: &res)
     }
-    // Traverse all choices
+    // Try each choice
     for choice in choices {
-        // Pruning: check if the choice is valid
+        // Prune: check whether the choice is valid
         if isValid(state: state, choice: choice) {
-            // Attempt: make choice, update state
+            // Make a choice and update the state
             makeChoice(state: &state, choice: choice)
-            // Proceed to the next round of selection
+            // Make the next choice
             backtrack(state: &state, choices: [choice.left, choice.right].compactMap { $0 }, res: &res)
-            // Backtrack: undo choice, restore to previous state
+            // Backtrack: undo the choice to restore the previous state
             undoChoice(state: &state, choice: choice)
         }
     }
@@ -53,18 +53,18 @@ func backtrack(state: inout [TreeNode], choices: [TreeNode], res: inout [[TreeNo
 
 @main
 enum PreorderTraversalIIITemplate {
-    /* Driver Code */
+    /* Driver code */
     static func main() {
         let root = TreeNode.listToTree(arr: [1, 7, 3, 4, 5, 6, 7])
-        print("\nInitialize binary tree")
+        print("\nInitialize the binary tree")
         PrintUtil.printTree(root: root)
 
-        // Backtracking algorithm
+        // Backtracking
         var state: [TreeNode] = []
         var res: [[TreeNode]] = []
         backtrack(state: &state, choices: [root].compactMap { $0 }, res: &res)
 
-        print("\nOutput all paths from root node to node 7, paths do not include nodes with value 3")
+        print("\nPrint all paths from the root to a node with value 7 that avoid nodes with value 3")
         for path in res {
             var vals: [Int] = []
             for node in path {

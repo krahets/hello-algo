@@ -8,35 +8,35 @@ from collections import deque
 
 """Driver Code"""
 if __name__ == "__main__":
-    # Initialize double-ended queue
+    # Initialize the deque
     deq: deque[int] = deque()
 
-    # Elements enqueue
-    deq.append(2)  # Add to the rear of the queue
+    # Add elements to the deque
+    deq.append(2)  # Add at the rear
     deq.append(5)
     deq.append(4)
-    deq.appendleft(3)  # Add to the front of the queue
+    deq.appendleft(3)  # Add at the front
     deq.appendleft(1)
-    print("double-ended queue deque =", deq)
+    print("deque =", deq)
 
-    # Access elements
-    front: int = deq[0]  # Front of the queue element
-    print("Front of the queue element front =", front)
-    rear: int = deq[-1]  # Rear of the queue element
-    print("Rear of the queue element rear =", rear)
+    # Peek at the front and rear elements
+    front: int = deq[0]  # Front element
+    print("Front element (front) =", front)
+    rear: int = deq[-1]  # Rear element
+    print("Rear element (rear) =", rear)
 
-    # Elements dequeue
-    pop_front: int = deq.popleft()  # Front of the queue element dequeues
-    print("Front dequeued element  pop_front =", pop_front)
-    print("After front dequeue deque =", deq)
-    pop_rear: int = deq.pop()  # Rear of the queue element dequeues
-    print("Rear dequeued element  pop_rear =", pop_rear)
-    print("After rear dequeue deque =", deq)
+    # Remove elements from both ends
+    pop_front: int = deq.popleft()  # Remove and return the front element
+    print("Removed from the front (pop_front) =", pop_front)
+    print("After removing the front element, deque =", deq)
+    pop_rear: int = deq.pop()  # Remove and return the rear element
+    print("Removed from the rear (pop_rear) =", pop_rear)
+    print("After removing the rear element, deque =", deq)
 
-    # Get the length of the double-ended queue
+    # Get the deque size
     size: int = len(deq)
-    print("Length of the double-ended queue size =", size)
+    print("Deque size =", size)
 
-    # Check if the double-ended queue is empty
+    # Check whether the deque is empty
     is_empty: bool = len(deq) == 0
-    print("Is the double-ended queue empty =", is_empty)
+    print("Deque is empty =", is_empty)

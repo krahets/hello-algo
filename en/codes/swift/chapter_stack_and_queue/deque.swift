@@ -6,39 +6,39 @@
 
 @main
 enum Deque {
-    /* Driver Code */
+    /* Driver code */
     static func main() {
-        /* Get the length of the double-ended queue */
-        // Swift has no built-in deque class, can use Array as deque
+        /* Initialize the deque */
+        // Swift has no built-in deque class, so use an Array as a deque
         var deque: [Int] = []
 
-        /* Elements enqueue */
+        /* Add elements to the deque */
         deque.append(2)
         deque.append(5)
         deque.append(4)
         deque.insert(3, at: 0)
         deque.insert(1, at: 0)
-        print("Deque deque = \(deque)")
+        print("deque = \(deque)")
 
-        /* Update element */
+        /* Peek at the front and rear elements */
         let peekFirst = deque.first!
-        print("Front element peekFirst = \(peekFirst)")
+        print("Front element (peekFirst) = \(peekFirst)")
         let peekLast = deque.last!
-        print("Rear element peekLast = \(peekLast)")
+        print("Rear element (peekLast) = \(peekLast)")
 
-        /* Element dequeue */
-        // When simulating with Array, popFirst complexity is O(n)
+        /* Remove elements from both ends */
+        // With an Array, removeFirst takes O(n) time
         let popFirst = deque.removeFirst()
-        print("Dequeue front element popFirst = \(popFirst), after front dequeue deque = \(deque)")
+        print("Removed from the front (popFirst) = \(popFirst), deque after removal = \(deque)")
         let popLast = deque.removeLast()
-        print("Dequeue rear element popLast = \(popLast), after rear dequeue deque = \(deque)")
+        print("Removed from the rear (popLast) = \(popLast), deque after removal = \(deque)")
 
-        /* Get the length of the double-ended queue */
+        /* Get the deque size */
         let size = deque.count
-        print("Deque length size = \(size)")
+        print("Deque size = \(size)")
 
-        /* Check if the double-ended queue is empty */
+        /* Check whether the deque is empty */
         let isEmpty = deque.isEmpty
-        print("Is deque empty = \(isEmpty)")
+        print("Deque is empty = \(isEmpty)")
     }
 }

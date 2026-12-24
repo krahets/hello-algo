@@ -44,15 +44,15 @@ fn while_loop_ii(n: i32) -> i32 {
 
 /* 双层 for 循环 */
 fn nested_for_loop(n: i32) -> String {
-    let mut res = String::new();
+    let mut res = vec![];
     // 循环 i = 1, 2, ..., n-1, n
     for i in 1..=n {
         // 循环 j = 1, 2, ..., n-1, n
         for j in 1..=n {
-            res += &format!("({i}, {j}), ");
+            res.push(format!("({}, {}), ", i, j));
         }
     }
-    res
+    res.join("")
 }
 
 /* Driver Code */
@@ -61,14 +61,14 @@ fn main() {
     let mut res;
 
     res = for_loop(n);
-    println!("for 循环的求和结果 res = {res}");
+    println!("\nfor 循环的求和结果 res = {res}");
 
     res = while_loop(n);
-    println!("while 循环的求和结果 res = {res}");
+    println!("\nwhile 循环的求和结果 res = {res}");
 
     res = while_loop_ii(n);
-    println!("while 循环（两次更新）求和结果 res = {res}");
+    println!("\nwhile 循环（两次更新）求和结果 res = {}", res);
 
     let res = nested_for_loop(n);
-    println!("双层 for 循环的遍历结果 {res}");
+    println!("\n双层 for 循环的遍历结果 {res}");
 }

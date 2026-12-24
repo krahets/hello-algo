@@ -7,9 +7,9 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 ### Bubble sort ###
 def bubble_sort(nums)
   n = nums.length
-  # Outer loop: unsorted range is [0, i]
+  # Outer loop: the unsorted range is [0, i]
   for i in (n - 1).downto(1)
-    # Inner loop: swap the largest element in the unsorted range [0, i] to the rightmost end of that range
+    # Inner loop: swap the largest element in [0, i] to the right end of the range
     for j in 0...i
       if nums[j] > nums[j + 1]
         # Swap nums[j] and nums[j + 1]
@@ -19,23 +19,23 @@ def bubble_sort(nums)
   end
 end
 
-### Bubble sort (flag optimization) ###
+### Bubble sort with an early-exit flag###
 def bubble_sort_with_flag(nums)
   n = nums.length
-  # Outer loop: unsorted range is [0, i]
+  # Outer loop: the unsorted range is [0, i]
   for i in (n - 1).downto(1)
-    flag = false # Initialize flag
+    flag = false # Initialize the flag
 
-    # Inner loop: swap the largest element in the unsorted range [0, i] to the rightmost end of that range
+    # Inner loop: swap the largest element in [0, i] to the right end of the range
     for j in 0...i
       if nums[j] > nums[j + 1]
         # Swap nums[j] and nums[j + 1]
         nums[j], nums[j + 1] = nums[j + 1], nums[j]
-        flag = true # Record element swap
+        flag = true # Record that a swap occurred
       end
     end
 
-    break unless flag # No elements were swapped in this round of "bubbling", exit directly
+    break unless flag # Stop if this pass made no swaps
   end
 end
 

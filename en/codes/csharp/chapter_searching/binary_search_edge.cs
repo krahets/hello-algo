@@ -7,44 +7,44 @@
 namespace hello_algo.chapter_searching;
 
 public class binary_search_edge {
-    /* Binary search for the leftmost target */
+    /* Use binary search to find the leftmost occurrence of target */
     int BinarySearchLeftEdge(int[] nums, int target) {
-        // Equivalent to finding the insertion point of target
+        // Equivalent to finding the insertion point for target
         int i = binary_search_insertion.BinarySearchInsertion(nums, target);
-        // Target not found, return -1
+        // Target not found. Return -1
         if (i == nums.Length || nums[i] != target) {
             return -1;
         }
-        // Found target, return index i
+        // Found target. Return index i
         return i;
     }
 
-    /* Binary search for the rightmost target */
+    /* Use binary search to find the rightmost occurrence of target */
     int BinarySearchRightEdge(int[] nums, int target) {
-        // Convert to finding the leftmost target + 1
+        // Search for the leftmost occurrence of target + 1
         int i = binary_search_insertion.BinarySearchInsertion(nums, target + 1);
-        // j points to the rightmost target, i points to the first element greater than target
+        // j points to the rightmost occurrence of target, and i to the first larger element
         int j = i - 1;
-        // Target not found, return -1
+        // Target not found. Return -1
         if (j == -1 || nums[j] != target) {
             return -1;
         }
-        // Found target, return index j
+        // Found target. Return index j
         return j;
     }
 
     [Test]
     public void Test() {
-        // Array with duplicate elements
+        // Array with duplicates
         int[] nums = [1, 3, 6, 6, 6, 6, 6, 10, 12, 15];
         Console.WriteLine("\nArray nums = " + nums.PrintList());
 
-        // Binary search left and right boundaries
+        // Find the left and right boundaries using binary search
         foreach (int target in new int[] { 6, 7 }) {
             int index = BinarySearchLeftEdge(nums, target);
-            Console.WriteLine("Leftmost element " + target + " has index " + index);
+            Console.WriteLine("The leftmost occurrence of " + target + " is at index " + index);
             index = BinarySearchRightEdge(nums, target);
-            Console.WriteLine("Rightmost element " + target + " has index " + index);
+            Console.WriteLine("The rightmost occurrence of " + target + " is at index " + index);
         }
     }
 }

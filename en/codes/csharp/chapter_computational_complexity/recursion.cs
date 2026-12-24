@@ -9,28 +9,28 @@ namespace hello_algo.chapter_computational_complexity;
 public class recursion {
     /* Recursion */
     int Recur(int n) {
-        // Termination condition
+        // Base case
         if (n == 1)
             return 1;
-        // Recurse: recursive call
+        // Descend: make a recursive call
         int res = Recur(n - 1);
-        // Return: return result
+        // Unwind: return the result
         return n + res;
     }
 
-    /* Simulate recursion using iteration */
+    /* Simulate recursion with iteration */
     int ForLoopRecur(int n) {
-        // Use an explicit stack to simulate the system call stack
+        // Use an explicit stack to simulate the call stack
         Stack<int> stack = new();
         int res = 0;
-        // Recurse: recursive call
+        // Descend: make a recursive call
         for (int i = n; i > 0; i--) {
-            // Simulate "recurse" with "push"
+            // Push to simulate descending
             stack.Push(i);
         }
-        // Return: return result
+        // Unwind: return the result
         while (stack.Count > 0) {
-            // Simulate "return" with "pop"
+            // Pop to simulate unwinding
             res += stack.Pop();
         }
         // res = 1+2+3+...+n
@@ -39,21 +39,21 @@ public class recursion {
 
     /* Tail recursion */
     int TailRecur(int n, int res) {
-        // Termination condition
+        // Base case
         if (n == 0)
             return res;
-        // Tail recursive call
+        // Tail call
         return TailRecur(n - 1, res + n);
     }
 
-    /* Fibonacci sequence: recursion */
+    /* Fibonacci sequence using recursion */
     int Fib(int n) {
-        // Termination condition f(1) = 0, f(2) = 1
+        // Base cases: f(1) = 0, f(2) = 1
         if (n == 1 || n == 2)
             return n - 1;
-        // Recursive call f(n) = f(n-1) + f(n-2)
+        // Recursive calls: f(n) = f(n-1) + f(n-2)
         int res = Fib(n - 1) + Fib(n - 2);
-        // Return result f(n)
+        // Return the result f(n)
         return res;
     }
 
@@ -64,15 +64,15 @@ public class recursion {
         int res;
 
         res = Recur(n);
-        Console.WriteLine("\nRecursive function sum result res = " + res);
+        Console.WriteLine("\nRecursive sum: res = " + res);
 
         res = ForLoopRecur(n);
-        Console.WriteLine("\nUsing iteration to simulate recursive sum result res = " + res);
+        Console.WriteLine("\nSum using simulated recursion: res = " + res);
 
         res = TailRecur(n, 0);
-        Console.WriteLine("\nTail recursive function sum result res = " + res);
+        Console.WriteLine("\nTail-recursive sum: res = " + res);
 
         res = Fib(n);
-        Console.WriteLine("\nThe " + n + "th term of the Fibonacci sequence is " + res);
+        Console.WriteLine("\nFibonacci term " + n + " is " + res);
     }
 }

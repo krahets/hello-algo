@@ -6,17 +6,17 @@
 
 namespace hello_algo.chapter_hashing;
 
-/* Key-value pair int->string */
+/* Key-value pair: int->string */
 class Pair(int key, string val) {
     public int key = key;
     public string val = val;
 }
 
-/* Hash table based on array implementation */
+/* Array-based hash table */
 class ArrayHashMap {
     List<Pair?> buckets;
     public ArrayHashMap() {
-        // Initialize array with 100 buckets
+        // Initialize an array with 100 buckets
         buckets = [];
         for (int i = 0; i < 100; i++) {
             buckets.Add(null);
@@ -29,7 +29,7 @@ class ArrayHashMap {
         return index;
     }
 
-    /* Query operation */
+    /* Look up a value */
     public string? Get(int key) {
         int index = HashFunc(key);
         Pair? pair = buckets[index];
@@ -37,17 +37,17 @@ class ArrayHashMap {
         return pair.val;
     }
 
-    /* Add operation */
+    /* Insert a key-value pair */
     public void Put(int key, string val) {
         Pair pair = new(key, val);
         int index = HashFunc(key);
         buckets[index] = pair;
     }
 
-    /* Remove operation */
+    /* Remove a key-value pair */
     public void Remove(int key) {
         int index = HashFunc(key);
-        // Set to null to represent deletion
+        // Set the slot to null to remove the entry
         buckets[index] = null;
     }
 
@@ -81,7 +81,7 @@ class ArrayHashMap {
         return valueSet;
     }
 
-    /* Print hash table */
+    /* Print the hash table */
     public void Print() {
         foreach (Pair kv in PairSet()) {
             Console.WriteLine(kv.key + " -> " + kv.val);
@@ -93,40 +93,40 @@ class ArrayHashMap {
 public class array_hash_map {
     [Test]
     public void Test() {
-        /* Initialize hash table */
+        /* Initialize the hash table */
         ArrayHashMap map = new();
 
-        /* Add operation */
-        // Add key-value pair (key, value) to the hash table
+        /* Insert a key-value pair */
+        // Insert the pair (key, value) into the hash table
         map.Put(12836, "Xiao Ha");
         map.Put(15937, "Xiao Luo");
         map.Put(16750, "Xiao Suan");
         map.Put(13276, "Xiao Fa");
         map.Put(10583, "Xiao Ya");
-        Console.WriteLine("\nAfter adding is complete, hash table is\nKey -> Value");
+        Console.WriteLine("\nHash table after insertion:\nKey -> Value");
         map.Print();
 
-        /* Query operation */
-        // Input key into hash table to get value
+        /* Look up a value */
+        // Look up key in the hash table to get value
         string? name = map.Get(15937);
-        Console.WriteLine("\nInput student ID 15937, query name " + name);
+        Console.WriteLine("\nName for student ID 15937: " + name);
 
-        /* Remove operation */
-        // Remove key-value pair (key, value) from hash table
+        /* Remove a key-value pair */
+        // Remove the pair (key, value) from the hash table
         map.Remove(10583);
-        Console.WriteLine("\nAfter removing 10583, hash table is\nKey -> Value");
+        Console.WriteLine("\nHash table after removing 10583:\nKey -> Value");
         map.Print();
 
-        /* Traverse hash table */
-        Console.WriteLine("\nTraverse key-value pairs Key->Value");
+        /* Iterate over the hash table */
+        Console.WriteLine("\nIterate over key-value pairs (Key->Value)");
         foreach (Pair kv in map.PairSet()) {
             Console.WriteLine(kv.key + " -> " + kv.val);
         }
-        Console.WriteLine("\nTraverse keys only Key");
+        Console.WriteLine("\nIterate over keys only");
         foreach (int key in map.KeySet()) {
             Console.WriteLine(key);
         }
-        Console.WriteLine("\nTraverse values only Value");
+        Console.WriteLine("\nIterate over values only");
         foreach (string val in map.ValueSet()) {
             Console.WriteLine(val);
         }

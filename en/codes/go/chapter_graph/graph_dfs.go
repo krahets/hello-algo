@@ -8,15 +8,15 @@ import (
 	. "github.com/krahets/hello-algo/pkg"
 )
 
-/* Depth-first traversal helper function */
+/* Helper for depth-first traversal */
 func dfs(g *graphAdjList, visited map[Vertex]struct{}, res *[]Vertex, vet Vertex) {
-	// append operation returns a new reference, must reassign original reference to new slice's reference
+	// append returns a new slice reference, so assign it back to the original variable
 	*res = append(*res, vet)
 	visited[vet] = struct{}{}
-	// Traverse all adjacent vertices of this vertex
+	// Iterate over all neighbors of this vertex
 	for _, adjVet := range g.adjList[vet] {
 		_, isExist := visited[adjVet]
-		// Recursively visit adjacent vertices
+		// Visit neighbors recursively
 		if !isExist {
 			dfs(g, visited, res, adjVet)
 		}
@@ -24,13 +24,13 @@ func dfs(g *graphAdjList, visited map[Vertex]struct{}, res *[]Vertex, vet Vertex
 }
 
 /* Depth-first traversal */
-// Use adjacency list to represent the graph, in order to obtain all adjacent vertices of a specified vertex
+// Represent the graph with an adjacency list to look up all neighbors of a given vertex
 func graphDFS(g *graphAdjList, startVet Vertex) []Vertex {
-	// Vertex traversal sequence
+	// Vertex traversal order
 	res := make([]Vertex, 0)
-	// Hash set for recording vertices that have been visited
+	// Use a hash set to track visited vertices
 	visited := make(map[Vertex]struct{})
 	dfs(g, visited, &res, startVet)
-	// Return vertex traversal sequence
+	// Return the vertex traversal order
 	return res
 }

@@ -1,95 +1,95 @@
-# Permutations Problem
+# The permutations problem
 
-The permutations problem is a classic application of backtracking algorithms. It is defined as finding all possible arrangements of elements in a given collection (such as an array or string).
+Generating permutations is a classic application of backtracking. Given a collection such as an array or a string, find all possible orderings of its elements.
 
-The table below shows several example datasets, including input arrays and their corresponding permutations.
+The table shows several input arrays and all their permutations.
 
-<p align="center"> Table <id> &nbsp; Permutations Examples </p>
+<p align="center"> Table <id> &nbsp; Examples of permutations </p>
 
-| Input Array | All Permutations                                                   |
+| Input array    | All permutations                                                           |
 | :---------- | :----------------------------------------------------------------- |
 | $[1]$       | $[1]$                                                              |
 | $[1, 2]$    | $[1, 2], [2, 1]$                                                   |
 | $[1, 2, 3]$ | $[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]$ |
 
-## Case with Distinct Elements
+## Distinct elements
 
 !!! question
 
     Given an integer array with no duplicate elements, return all possible permutations.
 
-From the perspective of backtracking algorithms, **we can imagine the process of generating permutations as the result of a series of choices**. Suppose the input array is $[1, 2, 3]$. If we first choose $1$, then choose $3$, and finally choose $2$, we obtain the permutation $[1, 3, 2]$. Backtracking means undoing a choice and then trying other choices.
+In backtracking, **each permutation is the result of a sequence of choices**. For the input array $[1, 2, 3]$, choosing $1$ first, $3$ next, and $2$ last gives the permutation $[1, 3, 2]$. Backtracking undoes a choice so we can try another.
 
-From the perspective of backtracking code, the candidate set `choices` consists of all elements in the input array, and the state `state` is the elements that have been chosen so far. Note that each element can only be chosen once, **therefore all elements in `state` should be unique**.
+In the code, the candidates `choices` are all the elements of the input array, and the state `state` contains the elements chosen so far. Each element may be chosen only once, so **all elements in `state` must be distinct**.
 
-As shown in the figure below, we can unfold the search process into a recursion tree, where each node in the tree represents the current state `state`. Starting from the root node, after three rounds of choices, we reach a leaf node, and each leaf node corresponds to a permutation.
+We can unfold the search into a recursion tree, as shown below. Each node represents the current state `state`. Starting at the root, three rounds of choices take us to a leaf, and each leaf corresponds to one permutation.
 
-![Recursion tree of permutations](permutations_problem.assets/permutations_i.png)
+![Recursion tree for permutations](permutations_problem.assets/permutations_i.svg)
 
-### Pruning Duplicate Choices
+### Pruning repeated choices
 
-To ensure that each element is chosen only once, we consider introducing a boolean array `selected`, where `selected[i]` indicates whether `choices[i]` has been chosen. We implement the following pruning operation based on it.
+To choose each element only once, use a Boolean array `selected`. Its entry `selected[i]` indicates whether `choices[i]` has already been chosen. We can then prune as follows.
 
-- After making a choice `choice[i]`, we set `selected[i]` to $\text{True}$, indicating that it has been chosen.
-- When traversing the candidate list `choices`, we skip all nodes that have been chosen, which is pruning.
+- After choosing `choices[i]`, set `selected[i]` to $\text{True}$ to mark it as used.
+- While iterating through `choices`, skip any element already chosen, pruning its branch.
 
-As shown in the figure below, suppose we choose $1$ in the first round, $3$ in the second round, and $2$ in the third round. Then we need to prune the branch of element $1$ in the second round and prune the branches of elements $1$ and $3$ in the third round.
+Suppose we choose 1 first, 3 second, and 2 third, as shown below. In the second round, prune the branch for 1. In the third round, prune the branches for both 1 and 3.
 
-![Pruning example of permutations](permutations_problem.assets/permutations_i_pruning.png)
+![Pruning during permutation generation](permutations_problem.assets/permutations_i_pruning.svg)
 
-Observing the above figure, we find that this pruning operation reduces the search space size from $O(n^n)$ to $O(n!)$.
+As the figure shows, pruning reduces the size of the search space from $O(n^n)$ to $O(n!)$.
 
-### Code Implementation
+### Implementation
 
-After understanding the above information, we can fill in the blanks in the template code. To shorten the overall code, we do not implement each function in the template separately, but instead unfold them in the `backtrack()` function:
+We can now fill in the backtracking framework. To keep the code short, we put its operations directly in `backtrack()` instead of defining each as a separate function:
 
 ```src
 [file]{permutations_i}-[class]{}-[func]{permutations_i}
 ```
 
-## Case with Duplicate Elements
+## Repeated values
 
 !!! question
 
-    Given an integer array that **may contain duplicate elements**, return all unique permutations.
+    Given an integer array **that may contain duplicate values**, return all distinct permutations.
 
-Suppose the input array is $[1, 1, 2]$. To distinguish the two duplicate elements $1$, we denote the second $1$ as $\hat{1}$.
+Suppose the input is $[1, 1, 2]$. To distinguish the two copies of $1$, we write the second $1$ as $\hat{1}$.
 
-As shown in the figure below, the method described above generates permutations where half are duplicates.
+As the figure shows, half the permutations generated by our previous method are duplicates.
 
-![Duplicate permutations](permutations_problem.assets/permutations_ii.png)
+![Duplicate permutations](permutations_problem.assets/permutations_ii.svg)
 
-So how do we remove duplicate permutations? The most direct approach is to use a hash set to directly deduplicate the permutation results. However, this is not elegant because **the search branches that generate duplicate permutations are unnecessary and should be identified and pruned early**, which can further improve algorithm efficiency.
+How can we eliminate duplicate permutations? One straightforward approach is to deduplicate the results with a hash set. But **branches that generate duplicate permutations do unnecessary work. We can identify and prune them early** to improve efficiency.
 
-### Pruning Duplicate Elements
+### Pruning equal values
 
-Observe the figure below. In the first round, choosing $1$ or choosing $\hat{1}$ is equivalent. All permutations generated under these two choices are duplicates. Therefore, we should prune $\hat{1}$.
+In the figure below, choosing $1$ or $\hat{1}$ in the first round produces exactly the same permutations. We can therefore prune $\hat{1}$.
 
-Similarly, after choosing $2$ in the first round, the $1$ and $\hat{1}$ in the second round also produce duplicate branches, so the second round's $\hat{1}$ should also be pruned.
+Similarly, after choosing $2$ in the first round, choosing $1$ or $\hat{1}$ in the second round produces duplicate branches, so prune $\hat{1}$ in that round as well.
 
-Essentially, **our goal is to ensure that multiple equal elements are chosen only once in a certain round of choices**.
+Our goal is to **try only one of several equal elements in any given round**.
 
-![Pruning duplicate permutations](permutations_problem.assets/permutations_ii_pruning.png)
+![Pruning duplicate permutations](permutations_problem.assets/permutations_ii_pruning.svg)
 
-### Code Implementation
+### Implementation
 
-Building on the code from the previous problem, we consider opening a hash set `duplicated` in each round of choices to record which elements have been tried in this round, and prune duplicate elements:
+Extend the previous implementation with a fresh hash set `duplicated` in each round. Use it to track the values already tried in that round and prune duplicates:
 
 ```src
 [file]{permutations_ii}-[class]{}-[func]{permutations_ii}
 ```
 
-Assuming elements are pairwise distinct, there are $n!$ (factorial) permutations of $n$ elements. When recording results, we need to copy a list of length $n$, using $O(n)$ time. **Therefore, the time complexity is $O(n! \cdot n)$**.
+Assuming distinct values, $n$ elements have $n!$ permutations (factorial). Recording each result requires copying a list of length $n$, which takes $O(n)$ time. **The time complexity is therefore $O(n!n)$**.
 
-The maximum recursion depth is $n$, using $O(n)$ stack frame space. `selected` uses $O(n)$ space. At most $n$ `duplicated` sets exist simultaneously, using $O(n^2)$ space. **Therefore, the space complexity is $O(n^2)$**.
+The maximum recursion depth is $n$, so stack frames take $O(n)$ space. The array `selected` takes $O(n)$ space. At most $n$ instances of `duplicated` coexist, using $O(n^2)$ space. **The space complexity is therefore $O(n^2)$**.
 
-### Comparison of Two Pruning Methods
+### Comparing the two pruning rules
 
-Note that although both `selected` and `duplicated` are used for pruning, they have different objectives.
+Both `selected` and `duplicated` help prune the search, but they serve different purposes.
 
-- **Pruning duplicate choices**: There is only one `selected` throughout the entire search process. It records which elements are included in the current state, and its purpose is to prevent an element from appearing repeatedly in `state`.
-- **Pruning duplicate elements**: Each round of choices (each `backtrack` function call) contains a `duplicated` set. It records which elements have been chosen in this round's iteration (the `for` loop), and its purpose is to ensure that equal elements are chosen only once.
+- **Pruning repeated choices**: The entire search shares one `selected`. It tracks the elements in the current state and prevents the same element from appearing twice in `state`.
+- **Pruning equal values**: Each round (each call to `backtrack`) has its own `duplicated`. It tracks values already tried in that round’s `for` loop, so equal elements are tried only once.
 
-The figure below shows the effective scope of the two pruning conditions. Note that each node in the tree represents a choice, and the nodes on the path from the root to a leaf node form a permutation.
+The figure shows where each pruning rule applies. Each node represents a choice, and the choices along a path from the root to a leaf form a permutation.
 
-![Effective scope of two pruning conditions](permutations_problem.assets/permutations_ii_pruning_summary.png)
+![Where the two pruning rules apply](permutations_problem.assets/permutations_ii_pruning_summary.svg)

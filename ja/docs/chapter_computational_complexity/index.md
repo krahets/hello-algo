@@ -1,9 +1,9 @@
-# 複雑度解析
+# 計算量の解析
 
-![Complexity analysis](../assets/covers/chapter_complexity_analysis.jpg)
+![計算量解析](../assets/covers/chapter_complexity_analysis.jpg)
 
 !!! abstract
 
-    複雑度解析は、アルゴリズムの広大な宇宙における時空のナビゲーターのようなものです。
-
-    時間と空間の次元をより深く探求し、より優雅な解決策を求めるためのガイドとなります。
+    計算量解析は、アルゴリズムという広大な宇宙を旅するときの時空の案内役です。
+    
+    時間と空間という 2 つの次元を深く探り、より洗練された解法を見つける手助けをしてくれます。

@@ -13,14 +13,14 @@ import (
 func TestIteration(t *testing.T) {
 	n := 5
 	res := forLoop(n)
-	fmt.Println("\nfor loop sum result res = ", res)
+	fmt.Println("\nfor loop sum: res = ", res)
 
 	res = whileLoop(n)
-	fmt.Println("\nwhile loop sum result res = ", res)
+	fmt.Println("\nwhile loop sum: res = ", res)
 
 	res = whileLoopII(n)
-	fmt.Println("\nwhile loop (two updates) sum result res = ", res)
+	fmt.Println("\nwhile loop sum (two updates): res = ", res)
 
 	resStr := nestedForLoop(n)
-	fmt.Println("\nDouble for loop traversal result ", resStr)
+	fmt.Println("\nNested for loop traversal: ", resStr)
 }

@@ -7,36 +7,36 @@
 import 'dart:collection';
 
 void main() {
-  /* Get the length of the double-ended queue */
+  /* Initialize the deque */
   final Queue<int> deque = Queue();
   deque.addFirst(3);
   deque.addLast(2);
   deque.addLast(5);
-  print("Deque deque = $deque");
+  print("deque = $deque");
 
-  /* Update element */
+  /* Peek at the front and rear elements */
   final int peekFirst = deque.first;
-  print("Front element peekFirst = $peekFirst");
+  print("Front element (peekFirst) = $peekFirst");
   final int peekLast = deque.last;
-  print("Rear element peekLast = $peekLast");
+  print("Rear element (peekLast) = $peekLast");
 
-  /* Elements enqueue */
+  /* Add elements to the deque */
   deque.addLast(4);
-  print("After element 4 enqueues at rear, deque = $deque");
+  print("After adding 4 at the rear, deque = $deque");
   deque.addFirst(1);
-  print("After element 1 enqueues at front, deque = $deque");
+  print("After adding 1 at the front, deque = $deque");
 
-  /* Element dequeue */
+  /* Remove elements from both ends */
   final int popLast = deque.removeLast();
-  print("Dequeue rear element = $popLast, after rear dequeue deque = $deque");
+  print("Removed from the rear = $popLast, deque after removal = $deque");
   final int popFirst = deque.removeFirst();
-  print("Dequeue front element = $popFirst, after front dequeue deque = $deque");
+  print("Removed from the front = $popFirst, deque after removal = $deque");
 
-  /* Get the length of the double-ended queue */
+  /* Get the deque size */
   final int size = deque.length;
-  print("Deque length size = $size");
+  print("Deque size = $size");
 
-  /* Check if the double-ended queue is empty */
+  /* Check whether the deque is empty */
   final bool isEmpty = deque.isEmpty;
-  print("Is deque empty = $isEmpty");
+  print("Deque is empty = $isEmpty");
 }

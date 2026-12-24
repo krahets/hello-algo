@@ -9,8 +9,8 @@
 /* Doubly linked list node */
 typedef struct DoublyListNode {
     int val;                     // Node value
-    struct DoublyListNode *next; // Successor node
-    struct DoublyListNode *prev; // Predecessor node
+    struct DoublyListNode *next; // Next node
+    struct DoublyListNode *prev; // Previous node
 } DoublyListNode;
 
 /* Constructor */
@@ -27,10 +27,10 @@ void delDoublyListNode(DoublyListNode *node) {
     free(node);
 }
 
-/* Double-ended queue based on doubly linked list implementation */
+/* Deque backed by a doubly linked list */
 typedef struct {
-    DoublyListNode *front, *rear; // Head node front, tail node rear
-    int queSize;                  // Length of the double-ended queue
+    DoublyListNode *front, *rear; // front points to the head node and rear to the tail node
+    int queSize;                  // Deque size
 } LinkedListDeque;
 
 /* Constructor */
@@ -44,117 +44,120 @@ LinkedListDeque *newLinkedListDeque() {
 
 /* Destructor */
 void delLinkedListdeque(LinkedListDeque *deque) {
-    // Free all nodes
+    // Free all the nodes
     for (int i = 0; i < deque->queSize && deque->front != NULL; i++) {
         DoublyListNode *tmp = deque->front;
         deque->front = deque->front->next;
         free(tmp);
     }
-    // Free deque structure
+    // Free the deque structure
     free(deque);
 }
 
-/* Get the length of the queue */
+/* Get the deque size */
 int size(LinkedListDeque *deque) {
     return deque->queSize;
 }
 
-/* Check if the queue is empty */
+/* Check whether the deque is empty */
 bool empty(LinkedListDeque *deque) {
     return (size(deque) == 0);
 }
 
-/* Enqueue */
+/* Enqueue an element */
 void push(LinkedListDeque *deque, int num, bool isFront) {
     DoublyListNode *node = newDoublyListNode(num);
-    // If list is empty, set both front and rear to node
+    // If the list is empty, point both front and rear at node
     if (empty(deque)) {
         deque->front = deque->rear = node;
     }
-    // Front of the queue enqueue operation
+    // Add at the front
     else if (isFront) {
-        // Add node to the head of the linked list
+        // Link node at the head of the list
         deque->front->prev = node;
         node->next = deque->front;
-        deque->front = node; // Update head node
+        deque->front = node; // Update the head
     }
-    // Rear of the queue enqueue operation
+    // Add at the rear
     else {
-        // Add node to the tail of the linked list
+        // Link node at the tail of the list
         deque->rear->next = node;
         node->prev = deque->rear;
         deque->rear = node;
     }
-    deque->queSize++; // Update queue length
+    deque->queSize++; // Update the deque size
 }
 
-/* Front of the queue enqueue */
+/* Add an element at the front */
 void pushFirst(LinkedListDeque *deque, int num) {
     push(deque, num, true);
 }
 
-/* Rear of the queue enqueue */
+/* Add an element at the rear */
 void pushLast(LinkedListDeque *deque, int num) {
     push(deque, num, false);
 }
 
-/* Return list for printing */
+/* Peek at the front element */
 int peekFirst(LinkedListDeque *deque) {
     assert(size(deque) && deque->front);
     return deque->front->val;
 }
 
-/* Driver Code */
+/* Peek at the rear element */
 int peekLast(LinkedListDeque *deque) {
     assert(size(deque) && deque->rear);
     return deque->rear->val;
 }
 
-/* Dequeue */
+/* Remove and return an element from either end of the deque */
 int pop(LinkedListDeque *deque, bool isFront) {
     if (empty(deque))
         return -1;
     int val;
-    // Temporarily store head node value
-    if (isFront) {
-        val = peekFirst(deque); // Delete head node
+    // When the deque contains one element, the head and tail point to the same node
+    if (deque->queSize == 1) {
+        val = deque->front->val;
+        delDoublyListNode(deque->front); // Both point to the same node, so free it only once
+        deque->front = NULL;
+        deque->rear = NULL;
+    }
+    // Remove from the front
+    else if (isFront) {
+        val = peekFirst(deque); // Save the head node's value
         DoublyListNode *fNext = deque->front->next;
-        if (fNext) {
-            fNext->prev = NULL;
-            deque->front->next = NULL;
-        }
+        fNext->prev = NULL;
+        deque->front->next = NULL;
         delDoublyListNode(deque->front);
-        deque->front = fNext; // Update head node
+        deque->front = fNext; // Update the head
     }
-    // Temporarily store tail node value
+    // Remove from the rear
     else {
-        val = peekLast(deque); // Delete tail node
+        val = peekLast(deque); // Save the tail node's value
         DoublyListNode *rPrev = deque->rear->prev;
-        if (rPrev) {
-            rPrev->next = NULL;
-            deque->rear->prev = NULL;
-        }
+        rPrev->next = NULL;
+        deque->rear->prev = NULL;
         delDoublyListNode(deque->rear);
-        deque->rear = rPrev; // Update tail node
+        deque->rear = rPrev; // Update the tail
     }
-    deque->queSize--; // Update queue length
+    deque->queSize--; // Update the deque size
     return val;
 }
 
-/* Rear of the queue dequeue */
+/* Remove and return the front element */
 int popFirst(LinkedListDeque *deque) {
     return pop(deque, true);
 }
 
-/* Access rear of the queue element */
+/* Remove and return the rear element */
 int popLast(LinkedListDeque *deque) {
     return pop(deque, false);
 }
 
-/* Print queue */
+/* Print the deque */
 void printLinkedListDeque(LinkedListDeque *deque) {
     int *arr = malloc(sizeof(int) * deque->queSize);
-    // Copy data from list to array
+    // Copy the values from the linked list into an array
     int i;
     DoublyListNode *node;
     for (i = 0, node = deque->front; i < deque->queSize; i++) {
@@ -165,47 +168,47 @@ void printLinkedListDeque(LinkedListDeque *deque) {
     free(arr);
 }
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    /* Get the length of the double-ended queue */
+    /* Initialize the deque */
     LinkedListDeque *deque = newLinkedListDeque();
     pushLast(deque, 3);
     pushLast(deque, 2);
     pushLast(deque, 5);
-    printf("Double-ended queue deque = ");
+    printf("deque = ");
     printLinkedListDeque(deque);
 
-    /* Update element */
+    /* Peek at the front and rear elements */
     int peekFirstNum = peekFirst(deque);
-    printf("Front element peekFirst = %d\r\n", peekFirstNum);
+    printf("Front element (peekFirst) = %d\r\n", peekFirstNum);
     int peekLastNum = peekLast(deque);
-    printf("Front element peekLast = %d\r\n", peekLastNum);
+    printf("Rear element (peekLast) = %d\r\n", peekLastNum);
 
-    /* Elements enqueue */
+    /* Add elements to the deque */
     pushLast(deque, 4);
-    printf("After element 4 enqueues at back, deque =");
+    printf("After adding 4 at the rear, deque = ");
     printLinkedListDeque(deque);
     pushFirst(deque, 1);
-    printf("After element 1 enqueues at front, deque =");
+    printf("After adding 1 at the front, deque = ");
     printLinkedListDeque(deque);
 
-    /* Element dequeue */
+    /* Remove elements from both ends */
     int popLastNum = popLast(deque);
-    printf("Dequeue from rear popLast = %d, deque after rear dequeue = ", popLastNum);
+    printf("Removed from the rear (popLast) = %d, deque after removal = ", popLastNum);
     printLinkedListDeque(deque);
     int popFirstNum = popFirst(deque);
-    printf("Dequeue from front popFirst = %d, deque after front dequeue = ", popFirstNum);
+    printf("Removed from the front (popFirst) = %d, deque after removal = ", popFirstNum);
     printLinkedListDeque(deque);
 
-    /* Get the length of the queue */
+    /* Get the deque size */
     int dequeSize = size(deque);
     printf("Deque size = %d\r\n", dequeSize);
 
-    /* Check if the queue is empty */
+    /* Check whether the deque is empty */
     bool isEmpty = empty(deque);
-    printf("Is deque empty = %s\r\n", isEmpty ? "true" : "false");
+    printf("Deque is empty = %s\r\n", isEmpty ? "true" : "false");
 
-    // Free memory
+    // Free the allocated memory
     delLinkedListdeque(deque);
 
     return 0;

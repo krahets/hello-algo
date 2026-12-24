@@ -4,24 +4,24 @@
 
 package chapter_backtracking
 
-/* Backtracking algorithm: Permutations I */
+/* Backtracking: permutations I */
 func backtrackI(state *[]int, choices *[]int, selected *[]bool, res *[][]int) {
-	// When the state length equals the number of elements, record the solution
+	// Record a solution when the state contains all the elements
 	if len(*state) == len(*choices) {
 		newState := append([]int{}, *state...)
 		*res = append(*res, newState)
 	}
-	// Traverse all choices
+	// Try each choice
 	for i := 0; i < len(*choices); i++ {
 		choice := (*choices)[i]
-		// Pruning: do not allow repeated selection of elements
+		// Prune: skip elements already in use
 		if !(*selected)[i] {
-			// Attempt: make choice, update state
+			// Make a choice and update the state
 			(*selected)[i] = true
 			*state = append(*state, choice)
-			// Proceed to the next round of selection
+			// Make the next choice
 			backtrackI(state, choices, selected, res)
-			// Backtrack: undo choice, restore to previous state
+			// Backtrack: undo the choice to restore the previous state
 			(*selected)[i] = false
 			*state = (*state)[:len(*state)-1]
 		}

@@ -1,55 +1,55 @@
 # Summary
 
-### Key Review
+### Key points
 
-**Algorithm Efficiency Assessment**
+**Evaluating algorithm efficiency**
 
-- Time efficiency and space efficiency are the two primary evaluation metrics for measuring algorithm performance.
-- We can evaluate algorithm efficiency through actual testing, but it is difficult to eliminate the influence of the testing environment, and it consumes substantial computational resources.
-- Complexity analysis can eliminate the drawbacks of actual testing, with results applicable to all running platforms, and it can reveal algorithm efficiency under different data scales.
+- Time efficiency and space efficiency are the two main measures of algorithm efficiency.
+- We can test efficiency by running an algorithm, but it is hard to eliminate the effects of the test environment, and testing consumes considerable computing resources.
+- Complexity analysis avoids these drawbacks of empirical testing. Its results apply across platforms and describe efficiency at different input sizes.
 
-**Time Complexity**
+**Time complexity**
 
-- Time complexity is used to measure the trend of algorithm runtime as data volume increases. It can effectively evaluate algorithm efficiency, but may fail in certain situations, such as when the input data volume is small or when time complexities are identical, making it impossible to precisely compare algorithm efficiency.
-- Worst-case time complexity is represented using Big $O$ notation, corresponding to the asymptotic upper bound of a function, reflecting the growth level of the number of operations $T(n)$ as $n$ approaches positive infinity.
-- Deriving time complexity involves two steps: first, counting the number of operations, then determining the asymptotic upper bound.
-- Common time complexities arranged from low to high include $O(1)$, $O(\log n)$, $O(n)$, $O(n \log n)$, $O(n^2)$, $O(2^n)$, and $O(n!)$.
-- The time complexity of some algorithms is not fixed, but rather depends on the distribution of input data. Time complexity is divided into worst-case, best-case, and average-case time complexity. Best-case time complexity is rarely used because input data generally needs to satisfy strict conditions to achieve the best case.
-- Average time complexity reflects the algorithm's runtime efficiency under random data input, and is closest to the algorithm's performance in practical applications. Calculating average time complexity requires statistical analysis of input data distribution and the combined mathematical expectation.
+- Time complexity describes how running time grows with input size. It is an effective measure of efficiency, but it has limits. For example, it cannot precisely rank algorithms when the input is small or the algorithms have the same time complexity.
+- We express worst-case time complexity in big-$O$ notation. It gives an asymptotic upper bound on the operation count $T(n)$ and describes its order of growth as $n$ tends to positive infinity.
+- Estimating time complexity takes two steps: count the operations, then determine an asymptotic upper bound.
+- Common time complexities, in increasing order, include $O(1)$, $O(\log n)$, $O(n)$, $O(n \log n)$, $O(n^2)$, $O(2^n)$, and $O(n!)$.
+- For some algorithms, time complexity varies with the input distribution. We distinguish worst-case, best-case, and average-case time complexity. Best-case complexity is rarely used because the input generally has to satisfy strict conditions to achieve it.
+- Average-case time complexity describes efficiency on random inputs and comes closest to performance in practice. To compute it, we need the distribution of inputs and the mathematical expectation over that distribution.
 
-**Space Complexity**
+**Space complexity**
 
-- Space complexity serves a similar purpose to time complexity, used to measure the trend of algorithm memory usage as data volume increases.
-- The memory space related to algorithm execution can be divided into input space, temporary space, and output space. Typically, input space is not included in space complexity calculations. Temporary space can be divided into temporary data, stack frame space, and instruction space, where stack frame space usually affects space complexity only in recursive functions.
-- We typically only focus on worst-case space complexity, which is the space complexity of an algorithm under worst-case input data and worst-case runtime.
-- Common space complexities arranged from low to high include $O(1)$, $O(\log n)$, $O(n)$, $O(n^2)$, and $O(2^n)$.
+- Much like time complexity, space complexity describes growth, in this case how an algorithm's memory requirements grow with input size.
+- Memory used during execution comprises input space, temporary space, and output space. We usually exclude input space when calculating space complexity. Temporary space comprises temporary data, stack frames, and instructions. Stack frames usually affect the order of space complexity only in recursive functions.
+- We usually focus on worst-case space complexity, taking peak memory use during execution for the most demanding input.
+- Common space complexities, in increasing order, include $O(1)$, $O(\log n)$, $O(n)$, $O(n^2)$, and $O(2^n)$.
 
 ### Q & A
 
-**Q**: Is the space complexity of tail recursion $O(1)$?
+**Q**: Does tail recursion have space complexity $O(1)$?
 
-Theoretically, the space complexity of tail recursive functions can be optimized to $O(1)$. However, most programming languages (such as Java, Python, C++, Go, C#, etc.) do not support automatic tail recursion optimization, so the space complexity is generally considered to be $O(n)$.
+In theory, tail recursion can be optimized to use $O(1)$ space. However, most programming languages, including Java, Python, C++, Go, and C#, do not automatically optimize tail recursion as a general rule, so we usually assume $O(n)$ space.
 
-**Q**: What is the difference between the terms function and method?
+**Q**: What is the difference between a function and a method?
 
-A <u>function</u> can be executed independently, with all parameters passed explicitly. A <u>method</u> is associated with an object, is implicitly passed to the object that invokes it, and can operate on data contained in class instances.
+A <u>function</u> can run independently, with all its arguments passed explicitly. A <u>method</u> is associated with an object. The object on which it is called is passed implicitly, allowing the method to operate on data in that instance.
 
-The following examples use several common programming languages for illustration.
+Here are examples from several common programming languages.
 
-- C is a procedural programming language without object-oriented concepts, so it only has functions. However, we can simulate object-oriented programming by creating structures (struct), and functions associated with structures are equivalent to methods in other programming languages.
-- Java and C# are object-oriented programming languages where code blocks (methods) are typically part of a class. Static methods behave like functions because they are bound to the class and cannot access specific instance variables.
-- C++ and Python support both procedural programming (functions) and object-oriented programming (methods).
+- C is a procedural language with no built-in notion of object-oriented programming, so it has only functions. We can emulate object-oriented programming with structures (structs). A function associated with a struct plays the role of a method in other languages.
+- Java and C# are object-oriented languages. Blocks of code called methods usually belong to a class. A static method behaves much like a function: it belongs to the class and has no direct access to a particular instance's variables.
+- C++ and Python support both procedural programming with functions and object-oriented programming with methods.
 
-**Q**: Does the diagram for "common space complexity types" reflect the absolute size of occupied space?
+**Q**: Does the chart of common space complexities show the actual amount of memory used?
 
-No, the diagram shows space complexity, which reflects growth trends rather than the absolute size of occupied space.
+No. It shows space complexity, which describes a growth trend rather than an absolute amount of memory.
 
-Assuming $n = 8$, you might find that the values of each curve do not correspond to the functions. This is because each curve contains a constant term used to compress the value range into a visually comfortable range.
+Try $n = 8$. You may find that the plotted values do not match the corresponding functions. Each curve includes a constant to bring its values into a range that is easy to display.
 
-In practice, because we generally do not know what the "constant term" complexity of each method is, we usually cannot select the optimal solution for $n = 8$ based on complexity alone. But for $n = 8^5$, the choice is straightforward, as the growth trend already dominates.
+In practice, we usually don't know each method's constant factors. Complexity alone therefore seldom tells us which approach is best at $n = 8$. The choice is much easier at $n = 8^5$, where the growth rate dominates.
 
-**Q**: Are there situations where algorithms are designed to sacrifice time (or space) based on actual use cases?
+**Q**: Do we ever deliberately trade time or space for the other when designing an algorithm for a particular application?
 
-In practical applications, most situations choose to sacrifice space for time. For example, with database indexes, we typically choose to build B+ trees or hash indexes, occupying substantial memory space in exchange for efficient queries of $O(\log n)$ or even $O(1)$.
+In practice, we usually trade space for time. For example, a database often uses a B+ tree or hash index. These indexes consume considerable memory in exchange for efficient queries taking $O(\log n)$ or even $O(1)$ time.
 
-In scenarios where space resources are precious, time may be sacrificed for space. For example, in embedded development, device memory is precious, and engineers may forgo using hash tables and choose to use array sequential search to save memory usage, at the cost of slower searches.
+When memory is scarce, we may make the opposite trade. In embedded development, for example, engineers working with limited device memory may choose a sequential search through an array instead of a hash table. The lookup takes longer but uses less memory.

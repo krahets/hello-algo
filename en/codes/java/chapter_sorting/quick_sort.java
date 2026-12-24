@@ -8,7 +8,7 @@ package chapter_sorting;
 
 import java.util.*;
 
-/* Quick sort class */
+/* Quicksort class */
 class QuickSort {
     /* Swap elements */
     static void swap(int[] nums, int i, int j) {
@@ -17,35 +17,35 @@ class QuickSort {
         nums[j] = tmp;
     }
 
-    /* Sentinel partition */
+    /* Partition with two pointers */
     static int partition(int[] nums, int left, int right) {
         // Use nums[left] as the pivot
         int i = left, j = right;
         while (i < j) {
             while (i < j && nums[j] >= nums[left])
-                j--;          // Search from right to left for the first element smaller than the pivot
+                j--;          // Scan from right to left for the first element smaller than the pivot
             while (i < j && nums[i] <= nums[left])
-                i++;          // Search from left to right for the first element greater than the pivot
+                i++;          // Scan from left to right for the first element larger than the pivot
             swap(nums, i, j); // Swap these two elements
         }
-        swap(nums, i, left);  // Swap the pivot to the boundary between the two subarrays
-        return i;             // Return the index of the pivot
+        swap(nums, i, left);  // Swap the pivot into place between the two subarrays
+        return i;             // Return the pivot index
     }
 
-    /* Quick sort */
+    /* Quicksort */
     public static void quickSort(int[] nums, int left, int right) {
-        // Terminate recursion when subarray length is 1
+        // Stop recursing when the subarray has length 1
         if (left >= right)
             return;
-        // Sentinel partition
+        // Partition with two pointers
         int pivot = partition(nums, left, right);
-        // Recursively process the left subarray and right subarray
+        // Recurse on the left and right subarrays
         quickSort(nums, left, pivot - 1);
         quickSort(nums, pivot + 1, right);
     }
 }
 
-/* Quick sort class (median pivot optimization) */
+/* Quicksort class with median-of-three pivot selection */
 class QuickSortMedian {
     /* Swap elements */
     static void swap(int[] nums, int i, int j) {
@@ -54,49 +54,49 @@ class QuickSortMedian {
         nums[j] = tmp;
     }
 
-    /* Select the median of three candidate elements */
+    /* Select the median of three candidates */
     static int medianThree(int[] nums, int left, int mid, int right) {
         int l = nums[left], m = nums[mid], r = nums[right];
         if ((l <= m && m <= r) || (r <= m && m <= l))
-            return mid; // m is between l and r
+            return mid; // m lies between l and r
         if ((m <= l && l <= r) || (r <= l && l <= m))
-            return left; // l is between m and r
+            return left; // l lies between m and r
         return right;
     }
 
-    /* Sentinel partition (median of three) */
+    /* Partition with two pointers (median of three) */
     static int partition(int[] nums, int left, int right) {
-        // Select the median of three candidate elements
+        // Select the median of three candidates
         int med = medianThree(nums, left, (left + right) / 2, right);
-        // Swap the median to the array's leftmost position
+        // Swap the median into the leftmost position
         swap(nums, left, med);
         // Use nums[left] as the pivot
         int i = left, j = right;
         while (i < j) {
             while (i < j && nums[j] >= nums[left])
-                j--;          // Search from right to left for the first element smaller than the pivot
+                j--;          // Scan from right to left for the first element smaller than the pivot
             while (i < j && nums[i] <= nums[left])
-                i++;          // Search from left to right for the first element greater than the pivot
+                i++;          // Scan from left to right for the first element larger than the pivot
             swap(nums, i, j); // Swap these two elements
         }
-        swap(nums, i, left);  // Swap the pivot to the boundary between the two subarrays
-        return i;             // Return the index of the pivot
+        swap(nums, i, left);  // Swap the pivot into place between the two subarrays
+        return i;             // Return the pivot index
     }
 
-    /* Quick sort */
+    /* Quicksort */
     public static void quickSort(int[] nums, int left, int right) {
-        // Terminate recursion when subarray length is 1
+        // Stop recursing when the subarray has length 1
         if (left >= right)
             return;
-        // Sentinel partition
+        // Partition with two pointers
         int pivot = partition(nums, left, right);
-        // Recursively process the left subarray and right subarray
+        // Recurse on the left and right subarrays
         quickSort(nums, left, pivot - 1);
         quickSort(nums, pivot + 1, right);
     }
 }
 
-/* Quick sort class (recursion depth optimization) */
+/* Quicksort class with reduced recursion depth */
 class QuickSortTailCall {
     /* Swap elements */
     static void swap(int[] nums, int i, int j) {
@@ -105,34 +105,34 @@ class QuickSortTailCall {
         nums[j] = tmp;
     }
 
-    /* Sentinel partition */
+    /* Partition with two pointers */
     static int partition(int[] nums, int left, int right) {
         // Use nums[left] as the pivot
         int i = left, j = right;
         while (i < j) {
             while (i < j && nums[j] >= nums[left])
-                j--;          // Search from right to left for the first element smaller than the pivot
+                j--;          // Scan from right to left for the first element smaller than the pivot
             while (i < j && nums[i] <= nums[left])
-                i++;          // Search from left to right for the first element greater than the pivot
+                i++;          // Scan from left to right for the first element larger than the pivot
             swap(nums, i, j); // Swap these two elements
         }
-        swap(nums, i, left);  // Swap the pivot to the boundary between the two subarrays
-        return i;             // Return the index of the pivot
+        swap(nums, i, left);  // Swap the pivot into place between the two subarrays
+        return i;             // Return the pivot index
     }
 
-    /* Quick sort (recursion depth optimization) */
+    /* Quicksort with reduced recursion depth */
     public static void quickSort(int[] nums, int left, int right) {
-        // Terminate when subarray length is 1
+        // Stop when the subarray has length 1
         while (left < right) {
-            // Sentinel partition operation
+            // Partition with two pointers
             int pivot = partition(nums, left, right);
-            // Perform quick sort on the shorter of the two subarrays
+            // Apply quicksort to the shorter of the two subarrays
             if (pivot - left < right - pivot) {
                 quickSort(nums, left, pivot - 1); // Recursively sort the left subarray
-                left = pivot + 1; // Remaining unsorted interval is [pivot + 1, right]
+                left = pivot + 1; // The remaining unsorted range is [pivot + 1, right]
             } else {
                 quickSort(nums, pivot + 1, right); // Recursively sort the right subarray
-                right = pivot - 1; // Remaining unsorted interval is [left, pivot - 1]
+                right = pivot - 1; // The remaining unsorted range is [left, pivot - 1]
             }
         }
     }
@@ -140,19 +140,19 @@ class QuickSortTailCall {
 
 public class quick_sort {
     public static void main(String[] args) {
-        /* Quick sort */
+        /* Quicksort */
         int[] nums = { 2, 4, 1, 0, 3, 5 };
         QuickSort.quickSort(nums, 0, nums.length - 1);
-        System.out.println("After quick sort completes, nums = " + Arrays.toString(nums));
+        System.out.println("After quicksort, nums = " + Arrays.toString(nums));
 
-        /* Quick sort (recursion depth optimization) */
+        /* Quicksort with median-of-three pivot selection */
         int[] nums1 = { 2, 4, 1, 0, 3, 5 };
         QuickSortMedian.quickSort(nums1, 0, nums1.length - 1);
-        System.out.println("After quick sort (median pivot optimization) completes, nums1 = " + Arrays.toString(nums1));
+        System.out.println("After median-of-three quicksort, nums1 = " + Arrays.toString(nums1));
 
-        /* Quick sort (recursion depth optimization) */
+        /* Quicksort with reduced recursion depth */
         int[] nums2 = { 2, 4, 1, 0, 3, 5 };
         QuickSortTailCall.quickSort(nums2, 0, nums2.length - 1);
-        System.out.println("After quick sort (recursion depth optimization) completes, nums2 = " + Arrays.toString(nums2));
+        System.out.println("After quicksort with reduced recursion depth, nums2 = " + Arrays.toString(nums2));
     }
 }

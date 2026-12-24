@@ -4,84 +4,84 @@
  * Author: Gaofer Chou (gaofer-chou@qq.com)
  */
 
-/* Edit distance: Brute-force search */
-function editDistanceDFS(s: string, t: string, i: number, j: number): number {
-    // If both s and t are empty, return 0
+/* Edit distance with brute-force search */
+function editDistanceDFS(s: string[], t: string[], i: number, j: number): number {
+    // Return 0 if both s and t are empty
     if (i === 0 && j === 0) return 0;
 
-    // If s is empty, return length of t
+    // Return the length of t if s is empty
     if (i === 0) return j;
 
-    // If t is empty, return length of s
+    // Return the length of s if t is empty
     if (j === 0) return i;
 
-    // If two characters are equal, skip both characters
-    if (s.charAt(i - 1) === t.charAt(j - 1))
+    // Skip both characters if they match
+    if (s[i - 1] === t[j - 1])
         return editDistanceDFS(s, t, i - 1, j - 1);
 
-    // Minimum edit steps = minimum edit steps of insert, delete, replace + 1
+    // Minimum edits = 1 + the smallest remaining edit count after an insertion, deletion, or replacement
     const insert = editDistanceDFS(s, t, i, j - 1);
     const del = editDistanceDFS(s, t, i - 1, j);
     const replace = editDistanceDFS(s, t, i - 1, j - 1);
-    // Return minimum edit steps
+    // Return the minimum number of edits
     return Math.min(insert, del, replace) + 1;
 }
 
-/* Edit distance: Memoization search */
+/* Edit distance with memoized search */
 function editDistanceDFSMem(
-    s: string,
-    t: string,
+    s: string[],
+    t: string[],
     mem: Array<Array<number>>,
     i: number,
     j: number
 ): number {
-    // If both s and t are empty, return 0
+    // Return 0 if both s and t are empty
     if (i === 0 && j === 0) return 0;
 
-    // If s is empty, return length of t
+    // Return the length of t if s is empty
     if (i === 0) return j;
 
-    // If t is empty, return length of s
+    // Return the length of s if t is empty
     if (j === 0) return i;
 
-    // If there's a record, return it directly
+    // Return the cached result if available
     if (mem[i][j] !== -1) return mem[i][j];
 
-    // If two characters are equal, skip both characters
-    if (s.charAt(i - 1) === t.charAt(j - 1))
+    // Skip both characters if they match
+    if (s[i - 1] === t[j - 1])
         return editDistanceDFSMem(s, t, mem, i - 1, j - 1);
 
-    // Minimum edit steps = minimum edit steps of insert, delete, replace + 1
+    // Minimum edits = 1 + the smallest remaining edit count after an insertion, deletion, or replacement
     const insert = editDistanceDFSMem(s, t, mem, i, j - 1);
     const del = editDistanceDFSMem(s, t, mem, i - 1, j);
     const replace = editDistanceDFSMem(s, t, mem, i - 1, j - 1);
-    // Record and return minimum edit steps
+    // Cache and return the minimum number of edits
     mem[i][j] = Math.min(insert, del, replace) + 1;
     return mem[i][j];
 }
 
-/* Edit distance: Dynamic programming */
-function editDistanceDP(s: string, t: string): number {
+/* Edit distance with dynamic programming */
+function editDistanceDP(s: string[], t: string[]): number {
     const n = s.length,
         m = t.length;
     const dp = Array.from({ length: n + 1 }, () =>
         Array.from({ length: m + 1 }, () => 0)
     );
-    // State transition: first row and first column
+    // State transitions for the first row and column
     for (let i = 1; i <= n; i++) {
         dp[i][0] = i;
     }
     for (let j = 1; j <= m; j++) {
         dp[0][j] = j;
     }
-    // State transition: rest of the rows and columns
+    // State transitions for the remaining rows and columns
     for (let i = 1; i <= n; i++) {
         for (let j = 1; j <= m; j++) {
-            if (s.charAt(i - 1) === t.charAt(j - 1)) {
-                // If two characters are equal, skip both characters
+            if (s[i - 1] === t[j - 1]) {
+                // Skip both characters if they match
                 dp[i][j] = dp[i - 1][j - 1];
             } else {
-                // Minimum edit steps = minimum edit steps of insert, delete, replace + 1
+                // Minimum edits = 1 + the smallest remaining edit count after an insertion, deletion, or replacement
                 dp[i][j] =
                     Math.min(dp[i][j - 1], dp[i - 1][j], dp[i - 1][j - 1]) + 1;
             }
@@ -90,59 +90,61 @@ function editDistanceDP(s: string, t: string): number {
     return dp[n][m];
 }
 
-/* Edit distance: Space-optimized dynamic programming */
-function editDistanceDPComp(s: string, t: string): number {
+/* Edit distance with space-optimized dynamic programming */
+function editDistanceDPComp(s: string[], t: string[]): number {
     const n = s.length,
         m = t.length;
     const dp = new Array(m + 1).fill(0);
-    // State transition: first row
+    // State transitions for the first row
     for (let j = 1; j <= m; j++) {
         dp[j] = j;
     }
-    // State transition: rest of the rows
+    // State transitions for the remaining rows
     for (let i = 1; i <= n; i++) {
-        // State transition: first column
-        let leftup = dp[0]; // Temporarily store dp[i-1, j-1]
+        // State transitions for the first column
+        let leftup = dp[0]; // Save dp[i-1, j-1] temporarily
         dp[0] = i;
-        // State transition: rest of the columns
+        // State transitions for the remaining columns
         for (let j = 1; j <= m; j++) {
             const temp = dp[j];
-            if (s.charAt(i - 1) === t.charAt(j - 1)) {
-                // If two characters are equal, skip both characters
+            if (s[i - 1] === t[j - 1]) {
+                // Skip both characters if they match
                 dp[j] = leftup;
             } else {
-                // Minimum edit steps = minimum edit steps of insert, delete, replace + 1
+                // Minimum edits = 1 + the smallest remaining edit count after an insertion, deletion, or replacement
                 dp[j] = Math.min(dp[j - 1], dp[j], leftup) + 1;
             }
-            leftup = temp; // Update for next round's dp[i-1, j-1]
+            leftup = temp; // Update the saved value to hold dp[i-1, j-1] for the next iteration
         }
     }
     return dp[m];
 }
 
-/* Driver Code */
-const s = 'bag';
-const t = 'pack';
+/* Driver code */
+const source = 'bag';
+const target = 'pack';
+const s = Array.from(source);
+const t = Array.from(target);
 const n = s.length,
     m = t.length;
 
 // Brute-force search
 let res = editDistanceDFS(s, t, n, m);
-console.log(`Changing ${s} to ${t} requires minimum ${res} edits`);
+console.log(`Changing ${source} to ${target} requires at least ${res} edits`);
 
-// Memoization search
+// Memoized search
 const mem = Array.from({ length: n + 1 }, () =>
     Array.from({ length: m + 1 }, () => -1)
 );
 res = editDistanceDFSMem(s, t, mem, n, m);
-console.log(`Changing ${s} to ${t} requires minimum ${res} edits`);
+console.log(`Changing ${source} to ${target} requires at least ${res} edits`);
 
 // Dynamic programming
 res = editDistanceDP(s, t);
-console.log(`Changing ${s} to ${t} requires minimum ${res} edits`);
+console.log(`Changing ${source} to ${target} requires at least ${res} edits`);
 
 // Space-optimized dynamic programming
 res = editDistanceDPComp(s, t);
-console.log(`Changing ${s} to ${t} requires minimum ${res} edits`);
+console.log(`Changing ${source} to ${target} requires at least ${res} edits`);
 
 export {};

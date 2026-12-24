@@ -14,47 +14,47 @@ type binarySearchTree struct {
 
 func newBinarySearchTree() *binarySearchTree {
 	bst := &binarySearchTree{}
-	// Initialize empty tree
+	// Initialize an empty tree
 	bst.root = nil
 	return bst
 }
 
-/* Get root node */
+/* Get the root */
 func (bst *binarySearchTree) getRoot() *TreeNode {
 	return bst.root
 }
 
-/* Search node */
+/* Search for a node */
 func (bst *binarySearchTree) search(num int) *TreeNode {
 	node := bst.root
-	// Loop search, exit after passing leaf node
+	// Stop the search after passing a leaf
 	for node != nil {
 		if node.Val.(int) < num {
-			// Target node is in cur's right subtree
+			// The target is in the right subtree of cur
 			node = node.Right
 		} else if node.Val.(int) > num {
-			// Target node is in cur's left subtree
+			// The target is in the left subtree of cur
 			node = node.Left
 		} else {
-			// Found target node, exit loop
+			// The target was found, so exit the loop
 			break
 		}
 	}
-	// Return target node
+	// Return the target node
 	return node
 }
 
-/* Insert node */
+/* Insert a node */
 func (bst *binarySearchTree) insert(num int) {
 	cur := bst.root
-	// If tree is empty, initialize root node
+	// If the tree is empty, initialize the root
 	if cur == nil {
 		bst.root = NewTreeNode(num)
 		return
 	}
-	// Node position before the node to be inserted
+	// Track the parent of the node to insert
 	var pre *TreeNode = nil
-	// Loop search, exit after passing leaf node
+	// Stop the search after passing a leaf
 	for cur != nil {
 		if cur.Val == num {
 			return
@@ -66,7 +66,7 @@ func (bst *binarySearchTree) insert(num int) {
 			cur = cur.Left
 		}
 	}
-	// Insert node
+	// Insert a node
 	node := NewTreeNode(num)
 	if pre.Val.(int) < num {
 		pre.Right = node
@@ -75,37 +75,37 @@ func (bst *binarySearchTree) insert(num int) {
 	}
 }
 
-/* Remove node */
+/* Delete a node */
 func (bst *binarySearchTree) remove(num int) {
 	cur := bst.root
-	// If tree is empty, return directly
+	// Return immediately if the tree is empty
 	if cur == nil {
 		return
 	}
-	// Node position before the node to be removed
+	// Track the parent of the node to delete
 	var pre *TreeNode = nil
-	// Loop search, exit after passing leaf node
+	// Stop the search after passing a leaf
 	for cur != nil {
 		if cur.Val == num {
 			break
 		}
 		pre = cur
 		if cur.Val.(int) < num {
-			// Node to be removed is in right subtree
+			// The node to delete is in the right subtree
 			cur = cur.Right
 		} else {
-			// Node to be removed is in left subtree
+			// The node to delete is in the left subtree
 			cur = cur.Left
 		}
 	}
-	// If no node to delete, return directly
+	// Return if the node to delete does not exist
 	if cur == nil {
 		return
 	}
-	// Number of child nodes is 0 or 1
+	// Zero or one child
 	if cur.Left == nil || cur.Right == nil {
 		var child *TreeNode = nil
-		// Get child node of node to be removed
+		// Get the child of the node to delete
 		if cur.Left != nil {
 			child = cur.Left
 		} else {
@@ -119,24 +119,24 @@ func (bst *binarySearchTree) remove(num int) {
 				pre.Right = child
 			}
 		} else {
-			// If deleted node is root node, reassign root node
+			// If deleting the root, assign a new root
 			bst.root = child
 		}
-		// Number of child nodes is 2
+		// Two children
 	} else {
-		// Get next node of node cur to be removed in in-order traversal
+		// Get the inorder successor of the node cur to be deleted
 		tmp := cur.Right
 		for tmp.Left != nil {
 			tmp = tmp.Left
 		}
 		// Recursively delete node tmp
 		bst.remove(tmp.Val.(int))
-		// Replace cur with tmp
+		// Replace the value of cur with that of tmp
 		cur.Val = tmp.Val
 	}
 }
 
-/* Print binary search tree */
+/* Print the binary search tree */
 func (bst *binarySearchTree) print() {
 	PrintTree(bst.root)
 }

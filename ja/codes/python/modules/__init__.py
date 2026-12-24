@@ -1,8 +1,8 @@
-# PEP 585に従う - 標準コレクションでの型ヒント
+# PEP 585（標準コレクションを使ったジェネリック型の型ヒント）に従う
 # https://peps.python.org/pep-0585/
 from __future__ import annotations
 
-# 共通ライブラリをここでインポートして、`from module import *`でコードを簡潔にする
+# `from module import *` でコードを簡潔に書けるよう、共通ライブラリをここでインポートする
 from .list_node import (
     ListNode,
     list_to_linked_list,

@@ -6,150 +6,150 @@
 
 #include "../utils/common.hpp"
 
-/* Max heap */
+/* Max-heap */
 class MaxHeap {
   private:
-    // Use dynamic array to avoid expansion issues
+    // Use a dynamic array so it can grow as needed
     vector<int> maxHeap;
 
-    /* Get index of left child node */
+    /* Get the left child index */
     int left(int i) {
         return 2 * i + 1;
     }
 
-    /* Get index of right child node */
+    /* Get the right child index */
     int right(int i) {
         return 2 * i + 2;
     }
 
-    /* Get index of parent node */
+    /* Get the parent index */
     int parent(int i) {
         return (i - 1) / 2; // Floor division
     }
 
-    /* Starting from node i, heapify from bottom to top */
+    /* Sift up from node i */
     void siftUp(int i) {
         while (true) {
-            // Get parent node of node i
+            // Get the parent of node i
             int p = parent(i);
-            // When "crossing root node" or "node needs no repair", end heapify
+            // Stop sifting at the root or when the node already satisfies the heap property
             if (p < 0 || maxHeap[i] <= maxHeap[p])
                 break;
-            // Swap two nodes
+            // Swap the two nodes
             swap(maxHeap[i], maxHeap[p]);
-            // Loop upward heapify
+            // Continue sifting up
             i = p;
         }
     }
 
-    /* Starting from node i, heapify from top to bottom */
+    /* Sift down from node i */
     void siftDown(int i) {
         while (true) {
-            // If node i is largest or indices l, r are out of bounds, no need to continue heapify, break
+            // Store the index of the largest of nodes i, l, and r in ma
             int l = left(i), r = right(i), ma = i;
             if (l < size() && maxHeap[l] > maxHeap[ma])
                 ma = l;
             if (r < size() && maxHeap[r] > maxHeap[ma])
                 ma = r;
-            // Swap two nodes
+            // Stop if i is already largest or both child indices l and r are out of bounds
             if (ma == i)
                 break;
             swap(maxHeap[i], maxHeap[ma]);
-            // Loop downwards heapification
+            // Continue sifting down
             i = ma;
         }
     }
 
   public:
-    /* Constructor, build heap based on input list */
+    /* Constructor: build a heap from the input list */
     MaxHeap(vector<int> nums) {
-        // Add list elements to heap as is
+        // Copy the list elements into the heap in their original order
         maxHeap = nums;
-        // Heapify all nodes except leaf nodes
+        // Heapify all non-leaf nodes
         for (int i = parent(size() - 1); i >= 0; i--) {
             siftDown(i);
         }
     }
 
-    /* Get heap size */
+    /* Get the heap size */
     int size() {
         return maxHeap.size();
     }
 
-    /* Check if heap is empty */
+    /* Check whether the heap is empty */
     bool isEmpty() {
         return size() == 0;
     }
 
-    /* Access top element */
+    /* Peek at the root */
     int peek() {
         return maxHeap[0];
     }
 
-    /* Element enters heap */
+    /* Push an element onto the heap */
     void push(int val) {
-        // Add node
+        // Add a node
         maxHeap.push_back(val);
-        // Heapify from bottom to top
+        // Sift up
         siftUp(size() - 1);
     }
 
-    /* Element exits heap */
+    /* Pop an element from the heap */
     void pop() {
-        // Handle empty case
+        // Handle an empty heap
         if (isEmpty()) {
             throw out_of_range("Heap is empty");
         }
-        // Delete node
+        // Swap the root and the rightmost leaf (the first and last elements)
         swap(maxHeap[0], maxHeap[size() - 1]);
-        // Remove node
+        // Remove the node
         maxHeap.pop_back();
-        // Return top element
+        // Sift down
         siftDown(0);
     }
 
-    /* Driver Code*/
+    /* Print the heap as a binary tree*/
     void print() {
-        cout << "Heap array representation:";
+        cout << "Heap as an array:";
         printVector(maxHeap);
-        cout << "Heap tree representation:" << endl;
+        cout << "Heap as a tree:" << endl;
         TreeNode *root = vectorToTree(maxHeap);
         printTree(root);
         freeMemoryTree(root);
     }
 };
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    /* Consider negating the elements before entering the heap, which can reverse the size relationship, thus implementing max heap */
+    /* Initialize a max-heap */
     vector<int> vec{9, 8, 6, 6, 7, 5, 2, 1, 4, 3, 6, 2};
     MaxHeap maxHeap(vec);
-    cout << "\nAfter inputting list and building heap" << endl;
+    cout << "\nHeap built from the input list:" << endl;
     maxHeap.print();
 
-    /* Check if heap is empty */
+    /* Get the root element */
     int peek = maxHeap.peek();
-    cout << "\nHeap top element is " << peek << endl;
+    cout << "\nRoot element: " << peek << endl;
 
-    /* Element enters heap */
+    /* Push an element onto the heap */
     int val = 7;
     maxHeap.push(val);
-    cout << "\nAfter element " << val << " pushes to heap" << endl;
+    cout << "\nElement " << val << " has been pushed" << endl;
     maxHeap.print();
 
-    /* Time complexity is O(n), not O(nlogn) */
+    /* Pop the root */
     peek = maxHeap.peek();
     maxHeap.pop();
-    cout << "\nAfter heap top element " << peek << " pops from heap" << endl;
+    cout << "\nRoot element " << peek << " has been popped" << endl;
     maxHeap.print();
 
-    /* Get heap size */
+    /* Get the heap size */
     int size = maxHeap.size();
-    cout << "\nHeap size is " << size << endl;
+    cout << "\nNumber of elements in the heap: " << size << endl;
 
-    /* Check if heap is empty */
+    /* Check whether the heap is empty */
     bool isEmpty = maxHeap.isEmpty();
-    cout << "\nIs heap empty " << isEmpty << endl;
+    cout << "\nIs the heap empty? " << isEmpty << endl;
 
     return 0;
 }

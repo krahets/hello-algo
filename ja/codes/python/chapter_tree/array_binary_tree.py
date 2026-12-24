@@ -12,7 +12,7 @@ from modules import TreeNode, list_to_tree, print_tree
 
 
 class ArrayBinaryTree:
-    """配列ベースの二分木クラス"""
+    """二分木を配列で表すクラス"""
 
     def __init__(self, arr: list[int | None]):
         """コンストラクタ"""
@@ -23,28 +23,28 @@ class ArrayBinaryTree:
         return len(self._tree)
 
     def val(self, i: int) -> int | None:
-        """インデックスiのノードの値を取得"""
-        # インデックスが範囲外の場合、Noneを返し、空席を表す
+        """インデックス i のノードの値を取得する"""
+        # 範囲外なら空きを示す None を返す
         if i < 0 or i >= self.size():
             return None
         return self._tree[i]
 
     def left(self, i: int) -> int | None:
-        """インデックスiのノードの左の子のインデックスを取得"""
+        """インデックス i のノードの左の子のインデックスを取得する"""
         return 2 * i + 1
 
     def right(self, i: int) -> int | None:
-        """インデックスiのノードの右の子のインデックスを取得"""
+        """インデックス i のノードの右の子のインデックスを取得する"""
         return 2 * i + 2
 
     def parent(self, i: int) -> int | None:
-        """インデックスiのノードの親のインデックスを取得"""
+        """インデックス i のノードの親のインデックスを取得する"""
         return (i - 1) // 2
 
     def level_order(self) -> list[int]:
         """レベル順走査"""
         self.res = []
-        # 配列を走査
+        # 配列を順に走査する
         for i in range(self.size()):
             if self.val(i) is not None:
                 self.res.append(self.val(i))
@@ -54,66 +54,66 @@ class ArrayBinaryTree:
         """深さ優先走査"""
         if self.val(i) is None:
             return
-        # 前順走査
+        # 行きがけ順走査
         if order == "pre":
             self.res.append(self.val(i))
         self.dfs(self.left(i), order)
-        # 中順走査
+        # 通りがけ順走査
         if order == "in":
             self.res.append(self.val(i))
         self.dfs(self.right(i), order)
-        # 後順走査
+        # 帰りがけ順走査
         if order == "post":
             self.res.append(self.val(i))
 
     def pre_order(self) -> list[int]:
-        """前順走査"""
+        """行きがけ順走査"""
         self.res = []
         self.dfs(0, order="pre")
         return self.res
 
     def in_order(self) -> list[int]:
-        """中順走査"""
+        """通りがけ順走査"""
         self.res = []
         self.dfs(0, order="in")
         return self.res
 
     def post_order(self) -> list[int]:
-        """後順走査"""
+        """帰りがけ順走査"""
         self.res = []
         self.dfs(0, order="post")
         return self.res
 
 
-"""ドライバコード"""
+"""Driver Code"""
 if __name__ == "__main__":
-    # 二分木を初期化
-    # 特定の関数を使用して配列を二分木に変換
+    # 二分木を初期化する
+    # ここでは配列から直接二分木を作る関数を使う
     arr = [1, 2, 3, 4, None, 6, 7, 8, 9, None, None, 12, None, None, 15]
     root = list_to_tree(arr)
     print("\n二分木を初期化\n")
-    print("二分木の配列表現:")
+    print("二分木の配列表現：")
     print(arr)
-    print("二分木の連結リスト表現:")
+    print("二分木の連結表現：")
     print_tree(root)
 
-    # 配列ベースの二分木クラス
+    # 二分木を配列で表すクラス
     abt = ArrayBinaryTree(arr)
 
-    # ノードにアクセス
+    # ノードへのアクセス
     i = 1
     l, r, p = abt.left(i), abt.right(i), abt.parent(i)
     print(f"\n現在のノードのインデックスは {i}、値は {abt.val(i)}")
-    print(f"その左の子ノードのインデックスは {l}、値は {abt.val(l)}")
-    print(f"その右の子ノードのインデックスは {r}、値は {abt.val(r)}")
-    print(f"その親ノードのインデックスは {p}、値は {abt.val(p)}")
+    print(f"左の子のインデックスは {l}、値は {abt.val(l)}")
+    print(f"右の子のインデックスは {r}、値は {abt.val(r)}")
+    print(f"親のインデックスは {p}、値は {abt.val(p)}")
 
-    # 木を走査
+    # 木を走査する
     res = abt.level_order()
-    print("\nレベル順走査:", res)
+    print("\nレベル順：", res)
     res = abt.pre_order()
-    print("前順走査:", res)
+    print("行きがけ順：", res)
     res = abt.in_order()
-    print("中順走査:", res)
+    print("通りがけ順：", res)
     res = abt.post_order()
-    print("後順走査:", res)
+    print("帰りがけ順：", res)

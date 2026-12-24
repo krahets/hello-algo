@@ -7,19 +7,19 @@
 namespace hello_algo.chapter_dynamic_programming;
 
 public class unbounded_knapsack {
-    /* Unbounded knapsack: Dynamic programming */
+    /* Unbounded knapsack with dynamic programming */
     int UnboundedKnapsackDP(int[] wgt, int[] val, int cap) {
         int n = wgt.Length;
-        // Initialize dp table
+        // Initialize the dp table
         int[,] dp = new int[n + 1, cap + 1];
         // State transition
         for (int i = 1; i <= n; i++) {
             for (int c = 1; c <= cap; c++) {
                 if (wgt[i - 1] > c) {
-                    // If exceeds knapsack capacity, don't select item i
+                    // Skip item i if its weight exceeds the capacity
                     dp[i, c] = dp[i - 1, c];
                 } else {
-                    // The larger value between not selecting and selecting item i
+                    // Take the larger value from skipping or taking item i
                     dp[i, c] = Math.Max(dp[i - 1, c], dp[i, c - wgt[i - 1]] + val[i - 1]);
                 }
             }
@@ -27,19 +27,19 @@ public class unbounded_knapsack {
         return dp[n, cap];
     }
 
-    /* Unbounded knapsack: Space-optimized dynamic programming */
+    /* Unbounded knapsack with space-optimized dynamic programming */
     int UnboundedKnapsackDPComp(int[] wgt, int[] val, int cap) {
         int n = wgt.Length;
-        // Initialize dp table
+        // Initialize the dp table
         int[] dp = new int[cap + 1];
         // State transition
         for (int i = 1; i <= n; i++) {
             for (int c = 1; c <= cap; c++) {
                 if (wgt[i - 1] > c) {
-                    // If exceeds knapsack capacity, don't select item i
+                    // Skip item i if its weight exceeds the capacity
                     dp[c] = dp[c];
                 } else {
-                    // The larger value between not selecting and selecting item i
+                    // Take the larger value from skipping or taking item i
                     dp[c] = Math.Max(dp[c], dp[c - wgt[i - 1]] + val[i - 1]);
                 }
             }
@@ -55,10 +55,10 @@ public class unbounded_knapsack {
 
         // Dynamic programming
         int res = UnboundedKnapsackDP(wgt, val, cap);
-        Console.WriteLine("Maximum item value not exceeding knapsack capacity is " + res);
+        Console.WriteLine("Maximum total item value within the weight limit: " + res);
 
         // Space-optimized dynamic programming
         res = UnboundedKnapsackDPComp(wgt, val, cap);
-        Console.WriteLine("Maximum item value not exceeding knapsack capacity is " + res);
+        Console.WriteLine("Maximum total item value within the weight limit: " + res);
     }
 }

@@ -6,9 +6,9 @@
 
 namespace hello_algo.chapter_graph;
 
-/* Undirected graph class based on adjacency list */
+/* Undirected graph represented by an adjacency list */
 public class GraphAdjList {
-    // Adjacency list, key: vertex, value: all adjacent vertices of that vertex
+    // Adjacency list: each vertex maps to its neighbors
     public Dictionary<Vertex, List<Vertex>> adjList;
 
     /* Constructor */
@@ -22,50 +22,50 @@ public class GraphAdjList {
         }
     }
 
-    /* Get the number of vertices */
+    /* Get the vertex count */
     int Size() {
         return adjList.Count;
     }
 
-    /* Add edge */
+    /* Add an edge */
     public void AddEdge(Vertex vet1, Vertex vet2) {
         if (!adjList.ContainsKey(vet1) || !adjList.ContainsKey(vet2) || vet1 == vet2)
             throw new InvalidOperationException();
-        // Add edge vet1 - vet2
+        // Add the edge vet1 - vet2
         adjList[vet1].Add(vet2);
         adjList[vet2].Add(vet1);
     }
 
-    /* Remove edge */
+    /* Remove an edge */
     public void RemoveEdge(Vertex vet1, Vertex vet2) {
         if (!adjList.ContainsKey(vet1) || !adjList.ContainsKey(vet2) || vet1 == vet2)
             throw new InvalidOperationException();
-        // Remove edge vet1 - vet2
+        // Remove the edge vet1 - vet2
         adjList[vet1].Remove(vet2);
         adjList[vet2].Remove(vet1);
     }
 
-    /* Add vertex */
+    /* Add a vertex */
     public void AddVertex(Vertex vet) {
         if (adjList.ContainsKey(vet))
             return;
-        // Add a new linked list in the adjacency list
+        // Add a new linked list to the adjacency list
         adjList.Add(vet, []);
     }
 
-    /* Remove vertex */
+    /* Remove a vertex */
     public void RemoveVertex(Vertex vet) {
         if (!adjList.ContainsKey(vet))
             throw new InvalidOperationException();
-        // Remove the linked list corresponding to vertex vet in the adjacency list
+        // Remove the linked list for vertex vet from the adjacency list
         adjList.Remove(vet);
-        // Traverse the linked lists of other vertices and remove all edges containing vet
+        // Traverse the other vertices' lists and remove every edge incident to vet
         foreach (List<Vertex> list in adjList.Values) {
             list.Remove(vet);
         }
     }
 
-    /* Print adjacency list */
+    /* Print the adjacency list */
     public void Print() {
         Console.WriteLine("Adjacency list =");
         foreach (KeyValuePair<Vertex, List<Vertex>> pair in adjList) {
@@ -80,7 +80,7 @@ public class GraphAdjList {
 public class graph_adjacency_list {
     [Test]
     public void Test() {
-        /* Add edge */
+        /* Initialize an undirected graph */
         Vertex[] v = Vertex.ValsToVets([1, 3, 2, 5, 4]);
         Vertex[][] edges =
         [
@@ -92,31 +92,31 @@ public class graph_adjacency_list {
             [v[3], v[4]] 
         ];
         GraphAdjList graph = new(edges);
-        Console.WriteLine("\nAfter initialization, graph is");
+        Console.WriteLine("\nGraph after initialization:");
         graph.Print();
 
-        /* Add edge */
-        // Vertices 1, 3 are v[0], v[1]
+        /* Add an edge */
+        // Vertices 1 and 2 are v[0] and v[2], respectively
         graph.AddEdge(v[0], v[2]);
-        Console.WriteLine("\nAfter adding edge 1-2, graph is");
+        Console.WriteLine("\nGraph after adding edge 1-2:");
         graph.Print();
 
-        /* Remove edge */
-        // Vertex 3 is v[1]
+        /* Remove an edge */
+        // Vertices 1 and 3 are v[0] and v[1], respectively
         graph.RemoveEdge(v[0], v[1]);
-        Console.WriteLine("\nAfter removing edge 1-3, graph is");
+        Console.WriteLine("\nGraph after removing edge 1-3:");
         graph.Print();
 
-        /* Add vertex */
+        /* Add a vertex */
         Vertex v5 = new(6);
         graph.AddVertex(v5);
-        Console.WriteLine("\nAfter adding vertex 6, graph is");
+        Console.WriteLine("\nGraph after adding vertex 6:");
         graph.Print();
 
-        /* Remove vertex */
+        /* Remove a vertex */
         // Vertex 3 is v[1]
         graph.RemoveVertex(v[1]);
-        Console.WriteLine("\nAfter removing vertex 3, graph is");
+        Console.WriteLine("\nGraph after removing vertex 3:");
         graph.Print();
     }
 }

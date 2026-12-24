@@ -4,24 +4,24 @@
  * Author: codingonion (coderonion@gmail.com)
  */
 
-/* Coin change: Dynamic programming */
+/* Coin change with dynamic programming */
 fn coin_change_dp(coins: &[i32], amt: usize) -> i32 {
     let n = coins.len();
     let max = amt + 1;
-    // Initialize dp table
+    // Initialize the dp table
     let mut dp = vec![vec![0; amt + 1]; n + 1];
-    // State transition: first row and first column
+    // State transitions for the first row and column
     for a in 1..=amt {
         dp[0][a] = max;
     }
-    // State transition: rest of the rows and columns
+    // State transitions for the remaining rows and columns
     for i in 1..=n {
         for a in 1..=amt {
             if coins[i - 1] > a as i32 {
-                // If exceeds target amount, don't select coin i
+                // Skip coin i if its value exceeds the target amount
                 dp[i][a] = dp[i - 1][a];
             } else {
-                // The smaller value between not selecting and selecting coin i
+                // Take the minimum of the counts for skipping and taking coin i
                 dp[i][a] = std::cmp::min(dp[i - 1][a], dp[i][a - coins[i - 1] as usize] + 1);
             }
         }
@@ -33,11 +33,11 @@ fn coin_change_dp(coins: &[i32], amt: usize) -> i32 {
     }
 }
 
-/* Coin change: Space-optimized dynamic programming */
+/* Coin change with space-optimized dynamic programming */
 fn coin_change_dp_comp(coins: &[i32], amt: usize) -> i32 {
     let n = coins.len();
     let max = amt + 1;
-    // Initialize dp table
+    // Initialize the dp table
     let mut dp = vec![0; amt + 1];
     dp.fill(max);
     dp[0] = 0;
@@ -45,10 +45,10 @@ fn coin_change_dp_comp(coins: &[i32], amt: usize) -> i32 {
     for i in 1..=n {
         for a in 1..=amt {
             if coins[i - 1] > a as i32 {
-                // If exceeds target amount, don't select coin i
+                // Skip coin i if its value exceeds the target amount
                 dp[a] = dp[a];
             } else {
-                // The smaller value between not selecting and selecting coin i
+                // Take the minimum of the counts for skipping and taking coin i
                 dp[a] = std::cmp::min(dp[a], dp[a - coins[i - 1] as usize] + 1);
             }
         }
@@ -60,16 +60,16 @@ fn coin_change_dp_comp(coins: &[i32], amt: usize) -> i32 {
     }
 }
 
-/* Driver Code */
+/* Driver code */
 pub fn main() {
     let coins = [1, 2, 5];
     let amt: usize = 4;
 
     // Dynamic programming
     let res = coin_change_dp(&coins, amt);
-    println!("Minimum coins needed to make target amount is {res}");
+    println!("Minimum number of coins needed to make the target amount: {res}");
 
     // Space-optimized dynamic programming
     let res = coin_change_dp_comp(&coins, amt);
-    println!("Minimum coins needed to make target amount is {res}");
+    println!("Minimum number of coins needed to make the target amount: {res}");
 }

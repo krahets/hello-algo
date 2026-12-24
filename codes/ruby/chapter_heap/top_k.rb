@@ -32,6 +32,8 @@ end
 
 ### 基于堆查找数组中最大的 k 个元素 ###
 def top_k_heap(nums, k)
+  return [] if k == 0
+
   # 初始化小顶堆
   # 请注意：我们将堆中所有元素取反，从而用大顶堆来模拟小顶堆
   max_heap = MaxHeap.new([])

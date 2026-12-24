@@ -6,11 +6,11 @@ env = os.environ.copy()
 env["PYTHONIOENCODING"] = "utf-8"
 
 if __name__ == "__main__":
-    # ソースコードファイルを検索
-    src_paths = sorted(glob.glob("ja/codes/python/chapter_*/*.py"))
+    # ソースコードのファイルを探す
+    src_paths = sorted(glob.glob("chapter_*/*.py"))
     errors = []
 
-    # python コードを実行
+    # Python コードを実行する
     for src_path in src_paths:
         process = subprocess.Popen(
             ["python", src_path],
@@ -20,14 +20,14 @@ if __name__ == "__main__":
             env=env,
             encoding='utf-8'
         )
-        # プロセスの完了を待ち、出力とエラーメッセージを取得
+        # プロセスの終了を待ち、出力とエラーメッセージを取得する
         stdout, stderr = process.communicate()
-        # 終了ステータスをチェック
+        # 終了ステータスを確認する
         exit_status = process.returncode
         if exit_status != 0:
             errors.append(stderr)
 
-    print(f"{len(src_paths)} ファイルをテストしました")
-    print(f"{len(errors)} ファイルで例外が見つかりました")
+    print(f"Tested {len(src_paths)} files")
+    print(f"Found exception in {len(errors)} files")
     if len(errors) > 0:
         raise RuntimeError("\n\n".join(errors))

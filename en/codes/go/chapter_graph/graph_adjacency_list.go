@@ -12,9 +12,9 @@ import (
 	. "github.com/krahets/hello-algo/pkg"
 )
 
-/* Undirected graph class based on adjacency list */
+/* Undirected graph represented by an adjacency list */
 type graphAdjList struct {
-	// Adjacency list, key: vertex, value: all adjacent vertices of that vertex
+	// Adjacency list: each vertex maps to its neighbors
 	adjList map[Vertex][]Vertex
 }
 
@@ -32,60 +32,60 @@ func newGraphAdjList(edges [][]Vertex) *graphAdjList {
 	return g
 }
 
-/* Get the number of vertices */
+/* Get the vertex count */
 func (g *graphAdjList) size() int {
 	return len(g.adjList)
 }
 
-/* Add edge */
+/* Add an edge */
 func (g *graphAdjList) addEdge(vet1 Vertex, vet2 Vertex) {
 	_, ok1 := g.adjList[vet1]
 	_, ok2 := g.adjList[vet2]
 	if !ok1 || !ok2 || vet1 == vet2 {
 		panic("error")
 	}
-	// Add edge vet1 - vet2, add anonymous struct{},
+	// Add the edge vet1 - vet2 using an anonymous struct{}
 	g.adjList[vet1] = append(g.adjList[vet1], vet2)
 	g.adjList[vet2] = append(g.adjList[vet2], vet1)
 }
 
-/* Remove edge */
+/* Remove an edge */
 func (g *graphAdjList) removeEdge(vet1 Vertex, vet2 Vertex) {
 	_, ok1 := g.adjList[vet1]
 	_, ok2 := g.adjList[vet2]
 	if !ok1 || !ok2 || vet1 == vet2 {
 		panic("error")
 	}
-	// Remove edge vet1 - vet2
+	// Remove the edge vet1 - vet2
 	g.adjList[vet1] = DeleteSliceElms(g.adjList[vet1], vet2)
 	g.adjList[vet2] = DeleteSliceElms(g.adjList[vet2], vet1)
 }
 
-/* Add vertex */
+/* Add a vertex */
 func (g *graphAdjList) addVertex(vet Vertex) {
 	_, ok := g.adjList[vet]
 	if ok {
 		return
 	}
-	// Add a new linked list in the adjacency list
+	// Add a new linked list to the adjacency list
 	g.adjList[vet] = make([]Vertex, 0)
 }
 
-/* Remove vertex */
+/* Remove a vertex */
 func (g *graphAdjList) removeVertex(vet Vertex) {
 	_, ok := g.adjList[vet]
 	if !ok {
 		panic("error")
 	}
-	// Remove the linked list corresponding to vertex vet in the adjacency list
+	// Remove the linked list for vertex vet from the adjacency list
 	delete(g.adjList, vet)
-	// Traverse the linked lists of other vertices and remove all edges containing vet
+	// Traverse the other vertices' lists and remove every edge incident to vet
 	for v, list := range g.adjList {
 		g.adjList[v] = DeleteSliceElms(list, vet)
 	}
 }
 
-/* Print adjacency list */
+/* Print the adjacency list */
 func (g *graphAdjList) print() {
 	var builder strings.Builder
 	fmt.Printf("Adjacency list = \n")

@@ -1,0 +1,48 @@
+{# Shared copy for site templates. Theme language is a configured locale. #}
+{% set translations = {
+  "zh": {
+    "not_found": "未找到页面",
+    "comments_title": "评论",
+    "comments_prompt": "欢迎在评论区留下你的见解、问题或建议",
+    "giscus_language": "zh-CN",
+    "announcement": "纸质书已发行，详情请见<a href=\"/chapter_paperbook/\">这里</a>"
+  },
+  "zh-hant": {
+    "not_found": "找不到網頁",
+    "comments_title": "留言",
+    "comments_prompt": "歡迎留言分享你的看法、問題或建議",
+    "giscus_language": "zh-TW",
+    "announcement": "簡體中文版紙本書已出版。<a href=\"/chapter_paperbook/\">瞭解詳情</a>。"
+  },
+  "en": {
+    "not_found": "Page not found",
+    "comments_title": "Comments",
+    "comments_prompt": "Share your thoughts, questions, or suggestions in the comments.",
+    "giscus_language": "en",
+    "announcement": "Help improve the English edition. See the <a href=\"https://github.com/krahets/hello-algo/blob/main/en/CONTRIBUTING.md\">contributing guidelines</a>."
+  },
+  "ja": {
+    "not_found": "ページが見つかりません",
+    "comments_title": "コメント",
+    "comments_prompt": "ご意見、ご質問、ご提案をコメント欄にお寄せください。",
+    "giscus_language": "ja",
+    "announcement": ""
+  },
+  "ru": {
+    "not_found": "Страница не найдена",
+    "comments_title": "Комментарии",
+    "comments_prompt": "Поделитесь своим мнением, задайте вопрос или оставьте предложение в комментариях",
+    "giscus_language": "ru",
+    "announcement": "Помогите улучшить русское издание. <a href=\"/ru/chapter_appendix/contribution/\">Узнать больше</a>."
+  },
+  "ko": {
+    "not_found": "페이지를 찾을 수 없습니다",
+    "comments_title": "댓글",
+    "comments_prompt": "의견이나 질문, 제안을 댓글로 남겨 주세요.",
+    "giscus_language": "ko",
+    "announcement": ""
+  }
+} %}
+{% set locale = config.theme.language | lower %}
+{# Every configured theme.language needs an entry; a missing one fails the build. #}
+{% set ui = translations[locale] %}

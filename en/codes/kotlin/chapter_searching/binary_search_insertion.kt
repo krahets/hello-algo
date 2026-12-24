@@ -6,60 +6,60 @@
 
 package chapter_searching
 
-/* Binary search for insertion point (no duplicate elements) */
+/* Binary search for an insertion point (no duplicates) */
 fun binarySearchInsertionSimple(nums: IntArray, target: Int): Int {
     var i = 0
-    var j = nums.size - 1 // Initialize closed interval [0, n-1]
+    var j = nums.size - 1 // Initialize the closed interval [0, n-1]
     while (i <= j) {
-        val m = i + (j - i) / 2 // Calculate the midpoint index m
+        val m = i + (j - i) / 2 // Compute the midpoint index m
         if (nums[m] < target) {
-            i = m + 1 // target is in the interval [m+1, j]
+            i = m + 1 // Any match must lie in [m+1, j]
         } else if (nums[m] > target) {
-            j = m - 1 // target is in the interval [i, m-1]
+            j = m - 1 // Any match must lie in [i, m-1]
         } else {
-            return m // Found target, return insertion point m
+            return m // Found target. Return insertion point m
         }
     }
-    // Target not found, return insertion point i
+    // Target not found. Return insertion point i
     return i
 }
 
-/* Binary search for insertion point (with duplicate elements) */
+/* Binary search for an insertion point (duplicates allowed) */
 fun binarySearchInsertion(nums: IntArray, target: Int): Int {
     var i = 0
-    var j = nums.size - 1 // Initialize closed interval [0, n-1]
+    var j = nums.size - 1 // Initialize the closed interval [0, n-1]
     while (i <= j) {
-        val m = i + (j - i) / 2 // Calculate the midpoint index m
+        val m = i + (j - i) / 2 // Compute the midpoint index m
         if (nums[m] < target) {
-            i = m + 1 // target is in the interval [m+1, j]
+            i = m + 1 // Any match must lie in [m+1, j]
         } else if (nums[m] > target) {
-            j = m - 1 // target is in the interval [i, m-1]
+            j = m - 1 // Any match must lie in [i, m-1]
         } else {
-            j = m - 1 // The first element less than target is in the interval [i, m-1]
+            j = m - 1 // Look in [i, m-1] for the rightmost element less than target
         }
     }
     // Return insertion point i
     return i
 }
 
-/* Driver Code */
+/* Driver code */
 fun main() {
-    // Array without duplicate elements
+    // Array without duplicates
     var nums = intArrayOf(1, 3, 6, 8, 12, 15, 23, 26, 31, 35)
     println("\nArray nums = ${nums.contentToString()}")
-    // Binary search for insertion point
+    // Find the insertion point using binary search
     for (target in intArrayOf(6, 9)) {
         val index = binarySearchInsertionSimple(nums, target)
-        println("Insertion point index for element $target is $index")
+        println("Insertion index for $target = $index")
     }
 
-    // Array with duplicate elements
+    // Array with duplicates
     nums = intArrayOf(1, 3, 6, 6, 6, 6, 6, 10, 12, 15)
     println("\nArray nums = ${nums.contentToString()}")
 
-    // Binary search for insertion point
+    // Find the insertion point using binary search
     for (target in intArrayOf(2, 6, 20)) {
         val index = binarySearchInsertion(nums, target)
-        println("Insertion point index for element $target is $index")
+        println("Insertion index for $target = $index")
     }
 }

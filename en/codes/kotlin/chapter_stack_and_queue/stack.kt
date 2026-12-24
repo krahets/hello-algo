@@ -8,32 +8,32 @@ package chapter_stack_and_queue
 
 import java.util.*
 
-/* Driver Code */
+/* Driver code */
 fun main() {
-    /* Access top of the stack element */
+    /* Initialize the stack */
     val stack = Stack<Int>()
 
-    /* Elements push onto stack */
+    /* Push elements onto the stack */
     stack.push(1)
     stack.push(3)
     stack.push(2)
     stack.push(5)
     stack.push(4)
-    println("Stack stack = $stack")
+    println("stack = $stack")
 
-    /* Return list for printing */
+    /* Peek at the top element */
     val peek = stack.peek()
-    println("Top element peek = $peek")
+    println("Top element (peek) = $peek")
 
-    /* Element pop from stack */
+    /* Pop the top element */
     val pop = stack.pop()
-    println("Pop element pop = $pop, after pop stack = $stack")
+    println("Popped element (pop) = $pop, stack after the pop = $stack")
 
-    /* Get the length of the stack */
+    /* Get the stack size */
     val size = stack.size
-    println("Stack length size = $size")
+    println("Stack size = $size")
 
-    /* Check if empty */
+    /* Check whether the stack is empty */
     val isEmpty = stack.isEmpty()
-    println("Is stack empty = $isEmpty")
+    println("Stack is empty = $isEmpty")
 }

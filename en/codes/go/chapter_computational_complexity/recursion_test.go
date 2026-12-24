@@ -13,14 +13,14 @@ import (
 func TestRecursion(t *testing.T) {
 	n := 5
 	res := recur(n)
-	fmt.Println("\nRecursive function sum result res = ", res)
+	fmt.Println("\nRecursive sum: res = ", res)
 
 	res = forLoopRecur(n)
-	fmt.Println("\nUsing iteration to simulate recursive sum result res = ", res)
+	fmt.Println("\nSum using simulated recursion: res = ", res)
 
 	res = tailRecur(n, 0)
-	fmt.Println("\nTail recursive function sum result res = ", res)
+	fmt.Println("\nTail-recursive sum: res = ", res)
 
 	res = fib(n)
-	fmt.Println("\nThe ", n, "th term of Fibonacci sequence is", res)
+	fmt.Println("\nFibonacci term", n, "is", res)
 }

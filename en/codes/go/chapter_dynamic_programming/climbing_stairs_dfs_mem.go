@@ -4,26 +4,26 @@
 
 package chapter_dynamic_programming
 
-/* Memoization search */
+/* Memoized search */
 func dfsMem(i int, mem []int) int {
-	// Known dp[1] and dp[2], return them
+	// Return the known value for dp[1] or dp[2]
 	if i == 1 || i == 2 {
 		return i
 	}
-	// If record dp[i] exists, return it directly
+	// Return dp[i] directly if it is cached
 	if mem[i] != -1 {
 		return mem[i]
 	}
 	// dp[i] = dp[i-1] + dp[i-2]
 	count := dfsMem(i-1, mem) + dfsMem(i-2, mem)
-	// Record dp[i]
+	// Cache dp[i]
 	mem[i] = count
 	return count
 }
 
-/* Climbing stairs: Memoization search */
+/* Climbing stairs with memoized search */
 func climbingStairsDFSMem(n int) int {
-	// mem[i] records the total number of solutions to climb to the i-th stair, -1 means no record
+	// mem[i] stores the number of ways to reach stair i. A value of -1 means no result is cached
 	mem := make([]int, n+1)
 	for i := range mem {
 		mem[i] = -1

@@ -16,49 +16,49 @@ class BinarySearchTree:
 
     def __init__(self):
         """コンストラクタ"""
-        # 空の木を初期化
+        # 空の木を初期化する
         self._root = None
 
     def get_root(self) -> TreeNode | None:
-        """二分木のルートノードを取得"""
+        """二分木の根を取得する"""
         return self._root
 
     def search(self, num: int) -> TreeNode | None:
-        """ノードを探索"""
+        """ノードを探索する"""
         cur = self._root
-        # ループで探索、葉ノードを通過した後にブレーク
+        # ループで探索し、葉を越えたら終了する
         while cur is not None:
-            # ターゲットノードはcurの右部分木にある
+            # 目的のノードは cur の右部分木にある
             if cur.val < num:
                 cur = cur.right
-            # ターゲットノードはcurの左部分木にある
+            # 目的のノードは cur の左部分木にある
             elif cur.val > num:
                 cur = cur.left
-            # ターゲットノードを発見、ループをブレーク
+            # 目的のノードが見つかったのでループを抜ける
             else:
                 break
         return cur
 
     def insert(self, num: int):
-        """ノードを挿入"""
-        # 木が空の場合、ルートノードを初期化
+        """ノードを挿入する"""
+        # 木が空なら根を初期化する
         if self._root is None:
             self._root = TreeNode(num)
             return
-        # ループで探索、葉ノードを通過した後にブレーク
+        # ループで探索し、葉を越えたら終了する
         cur, pre = self._root, None
         while cur is not None:
-            # 重複ノードを発見したため、戻る
+            # 値が重複するノードが見つかったらそのまま戻る
             if cur.val == num:
                 return
             pre = cur
-            # 挿入位置はcurの右部分木にある
+            # 挿入位置は cur の右部分木にある
             if cur.val < num:
                 cur = cur.right
-            # 挿入位置はcurの左部分木にある
+            # 挿入位置は cur の左部分木にある
             else:
                 cur = cur.left
-        # ノードを挿入
+        # ノードを挿入する
         node = TreeNode(num)
         if pre.val < num:
             pre.right = node
@@ -66,81 +66,81 @@ class BinarySearchTree:
             pre.left = node
 
     def remove(self, num: int):
-        """ノードを削除"""
-        # 木が空の場合、戻る
+        """ノードを削除する"""
+        # 木が空ならすぐに戻る
         if self._root is None:
             return
-        # ループで探索、葉ノードを通過した後にブレーク
+        # ループで探索し、葉を越えたら終了する
         cur, pre = self._root, None
         while cur is not None:
-            # 削除するノードを発見、ループをブレーク
+            # 削除対象のノードが見つかったのでループを抜ける
             if cur.val == num:
                 break
             pre = cur
-            # 削除するノードはcurの右部分木にある
+            # 削除対象は cur の右部分木にある
             if cur.val < num:
                 cur = cur.right
-            # 削除するノードはcurの左部分木にある
+            # 削除対象は cur の左部分木にある
             else:
                 cur = cur.left
-        # 削除するノードが存在しない場合、戻る
+        # 削除対象が見つからなければそのまま戻る
         if cur is None:
             return
 
-        # 子ノード数 = 0 または 1
+        # 子が 0 個または 1 個
         if cur.left is None or cur.right is None:
-            # 子ノード数 = 0/1の場合、child = null/その子ノード
+            # 子が 0 個なら child = null、1 個なら child はその子
             child = cur.left or cur.right
-            # ノードcurを削除
+            # ノード cur を削除する
             if cur != self._root:
                 if pre.left == cur:
                     pre.left = child
                 else:
                     pre.right = child
             else:
-                # 削除されるノードがルートの場合、ルートを再割り当て
+                # 削除対象が根なら根を設定し直す
                 self._root = child
-        # 子ノード数 = 2
+        # 子が 2 個
         else:
-            # curの中順走査の次のノードを取得
+            # 通りがけ順で cur の次に来るノードを取得する
             tmp: TreeNode = cur.right
             while tmp.left is not None:
                 tmp = tmp.left
-            # 再帰的にノードtmpを削除
+            # ノード tmp を再帰的に削除する
             self.remove(tmp.val)
-            # curをtmpで置き換え
+            # tmp の値で cur の値を上書きする
             cur.val = tmp.val
 
 
-"""ドライバコード"""
+"""Driver Code"""
 if __name__ == "__main__":
-    # 二分探索木を初期化
+    # 二分探索木を初期化する
     bst = BinarySearchTree()
     nums = [8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15]
-    # 注意：異なる挿入順序により、様々な木構造が生成される可能性がある。この特定のシーケンスは完全二分木を作成する
+    # 挿入順によって木の形は変わる。この順に挿入すると完璧二分木になる
     for num in nums:
         bst.insert(num)
-    print("\n初期化された二分木は\n")
+    print("\n初期化した二分木：\n")
     print_tree(bst.get_root())
 
-    # ノードを探索
+    # ノードを探索する
     node = bst.search(7)
-    print("\n発見されたノードオブジェクト: {}, ノードの値 = {}".format(node, node.val))
+    print("\n見つかったノードのオブジェクト：{}、値 = {}".format(node, node.val))
 
-    # ノードを挿入
+    # ノードを挿入する
     bst.insert(16)
-    print("\nノード16を挿入後の二分木は\n")
+    print("\nノード 16 を挿入した後の二分木：\n")
     print_tree(bst.get_root())
 
-    # ノードを削除
+    # ノードを削除する
     bst.remove(1)
-    print("\nノード1を削除後の二分木は\n")
+    print("\nノード 1 を削除した後の二分木：\n")
     print_tree(bst.get_root())
 
     bst.remove(2)
-    print("\nノード2を削除後の二分木は\n")
+    print("\nノード 2 を削除した後の二分木：\n")
     print_tree(bst.get_root())
 
     bst.remove(4)
-    print("\nノード4を削除後の二分木は\n")
+    print("\nノード 4 を削除した後の二分木：\n")
     print_tree(bst.get_root())

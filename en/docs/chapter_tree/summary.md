@@ -1,54 +1,54 @@
 # Summary
 
-### Key Review
+### Key points
 
-- A binary tree is a non-linear data structure that embodies the divide-and-conquer logic of "one divides into two". Each binary tree node contains a value and two pointers, which respectively point to its left and right child nodes.
-- For a certain node in a binary tree, the tree formed by its left (right) child node and all nodes below is called the left (right) subtree of that node.
-- Related terminology of binary trees includes root node, leaf node, level, degree, edge, height, and depth.
-- The initialization, node insertion, and node removal operations of binary trees are similar to those of linked lists.
-- Common types of binary trees include perfect binary trees, complete binary trees, full binary trees, and balanced binary trees. The perfect binary tree is the ideal state, while the linked list is the worst state after degradation.
-- A binary tree can be represented using an array by arranging node values and empty slots in level-order traversal sequence, and implementing pointers based on the index mapping relationship between parent and child nodes.
-- Level-order traversal of a binary tree is a breadth-first search method, embodying a layer-by-layer traversal approach of "expanding outward circle by circle", typically implemented using a queue.
-- Preorder, inorder, and postorder traversals all belong to depth-first search, embodying a traversal approach of "first go to the end, then backtrack and continue", typically implemented using recursion.
-- A binary search tree is an efficient data structure for element searching, with search, insertion, and removal operations all having time complexity of $O(\log n)$. When a binary search tree degenerates into a linked list, all time complexities degrade to $O(n)$.
-- An AVL tree, also known as a balanced binary search tree, ensures the tree remains balanced after continuous node insertions and removals through rotation operations.
-- Rotation operations in AVL trees include right rotation, left rotation, left rotation then right rotation, and right rotation then left rotation. After inserting or removing nodes, AVL trees perform rotation operations from bottom to top to restore the tree to balance.
+- A binary tree is a nonlinear data structure that embodies the divide-and-conquer idea of splitting in two. Each node holds a value and two pointers, one to its left child and one to its right.
+- For any node in a binary tree, its left subtree consists of its left child and all that child's descendants. Its right subtree is defined in the same way.
+- Binary tree terminology includes root, leaf, level, degree, edge, height, and depth.
+- Initializing a binary tree and inserting or deleting a node are similar to the corresponding linked list operations.
+- Common types include perfect, complete, full, and balanced binary trees. A perfect binary tree is the ideal shape. A tree that degenerates into a linked list has the worst shape.
+- To represent a binary tree in an array, arrange node values and empty slots in level order. Formulas relating parent and child indices take the place of pointers.
+- Level-order traversal of a binary tree is a breadth-first search. It expands outward one level at a time and usually uses a queue.
+- Preorder, inorder, and postorder are depth-first searches. They follow a branch to its end before backtracking to continue and are usually implemented recursively.
+- A binary search tree supports efficient lookup. Search, insertion, and deletion take $O(\log n)$ time. When the tree degenerates into a linked list, these operations worsen to $O(n)$ time.
+- An AVL tree is a balanced binary search tree that uses rotations to maintain balance through repeated insertions and deletions.
+- AVL rotations include right, left, right-left, and left-right rotations. After insertion or deletion, an AVL tree works upward from the bottom, applying rotations to restore balance.
 
 ### Q & A
 
-**Q**: For a binary tree with only one node, are both the height of the tree and the depth of the root node $0$?
+**Q**: In a binary tree with just one node, are the tree height and the root's depth both $0$?
 
-Yes, because height and depth are typically defined as "the number of edges passed."
+Yes. Height and depth usually count the edges on a path.
 
-**Q**: The insertion and removal in a binary tree are generally accomplished by a set of operations. What does "a set of operations" refer to here? Does it imply releasing the resources of the child nodes?
+**Q**: Inserting or deleting a node in a binary tree generally requires several coordinated operations. What are those operations? Does this mean freeing the resources held by child nodes?
 
-Taking the binary search tree as an example, the operation of removing a node needs to be handled in three different scenarios, each requiring multiple steps of node operations.
+Consider deletion in a binary search tree. There are three cases, and each takes several steps involving nodes.
 
-**Q**: Why does DFS traversal of binary trees have three orders: preorder, inorder, and postorder, and what are their uses?
+**Q**: Why does depth-first traversal of a binary tree have three orders, and what is each one used for?
 
-Similar to forward and reverse traversal of arrays, preorder, inorder, and postorder traversals are three methods of binary tree traversal that allow us to obtain a traversal result in a specific order. For example, in a binary search tree, since nodes satisfy the relationship `left child node value < root node value < right child node value`, we only need to traverse the tree with the priority of "left $\rightarrow$ root $\rightarrow$ right" to obtain an ordered node sequence.
+Much as an array can be traversed forward or backward, a binary tree can be traversed in preorder, inorder, or postorder to obtain a particular ordering. For example, values in a binary search tree satisfy `left child value < root value < right child value`. Visiting the tree in the order “left $\rightarrow$ root $\rightarrow$ right” therefore yields a sorted sequence.
 
-**Q**: In a right rotation operation handling the relationship between unbalanced nodes `node`, `child`, and `grand_child`, doesn't the connection between `node` and its parent node get lost after the right rotation?
+**Q**: A right rotation handles the relationships among the unbalanced node `node`, `child`, and `grand_child`. What about the original connection between the parent of `node` and `node`? Doesn't the rotation break it?
 
-We need to view this problem from a recursive perspective. The right rotation operation `right_rotate(root)` passes in the root node of the subtree and eventually returns the root node of the subtree after rotation with `return child`. The connection between the subtree's root node and its parent node is completed after the function returns, which is not within the maintenance scope of the right rotation operation.
+Think of the recursive calls. The right rotation `right_rotate(root)` receives a subtree root, and `return child` returns the root of the rotated subtree. The new subtree root is connected to its parent after the function returns, outside the right rotation itself.
 
-**Q**: In C++, functions are divided into `private` and `public` sections. What considerations are there for this? Why are the `height()` function and the `updateHeight()` function placed in `public` and `private`, respectively?
+**Q**: In C++, how do we decide which functions belong in `private` and which in `public`? Why are `height()` and `updateHeight()` placed in `public` and `private`, respectively?
 
-It mainly depends on the method's usage scope. If a method is only used within the class, then it is designed as `private`. For example, calling `updateHeight()` alone by the user makes no sense, as it is only a step in insertion or removal operations. However, `height()` is used to access node height, similar to `vector.size()`, so it is set to `public` for ease of use.
+It mainly depends on where a method is used. A method used only within the class should be `private`. For example, there is no reason for a user to call `updateHeight()` on its own. It is just one step in insertion or deletion. In contrast, `height()` accesses a node's height, much like `vector.size()` accesses a size, so it is `public` for convenient access.
 
-**Q**: How do you build a binary search tree from a set of input data? Is the choice of root node very important?
+**Q**: How can we build a binary search tree from a collection of input values? Does the choice of root matter?
 
-Yes, the method for building a tree is provided in the `build_tree()` method in the binary search tree code. As for the choice of root node, we typically sort the input data, then select the middle element as the root node, and recursively build the left and right subtrees. This approach maximizes the tree's balance.
+Yes. The `build_tree()` method in the binary search tree code shows how to build the tree. To choose the root, we usually sort the input, take the middle element as the root, and recursively build the left and right subtrees. This keeps the tree as balanced as possible.
 
-**Q**: In Java, do you always have to use the `equals()` method for string comparison?
+**Q**: In Java, do we always need the `equals()` method to compare strings?
 
-In Java, for primitive data types, `==` is used to compare whether the values of two variables are equal. For reference types, the working principles of the two symbols are different.
+For Java primitive types, `==` compares the values of two variables. For reference types, the two forms of comparison work differently.
 
-- `==`: Used to compare whether two variables point to the same object, i.e., whether their positions in memory are the same.
-- `equals()`: Used to compare whether the values of two objects are equal.
+- `==` checks whether the variables refer to the same object, that is, the same location in memory.
+- `equals()` checks whether two objects have equal values.
 
-Therefore, if we want to compare values, we should use `equals()`. However, strings initialized via `String a = "hi"; String b = "hi";` are stored in the string constant pool and point to the same object, so `a == b` can also be used to compare the contents of the two strings.
+To compare values, use `equals()`. However, strings initialized by `String a = "hi"; String b = "hi";` are stored in the string pool and refer to the same object, so `a == b` can also be used to compare the contents of these two strings.
 
-**Q**: Before reaching the bottom level, is the number of nodes in the queue $2^h$ in breadth-first traversal?
+**Q**: Just before breadth-first traversal visits the bottom level, does the queue contain $2^h$ nodes?
 
-Yes, for example, a full binary tree with height $h = 2$ has a total of $n = 7$ nodes, then the bottom level has $4 = 2^h = (n + 1) / 2$ nodes.
+Yes. For example, a perfect binary tree of height $h = 2$ has $n = 7$ nodes in total and $4 = 2^h = (n + 1) / 2$ nodes on its bottom level.

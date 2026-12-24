@@ -7,25 +7,25 @@
 const { printTree } = require('../modules/PrintUtil');
 const { TreeNode } = require('../modules/TreeNode');
 
-/* Build binary tree: divide and conquer */
+/* Build a binary tree using divide and conquer */
 function dfs(preorder, inorderMap, i, l, r) {
-    // Terminate when the subtree interval is empty
+    // Stop when the subtree interval is empty
     if (r - l < 0) return null;
-    // Initialize the root node
+    // Initialize the root
     const root = new TreeNode(preorder[i]);
-    // Query m to divide the left and right subtrees
+    // Look up m to separate the left and right subtrees
     const m = inorderMap.get(preorder[i]);
     // Subproblem: build the left subtree
     root.left = dfs(preorder, inorderMap, i + 1, l, m - 1);
     // Subproblem: build the right subtree
     root.right = dfs(preorder, inorderMap, i + 1 + m - l, m + 1, r);
-    // Return the root node
+    // Return the root
     return root;
 }
 
-/* Build binary tree */
+/* Build a binary tree */
 function buildTree(preorder, inorder) {
-    // Initialize hash map, storing the mapping from inorder elements to indices
+    // Map each inorder value to its index in a hash table
     let inorderMap = new Map();
     for (let i = 0; i < inorder.length; i++) {
         inorderMap.set(inorder[i], i);
@@ -34,11 +34,11 @@ function buildTree(preorder, inorder) {
     return root;
 }
 
-/* Driver Code */
+/* Driver code */
 const preorder = [3, 9, 2, 1, 7];
 const inorder = [9, 3, 1, 2, 7];
 console.log('Preorder traversal = ' + JSON.stringify(preorder));
 console.log('Inorder traversal = ' + JSON.stringify(inorder));
 const root = buildTree(preorder, inorder);
-console.log('The constructed binary tree is:');
+console.log('Reconstructed binary tree:');
 printTree(root);

@@ -4,11 +4,11 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* Heap length is n, start heapifying node i, from top to bottom */
+/* Sift down from node i in a heap of size n */
 func siftDown(nums: inout [Int], n: Int, i: Int) {
     var i = i
     while true {
-        // If node i is largest or indices l, r are out of bounds, no need to continue heapify, break
+        // Let ma be the index of the largest of nodes i, l, and r
         let l = 2 * i + 1
         let r = 2 * i + 2
         var ma = i
@@ -18,28 +18,28 @@ func siftDown(nums: inout [Int], n: Int, i: Int) {
         if r < n, nums[r] > nums[ma] {
             ma = r
         }
-        // Swap two nodes
+        // Stop if i is the largest or both child indices l and r are out of bounds
         if ma == i {
             break
         }
-        // Swap two nodes
+        // Swap the two nodes
         nums.swapAt(i, ma)
-        // Loop downwards heapification
+        // Continue sifting down
         i = ma
     }
 }
 
 /* Heap sort */
 func heapSort(nums: inout [Int]) {
-    // Build heap operation: heapify all nodes except leaves
+    // Build the heap by sifting down from each non-leaf node
     for i in stride(from: nums.count / 2 - 1, through: 0, by: -1) {
         siftDown(nums: &nums, n: nums.count, i: i)
     }
-    // Extract the largest element from the heap and repeat for n-1 rounds
+    // Extract the maximum from the heap in each of n-1 rounds
     for i in nums.indices.dropFirst().reversed() {
-        // Delete node
+        // Swap the root and rightmost leaf (the first and last elements)
         nums.swapAt(0, i)
-        // Start heapifying the root node, from top to bottom
+        // Sift down from the root
         siftDown(nums: &nums, n: i, i: 0)
     }
 }

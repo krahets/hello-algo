@@ -6,16 +6,16 @@ Author: krahets (krahets@163.com)
 
 
 def move(src: list[int], tar: list[int]):
-    """Move a disk"""
-    # Take out a disk from the top of src
+    """Move one disk"""
+    # Take a disk from the top of src
     pan = src.pop()
     # Place the disk on top of tar
     tar.append(pan)
 
 
 def dfs(i: int, src: list[int], buf: list[int], tar: list[int]):
-    """Solve the Tower of Hanoi problem f(i)"""
-    # If there is only one disk left in src, move it directly to tar
+    """Solve Tower of Hanoi subproblem f(i)"""
+    # If only one disk remains on src, move it directly to tar
     if i == 1:
         move(src, tar)
         return
@@ -28,7 +28,7 @@ def dfs(i: int, src: list[int], buf: list[int], tar: list[int]):
 
 
 def solve_hanota(A: list[int], B: list[int], C: list[int]):
-    """Solve the Tower of Hanoi problem"""
+    """Solve the Tower of Hanoi"""
     n = len(A)
     # Move the top n disks from A to C using B
     dfs(n, A, B, C)
@@ -36,7 +36,7 @@ def solve_hanota(A: list[int], B: list[int], C: list[int]):
 
 """Driver Code"""
 if __name__ == "__main__":
-    # The tail of the list is the top of the rod
+    # The end of the list is the top of the peg
     A = [5, 4, 3, 2, 1]
     B = []
     C = []

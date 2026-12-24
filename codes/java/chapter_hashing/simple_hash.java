@@ -6,6 +6,8 @@
 
 package chapter_hashing;
 
+import java.nio.charset.StandardCharsets;
+
 public class simple_hash {
     /* 加法哈希 */
     static int addHash(String key) {
@@ -31,10 +33,10 @@ public class simple_hash {
     static int xorHash(String key) {
         int hash = 0;
         final int MODULUS = 1000000007;
-        for (char c : key.toCharArray()) {
-            hash ^= (int) c;
+        for (byte b : key.getBytes(StandardCharsets.UTF_8)) {
+            hash ^= Byte.toUnsignedInt(b);
         }
-        return hash & MODULUS;
+        return hash % MODULUS;
     }
 
     /* 旋转哈希 */

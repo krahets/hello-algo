@@ -11,7 +11,7 @@ struct Pair {
     val: String,
 }
 
-/* Hash table with separate chaining */
+/* Hash table with chaining */
 struct HashMapChaining {
     size: usize,
     capacity: usize,
@@ -42,11 +42,11 @@ impl HashMapChaining {
         self.size as f32 / self.capacity as f32
     }
 
-    /* Remove operation */
+    /* Remove a key-value pair */
     fn remove(&mut self, key: i32) -> Option<String> {
         let index = self.hash_func(key);
 
-        // Traverse bucket and remove key-value pair from it
+        // Scan the bucket and remove the pair
         for (i, p) in self.buckets[index].iter_mut().enumerate() {
             if p.key == key {
                 let pair = self.buckets[index].remove(i);
@@ -55,21 +55,21 @@ impl HashMapChaining {
             }
         }
 
-        // If key is not found, return None
+        // Return None if key is absent
         None
     }
 
-    /* Expand hash table */
+    /* Expand the hash table */
     fn extend(&mut self) {
-        // Temporarily store the original hash table
+        // Save the original hash table
         let buckets_tmp = std::mem::take(&mut self.buckets);
 
-        // Initialize expanded new hash table
+        // Initialize the larger hash table
         self.capacity *= self.extend_ratio;
         self.buckets = vec![Vec::new(); self.capacity as usize];
         self.size = 0;
 
-        // Move key-value pairs from original hash table to new hash table
+        // Move the key-value pairs from the old table into the new one
         for bucket in buckets_tmp {
             for pair in bucket {
                 self.put(pair.key, pair.val);
@@ -77,7 +77,7 @@ impl HashMapChaining {
         }
     }
 
-    /* Print hash table */
+    /* Print the hash table */
     fn print(&self) {
         for bucket in &self.buckets {
             let mut res = Vec::new();
@@ -88,16 +88,16 @@ impl HashMapChaining {
         }
     }
 
-    /* Add operation */
+    /* Insert a key-value pair */
     fn put(&mut self, key: i32, val: String) {
-        // When load factor exceeds threshold, perform expansion
+        // Expand the table when the load factor exceeds the threshold
         if self.load_factor() > self.load_thres {
             self.extend();
         }
 
         let index = self.hash_func(key);
 
-        // Traverse bucket, if specified key is encountered, update corresponding val and return
+        // Scan the bucket. If the specified key is found, update its val and return
         for pair in self.buckets[index].iter_mut() {
             if pair.key == key {
                 pair.val = val;
@@ -105,56 +105,56 @@ impl HashMapChaining {
             }
         }
 
-        // If key does not exist, append key-value pair to the end
+        // If key is absent, append the pair to the end of the list
         let pair = Pair { key, val };
         self.buckets[index].push(pair);
         self.size += 1;
     }
 
-    /* Query operation */
+    /* Look up a value */
     fn get(&self, key: i32) -> Option<&str> {
         let index = self.hash_func(key);
 
-        // Traverse bucket, if key is found, return corresponding val
+        // Scan the bucket and return the corresponding val if key is found
         for pair in self.buckets[index].iter() {
             if pair.key == key {
                 return Some(&pair.val);
             }
         }
 
-        // If key is not found, return None
+        // Return None if key is absent
         None
     }
 }
 
-/* Driver Code */
+/* Driver code */
 pub fn main() {
-    /* Initialize hash table */
+    /* Initialize the hash table */
     let mut map = HashMapChaining::new();
 
-    /* Add operation */
-    // Add key-value pair (key, value) to the hash table
+    /* Insert a key-value pair */
+    // Insert the pair (key, value) into the hash table
     map.put(12836, "Xiao Ha".to_string());
     map.put(15937, "Xiao Luo".to_string());
     map.put(16750, "Xiao Suan".to_string());
     map.put(13276, "Xiao Fa".to_string());
     map.put(10583, "Xiao Ya".to_string());
-    println!("\nAfter adding is complete, hash table is\nKey -> Value");
+    println!("\nHash table after insertion:\nKey -> Value");
     map.print();
 
-    /* Query operation */
-    // Input key into hash table to get value
+    /* Look up a value */
+    // Look up key in the hash table to get value
     println!(
-        "\nInput student ID 13276, found name {}",
+        "\nName for student ID 13276: {}",
         match map.get(13276) {
             Some(value) => value,
             None => "Not a valid Key",
         }
     );
 
-    /* Remove operation */
-    // Remove key-value pair (key, value) from hash table
+    /* Remove a key-value pair */
+    // Remove the pair (key, value) from the hash table
     map.remove(12836);
-    println!("\nAfter removing 12836, hash table is\nKey -> Value");
+    println!("\nHash table after removing 12836:\nKey -> Value");
     map.print();
 }

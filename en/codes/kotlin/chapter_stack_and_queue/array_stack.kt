@@ -6,70 +6,70 @@
 
 package chapter_stack_and_queue
 
-/* Stack based on array implementation */
+/* Array-backed stack */
 class ArrayStack {
-    // Initialize list (dynamic array)
+    // Initialize the list (a dynamic array)
     private val stack = mutableListOf<Int>()
 
-    /* Get the length of the stack */
+    /* Get the stack size */
     fun size(): Int {
         return stack.size
     }
 
-    /* Check if the stack is empty */
+    /* Check whether the stack is empty */
     fun isEmpty(): Boolean {
         return size() == 0
     }
 
-    /* Push */
+    /* Push an element onto the stack */
     fun push(num: Int) {
         stack.add(num)
     }
 
-    /* Pop */
+    /* Remove and return the top element */
     fun pop(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return stack.removeAt(size() - 1)
     }
 
-    /* Return list for printing */
+    /* Peek at the top element */
     fun peek(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return stack[size() - 1]
     }
 
-    /* Convert List to Array and return */
+    /* Return the list elements as an array */
     fun toArray(): Array<Any> {
         return stack.toTypedArray()
     }
 }
 
-/* Driver Code */
+/* Driver code */
 fun main() {
-    /* Access top of the stack element */
+    /* Initialize the stack */
     val stack = ArrayStack()
 
-    /* Elements push onto stack */
+    /* Push elements onto the stack */
     stack.push(1)
     stack.push(3)
     stack.push(2)
     stack.push(5)
     stack.push(4)
-    println("Stack stack = ${stack.toArray().contentToString()}")
+    println("stack = ${stack.toArray().contentToString()}")
 
-    /* Return list for printing */
+    /* Peek at the top element */
     val peek = stack.peek()
-    println("Top element peek = $peek")
+    println("Top element (peek) = $peek")
 
-    /* Element pop from stack */
+    /* Pop the top element */
     val pop = stack.pop()
-    println("Pop element pop = $pop, after pop stack = ${stack.toArray().contentToString()}")
+    println("Popped element (pop) = $pop, stack after the pop = ${stack.toArray().contentToString()}")
 
-    /* Get the length of the stack */
+    /* Get the stack size */
     val size = stack.size()
-    println("Stack length size = $size")
+    println("Stack size = $size")
 
-    /* Check if empty */
+    /* Check whether the stack is empty */
     val isEmpty = stack.isEmpty()
-    println("Is stack empty = $isEmpty")
+    println("Stack is empty = $isEmpty")
 }

@@ -6,7 +6,7 @@
 
 /* Search */
 fn dfs(i: usize) -> i32 {
-    // Known dp[1] and dp[2], return them
+    // Return the known value for dp[1] or dp[2]
     if i == 1 || i == 2 {
         return i as i32;
     }
@@ -15,15 +15,15 @@ fn dfs(i: usize) -> i32 {
     count
 }
 
-/* Climbing stairs: Search */
+/* Climbing stairs with search */
 fn climbing_stairs_dfs(n: usize) -> i32 {
     dfs(n)
 }
 
-/* Driver Code */
+/* Driver code */
 pub fn main() {
     let n: usize = 9;
 
     let res = climbing_stairs_dfs(n);
-    println!("Climbing {n} stairs has {res} solutions");
+    println!("Climbing {n} stairs: {res} ways");
 }

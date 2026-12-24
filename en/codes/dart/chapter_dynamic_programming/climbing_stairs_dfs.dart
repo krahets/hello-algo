@@ -6,22 +6,22 @@
 
 /* Search */
 int dfs(int i) {
-  // Known dp[1] and dp[2], return them
+  // Return the known value for dp[1] or dp[2]
   if (i == 1 || i == 2) return i;
   // dp[i] = dp[i-1] + dp[i-2]
   int count = dfs(i - 1) + dfs(i - 2);
   return count;
 }
 
-/* Climbing stairs: Search */
+/* Climbing stairs with search */
 int climbingStairsDFS(int n) {
   return dfs(n);
 }
 
-/* Driver Code */
+/* Driver code */
 void main() {
   int n = 9;
 
   int res = climbingStairsDFS(n);
-  print("Climbing $n stairs has $res solutions");
+  print("Climbing $n stairs: $res ways");
 }

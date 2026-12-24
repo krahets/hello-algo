@@ -6,24 +6,24 @@
 
 #include "../utils/common.hpp"
 
-/* ドライバーコード */
+/* 実行例 */
 int main() {
     int num = 3;
     size_t hashNum = hash<int>()(num);
-    cout << "The hash value of integer " << num << " is " << hashNum << "\n";
+    cout << "整数 " << num << " のハッシュ値は " << hashNum << "\n";
 
     bool bol = true;
     size_t hashBol = hash<bool>()(bol);
-    cout << "The hash value of boolean " << bol << " is " << hashBol << "\n";
+    cout << "真偽値 " << bol << " のハッシュ値は " << hashBol << "\n";
 
     double dec = 3.14159;
     size_t hashDec = hash<double>()(dec);
-    cout << "The hash value of decimal " << dec << " is " << hashDec << "\n";
+    cout << "浮動小数点数 " << dec << " のハッシュ値は " << hashDec << "\n";
 
-    string str = "Hello algorithm";
+    string str = "Hello 算法";
     size_t hashStr = hash<string>()(str);
-    cout << "The hash value of string " << str << " is " << hashStr << "\n";
+    cout << "文字列 " << str << " のハッシュ値は " << hashStr << "\n";
 
-    // C++では、組み込みのstd:hash()は基本データ型のハッシュ値のみを提供
-    // 配列やオブジェクトのハッシュ値計算は手動で実装する必要がある
+    // C++ の標準の std::hash() でハッシュ値を計算できるのは、基本型と一部の標準ライブラリの型（std::string など）に限られる
+    // 配列やオブジェクトのハッシュ値の計算は自分で実装する必要がある
 }

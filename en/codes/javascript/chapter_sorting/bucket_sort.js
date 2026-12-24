@@ -6,25 +6,25 @@
 
 /* Bucket sort */
 function bucketSort(nums) {
-    // Initialize k = n/2 buckets, expected to allocate 2 elements per bucket
+    // Initialize k = n/2 buckets, expecting 2 elements per bucket
     const k = nums.length / 2;
     const buckets = [];
     for (let i = 0; i < k; i++) {
         buckets.push([]);
     }
-    // 1. Distribute array elements into various buckets
+    // 1. Distribute the array elements among the buckets
     for (const num of nums) {
-        // Input data range is [0, 1), use num * k to map to index range [0, k-1]
+        // For inputs in [0, 1), use num * k to map each value to an index in [0, k-1]
         const i = Math.floor(num * k);
         // Add num to bucket i
         buckets[i].push(num);
     }
     // 2. Sort each bucket
     for (const bucket of buckets) {
-        // Use built-in sorting function, can also replace with other sorting algorithms
+        // Use the built-in sort or another sorting algorithm
         bucket.sort((a, b) => a - b);
     }
-    // 3. Traverse buckets to merge results
+    // 3. Traverse the buckets to combine the results
     let i = 0;
     for (const bucket of buckets) {
         for (const num of bucket) {

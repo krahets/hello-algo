@@ -10,10 +10,10 @@ namespace hello_algo.chapter_hashing;
 class HashMapOpenAddressing {
     int size; // Number of key-value pairs
     int capacity = 4; // Hash table capacity
-    double loadThres = 2.0 / 3.0; // Load factor threshold for triggering expansion
-    int extendRatio = 2; // Expansion multiplier
+    double loadThres = 2.0 / 3.0; // Load factor threshold for resizing
+    int extendRatio = 2; // Growth factor
     Pair[] buckets; // Bucket array
-    Pair TOMBSTONE = new(-1, "-1"); // Removal marker
+    Pair TOMBSTONE = new(-1, "-1"); // Deletion marker
 
     /* Constructor */
     public HashMapOpenAddressing() {
@@ -31,83 +31,82 @@ class HashMapOpenAddressing {
         return (double)size / capacity;
     }
 
-    /* Search for bucket index corresponding to key */
+    /* Find the bucket index for key */
     int FindBucket(int key) {
         int index = HashFunc(key);
         int firstTombstone = -1;
-        // Linear probing, break when encountering an empty bucket
-        while (buckets[index] != null) {
-            // If key is encountered, return the corresponding bucket index
-            if (buckets[index].key == key) {
-                // If a removal marker was encountered before, move the key-value pair to that index
+        for (int i = 0; i < capacity; i++) {
+            Pair bucket = buckets[index];
+            if (bucket == null) break;
+            // Record the first deletion marker encountered
+            if (bucket == TOMBSTONE) {
+                if (firstTombstone == -1) firstTombstone = index;
+            } else if (bucket.key == key) {
+                // If a deletion marker was found earlier, move the pair to that index
                 if (firstTombstone != -1) {
-                    buckets[firstTombstone] = buckets[index];
+                    buckets[firstTombstone] = bucket;
                     buckets[index] = TOMBSTONE;
-                    return firstTombstone; // Return the moved bucket index
+                    return firstTombstone; // Return the new bucket index
                 }
-                return index; // Return bucket index
+                return index; // Return the bucket index
             }
-            // Record the first removal marker encountered
-            if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                firstTombstone = index;
-            }
-            // Calculate bucket index, wrap around to the head if past the tail
+            // Compute the next bucket index, wrapping to the start at the end
             index = (index + 1) % capacity;
         }
-        // If key does not exist, return the index for insertion
+        // If key is absent, return the index for insertion
         return firstTombstone == -1 ? index : firstTombstone;
     }
 
-    /* Query operation */
+    /* Look up a value */
     public string? Get(int key) {
-        // Search for bucket index corresponding to key
+        // Find the bucket index for key
         int index = FindBucket(key);
-        // If key-value pair is found, return corresponding val
+        // If the pair is found, return its val
         if (buckets[index] != null && buckets[index] != TOMBSTONE) {
             return buckets[index].val;
         }
-        // If key-value pair does not exist, return null
+        // Return null if the pair is absent
         return null;
     }
 
-    /* Add operation */
+    /* Insert a key-value pair */
     public void Put(int key, string val) {
-        // When load factor exceeds threshold, perform expansion
+        // Expand the table when the load factor exceeds the threshold
         if (LoadFactor() > loadThres) {
             Extend();
         }
-        // Search for bucket index corresponding to key
+        // Find the bucket index for key
         int index = FindBucket(key);
-        // If key-value pair is found, overwrite val and return
+        // If the pair is found, overwrite val and return
         if (buckets[index] != null && buckets[index] != TOMBSTONE) {
             buckets[index].val = val;
             return;
         }
-        // If key-value pair does not exist, add the key-value pair
+        // If the pair is absent, insert it
         buckets[index] = new Pair(key, val);
         size++;
     }
 
-    /* Remove operation */
+    /* Remove a key-value pair */
     public void Remove(int key) {
-        // Search for bucket index corresponding to key
+        // Find the bucket index for key
         int index = FindBucket(key);
-        // If key-value pair is found, overwrite it with removal marker
+        // If the pair is found, replace it with a deletion marker
         if (buckets[index] != null && buckets[index] != TOMBSTONE) {
             buckets[index] = TOMBSTONE;
             size--;
         }
     }
 
-    /* Expand hash table */
+    /* Expand the hash table */
     void Extend() {
-        // Temporarily store the original hash table
+        // Save the original hash table
         Pair[] bucketsTmp = buckets;
-        // Initialize expanded new hash table
+        // Initialize the larger hash table
         capacity *= extendRatio;
         buckets = new Pair[capacity];
         size = 0;
-        // Move key-value pairs from original hash table to new hash table
+        // Move the key-value pairs from the old table into the new one
         foreach (Pair pair in bucketsTmp) {
             if (pair != null && pair != TOMBSTONE) {
                 Put(pair.key, pair.val);
@@ -115,7 +114,7 @@ class HashMapOpenAddressing {
         }
     }
 
-    /* Print hash table */
+    /* Print the hash table */
     public void Print() {
         foreach (Pair pair in buckets) {
             if (pair == null) {
@@ -132,28 +131,28 @@ class HashMapOpenAddressing {
 public class hash_map_open_addressing {
     [Test]
     public void Test() {
-        /* Initialize hash table */
+        /* Initialize the hash table */
         HashMapOpenAddressing map = new();
 
-        /* Add operation */
-        // Add key-value pair (key, value) to the hash table
+        /* Insert a key-value pair */
+        // Insert the pair (key, value) into the hash table
         map.Put(12836, "Xiao Ha");
         map.Put(15937, "Xiao Luo");
         map.Put(16750, "Xiao Suan");
         map.Put(13276, "Xiao Fa");
         map.Put(10583, "Xiao Ya");
-        Console.WriteLine("\nAfter adding is complete, hash table is\nKey -> Value");
+        Console.WriteLine("\nHash table after insertion:\nKey -> Value");
         map.Print();
 
-        /* Query operation */
-        // Input key into hash table to get value
+        /* Look up a value */
+        // Look up key in the hash table to get value
         string? name = map.Get(13276);
-        Console.WriteLine("\nInput student ID 13276, query name " + name);
+        Console.WriteLine("\nName for student ID 13276: " + name);
 
-        /* Remove operation */
-        // Remove key-value pair (key, value) from hash table
+        /* Remove a key-value pair */
+        // Remove the pair (key, value) from the hash table
         map.Remove(16750);
-        Console.WriteLine("\nAfter removing 16750, hash table is\nKey -> Value");
+        Console.WriteLine("\nHash table after removing 16750:\nKey -> Value");
         map.Print();
     }
 }

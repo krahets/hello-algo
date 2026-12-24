@@ -1,73 +1,73 @@
-# Top-K Problem
+# The top-k problem
 
 !!! question
 
-    Given an unordered array `nums` of length $n$, return the largest $k$ elements in the array.
+    Given an unsorted array `nums` of length $n$ and an integer $k$ with $0 \le k \le n$, return the $k$ largest elements of the array.
 
-For this problem, we'll first introduce two solutions with relatively straightforward approaches, then introduce a more efficient heap-based solution.
+If $k = 0$, return an empty result. We begin with two straightforward solutions, then consider a more efficient approach using a heap.
 
-## Method 1: Iterative Selection
+## Method 1: repeated selection
 
-We can perform $k$ rounds of traversal as shown in the figure below, extracting the $1^{st}$, $2^{nd}$, $\dots$, $k^{th}$ largest elements in each round, with a time complexity of $O(nk)$.
+Make $k$ passes over the array, as shown below. On successive passes, extract the elements with descending ranks $1$, $2$, $\dots$, $k$. This takes $O(nk)$ time.
 
-This method is only suitable when $k \ll n$, because when $k$ is close to $n$, the time complexity approaches $O(n^2)$, which is very time-consuming.
+This method is suitable only when $k \ll n$. As $k$ approaches $n$, the time complexity approaches $O(n^2)$, making the method very slow.
 
-![Traversing to find the largest k elements](top_k.assets/top_k_traversal.png)
+![Finding the k largest elements by repeated scans](top_k.assets/top_k_traversal.svg)
 
 !!! tip
 
-    When $k = n$, we can obtain a complete sorted sequence, which is equivalent to the "selection sort" algorithm.
+    When $k = n$, the result is a fully sorted sequence. The algorithm is then equivalent to selection sort.
 
-## Method 2: Sorting
+## Method 2: sorting
 
-As shown in the figure below, we can first sort the array `nums`, then return the rightmost $k$ elements, with a time complexity of $O(n \log n)$.
+As the figure shows, we can sort the array `nums` and return the rightmost $k$ elements. This takes $O(n \log n)$ time.
 
-Clearly, this method "overachieves" the task, as we only need to find the largest $k$ elements, without needing to sort the other elements.
+This method does more work than necessary. We only need the $k$ largest elements and have no need to sort the rest.
 
-![Sorting to find the largest k elements](top_k.assets/top_k_sorting.png)
+![Finding the k largest elements by sorting](top_k.assets/top_k_sorting.svg)
 
-## Method 3: Heap
+## Method 3: using a heap
 
-We can solve the Top-k problem more efficiently using heaps, with the process shown in the figure below.
+A heap can solve the top-k problem more efficiently, as shown in the figure below.
 
-1. Initialize a min heap, where the heap top element is the smallest.
-2. First, insert the first $k$ elements of the array into the heap in sequence.
-3. Starting from the $(k + 1)^{th}$ element, if the current element is greater than the heap top element, remove the heap top element and insert the current element into the heap.
-4. After traversal is complete, the heap contains the largest $k$ elements.
+1. Initialize a min-heap, whose root holds its smallest element.
+2. Push the first $k$ array elements onto the heap in order.
+3. Starting with element number $k + 1$, compare each element with the root. If it is larger, pop the root and push the current element.
+4. After the traversal, the heap contains the $k$ largest elements.
 
 === "<1>"
-    ![Finding the largest k elements using a heap](top_k.assets/top_k_heap_step1.png)
+    ![Finding the k largest elements using a heap](top_k.assets/top_k_heap_step1.svg)
 
 === "<2>"
-    ![top_k_heap_step2](top_k.assets/top_k_heap_step2.png)
+    ![top_k_heap_step2](top_k.assets/top_k_heap_step2.svg)
 
 === "<3>"
-    ![top_k_heap_step3](top_k.assets/top_k_heap_step3.png)
+    ![top_k_heap_step3](top_k.assets/top_k_heap_step3.svg)
 
 === "<4>"
-    ![top_k_heap_step4](top_k.assets/top_k_heap_step4.png)
+    ![top_k_heap_step4](top_k.assets/top_k_heap_step4.svg)
 
 === "<5>"
-    ![top_k_heap_step5](top_k.assets/top_k_heap_step5.png)
+    ![top_k_heap_step5](top_k.assets/top_k_heap_step5.svg)
 
 === "<6>"
-    ![top_k_heap_step6](top_k.assets/top_k_heap_step6.png)
+    ![top_k_heap_step6](top_k.assets/top_k_heap_step6.svg)
 
 === "<7>"
-    ![top_k_heap_step7](top_k.assets/top_k_heap_step7.png)
+    ![top_k_heap_step7](top_k.assets/top_k_heap_step7.svg)
 
 === "<8>"
-    ![top_k_heap_step8](top_k.assets/top_k_heap_step8.png)
+    ![top_k_heap_step8](top_k.assets/top_k_heap_step8.svg)
 
 === "<9>"
-    ![top_k_heap_step9](top_k.assets/top_k_heap_step9.png)
+    ![top_k_heap_step9](top_k.assets/top_k_heap_step9.svg)
 
-Example code is as follows:
+Here is the implementation:
 
 ```src
 [file]{top_k}-[class]{}-[func]{top_k_heap}
 ```
 
-A total of $n$ rounds of heap insertions and removals are performed, with the heap's maximum length being $k$, so the time complexity is $O(n \log k)$. This method is very efficient; when $k$ is small, the time complexity approaches $O(n)$; when $k$ is large, the time complexity does not exceed $O(n \log n)$.
+For $k = 0$, we return an empty result in $O(1)$ time. For $k = 1$, finding the maximum takes $O(n)$ time. For $k \ge 2$, we scan all $n$ elements and keep at most $k$ of them in the heap. Each push or pop takes at most $O(\log k)$ time, so the total time complexity is $O(n \log k)$.
 
-Additionally, this method is suitable for dynamic data stream scenarios. By continuously adding data, we can maintain the elements in the heap, thus achieving dynamic updates of the largest $k$ elements.
+This method also works with a data stream. As new values arrive, we can keep updating the heap so that it always contains the $k$ largest elements seen so far.

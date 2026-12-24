@@ -6,26 +6,26 @@
 
 import utils
 
-/* Stack based on linked list implementation */
+/* Stack backed by a linked list */
 class LinkedListStack {
-    private var _peek: ListNode? // Use head node as stack top
-    private var _size: Int // Stack length
+    private var _peek: ListNode? // Use the head node as the top of the stack
+    private var _size: Int // Stack size
 
     init() {
         _size = 0
     }
 
-    /* Get the length of the stack */
+    /* Get the stack size */
     func size() -> Int {
         _size
     }
 
-    /* Check if the stack is empty */
+    /* Check whether the stack is empty */
     func isEmpty() -> Bool {
         size() == 0
     }
 
-    /* Push */
+    /* Push an element onto the stack */
     func push(num: Int) {
         let node = ListNode(x: num)
         node.next = _peek
@@ -33,7 +33,7 @@ class LinkedListStack {
         _size += 1
     }
 
-    /* Pop */
+    /* Remove and return the top element */
     @discardableResult
     func pop() -> Int {
         let num = peek()
@@ -42,7 +42,7 @@ class LinkedListStack {
         return num
     }
 
-    /* Return list for printing */
+    /* Peek at the top element */
     func peek() -> Int {
         if isEmpty() {
             fatalError("Stack is empty")
@@ -50,7 +50,7 @@ class LinkedListStack {
         return _peek!.val
     }
 
-    /* Convert List to Array and return */
+    /* Return the linked list elements as an array */
     func toArray() -> [Int] {
         var node = _peek
         var res = Array(repeating: 0, count: size())
@@ -64,33 +64,33 @@ class LinkedListStack {
 
 @main
 enum _LinkedListStack {
-    /* Driver Code */
+    /* Driver code */
     static func main() {
-        /* Access top of the stack element */
+        /* Initialize the stack */
         let stack = LinkedListStack()
 
-        /* Elements push onto stack */
+        /* Push elements onto the stack */
         stack.push(num: 1)
         stack.push(num: 3)
         stack.push(num: 2)
         stack.push(num: 5)
         stack.push(num: 4)
-        print("Stack stack = \(stack.toArray())")
+        print("stack = \(stack.toArray())")
 
-        /* Return list for printing */
+        /* Peek at the top element */
         let peek = stack.peek()
-        print("Top element peek = \(peek)")
+        print("Top element (peek) = \(peek)")
 
-        /* Element pop from stack */
+        /* Pop the top element */
         let pop = stack.pop()
-        print("Pop element pop = \(pop), after pop stack = \(stack.toArray())")
+        print("Popped element (pop) = \(pop), stack after the pop = \(stack.toArray())")
 
-        /* Get the length of the stack */
+        /* Get the stack size */
         let size = stack.size()
-        print("Stack length size = \(size)")
+        print("Stack size = \(size)")
 
-        /* Check if empty */
+        /* Check whether the stack is empty */
         let isEmpty = stack.isEmpty()
-        print("Is stack empty = \(isEmpty)")
+        print("Stack is empty = \(isEmpty)")
     }
 }

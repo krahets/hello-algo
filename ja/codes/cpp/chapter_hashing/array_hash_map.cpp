@@ -6,7 +6,7 @@
 
 #include "../utils/common.hpp"
 
-/* キー値ペア */
+/* キーと値のペア */
 struct Pair {
   public:
     int key;
@@ -17,19 +17,19 @@ struct Pair {
     }
 };
 
-/* 配列実装に基づくハッシュテーブル */
+/* 配列で実装したハッシュ表 */
 class ArrayHashMap {
   private:
     vector<Pair *> buckets;
 
   public:
     ArrayHashMap() {
-        // 配列を初期化、100個のバケットを含む
+        // 100 個のバケットを持つ配列を初期化する
         buckets = vector<Pair *>(100);
     }
 
     ~ArrayHashMap() {
-        // メモリを解放
+        // メモリを解放する
         for (const auto &bucket : buckets) {
             delete bucket;
         }
@@ -42,7 +42,7 @@ class ArrayHashMap {
         return index;
     }
 
-    /* クエリ操作 */
+    /* 検索 */
     string get(int key) {
         int index = hashFunc(key);
         Pair *pair = buckets[index];
@@ -51,22 +51,22 @@ class ArrayHashMap {
         return pair->val;
     }
 
-    /* 追加操作 */
+    /* 追加 */
     void put(int key, string val) {
         Pair *pair = new Pair(key, val);
         int index = hashFunc(key);
         buckets[index] = pair;
     }
 
-    /* 削除操作 */
+    /* 削除 */
     void remove(int key) {
         int index = hashFunc(key);
-        // メモリを解放してnullptrに設定
+        // メモリを解放し、ポインタを nullptr にする
         delete buckets[index];
         buckets[index] = nullptr;
     }
 
-    /* すべてのキー値ペアを取得 */
+    /* キーと値のペアをすべて取得する */
     vector<Pair *> pairSet() {
         vector<Pair *> pairSet;
         for (Pair *pair : buckets) {
@@ -77,7 +77,7 @@ class ArrayHashMap {
         return pairSet;
     }
 
-    /* すべてのキーを取得 */
+    /* すべてのキーを取得する */
     vector<int> keySet() {
         vector<int> keySet;
         for (Pair *pair : buckets) {
@@ -88,7 +88,7 @@ class ArrayHashMap {
         return keySet;
     }
 
-    /* すべての値を取得 */
+    /* すべての値を取得する */
     vector<string> valueSet() {
         vector<string> valueSet;
         for (Pair *pair : buckets) {
@@ -99,7 +99,7 @@ class ArrayHashMap {
         return valueSet;
     }
 
-    /* ハッシュテーブルを印刷 */
+    /* ハッシュ表を表示する */
     void print() {
         for (Pair *kv : pairSet()) {
             cout << kv->key << " -> " << kv->val << endl;
@@ -107,4 +107,4 @@ class ArrayHashMap {
     }
 };
 
-// テストケースはarray_hash_map_test.cppを参照
+// テスト例は array_hash_map_test.cpp を参照

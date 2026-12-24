@@ -5,8 +5,8 @@
 package chapter_array_and_linkedlist
 
 /**
-We treat Go Slice as Array here. This reduces
-the learning cost and allows us to focus on data structures and algorithms.
+Here we treat Go slices as arrays. This simplifies the examples
+so we can focus on data structures and algorithms.
 */
 
 import (
@@ -16,35 +16,35 @@ import (
 
 /* Driver Code */
 func TestArray(t *testing.T) {
-	/* Initialize array */
+	/* Initialize the array */
 	var arr [5]int
 	fmt.Println("Array arr =", arr)
-	// In Go, specifying length ([5]int) creates an array, not specifying length ([]int) creates a slice
-	// Since Go arrays are designed to have their length determined at compile time, only constants can be used to specify the length
-	// For convenience in implementing the extend() function, slices are treated as arrays below
+	// In Go, specifying the length ([5]int) gives an array, while omitting it ([]int) gives a slice
+	// Go fixes array lengths at compile time, so the length must be a constant
+	// To simplify the extend() function for extending an array, we use a slice as the array below
 	nums := []int{1, 3, 2, 5, 4}
 	fmt.Println("Array nums =", nums)
 
-	/* Insert element */
+	/* Random access */
 	randomNum := randomAccess(nums)
-	fmt.Println("Get random element in nums", randomNum)
+	fmt.Println("Random element from nums:", randomNum)
 
-	/* Traverse array */
+	/* Extend the array */
 	nums = extend(nums, 3)
-	fmt.Println("Extend array length to 8, get nums =", nums)
+	fmt.Println("After extending the array to length 8, nums =", nums)
 
-	/* Insert element */
+	/* Insert an element */
 	insert(nums, 6, 3)
-	fmt.Println("Insert number 6 at index 3, get nums =", nums)
+	fmt.Println("After inserting 6 at index 3, nums =", nums)
 
-	/* Remove element */
+	/* Remove an element */
 	remove(nums, 2)
-	fmt.Println("Remove element at index 2, get nums =", nums)
+	fmt.Println("After removing the element at index 2, nums =", nums)
 
-	/* Traverse array */
+	/* Traverse the array */
 	traverse(nums)
 
-	/* Find element */
+	/* Find an element */
 	index := find(nums, 3)
-	fmt.Println("Find element 3 in nums, get index =", index)
+	fmt.Println("Index of 3 in nums =", index)
 }

@@ -4,7 +4,7 @@
  * Author: yuan0221 (yl1452491917@gmail.com)
  */
 
-/* Backtracking algorithm: Subset sum I */
+/* Backtracking: subset sum I */
 function backtrack(
     state: number[],
     target: number,
@@ -12,41 +12,41 @@ function backtrack(
     choices: number[],
     res: number[][]
 ): void {
-    // When the subset sum equals target, record the solution
+    // Record a solution when the subset sums to target
     if (total === target) {
         res.push([...state]);
         return;
     }
-    // Traverse all choices
+    // Try each choice
     for (let i = 0; i < choices.length; i++) {
-        // Pruning: if the subset sum exceeds target, skip this choice
+        // Prune: skip choices that would take the subset sum over target
         if (total + choices[i] > target) {
             continue;
         }
-        // Attempt: make choice, update element sum total
+        // Make a choice and update the running sum total
         state.push(choices[i]);
-        // Proceed to the next round of selection
+        // Make the next choice
         backtrack(state, target, total + choices[i], choices, res);
-        // Backtrack: undo choice, restore to previous state
+        // Backtrack: undo the choice to restore the previous state
         state.pop();
     }
 }
 
 /* Solve subset sum I (including duplicate subsets) */
 function subsetSumINaive(nums: number[], target: number): number[][] {
-    const state = []; // State (subset)
+    const state = []; // State (current subset)
     const total = 0; // Subset sum
-    const res = []; // Result list (subset list)
+    const res = []; // Results (list of subsets)
     backtrack(state, target, total, nums, res);
     return res;
 }
 
-/* Driver Code */
+/* Driver code */
 const nums = [3, 4, 5];
 const target = 9;
 const res = subsetSumINaive(nums, target);
 console.log(`Input array nums = ${JSON.stringify(nums)}, target = ${target}`);
-console.log(`All subsets with sum equal to ${target} res = ${JSON.stringify(res)}`);
-console.log('Please note that this method outputs results containing duplicate sets');
+console.log(`Subsets that sum to ${target}: res = ${JSON.stringify(res)}`);
+console.log('This method returns duplicate subsets');
 
 export {};

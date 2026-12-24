@@ -4,27 +4,27 @@
 
 package chapter_backtracking
 
-/* Backtracking algorithm: Permutations II */
+/* Backtracking: permutations II */
 func backtrackII(state *[]int, choices *[]int, selected *[]bool, res *[][]int) {
-	// When the state length equals the number of elements, record the solution
+	// Record a solution when the state contains all the elements
 	if len(*state) == len(*choices) {
 		newState := append([]int{}, *state...)
 		*res = append(*res, newState)
 	}
-	// Traverse all choices
+	// Try each choice
 	duplicated := make(map[int]struct{}, 0)
 	for i := 0; i < len(*choices); i++ {
 		choice := (*choices)[i]
-		// Pruning: do not allow repeated selection of elements and do not allow repeated selection of equal elements
+		// Skip elements already in use and values already tried at this level
 		if _, ok := duplicated[choice]; !ok && !(*selected)[i] {
-			// Attempt: make choice, update state
-			// Record the selected element value
+			// Make a choice and update the state
+			// Track values already tried
 			duplicated[choice] = struct{}{}
 			(*selected)[i] = true
 			*state = append(*state, choice)
-			// Proceed to the next round of selection
+			// Make the next choice
 			backtrackII(state, choices, selected, res)
-			// Backtrack: undo choice, restore to previous state
+			// Backtrack: undo the choice to restore the previous state
 			(*selected)[i] = false
 			*state = (*state)[:len(*state)-1]
 		}

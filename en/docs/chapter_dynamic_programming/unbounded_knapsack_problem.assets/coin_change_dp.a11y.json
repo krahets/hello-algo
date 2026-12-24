@@ -1,0 +1,950 @@
+{
+  "animations": {
+    "coin-change-dp": {
+      "kind": "source-frames",
+      "states": [
+        {
+          "frame_id": "source-426",
+          "id": "step-1"
+        },
+        {
+          "frame_id": "source-427",
+          "id": "step-2"
+        },
+        {
+          "frame_id": "source-428",
+          "id": "step-3"
+        },
+        {
+          "frame_id": "source-429",
+          "id": "step-4"
+        },
+        {
+          "frame_id": "source-430",
+          "id": "step-5"
+        },
+        {
+          "frame_id": "source-431",
+          "id": "step-6"
+        },
+        {
+          "frame_id": "source-432",
+          "id": "step-7"
+        },
+        {
+          "frame_id": "source-433",
+          "id": "step-8"
+        },
+        {
+          "frame_id": "source-434",
+          "id": "step-9"
+        },
+        {
+          "frame_id": "source-435",
+          "id": "step-10"
+        },
+        {
+          "frame_id": "source-436",
+          "id": "step-11"
+        },
+        {
+          "frame_id": "source-437",
+          "id": "step-12"
+        },
+        {
+          "frame_id": "source-438",
+          "id": "step-13"
+        },
+        {
+          "frame_id": "source-439",
+          "id": "step-14"
+        },
+        {
+          "frame_id": "source-440",
+          "id": "step-15"
+        }
+      ]
+    }
+  },
+  "context": [
+    "The available denominations are 1, 2, and 5 yuan (3 types, each reusable). The target is 4 yuan. State dp[i, a] is the minimum coin count to make amount a exactly using the first i denominations. The two-dimensional dp table has 4 rows (i from 0 to 3) and 5 columns (a from 0 to 4).",
+    "MAX = target amount + 1 = 5 marks an unreachable state (no solution). It is not a count of 5 coins. Amount 0 needs no coins, so the first column has boundary value 0. With no denominations (i = 0), every positive amount is unreachable."
+  ],
+  "description": [
+    "Create a 4×5 zero table. Set the first-row positive amounts dp[0, 1] through dp[0, 4] to the unreachable marker MAX = 5. Keep the first column dp[0, 0] through dp[3, 0] at the valid boundary value 0. Fill rows i = 1 through 3, visiting a = 1 through 4 in each. If the denomination exceeds a, skip it and copy dp[i - 1, a] from above. Otherwise, compare dp[i - 1, a] above (skip) with dp[i, a - denomination] + 1 from the left in this row (take one coin) and choose the smaller count. Reading the current row allows reuse of the same denomination.",
+    "Each step includes a complete dp table named for its step and action. Row headers give i and the available denominations, and column headers give the amount. The first column is labeled “boundary set,” and unreachable first-row cells are labeled “MAX, unreachable boundary.” Earlier results are “computed.” An “uncomputed initial value” is a placeholder, not a minimum count. A newly calculated cell is labeled “written this step.” The final step labels the bottom-right cell “return value.” The step 15 table contains all final values."
+  ],
+  "frames": [
+    {
+      "announcement": "Create the initial 4×5 dp table of zeros, ready to set the first-row unreachable boundary to MAX.",
+      "book_path": "chapter_dynamic_programming/unbounded_knapsack_problem.assets/coin_change_dp_step1.png",
+      "explanation": "For 3 denominations (1, 2, 5) and target 4, create a 4×5 dp table (rows i = 0–3, columns a = 0–4). All entries initially default to 0. In the first column, 0 is already the correct boundary: zero coins make 0 yuan. Zeros at positive amounts are uncomputed placeholders. The first-row unreachable boundary will be set to MAX next.",
+      "id": "source-426",
+      "key_state": "Initial 4×5 zero table: the first column has boundary value 0. Positive amounts hold initial placeholders of 0 until the first-row MAX boundary is set.",
+      "state_tables": [
+        {
+          "caption": "Coin change, step 1: complete dp table after zero initialization (MAX=5 means unreachable)",
+          "headers": [
+            "First i coin types and available denominations",
+            "Amount 0",
+            "Amount 1",
+            "Amount 2",
+            "Amount 3",
+            "Amount 4"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "i=0, no coins",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "i=1, denomination 1",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "i=2, denominations 1 and 2",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "i=3, denominations 1, 2, and 5",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Create an initial 4×5 dp table of zeros"
+    },
+    {
+      "announcement": "Set positive amounts in the first row to the unreachable marker MAX = 5. Keep the first column at its boundary value of 0.",
+      "book_path": "chapter_dynamic_programming/unbounded_knapsack_problem.assets/coin_change_dp_step2.png",
+      "explanation": "With no coins (i = 0), no positive amount can be made. Set dp[0, 1] through dp[0, 4] in the first row to MAX = 5, meaning no solution, not a count of 5. Amount a = 0 needs zero coins, so dp[0, 0] through dp[3, 0] in the first column keep their boundary value 0. Zeros for positive amounts in rows 1–3 are still uncomputed placeholders.",
+      "id": "source-427",
+      "key_state": "Boundaries set: dp[0, 1] through dp[0, 4] in the first row equal MAX (5, unreachable). The first column is 0. The 12 interior cells await calculation.",
+      "state_tables": [
+        {
+          "caption": "Coin change, step 2: complete dp table after boundary initialization (MAX=5 means unreachable)",
+          "headers": [
+            "First i coin types and available denominations",
+            "Amount 0",
+            "Amount 1",
+            "Amount 2",
+            "Amount 3",
+            "Amount 4"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "i=0, no coins",
+              "0, boundary set",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary"
+            ],
+            [
+              "i=1, denomination 1",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "i=2, denominations 1 and 2",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "i=3, denominations 1, 2, and 5",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Set positive amounts in the first row to the unreachable boundary MAX = 5"
+    },
+    {
+      "announcement": "Calculate dp[1, 1] (denomination 1, amount 1): add 1 to dp[1, 0] in this row to get 1 coin.",
+      "book_path": "chapter_dynamic_programming/unbounded_knapsack_problem.assets/coin_change_dp_step3.png",
+      "explanation": "For the first denomination (1), calculate dp[1, 1] at a = 1. Skipping this coin gives dp[0, 1] = MAX (5, unreachable) from above. Taking a 1-yuan coin adds 1 to the boundary dp[1, 0] = 0 on the left in this row, giving 1. Write min(MAX, 1) = 1 to dp[1, 1]. This uses 1 one-yuan coin.",
+      "id": "source-428",
+      "key_state": "dp[1, 1] (denomination 1, amount 1): min(MAX, dp[1, 0] + 1) = 1, a minimum of 1 coin.",
+      "state_tables": [
+        {
+          "caption": "Coin change, step 3: complete dp table after calculating dp[1, 1] (MAX=5 means unreachable)",
+          "headers": [
+            "First i coin types and available denominations",
+            "Amount 0",
+            "Amount 1",
+            "Amount 2",
+            "Amount 3",
+            "Amount 4"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "i=0, no coins",
+              "0, boundary set",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary"
+            ],
+            [
+              "i=1, denomination 1",
+              "0, boundary set",
+              "1, written this step",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "i=2, denominations 1 and 2",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "i=3, denominations 1, 2, and 5",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[1, 1] (denomination 1, amount 1): minimum 1 coin"
+    },
+    {
+      "announcement": "Calculate dp[1, 2] (denomination 1, amount 2): add 1 to dp[1, 1] in this row to get 2 coins.",
+      "book_path": "chapter_dynamic_programming/unbounded_knapsack_problem.assets/coin_change_dp_step4.png",
+      "explanation": "For the first denomination (1), calculate dp[1, 2] at a = 2. Skipping this coin gives dp[0, 2] = MAX (unreachable) from above. Taking a 1-yuan coin adds 1 to the value dp[1, 1] = 1 on the left in this row, giving 2. Write min(MAX, 2) = 2 to dp[1, 2]. This uses 2 one-yuan coins.",
+      "id": "source-429",
+      "key_state": "dp[1, 2] (denomination 1, amount 2): min(MAX, dp[1, 1] + 1) = 2, a minimum of 2 coins.",
+      "state_tables": [
+        {
+          "caption": "Coin change, step 4: complete dp table after calculating dp[1, 2] (MAX=5 means unreachable)",
+          "headers": [
+            "First i coin types and available denominations",
+            "Amount 0",
+            "Amount 1",
+            "Amount 2",
+            "Amount 3",
+            "Amount 4"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "i=0, no coins",
+              "0, boundary set",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary"
+            ],
+            [
+              "i=1, denomination 1",
+              "0, boundary set",
+              "1, computed",
+              "2, written this step",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "i=2, denominations 1 and 2",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "i=3, denominations 1, 2, and 5",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[1, 2] (denomination 1, amount 2): minimum 2 coins"
+    },
+    {
+      "announcement": "Calculate dp[1, 3] (denomination 1, amount 3): add 1 to dp[1, 2] in this row to get 3 coins.",
+      "book_path": "chapter_dynamic_programming/unbounded_knapsack_problem.assets/coin_change_dp_step5.png",
+      "explanation": "For the first denomination (1), calculate dp[1, 3] at a = 3. Skipping this coin gives dp[0, 3] = MAX (unreachable) from above. Taking a 1-yuan coin adds 1 to the value dp[1, 2] = 2 on the left in this row, giving 3. Write min(MAX, 3) = 3 to dp[1, 3]. This uses 3 one-yuan coins.",
+      "id": "source-430",
+      "key_state": "dp[1, 3] (denomination 1, amount 3): min(MAX, dp[1, 2] + 1) = 3, a minimum of 3 coins.",
+      "state_tables": [
+        {
+          "caption": "Coin change, step 5: complete dp table after calculating dp[1, 3] (MAX=5 means unreachable)",
+          "headers": [
+            "First i coin types and available denominations",
+            "Amount 0",
+            "Amount 1",
+            "Amount 2",
+            "Amount 3",
+            "Amount 4"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "i=0, no coins",
+              "0, boundary set",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary"
+            ],
+            [
+              "i=1, denomination 1",
+              "0, boundary set",
+              "1, computed",
+              "2, computed",
+              "3, written this step",
+              "0, uncomputed initial value"
+            ],
+            [
+              "i=2, denominations 1 and 2",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "i=3, denominations 1, 2, and 5",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[1, 3] (denomination 1, amount 3): minimum 3 coins"
+    },
+    {
+      "announcement": "Calculate dp[1, 4] (denomination 1, amount 4): add 1 to dp[1, 3] in this row to get 4 coins. This completes row 1.",
+      "book_path": "chapter_dynamic_programming/unbounded_knapsack_problem.assets/coin_change_dp_step6.png",
+      "explanation": "For the first denomination (1), calculate dp[1, 4] at a = 4. Skipping this coin gives dp[0, 4] = MAX (unreachable) from above. Taking a 1-yuan coin adds 1 to the value dp[1, 3] = 3 on the left in this row, giving 4. Write min(MAX, 4) = 4 to dp[1, 4]. This uses 4 one-yuan coins. This completes row 1.",
+      "id": "source-431",
+      "key_state": "dp[1, 4] (denomination 1, amount 4): min(MAX, dp[1, 3] + 1) = 4, a minimum of 4 coins. This completes row 1.",
+      "state_tables": [
+        {
+          "caption": "Coin change, step 6: complete dp table after calculating dp[1, 4] (MAX=5 means unreachable)",
+          "headers": [
+            "First i coin types and available denominations",
+            "Amount 0",
+            "Amount 1",
+            "Amount 2",
+            "Amount 3",
+            "Amount 4"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "i=0, no coins",
+              "0, boundary set",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary"
+            ],
+            [
+              "i=1, denomination 1",
+              "0, boundary set",
+              "1, computed",
+              "2, computed",
+              "3, computed",
+              "4, written this step"
+            ],
+            [
+              "i=2, denominations 1 and 2",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "i=3, denominations 1, 2, and 5",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[1, 4] (denomination 1, amount 4): minimum 4 coins"
+    },
+    {
+      "announcement": "Calculate dp[2, 1] (denomination 2, amount 1): 2 exceeds 1, so copy 1 from the previous row.",
+      "book_path": "chapter_dynamic_programming/unbounded_knapsack_problem.assets/coin_change_dp_step7.png",
+      "explanation": "Start row 2 with denomination 2 and calculate dp[2, 1] at amount a = 1. A 2-yuan coin exceeds 1 and cannot be taken. Copy dp[1, 1] = 1 from directly above and write dp[2, 1] = 1.",
+      "id": "source-432",
+      "key_state": "dp[2, 1] (denomination 2, amount 1): 2 exceeds 1, so copy dp[1, 1] = 1 from above.",
+      "state_tables": [
+        {
+          "caption": "Coin change, step 7: complete dp table after calculating dp[2, 1] (MAX=5 means unreachable)",
+          "headers": [
+            "First i coin types and available denominations",
+            "Amount 0",
+            "Amount 1",
+            "Amount 2",
+            "Amount 3",
+            "Amount 4"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "i=0, no coins",
+              "0, boundary set",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary"
+            ],
+            [
+              "i=1, denomination 1",
+              "0, boundary set",
+              "1, computed",
+              "2, computed",
+              "3, computed",
+              "4, computed"
+            ],
+            [
+              "i=2, denominations 1 and 2",
+              "0, boundary set",
+              "1, written this step",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "i=3, denominations 1, 2, and 5",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[2, 1] (denomination 2, amount 1): denomination too large, keep 1 coin"
+    },
+    {
+      "announcement": "Calculate dp[2, 2] (denomination 2, amount 2): one 2-yuan coin uses fewer coins than the two needed if we skip it. Write 1.",
+      "book_path": "chapter_dynamic_programming/unbounded_knapsack_problem.assets/coin_change_dp_step8.png",
+      "explanation": "For denomination 2 and amount a = 2, skipping the coin gives dp[1, 2] = 2 from above (two 1-yuan coins). Taking one adds 1 to the boundary dp[2, 0] = 0 on the left in this row, giving 1 (one 2-yuan coin). Write min(2, 1) = 1 to dp[2, 2].",
+      "id": "source-433",
+      "key_state": "dp[2, 2] (denomination 2, amount 2): min(2, dp[2, 0] + 1) = 1, one 2-yuan coin.",
+      "state_tables": [
+        {
+          "caption": "Coin change, step 8: complete dp table after calculating dp[2, 2] (MAX=5 means unreachable)",
+          "headers": [
+            "First i coin types and available denominations",
+            "Amount 0",
+            "Amount 1",
+            "Amount 2",
+            "Amount 3",
+            "Amount 4"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "i=0, no coins",
+              "0, boundary set",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary"
+            ],
+            [
+              "i=1, denomination 1",
+              "0, boundary set",
+              "1, computed",
+              "2, computed",
+              "3, computed",
+              "4, computed"
+            ],
+            [
+              "i=2, denominations 1 and 2",
+              "0, boundary set",
+              "1, computed",
+              "1, written this step",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "i=3, denominations 1, 2, and 5",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[2, 2] (denomination 2, amount 2): take one 2-yuan coin and write 1"
+    },
+    {
+      "announcement": "Calculate dp[2, 3] (denomination 2, amount 3): add one 2-yuan coin to dp[2, 1] = 1 and write the minimum count of 2.",
+      "book_path": "chapter_dynamic_programming/unbounded_knapsack_problem.assets/coin_change_dp_step9.png",
+      "explanation": "For denomination 2 and amount a = 3, skipping the coin gives dp[1, 3] = 3 from above (three 1-yuan coins). Taking one adds 1 to dp[2, 1] = 1 on the left in this row (one 1-yuan coin), giving 2 coins, one of each. Write min(3, 2) = 2 to dp[2, 3].",
+      "id": "source-434",
+      "key_state": "dp[2, 3] (denomination 2, amount 3): min(3, dp[2, 1] + 1) = 2, one 1-yuan coin and one 2-yuan coin.",
+      "state_tables": [
+        {
+          "caption": "Coin change, step 9: complete dp table after calculating dp[2, 3] (MAX=5 means unreachable)",
+          "headers": [
+            "First i coin types and available denominations",
+            "Amount 0",
+            "Amount 1",
+            "Amount 2",
+            "Amount 3",
+            "Amount 4"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "i=0, no coins",
+              "0, boundary set",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary"
+            ],
+            [
+              "i=1, denomination 1",
+              "0, boundary set",
+              "1, computed",
+              "2, computed",
+              "3, computed",
+              "4, computed"
+            ],
+            [
+              "i=2, denominations 1 and 2",
+              "0, boundary set",
+              "1, computed",
+              "1, computed",
+              "2, written this step",
+              "0, uncomputed initial value"
+            ],
+            [
+              "i=3, denominations 1, 2, and 5",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[2, 3] (denomination 2, amount 3): use 1 yuan plus 2 yuan and write 2 coins"
+    },
+    {
+      "announcement": "Calculate dp[2, 4] (denomination 2, amount 4): reuse dp[2, 2] = 1 in this row and add one more 2-yuan coin. Write 2 coins.",
+      "book_path": "chapter_dynamic_programming/unbounded_knapsack_problem.assets/coin_change_dp_step10.png",
+      "explanation": "For denomination 2 and amount a = 4, skipping the coin gives dp[1, 4] = 4 above (four 1-yuan coins). Taking it uses the updated dp[2, 2] = 1 on the left in this row, already containing one 2-yuan coin. Adding another gives 2 coins of 2 yuan. Write min(4, 2) = 2 to dp[2, 4] to finish row 2. Reading from the left in this row permits repeated use of the same denomination.",
+      "id": "source-435",
+      "key_state": "dp[2, 4] (denomination 2, amount 4): reuse dp[2, 2] + 1 = 2 in this row (two 2-yuan coins), completing row 2.",
+      "state_tables": [
+        {
+          "caption": "Coin change, step 10: complete dp table after calculating dp[2, 4] (MAX=5 means unreachable)",
+          "headers": [
+            "First i coin types and available denominations",
+            "Amount 0",
+            "Amount 1",
+            "Amount 2",
+            "Amount 3",
+            "Amount 4"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "i=0, no coins",
+              "0, boundary set",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary"
+            ],
+            [
+              "i=1, denomination 1",
+              "0, boundary set",
+              "1, computed",
+              "2, computed",
+              "3, computed",
+              "4, computed"
+            ],
+            [
+              "i=2, denominations 1 and 2",
+              "0, boundary set",
+              "1, computed",
+              "1, computed",
+              "2, computed",
+              "2, written this step"
+            ],
+            [
+              "i=3, denominations 1, 2, and 5",
+              "0, boundary set",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[2, 4] (denomination 2, amount 4): reuse the 2-yuan coin and write 2 coins"
+    },
+    {
+      "announcement": "Calculate dp[3, 1] (denomination 5, amount 1): 5 exceeds 1, so copy 1 from the previous row.",
+      "book_path": "chapter_dynamic_programming/unbounded_knapsack_problem.assets/coin_change_dp_step11.png",
+      "explanation": "Start row 3 with denomination 5 and calculate dp[3, 1] at amount a = 1. A 5-yuan coin exceeds 1 and cannot be taken. Copy dp[2, 1] = 1 from directly above and write dp[3, 1] = 1.",
+      "id": "source-436",
+      "key_state": "dp[3, 1] (denomination 5, amount 1): 5 exceeds 1, so copy dp[2, 1] = 1 from above.",
+      "state_tables": [
+        {
+          "caption": "Coin change, step 11: complete dp table after calculating dp[3, 1] (MAX=5 means unreachable)",
+          "headers": [
+            "First i coin types and available denominations",
+            "Amount 0",
+            "Amount 1",
+            "Amount 2",
+            "Amount 3",
+            "Amount 4"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "i=0, no coins",
+              "0, boundary set",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary"
+            ],
+            [
+              "i=1, denomination 1",
+              "0, boundary set",
+              "1, computed",
+              "2, computed",
+              "3, computed",
+              "4, computed"
+            ],
+            [
+              "i=2, denominations 1 and 2",
+              "0, boundary set",
+              "1, computed",
+              "1, computed",
+              "2, computed",
+              "2, computed"
+            ],
+            [
+              "i=3, denominations 1, 2, and 5",
+              "0, boundary set",
+              "1, written this step",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[3, 1] (denomination 5, amount 1): denomination too large, keep 1 coin"
+    },
+    {
+      "announcement": "Calculate dp[3, 2] (denomination 5, amount 2): 5 exceeds 2, so copy 1 from the previous row.",
+      "book_path": "chapter_dynamic_programming/unbounded_knapsack_problem.assets/coin_change_dp_step12.png",
+      "explanation": "Continue with denomination 5 at amount a = 2. A 5-yuan coin exceeds 2 and cannot be taken. Copy dp[2, 2] = 1 from directly above and write dp[3, 2] = 1.",
+      "id": "source-437",
+      "key_state": "dp[3, 2] (denomination 5, amount 2): 5 exceeds 2, so copy dp[2, 2] = 1 from above.",
+      "state_tables": [
+        {
+          "caption": "Coin change, step 12: complete dp table after calculating dp[3, 2] (MAX=5 means unreachable)",
+          "headers": [
+            "First i coin types and available denominations",
+            "Amount 0",
+            "Amount 1",
+            "Amount 2",
+            "Amount 3",
+            "Amount 4"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "i=0, no coins",
+              "0, boundary set",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary"
+            ],
+            [
+              "i=1, denomination 1",
+              "0, boundary set",
+              "1, computed",
+              "2, computed",
+              "3, computed",
+              "4, computed"
+            ],
+            [
+              "i=2, denominations 1 and 2",
+              "0, boundary set",
+              "1, computed",
+              "1, computed",
+              "2, computed",
+              "2, computed"
+            ],
+            [
+              "i=3, denominations 1, 2, and 5",
+              "0, boundary set",
+              "1, computed",
+              "1, written this step",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[3, 2] (denomination 5, amount 2): denomination too large, keep 1 coin"
+    },
+    {
+      "announcement": "Calculate dp[3, 3] (denomination 5, amount 3): 5 exceeds 3, so copy 2 from the previous row.",
+      "book_path": "chapter_dynamic_programming/unbounded_knapsack_problem.assets/coin_change_dp_step13.png",
+      "explanation": "Continue with denomination 5 at amount a = 3. A 5-yuan coin exceeds 3 and cannot be taken. Copy dp[2, 3] = 2 from directly above and write dp[3, 3] = 2.",
+      "id": "source-438",
+      "key_state": "dp[3, 3] (denomination 5, amount 3): 5 exceeds 3, so copy dp[2, 3] = 2 from above.",
+      "state_tables": [
+        {
+          "caption": "Coin change, step 13: complete dp table after calculating dp[3, 3] (MAX=5 means unreachable)",
+          "headers": [
+            "First i coin types and available denominations",
+            "Amount 0",
+            "Amount 1",
+            "Amount 2",
+            "Amount 3",
+            "Amount 4"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "i=0, no coins",
+              "0, boundary set",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary"
+            ],
+            [
+              "i=1, denomination 1",
+              "0, boundary set",
+              "1, computed",
+              "2, computed",
+              "3, computed",
+              "4, computed"
+            ],
+            [
+              "i=2, denominations 1 and 2",
+              "0, boundary set",
+              "1, computed",
+              "1, computed",
+              "2, computed",
+              "2, computed"
+            ],
+            [
+              "i=3, denominations 1, 2, and 5",
+              "0, boundary set",
+              "1, computed",
+              "1, computed",
+              "2, written this step",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[3, 3] (denomination 5, amount 3): denomination too large, keep 2 coins"
+    },
+    {
+      "announcement": "Calculate dp[3, 4] (denomination 5, amount 4): 5 exceeds 4, so copy 2 from the previous row. This completes the table.",
+      "book_path": "chapter_dynamic_programming/unbounded_knapsack_problem.assets/coin_change_dp_step14.png",
+      "explanation": "Continue with denomination 5 at the bottom-right target amount a = 4. A 5-yuan coin exceeds 4 and cannot be taken. Copy dp[2, 4] = 2 from directly above (the first two denominations make 4 yuan with two 2-yuan coins) and write dp[3, 4] = 2. This completes the table.",
+      "id": "source-439",
+      "key_state": "dp[3, 4] (denomination 5, amount 4): 5 exceeds 4, so copy dp[2, 4] = 2 from above. This completes the table.",
+      "state_tables": [
+        {
+          "caption": "Coin change, step 14: complete dp table after calculating dp[3, 4] (MAX=5 means unreachable)",
+          "headers": [
+            "First i coin types and available denominations",
+            "Amount 0",
+            "Amount 1",
+            "Amount 2",
+            "Amount 3",
+            "Amount 4"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "i=0, no coins",
+              "0, boundary set",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary"
+            ],
+            [
+              "i=1, denomination 1",
+              "0, boundary set",
+              "1, computed",
+              "2, computed",
+              "3, computed",
+              "4, computed"
+            ],
+            [
+              "i=2, denominations 1 and 2",
+              "0, boundary set",
+              "1, computed",
+              "1, computed",
+              "2, computed",
+              "2, computed"
+            ],
+            [
+              "i=3, denominations 1, 2, and 5",
+              "0, boundary set",
+              "1, computed",
+              "1, computed",
+              "2, computed",
+              "2, written this step"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[3, 4] (denomination 5, amount 4): denomination too large, keep 2 coins"
+    },
+    {
+      "announcement": "Read dp[3, 4] at the bottom right of the completed table and return 2, the fewest coins needed to make 4 yuan.",
+      "book_path": "chapter_dynamic_programming/unbounded_knapsack_problem.assets/coin_change_dp_step15.png",
+      "explanation": "When all transitions are complete, read the highlighted bottom-right cell dp[3, 4] = 2. It differs from MAX (5), so return 2 as the minimum number of coins to make exactly 4 yuan: two 2-yuan coins. A result of MAX would return -1. No values change in this step.",
+      "id": "source-440",
+      "key_state": "The table is complete: the bottom-right cell dp[3, 4] = 2 (two 2-yuan coins). It differs from MAX, so return 2.",
+      "state_tables": [
+        {
+          "caption": "Coin change, step 15: complete dp table after returning the result (MAX=5 means unreachable)",
+          "headers": [
+            "First i coin types and available denominations",
+            "Amount 0",
+            "Amount 1",
+            "Amount 2",
+            "Amount 3",
+            "Amount 4"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "i=0, no coins",
+              "0, boundary set",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary",
+              "MAX, unreachable boundary"
+            ],
+            [
+              "i=1, denomination 1",
+              "0, boundary set",
+              "1, computed",
+              "2, computed",
+              "3, computed",
+              "4, computed"
+            ],
+            [
+              "i=2, denominations 1 and 2",
+              "0, boundary set",
+              "1, computed",
+              "1, computed",
+              "2, computed",
+              "2, computed"
+            ],
+            [
+              "i=3, denominations 1, 2, and 5",
+              "0, boundary set",
+              "1, computed",
+              "1, computed",
+              "2, computed",
+              "2, return value"
+            ]
+          ]
+        }
+      ],
+      "title": "Read dp[3, 4] at the bottom right and return the minimum of 2 coins"
+    }
+  ],
+  "input_tables": [
+    0
+  ],
+  "result": "Denomination 5 exceeds every positive amount in the table (1–4), so row 3 copies the results for the first two denominations. If the final value equals MAX, the code returns -1 for no solution.",
+  "schema_version": 2,
+  "summary": "Fill the table by denomination and target amount to find the fewest coins that make exactly 4 yuan.",
+  "tables": [
+    {
+      "caption": "Table example: available coins for target amount 4",
+      "headers": [
+        "Coin number i",
+        "Denomination"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ],
+        [
+          "3",
+          "5"
+        ]
+      ]
+    }
+  ],
+  "title": "Dynamic programming for coin change"
+}

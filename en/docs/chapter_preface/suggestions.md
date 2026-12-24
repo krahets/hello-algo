@@ -1,241 +1,78 @@
-# How to Use This Book
+# How to use this book
 
 !!! tip
 
-    For the best reading experience, it is recommended that you read through this section.
+    For the best reading experience, take a few minutes to read this section in full.
 
-## Writing Style Conventions
+## Conventions
 
-- Titles marked with `*` are optional sections with relatively difficult content. If you have limited time, you can skip them first.
-- Technical terms will be in bold (in paper and PDF versions) or underlined (in web versions), such as <u>array</u>. It is recommended to memorize them for reading literature.
-- Key content and summary statements will be **bolded**, and such text deserves special attention.
-- Words and phrases with specific meanings will be marked with "quotation marks" to avoid ambiguity.
-- When it comes to nouns that are inconsistent between programming languages, this book uses Python as the standard, for example, using `None` to represent "null".
-- This book partially abandons the comment conventions of programming languages in favor of more compact content layout. Comments are mainly divided into three types: title comments, content comments, and multi-line comments.
+- Sections marked with `*` after the title are optional and cover more challenging material. If your time is limited, you can skip them on a first pass.
+- Technical terms such as <u>array</u> appear in bold in the print and PDF editions and are underlined in the web edition. Learning these terms will make the literature easier to read.
+- Key points and summary statements appear in **bold**. Give these passages particular attention.
+- Quotation marks identify words or phrases used in a particular sense to avoid ambiguity.
+- When terminology varies by language, the book follows Python's convention. For instance, we use `None` to indicate the absence of a value.
+- To keep the layout compact, we sometimes depart from a language's usual commenting conventions. The book mainly uses heading comments, explanatory comments, and multiline comments.
 
-=== "Python"
+```snippet
+comment_style
+```
 
-    ```python title=""
-    """Title comment, used to label functions, classes, test cases, etc."""
+## Learning with animated illustrations
 
-    # Content comment, used to explain code in detail
+Compared with text, videos and images can present more information and show its structure more clearly, making it easier to understand. **The book uses animated illustrations as its main way of presenting important or difficult ideas**, with text to explain and supplement them.
 
-    """
-    Multi-line
-    comment
-    """
-    ```
+When a passage includes an animation like the one below, **start with the illustration and use the text to fill in the details**. Read the two together.
 
-=== "C++"
+![Example of an animated illustration](../index.assets/animation.gif)
 
-    ```cpp title=""
-    /* Title comment, used to label functions, classes, test cases, etc. */
+## Deepening your understanding through code
 
-    // Content comment, used to explain code in detail
+The code for this book is hosted in its [GitHub repository](https://github.com/krahets/hello-algo). As shown below, **the source code comes with test cases and runs with one click**.
 
-    /**
-     * Multi-line
-     * comment
-     */
-    ```
+If you have time, **try typing out the code yourself with the examples as a guide**. If time is short, at least read through and run all the code.
 
-=== "Java"
+Writing code often teaches you more than reading it. **Learning happens when you try it yourself**.
 
-    ```java title=""
-    /* Title comment, used to label functions, classes, test cases, etc. */
+![Running a code example](../index.assets/running_code.gif)
 
-    // Content comment, used to explain code in detail
+There are three steps to getting the code running.
 
-    /**
-     * Multi-line
-     * comment
-     */
-    ```
+**Step 1: Set up a local programming environment**. Follow the [installation tutorial](../chapter_appendix/installation.md) in the appendix. If you already have an environment set up, skip this step.
 
-=== "C#"
-
-    ```csharp title=""
-    /* Title comment, used to label functions, classes, test cases, etc. */
-
-    // Content comment, used to explain code in detail
-
-    /**
-     * Multi-line
-     * comment
-     */
-    ```
-
-=== "Go"
-
-    ```go title=""
-    /* Title comment, used to label functions, classes, test cases, etc. */
-
-    // Content comment, used to explain code in detail
-
-    /**
-     * Multi-line
-     * comment
-     */
-    ```
-
-=== "Swift"
-
-    ```swift title=""
-    /* Title comment, used to label functions, classes, test cases, etc. */
-
-    // Content comment, used to explain code in detail
-
-    /**
-     * Multi-line
-     * comment
-     */
-    ```
-
-=== "JS"
-
-    ```javascript title=""
-    /* Title comment, used to label functions, classes, test cases, etc. */
-
-    // Content comment, used to explain code in detail
-
-    /**
-     * Multi-line
-     * comment
-     */
-    ```
-
-=== "TS"
-
-    ```typescript title=""
-    /* Title comment, used to label functions, classes, test cases, etc. */
-
-    // Content comment, used to explain code in detail
-
-    /**
-     * Multi-line
-     * comment
-     */
-    ```
-
-=== "Dart"
-
-    ```dart title=""
-    /* Title comment, used to label functions, classes, test cases, etc. */
-
-    // Content comment, used to explain code in detail
-
-    /**
-     * Multi-line
-     * comment
-     */
-    ```
-
-=== "Rust"
-
-    ```rust title=""
-    /* Title comment, used to label functions, classes, test cases, etc. */
-
-    // Content comment, used to explain code in detail
-
-    /**
-     * Multi-line
-     * comment
-     */
-    ```
-
-=== "C"
-
-    ```c title=""
-    /* Title comment, used to label functions, classes, test cases, etc. */
-
-    // Content comment, used to explain code in detail
-
-    /**
-     * Multi-line
-     * comment
-     */
-    ```
-
-=== "Kotlin"
-
-    ```kotlin title=""
-    /* Title comment, used to label functions, classes, test cases, etc. */
-
-    // Content comment, used to explain code in detail
-
-    /**
-     * Multi-line
-     * comment
-     */
-    ```
-
-=== "Ruby"
-
-    ```ruby title=""
-    ### Title comment, used to label functions, classes, test cases, etc. ###
-
-    # Content comment, used to explain code in detail
-
-    # Multi-line
-    # comment
-    ```
-
-## Learning Efficiently with Animated Illustrations
-
-Compared to text, videos and images have higher information density and structural organization, making them easier to understand. In this book, **key and difficult knowledge will mainly be presented in the form of animated illustrations**, with text serving as explanation and supplement.
-
-If you find that a section of content provides animated illustrations as shown in the figure below while reading this book, **please focus on the illustrations first, with text as a supplement**, and combine the two to understand the content.
-
-![Example of animated illustrations](../index.assets/animation.gif)
-
-## Deepening Understanding Through Code Practice
-
-The accompanying code for this book is hosted in the [GitHub repository](https://github.com/krahets/hello-algo). As shown in the figure below, **the source code comes with test cases and can be run with one click**.
-
-If time permits, **it is recommended that you type out the code yourself**. If you have limited study time, please at least read through and run all the code.
-
-Compared to reading code, the process of writing code often brings more rewards. **Learning by doing is the real learning**.
-
-![Example of running code](../index.assets/running_code.gif)
-
-The preliminary work for running code is mainly divided into three steps.
-
-**Step 1: Install the local programming environment**. Please follow the [tutorial](https://www.hello-algo.com/chapter_appendix/installation/) shown in the appendix for installation. If already installed, you can skip this step.
-
-**Step 2: Clone or download the code repository**. Visit the [GitHub repository](https://github.com/krahets/hello-algo). If you have already installed [Git](https://git-scm.com/downloads), you can clone this repository with the following command:
+**Step 2: Clone or download the repository**. Go to the [GitHub repository](https://github.com/krahets/hello-algo). If you have [Git](https://git-scm.com/downloads) installed, run the following command to clone it:
 
 ```shell
 git clone https://github.com/krahets/hello-algo.git
 ```
 
-Of course, you can also click the "Download ZIP" button at the location shown in the figure below to directly download the code compressed package, and then extract it locally.
+You can also click “Download ZIP” at the location shown below to download the code as an archive, then extract it locally.
 
-![Clone repository and download code](suggestions.assets/download_code.png)
+![Cloning the repository or downloading the code](suggestions.assets/download_code.png)
 
-**Step 3: Run the source code**. As shown in the figure below, for code blocks with file names at the top, we can find the corresponding source code files in the `codes` folder of the repository. The source code files can be run with one click, which will help you save unnecessary debugging time and allow you to focus on learning content.
+**Step 3: Run the source code**. When a code block has a file name at the top, look for the matching source file in the repository's `codes` folder, as shown below. You can run the file with one click, saving setup and debugging time so you can focus on the material.
 
-![Code blocks and corresponding source code files](suggestions.assets/code_md_to_repo.png)
+![Code block and its source file](suggestions.assets/code_md_to_repo.svg)
 
-In addition to running code locally, **the web version also supports visual running of Python code** (implemented based on [pythontutor](https://pythontutor.com/)). As shown in the figure below, you can click "Visual Run" below the code block to expand the view and observe the execution process of the algorithm code; you can also click "Full Screen View" for a better viewing experience.
+In addition to running code locally, **you can watch Python code run step by step in the web edition**, powered by [Python Tutor](https://pythontutor.com/). Click “Visualize execution” below a code block to expand the view and follow the algorithm as it runs. Click “View full screen” for a larger view.
 
-![Visual running of Python code](suggestions.assets/pythontutor_example.png)
+![Visualizing Python code execution](suggestions.assets/pythontutor_example.png)
 
-## Growing Together Through Questions and Discussions
+## Learning together through questions and discussion
 
-When reading this book, please do not easily skip knowledge points that you have not learned well. **Feel free to ask your questions in the comments section**, and my friends and I will do our best to answer you, and generally reply within two days.
+When you encounter an idea you haven't understood, take the time to work through it. **You're welcome to ask questions in the comments**. My fellow contributors and I will do our best to help, usually within two days.
 
-As shown in the figure below, the web version has a comments section at the bottom of each chapter. I hope you will pay more attention to the content of the comments section. On the one hand, you can learn about the problems that everyone encounters, thus checking for omissions and stimulating deeper thinking. On the other hand, I hope you can generously answer other friends' questions, share your insights, and help others progress.
+As shown below, each chapter of the web edition has a comment section at the bottom. I encourage you to spend time there. Seeing what other readers ask can reveal gaps in your understanding and spark deeper questions. I also hope you'll answer questions and share your insights to help others make progress.
 
-![Example of comments section](../index.assets/comment.gif)
+![Example of the comment section](../index.assets/comment.gif)
 
-## Algorithm Learning Roadmap
+## A learning path for algorithms
 
-From an overall perspective, we can divide the process of learning data structures and algorithms into three stages.
+Broadly speaking, learning data structures and algorithms has three stages.
 
-1. **Stage 1: Algorithm introduction**. We need to familiarize ourselves with the characteristics and usage of various data structures, and learn the principles, processes, uses, and efficiency of different algorithms.
-2. **Stage 2: Practice algorithm problems**. It is recommended to start with popular problems, and accumulate at least 100 problems first, to familiarize yourself with mainstream algorithm problems. When first practicing problems, "knowledge forgetting" may be a challenge, but rest assured, this is very normal. We can review problems according to the "Ebbinghaus forgetting curve", and usually after 3-5 rounds of repetition, we can firmly remember them. For recommended problem lists and practice plans, please see this [GitHub repository](https://github.com/krahets/LeetCode-Book).
-3. **Stage 3: Building a knowledge system**. In terms of learning, we can read algorithm column articles, problem-solving frameworks, and algorithm textbooks to continuously enrich our knowledge system. In terms of practicing problems, we can try advanced problem-solving strategies, such as categorization by topic, one problem multiple solutions, one solution multiple problems, etc. Related problem-solving insights can be found in various communities.
+1. **Stage 1: Learn the basics**. Get to know the features and uses of different data structures. Learn how algorithms work, what steps they take, where they are useful, and how efficient they are.
+2. **Stage 2: Practice solving problems**. Start with popular problems and work through at least 100 to get familiar with the main types. Forgetting things on your first pass is a common and entirely normal challenge. Use the Ebbinghaus forgetting curve to guide your review. After three to five rounds of repetition, a problem will usually stick. See this [GitHub repository](https://github.com/krahets/LeetCode-Book) for recommended problems and practice plans.
+3. **Stage 3: Connect the concepts**. Read algorithm articles, problem-solving frameworks, and textbooks to extend and organize your knowledge. In practice sessions, try working by topic, solving one problem several ways, or using one approach for several problems. Online communities have accounts of how others have used these strategies.
 
-As shown in the figure below, the content of this book mainly covers "Stage 1", aiming to help you more efficiently carry out Stage 2 and Stage 3 learning.
+As the figure shows, this book mainly covers stage 1. Its goal is to prepare you to learn more efficiently in stages 2 and 3.
 
-![Algorithm learning roadmap](suggestions.assets/learning_route.png)
+![A learning path for algorithms](suggestions.assets/learning_route.svg)

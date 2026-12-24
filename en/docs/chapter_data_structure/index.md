@@ -1,9 +1,9 @@
-# Data Structures
+# Data structures
 
 ![Data structures](../assets/covers/chapter_data_structure.jpg)
 
 !!! abstract
 
-    Data structure is like a sturdy and diverse framework.
-
-    It provides a blueprint for the orderly organization of data, upon which algorithms come to life.
+    Think of data structures as sturdy frameworks that come in many shapes.
+    
+    They provide a blueprint for organizing data, giving algorithms a foundation on which to come to life.

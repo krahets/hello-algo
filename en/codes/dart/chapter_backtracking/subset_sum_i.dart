@@ -4,7 +4,7 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
-/* Backtracking algorithm: Subset sum I */
+/* Backtracking: subset sum I */
 void backtrack(
   List<int> state,
   int target,
@@ -12,39 +12,39 @@ void backtrack(
   int start,
   List<List<int>> res,
 ) {
-  // When the subset sum equals target, record the solution
+  // Record a solution when the subset sums to target
   if (target == 0) {
     res.add(List.from(state));
     return;
   }
-  // Traverse all choices
-  // Pruning 2: start traversing from start to avoid generating duplicate subsets
+  // Try each choice
+  // Pruning rule 2: start at start to avoid duplicate subsets
   for (int i = start; i < choices.length; i++) {
-    // Pruning 1: if the subset sum exceeds target, end the loop directly
-    // This is because the array is sorted, and later elements are larger, so the subset sum will definitely exceed target
+    // Pruning rule 1: break if the subset sum would exceed target
+    // The array is sorted, so later elements are at least as large and would also take the sum over target
     if (target - choices[i] < 0) {
       break;
     }
-    // Attempt: make choice, update target, start
+    // Make a choice and update target and start
     state.add(choices[i]);
-    // Proceed to the next round of selection
+    // Make the next choice
     backtrack(state, target - choices[i], choices, i, res);
-    // Backtrack: undo choice, restore to previous state
+    // Backtrack: undo the choice to restore the previous state
     state.removeLast();
   }
 }
 
 /* Solve subset sum I */
 List<List<int>> subsetSumI(List<int> nums, int target) {
-  List<int> state = []; // State (subset)
+  List<int> state = []; // State (current subset)
   nums.sort(); // Sort nums
-  int start = 0; // Start point for traversal
-  List<List<int>> res = []; // Result list (subset list)
+  int start = 0; // Starting index
+  List<List<int>> res = []; // Results (list of subsets)
   backtrack(state, target, nums, start, res);
   return res;
 }
 
-/* Driver Code */
+/* Driver code */
 void main() {
   List<int> nums = [3, 4, 5];
   int target = 9;
@@ -52,5 +52,5 @@ void main() {
   List<List<int>> res = subsetSumI(nums, target);
 
   print("Input array nums = $nums, target = $target");
-  print("All subsets with sum equal to $target res = $res");
+  print("Subsets that sum to $target: res = $res");
 }

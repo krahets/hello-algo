@@ -6,26 +6,26 @@
 
 namespace hello_algo.chapter_stack_and_queue;
 
-/* Stack based on linked list implementation */
+/* Stack backed by a linked list */
 class LinkedListStack {
-    ListNode? stackPeek;  // Use head node as stack top
-    int stkSize = 0;   // Stack length
+    ListNode? stackPeek;  // Use the head node as the top of the stack
+    int stkSize = 0;   // Stack size
 
     public LinkedListStack() {
         stackPeek = null;
     }
 
-    /* Get the length of the stack */
+    /* Get the stack size */
     public int Size() {
         return stkSize;
     }
 
-    /* Check if the stack is empty */
+    /* Check whether the stack is empty */
     public bool IsEmpty() {
         return Size() == 0;
     }
 
-    /* Push */
+    /* Push an element onto the stack */
     public void Push(int num) {
         ListNode node = new(num) {
             next = stackPeek
@@ -34,7 +34,7 @@ class LinkedListStack {
         stkSize++;
     }
 
-    /* Pop */
+    /* Remove and return the top element */
     public int Pop() {
         int num = Peek();
         stackPeek = stackPeek!.next;
@@ -42,14 +42,14 @@ class LinkedListStack {
         return num;
     }
 
-    /* Return list for printing */
+    /* Peek at the top element */
     public int Peek() {
         if (IsEmpty())
             throw new Exception();
         return stackPeek!.val;
     }
 
-    /* Convert List to Array and return */
+    /* Return the linked list elements as an array */
     public int[] ToArray() {
         if (stackPeek == null)
             return [];
@@ -67,30 +67,30 @@ class LinkedListStack {
 public class linkedlist_stack {
     [Test]
     public void Test() {
-        /* Access top of the stack element */
+        /* Initialize the stack */
         LinkedListStack stack = new();
 
-        /* Elements push onto stack */
+        /* Push elements onto the stack */
         stack.Push(1);
         stack.Push(3);
         stack.Push(2);
         stack.Push(5);
         stack.Push(4);
-        Console.WriteLine("Stack stack = " + string.Join(",", stack.ToArray()));
+        Console.WriteLine("stack = " + string.Join(",", stack.ToArray()));
 
-        /* Return list for printing */
+        /* Peek at the top element */
         int peek = stack.Peek();
-        Console.WriteLine("Stack top element peek = " + peek);
+        Console.WriteLine("Top element (peek) = " + peek);
 
-        /* Element pop from stack */
+        /* Pop the top element */
         int pop = stack.Pop();
-        Console.WriteLine("Pop element pop = " + pop + ", after pop, stack = " + string.Join(",", stack.ToArray()));
+        Console.WriteLine("Popped element (pop) = " + pop + ", stack after the pop = " + string.Join(",", stack.ToArray()));
 
-        /* Get the length of the stack */
+        /* Get the stack size */
         int size = stack.Size();
-        Console.WriteLine("Stack length size = " + size);
+        Console.WriteLine("Stack size = " + size);
 
-        /* Check if empty */
+        /* Check whether the stack is empty */
         bool isEmpty = stack.IsEmpty();
         Console.WriteLine("Stack is empty = " + isEmpty);
     }

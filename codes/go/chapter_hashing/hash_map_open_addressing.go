@@ -44,18 +44,23 @@ func (h *hashMapOpenAddressing) loadFactor() float64 {
 func (h *hashMapOpenAddressing) findBucket(key int) int {
 	index := h.hashFunc(key) // 获取初始索引
 	firstTombstone := -1     // 记录遇到的第一个TOMBSTONE的位置
-	for h.buckets[index] != nil {
-		if h.buckets[index].key == key {
+	for i := 0; i < h.capacity; i++ {
+		bucket := h.buckets[index]
+		if bucket == nil {
+			break
+		}
+		if bucket == h.TOMBSTONE {
+			if firstTombstone == -1 {
+				firstTombstone = index // 记录遇到的首个删除标记的位置
+			}
+		} else if bucket.key == key {
 			if firstTombstone != -1 {
 				// 若之前遇到了删除标记，则将键值对移动至该索引处
-				h.buckets[firstTombstone] = h.buckets[index]
+				h.buckets[firstTombstone] = bucket
 				h.buckets[index] = h.TOMBSTONE
 				return firstTombstone // 返回移动后的桶索引
 			}
 			return index // 返回找到的索引
-		}
-		if firstTombstone == -1 && h.buckets[index] == h.TOMBSTONE {
-			firstTombstone = index // 记录遇到的首个删除标记的位置
 		}
 		index = (index + 1) % h.capacity // 线性探测，越过尾部则返回头部
 	}

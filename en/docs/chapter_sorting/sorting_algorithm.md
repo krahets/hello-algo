@@ -1,23 +1,23 @@
-# Sorting Algorithm
+# Sorting algorithms
 
-<u>Sorting algorithm (sorting algorithm)</u> is used to arrange a group of data in a specific order. Sorting algorithms have extensive applications because ordered data can usually be searched, analyzed, and processed more efficiently.
+A <u>sorting algorithm</u> arranges data in a specified order. Sorting is widely used because ordered data is usually easier to search, analyze, and process efficiently.
 
-As shown in the figure below, data types in sorting algorithms can be integers, floating-point numbers, characters, or strings, etc. The sorting criterion can be set according to requirements, such as numerical size, character ASCII code order, or custom rules.
+As the figure below shows, we can sort integers, floating-point numbers, characters, strings, and other types of data. We choose the ordering rule to suit the task, whether it uses numeric value, ASCII character codes, or a custom rule.
 
-![Data type and criterion examples](sorting_algorithm.assets/sorting_examples.png)
+![Examples of data types and ordering rules](sorting_algorithm.assets/sorting_examples.svg)
 
-## Evaluation Dimensions
+## Criteria for comparing sorting algorithms
 
-**Execution efficiency**: We expect the time complexity of sorting algorithms to be as low as possible, with a smaller total number of operations (reducing the constant factor in time complexity). For large data volumes, execution efficiency is particularly important.
+**Running time**. We want low time complexity and a small total number of operations (a small constant factor in the running time). Speed is especially important for large datasets.
 
-**In-place property**: As the name implies, <u>in-place sorting</u> achieves sorting by operating directly on the original array without requiring additional auxiliary arrays, thus saving memory. Typically, in-place sorting involves fewer data movement operations and runs faster.
+**In-place operation**. An <u>in-place sort</u> works directly on the original array, saving memory by avoiding an auxiliary array. In-place sorts usually move data less and run faster.
 
-**Stability**: <u>Stable sorting</u> ensures that the relative order of equal elements in the array does not change after sorting is completed.
+**Stability**. A <u>stable sort</u> preserves the relative order of equal elements in the array.
 
-Stable sorting is a necessary condition for multi-level sorting scenarios. Suppose we have a table storing student information, where column 1 and column 2 are name and age, respectively. In this case, <u>unstable sorting</u> may cause the ordered nature of the input data to be lost:
+Stability is essential when sorting successively by multiple keys. Suppose a table of students contains names in the first column and ages in the second. An <u>unstable sort</u> can discard ordering information from the input:
 
 ```shell
-# Input Data Is Sorted by Name
+# The input is sorted by name
 # (name, age)
   ('A', 19)
   ('B', 18)
@@ -25,9 +25,9 @@ Stable sorting is a necessary condition for multi-level sorting scenarios. Suppo
   ('D', 19)
   ('E', 23)
 
-# Assuming We Use an Unstable Sorting Algorithm to Sort the List by Age,
-# In the Result, the Relative Positions of ('D', 19) and ('A', 19) Are Changed,
-# And the Property That the Input Data Is Sorted by Name Is Lost
+# Suppose we sort the list by age using an unstable algorithm
+# The relative order of ('D', 19) and ('A', 19) changes
+# Students of the same age are no longer sorted by name
   ('B', 18)
   ('D', 19)
   ('A', 19)
@@ -35,12 +35,12 @@ Stable sorting is a necessary condition for multi-level sorting scenarios. Suppo
   ('E', 23)
 ```
 
-**Adaptability**: <u>Adaptive sorting</u> can utilize the existing order information in the input data to reduce the amount of computation, achieving better time efficiency. The best-case time complexity of adaptive sorting algorithms is typically better than the average time complexity.
+**Adaptivity**. An <u>adaptive sort</u> takes advantage of existing order in the input to do less work and run faster. Its best-case time complexity is usually better than its average time complexity.
 
-**Comparison-based or not**: <u>Comparison-based sorting</u> relies on comparison operators ($<$, $=$, $>$) to determine the relative order of elements, thereby sorting the entire array, with a theoretical optimal time complexity of $O(n \log n)$. <u>Non-comparison sorting</u> does not use comparison operators and can achieve a time complexity of $O(n)$, but its versatility is relatively limited.
+**Use of comparisons**. A <u>comparison sort</u> uses comparison operators ($<$, $=$, $>$) to establish the relative order of elements and sort the array. Its worst-case time complexity has a lower bound of $\Omega(n \log n)$. A <u>non-comparison sort</u> does not rely on these comparisons and can run in $O(n)$ time, but it applies to a narrower range of inputs.
 
-## Ideal Sorting Algorithm
+## The ideal sorting algorithm
 
-**Fast execution, in-place, stable, adaptive, good versatility**. Clearly, no sorting algorithm has been discovered to date that combines all of these characteristics. Therefore, when selecting a sorting algorithm, it is necessary to decide based on the specific characteristics of the data and the requirements of the problem.
+**Fast, in-place, stable, adaptive, and broadly applicable**. So far, no known sorting algorithm has all these properties. The choice therefore depends on the data and the requirements of the problem.
 
-Next, we will learn about various sorting algorithms together and analyze the advantages and disadvantages of each sorting algorithm based on the above evaluation dimensions.
+In the following sections, we will study several sorting algorithms and use these criteria to analyze their strengths and weaknesses.

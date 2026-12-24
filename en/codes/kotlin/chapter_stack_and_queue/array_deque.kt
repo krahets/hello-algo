@@ -6,96 +6,96 @@
 
 package chapter_stack_and_queue
 
-/* Double-ended queue based on circular array implementation */
+/* Deque backed by a circular array */
 /* Constructor */
 class ArrayDeque(capacity: Int) {
-    private var nums: IntArray = IntArray(capacity) // Array for storing double-ended queue elements
-    private var front: Int = 0 // Front pointer, points to the front of the queue element
-    private var queSize: Int = 0 // Double-ended queue length
+    private var nums: IntArray = IntArray(capacity) // Array that stores the deque elements
+    private var front: Int = 0 // Index of the front element
+    private var queSize: Int = 0 // Deque size
 
-    /* Get the capacity of the double-ended queue */
+    /* Get the deque capacity */
     fun capacity(): Int {
         return nums.size
     }
 
-    /* Get the length of the double-ended queue */
+    /* Get the deque size */
     fun size(): Int {
         return queSize
     }
 
-    /* Check if the double-ended queue is empty */
+    /* Check whether the deque is empty */
     fun isEmpty(): Boolean {
         return queSize == 0
     }
 
-    /* Calculate circular array index */
+    /* Compute the circular array index */
     private fun index(i: Int): Int {
-        // Use modulo operation to wrap the array head and tail together
-        // When i passes the tail of the array, return to the head
-        // When i passes the head of the array, return to the tail
+        // Use the remainder to wrap indices around the array
+        // When i goes past the end, wrap it back to the start
+        // When i goes before the start, wrap it around to the end
         return (i + capacity()) % capacity()
     }
 
-    /* Front of the queue enqueue */
+    /* Add an element at the front */
     fun pushFirst(num: Int) {
         if (queSize == capacity()) {
-            println("Double-ended queue is full")
+            println("Deque is full")
             return
         }
-        // Use modulo operation to wrap front around to the tail after passing the head of the array
-        // Add num to the front of the queue
+        // Move the front index one slot to the left
+        // Use the remainder to wrap front to the end if it goes before the start
         front = index(front - 1)
-        // Add num to front of queue
+        // Add num at the front
         nums[front] = num
         queSize++
     }
 
-    /* Rear of the queue enqueue */
+    /* Add an element at the rear */
     fun pushLast(num: Int) {
         if (queSize == capacity()) {
-            println("Double-ended queue is full")
+            println("Deque is full")
             return
         }
-        // Use modulo operation to wrap rear around to the head after passing the tail of the array
+        // Compute the index one slot past the rear element
         val rear = index(front + queSize)
-        // Front pointer moves one position backward
+        // Add num at the rear
         nums[rear] = num
         queSize++
     }
 
-    /* Rear of the queue dequeue */
+    /* Remove and return the front element */
     fun popFirst(): Int {
         val num = peekFirst()
-        // Move front pointer backward by one position
+        // Advance the front index by one
         front = index(front + 1)
         queSize--
         return num
     }
 
-    /* Access rear of the queue element */
+    /* Remove and return the rear element */
     fun popLast(): Int {
         val num = peekLast()
         queSize--
         return num
     }
 
-    /* Return list for printing */
+    /* Peek at the front element */
     fun peekFirst(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return nums[front]
     }
 
-    /* Driver Code */
+    /* Peek at the rear element */
     fun peekLast(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
-        // Initialize double-ended queue
+        // Compute the index of the rear element
         val last = index(front + queSize - 1)
         return nums[last]
     }
 
-    /* Return array for printing */
+    /* Return an array for printing */
     fun toArray(): IntArray {
-        // Elements enqueue
+        // Copy only the elements currently in the deque
         val res = IntArray(queSize)
         var i = 0
         var j = front
@@ -108,38 +108,38 @@ class ArrayDeque(capacity: Int) {
     }
 }
 
-/* Driver Code */
+/* Driver code */
 fun main() {
-    /* Get the length of the double-ended queue */
+    /* Initialize the deque */
     val deque = ArrayDeque(10)
     deque.pushLast(3)
     deque.pushLast(2)
     deque.pushLast(5)
-    println("Deque deque = ${deque.toArray().contentToString()}")
+    println("deque = ${deque.toArray().contentToString()}")
 
-    /* Update element */
+    /* Peek at the front and rear elements */
     val peekFirst = deque.peekFirst()
-    println("Front element peekFirst = $peekFirst")
+    println("Front element (peekFirst) = $peekFirst")
     val peekLast = deque.peekLast()
-    println("Rear element peekLast = $peekLast")
+    println("Rear element (peekLast) = $peekLast")
 
-    /* Elements enqueue */
+    /* Add elements to the deque */
     deque.pushLast(4)
-    println("After element 4 enqueues at rear, deque = ${deque.toArray().contentToString()}")
+    println("After adding 4 at the rear, deque = ${deque.toArray().contentToString()}")
     deque.pushFirst(1)
-    println("After element 1 enqueues at front, deque = ${deque.toArray().contentToString()}")
+    println("After adding 1 at the front, deque = ${deque.toArray().contentToString()}")
 
-    /* Element dequeue */
+    /* Remove elements from both ends */
     val popLast = deque.popLast()
-    println("Dequeue rear element = ${popLast}, after rear dequeue deque = ${deque.toArray().contentToString()}")
+    println("Removed from the rear = ${popLast}, deque after removal = ${deque.toArray().contentToString()}")
     val popFirst = deque.popFirst()
-    println("Dequeue front element = ${popFirst}, after front dequeue deque = ${deque.toArray().contentToString()}")
+    println("Removed from the front = ${popFirst}, deque after removal = ${deque.toArray().contentToString()}")
 
-    /* Get the length of the double-ended queue */
+    /* Get the deque size */
     val size = deque.size()
-    println("Deque length size = $size")
+    println("Deque size = $size")
 
-    /* Check if the double-ended queue is empty */
+    /* Check whether the deque is empty */
     val isEmpty = deque.isEmpty()
-    println("Is deque empty = $isEmpty")
+    println("Deque is empty = $isEmpty")
 }

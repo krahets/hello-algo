@@ -13,7 +13,7 @@ typedef struct {
 
 /* Constructor */
 BinarySearchTree *newBinarySearchTree() {
-    // Initialize empty tree
+    // Initialize an empty tree
     BinarySearchTree *bst = (BinarySearchTree *)malloc(sizeof(BinarySearchTree));
     bst->root = NULL;
     return bst;
@@ -25,55 +25,55 @@ void delBinarySearchTree(BinarySearchTree *bst) {
     free(bst);
 }
 
-/* Get binary tree root node */
+/* Get the root of the binary tree */
 TreeNode *getRoot(BinarySearchTree *bst) {
     return bst->root;
 }
 
-/* Search node */
+/* Search for a node */
 TreeNode *search(BinarySearchTree *bst, int num) {
     TreeNode *cur = bst->root;
-    // Loop search, exit after passing leaf node
+    // Stop the search after passing a leaf
     while (cur != NULL) {
         if (cur->val < num) {
-            // Target node is in cur's right subtree
+            // The target is in the right subtree of cur
             cur = cur->right;
         } else if (cur->val > num) {
-            // Target node is in cur's left subtree
+            // The target is in the left subtree of cur
             cur = cur->left;
         } else {
-            // Found target node, exit loop
+            // The target was found, so exit the loop
             break;
         }
     }
-    // Return target node
+    // Return the target node
     return cur;
 }
 
-/* Insert node */
+/* Insert a node */
 void insert(BinarySearchTree *bst, int num) {
-    // If tree is empty, initialize root node
+    // If the tree is empty, initialize the root
     if (bst->root == NULL) {
         bst->root = newTreeNode(num);
         return;
     }
     TreeNode *cur = bst->root, *pre = NULL;
-    // Loop search, exit after passing leaf node
+    // Stop the search after passing a leaf
     while (cur != NULL) {
-        // Found duplicate node, return directly
+        // Return if a duplicate is found
         if (cur->val == num) {
             return;
         }
         pre = cur;
         if (cur->val < num) {
-            // Insertion position is in cur's right subtree
+            // The insertion position is in the right subtree of cur
             cur = cur->right;
         } else {
-            // Insertion position is in cur's left subtree
+            // The insertion position is in the left subtree of cur
             cur = cur->left;
         }
     }
-    // Insert node
+    // Insert a node
     TreeNode *node = newTreeNode(num);
     if (pre->val < num) {
         pre->right = node;
@@ -82,37 +82,39 @@ void insert(BinarySearchTree *bst, int num) {
     }
 }
 
-/* Remove node */
-// Cannot use remove keyword here due to stdio.h inclusion
+/* Delete a node */
+// Including stdio.h prevents us from using the name remove here
 void removeItem(BinarySearchTree *bst, int num) {
-    // If tree is empty, return directly
+    // Return immediately if the tree is empty
     if (bst->root == NULL)
         return;
     TreeNode *cur = bst->root, *pre = NULL;
-    // Loop search, exit after passing leaf node
+    // Stop the search after passing a leaf
     while (cur != NULL) {
-        // Found node to delete, exit loop
+        // The node to delete was found, so exit the loop
         if (cur->val == num)
             break;
         pre = cur;
         if (cur->val < num) {
-            // Node to delete is in right subtree of root
+            // The node to delete is in the right subtree of root
             cur = cur->right;
         } else {
-            // Node to delete is in left subtree of root
+            // The node to delete is in the left subtree of root
             cur = cur->left;
         }
     }
-    // If no node to delete, return directly
+    // Return if the node to delete does not exist
     if (cur == NULL)
         return;
-    // Check if node to delete has children
+    // Check whether the node to delete has children
     if (cur->left == NULL || cur->right == NULL) {
-        /* Number of child nodes = 0 or 1 */
-        // When number of child nodes = 0 / 1, child = nullptr / that child node
+        /* Number of children = 0 or 1 */
+        // With no children, child = nullptr. With one child, child is that child.
         TreeNode *child = cur->left != NULL ? cur->left : cur->right;
         // Delete node cur
-        if (pre->left == cur) {
+        if (pre == NULL) {
+            bst->root = child;
+        } else if (pre->left == cur) {
             pre->left = child;
         } else {
             pre->right = child;
@@ -120,8 +122,8 @@ void removeItem(BinarySearchTree *bst, int num) {
         // Free memory
         free(cur);
     } else {
-        /* Number of child nodes = 2 */
-        // Get next node of cur in inorder traversal
+        /* Number of children = 2 */
+        // Get the inorder successor of cur
         TreeNode *tmp = cur->right;
         while (tmp->left != NULL) {
             tmp = tmp->left;
@@ -129,40 +131,40 @@ void removeItem(BinarySearchTree *bst, int num) {
         int tmpVal = tmp->val;
         // Recursively delete node tmp
         removeItem(bst, tmp->val);
-        // Replace cur with tmp
+        // Replace the value of cur with that of tmp
         cur->val = tmpVal;
     }
 }
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    /* Initialize binary search tree */
+    /* Initialize the binary search tree */
     int nums[] = {8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15};
     BinarySearchTree *bst = newBinarySearchTree();
     for (int i = 0; i < sizeof(nums) / sizeof(int); i++) {
         insert(bst, nums[i]);
     }
-    printf("Initialized binary tree is\n");
+    printf("Initial binary tree:\n");
     printTree(getRoot(bst));
 
-    /* Search node */
+    /* Search for a node */
     TreeNode *node = search(bst, 7);
-    printf("Found node object value = %d\n", node->val);
+    printf("Value of the node found = %d\n", node->val);
 
-    /* Insert node */
+    /* Insert a node */
     insert(bst, 16);
-    printf("After inserting node 16, binary tree is\n");
+    printf("Binary tree after inserting node 16:\n");
     printTree(getRoot(bst));
 
-    /* Remove node */
+    /* Delete a node */
     removeItem(bst, 1);
-    printf("After removing node 1, binary tree is\n");
+    printf("Binary tree after deleting node 1:\n");
     printTree(getRoot(bst));
     removeItem(bst, 2);
-    printf("After removing node 2, binary tree is\n");
+    printf("Binary tree after deleting node 2:\n");
     printTree(getRoot(bst));
     removeItem(bst, 4);
-    printf("After removing node 4, binary tree is\n");
+    printf("Binary tree after deleting node 4:\n");
     printTree(getRoot(bst));
 
     // Free memory

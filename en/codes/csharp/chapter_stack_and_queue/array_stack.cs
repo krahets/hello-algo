@@ -6,30 +6,30 @@
 
 namespace hello_algo.chapter_stack_and_queue;
 
-/* Stack based on array implementation */
+/* Array-backed stack */
 class ArrayStack {
     List<int> stack;
     public ArrayStack() {
-        // Initialize list (dynamic array)
+        // Initialize the list (a dynamic array)
         stack = [];
     }
 
-    /* Get the length of the stack */
+    /* Get the stack size */
     public int Size() {
         return stack.Count;
     }
 
-    /* Check if the stack is empty */
+    /* Check whether the stack is empty */
     public bool IsEmpty() {
         return Size() == 0;
     }
 
-    /* Push */
+    /* Push an element onto the stack */
     public void Push(int num) {
         stack.Add(num);
     }
 
-    /* Pop */
+    /* Remove and return the top element */
     public int Pop() {
         if (IsEmpty())
             throw new Exception();
@@ -38,14 +38,14 @@ class ArrayStack {
         return val;
     }
 
-    /* Return list for printing */
+    /* Peek at the top element */
     public int Peek() {
         if (IsEmpty())
             throw new Exception();
         return stack[Size() - 1];
     }
 
-    /* Convert List to Array and return */
+    /* Return the list elements as an array */
     public int[] ToArray() {
         return [.. stack];
     }
@@ -54,30 +54,30 @@ class ArrayStack {
 public class array_stack {
     [Test]
     public void Test() {
-        /* Access top of the stack element */
+        /* Initialize the stack */
         ArrayStack stack = new();
 
-        /* Elements push onto stack */
+        /* Push elements onto the stack */
         stack.Push(1);
         stack.Push(3);
         stack.Push(2);
         stack.Push(5);
         stack.Push(4);
-        Console.WriteLine("Stack stack = " + string.Join(",", stack.ToArray()));
+        Console.WriteLine("stack = " + string.Join(",", stack.ToArray()));
 
-        /* Return list for printing */
+        /* Peek at the top element */
         int peek = stack.Peek();
-        Console.WriteLine("Stack top element peek = " + peek);
+        Console.WriteLine("Top element (peek) = " + peek);
 
-        /* Element pop from stack */
+        /* Pop the top element */
         int pop = stack.Pop();
-        Console.WriteLine("Pop element pop = " + pop + ", after pop, stack = " + string.Join(",", stack.ToArray()));
+        Console.WriteLine("Popped element (pop) = " + pop + ", stack after the pop = " + string.Join(",", stack.ToArray()));
 
-        /* Get the length of the stack */
+        /* Get the stack size */
         int size = stack.Size();
-        Console.WriteLine("Stack length size = " + size);
+        Console.WriteLine("Stack size = " + size);
 
-        /* Check if empty */
+        /* Check whether the stack is empty */
         bool isEmpty = stack.IsEmpty();
         Console.WriteLine("Stack is empty = " + isEmpty);
     }

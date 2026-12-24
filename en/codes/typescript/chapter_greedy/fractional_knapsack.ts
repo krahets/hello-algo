@@ -15,36 +15,36 @@ class Item {
     }
 }
 
-/* Fractional knapsack: Greedy algorithm */
+/* Greedy fractional knapsack */
 function fractionalKnapsack(wgt: number[], val: number[], cap: number): number {
-    // Create item list with two attributes: weight, value
+    // Create a list of items, each with a weight and a value
     const items: Item[] = wgt.map((w, i) => new Item(w, val[i]));
-    // Sort by unit value item.v / item.w from high to low
+    // Sort by value per unit of weight, item.v / item.w, in descending order
     items.sort((a, b) => b.v / b.w - a.v / a.w);
-    // Loop for greedy selection
+    // Make greedy choices in a loop
     let res = 0;
     for (const item of items) {
         if (item.w <= cap) {
-            // If remaining capacity is sufficient, put the entire current item into the knapsack
+            // If the whole item fits, put it in the knapsack
             res += item.v;
             cap -= item.w;
         } else {
-            // If remaining capacity is insufficient, put part of the current item into the knapsack
+            // If the whole item does not fit, take a fraction of it
             res += (item.v / item.w) * cap;
-            // No remaining capacity, so break out of the loop
+            // The knapsack is full, so exit the loop
             break;
         }
     }
     return res;
 }
 
-/* Driver Code */
+/* Driver code */
 const wgt: number[] = [10, 20, 30, 40, 50];
 const val: number[] = [50, 120, 150, 210, 240];
 const cap: number = 50;
 
 // Greedy algorithm
 const res: number = fractionalKnapsack(wgt, val, cap);
-console.log(`Maximum item value not exceeding knapsack capacity is ${res}`);
+console.log(`The maximum total value within the weight limit is ${res}`);
 
 export {};

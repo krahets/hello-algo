@@ -6,72 +6,72 @@ Author: krahets (krahets@163.com)
 
 
 def knapsack_dfs(wgt: list[int], val: list[int], i: int, c: int) -> int:
-    """0-1 knapsack: Brute-force search"""
-    # If all items have been selected or knapsack has no remaining capacity, return value 0
+    """0-1 knapsack with brute-force search"""
+    # Return a value of 0 if all items have been considered or no capacity remains
     if i == 0 or c == 0:
         return 0
-    # If exceeds knapsack capacity, can only choose not to put it in
+    # If the item exceeds the remaining capacity, we can only skip it
     if wgt[i - 1] > c:
         return knapsack_dfs(wgt, val, i - 1, c)
-    # Calculate the maximum value of not putting in and putting in item i
+    # Compute the maximum values for skipping and taking item i
     no = knapsack_dfs(wgt, val, i - 1, c)
     yes = knapsack_dfs(wgt, val, i - 1, c - wgt[i - 1]) + val[i - 1]
-    # Return the larger value of the two options
+    # Return the larger of the two values
     return max(no, yes)
 
 
 def knapsack_dfs_mem(
     wgt: list[int], val: list[int], mem: list[list[int]], i: int, c: int
 ) -> int:
-    """0-1 knapsack: Memoization search"""
-    # If all items have been selected or knapsack has no remaining capacity, return value 0
+    """0-1 knapsack with memoized search"""
+    # Return a value of 0 if all items have been considered or no capacity remains
     if i == 0 or c == 0:
         return 0
-    # If there's a record, return it directly
+    # Return the cached result if available
     if mem[i][c] != -1:
         return mem[i][c]
-    # If exceeds knapsack capacity, can only choose not to put it in
+    # If the item exceeds the remaining capacity, we can only skip it
     if wgt[i - 1] > c:
         return knapsack_dfs_mem(wgt, val, mem, i - 1, c)
-    # Calculate the maximum value of not putting in and putting in item i
+    # Compute the maximum values for skipping and taking item i
     no = knapsack_dfs_mem(wgt, val, mem, i - 1, c)
     yes = knapsack_dfs_mem(wgt, val, mem, i - 1, c - wgt[i - 1]) + val[i - 1]
-    # Record and return the larger value of the two options
+    # Cache and return the larger of the two values
     mem[i][c] = max(no, yes)
     return mem[i][c]
 
 
 def knapsack_dp(wgt: list[int], val: list[int], cap: int) -> int:
-    """0-1 knapsack: Dynamic programming"""
+    """0-1 knapsack with dynamic programming"""
     n = len(wgt)
-    # Initialize dp table
+    # Initialize the dp table
     dp = [[0] * (cap + 1) for _ in range(n + 1)]
     # State transition
     for i in range(1, n + 1):
         for c in range(1, cap + 1):
             if wgt[i - 1] > c:
-                # If exceeds knapsack capacity, don't select item i
+                # Skip item i if its weight exceeds the capacity
                 dp[i][c] = dp[i - 1][c]
             else:
-                # The larger value between not selecting and selecting item i
+                # Take the larger value from skipping or taking item i
                 dp[i][c] = max(dp[i - 1][c], dp[i - 1][c - wgt[i - 1]] + val[i - 1])
     return dp[n][cap]
 
 
 def knapsack_dp_comp(wgt: list[int], val: list[int], cap: int) -> int:
-    """0-1 knapsack: Space-optimized dynamic programming"""
+    """0-1 knapsack with space-optimized dynamic programming"""
     n = len(wgt)
-    # Initialize dp table
+    # Initialize the dp table
     dp = [0] * (cap + 1)
     # State transition
     for i in range(1, n + 1):
-        # Traverse in reverse order
+        # Iterate in descending order
         for c in range(cap, 0, -1):
             if wgt[i - 1] > c:
-                # If exceeds knapsack capacity, don't select item i
+                # Skip item i if its weight exceeds the capacity
                 dp[c] = dp[c]
             else:
-                # The larger value between not selecting and selecting item i
+                # Take the larger value from skipping or taking item i
                 dp[c] = max(dp[c], dp[c - wgt[i - 1]] + val[i - 1])
     return dp[cap]
 
@@ -85,17 +85,17 @@ if __name__ == "__main__":
 
     # Brute-force search
     res = knapsack_dfs(wgt, val, n, cap)
-    print(f"The maximum item value not exceeding knapsack capacity is {res}")
+    print(f"Maximum total item value within the weight limit: {res}")
 
-    # Memoization search
+    # Memoized search
     mem = [[-1] * (cap + 1) for _ in range(n + 1)]
     res = knapsack_dfs_mem(wgt, val, mem, n, cap)
-    print(f"The maximum item value not exceeding knapsack capacity is {res}")
+    print(f"Maximum total item value within the weight limit: {res}")
 
     # Dynamic programming
     res = knapsack_dp(wgt, val, cap)
-    print(f"The maximum item value not exceeding knapsack capacity is {res}")
+    print(f"Maximum total item value within the weight limit: {res}")
 
     # Space-optimized dynamic programming
     res = knapsack_dp_comp(wgt, val, cap)
-    print(f"The maximum item value not exceeding knapsack capacity is {res}")
+    print(f"Maximum total item value within the weight limit: {res}")

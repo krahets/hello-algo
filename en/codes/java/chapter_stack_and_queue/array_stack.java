@@ -8,45 +8,45 @@ package chapter_stack_and_queue;
 
 import java.util.*;
 
-/* Stack based on array implementation */
+/* Array-backed stack */
 class ArrayStack {
     private ArrayList<Integer> stack;
 
     public ArrayStack() {
-        // Initialize list (dynamic array)
+        // Initialize the list (a dynamic array)
         stack = new ArrayList<>();
     }
 
-    /* Get the length of the stack */
+    /* Get the stack size */
     public int size() {
         return stack.size();
     }
 
-    /* Check if the stack is empty */
+    /* Check whether the stack is empty */
     public boolean isEmpty() {
         return size() == 0;
     }
 
-    /* Push */
+    /* Push an element onto the stack */
     public void push(int num) {
         stack.add(num);
     }
 
-    /* Pop */
+    /* Remove and return the top element */
     public int pop() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
         return stack.remove(size() - 1);
     }
 
-    /* Return list for printing */
+    /* Peek at the top element */
     public int peek() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
         return stack.get(size() - 1);
     }
 
-    /* Convert List to Array and return */
+    /* Return the list elements as an array */
     public Object[] toArray() {
         return stack.toArray();
     }
@@ -54,30 +54,30 @@ class ArrayStack {
 
 public class array_stack {
     public static void main(String[] args) {
-        /* Access top of the stack element */
+        /* Initialize the stack */
         ArrayStack stack = new ArrayStack();
 
-        /* Elements push onto stack */
+        /* Push elements onto the stack */
         stack.push(1);
         stack.push(3);
         stack.push(2);
         stack.push(5);
         stack.push(4);
-        System.out.println("Stack stack = " + Arrays.toString(stack.toArray()));
+        System.out.println("stack = " + Arrays.toString(stack.toArray()));
 
-        /* Return list for printing */
+        /* Peek at the top element */
         int peek = stack.peek();
-        System.out.println("Stack top element peek = " + peek);
+        System.out.println("Top element (peek) = " + peek);
 
-        /* Element pop from stack */
+        /* Pop the top element */
         int pop = stack.pop();
-        System.out.println("Pop element pop = " + pop + ", after pop, stack = " + Arrays.toString(stack.toArray()));
+        System.out.println("Popped element (pop) = " + pop + ", stack after the pop = " + Arrays.toString(stack.toArray()));
 
-        /* Get the length of the stack */
+        /* Get the stack size */
         int size = stack.size();
-        System.out.println("Stack length size = " + size);
+        System.out.println("Stack size = " + size);
 
-        /* Check if empty */
+        /* Check whether the stack is empty */
         boolean isEmpty = stack.isEmpty();
         System.out.println("Stack is empty = " + isEmpty);
     }

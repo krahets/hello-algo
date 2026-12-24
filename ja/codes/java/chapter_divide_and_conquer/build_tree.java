@@ -10,26 +10,26 @@ import utils.*;
 import java.util.*;
 
 public class build_tree {
-    /* 二分木の構築：分割統治 */
+    /* 二分木の構築：分割統治法 */
     static TreeNode dfs(int[] preorder, Map<Integer, Integer> inorderMap, int i, int l, int r) {
-        // 部分木の区間が空の場合に終了
+        // 部分木の区間が空なら終了する
         if (r - l < 0)
             return null;
-        // ルートノードを初期化
+        // 根ノードを初期化する
         TreeNode root = new TreeNode(preorder[i]);
-        // m を問い合わせて左右の部分木を分割
+        // m を調べて左右の部分木を分ける
         int m = inorderMap.get(preorder[i]);
-        // 部分問題：左の部分木を構築
+        // 部分問題：左部分木を構築する
         root.left = dfs(preorder, inorderMap, i + 1, l, m - 1);
-        // 部分問題：右の部分木を構築
+        // 部分問題：右部分木を構築する
         root.right = dfs(preorder, inorderMap, i + 1 + m - l, m + 1, r);
-        // ルートノードを返す
+        // 根ノードを返す
         return root;
     }
 
     /* 二分木の構築 */
     static TreeNode buildTree(int[] preorder, int[] inorder) {
-        // ハッシュテーブルを初期化し、中間順序の要素からインデックスへのマッピングを格納
+        // ハッシュ表を初期化し、inorder の各要素に対応するインデックスを格納する
         Map<Integer, Integer> inorderMap = new HashMap<>();
         for (int i = 0; i < inorder.length; i++) {
             inorderMap.put(inorder[i], i);
@@ -41,11 +41,11 @@ public class build_tree {
     public static void main(String[] args) {
         int[] preorder = { 3, 9, 2, 1, 7 };
         int[] inorder = { 9, 3, 1, 2, 7 };
-        System.out.println("前順走査 = " + Arrays.toString(preorder));
-        System.out.println("中間順序走査 = " + Arrays.toString(inorder));
+        System.out.println("行きがけ順 = " + Arrays.toString(preorder));
+        System.out.println("通りがけ順 = " + Arrays.toString(inorder));
 
         TreeNode root = buildTree(preorder, inorder);
-        System.out.println("構築された二分木:");
+        System.out.println("構築した二分木：");
         PrintUtil.printTree(root);
     }
 }

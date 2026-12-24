@@ -35,21 +35,20 @@ class HashMapOpenAddressing {
     private int findBucket(int key) {
         int index = hashFunc(key);
         int firstTombstone = -1;
-        // 线性探测，当遇到空桶时跳出
-        while (buckets[index] != null) {
-            // 若遇到 key ，返回对应的桶索引
-            if (buckets[index].key == key) {
+        for (int i = 0; i < capacity; i++) {
+            Pair bucket = buckets[index];
+            if (bucket == null) break;
+            // 记录遇到的首个删除标记
+            if (bucket == TOMBSTONE) {
+                if (firstTombstone == -1) firstTombstone = index;
+            } else if (bucket.key == key) {
                 // 若之前遇到了删除标记，则将键值对移动至该索引处
                 if (firstTombstone != -1) {
-                    buckets[firstTombstone] = buckets[index];
+                    buckets[firstTombstone] = bucket;
                     buckets[index] = TOMBSTONE;
                     return firstTombstone; // 返回移动后的桶索引
                 }
                 return index; // 返回桶索引
-            }
-            // 记录遇到的首个删除标记
-            if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                firstTombstone = index;
             }
             // 计算桶索引，越过尾部则返回头部
             index = (index + 1) % capacity;

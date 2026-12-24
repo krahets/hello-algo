@@ -12,29 +12,29 @@ def backtrack(
     choices: list[int],
     res: list[list[int]],
 ):
-    """Backtracking algorithm: Subset sum I"""
-    # When the subset sum equals target, record the solution
+    """Backtracking: subset sum I"""
+    # Record a solution when the subset sums to target
     if total == target:
         res.append(list(state))
         return
-    # Traverse all choices
+    # Try each choice
     for i in range(len(choices)):
-        # Pruning: if the subset sum exceeds target, skip this choice
+        # Prune: skip choices that would take the subset sum over target
         if total + choices[i] > target:
             continue
-        # Attempt: make choice, update element sum total
+        # Make a choice and update the running sum total
         state.append(choices[i])
-        # Proceed to the next round of selection
+        # Make the next choice
         backtrack(state, target, total + choices[i], choices, res)
-        # Backtrack: undo choice, restore to previous state
+        # Backtrack: undo the choice to restore the previous state
         state.pop()
 
 
 def subset_sum_i_naive(nums: list[int], target: int) -> list[list[int]]:
     """Solve subset sum I (including duplicate subsets)"""
-    state = []  # State (subset)
+    state = []  # State (current subset)
     total = 0  # Subset sum
-    res = []  # Result list (subset list)
+    res = []  # Results (list of subsets)
     backtrack(state, target, total, nums, res)
     return res
 
@@ -46,5 +46,5 @@ if __name__ == "__main__":
     res = subset_sum_i_naive(nums, target)
 
     print(f"Input array nums = {nums}, target = {target}")
-    print(f"All subsets with sum equal to {target} res = {res}")
-    print(f"Please note that the result output by this method contains duplicate sets")
+    print(f"Subsets that sum to {target}: res = {res}")
+    print(f"This method returns duplicate subsets")

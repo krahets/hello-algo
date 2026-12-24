@@ -6,7 +6,7 @@
 
 #include "../utils/common.hpp"
 
-/* Additive hash */
+/* Additive hashing */
 int addHash(string key) {
     long long hash = 0;
     const int MODULUS = 1000000007;
@@ -16,7 +16,7 @@ int addHash(string key) {
     return (int)hash;
 }
 
-/* Multiplicative hash */
+/* Multiplicative hashing */
 int mulHash(string key) {
     long long hash = 0;
     const int MODULUS = 1000000007;
@@ -26,17 +26,17 @@ int mulHash(string key) {
     return (int)hash;
 }
 
-/* XOR hash */
+/* XOR hashing */
 int xorHash(string key) {
     int hash = 0;
     const int MODULUS = 1000000007;
     for (unsigned char c : key) {
         hash ^= (int)c;
     }
-    return hash & MODULUS;
+    return hash % MODULUS;
 }
 
-/* Rotational hash */
+/* Rotation hashing */
 int rotHash(string key) {
     long long hash = 0;
     const int MODULUS = 1000000007;
@@ -46,21 +46,21 @@ int rotHash(string key) {
     return (int)hash;
 }
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    string key = "Hello Algo";
+    string key = "Hello 算法";
 
     int hash = addHash(key);
-    cout << "Additive hash value is " << hash << endl;
+    cout << "Additive hash value: " << hash << endl;
 
     hash = mulHash(key);
-    cout << "Multiplicative hash value is " << hash << endl;
+    cout << "Multiplicative hash value: " << hash << endl;
 
     hash = xorHash(key);
-    cout << "XOR hash value is " << hash << endl;
+    cout << "XOR hash value: " << hash << endl;
 
     hash = rotHash(key);
-    cout << "Rotational hash value is " << hash << endl;
+    cout << "Rotation hash value: " << hash << endl;
 
     return 0;
 }

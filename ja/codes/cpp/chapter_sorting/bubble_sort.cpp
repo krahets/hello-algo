@@ -8,48 +8,48 @@
 
 /* バブルソート */
 void bubbleSort(vector<int> &nums) {
-    // 外側ループ：未ソート範囲は[0, i]
+    // 外側のループ：未整列区間は [0, i]
     for (int i = nums.size() - 1; i > 0; i--) {
-        // 内側ループ：未ソート範囲[0, i]内の最大要素を範囲の右端に交換
+        // 内側のループ：交換を繰り返し、未整列区間 [0, i] の最大要素を右端に移す
         for (int j = 0; j < i; j++) {
             if (nums[j] > nums[j + 1]) {
-                // nums[j]とnums[j + 1]を交換
-                // ここではstdのswapを使用
+                // nums[j] と nums[j + 1] を交換
+                // ここでは std::swap() 関数を使用
                 swap(nums[j], nums[j + 1]);
             }
         }
     }
 }
 
-/* バブルソート（フラグ最適化版）*/
+/* バブルソート（フラグによる最適化）*/
 void bubbleSortWithFlag(vector<int> &nums) {
-    // 外側ループ：未ソート範囲は[0, i]
+    // 外側のループ：未整列区間は [0, i]
     for (int i = nums.size() - 1; i > 0; i--) {
         bool flag = false; // フラグを初期化
-        // 内側ループ：未ソート範囲[0, i]内の最大要素を範囲の右端に交換
+        // 内側のループ：交換を繰り返し、未整列区間 [0, i] の最大要素を右端に移す
         for (int j = 0; j < i; j++) {
             if (nums[j] > nums[j + 1]) {
-                // nums[j]とnums[j + 1]を交換
-                // ここではstdのswapを使用
+                // nums[j] と nums[j + 1] を交換
+                // ここでは std::swap() 関数を使用
                 swap(nums[j], nums[j + 1]);
-                flag = true; // 交換された要素を記録
+                flag = true; // 交換があったことを記録
             }
         }
         if (!flag)
-            break; // この回の「バブリング」で要素が交換されなかった場合、終了
+            break; // この走査で交換がなければループを終了
     }
 }
 
-/* ドライバコード */
+/* 実行例 */
 int main() {
     vector<int> nums = {4, 1, 3, 1, 5, 2};
     bubbleSort(nums);
-    cout << "バブルソート後、nums = ";
+    cout << "バブルソート後の nums = ";
     printVector(nums);
 
     vector<int> nums1 = {4, 1, 3, 1, 5, 2};
     bubbleSortWithFlag(nums1);
-    cout << "バブルソート後、nums1 = ";
+    cout << "バブルソート後の nums1 = ";
     printVector(nums1);
 
     return 0;

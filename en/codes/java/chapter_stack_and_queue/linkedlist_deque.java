@@ -11,8 +11,8 @@ import java.util.*;
 /* Doubly linked list node */
 class ListNode {
     int val; // Node value
-    ListNode next; // Successor node reference
-    ListNode prev; // Predecessor node reference
+    ListNode next; // Reference to the next node
+    ListNode prev; // Reference to the previous node
 
     ListNode(int val) {
         this.val = val;
@@ -20,112 +20,114 @@ class ListNode {
     }
 }
 
-/* Double-ended queue based on doubly linked list implementation */
+/* Deque backed by a doubly linked list */
 class LinkedListDeque {
-    private ListNode front, rear; // Head node front, tail node rear
-    private int queSize = 0; // Length of the double-ended queue
+    private ListNode front, rear; // front points to the head node and rear to the tail node
+    private int queSize = 0; // Deque size
 
     public LinkedListDeque() {
         front = rear = null;
     }
 
-    /* Get the length of the double-ended queue */
+    /* Get the deque size */
     public int size() {
         return queSize;
     }
 
-    /* Check if the double-ended queue is empty */
+    /* Check whether the deque is empty */
     public boolean isEmpty() {
         return size() == 0;
     }
 
-    /* Enqueue operation */
+    /* Add an element at either end */
     private void push(int num, boolean isFront) {
         ListNode node = new ListNode(num);
-        // If the linked list is empty, make both front and rear point to node
+        // If the list is empty, point both front and rear at node
         if (isEmpty())
             front = rear = node;
-        // Front of the queue enqueue operation
+        // Add at the front
         else if (isFront) {
-            // Add node to the head of the linked list
+            // Link node at the head of the list
             front.prev = node;
             node.next = front;
-            front = node; // Update head node
-        // Rear of the queue enqueue operation
+            front = node; // Update the head
+        // Add at the rear
         } else {
-            // Add node to the tail of the linked list
+            // Link node at the tail of the list
             rear.next = node;
             node.prev = rear;
-            rear = node; // Update tail node
+            rear = node; // Update the tail
         }
-        queSize++; // Update queue length
+        queSize++; // Update the deque size
     }
 
-    /* Front of the queue enqueue */
+    /* Add an element at the front */
     public void pushFirst(int num) {
         push(num, true);
     }
 
-    /* Rear of the queue enqueue */
+    /* Add an element at the rear */
     public void pushLast(int num) {
         push(num, false);
     }
 
-    /* Dequeue operation */
+    /* Remove an element from either end */
     private int pop(boolean isFront) {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
         int val;
-        // Temporarily store head node value
-        if (isFront) {
-            val = front.val; // Delete head node
-            // Delete head node
-            ListNode fNext = front.next;
-            if (fNext != null) {
-                fNext.prev = null;
-                front.next = null;
-            }
-            front = fNext; // Update head node
-        // Temporarily store tail node value
-        } else {
-            val = rear.val; // Delete tail node
-            // Update tail node
-            ListNode rPrev = rear.prev;
-            if (rPrev != null) {
-                rPrev.next = null;
-                rear.prev = null;
-            }
-            rear = rPrev; // Update tail node
+        // When the deque contains one element, the head and tail point to the same node
+        if (queSize == 1) {
+            val = front.val;
+            front = null;
+            rear = null;
         }
-        queSize--; // Update queue length
+        // Remove from the front
+        else if (isFront) {
+            val = front.val; // Save the head node's value
+            // Remove the head node
+            ListNode fNext = front.next;
+            fNext.prev = null;
+            front.next = null;
+            front = fNext; // Update the head
+        // Remove from the rear
+        } else {
+            val = rear.val; // Save the tail node's value
+            // Remove the tail node
+            ListNode rPrev = rear.prev;
+            rPrev.next = null;
+            rear.prev = null;
+            rear = rPrev; // Update the tail
+        }
+        queSize--; // Update the deque size
         return val;
     }
 
-    /* Rear of the queue dequeue */
+    /* Remove and return the front element */
     public int popFirst() {
         return pop(true);
     }
 
-    /* Access rear of the queue element */
+    /* Remove and return the rear element */
     public int popLast() {
         return pop(false);
     }
 
-    /* Return list for printing */
+    /* Peek at the front element */
     public int peekFirst() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
         return front.val;
     }
 
-    /* Driver Code */
+    /* Peek at the rear element */
     public int peekLast() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
         return rear.val;
     }
 
-    /* Return array for printing */
+    /* Return an array for printing */
     public int[] toArray() {
         ListNode node = front;
         int[] res = new int[size()];
@@ -139,37 +141,37 @@ class LinkedListDeque {
 
 public class linkedlist_deque {
     public static void main(String[] args) {
-        /* Get the length of the double-ended queue */
+        /* Initialize the deque */
         LinkedListDeque deque = new LinkedListDeque();
         deque.pushLast(3);
         deque.pushLast(2);
         deque.pushLast(5);
-        System.out.println("Double-ended queue deque = " + Arrays.toString(deque.toArray()));
+        System.out.println("deque = " + Arrays.toString(deque.toArray()));
 
-        /* Update element */
+        /* Peek at the front and rear elements */
         int peekFirst = deque.peekFirst();
-        System.out.println("Front element peekFirst = " + peekFirst);
+        System.out.println("Front element (peekFirst) = " + peekFirst);
         int peekLast = deque.peekLast();
-        System.out.println("Rear element peekLast = " + peekLast);
+        System.out.println("Rear element (peekLast) = " + peekLast);
 
-        /* Elements enqueue */
+        /* Add elements to the deque */
         deque.pushLast(4);
-        System.out.println("After element 4 enqueues at rear, deque = " + Arrays.toString(deque.toArray()));
+        System.out.println("After adding 4 at the rear, deque = " + Arrays.toString(deque.toArray()));
         deque.pushFirst(1);
-        System.out.println("After element 1 enqueues at front, deque = " + Arrays.toString(deque.toArray()));
+        System.out.println("After adding 1 at the front, deque = " + Arrays.toString(deque.toArray()));
 
-        /* Element dequeue */
+        /* Remove elements from both ends */
         int popLast = deque.popLast();
-        System.out.println("Rear dequeue element = " + popLast + ", after rear dequeue, deque = " + Arrays.toString(deque.toArray()));
+        System.out.println("Removed from the rear = " + popLast + ", deque after removal = " + Arrays.toString(deque.toArray()));
         int popFirst = deque.popFirst();
-        System.out.println("Front dequeue element = " + popFirst + ", after front dequeue, deque = " + Arrays.toString(deque.toArray()));
+        System.out.println("Removed from the front = " + popFirst + ", deque after removal = " + Arrays.toString(deque.toArray()));
 
-        /* Get the length of the double-ended queue */
+        /* Get the deque size */
         int size = deque.size();
-        System.out.println("Double-ended queue length size = " + size);
+        System.out.println("Deque size = " + size);
 
-        /* Check if the double-ended queue is empty */
+        /* Check whether the deque is empty */
         boolean isEmpty = deque.isEmpty();
-        System.out.println("Double-ended queue is empty = " + isEmpty);
+        System.out.println("Deque is empty = " + isEmpty);
     }
 }

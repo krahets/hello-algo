@@ -1,48 +1,48 @@
-# Divide and Conquer Algorithms
+# Divide-and-conquer algorithms
 
-<u>Divide and conquer</u> is a very important and common algorithm strategy. Divide and conquer is typically implemented based on recursion, consisting of two steps: "divide" and "conquer".
+<u>Divide and conquer</u> is an important and widely used algorithmic strategy. It is usually implemented recursively and has two stages: divide and conquer.
 
-1. **Divide (partition phase)**: Recursively divide the original problem into two or more subproblems until the smallest subproblem is reached.
-2. **Conquer (merge phase)**: Starting from the smallest subproblems with known solutions, merge the solutions of subproblems from bottom to top to construct the solution to the original problem.
+1. **Divide (split)**: Recursively break the problem into two or more subproblems until you reach the smallest subproblems.
+2. **Conquer (combine)**: Start with the known solutions of the smallest subproblems and combine them from the bottom up to solve the original problem.
 
-As shown in the figure below, "merge sort" is one of the typical applications of the divide and conquer strategy.
+Merge sort is a classic example of divide and conquer, as the figure shows.
 
-1. **Divide**: Recursively divide the original array (original problem) into two subarrays (subproblems) until the subarray has only one element (smallest subproblem).
-2. **Conquer**: Merge the sorted subarrays (solutions to subproblems) from bottom to top to obtain a sorted original array (solution to the original problem).
+1. **Divide**: Recursively split the original array (the problem) into two subarrays (subproblems) until each subarray has just one element (the smallest subproblem).
+2. **Conquer**: Merge the sorted subarrays (subproblem solutions) from the bottom up to obtain the sorted version of the original array (the solution).
 
-![Divide and conquer strategy of merge sort](divide_and_conquer.assets/divide_and_conquer_merge_sort.png)
+![Divide and conquer in merge sort](divide_and_conquer.assets/divide_and_conquer_merge_sort.svg)
 
-## How to Determine Divide and Conquer Problems
+## Recognizing a divide-and-conquer problem
 
-Whether a problem is suitable for solving with divide and conquer can usually be determined based on the following criteria.
+The following criteria can help you decide whether divide and conquer suits a problem.
 
-1. **The problem can be decomposed**: The original problem can be divided into smaller, similar subproblems, and can be recursively divided in the same way.
-2. **Subproblems are independent**: There is no overlap between subproblems, they are independent of each other and can be solved independently.
-3. **Solutions of subproblems can be merged**: The solution to the original problem is obtained by merging the solutions of subproblems.
+1. **The problem can be divided**. The original problem splits into smaller problems of the same kind, which can be divided recursively in the same way.
+2. **The subproblems are independent**. They do not overlap or depend on each other, so they can be solved separately.
+3. **The subproblem solutions can be combined**. Combining them gives a solution to the original problem.
 
-Clearly, merge sort satisfies these three criteria.
+Merge sort meets all three criteria.
 
-1. **The problem can be decomposed**: Recursively divide the array (original problem) into two subarrays (subproblems).
-2. **Subproblems are independent**: Each subarray can be sorted independently (subproblems can be solved independently).
-3. **Solutions of subproblems can be merged**: Two sorted subarrays (solutions of subproblems) can be merged into one sorted array (solution of the original problem).
+1. **The problem can be divided**. Recursively split the array (the original problem) into two subarrays (subproblems).
+2. **The subproblems are independent**. Each subarray can be sorted on its own, so each subproblem can be solved independently.
+3. **The subproblem solutions can be combined**. Merge the two sorted subarrays (the subproblem solutions) into one sorted array (the solution to the original problem).
 
-## Improving Efficiency Through Divide and Conquer
+## Improving efficiency with divide and conquer
 
-**Divide and conquer can not only effectively solve algorithmic problems but often also improve algorithm efficiency**. In sorting algorithms, quick sort, merge sort, and heap sort are faster than selection, bubble, and insertion sort because they apply the divide and conquer strategy.
+**Divide and conquer can both solve a problem and make the algorithm more efficient**. Quicksort, merge sort, and heapsort use divide and conquer, which helps explain why they are faster than selection sort, bubble sort, and insertion sort.
 
-This raises the question: **Why can divide and conquer improve algorithm efficiency, and what is the underlying logic**? In other words, why is dividing a large problem into multiple subproblems, solving the subproblems, and merging their solutions more efficient than directly solving the original problem? This question can be discussed from two aspects: operation count and parallel computation.
+**Why can divide and conquer improve efficiency**? Why should splitting a problem, solving the pieces, and combining their results take less work than solving it directly? We can look at this from two angles: operation counts and parallel computation.
 
-### Operation Count Optimization
+### Reducing the number of operations
 
-Taking "bubble sort" as an example, processing an array of length $n$ requires $O(n^2)$ time. Suppose we divide the array into two subarrays from the midpoint as shown in the figure below, the division requires $O(n)$ time, sorting each subarray requires $O((n / 2)^2)$ time, and merging the two subarrays requires $O(n)$ time, resulting in an overall time complexity of:
+Bubble sort takes $O(n^2)$ time on an array of length $n$. Suppose we split the array at its midpoint, as shown below. Splitting takes $O(n)$ time, sorting each half takes $O((n / 2)^2)$ time, and merging the two halves takes $O(n)$ time. The overall time complexity is:
 
 $$
 O(n + (\frac{n}{2})^2 \times 2 + n) = O(\frac{n^2}{2} + 2n)
 $$
 
-![Bubble sort before and after array division](divide_and_conquer.assets/divide_and_conquer_bubble_sort.png)
+![Bubble sort before and after splitting the array](divide_and_conquer.assets/divide_and_conquer_bubble_sort.svg)
 
-Next, we compute the following inequality, where the left and right sides represent the total number of operations before and after division, respectively:
+Now solve the following inequality. The left side counts operations before the split, and the right side counts them after the split:
 
 $$
 \begin{aligned}
@@ -52,40 +52,40 @@ n(n - 4) & > 0
 \end{aligned}
 $$
 
-**This means that when $n > 4$, the number of operations after division is smaller, and sorting efficiency should be higher**. Note that the time complexity after division is still quadratic $O(n^2)$, but the constant term in the complexity has become smaller.
+**When $n > 4$, splitting reduces the operation count and should make the sort faster**. Its time complexity is still quadratic, $O(n^2)$, but the constant factor is smaller.
 
-Going further, **what if we continuously divide the subarrays from their midpoints into two subarrays** until the subarrays have only one element? This approach is actually "merge sort", with a time complexity of $O(n \log n)$.
+What if **we keep splitting each subarray in half** until every subarray contains just one element? This gives us merge sort, with time complexity $O(n \log n)$.
 
-Thinking further, **what if we set multiple division points** and evenly divide the original array into $k$ subarrays? This situation is very similar to "bucket sort", which is well-suited for sorting massive amounts of data, with a theoretical time complexity of $O(n + k)$.
+What if **we use more split points** and divide the array evenly into $k$ subarrays? This resembles bucket sort, which is well suited to large datasets and can achieve $O(n + k)$ time in theory.
 
-### Parallel Computation Optimization
+### Speeding up computation with parallelism
 
-We know that the subproblems generated by divide and conquer are independent of each other, **so they can typically be solved in parallel**. This means divide and conquer can not only reduce the time complexity of algorithms, **but also benefits from parallel optimization by operating systems**.
+Divide and conquer produces independent subproblems, **so we can usually solve them in parallel**. Besides reducing time complexity, divide and conquer **gives the operating system opportunities to parallelize the work**.
 
-Parallel optimization is particularly effective in multi-core or multi-processor environments, as the system can simultaneously handle multiple subproblems, making fuller use of computing resources and significantly reducing overall runtime.
+Parallelism is especially effective on multicore or multiprocessor systems. Processing several subproblems at once makes fuller use of computing resources and can substantially reduce total running time.
 
-For example, in the "bucket sort" shown in the figure below, we evenly distribute massive data into various buckets, and the sorting tasks for all buckets can be distributed to various computing units. After completion, the results are merged.
+For example, the bucket sort below distributes a large dataset evenly among buckets. We can assign different buckets to different processing units for sorting and merge the results afterward.
 
-![Parallel computation in bucket sort](divide_and_conquer.assets/divide_and_conquer_parallel_computing.png)
+![Parallel computation in bucket sort](divide_and_conquer.assets/divide_and_conquer_parallel_computing.svg)
 
-## Common Applications of Divide and Conquer
+## Common applications of divide and conquer
 
-On one hand, divide and conquer can be used to solve many classic algorithmic problems.
+Divide and conquer solves many classic algorithmic problems.
 
-- **Finding the closest pair of points**: This algorithm first divides the point set into two parts, then finds the closest pair of points in each part separately, and finally finds the closest pair of points that spans both parts.
-- **Large integer multiplication**: For example, the Karatsuba algorithm, which decomposes large integer multiplication into several smaller integer multiplications and additions.
-- **Matrix multiplication**: For example, the Strassen algorithm, which decomposes large matrix multiplication into multiple small matrix multiplications and additions.
-- **Hanota problem**: The hanota problem can be solved through recursion, which is a typical application of the divide and conquer strategy.
-- **Solving inversion pairs**: In a sequence, if a preceding number is greater than a following number, these two numbers form an inversion pair. Solving the inversion pair problem can utilize the divide and conquer approach with the help of merge sort.
+- **Closest pair of points**: Split the points into two sets, find the closest pair within each, and then find the closest pair that spans the split.
+- **Large integer multiplication**: The Karatsuba algorithm, for example, breaks multiplication of large integers into multiplications and additions of smaller integers.
+- **Matrix multiplication**: Strassen’s algorithm, for example, breaks multiplication of large matrices into multiplications and additions of smaller matrices.
+- **Tower of Hanoi**: The puzzle has a recursive solution that illustrates divide and conquer.
+- **Finding inversions**: Two values form an inversion if the earlier value in a sequence is greater than the later one. Merge sort gives us a divide-and-conquer approach to finding inversions.
 
-On the other hand, divide and conquer is widely applied in the design of algorithms and data structures.
+Divide and conquer also appears throughout the design of algorithms and data structures.
 
-- **Binary search**: Binary search divides a sorted array into two parts from the midpoint index, then decides which half to eliminate based on the comparison result between the target value and the middle element value, and performs the same binary operation on the remaining interval.
-- **Merge sort**: Already introduced at the beginning of this section, no further elaboration needed.
-- **Quick sort**: Quick sort selects a pivot value, then divides the array into two subarrays, one with elements smaller than the pivot and the other with elements larger than the pivot, then performs the same division operation on these two parts until the subarrays have only one element.
-- **Bucket sort**: The basic idea of bucket sort is to scatter data into multiple buckets, then sort the elements within each bucket, and finally extract the elements from each bucket in sequence to obtain a sorted array.
-- **Trees**: For example, binary search trees, AVL trees, red-black trees, B-trees, B+ trees, etc. Their search, insertion, and deletion operations can all be viewed as applications of the divide and conquer strategy.
-- **Heaps**: A heap is a special complete binary tree, and its various operations, such as insertion, deletion, and heapify, actually imply the divide and conquer idea.
-- **Hash tables**: Although hash tables do not directly apply divide and conquer, some hash collision resolution solutions indirectly apply the divide and conquer strategy. For example, long linked lists in chaining may be converted to red-black trees to improve query efficiency.
+- **Binary search**: Split a sorted array at the middle index. Compare the target with the middle element to decide which half to discard, then repeat the operation on the remaining interval.
+- **Merge sort**: We saw how this works at the beginning of the section.
+- **Quicksort**: Choose a pivot and partition the array into two subarrays, one containing values smaller than the pivot and the other values larger than the pivot. Repeat the partitioning until only one element remains in each subarray.
+- **Bucket sort**: Distribute the data among several buckets, sort each bucket, and take the elements out in bucket order to obtain a sorted array.
+- **Trees**: Search, insertion, and deletion in binary search trees, AVL trees, red-black trees, B-trees, and B+ trees can all be viewed as applications of divide and conquer.
+- **Heaps**: A heap is a special kind of complete binary tree. Operations such as insertion, deletion, and heapification also implicitly use divide and conquer.
+- **Hash tables**: Some collision-resolution schemes use divide and conquer indirectly. For example, a hash table that uses chaining may turn a long chain into a red-black tree to speed up lookups.
 
-It can be seen that **divide and conquer is a "subtly pervasive" algorithmic idea**, embedded in various algorithms and data structures.
+As these examples show, **divide and conquer often works quietly in the background** of algorithms and data structures.

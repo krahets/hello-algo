@@ -6,12 +6,12 @@
 
 import 'array_hash_map.dart';
 
-/* Hash table with separate chaining */
+/* Hash table with chaining */
 class HashMapChaining {
   late int size; // Number of key-value pairs
   late int capacity; // Hash table capacity
-  late double loadThres; // Load factor threshold for triggering expansion
-  late int extendRatio; // Expansion multiplier
+  late double loadThres; // Load factor threshold for resizing
+  late int extendRatio; // Growth factor
   late List<List<Pair>> buckets; // Bucket array
 
   /* Constructor */
@@ -33,46 +33,46 @@ class HashMapChaining {
     return size / capacity;
   }
 
-  /* Query operation */
+  /* Look up a value */
   String? get(int key) {
     int index = hashFunc(key);
     List<Pair> bucket = buckets[index];
-    // Traverse bucket, if key is found, return corresponding val
+    // Scan the bucket and return the corresponding val if key is found
     for (Pair pair in bucket) {
       if (pair.key == key) {
         return pair.val;
       }
     }
-    // If key is not found, return null
+    // Return null if key is absent
     return null;
   }
 
-  /* Add operation */
+  /* Insert a key-value pair */
   void put(int key, String val) {
-    // When load factor exceeds threshold, perform expansion
+    // Expand the table when the load factor exceeds the threshold
     if (loadFactor() > loadThres) {
       extend();
     }
     int index = hashFunc(key);
     List<Pair> bucket = buckets[index];
-    // Traverse bucket, if specified key is encountered, update corresponding val and return
+    // Scan the bucket. If the specified key is found, update its val and return
     for (Pair pair in bucket) {
       if (pair.key == key) {
         pair.val = val;
         return;
       }
     }
-    // If key does not exist, append key-value pair to the end
+    // If key is absent, append the pair to the end of the list
     Pair pair = Pair(key, val);
     bucket.add(pair);
     size++;
   }
 
-  /* Remove operation */
+  /* Remove a key-value pair */
   void remove(int key) {
     int index = hashFunc(key);
     List<Pair> bucket = buckets[index];
-    // Traverse bucket and remove key-value pair from it
+    // Scan the bucket and remove the pair
     for (Pair pair in bucket) {
       if (pair.key == key) {
         bucket.remove(pair);
@@ -82,15 +82,15 @@ class HashMapChaining {
     }
   }
 
-  /* Expand hash table */
+  /* Expand the hash table */
   void extend() {
-    // Temporarily store the original hash table
+    // Save the original hash table
     List<List<Pair>> bucketsTmp = buckets;
-    // Initialize expanded new hash table
+    // Initialize the larger hash table
     capacity *= extendRatio;
     buckets = List.generate(capacity, (_) => []);
     size = 0;
-    // Move key-value pairs from original hash table to new hash table
+    // Move the key-value pairs from the old table into the new one
     for (List<Pair> bucket in bucketsTmp) {
       for (Pair pair in bucket) {
         put(pair.key, pair.val);
@@ -98,7 +98,7 @@ class HashMapChaining {
     }
   }
 
-  /* Print hash table */
+  /* Print the hash table */
   void printHashMap() {
     for (List<Pair> bucket in buckets) {
       List<String> res = [];
@@ -110,29 +110,29 @@ class HashMapChaining {
   }
 }
 
-/* Driver Code */
+/* Driver code */
 void main() {
-  /* Initialize hash table */
+  /* Initialize the hash table */
   HashMapChaining map = HashMapChaining();
 
-  /* Add operation */
-  // Add key-value pair (key, value) to the hash table
+  /* Insert a key-value pair */
+  // Insert the pair (key, value) into the hash table
   map.put(12836, "Xiao Ha");
   map.put(15937, "Xiao Luo");
   map.put(16750, "Xiao Suan");
   map.put(13276, "Xiao Fa");
   map.put(10583, "Xiao Ya");
-  print("\nAfter adding is complete, hash table is\nKey -> Value");
+  print("\nHash table after insertion:\nKey -> Value");
   map.printHashMap();
 
-  /* Query operation */
-  // Input key into hash table to get value
+  /* Look up a value */
+  // Look up key in the hash table to get value
   String? name = map.get(13276);
-  print("\nInput student ID 13276, found name ${name}");
+  print("\nName for student ID 13276: ${name}");
 
-  /* Remove operation */
-  // Remove key-value pair (key, value) from hash table
+  /* Remove a key-value pair */
+  // Remove the pair (key, value) from the hash table
   map.remove(12836);
-  print("\nAfter removing 12836, hash table is\nKey -> Value");
+  print("\nHash table after removing 12836:\nKey -> Value");
   map.printHashMap();
 }

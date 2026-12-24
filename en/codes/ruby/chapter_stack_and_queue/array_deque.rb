@@ -4,9 +4,9 @@ Created Time: 2024-04-05
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### Deque based on circular array ###
+### Deque backed by a circular array ###
 class ArrayDeque
-  ### Get deque length ###
+  ### Get the deque size ###
   attr_reader :size
 
   ### Constructor ###
@@ -16,80 +16,80 @@ class ArrayDeque
     @size = 0
   end
 
-  ### Get deque capacity ###
+  ### Get the deque capacity ###
   def capacity
     @nums.length
   end
 
-  ### Check if deque is empty ###
+  ### Check whether the deque is empty ###
   def is_empty?
     size.zero?
   end
 
-  ### Enqueue at front ###
+  ### Add an element at the front ###
   def push_first(num)
     if size == capacity
-      puts 'Double-ended queue is full'
+      puts 'Deque is full'
       return
     end
 
-    # Use modulo operation to wrap front around to the tail after passing the head of the array
-    # Add num to the front of the queue
+    # Move the front index one slot to the left
+    # Use the remainder to wrap front to the end if it goes before the start
     @front = index(@front - 1)
-    # Add num to front of queue
+    # Add num at the front
     @nums[@front] = num
     @size += 1
   end
 
-  ### Enqueue at rear ###
+  ### Add an element at the rear ###
   def push_last(num)
     if size == capacity
-      puts 'Double-ended queue is full'
+      puts 'Deque is full'
       return
     end
 
-    # Use modulo operation to wrap rear around to the head after passing the tail of the array
+    # Compute the index one slot past the rear element
     rear = index(@front + size)
-    # Front pointer moves one position backward
+    # Add num at the rear
     @nums[rear] = num
     @size += 1
   end
 
-  ### Dequeue from front ###
+  ### Remove and return the front element ###
   def pop_first
     num = peek_first
-    # Move front pointer backward by one position
+    # Advance the front index by one
     @front = index(@front + 1)
     @size -= 1
     num
   end
 
-  ### Dequeue from rear ###
+  ### Remove and return the rear element ###
   def pop_last
     num = peek_last
     @size -= 1
     num
   end
 
-  ### Access front element ###
+  ### Peek at the front element ###
   def peek_first
     raise IndexError, 'Deque is empty' if is_empty?
 
     @nums[@front]
   end
 
-  ### Access rear element ###
+  ### Peek at the rear element ###
   def peek_last
     raise IndexError, 'Deque is empty' if is_empty?
 
-    # Initialize double-ended queue
+    # Compute the index of the rear element
     last = index(@front + size - 1)
     @nums[last]
   end
 
-  ### Return array for printing ###
+  ### Return an array for printing ###
   def to_array
-    # Elements enqueue
+    # Copy only the elements currently in the deque
     res = []
     for i in 0...size
       res << @nums[index(@front + i)]
@@ -99,47 +99,47 @@ class ArrayDeque
 
   private
 
-  ### Calculate circular array index ###
+  ### Compute the circular array index ###
   def index(i)
-    # Use modulo operation to wrap the array head and tail together
-    # When i passes the tail of the array, return to the head
-    # When i passes the head of the array, return to the tail
+    # Use the remainder to wrap indices around the array
+    # When i goes past the end, wrap it back to the start
+    # When i goes before the start, wrap it around to the end
     (i + capacity) % capacity
   end
 end
 
-### Driver Code ###
+### Driver code ###
 if __FILE__ == $0
-  # Get the length of the double-ended queue
+  # Initialize the deque
   deque = ArrayDeque.new(10)
   deque.push_last(3)
   deque.push_last(2)
   deque.push_last(5)
-  puts "Deque deque = #{deque.to_array}"
+  puts "deque = #{deque.to_array}"
 
-  # Update element
+  # Peek at the front and rear elements
   peek_first = deque.peek_first
-  puts "Front element peek_first = #{peek_first}"
+  puts "Front element (peek_first) = #{peek_first}"
   peek_last = deque.peek_last
-  puts "Rear element peek_last = #{peek_last}"
+  puts "Rear element (peek_last) = #{peek_last}"
 
-  # Elements enqueue
+  # Add elements to the deque
   deque.push_last(4)
-  puts "After element 4 enqueues at rear, deque = #{deque.to_array}"
+  puts "After adding 4 at the rear, deque = #{deque.to_array}"
   deque.push_first(1)
-  puts "After element 1 enqueues at rear, deque = #{deque.to_array}"
+  puts "After adding 1 at the front, deque = #{deque.to_array}"
 
-  # Element dequeue
+  # Remove elements from both ends
   pop_last = deque.pop_last
-  puts "Dequeue rear element = #{pop_last}, after dequeue deque = #{deque.to_array}"
+  puts "Removed from the rear = #{pop_last}, deque after removal = #{deque.to_array}"
   pop_first = deque.pop_first
-  puts "Dequeue front element = #{pop_first}, after dequeue deque = #{deque.to_array}"
+  puts "Removed from the front = #{pop_first}, deque after removal = #{deque.to_array}"
 
-  # Get the length of the double-ended queue
+  # Get the deque size
   size = deque.size
-  puts "Deque length size = #{size}"
+  puts "Deque size = #{size}"
 
-  # Check if the double-ended queue is empty
+  # Check whether the deque is empty
   is_empty = deque.is_empty?
-  puts "Is deque empty = #{is_empty}"
+  puts "Deque is empty = #{is_empty}"
 end

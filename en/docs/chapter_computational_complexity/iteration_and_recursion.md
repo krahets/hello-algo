@@ -1,194 +1,194 @@
-# Iteration and Recursion
+# Iteration and recursion
 
-In algorithms, repeatedly executing a task is very common and closely related to complexity analysis. Therefore, before introducing time complexity and space complexity, let's first understand how to implement repeated task execution in programs, namely the two basic program control structures: iteration and recursion.
+Algorithms often perform a task repeatedly, and these repetitions matter when we analyze complexity. Before we look at time and space complexity, let's explore two basic control structures that let a program repeat a task: iteration and recursion.
 
 ## Iteration
 
-<u>Iteration</u> is a control structure for repeatedly executing a task. In iteration, a program repeatedly executes a segment of code under certain conditions until those conditions are no longer satisfied.
+<u>Iteration</u> is a control structure for repeating a task. A program repeatedly executes a block of code while a condition holds and stops when the condition no longer holds.
 
-### For Loop
+### The for loop
 
-The `for` loop is one of the most common forms of iteration, **suitable for use when the number of iterations is known in advance**.
+A `for` loop is one of the most common forms of iteration. It is **well suited to situations where you know the number of iterations in advance**.
 
-The following function implements the summation $1 + 2 + \dots + n$ based on a `for` loop, with the sum result recorded using the variable `res`. Note that in Python, `range(a, b)` corresponds to a "left-closed, right-open" interval, with the traversal range being $a, a + 1, \dots, b-1$:
+The following function uses a `for` loop to compute $1 + 2 + \dots + n$ and stores the running sum in `res`. In Python, the interval for `range(a, b)` includes the left endpoint and excludes the right, so the loop visits $a, a + 1, \dots, b-1$:
 
 ```src
 [file]{iteration}-[class]{}-[func]{for_loop}
 ```
 
-The figure below shows the flowchart of this summation function.
+The flowchart below shows how the summation function works.
 
-![Flowchart of the summation function](iteration_and_recursion.assets/iteration.png)
+![Flowchart for the summation function](iteration_and_recursion.assets/iteration.svg)
 
-The number of operations in this summation function is proportional to the input data size $n$, or has a "linear relationship". In fact, **time complexity describes precisely this "linear relationship"**. Related content will be introduced in detail in the next section.
+The number of operations in this function is proportional to the input size $n$. We call this a linear relationship. In this example, **time complexity describes that linear relationship**, as we'll see in detail in the next section.
 
-### While Loop
+### The while loop
 
-Similar to the `for` loop, the `while` loop is also a method for implementing iteration. In a `while` loop, the program first checks the condition in each round; if the condition is true, it continues execution, otherwise it ends the loop.
+Like a `for` loop, a `while` loop implements iteration. At the start of each pass through a `while` loop, the program checks the condition. If it is true, the loop body runs. Otherwise, the loop ends.
 
-Below we use a `while` loop to implement the summation $1 + 2 + \dots + n$:
+Here is a `while` loop that computes $1 + 2 + \dots + n$:
 
 ```src
 [file]{iteration}-[class]{}-[func]{while_loop}
 ```
 
-**The `while` loop has greater flexibility than the `for` loop**. In a `while` loop, we can freely design the initialization and update steps of the condition variable.
+**A `while` loop offers more flexibility than a `for` loop**. In a `while` loop, we can choose how to initialize and update the variable used in the condition.
 
-For example, in the following code, the condition variable $i$ is updated twice per round, which is not convenient to implement using a `for` loop:
+For example, the following code updates $i$ twice per iteration. This pattern is less convenient to express with a `for` loop:
 
 ```src
 [file]{iteration}-[class]{}-[func]{while_loop_ii}
 ```
 
-Overall, **`for` loops have more compact code, while `while` loops are more flexible**; both can implement iterative structures. The choice of which to use should be determined based on the requirements of the specific problem.
+In general, **a `for` loop is more compact and a `while` loop is more flexible**. Both implement iteration. Choose the one that fits the problem.
 
-### Nested Loops
+### Nested loops
 
-We can nest one loop structure inside another. Below is an example using `for` loops:
+We can put one loop inside another. Here is an example with `for` loops:
 
 ```src
 [file]{iteration}-[class]{}-[func]{nested_for_loop}
 ```
 
-The figure below shows the flowchart of this nested loop.
+The flowchart below shows how these nested loops run.
 
-![Flowchart of nested loops](iteration_and_recursion.assets/nested_iteration.png)
+![Flowchart for nested loops](iteration_and_recursion.assets/nested_iteration.svg)
 
-In this case, the number of operations of the function is proportional to $n^2$, or the algorithm's running time has a "quadratic relationship" with the input data size $n$.
+Here the number of operations is proportional to $n^2$. In other words, the algorithm's running time grows quadratically with the input size $n$.
 
-We can continue adding nested loops, where each nesting is a "dimension increase", raising the time complexity to "cubic relationship", "quartic relationship", and so on.
+We can keep nesting loops in the same way. Each additional level raises the power by one, giving cubic time, then fourth-power time, and so on.
 
 ## Recursion
 
-<u>Recursion</u> is an algorithmic strategy that solves problems by having a function call itself. It mainly consists of two phases.
+ <u>Recursion</u> is a strategy in which a function solves a problem by calling itself. The process has two main phases.
 
-1. **Descend**: The program continuously calls itself deeper, usually passing in smaller or more simplified parameters, until reaching a "termination condition".
-2. **Ascend**: After triggering the "termination condition", the program returns layer by layer from the deepest recursive function, aggregating the result of each layer.
+1. **Descent**: The function calls itself at successively deeper levels, usually with smaller or simpler arguments, until it reaches a base case.
+2. **Unwinding**: Once execution reaches the base case, the calls return one level at a time, starting with the deepest call and combining the results along the way.
 
-From an implementation perspective, recursive code mainly consists of three elements.
+A recursive implementation has three main elements.
 
-1. **Termination condition**: Used to determine when to switch from "descending" to "ascending".
-2. **Recursive call**: Corresponds to "descending", where the function calls itself, usually with smaller or more simplified parameters.
-3. **Return result**: Corresponds to "ascending", returning the result of the current recursion level to the previous layer.
+1. **Base case**: Determines when to stop descending and start returning.
+2. **Recursive call**: To descend, the function calls itself, usually with smaller or simpler arguments.
+3. **Return value**: As the calls unwind, each level sends its result back to the preceding level.
 
-Observe the following code. We only need to call the function `recur(n)` to complete the calculation of $1 + 2 + \dots + n$:
+In the following code, calling `recur(n)` is all it takes to compute $1 + 2 + \dots + n$:
 
 ```src
 [file]{recursion}-[class]{}-[func]{recur}
 ```
 
-The figure below shows the recursive process of this function.
+The figure below traces the recursive calls.
 
-![Recursive process of the summation function](iteration_and_recursion.assets/recursion_sum.png)
+![Recursive calls in the summation function](iteration_and_recursion.assets/recursion_sum.svg)
 
-Although from a computational perspective, iteration and recursion can achieve the same results, **they represent two completely different paradigms for thinking about and solving problems**.
+Iteration and recursion can compute the same result, **but they represent two fundamentally different ways to approach and solve a problem**.
 
-- **Iteration**: Solves problems "bottom-up". Starting from the most basic steps, these steps are then repeatedly executed or accumulated until the task is complete.
-- **Recursion**: Solves problems "top-down". The original problem is decomposed into smaller subproblems that have the same form as the original problem. These subproblems continue to be decomposed into even smaller subproblems until reaching the base case (where the solution is known).
+- **Iteration** works from the bottom up. Start with a basic step, then repeat it or accumulate its results until the task is complete.
+- **Recursion** works from the top down. Break the original problem into smaller problems of the same form. Keep breaking them down until you reach a base case whose solution is known.
 
-Taking the above summation function as an example, let the problem be $f(n) = 1 + 2 + \dots + n$.
+Take the summation function above and write the problem as $f(n) = 1 + 2 + \dots + n$.
 
-- **Iteration**: Simulates the summation process in a loop, traversing from $1$ to $n$, performing the summation operation in each round to obtain $f(n)$.
-- **Recursion**: Decomposes the problem into the subproblem $f(n) = n + f(n-1)$, continuously decomposing (recursively) until terminating at the base case $f(1) = 1$.
+- **Iteration**: Sum the terms in a loop. Visit each value from $1$ through $n$ and add it to the total to obtain $f(n)$.
+- **Recursion**: Express the problem in terms of a smaller one, $f(n) = n + f(n-1)$. Repeat this decomposition recursively until you reach the base case $f(1) = 1$.
 
-### Call Stack
+### The call stack
 
-Each time a recursive function calls itself, the system allocates memory for the newly opened function to store local variables, call addresses, and other information. This leads to two consequences.
+Each time a recursive function calls itself, the system allocates memory for the new call's local variables, return address, and other information. This has two consequences.
 
-- The function's context data is stored in a memory area called "stack frame space", which is not released until the function returns. Therefore, **recursion usually consumes more memory space than iteration**.
-- Recursive function calls incur additional overhead. **Therefore, recursion is usually less time-efficient than loops**.
+- Each call's context is stored in a region of memory called a stack frame. The system releases that frame only when the call returns. As a result, **recursion usually uses more memory than iteration**.
+- Each recursive call carries some overhead. **Recursion is therefore usually slower than a loop**.
 
-As shown in the figure below, before the termination condition is triggered, there are $n$ unreturned recursive functions existing simultaneously, with a **recursion depth of $n$**.
+In the figure below, $n$ calls are active at once when execution reaches the base case. **The recursion depth is $n$**.
 
-![Recursion call depth](iteration_and_recursion.assets/recursion_sum_depth.png)
+![Recursion depth](iteration_and_recursion.assets/recursion_sum_depth.svg)
 
-In practice, the recursion depth allowed by programming languages is usually limited, and excessively deep recursion may lead to stack overflow errors.
+In practice, programming languages usually allow only a limited recursion depth. Recursing too deeply can cause a stack overflow.
 
-### Tail Recursion
+### Tail recursion
 
-Interestingly, **if a function makes the recursive call as the very last step before returning**, the function can be optimized by the compiler or interpreter to have space efficiency comparable to iteration. This case is called <u>tail recursion</u>.
+**If the recursive call is the function's last step before it returns**, a compiler or interpreter can optimize the function to use space as efficiently as iteration. This form is called <u>tail recursion</u>.
 
-- **Regular recursion**: When a function returns to the previous level, it needs to continue executing code, so the system needs to save the context of the previous layer's call.
-- **Tail recursion**: The recursive call is the last operation before the function returns, meaning that after returning to the previous level, there is no need to continue executing other operations, so the system does not need to save the context of the previous layer's function.
+- **Ordinary recursion**: When a child call returns, its caller still has code to execute, so the system must preserve the caller's context.
+- **Tail recursion**: The recursive call is the final operation before return. The caller has no further work to do when the call returns, so the system has no need to retain its context.
 
-Taking the calculation of $1 + 2 + \dots + n$ as an example, we can set the result variable `res` as a function parameter to implement tail recursion:
+To compute $1 + 2 + \dots + n$ with tail recursion, pass the running total `res` as a function parameter:
 
 ```src
 [file]{recursion}-[class]{}-[func]{tail_recur}
 ```
 
-The execution process of tail recursion is shown in the figure below. Comparing regular recursion and tail recursion, the execution point of the summation operation is different.
+The figure below traces the tail-recursive version. The two versions perform their additions at different points.
 
-- **Regular recursion**: The summation operation is performed during the "ascending" process, requiring an additional summation operation after each layer returns.
-- **Tail recursion**: The summation operation is performed during the "descending" process; the "ascending" process only needs to return layer by layer.
+- **Ordinary recursion**: Addition happens as the calls unwind. After each child call returns, its caller performs an addition.
+- **Tail recursion**: Addition happens on the way down. On the way back up, each level just returns the result.
 
-![Tail recursion process](iteration_and_recursion.assets/tail_recursion_sum.png)
+![Tail recursion](iteration_and_recursion.assets/tail_recursion_sum.svg)
 
 !!! tip
 
-    Please note that many compilers or interpreters do not support tail recursion optimization. For example, Python does not support tail recursion optimization by default, so even if a function is in tail recursive form, it may still encounter stack overflow issues.
+    Many compilers and interpreters do not support tail-call optimization. Python, for example, does not support it by default, so even a tail-recursive function can overflow the stack.
 
-### Recursion Tree
+### Recursion trees
 
-When dealing with algorithmic problems related to "divide and conquer", recursion often provides a more intuitive approach and more readable code than iteration. Taking the "Fibonacci sequence" as an example.
+For problems that involve divide and conquer, recursion often gives us a more intuitive approach and more readable code than iteration. Consider the Fibonacci sequence.
 
 !!! question
 
-    Given a Fibonacci sequence $0, 1, 1, 2, 3, 5, 8, 13, \dots$, find the $n$-th number in the sequence.
+    Given the Fibonacci sequence $0, 1, 1, 2, 3, 5, 8, 13, \dots$, find term number $n$.
 
-Let the $n$-th number of the Fibonacci sequence be $f(n)$. Two conclusions can be easily obtained.
+Let $f(n)$ denote term number $n$ of the Fibonacci sequence. Two observations give us a way to compute it.
 
-- The first two numbers of the sequence are $f(1) = 0$ and $f(2) = 1$.
-- Each number in the sequence is the sum of the previous two numbers, i.e., $f(n) = f(n - 1) + f(n - 2)$.
+- The first two terms are $f(1) = 0$ and $f(2) = 1$.
+- Each subsequent term is the sum of the previous two: $f(n) = f(n - 1) + f(n - 2)$.
 
-Following the recurrence relation to make recursive calls, with the first two numbers as termination conditions, we can write the recursive code. Calling `fib(n)` will give us the $n$-th number of the Fibonacci sequence:
+Use the recurrence to make recursive calls, and use the first two terms as base cases. In the resulting code, calling `fib(n)` gives term number $n$ of the Fibonacci sequence:
 
 ```src
 [file]{recursion}-[class]{}-[func]{fib}
 ```
 
-Observing the above code, we recursively call two functions within the function, **meaning that one call produces two call branches**. As shown in the figure below, such continuous recursive calling will eventually produce a <u>recursion tree</u> with $n$ levels.
+The function makes two recursive calls, **so a single call branches into two**. As the figure below shows, continuing this process produces a <u>recursion tree</u> with $n$ levels.
 
-![Recursion tree of the Fibonacci sequence](iteration_and_recursion.assets/recursion_tree.png)
+![Recursion tree for the Fibonacci sequence](iteration_and_recursion.assets/recursion_tree.svg)
 
-Fundamentally, recursion embodies the paradigm of "decomposing a problem into smaller subproblems", and this divide-and-conquer strategy is crucial.
+At its heart, recursion expresses the idea of breaking a problem into smaller subproblems. This divide-and-conquer strategy is fundamental.
 
-- From an algorithmic perspective, many important algorithmic strategies such as searching, sorting, backtracking, divide and conquer, and dynamic programming directly or indirectly apply this way of thinking.
-- From a data structure perspective, recursion is naturally suited for handling problems related to linked lists, trees, and graphs, because they are well-suited for analysis using divide-and-conquer thinking.
+- Many important algorithmic techniques draw on this idea, directly or indirectly, including searching, sorting, backtracking, divide and conquer, and dynamic programming.
+- Recursion is also a natural fit for problems involving linked lists, trees, and graphs because these structures lend themselves to divide-and-conquer reasoning.
 
-## Comparison of the Two
+## Comparing iteration and recursion
 
-Summarizing the above content, as shown in the table below, iteration and recursion differ in implementation, performance, and applicability.
+The table summarizes how iteration and recursion differ in implementation, performance, and the problems they suit.
 
-<p align="center"> Table <id> &nbsp; Comparison of iteration and recursion characteristics </p>
+<p align="center"> Table <id> &nbsp; Comparison of iteration and recursion </p>
 
-|                | Iteration                                                | Recursion                                                                              |
-| -------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Implementation | Loop structure                                           | Function calls itself                                                                  |
-| Time efficiency | Generally more efficient, no function call overhead      | Each function call incurs overhead                                                     |
-| Memory usage   | Usually uses a fixed amount of memory space              | Accumulated function calls may use a large amount of stack frame space                 |
-| Suitable problems | Suitable for simple loop tasks, with intuitive and readable code | Suitable for subproblem decomposition, such as trees, graphs, divide and conquer, backtracking, etc., with concise and clear code structure |
+|          | Iteration                                   | Recursion                                                         |
+| -------- | -------------------------------------- | ------------------------------------------------------------ |
+| Implementation | Loop structure                               | A function calls itself                                                 |
+| Time efficiency | Usually efficient, with no function call overhead           | Each function call incurs overhead                                     |
+| Memory use | Usually uses a fixed amount of memory             | Accumulated calls can take up considerable stack space                           |
+| Suitable problems | Simple repetitive tasks, where a loop is straightforward and easy to read | Problems that break into subproblems, such as tree and graph problems, divide and conquer, and backtracking, where recursion gives the code a concise, clear structure |
 
 !!! tip
 
-    If you find the following content difficult to understand, you can review it after reading the "Stack" chapter.
+    If the following material feels difficult, come back to it after reading the chapter on stacks.
 
-What is the intrinsic relationship between iteration and recursion? Taking the above recursive function as an example, the summation operation is performed during the "ascending" phase of recursion. This means that the function called first actually completes its summation operation last, **and this working mechanism is similar to the "last-in, first-out" principle of stacks**.
+How are iteration and recursion connected? In the recursive sum, the additions happen as the calls unwind. The first call is the last to finish its addition. **This is the same first-in, last-out behavior we see in a stack**.
 
-In fact, recursive terminology such as "call stack" and "stack frame space" already hints at the close relationship between recursion and stacks.
+Indeed, terms such as “call stack” and “stack frame” already hint at the close connection between recursion and stacks.
 
-1. **Descend**: When a function is called, the system allocates a new stack frame on the "call stack" for that function to store the function's local variables, parameters, return address, and other data.
-2. **Ascend**: When the function completes execution and returns, the corresponding stack frame is removed from the "call stack", restoring the execution environment of the previous function.
+1. **Descent**: When a function is called, the system allocates a new frame on the call stack for the call's local variables, parameters, return address, and other data.
+2. **Unwinding**: When the function finishes and returns, the system removes its frame from the call stack and restores the caller's execution context.
 
-Therefore, **we can use an explicit stack to simulate the behavior of the call stack**, thus transforming recursion into iterative form:
+We can therefore **use an explicit stack to simulate the call stack** and turn recursion into iteration:
 
 ```src
 [file]{recursion}-[class]{}-[func]{for_loop_recur}
 ```
 
-Observing the above code, when recursion is transformed into iteration, the code becomes more complex. Although iteration and recursion can be converted into each other in many cases, it may not be worthwhile to do so for the following two reasons.
+Notice that the iterative version above is more complicated. Although we can often convert iteration to recursion or vice versa, there are two reasons why doing so may not be worthwhile.
 
-- The transformed code may be more difficult to understand and less readable.
-- For some complex problems, simulating the behavior of the system call stack can be very difficult.
+- The converted code may be harder to understand and read.
+- For some complex problems, simulating the system's call stack can be difficult.
 
-In summary, **choosing between iteration and recursion depends on the nature of the specific problem**. In programming practice, it is crucial to weigh the pros and cons of both and choose the appropriate method based on the context.
+Ultimately, **the choice between iteration and recursion depends on the problem**. In practice, weigh their respective strengths and weaknesses and choose the approach that fits the situation.

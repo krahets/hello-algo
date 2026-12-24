@@ -1,636 +1,114 @@
 # 二分木
 
-<u>二分木</u>は、祖先と子孫の間の階層関係を表現し、「二つに分割する」分割統治法の論理を体現する非線形データ構造です。連結リストと同様に、二分木の基本単位はノードであり、各ノードは値、左の子ノードへの参照、右の子ノードへの参照を含みます。
+<u>二分木（binary tree）</u>は、「祖先」と「子孫」の派生関係を表す非線形のデータ構造です。一つを二つに分ける分割統治の考え方を反映しています。連結リストと同様に、二分木の基本単位はノードです。各ノードは、値と、左右それぞれの子への参照を持ちます。
 
-=== "Python"
+```snippet
+tree_node_class
+```
 
-    ```python title=""
-    class TreeNode:
-        """二分木ノード"""
-        def __init__(self, val: int):
-            self.val: int = val                # ノード値
-            self.left: TreeNode | None = None  # 左の子ノードへの参照
-            self.right: TreeNode | None = None # 右の子ノードへの参照
-    ```
+各ノードには 2 つの参照（ポインタ）があり、それぞれ<u>左の子（left-child node）</u>と<u>右の子（right-child node）</u>を指します。このノードは、これらの子の<u>親ノード（parent node）</u>と呼ばれます。あるノードの左の子とその下のすべてのノードからなる木を、そのノードの<u>左部分木（left subtree）</u>と呼びます。<u>右部分木（right subtree）</u>も同様です。
 
-=== "C++"
+**二分木では、葉以外のすべてのノードが子を持ち、空でない部分木を持ちます**。下図のノード 2 を親とすると、左の子はノード 4、右の子はノード 5 です。左部分木は 4 とその下のすべてのノードからなる木、右部分木は 5 とその下のすべてのノードからなる木です。
 
-    ```cpp title=""
-    /* 二分木ノード */
-    struct TreeNode {
-        int val;          // ノード値
-        TreeNode *left;   // 左の子ノードへのポインタ
-        TreeNode *right;  // 右の子ノードへのポインタ
-        TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
-    };
-    ```
+![親ノード、子ノード、部分木](binary_tree.assets/binary_tree_definition.svg)
 
-=== "Java"
+## 二分木の用語
 
-    ```java title=""
-    /* 二分木ノード */
-    class TreeNode {
-        int val;         // ノード値
-        TreeNode left;   // 左の子ノードへの参照
-        TreeNode right;  // 右の子ノードへの参照
-        TreeNode(int x) { val = x; }
-    }
-    ```
+二分木でよく使う用語を下図に示します。
 
-=== "C#"
+- <u>根ノード（root node）</u>は二分木の最上層にあるノードで、親を持ちません。
+- <u>葉ノード（leaf node）</u>は子を持たないノードで、2 つのポインタはいずれも `None` を指します。
+- <u>辺（edge）</u>は 2 つのノードを結ぶ線で、ノードへの参照（ポインタ）に対応します。
+- ノードの<u>レベル（level）</u>は、根を 1 として下へ進むごとに増えます。
+- ノードの<u>次数（degree）</u>は、そのノードが持つ子の数です。二分木で取り得る値は 0、1、2 です。
+- 二分木の<u>高さ（height）</u>は、根から最も遠い葉までの経路に含まれる辺の本数です。
+- ノードの<u>深さ（depth）</u>は、根からそのノードまでの経路に含まれる辺の本数です。
+- ノードの<u>高さ（height）</u>は、そのノードから最も遠い葉までの経路に含まれる辺の本数です。
 
-    ```csharp title=""
-    /* 二分木ノード */
-    class TreeNode(int? x) {
-        public int? val = x;    // ノード値
-        public TreeNode? left;  // 左の子ノードへの参照
-        public TreeNode? right; // 右の子ノードへの参照
-    }
-    ```
-
-=== "Go"
-
-    ```go title=""
-    /* 二分木ノード */
-    type TreeNode struct {
-        Val   int
-        Left  *TreeNode
-        Right *TreeNode
-    }
-    /* コンストラクタ */
-    func NewTreeNode(v int) *TreeNode {
-        return &TreeNode{
-            Left:  nil, // 左の子ノードへのポインタ
-            Right: nil, // 右の子ノードへのポインタ
-            Val:   v,   // ノード値
-        }
-    }
-    ```
-
-=== "Swift"
-
-    ```swift title=""
-    /* 二分木ノード */
-    class TreeNode {
-        var val: Int // ノード値
-        var left: TreeNode? // 左の子ノードへの参照
-        var right: TreeNode? // 右の子ノードへの参照
-
-        init(x: Int) {
-            val = x
-        }
-    }
-    ```
-
-=== "JS"
-
-    ```javascript title=""
-    /* 二分木ノード */
-    class TreeNode {
-        val; // ノード値
-        left; // 左の子ノードへのポインタ
-        right; // 右の子ノードへのポインタ
-        constructor(val, left, right) {
-            this.val = val === undefined ? 0 : val;
-            this.left = left === undefined ? null : left;
-            this.right = right === undefined ? null : right;
-        }
-    }
-    ```
-
-=== "TS"
-
-    ```typescript title=""
-    /* 二分木ノード */
-    class TreeNode {
-        val: number;
-        left: TreeNode | null;
-        right: TreeNode | null;
-
-        constructor(val?: number, left?: TreeNode | null, right?: TreeNode | null) {
-            this.val = val === undefined ? 0 : val; // ノード値
-            this.left = left === undefined ? null : left; // 左の子ノードへの参照
-            this.right = right === undefined ? null : right; // 右の子ノードへの参照
-        }
-    }
-    ```
-
-=== "Dart"
-
-    ```dart title=""
-    /* 二分木ノード */
-    class TreeNode {
-      int val;         // ノード値
-      TreeNode? left;  // 左の子ノードへの参照
-      TreeNode? right; // 右の子ノードへの参照
-      TreeNode(this.val, [this.left, this.right]);
-    }
-    ```
-
-=== "Rust"
-
-    ```rust title=""
-    use std::rc::Rc;
-    use std::cell::RefCell;
-
-    /* 二分木ノード */
-    struct TreeNode {
-        val: i32,                               // ノード値
-        left: Option<Rc<RefCell<TreeNode>>>,    // 左の子ノードへの参照
-        right: Option<Rc<RefCell<TreeNode>>>,   // 右の子ノードへの参照
-    }
-
-    impl TreeNode {
-        /* コンストラクタ */
-        fn new(val: i32) -> Rc<RefCell<Self>> {
-            Rc::new(RefCell::new(Self {
-                val,
-                left: None,
-                right: None
-            }))
-        }
-    }
-    ```
-
-=== "C"
-
-    ```c title=""
-    /* 二分木ノード */
-    typedef struct TreeNode {
-        int val;                // ノード値
-        int height;             // ノードの高さ
-        struct TreeNode *left;  // 左の子ノードへのポインタ
-        struct TreeNode *right; // 右の子ノードへのポインタ
-    } TreeNode;
-
-    /* コンストラクタ */
-    TreeNode *newTreeNode(int val) {
-        TreeNode *node;
-
-        node = (TreeNode *)malloc(sizeof(TreeNode));
-        node->val = val;
-        node->height = 0;
-        node->left = NULL;
-        node->right = NULL;
-        return node;
-    }
-    ```
-
-=== "Kotlin"
-
-    ```kotlin title=""
-    /* 二分木ノード */
-    class TreeNode(val _val: Int) {  // ノード値
-        val left: TreeNode? = null   // 左の子ノードへの参照
-        val right: TreeNode? = null  // 右の子ノードへの参照
-    }
-    ```
-
-=== "Ruby"
-
-    ```ruby title=""
-
-    ```
-
-各ノードは2つの参照（ポインタ）を持ち、それぞれ<u>左の子ノード</u>と<u>右の子ノード</u>を指しています。このノードは、これら2つの子ノードの<u>親ノード</u>と呼ばれます。二分木のノードが与えられたとき、このノードの左の子とその下にあるすべてのノードで形成される木を、このノードの<u>左部分木</u>と呼びます。同様に、<u>右部分木</u>も定義できます。
-
-**二分木では、葉ノードを除いて、他のすべてのノードは子ノードと空でない部分木を含みます。** 下図に示すように、「ノード2」を親ノードとして見ると、その左と右の子ノードはそれぞれ「ノード4」と「ノード5」です。左部分木は「ノード4」とその下にあるすべてのノードで形成され、右部分木は「ノード5」とその下にあるすべてのノードで形成されます。
-
-![親ノード、子ノード、部分木](binary_tree.assets/binary_tree_definition.png)
-
-## 二分木の一般的な用語
-
-二分木でよく使用される用語を下図に示します。
-
-- <u>根ノード</u>：二分木の最上位レベルにあるノードで、親ノードを持ちません。
-- <u>葉ノード</u>：子ノードを持たないノードで、両方のポインタが`None`を指しています。
-- <u>辺</u>：2つのノードを結ぶ線分で、ノード間の参照（ポインタ）を表現します。
-- ノードの<u>レベル</u>：上から下に向かって増加し、根ノードがレベル1です。
-- ノードの<u>次数</u>：ノードが持つ子ノードの数です。二分木では、次数は0、1、または2になります。
-- 二分木の<u>高さ</u>：根ノードから最も遠い葉ノードまでの辺の数です。
-- ノードの<u>深さ</u>：根ノードからそのノードまでの辺の数です。
-- ノードの<u>高さ</u>：最も遠い葉ノードからそのノードまでの辺の数です。
-
-![二分木の一般的な用語](binary_tree.assets/binary_tree_terminology.png)
+![二分木でよく使う用語](binary_tree.assets/binary_tree_terminology.svg)
 
 !!! tip
 
-    「高さ」と「深さ」は通常「通過する辺の数」として定義しますが、一部の問題や教科書では「通過するノードの数」として定義されることがあります。この場合、高さと深さの両方を1だけ増やす必要があります。
+    通常、高さと深さは経路に含まれる辺の本数で定義しますが、問題や教科書によっては経路上のノードの個数で定義することもあります。その場合、高さと深さはここでの定義よりそれぞれ 1 大きくなります。
 
 ## 二分木の基本操作
 
 ### 二分木の初期化
 
-連結リストと同様に、二分木の初期化では、まずノードを作成し、次にそれらの間の参照（ポインタ）を確立します。
+連結リストと同様に、まずノードを初期化し、次に参照（ポインタ）を設定します。
 
-=== "Python"
+```snippet
+init_binary_tree
+```
 
-    ```python title="binary_tree.py"
-    # 二分木の初期化
-    # ノードの初期化
-    n1 = TreeNode(val=1)
-    n2 = TreeNode(val=2)
-    n3 = TreeNode(val=3)
-    n4 = TreeNode(val=4)
-    n5 = TreeNode(val=5)
-    # ノード間の参照（ポインタ）を結ぶ
-    n1.left = n2
-    n1.right = n3
-    n2.left = n4
-    n2.right = n5
-    ```
+??? pythontutor "実行の様子を見る"
 
-=== "C++"
-
-    ```cpp title="binary_tree.cpp"
-    /* 二分木の初期化 */
-    // ノードの初期化
-    TreeNode* n1 = new TreeNode(1);
-    TreeNode* n2 = new TreeNode(2);
-    TreeNode* n3 = new TreeNode(3);
-    TreeNode* n4 = new TreeNode(4);
-    TreeNode* n5 = new TreeNode(5);
-    // ノード間の参照（ポインタ）を結ぶ
-    n1->left = n2;
-    n1->right = n3;
-    n2->left = n4;
-    n2->right = n5;
-    ```
-
-=== "Java"
-
-    ```java title="binary_tree.java"
-    // ノードの初期化
-    TreeNode n1 = new TreeNode(1);
-    TreeNode n2 = new TreeNode(2);
-    TreeNode n3 = new TreeNode(3);
-    TreeNode n4 = new TreeNode(4);
-    TreeNode n5 = new TreeNode(5);
-    // ノード間の参照（ポインタ）を結ぶ
-    n1.left = n2;
-    n1.right = n3;
-    n2.left = n4;
-    n2.right = n5;
-    ```
-
-=== "C#"
-
-    ```csharp title="binary_tree.cs"
-    /* 二分木の初期化 */
-    // ノードの初期化
-    TreeNode n1 = new(1);
-    TreeNode n2 = new(2);
-    TreeNode n3 = new(3);
-    TreeNode n4 = new(4);
-    TreeNode n5 = new(5);
-    // ノード間の参照（ポインタ）を結ぶ
-    n1.left = n2;
-    n1.right = n3;
-    n2.left = n4;
-    n2.right = n5;
-    ```
-
-=== "Go"
-
-    ```go title="binary_tree.go"
-    /* 二分木の初期化 */
-    // ノードの初期化
-    n1 := NewTreeNode(1)
-    n2 := NewTreeNode(2)
-    n3 := NewTreeNode(3)
-    n4 := NewTreeNode(4)
-    n5 := NewTreeNode(5)
-    // ノード間の参照（ポインタ）を結ぶ
-    n1.Left = n2
-    n1.Right = n3
-    n2.Left = n4
-    n2.Right = n5
-    ```
-
-=== "Swift"
-
-    ```swift title="binary_tree.swift"
-    // ノードの初期化
-    let n1 = TreeNode(x: 1)
-    let n2 = TreeNode(x: 2)
-    let n3 = TreeNode(x: 3)
-    let n4 = TreeNode(x: 4)
-    let n5 = TreeNode(x: 5)
-    // ノード間の参照（ポインタ）を結ぶ
-    n1.left = n2
-    n1.right = n3
-    n2.left = n4
-    n2.right = n5
-    ```
-
-=== "JS"
-
-    ```javascript title="binary_tree.js"
-    /* 二分木の初期化 */
-    // ノードの初期化
-    let n1 = new TreeNode(1),
-        n2 = new TreeNode(2),
-        n3 = new TreeNode(3),
-        n4 = new TreeNode(4),
-        n5 = new TreeNode(5);
-    // ノード間の参照（ポインタ）を結ぶ
-    n1.left = n2;
-    n1.right = n3;
-    n2.left = n4;
-    n2.right = n5;
-    ```
-
-=== "TS"
-
-    ```typescript title="binary_tree.ts"
-    /* 二分木の初期化 */
-    // ノードの初期化
-    let n1 = new TreeNode(1),
-        n2 = new TreeNode(2),
-        n3 = new TreeNode(3),
-        n4 = new TreeNode(4),
-        n5 = new TreeNode(5);
-    // ノード間の参照（ポインタ）を結ぶ
-    n1.left = n2;
-    n1.right = n3;
-    n2.left = n4;
-    n2.right = n5;
-    ```
-
-=== "Dart"
-
-    ```dart title="binary_tree.dart"
-    /* 二分木の初期化 */
-    // ノードの初期化
-    TreeNode n1 = new TreeNode(1);
-    TreeNode n2 = new TreeNode(2);
-    TreeNode n3 = new TreeNode(3);
-    TreeNode n4 = new TreeNode(4);
-    TreeNode n5 = new TreeNode(5);
-    // ノード間の参照（ポインタ）を結ぶ
-    n1.left = n2;
-    n1.right = n3;
-    n2.left = n4;
-    n2.right = n5;
-    ```
-
-=== "Rust"
-
-    ```rust title="binary_tree.rs"
-    // ノードの初期化
-    let n1 = TreeNode::new(1);
-    let n2 = TreeNode::new(2);
-    let n3 = TreeNode::new(3);
-    let n4 = TreeNode::new(4);
-    let n5 = TreeNode::new(5);
-    // ノード間の参照（ポインタ）を結ぶ
-    n1.borrow_mut().left = Some(n2.clone());
-    n1.borrow_mut().right = Some(n3);
-    n2.borrow_mut().left = Some(n4);
-    n2.borrow_mut().right = Some(n5);
-    ```
-
-=== "C"
-
-    ```c title="binary_tree.c"
-    /* 二分木の初期化 */
-    // ノードの初期化
-    TreeNode *n1 = newTreeNode(1);
-    TreeNode *n2 = newTreeNode(2);
-    TreeNode *n3 = newTreeNode(3);
-    TreeNode *n4 = newTreeNode(4);
-    TreeNode *n5 = newTreeNode(5);
-    // ノード間の参照（ポインタ）を結ぶ
-    n1->left = n2;
-    n1->right = n3;
-    n2->left = n4;
-    n2->right = n5;
-    ```
-
-=== "Kotlin"
-
-    ```kotlin title="binary_tree.kt"
-    // ノードの初期化
-    val n1 = TreeNode(1)
-    val n2 = TreeNode(2)
-    val n3 = TreeNode(3)
-    val n4 = TreeNode(4)
-    val n5 = TreeNode(5)
-    // ノード間の参照（ポインタ）を結ぶ
-    n1.left = n2
-    n1.right = n3
-    n2.left = n4
-    n2.right = n5
-    ```
-
-=== "Ruby"
-
-    ```ruby title="binary_tree.rb"
-
-    ```
+    @tutor init_binary_tree_tutor
 
 ### ノードの挿入と削除
 
-連結リストと同様に、二分木でのノードの挿入と削除はポインタを変更することで実現できます。下図に例を示します。
+連結リストと同様に、二分木でもポインタをつなぎ替えてノードを挿入・削除できます。下図に例を示します。
 
-![二分木でのノードの挿入と削除](binary_tree.assets/binary_tree_add_remove.png)
+![二分木へのノードの挿入と削除](binary_tree.assets/binary_tree_add_remove.svg)
 
-=== "Python"
+```snippet
+insert_remove_node
+```
 
-    ```python title="binary_tree.py"
-    # ノードの挿入と削除
-    p = TreeNode(0)
-    # n1 -> n2の間にノードPを挿入
-    n1.left = p
-    p.left = n2
-    # ノードPを削除
-    n1.left = n2
-    ```
+??? pythontutor "実行の様子を見る"
 
-=== "C++"
-
-    ```cpp title="binary_tree.cpp"
-    /* ノードの挿入と削除 */
-    TreeNode* P = new TreeNode(0);
-    // n1とn2の間にノードPを挿入
-    n1->left = P;
-    P->left = n2;
-    // ノードPを削除
-    n1->left = n2;
-    ```
-
-=== "Java"
-
-    ```java title="binary_tree.java"
-    TreeNode P = new TreeNode(0);
-    // n1とn2の間にノードPを挿入
-    n1.left = P;
-    P.left = n2;
-    // ノードPを削除
-    n1.left = n2;
-    ```
-
-=== "C#"
-
-    ```csharp title="binary_tree.cs"
-    /* ノードの挿入と削除 */
-    TreeNode P = new(0);
-    // n1とn2の間にノードPを挿入
-    n1.left = P;
-    P.left = n2;
-    // ノードPを削除
-    n1.left = n2;
-    ```
-
-=== "Go"
-
-    ```go title="binary_tree.go"
-    /* ノードの挿入と削除 */
-    // n1とn2の間にノードPを挿入
-    p := NewTreeNode(0)
-    n1.Left = p
-    p.Left = n2
-    // ノードPを削除
-    n1.Left = n2
-    ```
-
-=== "Swift"
-
-    ```swift title="binary_tree.swift"
-    let P = TreeNode(x: 0)
-    // n1とn2の間にノードPを挿入
-    n1.left = P
-    P.left = n2
-    // ノードPを削除
-    n1.left = n2
-    ```
-
-=== "JS"
-
-    ```javascript title="binary_tree.js"
-    /* ノードの挿入と削除 */
-    let P = new TreeNode(0);
-    // n1とn2の間にノードPを挿入
-    n1.left = P;
-    P.left = n2;
-    // ノードPを削除
-    n1.left = n2;
-    ```
-
-=== "TS"
-
-    ```typescript title="binary_tree.ts"
-    /* ノードの挿入と削除 */
-    const P = new TreeNode(0);
-    // n1とn2の間にノードPを挿入
-    n1.left = P;
-    P.left = n2;
-    // ノードPを削除
-    n1.left = n2;
-    ```
-
-=== "Dart"
-
-    ```dart title="binary_tree.dart"
-    /* ノードの挿入と削除 */
-    TreeNode P = new TreeNode(0);
-    // n1とn2の間にノードPを挿入
-    n1.left = P;
-    P.left = n2;
-    // ノードPを削除
-    n1.left = n2;
-    ```
-
-=== "Rust"
-
-    ```rust title="binary_tree.rs"
-    let p = TreeNode::new(0);
-    // n1とn2の間にノードPを挿入
-    n1.borrow_mut().left = Some(p.clone());
-    p.borrow_mut().left = Some(n2.clone());
-    // ノードPを削除
-    n1.borrow_mut().left = Some(n2);
-    ```
-
-=== "C"
-
-    ```c title="binary_tree.c"
-    /* ノードの挿入と削除 */
-    TreeNode *P = newTreeNode(0);
-    // n1とn2の間にノードPを挿入
-    n1->left = P;
-    P->left = n2;
-    // ノードPを削除
-    n1->left = n2;
-    ```
-
-=== "Kotlin"
-
-    ```kotlin title="binary_tree.kt"
-    val P = TreeNode(0)
-    // n1とn2の間にノードPを挿入
-    n1.left = P
-    P.left = n2
-    // ノードPを削除
-    n1.left = n2
-    ```
-
-=== "Ruby"
-
-    ```ruby title="binary_tree.rb"
-
-    ```
+    @tutor insert_remove_node_tutor
 
 !!! tip
 
-    ノードの挿入は二分木の元の論理構造を変更する可能性があり、ノードの削除は通常そのノードとそのすべての部分木を削除することになることに注意してください。したがって、二分木では、挿入と削除は通常一連の操作を通じて実行され、意味のある結果を得ます。
+    ノードを挿入すると木の元の論理構造が変わることがあります。また、通常、ノードの削除はそのノードとその下の部分木をすべて取り除くことを意味します。そのため、二分木で目的に沿った挿入や削除を実現するには、ふつう複数の操作を組み合わせます。
 
-## 二分木の一般的な種類
+## 代表的な二分木の種類
+
+### 完璧二分木
+
+下図のように、<u>完璧二分木（perfect binary tree）</u>ではすべての層が完全に埋まっています。葉の次数は $0$、それ以外のすべてのノードの次数は $2$ です。高さが $h$ のとき、ノードの総数は $2^{h+1} - 1$ です。これは典型的な指数関係で、自然界でよく見られる細胞分裂にも通じます。
+
+!!! tip
+
+    中国語圏では、完璧二分木を<u>満二分木（满二叉树）</u>と呼ぶことがよくあります。
+
+![完璧二分木](binary_tree.assets/perfect_binary_tree.svg)
 
 ### 完全二分木
 
-下図に示すように、<u>完全二分木</u>では、すべてのレベルがノードで完全に埋められています。完全二分木では、葉ノードの次数は$0$で、他のすべてのノードの次数は$2$です。ノードの総数は$2^{h+1} - 1$として計算でき、ここで$h$は木の高さです。これは標準的な指数関係を示し、自然界の細胞分裂の一般的な現象を反映しています。
+下図のように、<u>完全二分木（complete binary tree）</u>で空きが許されるのは最下層だけで、その層のノードは左から右に隙間なく並ぶ必要があります。完璧二分木も完全二分木に含まれます。
 
-!!! tip
+![完全二分木](binary_tree.assets/complete_binary_tree.svg)
 
-    中国語圏では、完全二分木はしばしば<u>満二分木</u>と呼ばれることに注意してください。
+### 正二分木
 
-![完全二分木](binary_tree.assets/perfect_binary_tree.png)
+下図のように、<u>正二分木（full binary tree）</u>では、葉以外のすべてのノードが 2 つの子を持ちます。
 
-### 完備二分木
-
-下図に示すように、<u>完備二分木</u>は、最下位レベルのみが完全に埋められていない可能性がある二分木で、最下位レベルのノードは左から右に連続して埋められる必要があります。完全二分木は完備二分木でもあることに注意してください。
-
-![完備二分木](binary_tree.assets/complete_binary_tree.png)
-
-### 満二分木
-
-下図に示すように、<u>満二分木</u>では、葉ノードを除いて、他のすべてのノードが2つの子ノードを持ちます。
-
-![満二分木](binary_tree.assets/full_binary_tree.png)
+![正二分木](binary_tree.assets/full_binary_tree.svg)
 
 ### 平衡二分木
 
-下図に示すように、<u>平衡二分木</u>では、任意のノードの左と右の部分木の高さの絶対差が1を超えません。
+下図のように、<u>平衡二分木（balanced binary tree）</u>では、どのノードでも左右の部分木の高さの差の絶対値が 1 を超えません。
 
-![平衡二分木](binary_tree.assets/balanced_binary_tree.png)
+![平衡二分木](binary_tree.assets/balanced_binary_tree.svg)
 
 ## 二分木の退化
 
-下図は、二分木の理想的な構造と退化した構造を示しています。二分木は、すべてのレベルが埋められているときに「完全二分木」になり、すべてのノードが一方に偏っているときに「連結リスト」に退化します。
+下図は二分木の理想的な構造と退化した構造を示します。すべての層が埋まると完璧二分木になり、すべてのノードが片側に偏ると連結リストに退化します。
 
-- 完全二分木は、二分木の「分割統治法」の利点を十分に活用できる理想的なシナリオです。
-- 一方、連結リストは別の極端を表し、すべての操作が線形になり、時間計算量が$O(n)$になります。
+- 完璧二分木は理想的な場合で、二分木による分割統治の利点を十分に生かせます。
+- もう一方の極端な場合が連結リストで、各操作が線形時間の処理となり、時間計算量は $O(n)$ に悪化します。
 
-![二分木の最良と最悪の構造](binary_tree.assets/binary_tree_best_worst_cases.png)
+![二分木の最良の構造と最悪の構造](binary_tree.assets/binary_tree_best_worst_cases.svg)
 
-下表に示すように、最良と最悪の構造では、二分木は葉ノード数、総ノード数、高さの最大値または最小値を達成します。
+下表のように、最良の構造と最悪の構造では、二分木の葉の数、ノードの総数、高さなどが最大または最小になります。
 
-<p align="center"> 表 <id> &nbsp; 二分木の最良と最悪の構造 </p>
+<p align="center"> 表 <id> &nbsp; 二分木の最良の構造と最悪の構造 </p>
 
-|                                                 | 完全二分木         | 連結リスト  |
-| ----------------------------------------------- | ------------------ | ----------- |
-| レベル$i$のノード数                             | $2^{i-1}$          | $1$         |
-| 高さ$h$の木の葉ノード数                         | $2^h$              | $1$         |
-| 高さ$h$の木の総ノード数                         | $2^{h+1} - 1$      | $h + 1$     |
-| 総ノード数$n$の木の高さ                         | $\log_2 (n+1) - 1$ | $n - 1$     |
+|                             | 完璧二分木         | 連結リスト    |
+| --------------------------- | ------------------ | ------- |
+| 第 $i$ 層のノード数         | $2^{i-1}$          | $1$     |
+| 高さ $h$ の木の葉の数 | $2^h$              | $1$     |
+| 高さ $h$ の木のノード総数   | $2^{h+1} - 1$      | $h + 1$ |
+| ノード総数が $n$ の木の高さ   | $\log_2 (n+1) - 1$ | $n - 1$ |

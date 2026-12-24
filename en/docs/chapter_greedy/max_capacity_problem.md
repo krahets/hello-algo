@@ -1,99 +1,99 @@
-# Max Capacity Problem
+# Maximum capacity problem
 
 !!! question
 
-    Input an array $ht$, where each element represents the height of a vertical partition. Any two partitions in the array, along with the space between them, can form a container.
+    You are given an array $ht$ in which each element is the height of a vertical board. Any two boards and the space between them form a container.
+    
+    The container's capacity is its area: height times width. The shorter board sets the height, and the difference between the boards' array indices gives the width.
+    
+    Choose two boards that form a container of maximum capacity and return that capacity. The figure below shows an example.
 
-    The capacity of the container equals the product of height and width (area), where the height is determined by the shorter partition, and the width is the difference in array indices between the two partitions.
+![Example data for the maximum capacity problem](max_capacity_problem.assets/max_capacity_example.svg)
 
-    Please select two partitions in the array such that the capacity of the formed container is maximized, and return the maximum capacity. An example is shown in the figure below.
+Any pair of boards forms a container, **so the state is the pair of board indices, denoted by $[i, j]$**.
 
-![Example data for the max capacity problem](max_capacity_problem.assets/max_capacity_example.png)
-
-The container is formed by any two partitions, **therefore the state of this problem is the indices of two partitions, denoted as $[i, j]$**.
-
-According to the problem description, capacity equals height multiplied by width, where height is determined by the shorter partition, and width is the difference in array indices between the two partitions. Let the capacity be $cap[i, j]$, then the calculation formula is:
+Capacity is height times width. The shorter board sets the height, and the difference between the board indices gives the width. Writing the capacity as $cap[i, j]$ gives the formula:
 
 $$
 cap[i, j] = \min(ht[i], ht[j]) \times (j - i)
 $$
 
-Let the array length be $n$, then the number of combinations of two partitions (total number of states) is $C_n^2 = \frac{n(n - 1)}{2}$. Most directly, **we can exhaustively enumerate all states** to find the maximum capacity, with time complexity $O(n^2)$.
+For an array of length $n$, there are $C_n^2 = \frac{n(n - 1)}{2}$ pairs of boards, one for each possible state. The most direct approach is to **try every state** and return the largest capacity. This takes $O(n^2)$ time.
 
-### Greedy Strategy Determination
+### Choosing a greedy strategy
 
-This problem has a more efficient solution. As shown in the figure below, select a state $[i, j]$ where index $i < j$ and height $ht[i] < ht[j]$, meaning $i$ is the short partition and $j$ is the long partition.
+There is a more efficient solution. Consider a state $[i, j]$ with indices $i < j$ and heights $ht[i] < ht[j]$, as shown below. The board at $i$ is shorter and the one at $j$ is taller.
 
-![Initial state](max_capacity_problem.assets/max_capacity_initial_state.png)
+![Initial state](max_capacity_problem.assets/max_capacity_initial_state.svg)
 
-As shown in the figure below, **if we now move the long partition $j$ closer to the short partition $i$, the capacity will definitely decrease**.
+As the figure below shows, **moving inward from the taller board at $j$ toward the shorter board at $i$ must reduce capacity**.
 
-This is because after moving the long partition $j$, the width $j-i$ definitely decreases; and since height is determined by the short partition, the height can only remain unchanged ($i$ is still the short partition) or decrease (the moved $j$ becomes the short partition).
+Moving the pointer at the taller board $j$ reduces the width $j-i$. The shorter board sets the height, so the height can only stay the same (if $i$ is still the shorter board) or decrease (if the new board at $j$ is shorter).
 
-![State after moving the long partition inward](max_capacity_problem.assets/max_capacity_moving_long_board.png)
+![State after moving inward from the taller board](max_capacity_problem.assets/max_capacity_moving_long_board.svg)
 
-Conversely, **we can only possibly increase capacity by contracting the short partition $i$ inward**. Because although width will definitely decrease, **height may increase** (the moved short partition $i$ may become taller). For example, in the figure below, the area increases after moving the short partition.
+Conversely, **the only move that can increase capacity is to move inward from the shorter board at $i$**. Although the width must decrease, **the height might increase** if the new board at $i$ is taller. In the figure below, for example, moving from the shorter board increases the area.
 
-![State after moving the short partition inward](max_capacity_problem.assets/max_capacity_moving_short_board.png)
+![State after moving inward from the shorter board](max_capacity_problem.assets/max_capacity_moving_short_board.svg)
 
-From this we can derive the greedy strategy for this problem: initialize two pointers at both ends of the container, and in each round contract the pointer corresponding to the short partition inward, until the two pointers meet.
+This gives us a greedy strategy. Start the two pointers at opposite ends of the container. At each step, move the pointer at the shorter board inward until the pointers meet.
 
-The figure below shows the execution process of the greedy strategy.
+The figure below shows the greedy strategy in action.
 
-1. In the initial state, pointers $i$ and $j$ are at both ends of the array.
-2. Calculate the capacity of the current state $cap[i, j]$, and update the maximum capacity.
-3. Compare the heights of partition $i$ and partition $j$, and move the short partition inward by one position.
-4. Loop through steps `2.` and `3.` until $i$ and $j$ meet.
+1. Start with the pointers $i$ and $j$ at opposite ends of the array.
+2. Calculate the capacity $cap[i, j]$ for the current state and update the maximum capacity so far.
+3. Compare the heights of boards $i$ and $j$ and move the pointer at the shorter board one position inward.
+4. Repeat steps `2.` and `3.` until $i$ and $j$ meet.
 
 === "<1>"
-    ![Greedy process for the max capacity problem](max_capacity_problem.assets/max_capacity_greedy_step1.png)
+    ![Greedy search for maximum capacity](max_capacity_problem.assets/max_capacity_greedy_step1.svg)
 
 === "<2>"
-    ![max_capacity_greedy_step2](max_capacity_problem.assets/max_capacity_greedy_step2.png)
+    ![max_capacity_greedy_step2](max_capacity_problem.assets/max_capacity_greedy_step2.svg)
 
 === "<3>"
-    ![max_capacity_greedy_step3](max_capacity_problem.assets/max_capacity_greedy_step3.png)
+    ![max_capacity_greedy_step3](max_capacity_problem.assets/max_capacity_greedy_step3.svg)
 
 === "<4>"
-    ![max_capacity_greedy_step4](max_capacity_problem.assets/max_capacity_greedy_step4.png)
+    ![max_capacity_greedy_step4](max_capacity_problem.assets/max_capacity_greedy_step4.svg)
 
 === "<5>"
-    ![max_capacity_greedy_step5](max_capacity_problem.assets/max_capacity_greedy_step5.png)
+    ![max_capacity_greedy_step5](max_capacity_problem.assets/max_capacity_greedy_step5.svg)
 
 === "<6>"
-    ![max_capacity_greedy_step6](max_capacity_problem.assets/max_capacity_greedy_step6.png)
+    ![max_capacity_greedy_step6](max_capacity_problem.assets/max_capacity_greedy_step6.svg)
 
 === "<7>"
-    ![max_capacity_greedy_step7](max_capacity_problem.assets/max_capacity_greedy_step7.png)
+    ![max_capacity_greedy_step7](max_capacity_problem.assets/max_capacity_greedy_step7.svg)
 
 === "<8>"
-    ![max_capacity_greedy_step8](max_capacity_problem.assets/max_capacity_greedy_step8.png)
+    ![max_capacity_greedy_step8](max_capacity_problem.assets/max_capacity_greedy_step8.svg)
 
 === "<9>"
-    ![max_capacity_greedy_step9](max_capacity_problem.assets/max_capacity_greedy_step9.png)
+    ![max_capacity_greedy_step9](max_capacity_problem.assets/max_capacity_greedy_step9.svg)
 
-### Code Implementation
+### Implementation
 
-The code loops at most $n$ rounds, **therefore the time complexity is $O(n)$**.
+The loop runs at most $n$ times, **so the time complexity is $O(n)$**.
 
-Variables $i$, $j$, and $res$ use a constant amount of extra space, **therefore the space complexity is $O(1)$**.
+The variables $i$, $j$, and $res$ use a constant amount of extra space, **so the space complexity is $O(1)$**.
 
 ```src
 [file]{max_capacity}-[class]{}-[func]{max_capacity}
 ```
 
-### Correctness Proof
+### Proof of correctness
 
-The reason greedy is faster than exhaustive enumeration is that each round of greedy selection "skips" some states.
+The greedy search is faster than exhaustive search because each greedy choice skips some states.
 
-For example, in state $cap[i, j]$ where $i$ is the short partition and $j$ is the long partition, if we greedily move the short partition $i$ inward by one position, the states shown in the figure below will be "skipped". **This means that the capacities of these states cannot be verified later**.
+For example, in state $cap[i, j]$, the board at $i$ is shorter than the one at $j$. Moving one position inward from the shorter board at $i$ skips the states shown below. **The algorithm can no longer check the capacities of those states**.
 
 $$
 cap[i, i+1], cap[i, i+2], \dots, cap[i, j-2], cap[i, j-1]
 $$
 
-![States skipped by moving the short partition](max_capacity_problem.assets/max_capacity_skipped_states.png)
+![States skipped when moving inward from the shorter board](max_capacity_problem.assets/max_capacity_skipped_states.svg)
 
-Observing carefully, **these skipped states are actually all the states obtained by moving the long partition $j$ inward**. We have already proven that moving the long partition inward will definitely decrease capacity. That is, the skipped states cannot possibly be the optimal solution, **skipping them will not cause us to miss the optimal solution**.
+The **skipped states are exactly the ones we would reach by moving inward from the taller board at $j$**. We have already shown that such a move reduces capacity. None of these states can be optimal, so **skipping them cannot cause us to miss the optimum**.
 
-The above analysis shows that the operation of moving the short partition is "safe", and the greedy strategy is effective.
+Moving inward from the shorter board is therefore safe, and the greedy strategy is valid.

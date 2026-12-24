@@ -4,28 +4,28 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* Backtracking algorithm: N queens */
+/* Backtracking: n-queens */
 func backtrack(row: Int, n: Int, state: inout [[String]], res: inout [[[String]]], cols: inout [Bool], diags1: inout [Bool], diags2: inout [Bool]) {
-    // When all rows are placed, record the solution
+    // Record the solution once every row has a queen
     if row == n {
         res.append(state)
         return
     }
-    // Traverse all columns
+    // Try each column
     for col in 0 ..< n {
-        // Calculate the main diagonal and anti-diagonal corresponding to this cell
+        // Find the two diagonals through this square
         let diag1 = row - col + n - 1
         let diag2 = row + col
-        // Pruning: do not allow queens to exist in the column, main diagonal, and anti-diagonal of this cell
+        // Prune if the column or either diagonal already has a queen
         if !cols[col] && !diags1[diag1] && !diags2[diag2] {
-            // Attempt: place the queen in this cell
+            // Try placing a queen on this square
             state[row][col] = "Q"
             cols[col] = true
             diags1[diag1] = true
             diags2[diag2] = true
-            // Place the next row
+            // Place a queen in the next row
             backtrack(row: row + 1, n: n, state: &state, res: &res, cols: &cols, diags1: &diags1, diags2: &diags2)
-            // Backtrack: restore this cell to an empty cell
+            // Backtrack: clear this square
             state[row][col] = "#"
             cols[col] = false
             diags1[diag1] = false
@@ -34,13 +34,13 @@ func backtrack(row: Int, n: Int, state: inout [[String]], res: inout [[[String]]
     }
 }
 
-/* Solve N queens */
+/* Solve the n-queens problem */
 func nQueens(n: Int) -> [[[String]]] {
-    // Initialize an n*n chessboard, where 'Q' represents a queen and '#' represents an empty cell
+    // Set up an n-by-n board with 'Q' for a queen and '#' for an empty square
     var state = Array(repeating: Array(repeating: "#", count: n), count: n)
-    var cols = Array(repeating: false, count: n) // Record whether there is a queen in the column
-    var diags1 = Array(repeating: false, count: 2 * n - 1) // Record whether there is a queen on the main diagonal
-    var diags2 = Array(repeating: false, count: 2 * n - 1) // Record whether there is a queen on the anti-diagonal
+    var cols = Array(repeating: false, count: n) // Track occupied columns
+    var diags1 = Array(repeating: false, count: 2 * n - 1) // Track occupied main diagonals
+    var diags2 = Array(repeating: false, count: 2 * n - 1) // Track occupied secondary diagonals
     var res: [[[String]]] = []
 
     backtrack(row: 0, n: n, state: &state, res: &res, cols: &cols, diags1: &diags1, diags2: &diags2)
@@ -50,13 +50,13 @@ func nQueens(n: Int) -> [[[String]]] {
 
 @main
 enum NQueens {
-    /* Driver Code */
+    /* Driver code */
     static func main() {
         let n = 4
         let res = nQueens(n: n)
 
-        print("Input board size is \(n)")
-        print("Total queen placement solutions: \(res.count)")
+        print("Board side length: \(n)")
+        print("Found \(res.count) queen arrangements")
         for state in res {
             print("--------------------")
             for row in state {

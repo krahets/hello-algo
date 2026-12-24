@@ -14,16 +14,15 @@ fn backtrack(mut state: Vec<i32>, choices: &[i32], selected: &mut [bool], res: &
         return;
     }
     // 遍历所有选择
-    let mut duplicated = HashSet::new();
+    let mut duplicated = HashSet::<i32>::new();
     for i in 0..choices.len() {
         let choice = choices[i];
-        // 剪枝：不允许重复选择相同元素 且 不允许重复选择相等元素
+        // 剪枝：不允许重复选择元素 且 不允许重复选择相等元素
         if !selected[i] && !duplicated.contains(&choice) {
             // 尝试：做出选择，更新状态
-            // 记录选择过的元素值
-            state.push(choice);
+            duplicated.insert(choice); // 记录选择过的元素值
             selected[i] = true;
-            duplicated.insert(choice);
+            state.push(choice);
             // 进行下一轮选择
             backtrack(state.clone(), choices, selected, res);
             // 回退：撤销选择，恢复到之前的状态
@@ -34,20 +33,18 @@ fn backtrack(mut state: Vec<i32>, choices: &[i32], selected: &mut [bool], res: &
 }
 
 /* 全排列 II */
-pub fn permutations_ii(nums: &mut [i32]) -> Vec<Vec<i32>> {
-    let state = Vec::new();
-    let mut selected = vec![false; nums.len()];
+fn permutations_ii(nums: &mut [i32]) -> Vec<Vec<i32>> {
     let mut res = Vec::new();
-    backtrack(state, nums, &mut selected, &mut res);
+    backtrack(Vec::new(), nums, &mut vec![false; nums.len()], &mut res);
     res
 }
 
 /* Driver Code */
-fn main() {
+pub fn main() {
     let mut nums = [1, 2, 2];
 
     let res = permutations_ii(&mut nums);
 
-    println!("输入数组 nums = {nums:?}");
-    println!("所有排列 res = {res:?}");
+    println!("输入数组 nums = {:?}", &nums);
+    println!("所有排列 res = {:?}", &res);
 }

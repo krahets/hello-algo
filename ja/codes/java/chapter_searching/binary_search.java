@@ -7,39 +7,39 @@
 package chapter_searching;
 
 public class binary_search {
-    /* 二分探索（両端閉区間） */
+    /* 二分探索（閉区間） */
     static int binarySearch(int[] nums, int target) {
-        // 両端閉区間 [0, n-1] を初期化、すなわち i, j はそれぞれ配列の最初の要素と最後の要素を指す
+        // 閉区間 [0, n-1] で初期化し、i は配列の先頭、j は末尾の要素を指す
         int i = 0, j = nums.length - 1;
-        // 探索区間が空になるまでループ（i > j のとき空）
+        // 探索区間が空になるまで繰り返す（i > j のとき空）
         while (i <= j) {
-            int m = i + (j - i) / 2; // 中点インデックス m を計算
-            if (nums[m] < target) // この状況は target が区間 [m+1, j] にあることを示す
+            int m = i + (j - i) / 2; // 中央のインデックス m を求める
+            if (nums[m] < target) // この場合、target の探索範囲は [m+1, j]
                 i = m + 1;
-            else if (nums[m] > target) // この状況は target が区間 [i, m-1] にあることを示す
+            else if (nums[m] > target) // この場合、target の探索範囲は [i, m-1]
                 j = m - 1;
-            else // 目標要素を見つけたので、そのインデックスを返す
+            else // 目標の要素が見つかったので、そのインデックスを返す
                 return m;
         }
-        // 目標要素を見つけられなかったので、-1 を返す
+        // 目標の要素が見つからなかったので -1 を返す
         return -1;
     }
 
     /* 二分探索（左閉右開区間） */
     static int binarySearchLCRO(int[] nums, int target) {
-        // 左閉右開区間 [0, n) を初期化、すなわち i, j はそれぞれ配列の最初の要素と最後の要素+1を指す
+        // 左閉右開区間 [0, n) で初期化し、i は配列の先頭、j は末尾の一つ先を指す
         int i = 0, j = nums.length;
-        // 探索区間が空になるまでループ（i = j のとき空）
+        // 探索区間が空になるまで繰り返す（i = j のとき空）
         while (i < j) {
-            int m = i + (j - i) / 2; // 中点インデックス m を計算
-            if (nums[m] < target) // この状況は target が区間 [m+1, j) にあることを示す
+            int m = i + (j - i) / 2; // 中央のインデックス m を求める
+            if (nums[m] < target) // この場合、target の探索範囲は [m+1, j)
                 i = m + 1;
-            else if (nums[m] > target) // この状況は target が区間 [i, m) にあることを示す
+            else if (nums[m] > target) // この場合、target の探索範囲は [i, m)
                 j = m;
-            else // 目標要素を見つけたので、そのインデックスを返す
+            else // 目標の要素が見つかったので、そのインデックスを返す
                 return m;
         }
-        // 目標要素を見つけられなかったので、-1 を返す
+        // 目標の要素が見つからなかったので -1 を返す
         return -1;
     }
 
@@ -47,12 +47,12 @@ public class binary_search {
         int target = 6;
         int[] nums = { 1, 3, 6, 8, 12, 15, 23, 26, 31, 35 };
 
-        /* 二分探索（両端閉区間） */
+        /* 二分探索（閉区間） */
         int index = binarySearch(nums, target);
-        System.out.println("目標要素 6 のインデックス = " + index);
+        System.out.println("目標値 6 のインデックス = " + index);
 
         /* 二分探索（左閉右開区間） */
         index = binarySearchLCRO(nums, target);
-        System.out.println("目標要素 6 のインデックス = " + index);
+        System.out.println("目標値 6 のインデックス = " + index);
     }
 }

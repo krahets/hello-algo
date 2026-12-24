@@ -1,0 +1,728 @@
+{
+  "animations": {
+    "min-path-sum-dp": {
+      "kind": "source-frames",
+      "states": [
+        {
+          "frame_id": "source-382",
+          "id": "step-1"
+        },
+        {
+          "frame_id": "source-383",
+          "id": "step-2"
+        },
+        {
+          "frame_id": "source-384",
+          "id": "step-3"
+        },
+        {
+          "frame_id": "source-385",
+          "id": "step-4"
+        },
+        {
+          "frame_id": "source-386",
+          "id": "step-5"
+        },
+        {
+          "frame_id": "source-387",
+          "id": "step-6"
+        },
+        {
+          "frame_id": "source-388",
+          "id": "step-7"
+        },
+        {
+          "frame_id": "source-389",
+          "id": "step-8"
+        },
+        {
+          "frame_id": "source-390",
+          "id": "step-9"
+        },
+        {
+          "frame_id": "source-391",
+          "id": "step-10"
+        },
+        {
+          "frame_id": "source-392",
+          "id": "step-11"
+        },
+        {
+          "frame_id": "source-393",
+          "id": "step-12"
+        }
+      ]
+    }
+  },
+  "context": [
+    "The input is a 4×4 grid of nonnegative integer costs, grid, with zero-based indices (see the input table for all values). Go from the top-left cell [0,0] to the bottom-right cell [3,3], moving one cell right or down at each step. Include the values of both endpoints in the total.",
+    "In the state table, dp[i,j] is the minimum path sum from [0,0] to row i, column j. Each initial 0 is a placeholder for an uncomputed value. It does not indicate a path of cost 0."
+  ],
+  "description": [
+    "Initialize the boundary starting with dp[0,0] = grid[0,0] = 1. Row 0 can only be reached by moving right, and column 0 only by moving down. Accumulating costs along these paths gives values for all 7 boundary cells.",
+    "For the 9 interior cells in rows 1–3 and columns 1–3, process each row from left to right using dp[i,j] = min(dp[i-1,j], dp[i,j-1]) + grid[i,j]. This ensures the values above (dp[i-1,j]) and to the left (dp[i,j-1]) are ready. In each frame, the state table labels each value as an uncomputed initial value, a valid boundary value, or a computed value so you can look it up by coordinate."
+  ],
+  "frames": [
+    {
+      "announcement": "Create a 4×4 dp table with initial placeholder 0 in all 16 cells.",
+      "book_path": "chapter_dynamic_programming/dp_solution_pipeline.assets/min_path_sum_dp_step1.png",
+      "explanation": "Create a 4×4 dp table with 0 as the initial placeholder in every cell. All 16 cells, including the start [0,0], row 0, and column 0, are uncomputed. A zero does not indicate a zero-cost path.",
+      "id": "source-382",
+      "key_state": "All 16 cells contain the initial placeholder 0. The starting cell and boundaries are still uncomputed.",
+      "state_tables": [
+        {
+          "caption": "Minimum path sum, step 1: dp after storage initialization",
+          "headers": [
+            "Row index i",
+            "Column j=0",
+            "Column j=1",
+            "Column j=2",
+            "Column j=3"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "0",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "1",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "2",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "3",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Initialize dp storage"
+    },
+    {
+      "announcement": "The starting cell and the sums along the first row and column are ready. The first row [1, 4, 5, 10] and first column [1, 3, 8, 12] give 7 valid boundary cells. The 9 interior cells still hold the initial placeholder 0.",
+      "book_path": "chapter_dynamic_programming/dp_solution_pipeline.assets/min_path_sum_dp_step2.png",
+      "explanation": "Start with dp[0,0] = grid[0,0] = 1. Accumulating along the only possible paths gives [1, 4, 5, 10] going right across row 0 and [1, 3, 8, 12] going down column 0. All 7 boundary values are now valid. The 9 interior cells (rows 1–3, columns 1–3) still contain the initial placeholder 0.",
+      "id": "source-383",
+      "key_state": "The first row [1, 4, 5, 10] and first column [1, 3, 8, 12] contain 7 valid boundary cells. The 9 interior cells still hold the initial placeholder 0.",
+      "state_tables": [
+        {
+          "caption": "Minimum path sum, step 2: dp after calculating the first row and column",
+          "headers": [
+            "Row index i",
+            "Column j=0",
+            "Column j=1",
+            "Column j=2",
+            "Column j=3"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "0",
+              "1, valid boundary value",
+              "4, valid boundary value",
+              "5, valid boundary value",
+              "10, valid boundary value"
+            ],
+            [
+              "1",
+              "3, valid boundary value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "2",
+              "8, valid boundary value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "3",
+              "12, valid boundary value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate the first row and first column"
+    },
+    {
+      "announcement": "Compare the total above (4) with the total to the left (3) and take the smaller one. Add the current cell cost of 2 to get dp[1,1] = 5.",
+      "book_path": "chapter_dynamic_programming/dp_solution_pipeline.assets/min_path_sum_dp_step3.png",
+      "explanation": "At the interior cell in row 1, column 1, the predecessor above is dp[0,1]=4 and the one to the left is dp[1,0]=3. Take the smaller value, 3, and add the current cost grid[1,1]=2: dp[1,1] = min(4, 3) + 2 = 5. The other 8 interior cells ([1,2], [1,3], and columns 1–3 in rows 2–3) still hold the initial placeholder 0.",
+      "id": "source-384",
+      "key_state": "Computed: dp[1,1] = min(4, 3) + 2 = 5. The other 8 interior cells still hold the initial placeholder 0.",
+      "state_tables": [
+        {
+          "caption": "Minimum path sum, step 3: dp after calculating dp[1,1]",
+          "headers": [
+            "Row index i",
+            "Column j=0",
+            "Column j=1",
+            "Column j=2",
+            "Column j=3"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "0",
+              "1, valid boundary value",
+              "4, valid boundary value",
+              "5, valid boundary value",
+              "10, valid boundary value"
+            ],
+            [
+              "1",
+              "3, valid boundary value",
+              "5, computed",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "2",
+              "8, valid boundary value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "3",
+              "12, valid boundary value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[1,1]"
+    },
+    {
+      "announcement": "The totals above and to the left both equal 5. Add the current cell cost of 4 to get dp[1,2] = 9.",
+      "book_path": "chapter_dynamic_programming/dp_solution_pipeline.assets/min_path_sum_dp_step4.png",
+      "explanation": "At [1,2], the predecessor above is dp[0,2]=5 and the one to the left is dp[1,1]=5. The values tie, so use either one, and add the current cost grid[1,2]=4: dp[1,2] = min(5, 5) + 4 = 9. The other 7 interior cells ([1,3] and columns 1–3 in rows 2–3) still hold the initial placeholder 0.",
+      "id": "source-385",
+      "key_state": "Computed: dp[1,2] = min(5, 5) + 4 = 9. The other 7 interior cells still hold the initial placeholder 0.",
+      "state_tables": [
+        {
+          "caption": "Minimum path sum, step 4: dp after calculating dp[1,2]",
+          "headers": [
+            "Row index i",
+            "Column j=0",
+            "Column j=1",
+            "Column j=2",
+            "Column j=3"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "0",
+              "1, valid boundary value",
+              "4, valid boundary value",
+              "5, valid boundary value",
+              "10, valid boundary value"
+            ],
+            [
+              "1",
+              "3, valid boundary value",
+              "5, computed",
+              "9, computed",
+              "0, uncomputed initial value"
+            ],
+            [
+              "2",
+              "8, valid boundary value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "3",
+              "12, valid boundary value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[1,2]"
+    },
+    {
+      "announcement": "Compare the total above (10) with the total to the left (9) and take the smaller one. Add the current cell cost of 2 to get dp[1,3] = 11.",
+      "book_path": "chapter_dynamic_programming/dp_solution_pipeline.assets/min_path_sum_dp_step5.png",
+      "explanation": "At [1,3], the predecessor above is dp[0,3]=10 and the one to the left is dp[1,2]=9. Take the smaller value, 9, and add the current cost grid[1,3]=2: dp[1,3] = min(10, 9) + 2 = 11. Row 1 is complete. The 6 interior cells in columns 1–3 of rows 2–3 still hold the initial placeholder 0.",
+      "id": "source-386",
+      "key_state": "Computed: dp[1,3] = min(10, 9) + 2 = 11. Rows 0 and 1 and the first column are complete. The 6 interior cells in rows 2 and 3 are uncomputed.",
+      "state_tables": [
+        {
+          "caption": "Minimum path sum, step 5: dp after calculating dp[1,3]",
+          "headers": [
+            "Row index i",
+            "Column j=0",
+            "Column j=1",
+            "Column j=2",
+            "Column j=3"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "0",
+              "1, valid boundary value",
+              "4, valid boundary value",
+              "5, valid boundary value",
+              "10, valid boundary value"
+            ],
+            [
+              "1",
+              "3, valid boundary value",
+              "5, computed",
+              "9, computed",
+              "11, computed"
+            ],
+            [
+              "2",
+              "8, valid boundary value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "3",
+              "12, valid boundary value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[1,3]"
+    },
+    {
+      "announcement": "Compare the total above (5) with the total to the left (8) and take the smaller one. Add the current cell cost of 3 to get dp[2,1] = 8.",
+      "book_path": "chapter_dynamic_programming/dp_solution_pipeline.assets/min_path_sum_dp_step6.png",
+      "explanation": "At [2,1], the predecessor above is dp[1,1]=5 and the one to the left is dp[2,0]=8. Take the smaller value, 5, and add the current cost grid[2,1]=3: dp[2,1] = min(5, 8) + 3 = 8. The 5 remaining interior cells ([2,2], [2,3], and columns 1–3 of row 3) still hold the initial placeholder 0.",
+      "id": "source-387",
+      "key_state": "Computed: dp[2,1] = min(5, 8) + 3 = 8. The remaining 5 interior cells still hold the initial placeholder 0.",
+      "state_tables": [
+        {
+          "caption": "Minimum path sum, step 6: dp after calculating dp[2,1]",
+          "headers": [
+            "Row index i",
+            "Column j=0",
+            "Column j=1",
+            "Column j=2",
+            "Column j=3"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "0",
+              "1, valid boundary value",
+              "4, valid boundary value",
+              "5, valid boundary value",
+              "10, valid boundary value"
+            ],
+            [
+              "1",
+              "3, valid boundary value",
+              "5, computed",
+              "9, computed",
+              "11, computed"
+            ],
+            [
+              "2",
+              "8, valid boundary value",
+              "8, computed",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ],
+            [
+              "3",
+              "12, valid boundary value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[2,1]"
+    },
+    {
+      "announcement": "Compare the total above (9) with the total to the left (8) and take the smaller one. Add the current cell cost of 2 to get dp[2,2] = 10.",
+      "book_path": "chapter_dynamic_programming/dp_solution_pipeline.assets/min_path_sum_dp_step7.png",
+      "explanation": "At [2,2], the predecessor above is dp[1,2]=9 and the one to the left is dp[2,1]=8. Take the smaller value, 8, and add the current cost grid[2,2]=2: dp[2,2] = min(9, 8) + 2 = 10. The 4 remaining interior cells ([2,3], [3,1], [3,2], and [3,3]) still hold the initial placeholder 0.",
+      "id": "source-388",
+      "key_state": "Computed: dp[2,2] = min(9, 8) + 2 = 10. The remaining 4 interior cells still hold the initial placeholder 0.",
+      "state_tables": [
+        {
+          "caption": "Minimum path sum, step 7: dp after calculating dp[2,2]",
+          "headers": [
+            "Row index i",
+            "Column j=0",
+            "Column j=1",
+            "Column j=2",
+            "Column j=3"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "0",
+              "1, valid boundary value",
+              "4, valid boundary value",
+              "5, valid boundary value",
+              "10, valid boundary value"
+            ],
+            [
+              "1",
+              "3, valid boundary value",
+              "5, computed",
+              "9, computed",
+              "11, computed"
+            ],
+            [
+              "2",
+              "8, valid boundary value",
+              "8, computed",
+              "10, computed",
+              "0, uncomputed initial value"
+            ],
+            [
+              "3",
+              "12, valid boundary value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[2,2]"
+    },
+    {
+      "announcement": "Compare the total above (11) with the total to the left (10) and take the smaller one. Add the current cell cost of 1 to get dp[2,3] = 11.",
+      "book_path": "chapter_dynamic_programming/dp_solution_pipeline.assets/min_path_sum_dp_step8.png",
+      "explanation": "At [2,3], the predecessor above is dp[1,3]=11 and the one to the left is dp[2,2]=10. Take the smaller value, 10, and add the current cost grid[2,3]=1: dp[2,3] = min(11, 10) + 1 = 11. Row 2 is complete. Only [3,1], [3,2], and [3,3] in row 3 still hold the initial placeholder 0.",
+      "id": "source-389",
+      "key_state": "Computed: dp[2,3] = min(11, 10) + 1 = 11. Rows 0–2 and the first column are complete. Only the 3 interior cells in row 3 remain uncomputed.",
+      "state_tables": [
+        {
+          "caption": "Minimum path sum, step 8: dp after calculating dp[2,3]",
+          "headers": [
+            "Row index i",
+            "Column j=0",
+            "Column j=1",
+            "Column j=2",
+            "Column j=3"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "0",
+              "1, valid boundary value",
+              "4, valid boundary value",
+              "5, valid boundary value",
+              "10, valid boundary value"
+            ],
+            [
+              "1",
+              "3, valid boundary value",
+              "5, computed",
+              "9, computed",
+              "11, computed"
+            ],
+            [
+              "2",
+              "8, valid boundary value",
+              "8, computed",
+              "10, computed",
+              "11, computed"
+            ],
+            [
+              "3",
+              "12, valid boundary value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[2,3]"
+    },
+    {
+      "announcement": "Compare the total above (8) with the total to the left (12) and take the smaller one. Add the current cell cost of 3 to get dp[3,1] = 11.",
+      "book_path": "chapter_dynamic_programming/dp_solution_pipeline.assets/min_path_sum_dp_step9.png",
+      "explanation": "At [3,1], the predecessor above is dp[2,1]=8 and the one to the left is dp[3,0]=12. Take the smaller value, 8, and add the current cost grid[3,1]=3: dp[3,1] = min(8, 12) + 3 = 11. Only [3,2] and the destination [3,3] still hold the initial placeholder 0.",
+      "id": "source-390",
+      "key_state": "Computed: dp[3,1] = min(8, 12) + 3 = 11. Only [3,2] and [3,3] remain uncomputed.",
+      "state_tables": [
+        {
+          "caption": "Minimum path sum, step 9: dp after calculating dp[3,1]",
+          "headers": [
+            "Row index i",
+            "Column j=0",
+            "Column j=1",
+            "Column j=2",
+            "Column j=3"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "0",
+              "1, valid boundary value",
+              "4, valid boundary value",
+              "5, valid boundary value",
+              "10, valid boundary value"
+            ],
+            [
+              "1",
+              "3, valid boundary value",
+              "5, computed",
+              "9, computed",
+              "11, computed"
+            ],
+            [
+              "2",
+              "8, valid boundary value",
+              "8, computed",
+              "10, computed",
+              "11, computed"
+            ],
+            [
+              "3",
+              "12, valid boundary value",
+              "11, computed",
+              "0, uncomputed initial value",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[3,1]"
+    },
+    {
+      "announcement": "Compare the total above (10) with the total to the left (11) and take the smaller one. Add the current cell cost of 5 to get dp[3,2] = 15.",
+      "book_path": "chapter_dynamic_programming/dp_solution_pipeline.assets/min_path_sum_dp_step10.png",
+      "explanation": "At [3,2], the predecessor above is dp[2,2]=10 and the one to the left is dp[3,1]=11. Take the smaller value, 10, and add the current cost grid[3,2]=5: dp[3,2] = min(10, 11) + 5 = 15. There are now 15 valid cells. Only the destination dp[3,3] still holds the initial placeholder 0.",
+      "id": "source-391",
+      "key_state": "Computed: dp[3,2] = min(10, 11) + 5 = 15. Only the destination dp[3,3] still holds the initial placeholder 0.",
+      "state_tables": [
+        {
+          "caption": "Minimum path sum, step 10: dp after calculating dp[3,2]",
+          "headers": [
+            "Row index i",
+            "Column j=0",
+            "Column j=1",
+            "Column j=2",
+            "Column j=3"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "0",
+              "1, valid boundary value",
+              "4, valid boundary value",
+              "5, valid boundary value",
+              "10, valid boundary value"
+            ],
+            [
+              "1",
+              "3, valid boundary value",
+              "5, computed",
+              "9, computed",
+              "11, computed"
+            ],
+            [
+              "2",
+              "8, valid boundary value",
+              "8, computed",
+              "10, computed",
+              "11, computed"
+            ],
+            [
+              "3",
+              "12, valid boundary value",
+              "11, computed",
+              "15, computed",
+              "0, uncomputed initial value"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[3,2]"
+    },
+    {
+      "announcement": "Compare the total above (11) with the total to the left (15) and take the smaller one. Add the destination cost of 2 to get dp[3,3] = 13.",
+      "book_path": "chapter_dynamic_programming/dp_solution_pipeline.assets/min_path_sum_dp_step11.png",
+      "explanation": "At the destination [3,3], the predecessor above is dp[2,3]=11 and the one to the left is dp[3,2]=15. Take the smaller value, 11, and add the current cost grid[3,3]=2: dp[3,3] = min(11, 15) + 2 = 13. All 16 cells now have valid values.",
+      "id": "source-392",
+      "key_state": "Destination computed: dp[3,3] = min(11, 15) + 2 = 13. All 16 cells now have valid values.",
+      "state_tables": [
+        {
+          "caption": "Minimum path sum, step 11: dp after calculating dp[3,3]",
+          "headers": [
+            "Row index i",
+            "Column j=0",
+            "Column j=1",
+            "Column j=2",
+            "Column j=3"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "0",
+              "1, valid boundary value",
+              "4, valid boundary value",
+              "5, valid boundary value",
+              "10, valid boundary value"
+            ],
+            [
+              "1",
+              "3, valid boundary value",
+              "5, computed",
+              "9, computed",
+              "11, computed"
+            ],
+            [
+              "2",
+              "8, valid boundary value",
+              "8, computed",
+              "10, computed",
+              "11, computed"
+            ],
+            [
+              "3",
+              "12, valid boundary value",
+              "11, computed",
+              "15, computed",
+              "13, computed"
+            ]
+          ]
+        }
+      ],
+      "title": "Calculate dp[3,3]"
+    },
+    {
+      "announcement": "The table is complete. Return the minimum path sum of 13 at the destination.",
+      "book_path": "chapter_dynamic_programming/dp_solution_pipeline.assets/min_path_sum_dp_step12.png",
+      "explanation": "All 16 states are complete. This step performs no new calculation. It reads the bottom-right state dp[3,3] = 13 and returns it as the minimum path sum. The procedure returns only the minimum cumulative cost, without tracing back the path coordinates.",
+      "id": "source-393",
+      "key_state": "The table is complete. Return the minimum path sum at the bottom right, dp[3,3] = 13.",
+      "state_tables": [
+        {
+          "caption": "Minimum path sum, step 12: dp after returning the minimum path sum",
+          "headers": [
+            "Row index i",
+            "Column j=0",
+            "Column j=1",
+            "Column j=2",
+            "Column j=3"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "0",
+              "1, valid boundary value",
+              "4, valid boundary value",
+              "5, valid boundary value",
+              "10, valid boundary value"
+            ],
+            [
+              "1",
+              "3, valid boundary value",
+              "5, computed",
+              "9, computed",
+              "11, computed"
+            ],
+            [
+              "2",
+              "8, valid boundary value",
+              "8, computed",
+              "10, computed",
+              "11, computed"
+            ],
+            [
+              "3",
+              "12, valid boundary value",
+              "11, computed",
+              "15, computed",
+              "13, computed"
+            ]
+          ]
+        }
+      ],
+      "title": "Return the minimum path sum"
+    }
+  ],
+  "input_tables": [
+    0
+  ],
+  "schema_version": 2,
+  "summary": "Start at the top left and accumulate the costs along the only paths through the first row and first column. Then work row by row to the bottom right, adding each cell's cost to the smaller of the totals above and to the left.",
+  "tables": [
+    {
+      "caption": "Dynamic programming: input grid (zero-based row and column indices)",
+      "headers": [
+        "Row index",
+        "Column 0",
+        "Column 1",
+        "Column 2",
+        "Column 3"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "0",
+          "1",
+          "3",
+          "1",
+          "5"
+        ],
+        [
+          "1",
+          "2",
+          "2",
+          "4",
+          "2"
+        ],
+        [
+          "2",
+          "5",
+          "3",
+          "2",
+          "1"
+        ],
+        [
+          "3",
+          "4",
+          "3",
+          "5",
+          "2"
+        ]
+      ]
+    }
+  ],
+  "title": "Minimum path sum with dynamic programming"
+}

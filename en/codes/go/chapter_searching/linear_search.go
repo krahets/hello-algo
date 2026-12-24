@@ -8,29 +8,29 @@ import (
 	. "github.com/krahets/hello-algo/pkg"
 )
 
-/* Linear search (array) */
+/* Linear search in an array */
 func linearSearchArray(nums []int, target int) int {
-	// Traverse array
+	// Traverse the array
 	for i := 0; i < len(nums); i++ {
-		// Found the target element, return its index
+		// Found the target. Return its index
 		if nums[i] == target {
 			return i
 		}
 	}
-	// Target element not found, return -1
+	// Target not found. Return -1
 	return -1
 }
 
-/* Linear search (linked list) */
+/* Linear search in a linked list */
 func linearSearchLinkedList(node *ListNode, target int) *ListNode {
 	// Traverse the linked list
 	for node != nil {
-		// Found the target node, return it
+		// Found the target node. Return it
 		if node.Val == target {
 			return node
 		}
 		node = node.Next
 	}
-	// Target element not found, return nil
+	// Target element not found. Return nil
 	return nil
 }

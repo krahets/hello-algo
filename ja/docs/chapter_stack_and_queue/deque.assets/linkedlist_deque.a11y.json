@@ -1,0 +1,81 @@
+{
+  "animations": {
+    "linkedlist-deque": {
+      "kind": "source-frames",
+      "states": [
+        {
+          "frame_id": "source-71",
+          "id": "step-1"
+        },
+        {
+          "frame_id": "source-72",
+          "id": "step-2"
+        },
+        {
+          "frame_id": "source-73",
+          "id": "step-3"
+        },
+        {
+          "frame_id": "source-74",
+          "id": "step-4"
+        },
+        {
+          "frame_id": "source-75",
+          "id": "step-5"
+        }
+      ]
+    }
+  },
+  "context": [
+    "左側には外から見た両端キュー、右側には縦に並んだ双方向連結リストがあります。どちらも上から下へキューの先頭から末尾の順に並び、先頭ノードと末尾ノードがそれぞれキューの先頭と末尾に対応します。隣り合うノードは下向きの next と上向きの prev でつながっています。"
+  ],
+  "description": [
+    "5 つのコマで、初期状態、末尾への 4 の追加、先頭への 1 の追加、末尾からの 4 の取り出し、先頭からの 1 の取り出しを順に示します。追加した 4 は青緑色、1 はオレンジ色です。元からある 3、2、5 の位置は変わりません。"
+  ],
+  "frames": [
+    {
+      "announcement": "初めの双方向連結リストは 3 ⇄ 2 ⇄ 5 で、先頭は 3、末尾は 5 です。",
+      "book_path": "chapter_stack_and_queue/deque.assets/linkedlist_deque_step1.png",
+      "explanation": "初めの双方向連結リストは 3 ⇄ 2 ⇄ 5 で、先頭ノードは 3、末尾ノードは 5 です。左側のキューは [3, 2, 5] です。戻り値はありません。",
+      "id": "source-71",
+      "key_state": "先頭は 3、末尾は 5、キューは [3, 2, 5] です。",
+      "title": "両端キューの初期状態"
+    },
+    {
+      "announcement": "5 と 4 を双方向につなぎ、末尾の参照先を 4 に更新します。",
+      "book_path": "chapter_stack_and_queue/deque.assets/linkedlist_deque_step2_push_last.png",
+      "explanation": "push_last(4) を実行し、5 の下に新しいノード 4 をつなぎます。5.next が 4 を、4.prev が 5 を指すようにします。リストは 3 ⇄ 2 ⇄ 5 ⇄ 4 となります。先頭は 3 のままで、末尾が 4 に変わります。戻り値はありません。",
+      "id": "source-72",
+      "key_state": "先頭は 3、末尾は 4、キューは [3, 2, 5, 4] です。",
+      "title": "末尾に 4 を追加"
+    },
+    {
+      "announcement": "1 と 3 を双方向につなぎ、先頭の参照先を 1 に更新します。",
+      "book_path": "chapter_stack_and_queue/deque.assets/linkedlist_deque_step3_push_first.png",
+      "explanation": "push_first(1) を実行し、3 の上に新しいノード 1 をつなぎます。1.next が 3 を、3.prev が 1 を指すようにします。リストは 1 ⇄ 3 ⇄ 2 ⇄ 5 ⇄ 4 となります。先頭が 1 に変わり、末尾は 4 のままです。戻り値はありません。",
+      "id": "source-73",
+      "key_state": "先頭は 1、末尾は 4、キューは [1, 3, 2, 5, 4] です。",
+      "title": "先頭に 1 を追加"
+    },
+    {
+      "announcement": "4.prev をたどって 5 を見つけ、末尾の参照先を更新します。ノード 4 を切り離して 4 を返します。",
+      "book_path": "chapter_stack_and_queue/deque.assets/linkedlist_deque_step4_pop_last.png",
+      "explanation": "pop_last() を実行します。4.prev をたどるとすぐに 5 が見つかります。末尾の参照先を 5 に変え、5 と 4 の間の双方向のリンクを外して 4 を返します。リストは 1 ⇄ 3 ⇄ 2 ⇄ 5 となり、先頭は 1、末尾は 5 です。",
+      "id": "source-74",
+      "key_state": "先頭は 1、末尾は 5、キューは [1, 3, 2, 5] です。戻り値は 4 です。",
+      "title": "末尾から 4 を取り出す"
+    },
+    {
+      "announcement": "1.next をたどって 3 を見つけ、先頭の参照先を更新します。ノード 1 を切り離して 1 を返します。",
+      "book_path": "chapter_stack_and_queue/deque.assets/linkedlist_deque_step5_pop_first.png",
+      "explanation": "pop_first() を実行します。1.next をたどって 3 を見つけ、先頭の参照先を 3 に変えます。1 と 3 の間の双方向のリンクを外して 1 を返します。リストは 3 ⇄ 2 ⇄ 5 に戻り、先頭は 3、末尾は 5 です。",
+      "id": "source-75",
+      "key_state": "先頭は 3、末尾は 5、キューは [3, 2, 5] です。戻り値は 1 です。",
+      "title": "先頭から 1 を取り出す"
+    }
+  ],
+  "result": "先頭と末尾への参照を保持しておけば、末尾から取り出すときは、末尾ノードの prev をたどるだけで新しい末尾が見つかります。先頭から順に探す必要はありません。どちらの端でも、エンキューとデキューで変更するのはその端の参照だけなので、時間計算量はいずれも O(1) です。",
+  "schema_version": 2,
+  "summary": "先頭ノードと末尾ノード、およびノード間の双方向の参照を管理します。両端で追加や削除を行っても、途中のノードは動きません。",
+  "title": "双方向連結リストによる両端キューの実装"
+}

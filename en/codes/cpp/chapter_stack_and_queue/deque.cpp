@@ -6,41 +6,41 @@
 
 #include "../utils/common.hpp"
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    /* Get the length of the double-ended queue */
+    /* Initialize the deque */
     deque<int> deque;
 
-    /* Elements enqueue */
+    /* Add elements to the deque */
     deque.push_back(2);
     deque.push_back(5);
     deque.push_back(4);
     deque.push_front(3);
     deque.push_front(1);
-    cout << "Double-ended queue deque = ";
+    cout << "deque = ";
     printDeque(deque);
 
-    /* Update element */
+    /* Peek at the front and rear elements */
     int front = deque.front();
-    cout << "Front element front = " << front << endl;
+    cout << "Front element (front) = " << front << endl;
     int back = deque.back();
-    cout << "Back element back = " << back << endl;
+    cout << "Rear element (back) = " << back << endl;
 
-    /* Element dequeue */
+    /* Remove elements from both ends */
     deque.pop_front();
-    cout << "Front dequeue element popFront = " << front << ", after front dequeue, deque = ";
+    cout << "Removed from the front (popFront) = " << front << ", deque after removal = ";
     printDeque(deque);
     deque.pop_back();
-    cout << "Rear dequeue element popLast = " << back << ", after rear dequeue, deque = ";
+    cout << "Removed from the rear (popLast) = " << back << ", deque after removal = ";
     printDeque(deque);
 
-    /* Get the length of the double-ended queue */
+    /* Get the deque size */
     int size = deque.size();
-    cout << "Double-ended queue length size = " << size << endl;
+    cout << "Deque size = " << size << endl;
 
-    /* Check if the double-ended queue is empty */
+    /* Check whether the deque is empty */
     bool empty = deque.empty();
-    cout << "Double-ended queue is empty = " << empty << endl;
+    cout << "Deque is empty = " << empty << endl;
 
     return 0;
 }

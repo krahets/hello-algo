@@ -6,32 +6,32 @@ Author: krahets (krahets@163.com)
 
 
 def backtrack(choices: list[int], state: int, n: int, res: list[int]) -> int:
-    """バックトラッキング"""
-    # n 段目に登ったとき、解の数に 1 を加える
+    """バックトラック"""
+    # n 段目に着いたら、登り方の数を 1 増やす
     if state == n:
         res[0] += 1
-    # すべての選択肢を走査
+    # すべての選択肢を調べる
     for choice in choices:
-        # 枝刈り：n 段を超えて登ることを許可しない
+        # 枝刈り：n 段目を越えないようにする
         if state + choice > n:
             continue
-        # 試行：選択を行い、状態を更新
+        # 選択肢を試し、状態を更新する
         backtrack(choices, state + choice, n, res)
-        # 撤回
+        # 選択を取り消す
 
 
 def climbing_stairs_backtrack(n: int) -> int:
-    """階段登り：バックトラッキング"""
-    choices = [1, 2]  # 1 段または 2 段登ることを選択可能
+    """階段の登り方：バックトラック"""
+    choices = [1, 2]  # 1 段または 2 段登れる
     state = 0  # 0 段目から登り始める
-    res = [0]  # res[0] を使用して解の数を記録
+    res = [0]  # res[0] に登り方の数を記録する
     backtrack(choices, state, n, res)
     return res[0]
 
 
-"""ドライバーコード"""
+"""Driver Code"""
 if __name__ == "__main__":
     n = 9
 
     res = climbing_stairs_backtrack(n)
-    print(f"{n} 段登り、合計 {res} 通りの解がある")
+    print(f"全 {n} 段の階段の登り方は {res} 通り")

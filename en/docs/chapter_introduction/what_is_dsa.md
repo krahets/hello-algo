@@ -1,53 +1,53 @@
-# What Is an Algorithm
+# What is an algorithm?
 
-## Algorithm Definition
+## Defining an algorithm
 
-An <u>algorithm</u> is a set of instructions or operational steps that solves a specific problem within a finite amount of time. It has the following characteristics.
+An <u>algorithm</u> is a set of instructions or steps that solves a specific problem in finite time. It has the following characteristics.
 
-- The problem is well-defined, with clear input and output definitions.
-- It is feasible and can be completed within a finite number of steps, time, and memory space.
-- Each step has a definite meaning, and under the same input and operating conditions, the output is always the same.
+- The problem is clearly specified, with well-defined inputs and outputs.
+- The steps are feasible and can be completed in a finite number of steps using finite time and memory.
+- Each step has a definite meaning. Given the same input and execution conditions, the output is always the same.
 
-## Data Structure Definition
+## Defining a data structure
 
-A <u>data structure</u> is a way of organizing and storing data, covering the data content, relationships between data, and methods for data operations. It has the following design objectives.
+A <u>data structure</u> is a way of organizing and storing data. It encompasses the data itself, relationships among the data, and the operations available on it. Its design has several goals.
 
-- Occupy as little space as possible to save computer memory.
-- Data operations should be as fast as possible, covering data access, addition, deletion, update, etc.
-- Provide a concise data representation and logical information so that algorithms can run efficiently.
+- Use as little space as possible to conserve memory.
+- Make operations such as accessing, adding, deleting, and updating data as fast as possible.
+- Provide a concise representation of the data and its logical relationships so that algorithms can run efficiently.
 
-**Data structure design is a process full of trade-offs**. If we want to achieve improvements in one aspect, we often need to make compromises in another aspect. Here are two examples.
+**Designing a data structure involves trade-offs**. Improving one aspect often requires a compromise elsewhere. Consider two examples.
 
-- Compared to arrays, linked lists are more convenient for data addition and deletion operations but sacrifice data access speed.
-- Compared to linked lists, graphs provide richer logical information but require larger memory space.
+- Compared with an array, a linked list makes insertion and deletion more convenient at the cost of slower access.
+- Compared with a linked list, a graph captures richer relationships but requires more memory.
 
-## The Relationship Between Data Structures and Algorithms
+## How data structures and algorithms work together
 
-As shown in the figure below, data structures and algorithms are highly related and tightly coupled, specifically manifested in the following three aspects.
+The figure illustrates the close connection between data structures and algorithms. It shows up in three ways.
 
-- Data structures are the foundation of algorithms. Data structures provide algorithms with structured storage of data and methods for operating on data.
-- Algorithms breathe life into data structures. Data structures themselves only store data information; combined with algorithms, they can solve specific problems.
-- Algorithms can usually be implemented based on different data structures, but execution efficiency may vary greatly. Choosing the appropriate data structure is key.
+- Data structures provide the foundation for algorithms. They organize data in memory and provide ways to operate on it.
+- Algorithms put data structures to work. A data structure on its own stores information. Combined with an algorithm, it can solve a particular problem.
+- An algorithm can often be implemented with different data structures, but the resulting implementations can vary greatly in efficiency. Choosing a suitable structure is essential.
 
-![The relationship between data structures and algorithms](what_is_dsa.assets/relationship_between_data_structure_and_algorithm.png)
+![How data structures and algorithms work together](what_is_dsa.assets/relationship_between_data_structure_and_algorithm.svg)
 
-Data structures and algorithms are like assembling building blocks as shown in the figure below. A set of building blocks, in addition to containing many parts, also comes with detailed assembly instructions. By following the instructions step by step, we can assemble an exquisite building block model.
+Think of assembling a model from building blocks, as in the figure. A kit comes with many pieces and a detailed instruction booklet. Follow the instructions one step at a time and the pieces become a finished model.
 
-![Assembling blocks](what_is_dsa.assets/assembling_blocks.png)
+![Assembling a model from building blocks](what_is_dsa.assets/assembling_blocks.png)
 
-The detailed correspondence between the two is shown in the table below.
+The table spells out the analogy.
 
-<p align="center"> Table <id> &nbsp; Comparing data structures and algorithms to assembling building blocks </p>
+<p align="center"> Table <id> &nbsp; Data structures and algorithms as a building-block set </p>
 
-| Data structures and algorithms | Assembling building blocks                                        |
-| ------------------------------ | ------------------------------------------------------------------ |
-| Input data                     | Unassembled building blocks                                        |
-| Data structure                 | Organization form of building blocks, including shape, size, connection method, etc. |
-| Algorithm                      | A series of operational steps to assemble the blocks into the target form |
-| Output data                    | Building block model                                               |
+| Data structures and algorithms | Building-block set                                 |
+| -------------- | ---------------------------------------- |
+| Input data       | Loose blocks                             |
+| Data structure       | How the blocks are organized, including their shapes, sizes, and connections |
+| Algorithm           | Steps for assembling the blocks into the desired shape       |
+| Output data       | Assembled model                                 |
 
-It is worth noting that data structures and algorithms are independent of programming languages. For this reason, this book is able to provide implementations based on multiple programming languages.
+Data structures and algorithms are independent of any particular programming language. This is what allows the book to give implementations in multiple languages.
 
-!!! tip "Conventional abbreviation"
+!!! tip "A common shorthand"
 
-    In actual discussions, we usually abbreviate "data structures and algorithms" as "algorithms". For example, the well-known LeetCode algorithm problems actually examine knowledge of both data structures and algorithms.
+    In practice, people often shorten “data structures and algorithms” to “algorithms.” The familiar LeetCode algorithm problems, for example, test knowledge of both.

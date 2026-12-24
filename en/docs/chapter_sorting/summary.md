@@ -1,47 +1,47 @@
 # Summary
 
-### Key Review
+### Key takeaways
 
-- Bubble sort achieves sorting by swapping adjacent elements. By adding a flag to enable early return, we can optimize the best-case time complexity of bubble sort to $O(n)$.
-- Insertion sort completes sorting by inserting elements from the unsorted interval into the correct position in the sorted interval each round. Although the time complexity of insertion sort is $O(n^2)$, it is very popular in small data volume sorting tasks because it involves relatively few unit operations.
-- Quick sort is implemented based on sentinel partitioning operations. In sentinel partitioning, it is possible to select the worst pivot every time, causing the time complexity to degrade to $O(n^2)$. Introducing median pivot or random pivot can reduce the probability of such degradation. By preferentially recursing on the shorter sub-interval, the recursion depth can be effectively reduced, optimizing the space complexity to $O(\log n)$.
-- Merge sort includes two phases: divide and merge, which typically embody the divide-and-conquer strategy. In merge sort, sorting an array requires creating auxiliary arrays, with a space complexity of $O(n)$; however, the space complexity of sorting a linked list can be optimized to $O(1)$.
-- Bucket sort consists of three steps: distributing data into buckets, sorting within buckets, and merging results. It also embodies the divide-and-conquer strategy and is suitable for very large data volumes. The key to bucket sort is distributing data evenly.
-- Counting sort is a special case of bucket sort, which achieves sorting by counting the number of occurrences of data. Counting sort is suitable for situations where the data volume is large but the data range is limited, and requires that data can be converted to positive integers.
-- Radix sort achieves data sorting by sorting digit by digit, requiring that data can be represented as fixed-digit numbers.
-- Overall, we hope to find a sorting algorithm that is efficient, stable, in-place, and adaptive, with good versatility. However, just like other data structures and algorithms, no sorting algorithm has been found so far that simultaneously possesses all these characteristics. In practical applications, we need to select the appropriate sorting algorithm based on the specific characteristics of the data.
-- The figure below compares mainstream sorting algorithms in terms of efficiency, stability, in-place property, and adaptability.
+- Bubble sort swaps adjacent elements. Adding a flag that lets it return early improves its best-case time complexity to $O(n)$.
+- On each pass, insertion sort takes an element from the unsorted range and inserts it at the correct position in the sorted range. Although it takes $O(n^2)$ time, it performs relatively few elementary operations, making it a popular choice for small inputs.
+- Quicksort sorts by partitioning with two pointers. Choosing the worst possible pivot at every partition can degrade its running time to $O(n^2)$. A median-of-three or random pivot makes this less likely. Recursing on the shorter subarray limits recursion depth and reduces space complexity to $O(\log n)$.
+- Merge sort illustrates divide and conquer in two phases: divide and merge. Sorting an array requires an auxiliary array and takes $O(n)$ space. For a linked list, the space complexity can be reduced to $O(1)$.
+- Bucket sort has three steps: distribute the data among buckets, sort each bucket, and combine the results. It also uses divide and conquer and is suitable for very large datasets. Its efficiency depends on distributing the data evenly.
+- Counting sort is a special case of bucket sort that sorts values by counting their occurrences. It works well with large datasets whose values cover a limited range and can be converted to positive integers.
+- Radix sort sorts data one digit at a time. It requires values that can be represented with a fixed number of digits.
+- Ideally, a sorting algorithm would be efficient, stable, in-place, and adaptive. As with other data structures and algorithms, no single sort satisfies all these requirements. In practice, we choose an algorithm that suits the data.
+- The figure below compares common sorting algorithms in terms of efficiency, stability, in-place operation, and adaptivity.
 
-![Sorting algorithm comparison](summary.assets/sorting_algorithms_comparison.png)
+![Comparison of sorting algorithms](summary.assets/sorting_algorithms_comparison.svg)
 
 ### Q & A
 
-**Q**: In what situations is the stability of sorting algorithms necessary?
+**Q**: When does a sorting algorithm need to be stable?
 
-In reality, we may sort based on a certain attribute of objects. For example, students have two attributes: name and height. We want to implement multi-level sorting: first sort by name to get `(A, 180) (B, 185) (C, 170) (D, 170)`; then sort by height. Because the sorting algorithm is unstable, we may get `(D, 170) (C, 170) (A, 180) (B, 185)`.
+In practice, we often sort objects by an attribute. Suppose each student has a name and a height, and we want to sort by multiple keys. First we sort by name, obtaining `(A, 180) (B, 185) (C, 170) (D, 170)`. Then we sort by height. An unstable sort might produce `(D, 170) (C, 170) (A, 180) (B, 185)`.
 
-It can be seen that the positions of students D and C have been swapped, and the orderliness of names has been disrupted, which is something we don't want to see.
+Students D and C have switched places. They are no longer in name order within their height group, which is precisely the ordering we wanted to preserve.
 
-**Q**: Can the order of "searching from right to left" and "searching from left to right" in sentinel partitioning be swapped?
+**Q**: In two-pointer partitioning, can we reverse the order of the right-to-left and left-to-right scans?
 
-No. When we use the leftmost element as the pivot, we must first "search from right to left" and then "search from left to right". This conclusion is somewhat counterintuitive; let's analyze the reason.
+No. With the leftmost element as the pivot, we must scan from right to left first, then from left to right. Let's examine why this seemingly counterintuitive order matters.
 
-The last step of sentinel partitioning `partition()` is to swap `nums[left]` and `nums[i]`. After the swap is complete, the elements to the left of the pivot are all `<=` the pivot, **which requires that `nums[left] >= nums[i]` must hold before the last swap**. Suppose we first "search from left to right", then if we cannot find an element larger than the pivot, **we will exit the loop when `i == j`, at which point it may be that `nums[j] == nums[i] > nums[left]`**. In other words, the last swap operation will swap an element larger than the pivot to the leftmost end of the array, causing sentinel partitioning to fail.
+The last step in `partition()` swaps `nums[left]` and `nums[i]`. After the swap, every element to the left of the pivot must be `<=` the pivot, **so `nums[left] >= nums[i]` must hold before the swap**. Suppose we scan from left to right first. If we find no larger element before the pointers meet, **the loop exits at `i == j`, and we may have `nums[j] == nums[i] > nums[left]`**. The final swap would then move an element larger than the pivot to the far left, breaking the partition.
 
-For example, given the array `[0, 0, 0, 0, 1]`, if we first "search from left to right", the array after sentinel partitioning is `[1, 0, 0, 0, 0]`, which is incorrect.
+For example, given `[0, 0, 0, 0, 1]`, scanning from left to right first leaves the array as `[1, 0, 0, 0, 0]` after partitioning, which is incorrect.
 
-Thinking deeper, if we select `nums[right]` as the pivot, then it's exactly the opposite - we must first "search from left to right".
+The argument works in reverse if we choose `nums[right]` as the pivot: in that case, we must scan from left to right first.
 
-**Q**: Regarding the optimization of recursion depth in quick sort, why can selecting the shorter array ensure that the recursion depth does not exceed $\log n$?
+**Q**: In quicksort, why does recursing on the shorter subarray limit recursion depth to $\log n$?
 
-The recursion depth is the number of currently unreturned recursive methods. Each round of sentinel partitioning divides the original array into two sub-arrays. After recursion depth optimization, the length of the sub-array to be recursively processed is at most half of the original array length. Assuming the worst case is always half the length, the final recursion depth will be $\log n$.
+Recursion depth is the number of recursive calls that have not yet returned. Each partition splits the array into two subarrays. With the depth optimization, the subarray passed to the next recursive call is at most half the length of the current array. Even in the worst case, where the length is halved every time, the recursion depth is $\log n$.
 
-Reviewing the original quick sort, we may continuously recurse on the longer array. In the worst case, it would be $n$, $n - 1$, $\dots$, $2$, $1$, with a recursion depth of $n$. Recursion depth optimization can avoid this situation.
+In the original quicksort, successive calls may keep taking the longer subarray. In the worst case, their lengths are $n$, $n - 1$, $\dots$, $2$, and $1$, giving a recursion depth of $n$. The depth optimization prevents this.
 
-**Q**: When all elements in the array are equal, is the time complexity of quick sort $O(n^2)$? How should this degenerate case be handled?
+**Q**: Does quicksort take $O(n^2)$ time when all the elements are equal? How can we handle this case?
 
-Yes. For this situation, consider partitioning the array into three parts through sentinel partitioning: less than, equal to, and greater than the pivot. Only recursively process the less than and greater than parts. Under this method, an array where all input elements are equal can complete sorting in just one round of sentinel partitioning.
+Yes. We can handle it by partitioning the array into three parts: elements smaller than the pivot, elements equal to it, and elements larger than it. Recurse only on the smaller and larger groups. When all elements are equal, a single partition then sorts the entire array.
 
 **Q**: Why is the worst-case time complexity of bucket sort $O(n^2)$?
 
-In the worst case, all elements are distributed into the same bucket. If we use an $O(n^2)$ algorithm to sort these elements, the time complexity will be $O(n^2)$.
+In the worst case, all elements land in the same bucket. If we sort its contents with an $O(n^2)$ algorithm, the time complexity is $O(n^2)$.

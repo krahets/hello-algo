@@ -12,9 +12,9 @@ class Pair(
     var _val: String
 )
 
-/* Hash table based on array implementation */
+/* Array-based hash table */
 class ArrayHashMap {
-    // Initialize array with 100 buckets
+    // Initialize an array with 100 buckets
     private val buckets = arrayOfNulls<Pair>(100)
 
     /* Hash function */
@@ -23,24 +23,24 @@ class ArrayHashMap {
         return index
     }
 
-    /* Query operation */
+    /* Look up a value */
     fun get(key: Int): String? {
         val index = hashFunc(key)
         val pair = buckets[index] ?: return null
         return pair._val
     }
 
-    /* Add operation */
+    /* Insert a key-value pair */
     fun put(key: Int, _val: String) {
         val pair = Pair(key, _val)
         val index = hashFunc(key)
         buckets[index] = pair
     }
 
-    /* Remove operation */
+    /* Remove a key-value pair */
     fun remove(key: Int) {
         val index = hashFunc(key)
-        // Set to null to represent deletion
+        // Set the slot to null to remove the entry
         buckets[index] = null
     }
 
@@ -74,7 +74,7 @@ class ArrayHashMap {
         return valueSet
     }
 
-    /* Print hash table */
+    /* Print the hash table */
     fun print() {
         for (kv in pairSet()) {
             val key = kv.key
@@ -84,42 +84,42 @@ class ArrayHashMap {
     }
 }
 
-/* Driver Code */
+/* Driver code */
 fun main() {
-    /* Initialize hash table */
+    /* Initialize the hash table */
     val map = ArrayHashMap()
 
-    /* Add operation */
-    // Add key-value pair (key, value) to the hash table
+    /* Insert a key-value pair */
+    // Insert the pair (key, value) into the hash table
     map.put(12836, "Xiao Ha")
     map.put(15937, "Xiao Luo")
     map.put(16750, "Xiao Suan")
     map.put(13276, "Xiao Fa")
     map.put(10583, "Xiao Ya")
-    println("\nAfter adding is complete, hash table is\nKey -> Value")
+    println("\nHash table after insertion:\nKey -> Value")
     map.print()
 
-    /* Query operation */
-    // Input key into hash table to get value
+    /* Look up a value */
+    // Look up key in the hash table to get value
     val name = map.get(15937)
-    println("\nInput student ID 15937, found name $name")
+    println("\nName for student ID 15937: $name")
 
-    /* Remove operation */
-    // Remove key-value pair (key, value) from hash table
+    /* Remove a key-value pair */
+    // Remove the pair (key, value) from the hash table
     map.remove(10583)
-    println("\nAfter removing 10583, hash table is\nKey -> Value")
+    println("\nHash table after removing 10583:\nKey -> Value")
     map.print()
 
-    /* Traverse hash table */
-    println("\nTraverse key-value pairs Key -> Value")
+    /* Iterate over the hash table */
+    println("\nIterate over key-value pairs (Key -> Value)")
     for (kv in map.pairSet()) {
         println("${kv.key} -> ${kv._val}")
     }
-    println("\nTraverse keys only Key")
+    println("\nIterate over keys only")
     for (key in map.keySet()) {
         println(key)
     }
-    println("\nTraverse values only Value")
+    println("\nIterate over values only")
     for (_val in map.valueSet()) {
         println(_val)
     }

@@ -1,108 +1,110 @@
-# Hash Collision
+# Hash collisions
 
-The previous section mentioned that, **in most cases, the input space of a hash function is much larger than the output space**, so theoretically, hash collisions are inevitable. For example, if the input space is all integers and the output space is the array capacity size, then multiple integers will inevitably be mapped to the same bucket index.
+As the previous section explained, **a hash function typically has far more possible inputs than outputs**, so collisions are theoretically unavoidable. For example, if the inputs are all integers and the number of possible outputs equals the array capacity, multiple integers must map to the same bucket index.
 
-Hash collisions can lead to incorrect query results, severely impacting the usability of the hash table. To address this issue, whenever a hash collision occurs, we can perform hash table expansion until the collision disappears. This approach is simple, straightforward, and effective, but it is very inefficient because hash table expansion involves a large amount of data migration and hash value recalculation. To improve efficiency, we can adopt the following strategies:
+Collisions can lead to incorrect lookup results, severely limiting the usefulness of our hash table. One solution is to expand the table whenever a collision occurs and keep expanding until the collision disappears. This brute-force approach works, but it is inefficient because resizing requires moving many entries and recomputing their hashes. We can improve efficiency with the following strategies.
 
-1. Improve the hash table data structure so that **the hash table can function normally when hash collisions occur**.
-2. Only expand when necessary, that is, only when hash collisions are severe.
+1. Change the structure of the table **so it works correctly even when collisions occur**.
+2. Expand the table only when necessary, once collisions become a significant problem.
 
-The main methods for improving the structure of hash tables include "separate chaining" and "open addressing".
+The two main structural approaches are separate chaining and open addressing.
 
-## Separate Chaining
+## Separate chaining
 
-In the original hash table, each bucket can store only one key-value pair. <u>Separate chaining</u> converts a single element into a linked list, treating key-value pairs as linked list nodes and storing all colliding key-value pairs in the same linked list. The figure below shows an example of a separate chaining hash table.
+In the original table, each bucket holds only one key-value pair. With <u>separate chaining</u>, a linked list replaces the single entry. Each node holds a key-value pair, and all pairs that collide go into the same list. The figure below shows an example.
 
-![Separate chaining hash table](hash_collision.assets/hash_table_chaining.png)
+![Hash table with chaining](hash_collision.assets/hash_table_chaining.svg)
 
-The operations of a hash table implemented with separate chaining have changed as follows:
+With chaining, hash table operations change as follows.
 
-- **Querying elements**: Input `key`, obtain the bucket index through the hash function, then access the head node of the linked list, then traverse the linked list and compare `key` to find the target key-value pair.
-- **Adding elements**: First access the linked list head node through the hash function, then append the node (key-value pair) to the linked list.
-- **Deleting elements**: Access the head of the linked list based on the result of the hash function, then traverse the linked list to find the target node and delete it.
+- **Lookup**. Pass `key` to the hash function to get the bucket index and access the head of its list. Walk the list, comparing each node’s key with `key` to find the target pair.
+- **Insertion**. Use the hash function to locate the head of the list, then add a node containing the key-value pair to the list.
+- **Deletion**. Use the hash function to reach the head of the list. Walk the list to find the target node and remove it.
 
-Separate chaining has the following limitations:
+Chaining has the following limitations.
 
-- **Increased Space Usage**: The linked list contains node pointers, which consume more memory space than arrays.
-- **Reduced Query Efficiency**: This is because linear traversal of the linked list is required to find the corresponding element.
+- **Higher memory usage**. A linked list needs pointers to link its nodes, so it uses more memory than an array.
+- **Slower lookups**. Finding a particular element requires scanning the list linearly.
 
-The code below provides a simple implementation of a separate chaining hash table, with two things to note:
+The following code implements a simple hash table with chaining. Two details are worth noting.
 
-- Lists (dynamic arrays) are used instead of linked lists to simplify the code. In this setup, the hash table (array) contains multiple buckets, each of which is a list.
-- This implementation includes a hash table expansion method. When the load factor exceeds $\frac{2}{3}$, we expand the hash table to $2$ times its original size.
+- To simplify the code, we use lists (dynamic arrays) in place of linked lists. The hash table is an array of buckets, each of which is itself a list.
+- The implementation includes a method for expanding the table. When the load factor exceeds $\frac{2}{3}$, we increase the capacity to $2$ times its previous value.
 
 ```src
 [file]{hash_map_chaining}-[class]{hash_map_chaining}-[func]{}
 ```
 
-It's worth noting that when the linked list is very long, the query efficiency $O(n)$ is poor. **In this case, the list can be converted to an "AVL tree" or "Red-Black tree"** to optimize the time complexity of the query operation to $O(\log n)$.
+If a chain grows long, $O(n)$ lookup becomes slow. **We can then replace the linked list with an AVL tree or a red-black tree**, improving lookup time to $O(\log n)$.
 
-## Open Addressing
+## Open addressing
 
-<u>Open addressing</u> does not introduce additional data structures but instead handles hash collisions through "multiple probes". The probing methods mainly include linear probing, quadratic probing, and double hashing.
+<u>Open addressing</u> handles collisions by probing multiple positions within the table, without introducing another data structure. Common methods include linear probing, quadratic probing, and probing with multiple hash functions.
 
-Let's use linear probing as an example to introduce the mechanism of open addressing hash tables.
+We will use linear probing to see how a hash table with open addressing works.
 
-### Linear Probing
+### Linear probing
 
-Linear probing uses a fixed-step linear search for probing, and its operation method differs from ordinary hash tables.
+Linear probing searches in fixed-size steps. Its operations differ from those of the basic hash table.
 
-- **Inserting elements**: Calculate the bucket index using the hash function. If the bucket already contains an element, linearly traverse forward from the conflict position (usually with a step size of $1$) until an empty bucket is found, then insert the element.
-- **Searching for elements**: If a hash collision is encountered, use the same step size to linearly traverse forward until the corresponding element is found and return `value`; if an empty bucket is encountered, it means the target element is not in the hash table, so return `None`.
+- **Insertion**. Compute the bucket index with the hash function. If the bucket is occupied, scan forward from that position in fixed steps (usually $1$) and insert the element in the first empty bucket.
+- **Lookup**. If a collision occurs, scan forward using the same step size. When you find the matching element, return its `value`. If you reach an empty bucket, the element is absent, so return `None`.
 
-The figure below shows the distribution of key-value pairs in an open addressing (linear probing) hash table. According to this hash function, keys with the same last two digits will be mapped to the same bucket. Through linear probing, they are stored sequentially in that bucket and the buckets below it.
+The figure below shows how open addressing with linear probing distributes key-value pairs. With this hash function, all `key` inputs with the same last two digits map to the same bucket. Linear probing stores them successively in that bucket and those below it.
 
-![Distribution of key-value pairs in open addressing (linear probing) hash table](hash_collision.assets/hash_table_linear_probing.png)
+![Distribution of key-value pairs with open addressing and linear probing](hash_collision.assets/hash_table_linear_probing.svg)
 
-However, **linear probing is prone to create "clustering"**. Specifically, the longer the continuously occupied positions in the array, the greater the probability of hash collisions occurring in these continuous positions, further promoting clustering growth at that position, forming a vicious cycle, and ultimately leading to degraded efficiency of insertion, deletion, query, and update operations.
+However, **linear probing tends to create clusters**. The longer a run of occupied slots, the more likely a new key is to collide with an entry in that run. Each collision can extend the run, reinforcing the pattern. Eventually, insertions, deletions, lookups, and updates all slow down.
 
-It's important to note that **we cannot directly delete elements in an open addressing hash table**. Deleting an element creates an empty bucket `None` in the array. When searching for elements, if linear probing encounters this empty bucket, it will return, making the elements below this empty bucket inaccessible. The program may incorrectly assume these elements do not exist, as shown in the figure below.
+**We cannot simply remove an element from an open-addressed hash table**. Doing so leaves an empty bucket, `None`, where a linear search will stop. Elements farther along that probe sequence become unreachable, and the program may incorrectly report that they are absent, as the figure below shows.
 
-![Query issues caused by deletion in open addressing](hash_collision.assets/hash_table_open_addressing_deletion.png)
+![How deletion can break lookup with open addressing](hash_collision.assets/hash_table_open_addressing_deletion.svg)
 
-To solve this problem, we can adopt the <u>lazy deletion</u> mechanism: instead of directly removing elements from the hash table, **use a constant `TOMBSTONE` to mark the bucket**. In this mechanism, both `None` and `TOMBSTONE` represent empty buckets and can hold key-value pairs. However, when linear probing encounters `TOMBSTONE`, it should continue traversing since there may still be key-value pairs below it.
+We can solve this problem with <u>lazy deletion</u>. Instead of simply removing the element and emptying its bucket, we **mark the bucket with a constant, `TOMBSTONE`**. Both `None` and `TOMBSTONE` represent available buckets that can hold a new pair. With linear probing, we must continue past `TOMBSTONE` because more pairs may lie farther along the probe sequence.
 
-However, **lazy deletion may accelerate the performance degradation of the hash table**. Every deletion operation produces a deletion mark, and as `TOMBSTONE` increases, the search time will also increase because linear probing may need to skip multiple `TOMBSTONE` to find the target element.
+However, **lazy deletion can make hash table performance degrade faster**. Each deletion leaves a marker. As the number of `TOMBSTONE` markers grows, searches take longer because linear probing may have to skip several `TOMBSTONE` markers to reach the target.
 
-To address this, consider recording the index of the first encountered `TOMBSTONE` during linear probing and swapping the searched target element with that `TOMBSTONE`. The benefit of doing this is that each time an element is queried or added, the element will be moved to a bucket closer to its ideal position (the starting point of probing), thereby optimizing query efficiency.
+To address this, record the index of the first `TOMBSTONE` encountered while probing. When you find the target, swap it with that `TOMBSTONE`. A lookup or insertion can thus move an element closer to its ideal position, the starting bucket for probing, and speed up later lookups.
 
-The code below implements an open addressing (linear probing) hash table with lazy deletion. To make better use of the hash table space, we treat the hash table as a "circular array". When going beyond the end of the array, we return to the beginning and continue traversing.
+The following code implements an open-addressed hash table with linear probing and lazy deletion. To make fuller use of the available space, we treat the table as a circular array: when probing passes the last slot, it continues at the first.
+
+A lookup makes at most one pass around the table, even if every slot holds a deletion marker. If the key is absent and the search encountered any deleted slots, insertion reuses the first one.
 
 ```src
 [file]{hash_map_open_addressing}-[class]{hash_map_open_addressing}-[func]{}
 ```
 
-### Quadratic Probing
+### Quadratic probing
 
-Quadratic probing is similar to linear probing and is one of the common strategies for open addressing. When a collision occurs, quadratic probing does not simply skip a fixed number of steps but skips a number of steps equal to the "square of the number of probes", i.e., $1, 4, 9, \dots$ steps.
+Like linear probing, quadratic probing is a common open addressing strategy. After a collision, the offsets are the squares of the probe numbers, $1, 4, 9, \dots$ steps, rather than fixed increments.
 
-Quadratic probing has the following advantages:
+Quadratic probing offers the following advantages.
 
-- Quadratic probing attempts to alleviate the clustering effect of linear probing by skipping distances equal to the square of the probe count.
-- Quadratic probing skips larger distances to find empty positions, which helps to distribute data more evenly.
+- Using offsets equal to the squares of the probe numbers helps alleviate the clustering associated with linear probing.
+- Probing farther away for empty slots can help distribute entries more evenly.
 
-However, quadratic probing is not perfect:
+Quadratic probing also has limitations.
 
-- Clustering still exists, i.e., some positions are more likely to be occupied than others.
-- Due to the growth of squares, quadratic probing may not probe the entire hash table, meaning that even if there are empty buckets in the hash table, quadratic probing may not be able to access them.
+- Clustering can still occur: some slots are more likely to fill than others.
+- Because the offsets grow quadratically, the probes may not cover the entire table. Even if an empty bucket exists, the sequence may never reach it.
 
-### Double Hashing
+### Probing with multiple hash functions
 
-As the name suggests, the double hashing method uses multiple hash functions $f_1(x)$, $f_2(x)$, $f_3(x)$, $\dots$ for probing.
+As the name suggests, this method probes using multiple hash functions $f_1(x)$, $f_2(x)$, $f_3(x)$, $\dots$.
 
-- **Inserting elements**: If hash function $f_1(x)$ encounters a conflict, try $f_2(x)$, and so on, until an empty position is found and the element is inserted.
-- **Searching for elements**: Search in the same order of hash functions until the target element is found and return it; if an empty position is encountered or all hash functions have been tried, it indicates the element is not in the hash table, then return `None`.
+- **Insertion**. If $f_1(x)$ produces a collision, try $f_2(x)$, and continue through the functions until you find an empty slot and insert the element there.
+- **Lookup**. Try the hash functions in the same order and return the element when you find it. If you reach an empty slot or exhaust all the functions, the element is absent, so return `None`.
 
-Compared to linear probing, the double hashing method is less prone to clustering, but multiple hash functions introduce additional computational overhead.
+Compared with linear probing, using multiple hash functions is less prone to clustering, but computing the additional hashes takes extra work.
 
 !!! tip
 
-    Please note that open addressing (linear probing, quadratic probing, and double hashing) hash tables all have the problem of "cannot directly delete elements".
+    The same deletion problem applies to all three open addressing strategies: linear probing, quadratic probing, and probing with multiple hash functions. Simply clearing a deleted slot can break lookups.
 
-## Choice of Programming Languages
+## Implementation choices in programming languages
 
-Different programming languages adopt different hash table implementation strategies. Here are a few examples:
+Programming languages use different strategies to implement hash tables. Here are a few examples.
 
-- Python uses open addressing. The `dict` dictionary uses pseudo-random numbers for probing.
-- Java uses separate chaining. Since JDK 1.8, when the array length in `HashMap` reaches 64 and the length of a linked list reaches 8, the linked list is converted to a red-black tree to improve search performance.
-- Go uses separate chaining. Go stipulates that each bucket can store up to 8 key-value pairs, and if the capacity is exceeded, an overflow bucket is linked; when there are too many overflow buckets, a special equal-capacity expansion operation is performed to ensure performance.
+- Python uses open addressing. Its dictionary, `dict`, uses a pseudorandom probe sequence.
+- Java uses chaining. Since JDK 1.8, when the array in a `HashMap` has a length of at least 64 and a chain reaches length 8, the chain is converted to a red-black tree to speed up lookups.
+- Starting with Go 1.24, the built-in `map` uses open addressing based on Swiss Table by default. Go 1.23 and earlier use chaining: each bucket holds up to 8 key-value pairs and links to an overflow bucket when it fills up.

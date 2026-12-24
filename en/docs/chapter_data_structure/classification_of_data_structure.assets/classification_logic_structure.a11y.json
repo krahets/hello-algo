@@ -1,0 +1,70 @@
+{
+  "context": [],
+  "description": [
+    "The left column shows linear structures and the right column nonlinear structures. The hash table appears separately below both columns to illustrate a key-value mapping."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_data_structure/classification_of_data_structure.assets/classification_logic_structure.png",
+      "explanation": "Linear structures have a sequential order, but differ in where operations can take place. Trees and heaps form parent-child hierarchies, while a graph allows a vertex to have multiple neighbors. These are logical relationships. The underlying storage can vary for the same relationship, and a hash table can combine arrays, linked lists, or trees.",
+      "id": "source-38",
+      "title": "Logical relationships in data structures"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "Compare four logical relationships: sequences, parent-child hierarchies, network connections, and key-value mappings.",
+  "tables": [
+    {
+      "caption": "Examples of the structures and their connections",
+      "headers": [
+        "Structure",
+        "Column in the figure",
+        "Elements and relationships shown"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "Array",
+          "Linear",
+          "Ordered 1, 3, 2, 5, 4"
+        ],
+        [
+          "Linked list",
+          "Linear",
+          "1→3→2→5→4"
+        ],
+        [
+          "Stack",
+          "Linear",
+          "From the open end to the closed end: 1, 3, 2, 5, 4. Both push and pop operate at the open end"
+        ],
+        [
+          "Queue",
+          "Linear",
+          "From the removal end to the insertion end: 1, 3, 2, 5, 4. Push enqueues at one end and pop dequeues at the other"
+        ],
+        [
+          "Tree",
+          "Nonlinear",
+          "Root 1 has children 2 and 3, node 2 has children 4 and 5, and node 3 has children 6 and 7, in left-to-right order. Seven nodes span three levels"
+        ],
+        [
+          "Graph",
+          "Nonlinear",
+          "Five vertices numbered 1 through 5, with seven undirected edges: 1–2, 1–3, 2–3, 2–4, 2–5, 3–5, and 4–5"
+        ],
+        [
+          "Heap",
+          "Nonlinear",
+          "Root 1 has left child 3 and right child 2. Node 3 has left child 5 and right child 4. Five nodes span three levels"
+        ],
+        [
+          "Hash table",
+          "Shown separately across both columns",
+          "Keys a, b, and c map to values 1, 2, and 3, respectively"
+        ]
+      ]
+    }
+  ],
+  "title": "Logical relationships in data structures"
+}

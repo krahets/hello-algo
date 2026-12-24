@@ -1,0 +1,58 @@
+{
+  "context": [
+    "The integer n is positive. The left column, “Descend,” lists calls. The right column, “Unwind,” gives their return expressions. Ellipses stand for intermediate calls. The table shows the first and last levels in the figure. For small n, only the necessary levels occur."
+  ],
+  "description": [],
+  "frames": [
+    {
+      "book_path": "chapter_computational_complexity/iteration_and_recursion.assets/recursion_sum.png",
+      "explanation": "The call recur(n) calls recur(n−1). The argument decreases by 1 at each level until recur(1). This row is labeled “Reach the base case,” with a rightward arrow marking the start of the returns. First, recur(1) returns 1. Then recur(2) receives 1 and computes 2 + 1 = 3. Next, recur(3) receives 3 and computes 3 + 3 = 6. In general, recur(k) must wait for its child call to return before it can add k. The additions therefore take place as the calls unwind.",
+      "id": "source-21",
+      "title": "Summing with ordinary recursion"
+    }
+  ],
+  "result": "Once the terms have been added on the way back up, the original call recur(n) returns 1 + 2 + … + n.",
+  "schema_version": 2,
+  "summary": "Reduce the sum to its base case, then add one term at each level as the calls return.",
+  "tables": [
+    {
+      "caption": "Calls and return expressions in the figure",
+      "headers": [
+        "Call on the way down",
+        "Return expression on the way up"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "recur(n)",
+          "n+((n−1)+…+2+1)"
+        ],
+        [
+          "recur(n−1)",
+          "(n−1)+((n−2)+…+2+1)"
+        ],
+        [
+          "Intermediate calls",
+          "Omitted"
+        ],
+        [
+          "recur(4)",
+          "4+(3+2+1)"
+        ],
+        [
+          "recur(3)",
+          "3+(2+1)"
+        ],
+        [
+          "recur(2)",
+          "2+(1)"
+        ],
+        [
+          "recur(1), the base case",
+          "1"
+        ]
+      ]
+    }
+  ],
+  "title": "Summing with ordinary recursion"
+}

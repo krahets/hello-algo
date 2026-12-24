@@ -8,32 +8,32 @@
 
 /* メモ化探索 */
 int dfs(int i, vector<int> &mem) {
-    // 既知の dp[1] と dp[2] を返す
+    // 既知の値 dp[1] と dp[2] のうち、該当する方を返す
     if (i == 1 || i == 2)
         return i;
-    // dp[i] の記録がある場合、それを返す
+    // dp[i] が記録済みなら、その値を返す
     if (mem[i] != -1)
         return mem[i];
     // dp[i] = dp[i-1] + dp[i-2]
     int count = dfs(i - 1, mem) + dfs(i - 2, mem);
-    // dp[i] を記録
+    // dp[i] を記録する
     mem[i] = count;
     return count;
 }
 
-/* 階段登り：メモ化探索 */
+/* 階段の登り方：メモ化探索 */
 int climbingStairsDFSMem(int n) {
-    // mem[i] は i 段目に登る総解数を記録、-1 は記録なしを意味する
+    // mem[i] に i 段目までの登り方の総数を記録する。-1 は未記録を表す
     vector<int> mem(n + 1, -1);
     return dfs(n, mem);
 }
 
-/* ドライバーコード */
+/* 実行例 */
 int main() {
     int n = 9;
 
     int res = climbingStairsDFSMem(n);
-    cout << n << "段の階段を登る解は" << res << "通りです" << endl;
+    cout << "全 " << n << " 段の階段の登り方は " << res << " 通り" << endl;
 
     return 0;
 }

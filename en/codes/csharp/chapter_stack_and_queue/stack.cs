@@ -9,31 +9,31 @@ namespace hello_algo.chapter_stack_and_queue;
 public class stack {
     [Test]
     public void Test() {
-        /* Access top of the stack element */
+        /* Initialize the stack */
         Stack<int> stack = new();
 
-        /* Elements push onto stack */
+        /* Push elements onto the stack */
         stack.Push(1);
         stack.Push(3);
         stack.Push(2);
         stack.Push(5);
         stack.Push(4);
-        // Note: stack.ToArray() returns reversed sequence, index 0 is stack top
-        Console.WriteLine("Stack stack = " + string.Join(",", stack));
+        // stack.ToArray() returns the elements in reverse order, with the top of the stack at index 0
+        Console.WriteLine("stack = " + string.Join(",", stack));
 
-        /* Return list for printing */
+        /* Peek at the top element */
         int peek = stack.Peek();
-        Console.WriteLine("Stack top element peek = " + peek);
+        Console.WriteLine("Top element (peek) = " + peek);
 
-        /* Element pop from stack */
+        /* Pop the top element */
         int pop = stack.Pop();
-        Console.WriteLine("Pop element pop = " + pop + ", after pop, stack = " + string.Join(",", stack));
+        Console.WriteLine("Popped element (pop) = " + pop + ", stack after the pop = " + string.Join(",", stack));
 
-        /* Get the length of the stack */
+        /* Get the stack size */
         int size = stack.Count;
-        Console.WriteLine("Stack length size = " + size);
+        Console.WriteLine("Stack size = " + size);
 
-        /* Check if empty */
+        /* Check whether the stack is empty */
         bool isEmpty = stack.Count == 0;
         Console.WriteLine("Stack is empty = " + isEmpty);
     }

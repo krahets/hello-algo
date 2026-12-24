@@ -14,24 +14,24 @@ from modules import ListNode
 if __name__ == "__main__":
     num = 3
     hash_num = hash(num)
-    print(f"Hash value of integer {num} is {hash_num}")
+    print(f"Integer {num} has hash value {hash_num}")
 
     bol = True
     hash_bol = hash(bol)
-    print(f"Hash value of boolean {bol} is {hash_bol}")
+    print(f"Boolean {bol} has hash value {hash_bol}")
 
     dec = 3.14159
     hash_dec = hash(dec)
-    print(f"Hash value of decimal {dec} is {hash_dec}")
+    print(f"Floating-point number {dec} has hash value {hash_dec}")
 
-    str = "Hello algo"
+    str = "Hello 算法"
     hash_str = hash(str)
-    print(f"Hash value of string {str} is {hash_str}")
+    print(f"String {str} has hash value {hash_str}")
 
-    tup = (12836, "Xiao Ha")
+    tup = (12836, "小哈")
     hash_tup = hash(tup)
-    print(f"Hash value of tuple {tup} is {hash(hash_tup)}")
+    print(f"Tuple {tup} has hash value {hash_tup}")
 
     obj = ListNode(0)
     hash_obj = hash(obj)
-    print(f"Hash value of node object {obj} is {hash_obj}")
+    print(f"Node object {obj} has hash value {hash_obj}")

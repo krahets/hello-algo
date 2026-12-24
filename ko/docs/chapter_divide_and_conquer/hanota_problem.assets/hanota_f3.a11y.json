@@ -1,0 +1,69 @@
+{
+  "animations": {
+    "hanota-f3": {
+      "kind": "source-frames",
+      "states": [
+        {
+          "frame_id": "source-335",
+          "id": "step-1"
+        },
+        {
+          "frame_id": "source-336",
+          "id": "step-2"
+        },
+        {
+          "frame_id": "source-337",
+          "id": "step-3"
+        },
+        {
+          "frame_id": "source-338",
+          "id": "step-4"
+        }
+      ]
+    }
+  },
+  "context": [
+    "세 기둥은 왼쪽부터 A, B, C이고 목표는 A의 원판 세 개를 C로 옮기는 것이다. 한 번에 맨 위 원판 하나만 옮기며 작은 원판 위에 큰 원판을 놓을 수 없다. 아래에서 각 기둥의 원판은 밑에서 위 순서로 나열한다.",
+    "초록색은 큰 원판, 파란색은 중간 원판, 주황색은 작은 원판이다. 청록색 실선 테두리가 중간 원판과 작은 원판을 함께 둘러싼다. 이는 크기가 2인 부분 문제 f(2)를 나타내며 두 원판을 한꺼번에 옮길 수 있다는 뜻은 아니다."
+  ],
+  "description": [
+    "네 장면은 시작점과 세 단계의 완료 시점이다. 두 f(2) 단계에서 각각 원판 하나씩 세 번 옮기고 중간에 큰 원판을 한 번 옮겨 총 일곱 번이다. 재생기 단계 번호는 장면에 대응하며 누적 이동 횟수와는 다르다."
+  ],
+  "frames": [
+    {
+      "announcement": "기둥 A 위쪽 원판 두 개를 크기 2인 부분 문제로 본다.",
+      "book_path": "chapter_divide_and_conquer/hanota_problem.assets/hanota_f3_step1.png",
+      "explanation": "처음에는 A=[큰 원판, 중간 원판, 작은 원판], B=[], C=[]이며 아직 옮기지 않았다. 바닥의 큰 원판을 꺼내려면 먼저 A 위쪽 청록색 테두리 안의 중간 원판과 작은 원판을 B로 옮겨야 한다. 이 f(2) 부분 문제에서 B는 목적 기둥, C는 보조 기둥이다.",
+      "id": "source-335",
+      "key_state": "아직 옮기지 않았다. A에는 아래부터 큰 원판, 중간 원판, 작은 원판이 있고 B와 C는 비어 있다.",
+      "title": "위쪽 원판 두 개를 하나의 부분 문제로 보기"
+    },
+    {
+      "announcement": "기둥 C를 보조 기둥으로 써서 원판을 한 번에 하나씩 세 번 옮겨 A 위쪽 원판 두 개를 B로 옮긴다.",
+      "book_path": "chapter_divide_and_conquer/hanota_problem.assets/hanota_f3_step2.png",
+      "explanation": "첫 f(2) 단계에서는 A가 시작 기둥, C가 보조 기둥, B가 목적 기둥이다. 작은 원판 A→C, 중간 원판 A→B, 작은 원판 C→B를 마쳐 누적 세 번 옮겼다. 현재 A=[큰 원판], B=[중간 원판, 작은 원판], C=[]이고 청록색 테두리도 두 원판을 따라 B로 이동했다. 그림은 단계의 끝만 보여 주며 내부의 세 이동은 생략했다.",
+      "id": "source-336",
+      "key_state": "누적 세 번 옮겼다. A에는 큰 원판, B에는 아래부터 중간 원판과 작은 원판이 있고 C는 비었다.",
+      "title": "원판 두 개의 부분 문제 완료: A에서 B로"
+    },
+    {
+      "announcement": "기둥 A에 남은 가장 큰 원판을 기둥 C로 바로 옮긴다.",
+      "book_path": "chapter_divide_and_conquer/hanota_problem.assets/hanota_f3_step3.png",
+      "explanation": "작은 두 원판은 B에 잠시 놓여 있다. A의 큰 원판 위에 아무것도 없고 C가 비었으므로 큰 원판을 A에서 C로 옮긴다. 현재 A=[], B=[중간 원판, 작은 원판], C=[큰 원판]이며 누적 네 번 옮겼다. 청록색 테두리는 여전히 B의 중간 원판과 작은 원판을 둘러싼다.",
+      "id": "source-337",
+      "key_state": "누적 네 번 옮겼다. A는 비었고 B에는 아래부터 중간 원판과 작은 원판, C에는 큰 원판이 있다.",
+      "title": "가장 큰 원판을 A에서 C로 이동"
+    },
+    {
+      "announcement": "기둥 A를 보조 기둥으로 써서 세 번 더 원판을 하나씩 옮겨 B의 원판 두 개를 C로 옮긴다. 누적 일곱 번으로 이동을 마친다.",
+      "book_path": "chapter_divide_and_conquer/hanota_problem.assets/hanota_f3_step4.png",
+      "explanation": "두 번째 f(2) 단계에서는 B가 시작 기둥, A가 보조 기둥, C가 목적 기둥이다. 작은 원판 B→A, 중간 원판 B→C, 작은 원판 A→C 순으로 옮긴다. 현재 A=[], B=[], C=[큰 원판, 중간 원판, 작은 원판]이다. 원판 하나씩 누적 일곱 번 옮겨 완료했고 청록색 테두리는 C의 중간 원판과 작은 원판을 둘러싼다.",
+      "id": "source-338",
+      "key_state": "누적 일곱 번 옮겼다. A와 B는 비었고 C에는 아래부터 큰 원판, 중간 원판, 작은 원판이 있다. 이동이 끝났다.",
+      "title": "원판 두 개의 부분 문제 완료: B에서 C로"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "먼저 위쪽 원판 두 개를 B로 옮기고 가장 큰 원판을 C로 옮긴 뒤 B의 원판 두 개를 C로 옮긴다. 세 단계에서 원판 하나씩 총 일곱 번 옮긴다.",
+  "title": "원판 세 개의 하노이의 탑과 분할 정복"
+}

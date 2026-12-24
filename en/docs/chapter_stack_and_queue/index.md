@@ -1,9 +1,9 @@
-# Stack and Queue
+# Stacks and queues
 
-![Stack and Queue](../assets/covers/chapter_stack_and_queue.jpg)
+![Stacks and queues](../assets/covers/chapter_stack_and_queue.jpg)
 
 !!! abstract
 
-    Stacks are like stacking cats, while queues are like cats lining up.
-
-    They represent LIFO (Last In First Out) and FIFO (First In First Out) logic, respectively.
+    Picture cats piled on top of one another for a stack, and cats standing in line for a queue.
+    
+    A stack follows the last-in, first-out rule, and a queue follows the first-in, first-out rule.

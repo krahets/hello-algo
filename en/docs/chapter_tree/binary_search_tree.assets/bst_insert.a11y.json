@@ -1,0 +1,309 @@
+{
+  "animations": {
+    "bst-insert": {
+      "kind": "prose",
+      "prose": {
+        "context": [
+          "The binary search trees in this book do not store duplicates. At every node, all values in its left subtree are smaller than its value, and all values in its right subtree are larger.",
+          "Insert 16 into the tree rooted at 8 that contains values 1 through 15. The figure shows the tree before and after insertion, and the table compares the connections side by side. “Empty” means there is no child. “Not yet added” means the node did not exist at that stage."
+        ],
+        "description": [
+          "The first animation step corresponds to the two before-insertion columns of the connection table, and the last step corresponds to the two after-insertion columns. Use the node row headings to look up the connections in either state."
+        ],
+        "input_tables": [
+          0
+        ],
+        "result": "After insertion, the tree contains values 1 through 16 and still satisfies the search ordering. Once cur becomes None, it cannot lead back to the parent, so pre must retain a reference to the last non-null node.",
+        "steps": [
+          {
+            "announcement": "Follow the right branch to the empty right child position of 15. There cur becomes None.",
+            "explanation": "The value 16 is greater than 8, 12, 14, and 15 along the search path 8→12→14→15→None. Now cur is None, pre points to 15, and node 16 has yet to be added. For all connections, see the two before-insertion columns in “Binary search tree connections before and after insertion.” Node 14 has left child 13 and right child 15. Both children of 15 are empty.",
+            "id": "step-1",
+            "key_state": "With pre = 15 and cur = None, the empty right child position of 15 has been found.",
+            "title": "Find the empty right child position"
+          },
+          {
+            "announcement": "Point parent 15's right pointer to new leaf 16 to complete the insertion.",
+            "explanation": "Create leaf 16 and set pre.right to the new node. The pointer pre points to 15, and 14 still has left child 13 and right child 15. Node 15 has no left child and has right child 16. Both children of 16 are empty. All other connections stay the same. The two after-insertion columns of the same table show the whole tree. Since 16 is greater than all its ancestors on the path, the search ordering still holds.",
+            "id": "step-2",
+            "key_state": "15.right points to new leaf 16, and the tree contains values 1 through 16.",
+            "title": "Attach new leaf 16"
+          }
+        ],
+        "summary": "Compare values on the way down until you reach a null reference. Use the parent pointer pre to attach the new leaf to the tree.",
+        "tables": [
+          {
+            "caption": "Binary search tree connections before and after insertion",
+            "headers": [
+              "Node",
+              "Left child before insertion",
+              "Right child before insertion",
+              "Left child after insertion",
+              "Right child after insertion"
+            ],
+            "row_header": 0,
+            "rows": [
+              [
+                "1",
+                "Empty",
+                "Empty",
+                "Empty",
+                "Empty"
+              ],
+              [
+                "2",
+                "1",
+                "3",
+                "1",
+                "3"
+              ],
+              [
+                "3",
+                "Empty",
+                "Empty",
+                "Empty",
+                "Empty"
+              ],
+              [
+                "4",
+                "2",
+                "6",
+                "2",
+                "6"
+              ],
+              [
+                "5",
+                "Empty",
+                "Empty",
+                "Empty",
+                "Empty"
+              ],
+              [
+                "6",
+                "5",
+                "7",
+                "5",
+                "7"
+              ],
+              [
+                "7",
+                "Empty",
+                "Empty",
+                "Empty",
+                "Empty"
+              ],
+              [
+                "8",
+                "4",
+                "12",
+                "4",
+                "12"
+              ],
+              [
+                "9",
+                "Empty",
+                "Empty",
+                "Empty",
+                "Empty"
+              ],
+              [
+                "10",
+                "9",
+                "11",
+                "9",
+                "11"
+              ],
+              [
+                "11",
+                "Empty",
+                "Empty",
+                "Empty",
+                "Empty"
+              ],
+              [
+                "12",
+                "10",
+                "14",
+                "10",
+                "14"
+              ],
+              [
+                "13",
+                "Empty",
+                "Empty",
+                "Empty",
+                "Empty"
+              ],
+              [
+                "14",
+                "13",
+                "15",
+                "13",
+                "15"
+              ],
+              [
+                "15",
+                "Empty",
+                "Empty",
+                "Empty",
+                "16"
+              ],
+              [
+                "16",
+                "Not yet added",
+                "Not yet added",
+                "Empty",
+                "Empty"
+              ]
+            ]
+          }
+        ],
+        "title": "Inserting a node into a binary search tree"
+      }
+    }
+  },
+  "context": [
+    "The binary search trees in this book do not store duplicates. At every node, all values in its left subtree are smaller than its value, and all values in its right subtree are larger.",
+    "Insert 16 into the tree rooted at 8 that contains values 1 through 15. The figure shows the tree before and after insertion, and the table compares the connections side by side. “Empty” means there is no child. “Not yet added” means the node did not exist at that stage."
+  ],
+  "description": [],
+  "frames": [
+    {
+      "book_path": "chapter_tree/binary_search_tree.assets/bst_insert.png",
+      "explanation": "The value 16 is greater than each of 8, 12, 14, and 15. Follow right links through these four nodes until cur reaches the empty position None. The last non-null node, 15, is saved in pre. Create node 16 and set pre.right to the new node, making it the right child of 15.",
+      "id": "source-117",
+      "title": "Inserting a node into a binary search tree"
+    }
+  ],
+  "result": "After insertion, the tree contains values 1 through 16 and still satisfies the search ordering. Once cur becomes None, it cannot lead back to the parent, so pre must retain a reference to the last non-null node.",
+  "schema_version": 2,
+  "summary": "Compare values on the way down until you reach a null reference. Use the parent pointer pre to attach the new leaf to the tree.",
+  "tables": [
+    {
+      "caption": "Binary search tree connections before and after insertion",
+      "headers": [
+        "Node",
+        "Left child before insertion",
+        "Right child before insertion",
+        "Left child after insertion",
+        "Right child after insertion"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "1",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty"
+        ],
+        [
+          "2",
+          "1",
+          "3",
+          "1",
+          "3"
+        ],
+        [
+          "3",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty"
+        ],
+        [
+          "4",
+          "2",
+          "6",
+          "2",
+          "6"
+        ],
+        [
+          "5",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty"
+        ],
+        [
+          "6",
+          "5",
+          "7",
+          "5",
+          "7"
+        ],
+        [
+          "7",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty"
+        ],
+        [
+          "8",
+          "4",
+          "12",
+          "4",
+          "12"
+        ],
+        [
+          "9",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty"
+        ],
+        [
+          "10",
+          "9",
+          "11",
+          "9",
+          "11"
+        ],
+        [
+          "11",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty"
+        ],
+        [
+          "12",
+          "10",
+          "14",
+          "10",
+          "14"
+        ],
+        [
+          "13",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty"
+        ],
+        [
+          "14",
+          "13",
+          "15",
+          "13",
+          "15"
+        ],
+        [
+          "15",
+          "Empty",
+          "Empty",
+          "Empty",
+          "16"
+        ],
+        [
+          "16",
+          "Not yet added",
+          "Not yet added",
+          "Empty",
+          "Empty"
+        ]
+      ]
+    }
+  ],
+  "title": "Inserting a node into a binary search tree"
+}

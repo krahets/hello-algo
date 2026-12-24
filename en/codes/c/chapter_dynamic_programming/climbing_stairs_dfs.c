@@ -8,7 +8,7 @@
 
 /* Search */
 int dfs(int i) {
-    // Known dp[1] and dp[2], return them
+    // Return the known value for dp[1] or dp[2]
     if (i == 1 || i == 2)
         return i;
     // dp[i] = dp[i-1] + dp[i-2]
@@ -16,17 +16,17 @@ int dfs(int i) {
     return count;
 }
 
-/* Climbing stairs: Search */
+/* Climbing stairs with search */
 int climbingStairsDFS(int n) {
     return dfs(n);
 }
 
-/* Driver Code */
+/* Driver code */
 int main() {
     int n = 9;
 
     int res = climbingStairsDFS(n);
-    printf("Climbing %d stairs has %d solutions\n", n, res);
+    printf("Ways to climb %d stairs: %d\n", n, res);
 
     return 0;
 }

@@ -1,0 +1,44 @@
+{
+  "context": [],
+  "description": [
+    "On the left is a vertical memory module. Two gray lines connect its black chip area to the memory grid on the right. The physical chips and the dark cells marking used space in the grid represent different levels of detail.",
+    "The grid has five rows and eight columns. The rows start at 0x0000, 0x0010, 0x0020, 0x0030, and 0x0040, with column offsets 00 through 07. Ellipses at the right and bottom indicate additional cells. Light cells are available and dark cells are in use. An available cell does not necessarily contain 0."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_data_structure/classification_of_data_structure.assets/computer_memory_location.png",
+      "explanation": "Add a row's starting address and a column offset to locate a cell. For example, 0x0020 plus offset 04 gives 0x0024, which holds the value 2. The two reads below the grid correspond to the two rows in the table. An address identifies a location, and the data is the content stored there. The grid illustrates addressing rather than the chip's physical circuit layout.",
+      "id": "source-39",
+      "title": "Accessing memory by address"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "Add the column offset to the row's starting address to locate a memory cell and read its data.",
+  "tables": [
+    {
+      "caption": "Two occupied memory cells in the diagram",
+      "headers": [
+        "Full address",
+        "Row starting address",
+        "Column offset",
+        "Stored data"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "0x0012",
+          "0x0010",
+          "02",
+          "1"
+        ],
+        [
+          "0x0024",
+          "0x0020",
+          "04",
+          "2"
+        ]
+      ]
+    }
+  ],
+  "title": "Accessing memory by address"
+}

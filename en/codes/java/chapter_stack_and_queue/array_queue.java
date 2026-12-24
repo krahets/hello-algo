@@ -8,65 +8,65 @@ package chapter_stack_and_queue;
 
 import java.util.*;
 
-/* Queue based on circular array implementation */
+/* Queue backed by a circular array */
 class ArrayQueue {
-    private int[] nums; // Array for storing queue elements
-    private int front; // Front pointer, points to the front of the queue element
-    private int queSize; // Queue length
+    private int[] nums; // Array that stores the queue elements
+    private int front; // Index of the front element
+    private int queSize; // Queue size
 
     public ArrayQueue(int capacity) {
         nums = new int[capacity];
         front = queSize = 0;
     }
 
-    /* Get the capacity of the queue */
+    /* Get the queue capacity */
     public int capacity() {
         return nums.length;
     }
 
-    /* Get the length of the queue */
+    /* Get the queue size */
     public int size() {
         return queSize;
     }
 
-    /* Check if the queue is empty */
+    /* Check whether the queue is empty */
     public boolean isEmpty() {
         return queSize == 0;
     }
 
-    /* Enqueue */
+    /* Enqueue an element */
     public void push(int num) {
         if (queSize == capacity()) {
             System.out.println("Queue is full");
             return;
         }
-        // Use modulo operation to wrap rear around to the head after passing the tail of the array
-        // Add num to the rear of the queue
+        // Compute the index one slot past the rear element
+        // Use the remainder to wrap rear back to the start of the array
         int rear = (front + queSize) % capacity();
-        // Front pointer moves one position backward
+        // Add num at the rear
         nums[rear] = num;
         queSize++;
     }
 
-    /* Dequeue */
+    /* Remove and return the front element */
     public int pop() {
         int num = peek();
-        // Move front pointer backward by one position, if it passes the tail, return to array head
+        // Advance the front index by one, wrapping to the start if it passes the end
         front = (front + 1) % capacity();
         queSize--;
         return num;
     }
 
-    /* Return list for printing */
+    /* Peek at the front element */
     public int peek() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
         return nums[front];
     }
 
-    /* Return array */
+    /* Return the queue elements as an array */
     public int[] toArray() {
-        // Elements enqueue
+        // Copy only the elements currently in the queue
         int[] res = new int[queSize];
         for (int i = 0, j = front; i < queSize; i++, j++) {
             res[i] = nums[j % capacity()];
@@ -77,39 +77,39 @@ class ArrayQueue {
 
 public class array_queue {
     public static void main(String[] args) {
-        /* Access front of the queue element */
+        /* Initialize the queue */
         int capacity = 10;
         ArrayQueue queue = new ArrayQueue(capacity);
 
-        /* Elements enqueue */
+        /* Enqueue elements */
         queue.push(1);
         queue.push(3);
         queue.push(2);
         queue.push(5);
         queue.push(4);
-        System.out.println("Queue queue = " + Arrays.toString(queue.toArray()));
+        System.out.println("queue = " + Arrays.toString(queue.toArray()));
 
-        /* Return list for printing */
+        /* Peek at the front element */
         int peek = queue.peek();
-        System.out.println("Front element peek = " + peek);
+        System.out.println("Front element (peek) = " + peek);
 
-        /* Element dequeue */
+        /* Dequeue an element */
         int pop = queue.pop();
-        System.out.println("Dequeue element pop = " + pop + ", after dequeue, queue = " + Arrays.toString(queue.toArray()));
+        System.out.println("Dequeued element (pop) = " + pop + ", queue after removal = " + Arrays.toString(queue.toArray()));
 
-        /* Get the length of the queue */
+        /* Get the queue size */
         int size = queue.size();
-        System.out.println("Queue length size = " + size);
+        System.out.println("Queue size = " + size);
 
-        /* Check if the queue is empty */
+        /* Check whether the queue is empty */
         boolean isEmpty = queue.isEmpty();
         System.out.println("Queue is empty = " + isEmpty);
 
-        /* Test circular array */
+        /* Test the circular array */
         for (int i = 0; i < 10; i++) {
             queue.push(i);
             queue.pop();
-            System.out.println("After round " + i + " enqueue + dequeue, queue = " + Arrays.toString(queue.toArray()));
+            System.out.println("After round " + i + " of enqueueing and dequeueing, queue = " + Arrays.toString(queue.toArray()));
         }
     }
 }

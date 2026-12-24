@@ -1,0 +1,50 @@
+/**
+ * File: coin_change_greedy.dart
+ * Created Time: 2023-08-11
+ * Author: liuyuxin (gvenusleo@gmail.com)
+ */
+
+/* 硬貨の両替（貪欲法） */
+int coinChangeGreedy(List<int> coins, int amt) {
+  // リスト coins はソート済みとする
+  int i = coins.length - 1;
+  int count = 0;
+  // 残額がなくなるまで貪欲選択を繰り返す
+  while (amt > 0) {
+    // 残額以下で額面が最大の硬貨を探す
+    while (i > 0 && coins[i] > amt) {
+      i--;
+    }
+    // coins[i] を選ぶ
+    amt -= coins[i];
+    count++;
+  }
+  // 解が見つからなければ -1 を返す
+  return amt == 0 ? count : -1;
+}
+
+/* 実行例 */
+void main() {
+  // 貪欲法で大域的最適解が必ず求まる例
+  List<int> coins = [1, 5, 10, 20, 50, 100];
+  int amt = 186;
+  int res = coinChangeGreedy(coins, amt);
+  print("\ncoins = $coins, amt = $amt");
+  print("金額 $amt を作るのに必要な硬貨の最少枚数は $res");
+
+  // 貪欲法では大域的最適解を保証できない例
+  coins = [1, 20, 50];
+  amt = 60;
+  res = coinChangeGreedy(coins, amt);
+  print("\ncoins = $coins, amt = $amt");
+  print("金額 $amt を作るのに必要な硬貨の最少枚数は $res");
+  print("実際の最少枚数は 3 枚（20 + 20 + 20）");
+
+  // 貪欲法では大域的最適解を保証できない例
+  coins = [1, 49, 50];
+  amt = 98;
+  res = coinChangeGreedy(coins, amt);
+  print("\ncoins = $coins, amt = $amt");
+  print("金額 $amt を作るのに必要な硬貨の最少枚数は $res");
+  print("実際の最少枚数は 2 枚（49 + 49）");
+}

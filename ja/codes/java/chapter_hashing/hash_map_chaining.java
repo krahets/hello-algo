@@ -9,13 +9,13 @@ package chapter_hashing;
 import java.util.ArrayList;
 import java.util.List;
 
-/* チェイン法ハッシュテーブル */
+/* チェイン法によるハッシュ表 */
 class HashMapChaining {
-    int size; // キー値ペアの数
-    int capacity; // ハッシュテーブルの容量
-    double loadThres; // 拡張をトリガーする負荷率の閾値
-    int extendRatio; // 拡張倍率
-    List<List<Pair>> buckets; // バケット配列
+    int size; // キーと値のペアの数
+    int capacity; // ハッシュ表の容量
+    double loadThres; // 表を拡張する負荷率のしきい値
+    int extendRatio; // 容量の拡張倍率
+    List<List<Pair>> buckets; // バケットの配列
 
     /* コンストラクタ */
     public HashMapChaining() {
@@ -39,46 +39,46 @@ class HashMapChaining {
         return (double) size / capacity;
     }
 
-    /* クエリ操作 */
+    /* 検索 */
     String get(int key) {
         int index = hashFunc(key);
         List<Pair> bucket = buckets.get(index);
-        // バケットを走査、キーが見つかった場合対応するvalを返す
+        // バケットを走査し、key が見つかったら対応する val を返す
         for (Pair pair : bucket) {
             if (pair.key == key) {
                 return pair.val;
             }
         }
-        // キーが見つからない場合、nullを返す
+        // key が見つからなければ null を返す
         return null;
     }
 
-    /* 追加操作 */
+    /* 追加 */
     void put(int key, String val) {
-        // 負荷率が閾値を超えた場合、拡張を実行
+        // 負荷率がしきい値を超えたら表を拡張する
         if (loadFactor() > loadThres) {
             extend();
         }
         int index = hashFunc(key);
         List<Pair> bucket = buckets.get(index);
-        // バケットを走査、指定したキーに遭遇した場合、対応するvalを更新して戻る
+        // バケットを走査し、指定の key が見つかったら対応する val を更新して処理を終える
         for (Pair pair : bucket) {
             if (pair.key == key) {
                 pair.val = val;
                 return;
             }
         }
-        // キーが見つからない場合、キー値ペアを末尾に追加
+        // key がなければ末尾にペアを追加する
         Pair pair = new Pair(key, val);
         bucket.add(pair);
         size++;
     }
 
-    /* 削除操作 */
+    /* 削除 */
     void remove(int key) {
         int index = hashFunc(key);
         List<Pair> bucket = buckets.get(index);
-        // バケットを走査、その中からキー値ペアを削除
+        // バケットを走査し、該当するペアを削除する
         for (Pair pair : bucket) {
             if (pair.key == key) {
                 bucket.remove(pair);
@@ -88,18 +88,18 @@ class HashMapChaining {
         }
     }
 
-    /* ハッシュテーブルを拡張 */
+    /* ハッシュ表を拡張する */
     void extend() {
-        // 元のハッシュテーブルを一時的に保存
+        // 元のハッシュ表を一時保存する
         List<List<Pair>> bucketsTmp = buckets;
-        // 拡張された新しいハッシュテーブルを初期化
+        // 拡張後の新しいハッシュ表を初期化する
         capacity *= extendRatio;
         buckets = new ArrayList<>(capacity);
         for (int i = 0; i < capacity; i++) {
             buckets.add(new ArrayList<>());
         }
         size = 0;
-        // 元のハッシュテーブルから新しいハッシュテーブルにキー値ペアを移動
+        // 元のハッシュ表から新しい表にペアを移す
         for (List<Pair> bucket : bucketsTmp) {
             for (Pair pair : bucket) {
                 put(pair.key, pair.val);
@@ -107,7 +107,7 @@ class HashMapChaining {
         }
     }
 
-    /* ハッシュテーブルを印刷 */
+    /* ハッシュ表を表示する */
     void print() {
         for (List<Pair> bucket : buckets) {
             List<String> res = new ArrayList<>();
@@ -121,28 +121,28 @@ class HashMapChaining {
 
 public class hash_map_chaining {
     public static void main(String[] args) {
-        /* ハッシュテーブルを初期化 */
+        /* ハッシュ表を初期化する */
         HashMapChaining map = new HashMapChaining();
 
-        /* 追加操作 */
-        // ハッシュテーブルにキー値ペア (key, value) を追加
-        map.put(12836, "Ha");
-        map.put(15937, "Luo");
-        map.put(16750, "Suan");
-        map.put(13276, "Fa");
-        map.put(10583, "Ya");
-        System.out.println("\n追加後のハッシュテーブル\nKey -> Value");
+        /* 追加 */
+        // ハッシュ表にペア (key, value) を追加する
+        map.put(12836, "小哈");
+        map.put(15937, "小啰");
+        map.put(16750, "小算");
+        map.put(13276, "小法");
+        map.put(10583, "小鸭");
+        System.out.println("\n追加後のハッシュ表\nKey -> Value");
         map.print();
 
-        /* クエリ操作 */
-        // ハッシュテーブルにキーを入力して値を取得
+        /* 検索 */
+        // ハッシュ表でキー key に対応する値 value を取得する
         String name = map.get(13276);
-        System.out.println("\n学生ID 13276を入力、名前 " + name + " を見つけました");
+        System.out.println("\n学籍番号 13276 に対応する名前は " + name);
 
-        /* 削除操作 */
-        // ハッシュテーブルからキー値ペア (key, value) を削除
+        /* 削除 */
+        // ハッシュ表からペア (key, value) を削除する
         map.remove(12836);
-        System.out.println("\n12836を削除後のハッシュテーブル\nKey -> Value");
+        System.out.println("\n12836 を削除した後のハッシュ表\nKey -> Value");
         map.print();
     }
 }

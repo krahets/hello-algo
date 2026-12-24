@@ -26,27 +26,28 @@ class HashMapOpenAddressing
 
   ### 负载因子 ###
   def load_factor
-    @size / @capacity
+    @size / @capacity.to_f
   end
 
   ### 搜索 key 对应的桶索引 ###
   def find_bucket(key)
     index = hash_func(key)
     first_tombstone = -1
-    # 线性探测，当遇到空桶时跳出
-    while !@buckets[index].nil?
-      # 若遇到 key ，返回对应的桶索引
-      if @buckets[index].key == key
+    @capacity.times do
+      bucket = @buckets[index]
+      break if bucket.nil?
+      # 记录遇到的首个删除标记
+      if bucket.equal?(TOMBSTONE)
+        first_tombstone = index if first_tombstone == -1
+      elsif bucket.key == key
         # 若之前遇到了删除标记，则将键值对移动至该索引处
         if first_tombstone != -1
-          @buckets[first_tombstone] = @buckets[index]
+          @buckets[first_tombstone] = bucket
           @buckets[index] = TOMBSTONE
           return first_tombstone # 返回移动后的桶索引
         end
         return index # 返回桶索引
       end
-      # 记录遇到的首个删除标记
-      first_tombstone = index if first_tombstone == -1 && @buckets[index] == TOMBSTONE
       # 计算桶索引，越过尾部则返回头部
       index = (index + 1) % @capacity
     end
@@ -70,7 +71,7 @@ class HashMapOpenAddressing
     extend if load_factor > @load_thres
     # 搜索 key 对应的桶索引
     index = find_bucket(key)
-    # 若找到键值对，则覆盖 val 开返回
+    # 若找到键值对，则覆盖 val 并返回
     unless [nil, TOMBSTONE].include?(@buckets[index])
       @buckets[index].val = val
       return

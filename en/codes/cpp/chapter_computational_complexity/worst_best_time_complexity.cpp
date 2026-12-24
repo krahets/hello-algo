@@ -6,25 +6,25 @@
 
 #include "../utils/common.hpp"
 
-/* Generate an array with elements { 1, 2, ..., n }, order shuffled */
+/* Generate a shuffled array containing { 1, 2, ..., n } */
 vector<int> randomNumbers(int n) {
     vector<int> nums(n);
-    // Generate array nums = { 1, 2, 3, ..., n }
+    // Generate the array nums = { 1, 2, 3, ..., n }
     for (int i = 0; i < n; i++) {
         nums[i] = i + 1;
     }
-    // Use system time to generate random seed
+    // Use the system time as the random seed
     unsigned seed = chrono::system_clock::now().time_since_epoch().count();
-    // Randomly shuffle array elements
+    // Shuffle the array elements at random
     shuffle(nums.begin(), nums.end(), default_random_engine(seed));
     return nums;
 }
 
-/* Find the index of number 1 in array nums */
+/* Find the index of 1 in the array nums */
 int findOne(vector<int> &nums) {
     for (int i = 0; i < nums.size(); i++) {
-        // When element 1 is at the head of the array, best time complexity O(1) is achieved
-        // When element 1 is at the tail of the array, worst time complexity O(n) is achieved
+        // Best case: 1 is the first element, so the search takes O(1) time
+        // Worst case: 1 is the last element, so the search takes O(n) time
         if (nums[i] == 1)
             return i;
     }
@@ -37,9 +37,9 @@ int main() {
         int n = 100;
         vector<int> nums = randomNumbers(n);
         int index = findOne(nums);
-        cout << "\nArray [ 1, 2, ..., n ] after shuffling = ";
+        cout << "\nShuffled array [ 1, 2, ..., n ] = ";
         printVector(nums);
-        cout << "Index of number 1 is " << index << endl;
+        cout << "Index of 1 = " << index << endl;
     }
     return 0;
 }

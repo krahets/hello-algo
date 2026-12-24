@@ -4,34 +4,34 @@ Created Time: 2024-04-06
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### Driver Code ###
+### Driver code ###
 if __FILE__ == $0
-  # Access top of the stack element
-  # Ruby has no built-in stack class, can use Array as stack
+  # Initialize the stack
+  # Ruby has no built-in stack class, so use an Array as a stack
   stack = []
 
-  # Elements push onto stack
+  # Push elements onto the stack
   stack << 1
   stack << 3
   stack << 2
   stack << 5
   stack << 4
-  puts "Stack stack = #{stack}"
+  puts "stack = #{stack}"
 
-  # Return list for printing
+  # Peek at the top element
   peek = stack.last
-  puts "Top element peek = #{peek}"
+  puts "Top element (peek) = #{peek}"
 
-  # Element pop from stack
+  # Pop the top element
   pop = stack.pop
-  puts "Pop element pop = #{pop}"
-  puts "After pop, stack = #{stack}"
+  puts "Popped element (pop) = #{pop}"
+  puts "After the pop, stack = #{stack}"
 
-  # Get the length of the stack
+  # Get the stack size
   size = stack.length
-  puts "Stack length size = #{size}"
+  puts "Stack size = #{size}"
 
-  # Check if empty
+  # Check whether the stack is empty
   is_empty = stack.empty?
-  puts "Is stack empty = #{is_empty}"
+  puts "Stack is empty = #{is_empty}"
 end

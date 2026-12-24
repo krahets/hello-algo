@@ -4,55 +4,55 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
-/* Queue based on circular array implementation */
+/* Queue backed by a circular array */
 class ArrayQueue {
-  late List<int> _nums; // Array for storing queue elements
-  late int _front; // Front pointer, points to the front of the queue element
-  late int _queSize; // Queue length
+  late List<int> _nums; // Array that stores the queue elements
+  late int _front; // Index of the front element
+  late int _queSize; // Queue size
 
   ArrayQueue(int capacity) {
     _nums = List.filled(capacity, 0);
     _front = _queSize = 0;
   }
 
-  /* Get the capacity of the queue */
+  /* Get the queue capacity */
   int capaCity() {
     return _nums.length;
   }
 
-  /* Get the length of the queue */
+  /* Get the queue size */
   int size() {
     return _queSize;
   }
 
-  /* Check if the queue is empty */
+  /* Check whether the queue is empty */
   bool isEmpty() {
     return _queSize == 0;
   }
 
-  /* Enqueue */
+  /* Enqueue an element */
   void push(int _num) {
     if (_queSize == capaCity()) {
       throw Exception("Queue is full");
     }
-    // Use modulo operation to wrap rear around to the head after passing the tail of the array
-    // Add num to the rear of the queue
+    // Compute the index one slot past the rear element
+    // Use the remainder to wrap rear back to the start of the array
     int rear = (_front + _queSize) % capaCity();
-    // Add _num to queue rear
+    // Add _num at the rear
     _nums[rear] = _num;
     _queSize++;
   }
 
-  /* Dequeue */
+  /* Remove and return the front element */
   int pop() {
     int _num = peek();
-    // Move front pointer backward by one position, if it passes the tail, return to array head
+    // Advance the front index by one, wrapping to the start if it passes the end
     _front = (_front + 1) % capaCity();
     _queSize--;
     return _num;
   }
 
-  /* Return list for printing */
+  /* Peek at the front element */
   int peek() {
     if (isEmpty()) {
       throw Exception("Queue is empty");
@@ -60,9 +60,9 @@ class ArrayQueue {
     return _nums[_front];
   }
 
-  /* Return Array */
+  /* Return the queue elements as a List */
   List<int> toArray() {
-    // Elements enqueue
+    // Copy only the elements currently in the queue
     final List<int> res = List.filled(_queSize, 0);
     for (int i = 0, j = _front; i < _queSize; i++, j++) {
       res[i] = _nums[j % capaCity()];
@@ -71,40 +71,40 @@ class ArrayQueue {
   }
 }
 
-/* Driver Code */
+/* Driver code */
 void main() {
-  /* Access front of the queue element */
+  /* Initialize the queue */
   final int capacity = 10;
   final ArrayQueue queue = ArrayQueue(capacity);
 
-  /* Elements enqueue */
+  /* Enqueue elements */
   queue.push(1);
   queue.push(3);
   queue.push(2);
   queue.push(5);
   queue.push(4);
-  print("Queue queue = ${queue.toArray()}");
+  print("queue = ${queue.toArray()}");
 
-  /* Return list for printing */
+  /* Peek at the front element */
   final int peek = queue.peek();
-  print("Front element peek = $peek");
+  print("Front element (peek) = $peek");
 
-  /* Element dequeue */
+  /* Dequeue an element */
   final int pop = queue.pop();
-  print("Dequeue element pop = $pop, after dequeue queue = ${queue.toArray()}");
+  print("Dequeued element (pop) = $pop, queue after removal = ${queue.toArray()}");
 
-  /* Get queue length */
+  /* Get the queue size */
   final int size = queue.size();
-  print("Queue length size = $size");
+  print("Queue size = $size");
 
-  /* Check if the queue is empty */
+  /* Check whether the queue is empty */
   final bool isEmpty = queue.isEmpty();
-  print("Is queue empty = $isEmpty");
+  print("Queue is empty = $isEmpty");
 
-  /* Test circular array */
+  /* Test the circular array */
   for (int i = 0; i < 10; i++) {
     queue.push(i);
     queue.pop();
-    print("After round $i enqueue + dequeue, queue = ${queue.toArray()}");
+    print("After enqueue/dequeue round $i, queue = ${queue.toArray()}");
   }
 }

@@ -1,182 +1,182 @@
-# Dynamic Programming Problem-Solving Approach
+# Solving problems with dynamic programming
 
-The previous two sections introduced the main characteristics of dynamic programming problems. Next, let us explore two more practical issues together.
+The previous two sections introduced the main properties of dynamic programming problems. Let's now consider two practical questions.
 
-1. How to determine whether a problem is a dynamic programming problem?
-2. What is the complete process for solving a dynamic programming problem, and where should we start?
+1. How can we recognize a dynamic programming problem?
+2. Where should we start, and what steps should we follow to solve it?
 
-## Problem Determination
+## Recognizing a dynamic programming problem
 
-Generally speaking, if a problem contains overlapping subproblems, optimal substructure, and satisfies no aftereffects, then it is usually suitable for solving with dynamic programming. However, it is difficult to directly extract these characteristics from the problem description. Therefore, we usually relax the conditions and **first observe whether the problem is suitable for solving with backtracking (exhaustive search)**.
+Problems with overlapping subproblems, optimal substructure, and the no-aftereffect property are usually good candidates for dynamic programming. These properties can be hard to spot in the problem statement. We often start with a simpler test: **could backtracking (exhaustive search) solve the problem?**
 
-**Problems suitable for solving with backtracking usually satisfy the "decision tree model"**, which means the problem can be described using a tree structure, where each node represents a decision and each path represents a sequence of decisions.
+**Problems suited to backtracking usually fit a decision tree model**. Each node in the tree represents a decision, and each path represents a sequence of decisions.
 
-In other words, if a problem contains an explicit concept of decisions, and the solution is generated through a series of decisions, then it satisfies the decision tree model and can usually be solved using backtracking.
+In other words, when there are clearly defined choices and a solution results from a sequence of choices, the problem fits a decision tree and can usually be solved by backtracking.
 
-On this basis, dynamic programming problems also have some "bonus points" for determination.
+Several additional clues favor dynamic programming.
 
-- The problem contains descriptions such as maximum (minimum) or most (least), indicating optimization.
-- The problem's state can be represented using a list, multi-dimensional matrix, or tree, and a state has a recurrence relation with its surrounding states.
+- The problem asks for an optimum, such as the largest or smallest value or the greatest or least number of items.
+- A list, multidimensional array, or tree can represent the states, and a recurrence relates a state to neighboring states.
 
-Correspondingly, there are also some "penalty points".
+Other clues make dynamic programming less likely to be suitable.
 
-- The goal of the problem is to find all possible solutions, rather than finding the optimal solution.
-- The problem description has obvious permutation and combination characteristics, requiring the return of specific multiple solutions.
+- The goal is to find every possible solution rather than an optimum.
+- The problem clearly involves permutations or combinations and asks you to return multiple specific arrangements.
 
-If a problem satisfies the decision tree model and has relatively obvious "bonus points", we can assume it is a dynamic programming problem and verify it during the solving process.
+If a problem fits a decision tree and shows clear signs favoring dynamic programming, we can try that approach and test our assumption as we work.
 
-## Problem-Solving Steps
+## Steps for solving the problem
 
-The problem-solving process for dynamic programming varies depending on the nature and difficulty of the problem, but generally follows these steps: describe decisions, define states, establish the $dp$ table, derive state transition equations, determine boundary conditions, etc.
+The details depend on the nature and difficulty of the problem. Typically, we describe the decisions, define the states, set up a $dp$ table, derive a recurrence, and establish the boundary conditions.
 
-To illustrate the problem-solving steps more vividly, we use a classic problem "minimum path sum" as an example.
+Let's work through a classic example, the minimum path sum.
 
 !!! question
 
-    Given an $n \times m$ two-dimensional grid `grid`, where each cell in the grid contains a non-negative integer representing the cost of that cell. A robot starts from the top-left cell and can only move down or right at each step until reaching the bottom-right cell. Return the minimum path sum from the top-left to the bottom-right.
+    An $n \times m$ grid `grid` contains a nonnegative integer in each cell representing its cost. A robot starts at the top left and moves one cell down or right at each step until it reaches the bottom right. Return the minimum path sum from the top left to the bottom right.
 
-The figure below shows an example where the minimum path sum for the given grid is $13$.
+In the example below, the minimum path sum is $13$.
 
-![Minimum path sum example data](dp_solution_pipeline.assets/min_path_sum_example.png)
+![Example input for minimum path sum](dp_solution_pipeline.assets/min_path_sum_example.svg)
 
-**Step 1: Think about the decisions in each round, define the state, and thus obtain the $dp$ table**
+**Step 1: Identify the decision at each step and define the state and $dp$ table**
 
-The decision in each round of this problem is to move one step down or right from the current cell. Let the row and column indices of the current cell be $[i, j]$. After moving down or right, the indices become $[i+1, j]$ or $[i, j+1]$. Therefore, the state should include two variables, the row index and column index, denoted as $[i, j]$.
+At each step we decide whether to move down or right from the current cell. If its row and column indices are $[i, j]$, the next cell is $[i+1, j]$ or $[i, j+1]$. The state therefore needs two variables, the row and column, written $[i, j]$.
 
-State $[i, j]$ corresponds to the subproblem: **the minimum path sum from the starting point $[0, 0]$ to $[i, j]$**, denoted as $dp[i, j]$.
+The subproblem for state $[i, j]$ asks for the minimum path sum from the starting cell $[0, 0]$ to $[i, j]$. Denote its solution by $dp[i, j]$.
 
-From this, we obtain the two-dimensional $dp$ matrix shown in the figure below, whose size is the same as the input grid $grid$.
+This gives us the two-dimensional $dp$ matrix below, with the same dimensions as the input grid $grid$.
 
-![State definition and dp table](dp_solution_pipeline.assets/min_path_sum_solution_state_definition.png)
+![State definition and dp table](dp_solution_pipeline.assets/min_path_sum_solution_state_definition.svg)
 
 !!! note
 
-    The dynamic programming and backtracking processes can be described as a sequence of decisions, and the state consists of all decision variables. It should contain all variables describing the progress of problem-solving, and should contain sufficient information to derive the next state.
+    Both dynamic programming and backtracking can be described as sequences of decisions. A state consists of the decision variables. It should include every variable needed to describe our progress and enough information to determine the next state.
+    
+    Each state corresponds to a subproblem. We use a $dp$ table to store their solutions, with one dimension of the $dp$ table for each independent state variable. In essence, the $dp$ table maps each state to the solution of its subproblem.
 
-    Each state corresponds to a subproblem, and we define a $dp$ table to store the solutions to all subproblems. Each independent variable of the state is a dimension of the $dp$ table. Essentially, the $dp$ table is a mapping between states and solutions to subproblems.
+**Step 2: Identify optimal substructure and derive the recurrence**
 
-**Step 2: Identify the optimal substructure, and then derive the state transition equation**
+State $[i, j]$ can be reached only from the cell above, $[i-1, j]$, or the cell to the left, $[i, j-1]$. This gives the optimal substructure: the minimum path sum to $[i, j]$ depends on the smaller of the minimum path sums to $[i, j-1]$ and $[i-1, j]$.
 
-For state $[i, j]$, it can only be transferred from the cell above $[i-1, j]$ or the cell to the left $[i, j-1]$. Therefore, the optimal substructure is: the minimum path sum to reach $[i, j]$ is determined by the smaller of the minimum path sums of $[i, j-1]$ and $[i-1, j]$.
-
-Based on the above analysis, the state transition equation shown in the figure below can be derived:
+This gives the recurrence shown below:
 
 $$
 dp[i, j] = \min(dp[i-1, j], dp[i, j-1]) + grid[i, j]
 $$
 
-![Optimal substructure and state transition equation](dp_solution_pipeline.assets/min_path_sum_solution_state_transition.png)
+![Optimal substructure and the recurrence](dp_solution_pipeline.assets/min_path_sum_solution_state_transition.svg)
 
 !!! note
 
-    Based on the defined $dp$ table, think about the relationship between the original problem and subproblems, and find the method to construct the optimal solution to the original problem from the optimal solutions to the subproblems, which is the optimal substructure.
+    Using the $dp$ table definition, examine how the original problem relates to its subproblems. Look for a way to construct an optimal solution from optimal subproblem solutions. That is the optimal substructure.
 
-    Once we identify the optimal substructure, we can use it to construct the state transition equation.
+    Once we identify the optimal substructure, we can use it to write the recurrence.
 
-**Step 3: Determine boundary conditions and state transition order**
+**Step 3: Determine the boundary conditions and the order of computation**
 
-In this problem, states in the first row can only come from the state to their left, and states in the first column can only come from the state above them. Therefore, the first row $i = 0$ and first column $j = 0$ are boundary conditions.
+A state in the first row can only be reached from its left, and a state in the first column only from above. The first row $i = 0$ and first column $j = 0$ therefore give the boundary conditions.
 
-As shown in the figure below, since each cell is transferred from the cell to its left and the cell above it, we use loops to traverse the matrix, with the outer loop traversing rows and the inner loop traversing columns.
+As shown below, each cell depends on the cells to its left and above it. We traverse the matrix with nested loops: the outer loop visits the rows and the inner loop the columns.
 
-![Boundary conditions and state transition order](dp_solution_pipeline.assets/min_path_sum_solution_initial_state.png)
+![Boundary conditions and order of computation](dp_solution_pipeline.assets/min_path_sum_solution_initial_state.svg)
 
 !!! note
 
-    Boundary conditions in dynamic programming are used to initialize the $dp$ table, and in search are used for pruning.
+    Boundary conditions initialize the $dp$ table in dynamic programming and prune branches in search.
+    
+    Choose an order that ensures every smaller subproblem a state depends on has already been solved correctly when we calculate that state.
 
-    The core of state transition order is to ensure that when computing the solution to the current problem, all the smaller subproblems it depends on have already been computed correctly.
+We now have enough information to write the dynamic programming code directly. Since breaking a problem down is a top-down process, however, it is often more natural to implement the approaches in this order: brute-force search $\rightarrow$ memoized search $\rightarrow$ dynamic programming.
 
-Based on the above analysis, we can directly write the dynamic programming code. However, subproblem decomposition is a top-down approach, so implementing in the order "brute force search $\rightarrow$ memoization $\rightarrow$ dynamic programming" is more aligned with thinking habits.
+### Method 1: Brute-force search
 
-### Method 1: Brute Force Search
+Start the search at state $[i, j]$ and recursively break it down into smaller states $[i-1, j]$ and $[i, j-1]$. The recursive function has the following parts.
 
-Starting from state $[i, j]$, continuously decompose into smaller states $[i-1, j]$ and $[i, j-1]$. The recursive function includes the following elements.
+- **Recursive parameters**: the state $[i, j]$.
+- **Return value**: the minimum path sum $dp[i, j]$ from $[0, 0]$ to $[i, j]$.
+- **Base case**: when $i = 0$ and $j = 0$, return the cost $grid[0, 0]$.
+- **Pruning**: if $i < 0$ or $j < 0$, an index is out of bounds. Return cost $+\infty$ to indicate an infeasible path.
 
-- **Recursive parameters**: state $[i, j]$.
-- **Return value**: minimum path sum from $[0, 0]$ to $[i, j]$, which is $dp[i, j]$.
-- **Termination condition**: when $i = 0$ and $j = 0$, return cost $grid[0, 0]$.
-- **Pruning**: when $i < 0$ or $j < 0$, the index is out of bounds, return cost $+\infty$, representing infeasibility.
-
-The implementation code is as follows:
+Here is the implementation:
 
 ```src
 [file]{min_path_sum}-[class]{}-[func]{min_path_sum_dfs}
 ```
 
-The figure below shows the recursion tree rooted at $dp[2, 1]$, which includes some overlapping subproblems whose number will increase sharply as the size of grid `grid` grows.
+The recursion tree rooted at $dp[2, 1]$ below contains overlapping subproblems. Their number grows rapidly with the size of the grid `grid`.
 
-Essentially, the reason for overlapping subproblems is: **there are multiple paths from the top-left corner to reach a certain cell**.
+Subproblems overlap because **multiple paths can lead from the top left to the same cell**.
 
-![Brute force search recursion tree](dp_solution_pipeline.assets/min_path_sum_dfs.png)
+![Recursion tree for brute-force search](dp_solution_pipeline.assets/min_path_sum_dfs.svg)
 
-Each state has two choices, down and right, so the total number of steps from the top-left corner to the bottom-right corner is $m + n - 2$, giving a worst-case time complexity of $O(2^{m + n})$, where $n$ and $m$ are the number of rows and columns of the grid, respectively. Note that this calculation does not account for situations near the grid boundaries, where only one choice remains when reaching the grid boundary, so the actual number of paths will be somewhat less.
+Each state offers two moves, down and right. Reaching the bottom right from the top left takes $m + n - 2$ moves, so the worst-case time complexity is $O(2^{m + n})$, where $n$ and $m$ are the numbers of rows and columns. This estimate ignores the restriction at the grid boundary, where just one move remains, so the actual number of paths is smaller.
 
-### Method 2: Memoization
+### Method 2: Memoized search
 
-We introduce a memo list `mem` of the same size as grid `grid` to record the solutions to subproblems and prune overlapping subproblems:
+Create a cache `mem` the same size as the grid `grid`. Store each subproblem's solution in it so we can prune repeated searches:
 
 ```src
 [file]{min_path_sum}-[class]{}-[func]{min_path_sum_dfs_mem}
 ```
 
-As shown in the figure below, after introducing memoization, all subproblem solutions only need to be computed once, so the time complexity depends on the total number of states, which is the grid size $O(nm)$.
+As shown below, memoization lets us solve each subproblem just once. The time complexity therefore depends on the total number of states, giving $O(nm)$ for this grid.
 
-![Memoization recursion tree](dp_solution_pipeline.assets/min_path_sum_dfs_mem.png)
+![Recursion tree for memoized search](dp_solution_pipeline.assets/min_path_sum_dfs_mem.svg)
 
-### Method 3: Dynamic Programming
+### Method 3: Dynamic programming
 
-Implement the dynamic programming solution based on iteration, as shown in the code below:
+Here is the iterative dynamic programming solution:
 
 ```src
 [file]{min_path_sum}-[class]{}-[func]{min_path_sum_dp}
 ```
 
-The figure below shows the state transition process for minimum path sum, which traverses the entire grid, **thus the time complexity is $O(nm)$**.
+The figure shows the state transitions for minimum path sum. We visit the entire grid, **so the time complexity is $O(nm)$**.
 
-The array `dp` has size $n \times m$, **thus the space complexity is $O(nm)$**.
+The array `dp` has dimensions $n \times m$, **so the space complexity is $O(nm)$**.
 
 === "<1>"
-    ![Dynamic programming process for minimum path sum](dp_solution_pipeline.assets/min_path_sum_dp_step1.png)
+    ![Finding the minimum path sum with dynamic programming](dp_solution_pipeline.assets/min_path_sum_dp_step1.svg)
 
 === "<2>"
-    ![min_path_sum_dp_step2](dp_solution_pipeline.assets/min_path_sum_dp_step2.png)
+    ![min_path_sum_dp_step2](dp_solution_pipeline.assets/min_path_sum_dp_step2.svg)
 
 === "<3>"
-    ![min_path_sum_dp_step3](dp_solution_pipeline.assets/min_path_sum_dp_step3.png)
+    ![min_path_sum_dp_step3](dp_solution_pipeline.assets/min_path_sum_dp_step3.svg)
 
 === "<4>"
-    ![min_path_sum_dp_step4](dp_solution_pipeline.assets/min_path_sum_dp_step4.png)
+    ![min_path_sum_dp_step4](dp_solution_pipeline.assets/min_path_sum_dp_step4.svg)
 
 === "<5>"
-    ![min_path_sum_dp_step5](dp_solution_pipeline.assets/min_path_sum_dp_step5.png)
+    ![min_path_sum_dp_step5](dp_solution_pipeline.assets/min_path_sum_dp_step5.svg)
 
 === "<6>"
-    ![min_path_sum_dp_step6](dp_solution_pipeline.assets/min_path_sum_dp_step6.png)
+    ![min_path_sum_dp_step6](dp_solution_pipeline.assets/min_path_sum_dp_step6.svg)
 
 === "<7>"
-    ![min_path_sum_dp_step7](dp_solution_pipeline.assets/min_path_sum_dp_step7.png)
+    ![min_path_sum_dp_step7](dp_solution_pipeline.assets/min_path_sum_dp_step7.svg)
 
 === "<8>"
-    ![min_path_sum_dp_step8](dp_solution_pipeline.assets/min_path_sum_dp_step8.png)
+    ![min_path_sum_dp_step8](dp_solution_pipeline.assets/min_path_sum_dp_step8.svg)
 
 === "<9>"
-    ![min_path_sum_dp_step9](dp_solution_pipeline.assets/min_path_sum_dp_step9.png)
+    ![min_path_sum_dp_step9](dp_solution_pipeline.assets/min_path_sum_dp_step9.svg)
 
 === "<10>"
-    ![min_path_sum_dp_step10](dp_solution_pipeline.assets/min_path_sum_dp_step10.png)
+    ![min_path_sum_dp_step10](dp_solution_pipeline.assets/min_path_sum_dp_step10.svg)
 
 === "<11>"
-    ![min_path_sum_dp_step11](dp_solution_pipeline.assets/min_path_sum_dp_step11.png)
+    ![min_path_sum_dp_step11](dp_solution_pipeline.assets/min_path_sum_dp_step11.svg)
 
 === "<12>"
-    ![min_path_sum_dp_step12](dp_solution_pipeline.assets/min_path_sum_dp_step12.png)
+    ![min_path_sum_dp_step12](dp_solution_pipeline.assets/min_path_sum_dp_step12.svg)
 
-### Space Optimization
+### Space optimization
 
-Since each cell is only related to the cell to its left and the cell above it, we can use a single-row array to implement the $dp$ table.
+Each cell depends only on the cells to its left and above it, so a single row of storage suffices for the $dp$ table.
 
-Note that since the array `dp` can only represent the state of one row, we cannot initialize the first column state in advance, but rather update it when traversing each row:
+Because the `dp` array holds only one row of states, we cannot initialize the entire first column in advance. Instead, we update its entry as we visit each row:
 
 ```src
 [file]{min_path_sum}-[class]{}-[func]{min_path_sum_dp_comp}

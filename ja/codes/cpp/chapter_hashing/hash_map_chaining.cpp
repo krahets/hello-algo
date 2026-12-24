@@ -6,14 +6,14 @@
 
 #include "./array_hash_map.cpp"
 
-/* チェイン法ハッシュテーブル */
+/* チェイン法によるハッシュ表 */
 class HashMapChaining {
   private:
-    int size;                       // キー値ペアの数
-    int capacity;                   // ハッシュテーブルの容量
-    double loadThres;               // 拡張をトリガーする負荷率の閾値
-    int extendRatio;                // 拡張倍率
-    vector<vector<Pair *>> buckets; // バケット配列
+    int size;                       // キーと値のペアの数
+    int capacity;                   // ハッシュ表の容量
+    double loadThres;               // 表を拡張する負荷率のしきい値
+    int extendRatio;                // 容量の拡張倍率
+    vector<vector<Pair *>> buckets; // バケットの配列
 
   public:
     /* コンストラクタ */
@@ -25,7 +25,7 @@ class HashMapChaining {
     ~HashMapChaining() {
         for (auto &bucket : buckets) {
             for (Pair *pair : bucket) {
-                // メモリを解放
+                // メモリを解放する
                 delete pair;
             }
         }
@@ -41,74 +41,74 @@ class HashMapChaining {
         return (double)size / (double)capacity;
     }
 
-    /* クエリ操作 */
+    /* 検索 */
     string get(int key) {
         int index = hashFunc(key);
-        // バケットを走査、キーが見つかった場合、対応するvalを返却
+        // バケットを走査し、key が見つかったら対応する val を返す
         for (Pair *pair : buckets[index]) {
             if (pair->key == key) {
                 return pair->val;
             }
         }
-        // キーが見つからない場合、空文字列を返却
+        // key が見つからなければ空文字列を返す
         return "";
     }
 
-    /* 追加操作 */
+    /* 追加 */
     void put(int key, string val) {
-        // 負荷率が閾値を超えた場合、拡張を実行
+        // 負荷率がしきい値を超えたら表を拡張する
         if (loadFactor() > loadThres) {
             extend();
         }
         int index = hashFunc(key);
-        // バケットを走査、指定キーに遭遇した場合、対応するvalを更新して返却
+        // バケットを走査し、指定の key が見つかったら対応する val を更新して処理を終える
         for (Pair *pair : buckets[index]) {
             if (pair->key == key) {
                 pair->val = val;
                 return;
             }
         }
-        // キーが見つからない場合、キー値ペアを末尾に追加
+        // key がなければ末尾にペアを追加する
         buckets[index].push_back(new Pair(key, val));
         size++;
     }
 
-    /* 削除操作 */
+    /* 削除 */
     void remove(int key) {
         int index = hashFunc(key);
         auto &bucket = buckets[index];
-        // バケットを走査、キー値ペアを削除
+        // バケットを走査し、該当するペアを削除する
         for (int i = 0; i < bucket.size(); i++) {
             if (bucket[i]->key == key) {
                 Pair *tmp = bucket[i];
-                bucket.erase(bucket.begin() + i); // キー値ペアを削除
-                delete tmp;                       // メモリを解放
+                bucket.erase(bucket.begin() + i); // 該当するペアを削除する
+                delete tmp;                       // メモリを解放する
                 size--;
                 return;
             }
         }
     }
 
-    /* ハッシュテーブルを拡張 */
+    /* ハッシュ表を拡張する */
     void extend() {
-        // 元のハッシュテーブルを一時保存
+        // 元のハッシュ表を一時保存する
         vector<vector<Pair *>> bucketsTmp = buckets;
-        // 拡張された新しいハッシュテーブルを初期化
+        // 拡張後の新しいハッシュ表を初期化する
         capacity *= extendRatio;
         buckets.clear();
         buckets.resize(capacity);
         size = 0;
-        // 元のハッシュテーブルから新しいハッシュテーブルにキー値ペアを移動
+        // 元のハッシュ表から新しい表にペアを移す
         for (auto &bucket : bucketsTmp) {
             for (Pair *pair : bucket) {
                 put(pair->key, pair->val);
-                // メモリを解放
+                // メモリを解放する
                 delete pair;
             }
         }
     }
 
-    /* ハッシュテーブルを印刷 */
+    /* ハッシュ表を表示する */
     void print() {
         for (auto &bucket : buckets) {
             cout << "[";
@@ -120,30 +120,30 @@ class HashMapChaining {
     }
 };
 
-/* ドライバーコード */
+/* 実行例 */
 int main() {
-    /* ハッシュテーブルを初期化 */
+    /* ハッシュ表を初期化する */
     HashMapChaining map = HashMapChaining();
 
-    /* 追加操作 */
-    // キー値ペア(key, value)をハッシュテーブルに追加
-    map.put(12836, "Ha");
-    map.put(15937, "Luo");
-    map.put(16750, "Suan");
-    map.put(13276, "Fa");
-    map.put(10583, "Ya");
-    cout << "\nAfter adding, the hash table is\nKey -> Value" << endl;
+    /* 追加 */
+    // ハッシュ表にペア (key, value) を追加する
+    map.put(12836, "小哈");
+    map.put(15937, "小啰");
+    map.put(16750, "小算");
+    map.put(13276, "小法");
+    map.put(10583, "小鸭");
+    cout << "\n追加後のハッシュ表\nKey -> Value" << endl;
     map.print();
 
-    /* クエリ操作 */
-    // ハッシュテーブルにキーを入力、値を取得
+    /* 検索 */
+    // ハッシュ表でキー key に対応する値 value を取得する
     string name = map.get(13276);
-    cout << "\nEnter student ID 13276, found name " << name << endl;
+    cout << "\n学籍番号 13276 に対応する名前は " << name << endl;
 
-    /* 削除操作 */
-    // ハッシュテーブルからキー値ペア(key, value)を削除
+    /* 削除 */
+    // ハッシュ表からペア (key, value) を削除する
     map.remove(12836);
-    cout << "\nAfter removing 12836, the hash table is\nKey -> Value" << endl;
+    cout << "\n12836 を削除した後のハッシュ表\nKey -> Value" << endl;
     map.print();
 
     return 0;

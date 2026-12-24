@@ -1,24 +1,32 @@
 # Summary
 
-### Key Review
+### Key points
 
-- Algorithms are ubiquitous in daily life and are not distant, esoteric knowledge. In fact, we have already learned many algorithms unconsciously and use them to solve problems big and small in life.
-- The principle of looking up a dictionary is consistent with the binary search algorithm. Binary search embodies the important algorithmic idea of divide and conquer.
-- The process of organizing playing cards is very similar to the insertion sort algorithm. Insertion sort is suitable for sorting small datasets.
-- The steps of making change are essentially a greedy algorithm, where the best choice is made at each step based on the current situation.
-- An algorithm is a set of instructions or operational steps that solves a specific problem within a finite amount of time, while a data structure is the way computers organize and store data.
-- Data structures and algorithms are closely connected. Data structures are the foundation of algorithms, and algorithms breathe life into data structures.
-- We can compare data structures and algorithms to assembling building blocks. The blocks represent data, the shape and connection method of the blocks represent the data structure, and the steps to assemble the blocks correspond to the algorithm.
+- Algorithms are part of everyday life and well within reach. Without realizing it, we have already learned many of them to solve problems large and small.
+- Looking up a character in a dictionary uses the same reasoning as binary search. Binary search illustrates the important idea of divide and conquer.
+- Sorting a hand of cards closely resembles insertion sort, which is well suited to small data sets.
+- The steps for making change form a greedy algorithm: at each step, make the choice that looks best at that moment.
+- An algorithm is a set of instructions or steps for solving a specific problem in finite time. A data structure is a way of organizing and storing data in a computer.
+- Data structures and algorithms are closely connected. Data structures give algorithms a foundation, and algorithms put data structures to work.
+- Think of assembling a model from building blocks. The blocks are the data. Their shapes and the ways they connect represent the data structure. The assembly steps are the algorithm.
 
 ### Q & A
 
-**Q**: As a programmer, I have never used algorithms to solve problems in my daily work. Common algorithms are already encapsulated by programming languages and can be used directly. Does this mean that the problems in our work have not yet reached the level where algorithms are needed?
+**Q**: As a programmer, I never solve problems with algorithms in my day-to-day work. My programming language already provides the common ones, and I just use them. Does that mean the problems I face at work aren't difficult enough to need algorithms?
 
-If we compare specific work skills to "techniques" in martial arts, then fundamental subjects should be more like "internal skills".
+If particular job skills are the moves you practice in a martial art, the fundamentals are the training that gives those moves their power.
 
-I believe the significance of learning algorithms (and other fundamental subjects) is not to implement them from scratch at work, but rather to be able to make professional reactions and judgments when solving problems based on the knowledge learned, thereby improving the overall quality of work. Here is a simple example. Every programming language has a built-in sorting function:
+To me, the point of studying algorithms and other fundamentals goes beyond implementing them from scratch at work. What you learn helps you recognize what a problem calls for and make informed decisions, improving the quality of your work. Consider a simple example: programming languages come with a built-in sorting function.
 
-- If we have not studied data structures and algorithms, we might simply feed any given data to this sorting function. It runs smoothly with good performance, and there doesn't seem to be any problem.
-- But if we have studied algorithms, we would know that the time complexity of the built-in sorting function is $O(n \log n)$. However, if the given data consists of integers with a fixed number of digits (such as student IDs), we can use the more efficient "radix sort", reducing the time complexity to $O(nk)$, where $k$ is the number of digits. When the data volume is very large, the saved running time can create significant value (reduced costs, improved experience, etc.).
+- Without a background in data structures and algorithms, we might pass any data straight to that function. It runs smoothly and performs well. Everything seems fine.
+- With that background, we recognize the built-in sort's $O(n \log n)$ time complexity. If our data consists of integers with a fixed number of digits, such as student IDs, we can use a more efficient radix sort, bringing the time complexity down to $O(nk)$, where $k$ is the number of digits. At large scales, the time saved can translate into lower costs or a better user experience.
 
-In the field of engineering, a large number of problems are difficult to reach optimal solutions, and many problems are only solved "approximately". The difficulty of a problem depends on one hand on the nature of the problem itself, and on the other hand on the knowledge reserve of the person observing the problem. The more complete a person's knowledge and the more experience they have, the deeper their analysis of the problem will be, and the more elegantly the problem can be solved.
+In engineering, optimal solutions are often hard to reach. Many problems get solutions that are simply good enough. How difficult a problem seems depends both on the problem itself and on the knowledge of the person looking at it. Greater knowledge and experience let us analyze problems more deeply and find more elegant solutions.
+
+**Q**: Now that AI agents write nearly all our code, do we still need to learn algorithms?
+
+As Mu Li puts it, “An agent amplifies ability: it multiplies your ability by 10. It doesn't add 10.”
+
+If AI amplifies ability, the ability you start with matters. Two skills seem especially worth developing. The first is communication, particularly when working with AI: explain the goal, supply the missing context, and correct the course promptly. Explaining a problem to AI also helps you think it through yourself. The second is a grasp of the fundamentals. AI can fill in details, but you need to understand the concepts to ask the right questions, judge the answers, and turn its output into something useful.
+
+One unusual thing about AI is that its capabilities have less clearly defined boundaries than those of earlier tools. It's a little like water, taking a different shape in different hands. The stronger a person's abilities and the more refined their judgment, the more pronounced the amplifying effect.

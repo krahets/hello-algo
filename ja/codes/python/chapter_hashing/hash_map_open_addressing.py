@@ -12,16 +12,16 @@ from chapter_hashing.array_hash_map import Pair
 
 
 class HashMapOpenAddressing:
-    """オープンアドレス法ハッシュテーブル"""
+    """オープンアドレス法によるハッシュ表"""
 
     def __init__(self):
         """コンストラクタ"""
-        self.size = 0  # キー値ペアの数
-        self.capacity = 4  # ハッシュテーブルの容量
-        self.load_thres = 2.0 / 3.0  # 拡張をトリガーする負荷率の閾値
-        self.extend_ratio = 2  # 拡張の倍数
-        self.buckets: list[Pair | None] = [None] * self.capacity  # バケット配列
-        self.TOMBSTONE = Pair(-1, "-1")  # 削除マーク
+        self.size = 0  # キーと値のペアの数
+        self.capacity = 4  # ハッシュ表の容量
+        self.load_thres = 2.0 / 3.0  # 表を拡張する負荷率のしきい値
+        self.extend_ratio = 2  # 容量の拡張倍率
+        self.buckets: list[Pair | None] = [None] * self.capacity  # バケットの配列
+        self.TOMBSTONE = Pair(-1, "-1")  # 削除済みマーカー
 
     def hash_func(self, key: int) -> int:
         """ハッシュ関数"""
@@ -32,76 +32,79 @@ class HashMapOpenAddressing:
         return self.size / self.capacity
 
     def find_bucket(self, key: int) -> int:
-        """key に対応するバケットインデックスを検索"""
+        """key に対応するバケットのインデックスを探す"""
         index = self.hash_func(key)
         first_tombstone = -1
-        # 線形探査、空のバケットに遭遇したらブレーク
-        while self.buckets[index] is not None:
-            # キーに遭遇した場合、対応するバケットインデックスを返す
-            if self.buckets[index].key == key:
-                # 削除マークが以前に遭遇していた場合、キー値ペアをそのインデックスに移動
+        for _ in range(self.capacity):
+            bucket = self.buckets[index]
+            if bucket is None:
+                break
+            # 最初に見つかった削除済みマーカーの位置を記録する
+            if bucket is self.TOMBSTONE:
+                if first_tombstone == -1:
+                    first_tombstone = index
+            # key が見つかったら、そのバケットのインデックスを返す
+            elif bucket.key == key:
+                # それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
                 if first_tombstone != -1:
-                    self.buckets[first_tombstone] = self.buckets[index]
+                    self.buckets[first_tombstone] = bucket
                     self.buckets[index] = self.TOMBSTONE
-                    return first_tombstone  # 移動されたバケットインデックスを返す
-                return index  # バケットインデックスを返す
-            # 最初に遭遇した削除マークを記録
-            if first_tombstone == -1 and self.buckets[index] is self.TOMBSTONE:
-                first_tombstone = index
-            # バケットインデックスを計算、末尾を超えた場合は先頭に戻る
+                    return first_tombstone  # 移動先のバケットのインデックスを返す
+                return index  # バケットのインデックスを返す
+            # 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
             index = (index + 1) % self.capacity
-        # キーが存在しない場合、挿入ポイントのインデックスを返す
+        # key がなければ挿入位置のインデックスを返す
         return index if first_tombstone == -1 else first_tombstone
 
     def get(self, key: int) -> str:
-        """照会操作"""
-        # key に対応するバケットインデックスを検索
+        """検索"""
+        # key に対応するバケットのインデックスを探す
         index = self.find_bucket(key)
-        # キー値ペアが見つかれば、対応する val を返す
+        # ペアが見つかったら対応する val を返す
         if self.buckets[index] not in [None, self.TOMBSTONE]:
             return self.buckets[index].val
-        # キー値ペアが存在しない場合、None を返す
+        # ペアがなければ None を返す
         return None
 
     def put(self, key: int, val: str):
-        """追加操作"""
-        # 負荷率が閾値を超えた場合、拡張を実行
+        """追加"""
+        # 負荷率がしきい値を超えたら表を拡張する
         if self.load_factor() > self.load_thres:
             self.extend()
-        # key に対応するバケットインデックスを検索
+        # key に対応するバケットのインデックスを探す
         index = self.find_bucket(key)
-        # キー値ペアが見つかれば、val を上書きして返す
+        # ペアが見つかったら val を上書きして処理を終える
         if self.buckets[index] not in [None, self.TOMBSTONE]:
             self.buckets[index].val = val
             return
-        # キー値ペアが存在しない場合、キー値ペアを追加
+        # ペアがなければ新しく追加する
         self.buckets[index] = Pair(key, val)
         self.size += 1
 
     def remove(self, key: int):
-        """削除操作"""
-        # key に対応するバケットインデックスを検索
+        """削除"""
+        # key に対応するバケットのインデックスを探す
         index = self.find_bucket(key)
-        # キー値ペアが見つかれば、削除マークで覆う
+        # ペアが見つかったら削除済みマーカーで置き換える
         if self.buckets[index] not in [None, self.TOMBSTONE]:
             self.buckets[index] = self.TOMBSTONE
             self.size -= 1
 
     def extend(self):
-        """ハッシュテーブルを拡張"""
-        # 元のハッシュテーブルを一時的に保存
+        """ハッシュ表を拡張する"""
+        # 元のハッシュ表を一時保存する
         buckets_tmp = self.buckets
-        # 拡張された新しいハッシュテーブルを初期化
+        # 拡張後の新しいハッシュ表を初期化する
         self.capacity *= self.extend_ratio
         self.buckets = [None] * self.capacity
         self.size = 0
-        # 元のハッシュテーブルから新しいハッシュテーブルにキー値ペアを移動
+        # 元のハッシュ表から新しい表にペアを移す
         for pair in buckets_tmp:
             if pair not in [None, self.TOMBSTONE]:
                 self.put(pair.key, pair.val)
 
     def print(self):
-        """ハッシュテーブルを出力"""
+        """ハッシュ表を表示する"""
         for pair in self.buckets:
             if pair is None:
                 print("None")
@@ -113,26 +116,26 @@ class HashMapOpenAddressing:
 
 """Driver Code"""
 if __name__ == "__main__":
-    # ハッシュテーブルを初期化
+    # ハッシュ表を初期化する
     hashmap = HashMapOpenAddressing()
 
-    # 追加操作
-    # キー値ペア (key, val) をハッシュテーブルに追加
-    hashmap.put(12836, "Ha")
-    hashmap.put(15937, "Luo")
-    hashmap.put(16750, "Suan")
-    hashmap.put(13276, "Fa")
-    hashmap.put(10583, "Ya")
-    print("\n追加後、ハッシュテーブルは\nKey -> Value")
+    # 追加
+    # ハッシュ表にペア (key, val) を追加する
+    hashmap.put(12836, "小哈")
+    hashmap.put(15937, "小啰")
+    hashmap.put(16750, "小算")
+    hashmap.put(13276, "小法")
+    hashmap.put(10583, "小鸭")
+    print("\n追加後のハッシュ表\nKey -> Value")
     hashmap.print()
 
-    # 照会操作
-    # ハッシュテーブルにキーを入力し、値 val を取得
+    # 検索
+    # ハッシュ表でキー key に対応する値 val を取得する
     name = hashmap.get(13276)
-    print("\n学生ID 13276 を入力、名前 " + name + " が見つかりました")
+    print("\n学籍番号 13276 に対応する名前は " + name)
 
-    # 削除操作
-    # ハッシュテーブルからキー値ペア (key, val) を削除
+    # 削除
+    # ハッシュ表からペア (key, val) を削除する
     hashmap.remove(16750)
-    print("\n16750 を削除後、ハッシュテーブルは\nKey -> Value")
+    print("\n16750 を削除した後のハッシュ表\nKey -> Value")
     hashmap.print()

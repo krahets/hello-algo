@@ -9,12 +9,12 @@ use hello_algo_rust::include::{print_util, ListNode};
 use std::cell::RefCell;
 use std::rc::Rc;
 
-/* Queue based on linked list implementation */
+/* Queue backed by a linked list */
 #[allow(dead_code)]
 pub struct LinkedListQueue<T> {
-    front: Option<Rc<RefCell<ListNode<T>>>>, // Head node front
-    rear: Option<Rc<RefCell<ListNode<T>>>>,  // Tail node rear
-    que_size: usize,                         // Queue length
+    front: Option<Rc<RefCell<ListNode<T>>>>, // Head node (front)
+    rear: Option<Rc<RefCell<ListNode<T>>>>,  // Tail node (rear)
+    que_size: usize,                         // Queue size
 }
 
 impl<T: Copy> LinkedListQueue<T> {
@@ -26,27 +26,27 @@ impl<T: Copy> LinkedListQueue<T> {
         }
     }
 
-    /* Get the length of the queue */
+    /* Get the queue size */
     pub fn size(&self) -> usize {
         return self.que_size;
     }
 
-    /* Check if the queue is empty */
+    /* Check whether the queue is empty */
     pub fn is_empty(&self) -> bool {
         return self.que_size == 0;
     }
 
-    /* Enqueue */
+    /* Enqueue an element */
     pub fn push(&mut self, num: T) {
-        // Add num after the tail node
+        // Add a node containing num after the tail
         let new_rear = ListNode::new(num);
         match self.rear.take() {
-            // If the queue is not empty, add the node after the tail node
+            // If the queue has elements, link the new node after the tail
             Some(old_rear) => {
                 old_rear.borrow_mut().next = Some(new_rear.clone());
                 self.rear = Some(new_rear);
             }
-            // If the queue is empty, make both front and rear point to the node
+            // If the queue is empty, point both the head and tail at the new node
             None => {
                 self.front = Some(new_rear.clone());
                 self.rear = Some(new_rear);
@@ -55,7 +55,7 @@ impl<T: Copy> LinkedListQueue<T> {
         self.que_size += 1;
     }
 
-    /* Dequeue */
+    /* Remove and return the front element */
     pub fn pop(&mut self) -> Option<T> {
         self.front.take().map(|old_front| {
             match old_front.borrow_mut().next.take() {
@@ -71,12 +71,12 @@ impl<T: Copy> LinkedListQueue<T> {
         })
     }
 
-    /* Return list for printing */
+    /* Get a reference to the front node */
     pub fn peek(&self) -> Option<&Rc<RefCell<ListNode<T>>>> {
         self.front.as_ref()
     }
 
-    /* Convert linked list to Array and return */
+    /* Return the linked list elements as a vector */
     pub fn to_array(&self, head: Option<&Rc<RefCell<ListNode<T>>>>) -> Vec<T> {
         let mut res: Vec<T> = Vec::new();
 
@@ -93,34 +93,34 @@ impl<T: Copy> LinkedListQueue<T> {
     }
 }
 
-/* Driver Code */
+/* Driver code */
 fn main() {
-    /* Access front of the queue element */
+    /* Initialize the queue */
     let mut queue = LinkedListQueue::new();
 
-    /* Elements enqueue */
+    /* Enqueue elements */
     queue.push(1);
     queue.push(3);
     queue.push(2);
     queue.push(5);
     queue.push(4);
-    print!("Queue queue = ");
+    print!("queue = ");
     print_util::print_array(&queue.to_array(queue.peek()));
 
-    /* Return list for printing */
+    /* Peek at the front element */
     let peek = queue.peek().unwrap().borrow().val;
-    print!("\nFront element peek = {}", peek);
+    print!("\nFront element (peek) = {}", peek);
 
-    /* Element dequeue */
+    /* Dequeue an element */
     let pop = queue.pop().unwrap();
-    print!("\nDequeue element pop = {}, after dequeue queue = ", pop);
+    print!("\nDequeued element (pop) = {}, queue after removal = ", pop);
     print_util::print_array(&queue.to_array(queue.peek()));
 
-    /* Get the length of the queue */
+    /* Get the queue size */
     let size = queue.size();
-    print!("\nQueue length size = {}", size);
+    print!("\nQueue size = {}", size);
 
-    /* Check if the queue is empty */
+    /* Check whether the queue is empty */
     let is_empty = queue.is_empty();
-    print!("\nIs queue empty = {}", is_empty);
+    print!("\nQueue is empty = {}", is_empty);
 }

@@ -6,19 +6,19 @@
 
 #include "../utils/common.h"
 
-// Assume max node count is 100
+// Assume a maximum of 100 nodes
 #define MAX_SIZE 100
 
 /* Node structure */
 typedef struct AdjListNode {
     Vertex *vertex;           // Vertex
-    struct AdjListNode *next; // Successor node
+    struct AdjListNode *next; // Next node
 } AdjListNode;
 
-/* Undirected graph class based on adjacency list */
+/* Undirected graph represented by an adjacency list */
 typedef struct {
-    AdjListNode *heads[MAX_SIZE]; // Node array
-    int size;                     // Node count
+    AdjListNode *heads[MAX_SIZE]; // Array of nodes
+    int size;                     // Number of nodes
 } GraphAdjList;
 
 /* Constructor */
@@ -51,7 +51,7 @@ void delGraphAdjList(GraphAdjList *graph) {
     free(graph);
 }
 
-/* Find node corresponding to vertex */
+/* Find the node for a vertex */
 AdjListNode *findNode(GraphAdjList *graph, Vertex *vet) {
     for (int i = 0; i < graph->size; i++) {
         if (graph->heads[i]->vertex == vet) {
@@ -61,88 +61,70 @@ AdjListNode *findNode(GraphAdjList *graph, Vertex *vet) {
     return NULL;
 }
 
-/* Add edge helper function */
+/* Helper for adding an edge */
 void addEdgeHelper(AdjListNode *head, Vertex *vet) {
     AdjListNode *node = (AdjListNode *)malloc(sizeof(AdjListNode));
     node->vertex = vet;
-    // Head insertion
+    // Insert at the head
     node->next = head->next;
     head->next = node;
 }
 
-/* Add edge */
+/* Add an edge */
 void addEdge(GraphAdjList *graph, Vertex *vet1, Vertex *vet2) {
     AdjListNode *head1 = findNode(graph, vet1);
     AdjListNode *head2 = findNode(graph, vet2);
     assert(head1 != NULL && head2 != NULL && head1 != head2);
-    // Add edge vet1 - vet2
+    // Add the edge vet1 - vet2
     addEdgeHelper(head1, vet2);
     addEdgeHelper(head2, vet1);
 }
 
-/* Remove edge helper function */
+/* Helper for removing an edge */
 void removeEdgeHelper(AdjListNode *head, Vertex *vet) {
     AdjListNode *pre = head;
     AdjListNode *cur = head->next;
-    // Search for node corresponding to vet in list
+    // Search the linked list for the node corresponding to vet
     while (cur != NULL && cur->vertex != vet) {
         pre = cur;
         cur = cur->next;
     }
     if (cur == NULL)
         return;
-    // Remove node corresponding to vet from list
+    // Remove the node corresponding to vet from the linked list
     pre->next = cur->next;
-    // Free memory
+    // Free the memory
     free(cur);
 }
 
-/* Remove edge */
+/* Remove an edge */
 void removeEdge(GraphAdjList *graph, Vertex *vet1, Vertex *vet2) {
     AdjListNode *head1 = findNode(graph, vet1);
     AdjListNode *head2 = findNode(graph, vet2);
     assert(head1 != NULL && head2 != NULL);
-    // Remove edge vet1 - vet2
+    // Remove the edge vet1 - vet2
     removeEdgeHelper(head1, head2->vertex);
     removeEdgeHelper(head2, head1->vertex);
 }
 
-/* Add vertex */
+/* Add a vertex */
 void addVertex(GraphAdjList *graph, Vertex *vet) {
-    assert(graph != NULL && graph->size < MAX_SIZE);
+    assert(graph != NULL);
+    if (findNode(graph, vet) != NULL)
+        return;
+    assert(graph->size < MAX_SIZE);
     AdjListNode *head = (AdjListNode *)malloc(sizeof(AdjListNode));
     head->vertex = vet;
     head->next = NULL;
-    // Add a new linked list in the adjacency list
+    // Add a new linked list to the adjacency list
     graph->heads[graph->size++] = head;
 }
 
-/* Remove vertex */
+/* Remove a vertex */
 void removeVertex(GraphAdjList *graph, Vertex *vet) {
     AdjListNode *node = findNode(graph, vet);
     assert(node != NULL);
-    // Remove the linked list corresponding to vertex vet in the adjacency list
-    AdjListNode *cur = node, *pre = NULL;
-    while (cur) {
-        pre = cur;
-        cur = cur->next;
-        free(pre);
-    }
-    // Traverse the linked lists of other vertices and remove all edges containing vet
-    for (int i = 0; i < graph->size; i++) {
-        cur = graph->heads[i];
-        pre = NULL;
-        while (cur) {
-            pre = cur;
-            cur = cur->next;
-            if (cur && cur->vertex == vet) {
-                pre->next = cur->next;
-                free(cur);
-                break;
-            }
-        }
-    }
-    // Move vertices after this vertex forward to fill gap
+    // Shift the following vertices forward to fill the gap
     int i;
     for (i = 0; i < graph->size; i++) {
         if (graph->heads[i] == node)
@@ -152,10 +134,29 @@ void removeVertex(GraphAdjList *graph, Vertex *vet) {
         graph->heads[j] = graph->heads[j + 1];
     }
     graph->size--;
+    // Traverse the other vertices' lists and remove every edge incident to vet
+    for (int i = 0; i < graph->size; i++) {
+        AdjListNode *cur = graph->heads[i];
+        while (cur->next != NULL) {
+            AdjListNode *next = cur->next;
+            if (next->vertex == vet) {
+                cur->next = next->next;
+                free(next);
+            } else {
+                cur = next;
+            }
+        }
+    }
+    // Remove the linked list for vertex vet from the adjacency list
+    while (node != NULL) {
+        AdjListNode *next = node->next;
+        free(node);
+        node = next;
+    }
     free(vet);
 }
 
-/* Print adjacency list */
+/* Print the adjacency list */
 void printGraph(const GraphAdjList *graph) {
     printf("Adjacency list =\n");
     for (int i = 0; i < graph->size; ++i) {
