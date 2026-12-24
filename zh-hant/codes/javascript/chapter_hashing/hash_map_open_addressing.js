@@ -45,24 +45,20 @@ class HashMapOpenAddressing {
     #findBucket(key) {
         let index = this.#hashFunc(key);
         let firstTombstone = -1;
-        // 進行線性探測，遇到空桶就跳出迴圈
-        while (this.#buckets[index] !== null) {
-            // 若遇到 key，回傳對應的桶索引
-            if (this.#buckets[index].key === key) {
+        for (let i = 0; i < this.#capacity; i++) {
+            const bucket = this.#buckets[index];
+            if (bucket === null) break;
+            // 記錄遇到的第一個刪除標記
+            if (bucket === this.#TOMBSTONE) {
+                if (firstTombstone === -1) firstTombstone = index;
+            } else if (bucket.key === key) {
                 // 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置
                 if (firstTombstone !== -1) {
-                    this.#buckets[firstTombstone] = this.#buckets[index];
+                    this.#buckets[firstTombstone] = bucket;
                     this.#buckets[index] = this.#TOMBSTONE;
                     return firstTombstone; // 回傳移動後的桶索引
                 }
                 return index; // 回傳桶索引
-            }
-            // 記錄遇到的第一個刪除標記
-            if (
-                firstTombstone === -1 &&
-                this.#buckets[index] === this.#TOMBSTONE
-            ) {
-                firstTombstone = index;
             }
             // 計算桶索引，超過陣列尾端就回到開頭
             index = (index + 1) % this.#capacity;

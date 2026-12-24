@@ -48,24 +48,20 @@ class HashMapOpenAddressing {
     private findBucket(key: number): number {
         let index = this.hashFunc(key);
         let firstTombstone = -1;
-        // Probe linearly until an empty bucket is reached
-        while (this.buckets[index] !== null) {
-            // If key is found, return its bucket index
-            if (this.buckets[index]!.key === key) {
+        for (let i = 0; i < this.capacity; i++) {
+            const bucket = this.buckets[index];
+            if (bucket === null) break;
+            // Record the first deletion marker encountered
+            if (bucket === this.TOMBSTONE) {
+                if (firstTombstone === -1) firstTombstone = index;
+            } else if (bucket.key === key) {
                 // If a deletion marker was found earlier, move the pair to that index
                 if (firstTombstone !== -1) {
-                    this.buckets[firstTombstone] = this.buckets[index];
+                    this.buckets[firstTombstone] = bucket;
                     this.buckets[index] = this.TOMBSTONE;
                     return firstTombstone; // Return the new bucket index
                 }
                 return index; // Return the bucket index
-            }
-            // Record the first deletion marker encountered
-            if (
-                firstTombstone === -1 &&
-                this.buckets[index] === this.TOMBSTONE
-            ) {
-                firstTombstone = index;
             }
             // Compute the next bucket index, wrapping to the start at the end
             index = (index + 1) % this.capacity;

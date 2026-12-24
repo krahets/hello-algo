@@ -45,24 +45,20 @@ class HashMapOpenAddressing {
     #findBucket(key) {
         let index = this.#hashFunc(key);
         let firstTombstone = -1;
-        // Линейное пробирование до первой пустой корзины
-        while (this.#buckets[index] !== null) {
-            // При совпадении ключа key вернуть индекс его корзины
-            if (this.#buckets[index].key === key) {
+        for (let i = 0; i < this.#capacity; i++) {
+            const bucket = this.#buckets[index];
+            if (bucket === null) break;
+            // Запомнить первую встретившуюся метку удаления
+            if (bucket === this.#TOMBSTONE) {
+                if (firstTombstone === -1) firstTombstone = index;
+            } else if (bucket.key === key) {
                 // Если ранее встретилась метка удаления, переместить пару на её место
                 if (firstTombstone !== -1) {
-                    this.#buckets[firstTombstone] = this.#buckets[index];
+                    this.#buckets[firstTombstone] = bucket;
                     this.#buckets[index] = this.#TOMBSTONE;
                     return firstTombstone; // Вернуть индекс корзины после перемещения
                 }
                 return index; // Вернуть индекс корзины
-            }
-            // Запомнить первую встретившуюся метку удаления
-            if (
-                firstTombstone === -1 &&
-                this.#buckets[index] === this.#TOMBSTONE
-            ) {
-                firstTombstone = index;
             }
             // Вычислить индекс корзины, после конца массива перейти в начало
             index = (index + 1) % this.#capacity;

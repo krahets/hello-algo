@@ -45,24 +45,20 @@ class HashMapOpenAddressing {
     #findBucket(key) {
         let index = this.#hashFunc(key);
         let firstTombstone = -1;
-        // 선형 탐사 중 빈 버킷을 만나면 반복 종료
-        while (this.#buckets[index] !== null) {
-            // key를 만나면 해당 버킷 인덱스 반환
-            if (this.#buckets[index].key === key) {
+        for (let i = 0; i < this.#capacity; i++) {
+            const bucket = this.#buckets[index];
+            if (bucket === null) break;
+            // 처음 만난 삭제 표시의 위치 기록
+            if (bucket === this.#TOMBSTONE) {
+                if (firstTombstone === -1) firstTombstone = index;
+            } else if (bucket.key === key) {
                 // 앞서 삭제 표시를 만났으면 키-값 쌍을 그 위치로 이동
                 if (firstTombstone !== -1) {
-                    this.#buckets[firstTombstone] = this.#buckets[index];
+                    this.#buckets[firstTombstone] = bucket;
                     this.#buckets[index] = this.#TOMBSTONE;
                     return firstTombstone; // 옮긴 뒤의 버킷 인덱스 반환
                 }
                 return index; // 버킷 인덱스 반환
-            }
-            // 처음 만난 삭제 표시의 위치 기록
-            if (
-                firstTombstone === -1 &&
-                this.#buckets[index] === this.#TOMBSTONE
-            ) {
-                firstTombstone = index;
             }
             // 다음 버킷 인덱스 계산. 끝을 지나면 처음으로 돌아감
             index = (index + 1) % this.#capacity;
