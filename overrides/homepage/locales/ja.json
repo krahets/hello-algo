@@ -32,11 +32,7 @@
     "chapter_dynamic_programming": "left: 8.561%; top: 75.351%;",
     "chapter_greedy": "left: 21.619%; top: 86.85%;"
   },
-  "typing": {
-    "style": "height: min(9vh, 12vw);",
-    "src": "https://readme-typing-svg.demolab.com/?font=Noto+Sans+JP&weight=400&duration=3500&pause=2000&color=FFF&center=true&vCenter=true&random=false&width=330&lines=Hello%2C+%E3%82%A2%E3%83%AB%E3%82%B4%E3%83%AA%E3%82%BA%E3%83%A0%EF%BC%81",
-    "alt": ""
-  },
+  "greeting": "Hello, アルゴリズム！",
   "tagline": "アニメーション図解とワンクリックで動かせるコードで学ぶデータ構造とアルゴリズム",
   "start_label": "読み始める",
   "start_href": "chapter_hello_algo/",

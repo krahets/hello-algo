@@ -32,11 +32,7 @@
     "chapter_dynamic_programming": "left: 8.561%; top: 75.351%;",
     "chapter_greedy": "left: 21.619%; top: 86.85%;"
   },
-  "typing": {
-    "style": "height: min(9vh, 12vw);",
-    "src": "https://readme-typing-svg.demolab.com/?font=Noto+Sans&weight=400&duration=3500&pause=2000&color=FFF&center=true&vCenter=true&random=false&width=272&lines=Hello%2C+Algorithms!",
-    "alt": "Hello, Algorithms!"
-  },
+  "greeting": "Hello, Algorithms!",
   "tagline": "Learn data structures and algorithms with animated diagrams and code you can run in one click",
   "start_label": "Start reading",
   "start_href": "chapter_hello_algo/",
