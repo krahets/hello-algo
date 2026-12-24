@@ -32,11 +32,7 @@
     "chapter_dynamic_programming": "left: 6.561%; top: 75.351%;",
     "chapter_greedy": "left: 21.619%; top: 86.85%;"
   },
-  "typing": {
-    "style": "height: min(9vh, 12vw);",
-    "src": "https://readme-typing-svg.demolab.com/?font=Roboto&weight=400&duration=3500&pause=2000&color=FFF&center=true&vCenter=true&random=false&width=260&lines=Hello%2C+%D0%B0%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC%D1%8B!",
-    "alt": "Hello, алгоритмы!"
-  },
+  "greeting": "Hello, алгоритмы!",
   "tagline": "Учебник по структурам данных и алгоритмам с анимациями и примерами кода, которые можно запустить одним нажатием",
   "start_label": "Начать чтение",
   "start_href": "chapter_hello_algo/",

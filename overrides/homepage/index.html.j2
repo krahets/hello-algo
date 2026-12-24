@@ -13,7 +13,7 @@
   {% endfor %}
   </div>
   <div class="heading-div">
-    <img style="{{ locale.typing.style }}" src="{{ locale.typing.src }}" alt="{{ locale.typing.alt }}" loading="lazy">
+    <span class="home-greeting"><span>{{ locale.greeting }}</span></span>
     <div>
       <p style="margin-top: max(-1vh, -2vw); margin-bottom: min(2vh, 3.5vw);">{{ locale.tagline }}</p>
       <a href="{{ locale.start_href }}" class="rounded-button">{{ icons.read() }}<span>{{ locale.start_label }}</span></a>
@@ -44,7 +44,7 @@
     <h3 style="text-align: center; margin: 1em auto;">{{ locale.endorsement_title }}</h3>
     <div class="intro-container endor-container">
     {% for quote, author in locale.endorsements %}
-      <div class="intro-text endor-text"><p style="margin-bottom: 0;">{{ quote }}</p><p style="font-weight: bold;">{{ author }}</p></div>
+      <div class="intro-text endor-text"><p style="margin-bottom: 0;">{{ quote }}</p><p><strong>{{ author }}</strong></p></div>
     {% endfor %}
     </div>
   </div>
