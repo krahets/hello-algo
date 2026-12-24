@@ -38,6 +38,10 @@ func backtrack(row, n int, state *[][]string, res *[][][]string, cols, diags1, d
 
 /* Solve the n-queens problem */
 func nQueens(n int) [][][]string {
+	// An empty board has one solution: place no queens
+	if n == 0 {
+		return [][][]string{{}}
+	}
 	// Set up an n-by-n board with 'Q' for a queen and '#' for an empty square
 	state := make([][]string, n)
 	for i := 0; i < n; i++ {

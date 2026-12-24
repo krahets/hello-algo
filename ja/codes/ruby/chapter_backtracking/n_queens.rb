@@ -33,6 +33,8 @@ end
 
 ### n クイーン問題を解く ###
 def n_queens(n)
+  # 空の盤面では、クイーンを 1 つも置かない方法が唯一の解となる
+  return [[]] if n == 0
   # n*n の盤面を初期化する。'Q' はクイーン、'#' は空きマスを表す
   state = Array.new(n) { Array.new(n, "#") }
   cols = Array.new(n, false) # 各列にクイーンがあるか記録する

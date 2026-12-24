@@ -32,6 +32,8 @@ function backtrack(row, n, state, res, cols, diags1, diags2) {
 
 /* Решение задачи о n ферзях */
 function nQueens(n) {
+    // У пустой доски одно решение — не ставить ни одного ферзя
+    if (n === 0) return [[]];
     // Создаём доску n*n, где 'Q' обозначает ферзя, а '#' — пустую клетку
     const state = Array.from({ length: n }, () => Array(n).fill('#'));
     const cols = Array(n).fill(false); // Отмечаем столбцы, занятые ферзями

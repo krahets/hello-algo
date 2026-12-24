@@ -40,6 +40,10 @@ fn backtrack(
 
 /* n-퀸 문제 풀기 */
 fn n_queens(n: usize) -> Vec<Vec<Vec<String>>> {
+    // 빈 체스판에는 퀸을 하나도 놓지 않는 한 가지 방법만 있다
+    if n == 0 {
+        return vec![vec![]];
+    }
     // n*n 크기의 체스판을 초기화한다. 'Q'는 퀸, '#'은 빈칸이다
     let mut state: Vec<Vec<String>> = vec![vec!["#".to_string(); n]; n];
     let mut cols = vec![false; n]; // 각 열에 퀸이 있는지 기록한다

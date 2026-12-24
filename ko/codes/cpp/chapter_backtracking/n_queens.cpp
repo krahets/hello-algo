@@ -35,6 +35,9 @@ void backtrack(int row, int n, vector<vector<string>> &state, vector<vector<vect
 
 /* n-퀸 문제 풀기 */
 vector<vector<vector<string>>> nQueens(int n) {
+    // 빈 체스판에는 퀸을 하나도 놓지 않는 한 가지 방법만 있다
+    if (n == 0)
+        return {{}};
     // n*n 크기의 체스판을 초기화한다. 'Q'는 퀸, '#'은 빈칸이다
     vector<vector<string>> state(n, vector<string>(n, "#"));
     vector<bool> cols(n, false);           // 각 열에 퀸이 있는지 기록한다

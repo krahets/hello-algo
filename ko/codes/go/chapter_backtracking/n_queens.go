@@ -38,6 +38,10 @@ func backtrack(row, n int, state *[][]string, res *[][][]string, cols, diags1, d
 
 /* n-퀸 문제 풀기 */
 func nQueens(n int) [][][]string {
+	// 빈 체스판에는 퀸을 하나도 놓지 않는 한 가지 방법만 있다
+	if n == 0 {
+		return [][][]string{{}}
+	}
 	// n*n 크기의 체스판을 초기화한다. 'Q'는 퀸, '#'은 빈칸이다
 	state := make([][]string, n)
 	for i := 0; i < n; i++ {

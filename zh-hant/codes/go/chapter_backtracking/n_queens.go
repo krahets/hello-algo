@@ -38,6 +38,10 @@ func backtrack(row, n int, state *[][]string, res *[][][]string, cols, diags1, d
 
 /* 求解 n 皇后問題 */
 func nQueens(n int) [][][]string {
+	// 空棋盤只有一種擺法，即不放置任何皇后
+	if n == 0 {
+		return [][][]string{{}}
+	}
 	// 初始化 n*n 棋盤，'Q' 代表皇后，'#' 代表空位
 	state := make([][]string, n)
 	for i := 0; i < n; i++ {

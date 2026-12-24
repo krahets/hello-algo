@@ -40,6 +40,10 @@ fn backtrack(
 
 /* n クイーン問題を解く */
 fn n_queens(n: usize) -> Vec<Vec<Vec<String>>> {
+    // 空の盤面では、クイーンを 1 つも置かない方法が唯一の解となる
+    if n == 0 {
+        return vec![vec![]];
+    }
     // n*n の盤面を初期化する。'Q' はクイーン、'#' は空きマスを表す
     let mut state: Vec<Vec<String>> = vec![vec!["#".to_string(); n]; n];
     let mut cols = vec![false; n]; // 各列にクイーンがあるか記録する

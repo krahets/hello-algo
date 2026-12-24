@@ -50,6 +50,8 @@ fun backtrack(
 
 /* Решение задачи о n ферзях */
 fun nQueens(n: Int): MutableList<MutableList<MutableList<String>>?> {
+    // У пустой доски одно решение — не ставить ни одного ферзя
+    if (n == 0) return mutableListOf(mutableListOf())
     // Создаём доску n*n, где 'Q' обозначает ферзя, а '#' — пустую клетку
     val state = mutableListOf<MutableList<String>>()
     for (i in 0..<n) {

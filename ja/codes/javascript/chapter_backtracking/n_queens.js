@@ -32,6 +32,8 @@ function backtrack(row, n, state, res, cols, diags1, diags2) {
 
 /* n クイーン問題を解く */
 function nQueens(n) {
+    // 空の盤面では、クイーンを 1 つも置かない方法が唯一の解となる
+    if (n === 0) return [[]];
     // n*n の盤面を初期化する。'Q' はクイーン、'#' は空きマスを表す
     const state = Array.from({ length: n }, () => Array(n).fill('#'));
     const cols = Array(n).fill(false); // 各列にクイーンがあるか記録する
