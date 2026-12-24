@@ -29,7 +29,7 @@ At each step, we choose an edit to apply to string $s$.
 To form subproblems, we want each editing decision to reduce the size of the remaining problem. Let $s$ and $t$ have lengths $n$ and $m$, respectively. Consider their final characters $s[n-1]$ and $t[m-1]$.
 
 - If $s[n-1]$ and $t[m-1]$ match, skip both and move on to $s[n-2]$ and $t[m-2]$.
-- If $s[n-1]$ and $t[m-1]$ differ, we need to edit $s$ (insert, delete, or replace a character) to resolve the mismatch at the end. We can then skip the resolved characters and work on a smaller problem.
+- If $s[n-1]$ and $t[m-1]$ differ, we can insert $t[m-1]$ at the end of $s$, delete $s[n-1]$, or replace it with $t[m-1]$. Each choice leaves fewer characters to match, so the remaining subproblem is smaller.
 
 Each editing decision on $s$ changes which characters in $s$ and $t$ remain to be matched. The state therefore identifies the characters currently under consideration in $s$ and $t$ by their positions $i$ and $j$. Write the state as $[i, j]$.
 
