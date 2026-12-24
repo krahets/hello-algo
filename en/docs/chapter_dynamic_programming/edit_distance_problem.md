@@ -4,9 +4,9 @@ Edit distance, also called Levenshtein distance, is the fewest edits needed to t
 
 !!! question
 
-    Given two strings $s$ and $t$, return the minimum number of edits needed to transform $s$ into $t$.
+    Given two strings $s$ and $t$ containing only lowercase English letters, return the minimum number of edits needed to transform $s$ into $t$.
     
-    You may insert one character, delete one character, or replace one character with any character. In this problem, each Unicode code point counts as one character. For example, deleting `山` takes one step.
+    You may insert one character, delete one character, or replace one character with any character.
 
 As shown below, changing `kitten` to `sitting` takes 3 edits: 2 replacements and 1 insertion. Changing `hello` to `algo` also takes 3 edits: 2 replacements and 1 deletion.
 
@@ -66,8 +66,6 @@ When both strings are empty, the edit count is $0$, so $dp[0, 0] = 0$. When $s$ 
 The recurrence for $dp[i, j]$ depends on the cells to the left, above, and diagonally above to the left. Two forward loops can therefore fill the entire $dp$ table.
 
 ### Implementation
-
-In some languages, we first convert the strings into sequences of Unicode code points so we can index them by character. For example, in JavaScript, pass `Array.from(s)` and `Array.from(t)` to the functions below.
 
 ```src
 [file]{edit_distance}-[class]{}-[func]{edit_distance_dp}

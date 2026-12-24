@@ -16,7 +16,7 @@ function editDistanceDFS(s, t, i, j) {
     if (j === 0) return i;
 
     // Если символы совпадают, пропустить оба
-    if (s[i - 1] === t[j - 1])
+    if (s.charAt(i - 1) === t.charAt(j - 1))
         return editDistanceDFS(s, t, i - 1, j - 1);
 
     // Минимум правок равен 1 плюс минимум по трём вариантам: вставка, удаление и замена
@@ -42,7 +42,7 @@ function editDistanceDFSMem(s, t, mem, i, j) {
     if (mem[i][j] !== -1) return mem[i][j];
 
     // Если символы совпадают, пропустить оба
-    if (s[i - 1] === t[j - 1])
+    if (s.charAt(i - 1) === t.charAt(j - 1))
         return editDistanceDFSMem(s, t, mem, i - 1, j - 1);
 
     // Минимум правок равен 1 плюс минимум по трём вариантам: вставка, удаление и замена
@@ -56,7 +56,6 @@ function editDistanceDFSMem(s, t, mem, i, j) {
 
 /* Редакционное расстояние: динамическое программирование */
 function editDistanceDP(s, t) {
-    // s и t — массивы, полученные с помощью Array.from(). Каждый элемент соответствует одной кодовой точке Unicode
     const n = s.length,
         m = t.length;
     const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
@@ -70,7 +69,7 @@ function editDistanceDP(s, t) {
     // Переход: остальные строки и столбцы
     for (let i = 1; i <= n; i++) {
         for (let j = 1; j <= m; j++) {
-            if (s[i - 1] === t[j - 1]) {
+            if (s.charAt(i - 1) === t.charAt(j - 1)) {
                 // Если символы совпадают, пропустить оба
                 dp[i][j] = dp[i - 1][j - 1];
             } else {
@@ -85,7 +84,6 @@ function editDistanceDP(s, t) {
 
 /* Редакционное расстояние: динамическое программирование с экономией памяти */
 function editDistanceDPComp(s, t) {
-    // s и t — массивы, полученные с помощью Array.from(). Каждый элемент соответствует одной кодовой точке Unicode
     const n = s.length,
         m = t.length;
     const dp = new Array(m + 1).fill(0);
@@ -101,7 +99,7 @@ function editDistanceDPComp(s, t) {
         // Переход: остальные столбцы
         for (let j = 1; j <= m; j++) {
             const temp = dp[j];
-            if (s[i - 1] === t[j - 1]) {
+            if (s.charAt(i - 1) === t.charAt(j - 1)) {
                 // Если символы совпадают, пропустить оба
                 dp[j] = leftup;
             } else {
@@ -114,26 +112,24 @@ function editDistanceDPComp(s, t) {
     return dp[m];
 }
 
-const source = 'bag';
-const target = 'pack';
-const s = Array.from(source);
-const t = Array.from(target);
+const s = 'bag';
+const t = 'pack';
 const n = s.length,
     m = t.length;
 
 // Полный перебор
 let res = editDistanceDFS(s, t, n, m);
-console.log(`Для преобразования ${source} в ${target} требуется минимум правок: ${res}.`);
+console.log(`Для преобразования ${s} в ${t} требуется минимум правок: ${res}.`);
 
 // Поиск с мемоизацией
 const mem = Array.from(new Array(n + 1), () => new Array(m + 1).fill(-1));
 res = editDistanceDFSMem(s, t, mem, n, m);
-console.log(`Для преобразования ${source} в ${target} требуется минимум правок: ${res}.`);
+console.log(`Для преобразования ${s} в ${t} требуется минимум правок: ${res}.`);
 
 // Динамическое программирование
 res = editDistanceDP(s, t);
-console.log(`Для преобразования ${source} в ${target} требуется минимум правок: ${res}.`);
+console.log(`Для преобразования ${s} в ${t} требуется минимум правок: ${res}.`);
 
 // Динамическое программирование с экономией памяти
 res = editDistanceDPComp(s, t);
-console.log(`Для преобразования ${source} в ${target} требуется минимум правок: ${res}.`);
+console.log(`Для преобразования ${s} в ${t} требуется минимум правок: ${res}.`);

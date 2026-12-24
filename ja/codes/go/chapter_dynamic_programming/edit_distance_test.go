@@ -10,14 +10,14 @@ import (
 )
 
 func TestEditDistanceDFS(test *testing.T) {
-	s := []rune("bag")
-	t := []rune("pack")
+	s := "bag"
+	t := "pack"
 	n := len(s)
 	m := len(t)
 
 	// 全探索
 	res := editDistanceDFS(s, t, n, m)
-	fmt.Printf("文字列 %s を %s に変えるには最低 %d 回の編集が必要\n", string(s), string(t), res)
+	fmt.Printf("文字列 %s を %s に変えるには最低 %d 回の編集が必要\n", s, t, res)
 
 	// メモ化探索
 	mem := make([][]int, n+1)
@@ -28,13 +28,13 @@ func TestEditDistanceDFS(test *testing.T) {
 		}
 	}
 	res = editDistanceDFSMem(s, t, mem, n, m)
-	fmt.Printf("文字列 %s を %s に変えるには最低 %d 回の編集が必要\n", string(s), string(t), res)
+	fmt.Printf("文字列 %s を %s に変えるには最低 %d 回の編集が必要\n", s, t, res)
 
 	// 動的計画法
 	res = editDistanceDP(s, t)
-	fmt.Printf("文字列 %s を %s に変えるには最低 %d 回の編集が必要\n", string(s), string(t), res)
+	fmt.Printf("文字列 %s を %s に変えるには最低 %d 回の編集が必要\n", s, t, res)
 
 	// 使用メモリを削減した動的計画法
 	res = editDistanceDPComp(s, t)
-	fmt.Printf("文字列 %s を %s に変えるには最低 %d 回の編集が必要\n", string(s), string(t), res)
+	fmt.Printf("文字列 %s を %s に変えるには最低 %d 回の編集が必要\n", s, t, res)
 }

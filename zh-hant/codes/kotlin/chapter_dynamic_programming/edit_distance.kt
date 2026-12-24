@@ -10,8 +10,8 @@ import kotlin.math.min
 
 /* 編輯距離：暴力搜尋 */
 fun editDistanceDFS(
-    s: IntArray,
-    t: IntArray,
+    s: String,
+    t: String,
     i: Int,
     j: Int
 ): Int {
@@ -33,8 +33,8 @@ fun editDistanceDFS(
 
 /* 編輯距離：記憶化搜尋 */
 fun editDistanceDFSMem(
-    s: IntArray,
-    t: IntArray,
+    s: String,
+    t: String,
     mem: Array<IntArray>,
     i: Int,
     j: Int
@@ -59,9 +59,9 @@ fun editDistanceDFSMem(
 }
 
 /* 編輯距離：動態規劃 */
-fun editDistanceDP(s: IntArray, t: IntArray): Int {
-    val n = s.size
-    val m = t.size
+fun editDistanceDP(s: String, t: String): Int {
+    val n = s.length
+    val m = t.length
     val dp = Array(n + 1) { IntArray(m + 1) }
     // 狀態轉移：第一列和第一欄
     for (i in 1..n) {
@@ -86,9 +86,9 @@ fun editDistanceDP(s: IntArray, t: IntArray): Int {
 }
 
 /* 編輯距離：空間最佳化後的動態規劃 */
-fun editDistanceDPComp(s: IntArray, t: IntArray): Int {
-    val n = s.size
-    val m = t.size
+fun editDistanceDPComp(s: String, t: String): Int {
+    val n = s.length
+    val m = t.length
     val dp = IntArray(m + 1)
     // 狀態轉移：第一列
     for (j in 1..m) {
@@ -117,29 +117,27 @@ fun editDistanceDPComp(s: IntArray, t: IntArray): Int {
 
 /* 主程式 */
 fun main() {
-    val source = "bag"
-    val target = "pack"
-    val s = source.codePoints().toArray()
-    val t = target.codePoints().toArray()
-    val n = s.size
-    val m = t.size
+    val s = "bag"
+    val t = "pack"
+    val n = s.length
+    val m = t.length
 
     // 暴力搜尋
     var res = editDistanceDFS(s, t, n, m)
-    println("將 $source 改成 $target 至少需要編輯 $res 步")
+    println("將 $s 改成 $t 至少需要編輯 $res 步")
 
     // 記憶化搜尋
     val mem = Array(n + 1) { IntArray(m + 1) }
     for (row in mem)
         row.fill(-1)
     res = editDistanceDFSMem(s, t, mem, n, m)
-    println("將 $source 改成 $target 至少需要編輯 $res 步")
+    println("將 $s 改成 $t 至少需要編輯 $res 步")
 
     // 動態規劃
     res = editDistanceDP(s, t)
-    println("將 $source 改成 $target 至少需要編輯 $res 步")
+    println("將 $s 改成 $t 至少需要編輯 $res 步")
 
     // 空間最佳化後的動態規劃
     res = editDistanceDPComp(s, t)
-    println("將 $source 改成 $target 至少需要編輯 $res 步")
+    println("將 $s 改成 $t 至少需要編輯 $res 步")
 }

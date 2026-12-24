@@ -7,7 +7,7 @@
 #include "../utils/common.hpp"
 
 /* Редакционное расстояние: полный перебор */
-int editDistanceDFS(const u32string &s, const u32string &t, int i, int j) {
+int editDistanceDFS(string s, string t, int i, int j) {
     // Если s и t пусты, вернуть 0
     if (i == 0 && j == 0)
         return 0;
@@ -29,7 +29,7 @@ int editDistanceDFS(const u32string &s, const u32string &t, int i, int j) {
 }
 
 /* Редакционное расстояние: поиск с мемоизацией */
-int editDistanceDFSMem(const u32string &s, const u32string &t, vector<vector<int>> &mem, int i, int j) {
+int editDistanceDFSMem(string s, string t, vector<vector<int>> &mem, int i, int j) {
     // Если s и t пусты, вернуть 0
     if (i == 0 && j == 0)
         return 0;
@@ -55,7 +55,7 @@ int editDistanceDFSMem(const u32string &s, const u32string &t, vector<vector<int
 }
 
 /* Редакционное расстояние: динамическое программирование */
-int editDistanceDP(const u32string &s, const u32string &t) {
+int editDistanceDP(string s, string t) {
     int n = s.length(), m = t.length();
     vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));
     // Переход: первая строка и первый столбец
@@ -81,7 +81,7 @@ int editDistanceDP(const u32string &s, const u32string &t) {
 }
 
 /* Редакционное расстояние: динамическое программирование с экономией памяти */
-int editDistanceDPComp(const u32string &s, const u32string &t) {
+int editDistanceDPComp(string s, string t) {
     int n = s.length(), m = t.length();
     vector<int> dp(m + 1, 0);
     // Переход: первая строка
@@ -111,26 +111,26 @@ int editDistanceDPComp(const u32string &s, const u32string &t) {
 
 /* Основная программа */
 int main() {
-    u32string s = U"bag";
-    u32string t = U"pack";
+    string s = "bag";
+    string t = "pack";
     int n = s.length(), m = t.length();
 
     // Полный перебор
     int res = editDistanceDFS(s, t, n, m);
-    cout << "Минимальное число правок: " << res << "\n";
+    cout << "Для преобразования " << s << " в " << t << " результат равен " << res << " (минимальное число правок).\n";
 
     // Поиск с мемоизацией
     vector<vector<int>> mem(n + 1, vector<int>(m + 1, -1));
     res = editDistanceDFSMem(s, t, mem, n, m);
-    cout << "Минимальное число правок: " << res << "\n";
+    cout << "Для преобразования " << s << " в " << t << " результат равен " << res << " (минимальное число правок).\n";
 
     // Динамическое программирование
     res = editDistanceDP(s, t);
-    cout << "Минимальное число правок: " << res << "\n";
+    cout << "Для преобразования " << s << " в " << t << " результат равен " << res << " (минимальное число правок).\n";
 
     // Динамическое программирование с экономией памяти
     res = editDistanceDPComp(s, t);
-    cout << "Минимальное число правок: " << res << "\n";
+    cout << "Для преобразования " << s << " в " << t << " результат равен " << res << " (минимальное число правок).\n";
 
     return 0;
 }

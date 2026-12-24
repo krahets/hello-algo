@@ -5,7 +5,7 @@
 package chapter_dynamic_programming
 
 /* Edit distance with brute-force search */
-func editDistanceDFS(s, t []rune, i int, j int) int {
+func editDistanceDFS(s string, t string, i int, j int) int {
 	// Return 0 if both s and t are empty
 	if i == 0 && j == 0 {
 		return 0
@@ -31,7 +31,7 @@ func editDistanceDFS(s, t []rune, i int, j int) int {
 }
 
 /* Edit distance with memoized search */
-func editDistanceDFSMem(s, t []rune, mem [][]int, i int, j int) int {
+func editDistanceDFSMem(s string, t string, mem [][]int, i int, j int) int {
 	// Return 0 if both s and t are empty
 	if i == 0 && j == 0 {
 		return 0
@@ -62,7 +62,7 @@ func editDistanceDFSMem(s, t []rune, mem [][]int, i int, j int) int {
 }
 
 /* Edit distance with dynamic programming */
-func editDistanceDP(s, t []rune) int {
+func editDistanceDP(s string, t string) int {
 	n := len(s)
 	m := len(t)
 	dp := make([][]int, n+1)
@@ -92,7 +92,7 @@ func editDistanceDP(s, t []rune) int {
 }
 
 /* Edit distance with space-optimized dynamic programming */
-func editDistanceDPComp(s, t []rune) int {
+func editDistanceDPComp(s string, t string) int {
 	n := len(s)
 	m := len(t)
 	dp := make([]int, m+1)

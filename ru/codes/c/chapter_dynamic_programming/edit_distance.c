@@ -5,7 +5,6 @@
  */
 
 #include "../utils/common.h"
-#include <stdint.h>
 
 /* Найти минимум */
 int myMin(int a, int b) {
@@ -13,7 +12,7 @@ int myMin(int a, int b) {
 }
 
 /* Редакционное расстояние: полный перебор */
-int editDistanceDFS(const uint32_t *s, const uint32_t *t, int i, int j) {
+int editDistanceDFS(char *s, char *t, int i, int j) {
     // Если s и t пусты, вернуть 0
     if (i == 0 && j == 0)
         return 0;
@@ -35,7 +34,7 @@ int editDistanceDFS(const uint32_t *s, const uint32_t *t, int i, int j) {
 }
 
 /* Редакционное расстояние: поиск с мемоизацией */
-int editDistanceDFSMem(const uint32_t *s, const uint32_t *t, int memCols, int **mem, int i, int j) {
+int editDistanceDFSMem(char *s, char *t, int memCols, int **mem, int i, int j) {
     // Если s и t пусты, вернуть 0
     if (i == 0 && j == 0)
         return 0;
@@ -61,7 +60,7 @@ int editDistanceDFSMem(const uint32_t *s, const uint32_t *t, int memCols, int **
 }
 
 /* Редакционное расстояние: динамическое программирование */
-int editDistanceDP(const uint32_t *s, const uint32_t *t, int n, int m) {
+int editDistanceDP(char *s, char *t, int n, int m) {
     int **dp = malloc((n + 1) * sizeof(int *));
     for (int i = 0; i <= n; i++) {
         dp[i] = calloc(m + 1, sizeof(int));
@@ -95,7 +94,7 @@ int editDistanceDP(const uint32_t *s, const uint32_t *t, int n, int m) {
 }
 
 /* Редакционное расстояние: динамическое программирование с экономией памяти */
-int editDistanceDPComp(const uint32_t *s, const uint32_t *t, int n, int m) {
+int editDistanceDPComp(char *s, char *t, int n, int m) {
     int *dp = calloc(m + 1, sizeof(int));
     // Переход: первая строка
     for (int j = 1; j <= m; j++) {
@@ -127,14 +126,13 @@ int editDistanceDPComp(const uint32_t *s, const uint32_t *t, int n, int m) {
 
 /* Основная программа */
 int main() {
-    const uint32_t s[] = U"bag";
-    const uint32_t t[] = U"pack";
-    int n = sizeof(s) / sizeof(s[0]) - 1;
-    int m = sizeof(t) / sizeof(t[0]) - 1;
+    char *s = "bag";
+    char *t = "pack";
+    int n = strlen(s), m = strlen(t);
 
     // Полный перебор
     int res = editDistanceDFS(s, t, n, m);
-    printf("Минимальное число правок: %d\n", res);
+    printf("Для преобразования %s в %s требуется минимум правок: %d\n", s, t, res);
 
     // Поиск с мемоизацией
     int **mem = malloc((n + 1) * sizeof(int *));
@@ -143,7 +141,7 @@ int main() {
         memset(mem[i], -1, (m + 1) * sizeof(int));
     }
     res = editDistanceDFSMem(s, t, m + 1, mem, n, m);
-    printf("Минимальное число правок: %d\n", res);
+    printf("Для преобразования %s в %s требуется минимум правок: %d\n", s, t, res);
     // Освободить память
     for (int i = 0; i <= n; i++) {
         free(mem[i]);
@@ -152,11 +150,11 @@ int main() {
 
     // Динамическое программирование
     res = editDistanceDP(s, t, n, m);
-    printf("Минимальное число правок: %d\n", res);
+    printf("Для преобразования %s в %s требуется минимум правок: %d\n", s, t, res);
 
     // Динамическое программирование с экономией памяти
     res = editDistanceDPComp(s, t, n, m);
-    printf("Минимальное число правок: %d\n", res);
+    printf("Для преобразования %s в %s требуется минимум правок: %d\n", s, t, res);
 
     return 0;
 }

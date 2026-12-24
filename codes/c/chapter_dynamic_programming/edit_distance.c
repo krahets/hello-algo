@@ -5,7 +5,6 @@
  */
 
 #include "../utils/common.h"
-#include <stdint.h>
 
 /* 求最小值 */
 int myMin(int a, int b) {
@@ -13,7 +12,7 @@ int myMin(int a, int b) {
 }
 
 /* 编辑距离：暴力搜索 */
-int editDistanceDFS(const uint32_t *s, const uint32_t *t, int i, int j) {
+int editDistanceDFS(char *s, char *t, int i, int j) {
     // 若 s 和 t 都为空，则返回 0
     if (i == 0 && j == 0)
         return 0;
@@ -35,7 +34,7 @@ int editDistanceDFS(const uint32_t *s, const uint32_t *t, int i, int j) {
 }
 
 /* 编辑距离：记忆化搜索 */
-int editDistanceDFSMem(const uint32_t *s, const uint32_t *t, int memCols, int **mem, int i, int j) {
+int editDistanceDFSMem(char *s, char *t, int memCols, int **mem, int i, int j) {
     // 若 s 和 t 都为空，则返回 0
     if (i == 0 && j == 0)
         return 0;
@@ -61,7 +60,7 @@ int editDistanceDFSMem(const uint32_t *s, const uint32_t *t, int memCols, int **
 }
 
 /* 编辑距离：动态规划 */
-int editDistanceDP(const uint32_t *s, const uint32_t *t, int n, int m) {
+int editDistanceDP(char *s, char *t, int n, int m) {
     int **dp = malloc((n + 1) * sizeof(int *));
     for (int i = 0; i <= n; i++) {
         dp[i] = calloc(m + 1, sizeof(int));
@@ -95,7 +94,7 @@ int editDistanceDP(const uint32_t *s, const uint32_t *t, int n, int m) {
 }
 
 /* 编辑距离：空间优化后的动态规划 */
-int editDistanceDPComp(const uint32_t *s, const uint32_t *t, int n, int m) {
+int editDistanceDPComp(char *s, char *t, int n, int m) {
     int *dp = calloc(m + 1, sizeof(int));
     // 状态转移：首行
     for (int j = 1; j <= m; j++) {
@@ -127,14 +126,13 @@ int editDistanceDPComp(const uint32_t *s, const uint32_t *t, int n, int m) {
 
 /* Driver Code */
 int main() {
-    const uint32_t s[] = U"bag";
-    const uint32_t t[] = U"pack";
-    int n = sizeof(s) / sizeof(s[0]) - 1;
-    int m = sizeof(t) / sizeof(t[0]) - 1;
+    char *s = "bag";
+    char *t = "pack";
+    int n = strlen(s), m = strlen(t);
 
     // 暴力搜索
     int res = editDistanceDFS(s, t, n, m);
-    printf("最少需要编辑 %d 步\n", res);
+    printf("将 %s 更改为 %s 最少需要编辑 %d 步\n", s, t, res);
 
     // 记忆化搜索
     int **mem = malloc((n + 1) * sizeof(int *));
@@ -143,7 +141,7 @@ int main() {
         memset(mem[i], -1, (m + 1) * sizeof(int));
     }
     res = editDistanceDFSMem(s, t, m + 1, mem, n, m);
-    printf("最少需要编辑 %d 步\n", res);
+    printf("将 %s 更改为 %s 最少需要编辑 %d 步\n", s, t, res);
     // 释放内存
     for (int i = 0; i <= n; i++) {
         free(mem[i]);
@@ -152,11 +150,11 @@ int main() {
 
     // 动态规划
     res = editDistanceDP(s, t, n, m);
-    printf("最少需要编辑 %d 步\n", res);
+    printf("将 %s 更改为 %s 最少需要编辑 %d 步\n", s, t, res);
 
     // 空间优化后的动态规划
     res = editDistanceDPComp(s, t, n, m);
-    printf("最少需要编辑 %d 步\n", res);
+    printf("将 %s 更改为 %s 最少需要编辑 %d 步\n", s, t, res);
 
     return 0;
 }

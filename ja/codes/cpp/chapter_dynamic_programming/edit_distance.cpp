@@ -7,7 +7,7 @@
 #include "../utils/common.hpp"
 
 /* 編集距離：全探索 */
-int editDistanceDFS(const u32string &s, const u32string &t, int i, int j) {
+int editDistanceDFS(string s, string t, int i, int j) {
     // s と t がともに空なら 0 を返す
     if (i == 0 && j == 0)
         return 0;
@@ -29,7 +29,7 @@ int editDistanceDFS(const u32string &s, const u32string &t, int i, int j) {
 }
 
 /* 編集距離：メモ化探索 */
-int editDistanceDFSMem(const u32string &s, const u32string &t, vector<vector<int>> &mem, int i, int j) {
+int editDistanceDFSMem(string s, string t, vector<vector<int>> &mem, int i, int j) {
     // s と t がともに空なら 0 を返す
     if (i == 0 && j == 0)
         return 0;
@@ -55,7 +55,7 @@ int editDistanceDFSMem(const u32string &s, const u32string &t, vector<vector<int
 }
 
 /* 編集距離：動的計画法 */
-int editDistanceDP(const u32string &s, const u32string &t) {
+int editDistanceDP(string s, string t) {
     int n = s.length(), m = t.length();
     vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));
     // 状態遷移：先頭行と先頭列
@@ -81,7 +81,7 @@ int editDistanceDP(const u32string &s, const u32string &t) {
 }
 
 /* 編集距離：使用メモリを削減した動的計画法 */
-int editDistanceDPComp(const u32string &s, const u32string &t) {
+int editDistanceDPComp(string s, string t) {
     int n = s.length(), m = t.length();
     vector<int> dp(m + 1, 0);
     // 状態遷移：先頭行
@@ -111,26 +111,26 @@ int editDistanceDPComp(const u32string &s, const u32string &t) {
 
 /* 実行例 */
 int main() {
-    u32string s = U"bag";
-    u32string t = U"pack";
+    string s = "bag";
+    string t = "pack";
     int n = s.length(), m = t.length();
 
     // 全探索
     int res = editDistanceDFS(s, t, n, m);
-    cout << "最少編集回数は " << res << " 回です\n";
+    cout << "文字列 " << s << " を " << t << " に変えるのに必要な最少編集回数は " << res << " 回\n";
 
     // メモ化探索
     vector<vector<int>> mem(n + 1, vector<int>(m + 1, -1));
     res = editDistanceDFSMem(s, t, mem, n, m);
-    cout << "最少編集回数は " << res << " 回です\n";
+    cout << "文字列 " << s << " を " << t << " に変えるのに必要な最少編集回数は " << res << " 回\n";
 
     // 動的計画法
     res = editDistanceDP(s, t);
-    cout << "最少編集回数は " << res << " 回です\n";
+    cout << "文字列 " << s << " を " << t << " に変えるのに必要な最少編集回数は " << res << " 回\n";
 
     // 使用メモリを削減した動的計画法
     res = editDistanceDPComp(s, t);
-    cout << "最少編集回数は " << res << " 回です\n";
+    cout << "文字列 " << s << " を " << t << " に変えるのに必要な最少編集回数は " << res << " 回\n";
 
     return 0;
 }

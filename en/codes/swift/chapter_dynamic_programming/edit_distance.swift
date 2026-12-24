@@ -5,7 +5,7 @@
  */
 
 /* Edit distance with brute-force search */
-func editDistanceDFS(s: [Unicode.Scalar], t: [Unicode.Scalar], i: Int, j: Int) -> Int {
+func editDistanceDFS(s: [Character], t: [Character], i: Int, j: Int) -> Int {
     // Return 0 if both s and t are empty
     if i == 0, j == 0 {
         return 0
@@ -31,7 +31,7 @@ func editDistanceDFS(s: [Unicode.Scalar], t: [Unicode.Scalar], i: Int, j: Int) -
 }
 
 /* Edit distance with memoized search */
-func editDistanceDFSMem(s: [Unicode.Scalar], t: [Unicode.Scalar], mem: inout [[Int]], i: Int, j: Int) -> Int {
+func editDistanceDFSMem(s: [Character], t: [Character], mem: inout [[Int]], i: Int, j: Int) -> Int {
     // Return 0 if both s and t are empty
     if i == 0, j == 0 {
         return 0
@@ -62,7 +62,7 @@ func editDistanceDFSMem(s: [Unicode.Scalar], t: [Unicode.Scalar], mem: inout [[I
 }
 
 /* Edit distance with dynamic programming */
-func editDistanceDP(s: [Unicode.Scalar], t: [Unicode.Scalar]) -> Int {
+func editDistanceDP(s: [Character], t: [Character]) -> Int {
     let n = s.count
     let m = t.count
     var dp = Array(repeating: Array(repeating: 0, count: m + 1), count: n + 1)
@@ -89,7 +89,7 @@ func editDistanceDP(s: [Unicode.Scalar], t: [Unicode.Scalar]) -> Int {
 }
 
 /* Edit distance with space-optimized dynamic programming */
-func editDistanceDPComp(s: [Unicode.Scalar], t: [Unicode.Scalar]) -> Int {
+func editDistanceDPComp(s: [Character], t: [Character]) -> Int {
     let n = s.count
     let m = t.count
     var dp = Array(repeating: 0, count: m + 1)
@@ -124,8 +124,8 @@ enum EditDistance {
     static func main() {
         let source = "bag"
         let target = "pack"
-        let s = Array(source.unicodeScalars)
-        let t = Array(target.unicodeScalars)
+        let s = Array(source)
+        let t = Array(target)
         let n = s.count
         let m = t.count
 

@@ -5,7 +5,7 @@
 package chapter_dynamic_programming
 
 /* 编辑距离：暴力搜索 */
-func editDistanceDFS(s, t []rune, i int, j int) int {
+func editDistanceDFS(s string, t string, i int, j int) int {
 	// 若 s 和 t 都为空，则返回 0
 	if i == 0 && j == 0 {
 		return 0
@@ -31,7 +31,7 @@ func editDistanceDFS(s, t []rune, i int, j int) int {
 }
 
 /* 编辑距离：记忆化搜索 */
-func editDistanceDFSMem(s, t []rune, mem [][]int, i int, j int) int {
+func editDistanceDFSMem(s string, t string, mem [][]int, i int, j int) int {
 	// 若 s 和 t 都为空，则返回 0
 	if i == 0 && j == 0 {
 		return 0
@@ -62,7 +62,7 @@ func editDistanceDFSMem(s, t []rune, mem [][]int, i int, j int) int {
 }
 
 /* 编辑距离：动态规划 */
-func editDistanceDP(s, t []rune) int {
+func editDistanceDP(s string, t string) int {
 	n := len(s)
 	m := len(t)
 	dp := make([][]int, n+1)
@@ -92,7 +92,7 @@ func editDistanceDP(s, t []rune) int {
 }
 
 /* 编辑距离：空间优化后的动态规划 */
-func editDistanceDPComp(s, t []rune) int {
+func editDistanceDPComp(s string, t string) int {
 	n := len(s)
 	m := len(t)
 	dp := make([]int, m+1)
