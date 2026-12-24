@@ -1,0 +1,103 @@
+{
+  "context": [
+    "Each move climbs 1 or 2 stairs, and dp[i] is the number of ways to reach stair i. Brute-force search applies the recurrence dp[i] = dp[i − 1] + dp[i − 2] recursively until it reaches a base case, dp[1] = 1 or dp[2] = 2."
+  ],
+  "description": [
+    "Computing dp[9] requires dp[8] and dp[7]. Computing dp[8] in turn requires dp[7] and dp[6]. The two occurrences of dp[7] in the brute-force tree do not share a computation. Each call expands and solves the subproblem for itself.",
+    "The figure shows only the first four levels, with 15 state nodes in all. The 16 ellipses at the bottom indicate that recursion continues to the base cases dp[1] or dp[2]. Counts in the table, such as the 4 occurrences of dp[5], cover only the four levels shown, rather than the entire recursion.",
+    "The tables first list the four levels shown, then summarize them by state. The breakdown table gives the left and right subproblems from the recurrence. Ellipses stand in for the children of all nodes on level 4. In particular, dp[4] and dp[3] appear only on level 4. The subproblems in those two rows follow from the recurrence and are not drawn individually."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_dynamic_programming/intro_to_dynamic_programming.assets/climbing_stairs_dfs_tree.png",
+      "explanation": "The caption at the bottom connects overlapping subproblems to exponential running time: brute-force recursion solves the same states repeatedly, giving it time complexity O(2^n).",
+      "id": "source-369",
+      "title": "Overlapping subproblems in a brute-force stair-climbing search"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "When brute-force recursion breaks down dp[9] from the top down, identical subproblems share no results. Different branches expand and solve them repeatedly.",
+  "tables": [
+    {
+      "caption": "Recursive states on the four levels shown",
+      "headers": [
+        "Level (root at level 1)",
+        "States from left to right"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "1",
+          "dp[9]"
+        ],
+        [
+          "2",
+          "dp[8], dp[7]"
+        ],
+        [
+          "3",
+          "dp[7], dp[6], dp[6], dp[5]"
+        ],
+        [
+          "4",
+          "dp[6], dp[5], dp[5], dp[4], dp[5], dp[4], dp[4], dp[3]"
+        ]
+      ]
+    },
+    {
+      "caption": "Subproblems and number of occurrences on the first four levels",
+      "headers": [
+        "State",
+        "Left subproblem",
+        "Right subproblem",
+        "Occurrences on the first four levels"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "dp[9]",
+          "dp[8]",
+          "dp[7]",
+          "1"
+        ],
+        [
+          "dp[8]",
+          "dp[7]",
+          "dp[6]",
+          "1"
+        ],
+        [
+          "dp[7]",
+          "dp[6]",
+          "dp[5]",
+          "2"
+        ],
+        [
+          "dp[6]",
+          "dp[5]",
+          "dp[4]",
+          "3"
+        ],
+        [
+          "dp[5]",
+          "dp[4]",
+          "dp[3]",
+          "4"
+        ],
+        [
+          "dp[4]",
+          "dp[3]",
+          "dp[2]",
+          "3"
+        ],
+        [
+          "dp[3]",
+          "dp[2]",
+          "dp[1]",
+          "1"
+        ]
+      ]
+    }
+  ],
+  "title": "Overlapping subproblems in a brute-force stair-climbing search"
+}

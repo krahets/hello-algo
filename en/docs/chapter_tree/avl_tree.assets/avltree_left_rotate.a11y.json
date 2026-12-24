@@ -1,0 +1,166 @@
+{
+  "animations": {
+    "avl-left-rotation": {
+      "kind": "prose",
+      "prose": {
+        "context": [
+          "The overall root, 1, has left child 0 and right child 4. Node 4 has only right child 5, and 5 has only right child 6. The figure labels unbalanced node 4 as node and its right child 5 as child.",
+          "The balance factor is the height of the left subtree minus the height of the right. A leaf has height 0 and an empty subtree has height −1. A tree is balanced only if the absolute value of every node's balance factor is at most 1. The factors below follow from the connections in the figure."
+        ],
+        "description": [
+          "The three panels show the tree before rotation, after the local rotation, and after reconnection to the parent. Each depicts a stage rather than an individual assignment in code. Initially, node 4 has left and right subtree heights −1 and 1, giving it a balance factor of −2. The overall root 1 also has balance factor −2.",
+          "The left rotation promotes 5 to local root. Node 4 becomes its left child and 6 remains its right child. Since 5 originally had no left child, 4 has no right child after the rotation.",
+          "The middle panel shows only three solid edges: 1→0, 5→4, and 5→6. No solid edge yet connects parent 1 to the new root 5. A dashed circle at the old position of 4 and a dashed edge from there to 5 show the arrangement before rotation. They do not represent an extra node or a current connection. The final panel adds 1→5 and removes the dashed marks."
+        ],
+        "input_tables": [],
+        "result": "The table compares all parent-child relationships before and after rotation. The inorder sequence remains [0, 1, 4, 5, 6].",
+        "steps": [
+          {
+            "announcement": "Identify unbalanced node 4 and its right child 5.",
+            "explanation": "Before rotation, the overall root 1 has left child 0 and right child 4. Node 4 has only right child 5, and 5 has only right child 6. All other branches are empty. With node=4 and child=5, node 4 has left and right subtree heights −1 and 1. Its balance factor is −2, so it needs a left rotation.",
+            "id": "step-1",
+            "key_state": "Initially, root 1 has left child 0 and right child 4. Node 4 has right child 5, and 5 has right child 6. Node 4 has balance factor −2 and is ready for a left rotation.",
+            "title": "Locate the right-leaning subtree"
+          },
+          {
+            "announcement": "The local left rotation is complete. The subtree is waiting to be reconnected to parent 1.",
+            "explanation": "After the local left rotation, the solid edges form two groups. Node 1 has only left child 0. The new root 5 has left child 4 and right child 6, both leaves. There is no solid edge from parent 1 to 5 yet, so the drawing does not yet show a fully reconnected tree. The dashed circle at the old position of 4 and its dashed edge to 5 are for comparison only. There are still exactly five nodes: 0, 1, 4, 5, and 6.",
+            "id": "step-2",
+            "key_state": "After the local left rotation, 1 has only left child 0. New root 5 has left child 4 and right child 6. No edge yet connects 1 to 5.",
+            "title": "Local rotation complete, ready to reconnect"
+          },
+          {
+            "announcement": "New subtree root 5 reconnects to parent 1, completing the left rotation.",
+            "explanation": "Attach new root 5 to the right of parent 1 and remove the dashed marks at the old position. Root 1 now has left child 0 and right child 5. Node 5 has left child 4 and right child 6. Nodes 0, 4, and 6 are leaves. The right subtree of 1 drops to height 1, the entire tree regains balance, and the inorder sequence remains [0, 1, 4, 5, 6].",
+            "id": "step-3",
+            "key_state": "After reconnection, root 1 has left child 0 and right child 5. Node 5 has left child 4 and right child 6. The whole tree is balanced.",
+            "title": "Reconnect the new subtree root to 1"
+          }
+        ],
+        "summary": "A left rotation at unbalanced node 4 turns the rightward chain 4 → 5 → 6 into a balanced subtree rooted at 5, with left child 4 and right child 6.",
+        "tables": [
+          {
+            "caption": "Parent-child relationships before and after a left rotation",
+            "headers": [
+              "Node",
+              "Left child before rotation",
+              "Right child before rotation",
+              "Left child after reconnection",
+              "Right child after reconnection"
+            ],
+            "row_header": 0,
+            "rows": [
+              [
+                "1",
+                "0",
+                "4",
+                "0",
+                "5"
+              ],
+              [
+                "4",
+                "None",
+                "5",
+                "None",
+                "None"
+              ],
+              [
+                "5",
+                "None",
+                "6",
+                "4",
+                "6"
+              ],
+              [
+                "0",
+                "None",
+                "None",
+                "None",
+                "None"
+              ],
+              [
+                "6",
+                "None",
+                "None",
+                "None",
+                "None"
+              ]
+            ]
+          }
+        ],
+        "title": "AVL left rotation and reconnection to the parent"
+      }
+    }
+  },
+  "context": [
+    "The overall root, 1, has left child 0 and right child 4. Node 4 has only right child 5, and 5 has only right child 6. The figure labels unbalanced node 4 as node and its right child 5 as child.",
+    "The balance factor is the height of the left subtree minus the height of the right. A leaf has height 0 and an empty subtree has height −1. A tree is balanced only if the absolute value of every node's balance factor is at most 1. The factors below follow from the connections in the figure."
+  ],
+  "description": [
+    "The three panels show the tree before rotation, after the local rotation, and after reconnection to the parent. Each depicts a stage rather than an individual assignment in code. Initially, node 4 has left and right subtree heights −1 and 1, giving it a balance factor of −2. The overall root 1 also has balance factor −2.",
+    "The left rotation promotes 5 to local root. Node 4 becomes its left child and 6 remains its right child. Since 5 originally had no left child, 4 has no right child after the rotation.",
+    "The middle panel shows only three solid edges: 1→0, 5→4, and 5→6. No solid edge yet connects parent 1 to the new root 5. A dashed circle at the old position of 4 and a dashed edge from there to 5 show the arrangement before rotation. They do not represent an extra node or a current connection. The final panel adds 1→5 and removes the dashed marks."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_tree/avl_tree.assets/avltree_left_rotate.png",
+      "explanation": "After reconnection, the right subtree of parent 1 drops from height 2 to height 1. Its left child 0 stays in place, and the entire tree regains balance.",
+      "id": "source-135",
+      "title": "AVL left rotation and reconnection to the parent"
+    }
+  ],
+  "result": "The table compares all parent-child relationships before and after rotation. The inorder sequence remains [0, 1, 4, 5, 6].",
+  "schema_version": 2,
+  "summary": "A left rotation at unbalanced node 4 turns the rightward chain 4 → 5 → 6 into a balanced subtree rooted at 5, with left child 4 and right child 6.",
+  "tables": [
+    {
+      "caption": "Parent-child relationships before and after a left rotation",
+      "headers": [
+        "Node",
+        "Left child before rotation",
+        "Right child before rotation",
+        "Left child after reconnection",
+        "Right child after reconnection"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "1",
+          "0",
+          "4",
+          "0",
+          "5"
+        ],
+        [
+          "4",
+          "None",
+          "5",
+          "None",
+          "None"
+        ],
+        [
+          "5",
+          "None",
+          "6",
+          "4",
+          "6"
+        ],
+        [
+          "0",
+          "None",
+          "None",
+          "None",
+          "None"
+        ],
+        [
+          "6",
+          "None",
+          "None",
+          "None",
+          "None"
+        ]
+      ]
+    }
+  ],
+  "title": "AVL left rotation and reconnection to the parent"
+}

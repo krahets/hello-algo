@@ -1,0 +1,78 @@
+{
+  "animations": {
+    "dictionary-search": {
+      "kind": "source-frames",
+      "states": [
+        {
+          "frame_id": "source-10",
+          "id": "step-1"
+        },
+        {
+          "frame_id": "source-11",
+          "id": "step-2"
+        },
+        {
+          "frame_id": "source-12",
+          "id": "step-3"
+        },
+        {
+          "frame_id": "source-13",
+          "id": "step-4"
+        },
+        {
+          "frame_id": "source-14",
+          "id": "step-5"
+        }
+      ]
+    }
+  },
+  "context": [],
+  "description": [
+    "각 화면에는 a부터 z까지 26개 글자 칸이 왼쪽부터 차례로 놓여 있다. 초록색은 탐색 범위에 남은 글자, 청록색은 목표 r, 연한 회색은 제외한 글자다. 2~5번째 화면에서는 ‘가운데 페이지’라고 적힌 포인터가 아래에서 위로 현재 펼친 글자를 가리킨다."
+  ],
+  "frames": [
+    {
+      "announcement": "목표는 병음이 r로 시작하는 한자를 찾는 것이다. 처음 탐색 범위는 a부터 z까지 순서대로 놓인 26개 글자 전체다.",
+      "book_path": "chapter_introduction/algorithms_are_everywhere.assets/binary_search_dictionary_step1.png",
+      "explanation": "처음 탐색 범위는 a부터 z까지 26개 글자 전체다. 아직 책장을 넘기지 않았다. 목표 r은 청록색이고 나머지 25개 글자는 초록색이다.",
+      "id": "source-10",
+      "key_state": "1단계의 초기 상태다. 탐색 범위는 a부터 z까지 전체이며 목표는 병음이 r로 시작하는 한자를 찾는 것이다.",
+      "title": "1단계: 탐색 목표와 처음 범위 확인"
+    },
+    {
+      "announcement": "사전 가운데를 펼치면 병음의 첫 글자가 m이다. r은 m 뒤에 있으므로 앞쪽 절반인 a부터 m까지 제외하면 탐색 범위가 n부터 z까지로 좁아진다.",
+      "book_path": "chapter_introduction/algorithms_are_everywhere.assets/binary_search_dictionary_step2.png",
+      "explanation": "처음으로 책의 가운데쯤을 펼치면 포인터가 m을 가리킨다. r은 m 뒤에 있으므로 a부터 m까지 제외하여 연한 회색으로 바꾼다. 남은 n부터 z까지는 색을 유지하며 목표 r은 청록색이다.",
+      "id": "source-11",
+      "key_state": "2단계다. 가운데 페이지를 펼치니 m이다. r은 m 뒤에 있으므로 a부터 m까지 제외한다. 남은 범위는 n부터 z까지다.",
+      "title": "2단계: 가운데 글자 m을 펼치고 앞쪽 절반 제외"
+    },
+    {
+      "announcement": "남은 범위의 가운데를 펼치면 첫 글자가 t다. r은 t 앞에 있으므로 뒤쪽 절반인 t부터 z까지 제외하면 탐색 범위가 n부터 s까지로 좁아진다.",
+      "book_path": "chapter_introduction/algorithms_are_everywhere.assets/binary_search_dictionary_step3.png",
+      "explanation": "남은 n부터 z까지의 가운데를 펼치면 포인터가 t를 가리킨다. r은 t 앞에 있으므로 t부터 z까지 제외한다. 이제 왼쪽 a부터 m까지와 오른쪽 t부터 z까지가 연한 회색이다. n부터 s까지만 색이 남아 있고 그중 r은 청록색이다.",
+      "id": "source-12",
+      "key_state": "남은 n부터 z까지의 가운데 페이지를 펼치니 t다. r은 t 앞에 있으므로 t부터 z까지 제외한다. 현재 범위는 n부터 s까지이며 왼쪽 a부터 m까지와 오른쪽 t부터 z까지는 제외되었다.",
+      "title": "3단계: 남은 범위의 가운데 글자 t를 펼치고 뒤쪽 절반 제외"
+    },
+    {
+      "announcement": "남은 범위의 가운데를 펼치면 첫 글자가 p다. r은 p 뒤에 있으므로 앞쪽 절반인 n부터 p까지 제외하면 탐색 범위에는 q, r, s만 남는다.",
+      "book_path": "chapter_introduction/algorithms_are_everywhere.assets/binary_search_dictionary_step4.png",
+      "explanation": "남은 n부터 s까지의 가운데를 펼치면 포인터가 p를 가리킨다. r은 p 뒤에 있으므로 n부터 p까지 제외한다. 이제 왼쪽 a부터 p까지와 오른쪽 t부터 z까지가 연한 회색이다. q, r, s만 색이 남아 있으며 q와 s는 초록색, r은 청록색이다.",
+      "id": "source-13",
+      "key_state": "남은 n부터 s까지의 가운데 페이지를 펼치니 p다. r은 p 뒤에 있으므로 n부터 p까지 제외한다. 이제 q, r, s만 남았고 왼쪽 a부터 p까지와 오른쪽 t부터 z까지는 제외되었다.",
+      "title": "4단계: 남은 범위의 가운데 글자 p를 펼치고 다시 앞쪽 절반 제외"
+    },
+    {
+      "announcement": "남은 q, r, s의 가운데 페이지를 펼치면 목표로 한 병음의 첫 글자 r을 바로 찾는다. 사전 찾기가 끝났다.",
+      "book_path": "chapter_introduction/algorithms_are_everywhere.assets/binary_search_dictionary_step5.png",
+      "explanation": "남은 q, r, s의 가운데를 펼치면 포인터가 목표 r을 가리킨다. 병음이 r로 시작하는 한자를 찾았으므로 탐색이 끝난다. 5단계이며 책장을 넘긴 것은 네 번째다. 화면의 q와 s는 초록색, r은 청록색으로 남아 있어 이번에 펼치기 직전의 범위를 보여 준다. a부터 p까지와 t부터 z까지는 여전히 연한 회색이다.",
+      "id": "source-14",
+      "key_state": "5단계에서 탐색을 마친다. 남은 q, r, s의 가운데 페이지를 펼쳐 목표 글자 r을 찾았다.",
+      "title": "5단계: 가운데 글자 r을 펼쳐 탐색 완료"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "병음 알파벳순으로 정렬된 사전에서 병음이 r로 시작하는 한자를 하나 찾는다. 화면은 모두 5개다. 1단계에서 처음 탐색 범위를 보여 주고 2단계부터 5단계까지는 단계마다 책장을 한 번씩 넘긴다.",
+  "title": "사전에서 이진 탐색으로 글자 찾기"
+}

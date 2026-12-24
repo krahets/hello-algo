@@ -1,0 +1,21 @@
+{
+  "context": [
+    "All levels of a complete binary tree are full except possibly the last, where nodes must occupy consecutive positions from the left. Array indices in this figure start at 0. The ten actual nodes occupy indices 0 through 9."
+  ],
+  "description": [
+    "On the left, a four-level complete binary tree has 10 solid nodes. Root 1 has left child 2 and right child 3. The left and right children of 2 are 4 and 5, those of 3 are 6 and 7, and those of 4 are 8 and 9. Node 5 has only a left child, 10. Nodes 6, 7, 8, 9, and 10 are leaves. Five empty circles with dashed gray outlines to the right of node 10 on the fourth level mark the unfilled trailing positions.",
+    "At the upper right, “Level-order sequence (array)” shows [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] followed by five dashed empty slots. A downward arrow beside a gray note reading “A complete binary tree can omit empty slots” points to the final array at the lower right: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]. Since all five omitted slots are at the end, the indices of the first ten nodes stay exactly the same."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_tree/array_representation_of_tree.assets/array_representation_complete_binary_tree.png",
+      "explanation": "For example, node 5 is at index 4. Its left child position, 2×4+1 = 9, holds node 10. Its right child position, 2×4+2 = 10, is outside the array of length 10, so it has no right child.",
+      "id": "source-113",
+      "title": "Omitting five trailing empty slots from the level-order array of a complete binary tree"
+    }
+  ],
+  "result": "The mappings 2i+1 and 2i+2 still hold after trailing empty slots are omitted. Check the array bounds before accessing a calculated child position.",
+  "schema_version": 2,
+  "summary": "All empty slots in the level-order array of a complete binary tree are at the end. Omitting them preserves the indices of all existing nodes.",
+  "title": "Trailing empty slots can be omitted from the array representation of a complete binary tree"
+}

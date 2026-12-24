@@ -1,0 +1,56 @@
+{
+  "context": [],
+  "description": [
+    "The left side lists the array, indices, and memory addresses. In the grid on the right, five consecutive green cells in the second row show the space allocated to the array. The other cells, in light gray, show available space."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_array_and_linkedlist/array.assets/array_definition.png",
+      "explanation": "Each element in this example occupies 4 bytes, so adjacent elements have starting addresses exactly 4 apart. Leading zeros align the addresses to the same width and do not indicate octal notation.",
+      "id": "source-46",
+      "title": "Array elements, indices, and addresses"
+    }
+  ],
+  "result": "The index gives an element's position in the array, the value is the data stored there, and the memory address identifies the start of its storage.",
+  "schema_version": 2,
+  "summary": "An array uses indices starting at 0 to locate its elements. The elements occupy consecutive, equally sized regions of memory.",
+  "tables": [
+    {
+      "caption": "Positions and memory addresses of the five elements",
+      "headers": [
+        "Index",
+        "Element value",
+        "Starting memory address"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "0",
+          "1",
+          "00"
+        ],
+        [
+          "1",
+          "3",
+          "04"
+        ],
+        [
+          "2",
+          "2",
+          "08"
+        ],
+        [
+          "3",
+          "5",
+          "12"
+        ],
+        [
+          "4",
+          "4",
+          "16"
+        ]
+      ]
+    }
+  ],
+  "title": "Array elements, indices, and addresses"
+}

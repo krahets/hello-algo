@@ -1,0 +1,106 @@
+{
+  "context": [
+    "The figure matches the code: on a 4×4 board (n = 4), row increases from top to bottom and col from left to right, both starting at 0. The queen is at zero-based coordinates (1, 1), the second row and second column. In the Boolean arrays, T means occupied and F means free."
+  ],
+  "description": [
+    "Squares on the same main diagonal share row − col, and squares on the same secondary diagonal share row + col. For a candidate (row, col), index the three arrays by col, row − col + n − 1, and row + col, respectively. Place a queen only if all three entries are F. With n = 4, row − col ranges from −3 to 3. Adding 3 gives nonnegative indices from 0 to 6.",
+    "Set the three entries to T on placement and restore them to F when backtracking. The two tables give the indexing rules and the full contents of all three arrays."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_backtracking/n_queens_problem.assets/n_queens_cols_diagonals.png",
+      "explanation": "The Boolean arrays cols, diags1, and diags2 let us check the column and both diagonals for conflicts in constant time. In general, an n×n board has n columns and 2n − 1 diagonals in each direction.",
+      "id": "source-366",
+      "title": "Tracking queen constraints with three Boolean arrays"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "Use zero-based row and column coordinates to track and check occupied lines in the column array cols and the diagonal arrays diags1 and diags2.",
+  "tables": [
+    {
+      "caption": "Indexing the constraint arrays",
+      "headers": [
+        "Array",
+        "Length",
+        "Index for the candidate square",
+        "Index marked T in this example"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "cols",
+          "n = 4",
+          "col",
+          "1"
+        ],
+        [
+          "diags1",
+          "2n−1 = 7",
+          "row−col+n−1",
+          "3"
+        ],
+        [
+          "diags2",
+          "2n−1 = 7",
+          "row+col",
+          "2"
+        ]
+      ]
+    },
+    {
+      "caption": "Full contents of the three arrays",
+      "headers": [
+        "Array index",
+        "cols",
+        "diags1",
+        "diags2"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "0",
+          "F",
+          "F",
+          "F"
+        ],
+        [
+          "1",
+          "T",
+          "F",
+          "F"
+        ],
+        [
+          "2",
+          "F",
+          "F",
+          "T"
+        ],
+        [
+          "3",
+          "F",
+          "T",
+          "F"
+        ],
+        [
+          "4",
+          "No such index",
+          "F",
+          "F"
+        ],
+        [
+          "5",
+          "No such index",
+          "F",
+          "F"
+        ],
+        [
+          "6",
+          "No such index",
+          "F",
+          "F"
+        ]
+      ]
+    }
+  ],
+  "title": "Tracking queen constraints with three Boolean arrays"
+}

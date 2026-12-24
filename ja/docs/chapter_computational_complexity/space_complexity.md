@@ -1,880 +1,134 @@
 # 空間計算量
 
-<u>空間計算量（space complexity）</u>は、データ量が増えるにつれて、アルゴリズムのメモリ使用量がどのように増えるかを測ります。時間計算量とよく似ており、「実行時間」を「メモリ使用量」に置き換えた概念です。
+<u>空間計算量（space complexity）</u>は、データ量が大きくなるにつれて、アルゴリズムが使うメモリ領域がどのように増えるかを表します。時間計算量とよく似た概念で、「実行時間」を「メモリ使用量」に置き換えたものです。
 
-## アルゴリズムに関わる空間
+## アルゴリズムが使う領域
 
-実行中に使うメモリ空間は、主に次の種類に分かれます。
+アルゴリズムの実行中に使うメモリ領域は、主に次のように分けられます。
 
-- **入力空間**：入力データを保存します。
-- **一時空間**：実行中の変数、オブジェクト、関数の実行状態などを保存します。
-- **出力空間**：出力データを保存します。
+- **入力領域**：アルゴリズムに入力するデータを格納します。
+- **作業領域**：実行中の変数、オブジェクト、関数の実行状態などを格納します。
+- **出力領域**：アルゴリズムが出力するデータを格納します。
 
-通常、空間計算量には「一時空間」と「出力空間」を含めます。
+通常、空間計算量に含めるのは「作業領域」と「出力領域」の合計です。
 
-一時空間は、さらに三つに分けられます。
+作業領域は、さらに 3 つに分けられます。
 
-- **一時データ**：実行中の定数、変数、オブジェクトなどを保存します。
-- **スタックフレーム**：呼び出した関数の実行状態を保存します。関数を呼ぶたびにスタックの先頭にフレームが作られ、戻ると解放されます。
-- **命令空間**：コンパイルされた命令を保存します。実際の集計では通常、無視します。
+- **一時データ**：実行中に使う定数、変数、オブジェクトなどを保持します。
+- **スタックフレーム領域**：呼び出した関数の実行状態を保持します。システムは関数を呼び出すたびにスタックの先頭にフレームを作り、関数が戻るとその領域を解放します。
+- **命令領域**：コンパイル後のプログラムの命令を格納します。実際に計算量を求める際は通常無視します。
 
-プログラムの空間計算量では、下図のように、**通常は一時データ、スタックフレーム、出力データの三つを数えます**。
+次の図のように、プログラムの空間計算量を分析するときは、**通常、一時データ、スタックフレーム領域、出力データの 3 つを数えます**。
 
-![アルゴリズムが使う空間](space_complexity.assets/space_types.svg)
+![アルゴリズムが使うメモリ領域](space_complexity.assets/space_types.svg)
 
-関連するコードを次に示します。
+対応するコードを示します。
 
-=== "Python"
+```snippet
+space_categories
+```
 
-    ```python title=""
-    class Node:
-        """クラス"""
-        def __init__(self, x: int):
-            self.val: int = x              # ノードの値
-            self.next: Node | None = None  # 次のノードへの参照
+## 計算量の求め方
 
-    def function() -> int:
-        """関数"""
-        # 何らかの処理を実行...
-        return 0
+空間計算量の求め方は時間計算量とほぼ同じです。数える対象を「操作回数」から「使用する領域の大きさ」に変えます。
 
-    def algorithm(n) -> int:  # 入力データ
-        A = 0                 # 一時データ（定数、通常は大文字で表す）
-        b = 0                 # 一時データ（変数）
-        node = Node(0)        # 一時データ（オブジェクト）
-        c = function()        # スタックフレーム（関数呼び出し）
-        return A + b + c      # 出力データ
-    ```
+時間計算量と違い、**空間計算量は通常、最悪の場合だけに着目します**。必要なメモリを確保できることは実行の必須条件であり、どのような入力にも十分な領域を用意しておく必要があるからです。
 
-=== "C++"
+次のコードを見ると、最悪空間計算量の「最悪」には 2 つの意味があることがわかります。
 
-    ```cpp title=""
-    /* 構造体 */
-    struct Node {
-        int val;
-        Node *next;
-        Node(int x) : val(x), next(nullptr) {}
-    };
+1. **最悪の入力を基準にする**：$n < 10$ では空間計算量は $O(1)$ ですが、$n > 10$ では初期化した配列 `nums` が $O(n)$ の領域を使います。したがって最悪空間計算量は $O(n)$ です。
+2. **実行中のメモリ使用量の最大値を基準にする**：例えば、最後の行を実行する前の使用量は $O(1)$ ですが、配列 `nums` を初期化すると $O(n)$ になります。したがって最悪空間計算量は $O(n)$ です。
 
-    /* 関数 */
-    int func() {
-        // 何らかの処理を実行...
-        return 0;
-    }
+```snippet
+worst_case_space
+```
 
-    int algorithm(int n) {        // 入力データ
-        const int a = 0;          // 一時データ（定数）
-        int b = 0;                // 一時データ（変数）
-        Node* node = new Node(0); // 一時データ（オブジェクト）
-        int c = func();           // スタックフレーム（関数呼び出し）
-        return a + b + c;         // 出力データ
-    }
-    ```
+**再帰関数では、スタックフレーム領域を数え忘れないようにします**。次のコードを見てください。
 
-=== "Java"
+```snippet
+loop_vs_recursion_space
+```
 
-    ```java title=""
-    /* クラス */
-    class Node {
-        int val;
-        Node next;
-        Node(int x) { val = x; }
-    }
-    
-    /* 関数 */
-    int function() {
-        // 何らかの処理を実行...
-        return 0;
-    }
-    
-    int algorithm(int n) {        // 入力データ
-        final int a = 0;          // 一時データ（定数）
-        int b = 0;                // 一時データ（変数）
-        Node node = new Node(0);  // 一時データ（オブジェクト）
-        int c = function();       // スタックフレーム（関数呼び出し）
-        return a + b + c;         // 出力データ
-    }
-    ```
+関数 `loop()` と `recur()` の時間計算量はいずれも $O(n)$ ですが、空間計算量は異なります。
 
-=== "C#"
+- `loop()` はループ中に `function()` を $n$ 回呼び出します。毎回 `function()` が戻ってスタックフレーム領域が解放されるため、空間計算量は $O(1)$ のままです。
+- 再帰関数 `recur()` では、実行中にまだ戻っていない `recur()` の呼び出しが同時に $n$ 個あり、$O(n)$ のスタックフレーム領域を使います。
 
-    ```csharp title=""
-    /* クラス */
-    class Node(int x) {
-        int val = x;
-        Node next;
-    }
+## 代表的な計算量
 
-    /* 関数 */
-    int Function() {
-        // 何らかの処理を実行...
-        return 0;
-    }
-
-    int Algorithm(int n) {        // 入力データ
-        const int a = 0;          // 一時データ（定数）
-        int b = 0;                // 一時データ（変数）
-        Node node = new(0);       // 一時データ（オブジェクト）
-        int c = Function();       // スタックフレーム（関数呼び出し）
-        return a + b + c;         // 出力データ
-    }
-    ```
-
-=== "Go"
-
-    ```go title=""
-    /* 構造体 */
-    type node struct {
-        val  int
-        next *node
-    }
-
-    /* node 構造体を作成  */
-    func newNode(val int) *node {
-        return &node{val: val}
-    }
-    
-    /* 関数 */
-    func function() int {
-        // 何らかの処理を実行...
-        return 0
-    }
-
-    func algorithm(n int) int { // 入力データ
-        const a = 0             // 一時データ（定数）
-        b := 0                  // 一時データ（変数）
-        newNode(0)              // 一時データ（オブジェクト）
-        c := function()         // スタックフレーム（関数呼び出し）
-        return a + b + c        // 出力データ
-    }
-    ```
-
-=== "Swift"
-
-    ```swift title=""
-    /* クラス */
-    class Node {
-        var val: Int
-        var next: Node?
-
-        init(x: Int) {
-            val = x
-        }
-    }
-
-    /* 関数 */
-    func function() -> Int {
-        // 何らかの処理を実行...
-        return 0
-    }
-
-    func algorithm(n: Int) -> Int { // 入力データ
-        let a = 0             // 一時データ（定数）
-        var b = 0             // 一時データ（変数）
-        let node = Node(x: 0) // 一時データ（オブジェクト）
-        let c = function()    // スタックフレーム（関数呼び出し）
-        return a + b + c      // 出力データ
-    }
-    ```
-
-=== "JS"
-
-    ```javascript title=""
-    /* クラス */
-    class Node {
-        val;
-        next;
-        constructor(val) {
-            this.val = val === undefined ? 0 : val; // ノードの値
-            this.next = null;                       // 次のノードへの参照
-        }
-    }
-
-    /* 関数 */
-    function constFunc() {
-        // 何らかの処理を実行
-        return 0;
-    }
-
-    function algorithm(n) {       // 入力データ
-        const a = 0;              // 一時データ（定数）
-        let b = 0;                // 一時データ（変数）
-        const node = new Node(0); // 一時データ（オブジェクト）
-        const c = constFunc();    // スタックフレーム（関数呼び出し）
-        return a + b + c;         // 出力データ
-    }
-    ```
-
-=== "TS"
-
-    ```typescript title=""
-    /* クラス */
-    class Node {
-        val: number;
-        next: Node | null;
-        constructor(val?: number) {
-            this.val = val === undefined ? 0 : val; // ノードの値
-            this.next = null;                       // 次のノードへの参照
-        }
-    }
-
-    /* 関数 */
-    function constFunc(): number {
-        // 何らかの処理を実行
-        return 0;
-    }
-
-    function algorithm(n: number): number { // 入力データ
-        const a = 0;                        // 一時データ（定数）
-        let b = 0;                          // 一時データ（変数）
-        const node = new Node(0);           // 一時データ（オブジェクト）
-        const c = constFunc();              // スタックフレーム（関数呼び出し）
-        return a + b + c;                   // 出力データ
-    }
-    ```
-
-=== "Dart"
-
-    ```dart title=""
-    /* クラス */
-    class Node {
-      int val;
-      Node next;
-      Node(this.val, [this.next]);
-    }
-
-    /* 関数 */
-    int function() {
-      // 何らかの処理を実行...
-      return 0;
-    }
-
-    int algorithm(int n) {  // 入力データ
-      const int a = 0;      // 一時データ（定数）
-      int b = 0;            // 一時データ（変数）
-      Node node = Node(0);  // 一時データ（オブジェクト）
-      int c = function();   // スタックフレーム（関数呼び出し）
-      return a + b + c;     // 出力データ
-    }
-    ```
-
-=== "Rust"
-
-    ```rust title=""
-    use std::rc::Rc;
-    use std::cell::RefCell;
-    
-    /* 構造体 */
-    struct Node {
-        val: i32,
-        next: Option<Rc<RefCell<Node>>>,
-    }
-
-    /* Node 構造体を作成 */
-    impl Node {
-        fn new(val: i32) -> Self {
-            Self { val: val, next: None }
-        }
-    }
-
-    /* 関数 */
-    fn function() -> i32 {      
-        // 何らかの処理を実行...
-        return 0;
-    }
-
-    fn algorithm(n: i32) -> i32 {       // 入力データ
-        const a: i32 = 0;               // 一時データ（定数）
-        let mut b = 0;                  // 一時データ（変数）
-        let node = Node::new(0);        // 一時データ（オブジェクト）
-        let c = function();             // スタックフレーム（関数呼び出し）
-        return a + b + c;               // 出力データ
-    }
-    ```
-
-=== "C"
-
-    ```c title=""
-    /* 関数 */
-    int func() {
-        // 何らかの処理を実行...
-        return 0;
-    }
-
-    int algorithm(int n) { // 入力データ
-        const int a = 0;   // 一時データ（定数）
-        int b = 0;         // 一時データ（変数）
-        int c = func();    // スタックフレーム（関数呼び出し）
-        return a + b + c;  // 出力データ
-    }
-    ```
-
-=== "Kotlin"
-
-    ```kotlin title=""
-    /* クラス */
-    class Node(var _val: Int) {
-        var next: Node? = null
-    }
-
-    /* 関数 */
-    fun function(): Int {
-        // 何らかの処理を実行...
-        return 0
-    }
-
-    fun algorithm(n: Int): Int { // 入力データ
-        val a = 0                // 一時データ（定数）
-        var b = 0                // 一時データ（変数）
-        val node = Node(0)       // 一時データ（オブジェクト）
-        val c = function()       // スタックフレーム（関数呼び出し）
-        return a + b + c         // 出力データ
-    }
-    ```
-
-=== "Ruby"
-
-    ```ruby title=""
-    ### クラス ###
-    class Node
-        attr_accessor :val      # ノードの値
-        attr_accessor :next     # 次のノードへの参照
-
-        def initialize(x)
-            @val = x
-        end
-    end
-
-    ### 関数 ###
-    def function
-        # 何らかの処理を実行...
-        0
-    end
-
-    ### アルゴリズム ###
-    def algorithm(n)        # 入力データ
-        a = 0               # 一時データ（定数）
-        b = 0               # 一時データ（変数）
-        node = Node.new(0)  # 一時データ（オブジェクト）
-        c = function        # スタックフレーム（関数呼び出し）
-        a + b + c           # 出力データ
-    end
-    ```
-
-## 見積もり方
-
-空間計算量の見積もり方は時間計算量とほぼ同じで、数える対象を「操作回数」から「使う空間の大きさ」に変えます。
-
-ただし時間計算量と異なり、**通常は最悪空間計算量だけに注目します**。メモリ容量は必ず満たすべき要件であり、どの入力でも十分なメモリを確保できるようにする必要があるためです。
-
-次のコードでは、「最悪」には二つの意味があります。
-
-1. **最悪の入力を基準にする**：$n < 10$ なら $O(1)$ ですが、$n > 10$ なら配列 `nums` が $O(n)$ の空間を使うため、最悪空間計算量は $O(n)$ です。
-2. **実行中の最大メモリ使用量を基準にする**：たとえば、最後の行の実行前は $O(1)$ ですが、配列 `nums` を初期化すると $O(n)$ の空間を使うため、最悪空間計算量は $O(n)$ です。
-
-=== "Python"
-
-    ```python title=""
-    def algorithm(n: int):
-        a = 0               # O(1)
-        b = [0] * 10000     # O(1)
-        if n > 10:
-            nums = [0] * n  # O(n)
-    ```
-
-=== "C++"
-
-    ```cpp title=""
-    void algorithm(int n) {
-        int a = 0;               // O(1)
-        vector<int> b(10000);    // O(1)
-        if (n > 10)
-            vector<int> nums(n); // O(n)
-    }
-    ```
-
-=== "Java"
-
-    ```java title=""
-    void algorithm(int n) {
-        int a = 0;                   // O(1)
-        int[] b = new int[10000];    // O(1)
-        if (n > 10)
-            int[] nums = new int[n]; // O(n)
-    }
-    ```
-
-=== "C#"
-
-    ```csharp title=""
-    void Algorithm(int n) {
-        int a = 0;                   // O(1)
-        int[] b = new int[10000];    // O(1)
-        if (n > 10) {
-            int[] nums = new int[n]; // O(n)
-        }
-    }
-    ```
-
-=== "Go"
-
-    ```go title=""
-    func algorithm(n int) {
-        a := 0                      // O(1)
-        b := make([]int, 10000)     // O(1)
-        var nums []int
-        if n > 10 {
-            nums := make([]int, n)  // O(n)
-        }
-        fmt.Println(a, b, nums)
-    }
-    ```
-
-=== "Swift"
-
-    ```swift title=""
-    func algorithm(n: Int) {
-        let a = 0 // O(1)
-        let b = Array(repeating: 0, count: 10000) // O(1)
-        if n > 10 {
-            let nums = Array(repeating: 0, count: n) // O(n)
-        }
-    }
-    ```
-
-=== "JS"
-
-    ```javascript title=""
-    function algorithm(n) {
-        const a = 0;                   // O(1)
-        const b = new Array(10000);    // O(1)
-        if (n > 10) {
-            const nums = new Array(n); // O(n)
-        }
-    }
-    ```
-
-=== "TS"
-
-    ```typescript title=""
-    function algorithm(n: number): void {
-        const a = 0;                   // O(1)
-        const b = new Array(10000);    // O(1)
-        if (n > 10) {
-            const nums = new Array(n); // O(n)
-        }
-    }
-    ```
-
-=== "Dart"
-
-    ```dart title=""
-    void algorithm(int n) {
-      int a = 0;                            // O(1)
-      List<int> b = List.filled(10000, 0);  // O(1)
-      if (n > 10) {
-        List<int> nums = List.filled(n, 0); // O(n)
-      }
-    }
-    ```
-
-=== "Rust"
-
-    ```rust title=""
-    fn algorithm(n: i32) {
-        let a = 0;                              // O(1)
-        let b = [0; 10000];                     // O(1)
-        if n > 10 {
-            let nums = vec![0; n as usize];     // O(n)
-        }
-    }
-    ```
-
-=== "C"
-
-    ```c title=""
-    void algorithm(int n) {
-        int a = 0;               // O(1)
-        int b[10000];            // O(1)
-        if (n > 10)
-            int nums[n] = {0};   // O(n)
-    }
-    ```
-
-=== "Kotlin"
-
-    ```kotlin title=""
-    fun algorithm(n: Int) {
-        val a = 0                    // O(1)
-        val b = IntArray(10000)      // O(1)
-        if (n > 10) {
-            val nums = IntArray(n)   // O(n)
-        }
-    }
-    ```
-
-=== "Ruby"
-
-    ```ruby title=""
-    def algorithm(n)
-        a = 0                           # O(1)
-        b = Array.new(10000)            # O(1)
-        nums = Array.new(n) if n > 10   # O(n)
-    end
-    ```
-
-**再帰関数では、スタックフレームを数え忘れないよう注意が必要です**。次のコードを見てください。
-
-=== "Python"
-
-    ```python title=""
-    def function() -> int:
-        # 何らかの処理を実行
-        return 0
-
-    def loop(n: int):
-        """ループの空間計算量は O(1)"""
-        for _ in range(n):
-            function()
-
-    def recur(n: int):
-        """再帰の空間計算量は O(n)"""
-        if n == 1:
-            return
-        return recur(n - 1)
-    ```
-
-=== "C++"
-
-    ```cpp title=""
-    int func() {
-        // 何らかの処理を実行
-        return 0;
-    }
-    /* ループの空間計算量は O(1) */
-    void loop(int n) {
-        for (int i = 0; i < n; i++) {
-            func();
-        }
-    }
-    /* 再帰の空間計算量は O(n) */
-    void recur(int n) {
-        if (n == 1) return;
-        recur(n - 1);
-    }
-    ```
-
-=== "Java"
-
-    ```java title=""
-    int function() {
-        // 何らかの処理を実行
-        return 0;
-    }
-    /* ループの空間計算量は O(1) */
-    void loop(int n) {
-        for (int i = 0; i < n; i++) {
-            function();
-        }
-    }
-    /* 再帰の空間計算量は O(n) */
-    void recur(int n) {
-        if (n == 1) return;
-        recur(n - 1);
-    }
-    ```
-
-=== "C#"
-
-    ```csharp title=""
-    int Function() {
-        // 何らかの処理を実行
-        return 0;
-    }
-    /* ループの空間計算量は O(1) */
-    void Loop(int n) {
-        for (int i = 0; i < n; i++) {
-            Function();
-        }
-    }
-    /* 再帰の空間計算量は O(n) */
-    int Recur(int n) {
-        if (n == 1) return 1;
-        return Recur(n - 1);
-    }
-    ```
-
-=== "Go"
-
-    ```go title=""
-    func function() int {
-        // 何らかの処理を実行
-        return 0
-    }
-    
-    /* ループの空間計算量は O(1) */
-    func loop(n int) {
-        for i := 0; i < n; i++ {
-            function()
-        }
-    }
-    
-    /* 再帰の空間計算量は O(n) */
-    func recur(n int) {
-        if n == 1 {
-            return
-        }
-        recur(n - 1)
-    }
-    ```
-
-=== "Swift"
-
-    ```swift title=""
-    @discardableResult
-    func function() -> Int {
-        // 何らかの処理を実行
-        return 0
-    }
-
-    /* ループの空間計算量は O(1) */
-    func loop(n: Int) {
-        for _ in 0 ..< n {
-            function()
-        }
-    }
-
-    /* 再帰の空間計算量は O(n) */
-    func recur(n: Int) {
-        if n == 1 {
-            return
-        }
-        recur(n: n - 1)
-    }
-    ```
-
-=== "JS"
-
-    ```javascript title=""
-    function constFunc() {
-        // 何らかの処理を実行
-        return 0;
-    }
-    /* ループの空間計算量は O(1) */
-    function loop(n) {
-        for (let i = 0; i < n; i++) {
-            constFunc();
-        }
-    }
-    /* 再帰の空間計算量は O(n) */
-    function recur(n) {
-        if (n === 1) return;
-        return recur(n - 1);
-    }
-    ```
-
-=== "TS"
-
-    ```typescript title=""
-    function constFunc(): number {
-        // 何らかの処理を実行
-        return 0;
-    }
-    /* ループの空間計算量は O(1) */
-    function loop(n: number): void {
-        for (let i = 0; i < n; i++) {
-            constFunc();
-        }
-    }
-    /* 再帰の空間計算量は O(n) */
-    function recur(n: number): void {
-        if (n === 1) return;
-        return recur(n - 1);
-    }
-    ```
-
-=== "Dart"
-
-    ```dart title=""
-    int function() {
-      // 何らかの処理を実行
-      return 0;
-    }
-    /* ループの空間計算量は O(1) */
-    void loop(int n) {
-      for (int i = 0; i < n; i++) {
-        function();
-      }
-    }
-    /* 再帰の空間計算量は O(n) */
-    void recur(int n) {
-      if (n == 1) return;
-      recur(n - 1);
-    }
-    ```
-
-=== "Rust"
-
-    ```rust title=""
-    fn function() -> i32 {
-        // 何らかの処理を実行
-        return 0;
-    }
-    /* ループの空間計算量は O(1) */
-    fn loop(n: i32) {
-        for i in 0..n {
-            function();
-        }
-    }
-    /* 再帰の空間計算量は O(n) */
-    fn recur(n: i32) {
-        if n == 1 {
-            return;
-        }
-        recur(n - 1);
-    }
-    ```
-
-=== "C"
-
-    ```c title=""
-    int func() {
-        // 何らかの処理を実行
-        return 0;
-    }
-    /* ループの空間計算量は O(1) */
-    void loop(int n) {
-        for (int i = 0; i < n; i++) {
-            func();
-        }
-    }
-    /* 再帰の空間計算量は O(n) */
-    void recur(int n) {
-        if (n == 1) return;
-        recur(n - 1);
-    }
-    ```
-
-=== "Kotlin"
-
-    ```kotlin title=""
-    fun function(): Int {
-        // 何らかの処理を実行
-        return 0
-    }
-    /* ループの空間計算量は O(1) */
-    fun loop(n: Int) {
-        for (i in 0..<n) {
-            function()
-        }
-    }
-    /* 再帰の空間計算量は O(n) */
-    fun recur(n: Int) {
-        if (n == 1) return
-        return recur(n - 1)
-    }
-    ```
-
-=== "Ruby"
-
-    ```ruby title=""
-    def function
-        # 何らかの処理を実行
-        0
-    end
-
-    ### ループの空間計算量は O(1) ###
-    def loop(n)
-        (0...n).each { function }
-    end
-
-    ### 再帰の空間計算量は O(n) ###
-    def recur(n)
-        return if n == 1
-        recur(n - 1)
-    end
-    ```
-
-関数 `loop()` と `recur()` の時間計算量はどちらも $O(n)$ ですが、空間計算量は異なります。
-
-- `loop()` は `function()` を $n$ 回呼びますが、毎回戻ってスタックフレームを解放するため、空間計算量は $O(1)$ のままです。
-- 再帰関数 `recur()` では、戻っていない `recur()` が同時に $n$ 個存在するため、スタックフレームに $O(n)$ の空間を使います。
-
-## 代表的な種類
-
-入力の大きさを $n$ とし、代表的な空間計算量を小さい順に下図に示します。
+入力データのサイズを $n$ とします。次の図に代表的な空間計算量を小さい順に示します。
 
 $$
 \begin{aligned}
 & O(1) < O(\log n) < O(n) < O(n^2) < O(2^n) \newline
-& \text{定数} < \text{対数} < \text{線形} < \text{二乗} < \text{指数}
+& \text{定数オーダー} < \text{対数オーダー} < \text{線形オーダー} < \text{二次オーダー} < \text{指数オーダー}
 \end{aligned}
 $$
 
 ![代表的な空間計算量](space_complexity.assets/space_complexity_common_types.svg)
 
-### 定数のオーダー $O(1)$
+### 定数オーダー $O(1)$
 
-定数のオーダーは、入力の大きさ $n$ によって個数が変わらない定数、変数、オブジェクトによく見られます。
+定数、変数、オブジェクトなどの個数が入力サイズ $n$ に依存しない場合には、定数オーダーがよく現れます。
 
-ループ内の変数の初期化や関数呼び出しで使ったメモリは、次の反復に入ると解放され、累積しないため、空間計算量は $O(1)$ のままです。
+ループ内で変数を初期化したり関数を呼び出したりして使用したメモリは、次の反復に移ると解放されます。使用量は累積せず、空間計算量は $O(1)$ のままです。
 
 ```src
 [file]{space_complexity}-[class]{}-[func]{constant}
 ```
 
-### 線形のオーダー $O(n)$
+### 線形オーダー $O(n)$
 
-線形のオーダーは、要素数が $n$ に比例する配列、連結リスト、スタック、キューなどによく見られます。
+配列、連結リスト、スタック、キューなどの要素数が $n$ に比例する場合には、線形オーダーがよく現れます。
 
 ```src
 [file]{space_complexity}-[class]{}-[func]{linear}
 ```
 
-下図の関数は再帰深度が $n$ で、まだ戻っていない `linear_recur()` が同時に $n$ 個存在するため、スタックフレームに $O(n)$ の空間を使います。
+次の図のように、この関数の再帰の深さは $n$ です。つまり、まだ戻っていない `linear_recur()` の呼び出しが同時に $n$ 個あり、$O(n)$ のスタックフレーム領域を使います。
 
 ```src
 [file]{space_complexity}-[class]{}-[func]{linear_recur}
 ```
 
-![再帰関数による線形の空間計算量](space_complexity.assets/space_complexity_recursive_linear.svg)
+![再帰関数による線形オーダーの空間計算量](space_complexity.assets/space_complexity_recursive_linear.svg)
 
-### 二乗のオーダー $O(n^2)$
+### 二次オーダー $O(n^2)$
 
-二乗のオーダーは、要素数が $n$ の二乗に比例する行列やグラフによく見られます。
+行列やグラフなどで要素数が $n$ の二乗に比例する場合には、二次オーダーがよく現れます。
 
 ```src
 [file]{space_complexity}-[class]{}-[func]{quadratic}
 ```
 
-下図の関数は再帰深度が $n$ で、各呼び出しで長さ $n$、$n-1$、$\dots$、$2$、$1$ の配列を初期化します。平均の長さは $n / 2$ なので、全体では $O(n^2)$ の空間を使います。
+次の図のように、この関数の再帰の深さは $n$ です。各段で配列を初期化し、その長さは順に $n$、$n-1$、$\dots$、$2$、$1$ です。平均の長さは $n / 2$ なので、全体で $O(n^2)$ の領域を使います。
 
 ```src
 [file]{space_complexity}-[class]{}-[func]{quadratic_recur}
 ```
 
-![再帰関数による二乗の空間計算量](space_complexity.assets/space_complexity_recursive_quadratic.svg)
+![再帰関数による二次オーダーの空間計算量](space_complexity.assets/space_complexity_recursive_quadratic.svg)
 
-### 指数のオーダー $O(2^n)$
+### 指数オーダー $O(2^n)$
 
-指数のオーダーは二分木によく見られます。下図の、層数が $n$ の「パーフェクト二分木」はノード数が $2^n - 1$ で、$O(2^n)$ の空間を使います。
+二分木では指数オーダーがよく現れます。次の図のように、$n$ 段すべてが埋まった完全二分木のノード数は $2^n - 1$ で、$O(2^n)$ の領域を使います。
 
 ```src
 [file]{space_complexity}-[class]{}-[func]{build_tree}
 ```
 
-![パーフェクト二分木による指数の空間計算量](space_complexity.assets/space_complexity_exponential.svg)
+![全段が埋まった完全二分木の指数オーダーの空間計算量](space_complexity.assets/space_complexity_exponential.svg)
 
-### 対数のオーダー $O(\log n)$
+### 対数オーダー $O(\log n)$
 
-対数のオーダーは分割統治によく見られます。たとえばマージソートは、長さ $n$ の配列を各再帰で中央から半分に分け、高さ $\log n$ の再帰木を作るため、スタックフレームに $O(\log n)$ の空間を使います。
+分割統治法では対数オーダーがよく現れます。例えばマージソートでは、長さ $n$ の配列を入力し、再帰のたびに中央で半分に分けます。再帰木の高さは $\log n$ となり、スタックフレーム領域は $O(\log n)$ です。
 
-数値から文字列への変換も例になります。正の整数 $n$ の桁数は $\lfloor \log_{10} n \rfloor + 1$ なので、文字列の長さも $\lfloor \log_{10} n \rfloor + 1$ です。したがって、空間計算量は $O(\log_{10} n + 1) = O(\log n)$ です。
+数値を文字列に変換する場合も例に挙げられます。入力が正整数 $n$ なら桁数は $\lfloor \log_{10} n \rfloor + 1$ なので、対応する文字列の長さは $\lfloor \log_{10} n \rfloor + 1$ です。したがって空間計算量は $O(\log_{10} n + 1) = O(\log n)$ です。
 
 ## 時間と空間のトレードオフ
 
-理想的には、時間計算量も空間計算量も最適にしたいところです。しかし実際には、両方を同時に最適化するのは非常に難しいことが多いです。
+理想は、アルゴリズムの時間計算量と空間計算量をともに最良にすることです。しかし実際には、両方を同時に最適化することはたいてい困難です。
 
-**時間計算量を減らすには、空間計算量を増やす必要があることが多く、その逆も同様です**。メモリを使って実行を速くする考え方を「空間を使って時間を節約する」、その逆を「時間を使って空間を節約する」と呼びます。
+**時間計算量を小さくするには空間計算量の増加を受け入れる必要があることが多く、その逆も同様です**。メモリを多く使って実行を速める考え方を「空間を使って時間を節約する」といい、その逆を「時間を使って空間を節約する」といいます。
 
-どちらを選ぶかは、何を重視するかによります。多くの場合、空間より時間の方が貴重なため、空間を使って時間を節約する戦略が一般的です。ただし、データ量が非常に多い場合は、空間計算量を抑えることも重要です。
+どちらを選ぶかは、何を重視するかによります。多くの場合、メモリより時間が貴重なので、空間を使って時間を節約するほうが一般的です。もちろん、データ量が非常に大きいときは、空間計算量を抑えることも重要です。

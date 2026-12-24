@@ -1,0 +1,69 @@
+{
+  "animations": {
+    "hanota-f3": {
+      "kind": "source-frames",
+      "states": [
+        {
+          "frame_id": "source-335",
+          "id": "step-1"
+        },
+        {
+          "frame_id": "source-336",
+          "id": "step-2"
+        },
+        {
+          "frame_id": "source-337",
+          "id": "step-3"
+        },
+        {
+          "frame_id": "source-338",
+          "id": "step-4"
+        }
+      ]
+    }
+  },
+  "context": [
+    "The pegs are A, B, and C from left to right. Move all three disks from A to C. Each move transfers one top disk, and a larger disk cannot sit on a smaller one. The peg contents below are listed from bottom to top.",
+    "Green represents the large disk, blue the medium disk, and orange the small disk. A solid teal outline groups the medium and small disks into a size-two subproblem, f(2). Each disk must still move separately."
+  ],
+  "description": [
+    "Four frames show the starting point and the end of each stage. Each f(2) stage takes three legal one-disk moves, with one move of the large disk between them, for a total of seven. Player step numbers count frames rather than cumulative disk moves."
+  ],
+  "frames": [
+    {
+      "announcement": "Treat the top two disks on A as a subproblem of size two.",
+      "book_path": "chapter_divide_and_conquer/hanota_problem.assets/hanota_f3_step1.png",
+      "explanation": "Initially A=[large disk, medium disk, small disk], B=[], and C=[]. No move has been made. To uncover the large bottom disk, first transfer the medium and small disks inside the teal outline from A to B. In this f(2) subproblem, B is the destination and C is the auxiliary peg.",
+      "id": "source-335",
+      "key_state": "No moves yet. From bottom to top, A holds the large, medium, and small disks. B and C are empty.",
+      "title": "Treat the top two disks as a subproblem"
+    },
+    {
+      "announcement": "Using peg C, transfer the top two disks from A to B in three one-disk moves.",
+      "book_path": "chapter_divide_and_conquer/hanota_problem.assets/hanota_f3_step2.png",
+      "explanation": "In the first f(2) stage, A is the source, C the auxiliary peg, and B the destination. Move the small disk A→C, the medium disk A→B, and the small disk C→B. Three one-disk moves are complete. Now A=[large disk], B=[medium disk, small disk], and C=[]. The teal outline moves to B with the medium and small disks. The frame shows the end of the stage, omitting the three individual moves.",
+      "id": "source-336",
+      "key_state": "Three one-disk moves are complete. A holds the large disk. B holds the medium disk below the small disk. C is empty.",
+      "title": "Complete the two-disk subproblem from A to B"
+    },
+    {
+      "announcement": "Move the remaining disk, the largest, directly from A to C.",
+      "book_path": "chapter_divide_and_conquer/hanota_problem.assets/hanota_f3_step3.png",
+      "explanation": "The two smaller disks are on B. The large disk on A is exposed, and C is empty, so move it from A to C. Now A=[], B=[medium disk, small disk], and C=[large disk]. Four one-disk moves are complete. The teal outline still surrounds the medium and small disks on B.",
+      "id": "source-337",
+      "key_state": "Four one-disk moves are complete. A is empty, B holds the medium disk below the small disk, and C holds the large disk.",
+      "title": "Move the largest disk from A to C"
+    },
+    {
+      "announcement": "Using A, transfer the two disks from B to C in three more one-disk moves. The seventh move completes the transfer.",
+      "book_path": "chapter_divide_and_conquer/hanota_problem.assets/hanota_f3_step4.png",
+      "explanation": "In the second f(2) stage, B is the source, A the auxiliary peg, and C the destination. Move the small disk B→A, the medium disk B→C, and the small disk A→C. Now A=[], B=[], and C=[large disk, medium disk, small disk]. Seven one-disk moves complete the transfer. The teal outline surrounds the medium and small disks on C.",
+      "id": "source-338",
+      "key_state": "Seven one-disk moves are complete. A and B are empty, and C holds the large, medium, and small disks from bottom to top. The transfer is complete.",
+      "title": "Complete the two-disk subproblem from B to C"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "Move the top two disks to B, move the largest disk to C, then move the two disks from B to C. These three stages take seven one-disk moves in all.",
+  "title": "Divide and conquer for the three-disk Tower of Hanoi"
+}

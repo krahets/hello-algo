@@ -1,0 +1,438 @@
+{
+  "animations": {
+    "heap-push": {
+      "kind": "source-frames",
+      "states": [
+        {
+          "frame_id": "source-143",
+          "id": "step-1"
+        },
+        {
+          "frame_id": "source-144",
+          "id": "step-2"
+        },
+        {
+          "frame_id": "source-145",
+          "id": "step-3"
+        },
+        {
+          "frame_id": "source-146",
+          "id": "step-4"
+        },
+        {
+          "frame_id": "source-147",
+          "id": "step-5"
+        },
+        {
+          "frame_id": "source-148",
+          "id": "step-6"
+        },
+        {
+          "frame_id": "source-149",
+          "id": "step-7"
+        },
+        {
+          "frame_id": "source-150",
+          "id": "step-8"
+        },
+        {
+          "frame_id": "source-151",
+          "id": "step-9"
+        }
+      ]
+    }
+  },
+  "context": [
+    "The example starts with 12 elements and a root value of 9 at index 0. The new element is 7. Another 7, already at index 4, stays there throughout. The role column in each table distinguishes the two.",
+    "The tree and array show the same storage. The array stores nodes in level order, from top to bottom and left to right within each level, starting at index 0. For a non-root position i, the parent index is (i−1)/2 rounded down. The child indices are 2i+1 and 2i+2. An out-of-bounds index means that child is absent. Indices distinguish nodes with equal values."
+  ],
+  "description": [
+    "First append the new element to the level-order array to preserve the complete binary tree shape. Then sift upward along the parent path. Swap only when the current value is greater than its parent. Stop as soon as it is no greater than its parent or reaches the root. In this example, the new 7 rises along indices 12 → 5 → 2 in two swaps.",
+    "Each storage table is titled by operation and step. A new table appears only when the array changes. Steps that only compare, stop, or clear highlighting refer by full title to the table with the same contents. Each step still gives the current size, root, and operation."
+  ],
+  "frames": [
+    {
+      "announcement": "The new 7 is still outside the heap, and the original 7 is at index 4.",
+      "book_path": "chapter_heap/heap.assets/heap_push_step1.png",
+      "explanation": "There are 12 entries, with 9 at the root. The new 7 is still outside the heap. The original 7 at index 4 is the right child of the 8 at index 1. The two 7s are distinct elements.",
+      "id": "source-143",
+      "key_state": "There are 12 entries, with 9 at the root. The new 7 is still outside the heap, and the original 7 is at index 4.",
+      "state_tables": [
+        {
+          "caption": "Push, step 1: initial array of 12 elements",
+          "headers": [
+            "Array index",
+            "Value",
+            "Role in this operation"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "0",
+              "9",
+              "—"
+            ],
+            [
+              "1",
+              "8",
+              "—"
+            ],
+            [
+              "2",
+              "6",
+              "—"
+            ],
+            [
+              "3",
+              "6",
+              "—"
+            ],
+            [
+              "4",
+              "7",
+              "Original 7"
+            ],
+            [
+              "5",
+              "5",
+              "—"
+            ],
+            [
+              "6",
+              "2",
+              "—"
+            ],
+            [
+              "7",
+              "1",
+              "—"
+            ],
+            [
+              "8",
+              "4",
+              "—"
+            ],
+            [
+              "9",
+              "3",
+              "—"
+            ],
+            [
+              "10",
+              "6",
+              "—"
+            ],
+            [
+              "11",
+              "2",
+              "—"
+            ]
+          ]
+        }
+      ],
+      "title": "Prepare to insert a new 7"
+    },
+    {
+      "announcement": "Append the new 7 at index 12 as the right child of index 5.",
+      "book_path": "chapter_heap/heap.assets/heap_push_step2.png",
+      "explanation": "There are now 13 entries, with 9 at the root. Append the new 7 at index 12 as the right child of the 5 at index 5. The tree is still complete, but 7 exceeds its parent, 5, and must sift up.",
+      "id": "source-144",
+      "key_state": "There are 13 entries, with 9 at the root. The new 7 is appended at index 12 as the right child of index 5. The original 7 remains at index 4.",
+      "state_tables": [
+        {
+          "caption": "Push, step 2: array of 13 elements after appending the new 7",
+          "headers": [
+            "Array index",
+            "Value",
+            "Role in this operation"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "0",
+              "9",
+              "—"
+            ],
+            [
+              "1",
+              "8",
+              "—"
+            ],
+            [
+              "2",
+              "6",
+              "—"
+            ],
+            [
+              "3",
+              "6",
+              "—"
+            ],
+            [
+              "4",
+              "7",
+              "Original 7"
+            ],
+            [
+              "5",
+              "5",
+              "—"
+            ],
+            [
+              "6",
+              "2",
+              "—"
+            ],
+            [
+              "7",
+              "1",
+              "—"
+            ],
+            [
+              "8",
+              "4",
+              "—"
+            ],
+            [
+              "9",
+              "3",
+              "—"
+            ],
+            [
+              "10",
+              "6",
+              "—"
+            ],
+            [
+              "11",
+              "2",
+              "—"
+            ],
+            [
+              "12",
+              "7",
+              "Newly inserted 7"
+            ]
+          ]
+        }
+      ],
+      "title": "Append 7 to the end"
+    },
+    {
+      "announcement": "Compare the new 7 at index 12 with its parent, 5 at index 5. Since 7 > 5, a swap is pending.",
+      "book_path": "chapter_heap/heap.assets/heap_push_step3.png",
+      "explanation": "There are 13 entries, with 9 at the root. Compare the new 7 at index 12 with its parent, 5 at index 5. Since 7 > 5, they need to swap. This step only compares them. For the unchanged array, see “Push, step 2: array of 13 elements after appending the new 7.”",
+      "id": "source-145",
+      "key_state": "There are 13 entries, with 9 at the root. Compare the new 7 at index 12 with its parent, 5 at index 5. Since 7 > 5, a swap is pending. The original 7 remains at index 4.",
+      "title": "Compare indices 12 and 5"
+    },
+    {
+      "announcement": "Swap indices 12 and 5: the new 7 rises to index 5, and 5 moves down to index 12.",
+      "book_path": "chapter_heap/heap.assets/heap_push_step4.png",
+      "explanation": "There are 13 entries, with 9 at the root. For the first upward swap, exchange the new 7 at index 12 with 5 at index 5. The new 7 rises to index 5, and the displaced 5 moves to index 12. The original 7 remains at index 4.",
+      "id": "source-146",
+      "key_state": "There are 13 entries, with 9 at the root. Swap indices 12 and 5: the new 7 rises to index 5, and 5 moves down to index 12. The original 7 remains at index 4.",
+      "state_tables": [
+        {
+          "caption": "Push, step 4: array after the first upward swap",
+          "headers": [
+            "Array index",
+            "Value",
+            "Role in this operation"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "0",
+              "9",
+              "—"
+            ],
+            [
+              "1",
+              "8",
+              "—"
+            ],
+            [
+              "2",
+              "6",
+              "—"
+            ],
+            [
+              "3",
+              "6",
+              "—"
+            ],
+            [
+              "4",
+              "7",
+              "Original 7"
+            ],
+            [
+              "5",
+              "7",
+              "Newly inserted 7"
+            ],
+            [
+              "6",
+              "2",
+              "—"
+            ],
+            [
+              "7",
+              "1",
+              "—"
+            ],
+            [
+              "8",
+              "4",
+              "—"
+            ],
+            [
+              "9",
+              "3",
+              "—"
+            ],
+            [
+              "10",
+              "6",
+              "—"
+            ],
+            [
+              "11",
+              "2",
+              "—"
+            ],
+            [
+              "12",
+              "5",
+              "—"
+            ]
+          ]
+        }
+      ],
+      "title": "Swap indices 12 and 5"
+    },
+    {
+      "announcement": "Compare the new 7 at index 5 with its parent, 6 at index 2. Since 7 > 6, a swap is pending.",
+      "book_path": "chapter_heap/heap.assets/heap_push_step5.png",
+      "explanation": "There are 13 entries, with 9 at the root. Compare the new 7 at index 5 with its parent, 6 at index 2. Since 7 > 6, it must continue upward. No swap has occurred in this step. For the unchanged array, see “Push, step 4: array after the first upward swap.”",
+      "id": "source-147",
+      "key_state": "There are 13 entries, with 9 at the root. Compare the new 7 at index 5 with its parent, 6 at index 2. Since 7 > 6, a swap is pending. The original 7 remains at index 4.",
+      "title": "Compare indices 5 and 2"
+    },
+    {
+      "announcement": "Swap indices 5 and 2: the new 7 rises to index 2, and 6 moves down to index 5.",
+      "book_path": "chapter_heap/heap.assets/heap_push_step6.png",
+      "explanation": "There are 13 entries, with 9 at the root. For the second upward swap, exchange the new 7 at index 5 with 6 at index 2. The new 7 rises to index 2, and the displaced 6 moves down to index 5. Next, check the root.",
+      "id": "source-148",
+      "key_state": "There are 13 entries, with 9 at the root. Swap indices 5 and 2: the new 7 rises to index 2, and 6 moves down to index 5. The original 7 remains at index 4.",
+      "state_tables": [
+        {
+          "caption": "Push, step 6: array after the second upward swap",
+          "headers": [
+            "Array index",
+            "Value",
+            "Role in this operation"
+          ],
+          "row_header": 0,
+          "rows": [
+            [
+              "0",
+              "9",
+              "—"
+            ],
+            [
+              "1",
+              "8",
+              "—"
+            ],
+            [
+              "2",
+              "7",
+              "Newly inserted 7"
+            ],
+            [
+              "3",
+              "6",
+              "—"
+            ],
+            [
+              "4",
+              "7",
+              "Original 7"
+            ],
+            [
+              "5",
+              "6",
+              "—"
+            ],
+            [
+              "6",
+              "2",
+              "—"
+            ],
+            [
+              "7",
+              "1",
+              "—"
+            ],
+            [
+              "8",
+              "4",
+              "—"
+            ],
+            [
+              "9",
+              "3",
+              "—"
+            ],
+            [
+              "10",
+              "6",
+              "—"
+            ],
+            [
+              "11",
+              "2",
+              "—"
+            ],
+            [
+              "12",
+              "5",
+              "—"
+            ]
+          ]
+        }
+      ],
+      "title": "Swap indices 5 and 2"
+    },
+    {
+      "announcement": "Compare the new 7 at index 2 with 9 at root index 0. Since 9 > 7, no swap is needed.",
+      "book_path": "chapter_heap/heap.assets/heap_push_step7.png",
+      "explanation": "There are 13 entries, with 9 at the root. Compare the new 7 at index 2 with its parent, the 9 at root index 0. Since 9 > 7, the parent is at least as large as its child, and no swap is needed. For the unchanged array, see “Push, step 6: array after the second upward swap.”",
+      "id": "source-149",
+      "key_state": "There are 13 entries, with 9 at the root. Compare the new 7 at index 2 with 9 at root index 0. Since 9 > 7, no swap is needed. The original 7 remains at index 4.",
+      "title": "Compare index 2 with the root"
+    },
+    {
+      "announcement": "The root, 9, exceeds the new 7, so sifting stops at index 2.",
+      "book_path": "chapter_heap/heap.assets/heap_push_step8.png",
+      "explanation": "There are 13 entries, with 9 at the root. The new 7 stops at index 2 because the root, 9, is larger. No further swap occurs. For the unchanged array, see “Push, step 6: array after the second upward swap.”",
+      "id": "source-150",
+      "key_state": "There are 13 entries, with 9 at the root. The root, 9, exceeds the new 7, so sifting stops at index 2. The original 7 remains at index 4.",
+      "title": "Stop sifting up"
+    },
+    {
+      "announcement": "Insertion complete: there are 13 entries, with 9 at the root, the new 7 at index 2, and the original 7 at index 4.",
+      "book_path": "chapter_heap/heap.assets/heap_push_step9.png",
+      "explanation": "There are 13 entries, with 9 at the root. Clear the comparison highlights to finish the insertion. The new 7 is at index 2, the original 7 is at index 4, and the displaced 5 is at the last index, 12. All 13 entries satisfy the max-heap property again. For the unchanged array, see “Push, step 6: array after the second upward swap.”",
+      "id": "source-151",
+      "key_state": "There are 13 entries, with 9 at the root. All 13 elements satisfy the max-heap property. The new 7 is at index 2, and the original 7 remains at index 4.",
+      "title": "Insertion complete"
+    }
+  ],
+  "result": "The new 7 rises along indices 12→5→2 in two swaps. The original 7 stays at index 4 throughout.",
+  "schema_version": 2,
+  "summary": "Append the new element, then compare and swap it with successive parents to restore the max-heap.",
+  "title": "Inserting an element into a max-heap"
+}

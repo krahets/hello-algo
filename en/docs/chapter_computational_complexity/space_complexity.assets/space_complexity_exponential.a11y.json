@@ -1,0 +1,47 @@
+{
+  "context": [
+    "The integer n is positive. The figure shows the tree constructed and retained by build_tree. Each circle represents a node that takes constant space. Arrows connect a parent to its left and right children. A brace on the right is labeled “n levels.”"
+  ],
+  "description": [
+    "The figure shows the first three levels. Eight arrows extend from the four nodes at level 3 to ellipses, indicating further expansion. The right column, “Nodes per level,” lists 2⁰, 2¹, 2², …, 2ⁿ⁻¹. The table adds the level numbers, the decimal values of the first few terms, and a reading of the final power."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_computational_complexity/space_complexity.assets/space_complexity_exponential.png",
+      "explanation": "At the bottom, the level counts add up to 2⁰ + 2¹ + 2² + … + 2ⁿ⁻¹ = 2ⁿ − 1, or two to the power n, minus one. Left and right pointers keep the new nodes attached to the tree after the calls that created them return. All these nodes therefore occupy memory at the same time. Although the call stack has only O(n) depth, the whole tree requires O(2ⁿ) space. The arrow at the bottom points to this conclusion.",
+      "id": "source-37",
+      "title": "Space needed to store a perfect binary tree with n levels"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "To find the space needed for an entire perfect binary tree with n levels, count all the nodes retained in memory as well as the recursive call stack.",
+  "tables": [
+    {
+      "caption": "Nodes at each level of a perfect binary tree",
+      "headers": [
+        "Level (root at level 1)",
+        "Number of nodes"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "1",
+          "2⁰ = 1"
+        ],
+        [
+          "2",
+          "2¹ = 2"
+        ],
+        [
+          "3",
+          "2² = 4"
+        ],
+        [
+          "n",
+          "2ⁿ⁻¹, or two raised to the power n−1"
+        ]
+      ]
+    }
+  ],
+  "title": "Space needed to store a perfect binary tree with n levels"
+}

@@ -1,0 +1,58 @@
+{
+  "context": [
+    "The input is [7, 3, 2, 6, 0, 1, 5, 4]. Each split divides the array in half by position, regardless of the values. Splitting stops when a subarray has length 1 because a single element is already sorted."
+  ],
+  "description": [],
+  "frames": [
+    {
+      "book_path": "chapter_sorting/merge_sort.assets/merge_sort_overview.png",
+      "explanation": "In the upper half, three levels of splits produce 8 single-element subarrays, triggering the base case. In the lower half, the subarrays are merged in pairs from the bottom up. Each merge starts with two subarrays already sorted in ascending order. Compare the first remaining element on each side and place the smaller one in the output range. When one side runs out, append the rest of the other side. This keeps each merged result sorted. The crossing arrows in the lower half trace where each element goes in the next merged result. They do not represent pairwise swaps in place.",
+      "id": "source-273",
+      "title": "Splitting and merging in merge sort"
+    }
+  ],
+  "result": "The figure shows data dependencies side by side at each level of the recursion tree. The code in this section processes the entire left branch, then the right branch, and finally merges their results.",
+  "schema_version": 2,
+  "summary": "Recursively split the array at its midpoint until each subarray contains one element. Then merge adjacent sorted subarrays level by level to obtain the complete sorted array.",
+  "tables": [
+    {
+      "caption": "Subarrays at each level, with semicolons separating subarrays",
+      "headers": [
+        "Stage",
+        "Subarrays"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "Input",
+          "[7, 3, 2, 6, 0, 1, 5, 4]"
+        ],
+        [
+          "Split into subarrays of length 4",
+          "[7, 3, 2, 6]; [0, 1, 5, 4]"
+        ],
+        [
+          "Split into subarrays of length 2",
+          "[7, 3]; [2, 6]; [0, 1]; [5, 4]"
+        ],
+        [
+          "Single elements: stop splitting",
+          "[7]; [3]; [2]; [6]; [0]; [1]; [5]; [4]"
+        ],
+        [
+          "Merge into subarrays of length 2",
+          "[3, 7]; [2, 6]; [0, 1]; [4, 5]"
+        ],
+        [
+          "Merge into subarrays of length 4",
+          "[2, 3, 6, 7]; [0, 1, 4, 5]"
+        ],
+        [
+          "Merge into an array of length 8",
+          "[0, 1, 2, 3, 4, 5, 6, 7]"
+        ]
+      ]
+    }
+  ],
+  "title": "Splitting and merging in merge sort"
+}

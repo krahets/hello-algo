@@ -6,7 +6,7 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 require_relative '../utils/list_node'
 
-### 実行用コード ###
+### 実行例 ###
 if __FILE__ == $0
   num = 3
   hash_num = num.hash
@@ -18,15 +18,15 @@ if __FILE__ == $0
 
   dec = 3.14159
   hash_dec = dec.hash
-  puts "小数 #{dec} のハッシュ値は #{hash_dec}"
+  puts "浮動小数点数 #{dec} のハッシュ値は #{hash_dec}"
 
   str = "Hello 算法"
   hash_str = str.hash
   puts "文字列 #{str} のハッシュ値は #{hash_str}"
 
-  tup = [12836, '小哈']
-  hash_tup = tup.hash
-  puts "タプル #{tup} のハッシュ値は #{hash_tup}"
+  arr = [12836, '小哈']
+  hash_arr = arr.hash
+  puts "配列 #{arr} のハッシュ値は #{hash_arr}"
 
   obj = ListNode.new(0)
   hash_obj = obj.hash

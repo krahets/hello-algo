@@ -1,0 +1,245 @@
+{
+  "animations": {
+    "merge-sort": {
+      "kind": "source-frames",
+      "states": [
+        {
+          "frame_id": "source-274",
+          "id": "step-1"
+        },
+        {
+          "frame_id": "source-275",
+          "id": "step-2"
+        },
+        {
+          "frame_id": "source-276",
+          "id": "step-3"
+        },
+        {
+          "frame_id": "source-277",
+          "id": "step-4"
+        },
+        {
+          "frame_id": "source-278",
+          "id": "step-5"
+        },
+        {
+          "frame_id": "source-279",
+          "id": "step-6"
+        },
+        {
+          "frame_id": "source-280",
+          "id": "step-7"
+        },
+        {
+          "frame_id": "source-281",
+          "id": "step-8"
+        },
+        {
+          "frame_id": "source-282",
+          "id": "step-9"
+        },
+        {
+          "frame_id": "source-283",
+          "id": "step-10"
+        }
+      ]
+    }
+  },
+  "context": [
+    "The input is the four-element array [7,3,2,6], with indices 0 through 3. Recursively process the left half first, then the right half, and finally merge the two sorted results."
+  ],
+  "description": [
+    "The figure retains subproblems already expanded and results already returned to show the history of recursive calls. These are snapshots at different times, not multiple current versions of the array. A subarray of length 1 returns immediately.",
+    "The “Merge sort calls and returns” table below lists ten records by the step in which they first appear. The full history at step N consists of the records first shown in steps 1 through N. Returned results do not overwrite the input snapshots in the table. To merge, compare the first remaining element from each side and take the smaller one. When one side runs out, append the remainder from the other. The ten steps count illustrated states, not element comparisons."
+  ],
+  "frames": [
+    {
+      "announcement": "Start the top-level merge sort with input [7, 3, 2, 6].",
+      "book_path": "chapter_sorting/merge_sort.assets/merge_sort_step1.png",
+      "explanation": "Start the top-level merge sort on [7, 3, 2, 6]. Neither subproblem has been expanded. For the full history shown, see the record first appearing in step 1 in “Merge sort calls and returns.”",
+      "id": "source-274",
+      "key_state": "The top-level input is [7, 3, 2, 6]. Neither subproblem has been expanded.",
+      "title": "Start sorting four elements"
+    },
+    {
+      "announcement": "Enter the left half [7, 3].",
+      "book_path": "chapter_sorting/merge_sort.assets/merge_sort_step2.png",
+      "explanation": "Following the left-before-right order, enter the left half [7, 3]. The right half [2, 6] has yet to be expanded. For the full history shown, see the records first appearing in steps 1 through 2 in “Merge sort calls and returns.”",
+      "id": "source-275",
+      "key_state": "The left half [7, 3] is being processed. The right half [2, 6] has yet to be expanded.",
+      "title": "Recursively process the left half"
+    },
+    {
+      "announcement": "Enter the single-element array [7] and return immediately.",
+      "book_path": "chapter_sorting/merge_sort.assets/merge_sort_step3.png",
+      "explanation": "Split the left half [7, 3] and enter [7] first. It returns immediately because its length is 1. Neither [3] nor the right half has been expanded. For the full history shown, see the records first appearing in steps 1 through 3 in “Merge sort calls and returns.”",
+      "id": "source-276",
+      "key_state": "On the left, [7] has returned. Neither [3] nor the right half has been expanded.",
+      "title": "Split off the single element 7 on the left"
+    },
+    {
+      "announcement": "Enter the single-element array [3] and return immediately.",
+      "book_path": "chapter_sorting/merge_sort.assets/merge_sort_step4.png",
+      "explanation": "After [7] returns, enter [3] and return immediately. Both single elements on the left are ready to merge. The right half has yet to be expanded. For the full history shown, see the records first appearing in steps 1 through 4 in “Merge sort calls and returns.”",
+      "id": "source-277",
+      "key_state": "Both [7] and [3] on the left have returned and await merging. The right half has yet to be expanded.",
+      "title": "Split off the single element 3 on the left"
+    },
+    {
+      "announcement": "The left merge is complete and returns [3, 7].",
+      "book_path": "chapter_sorting/merge_sort.assets/merge_sort_step5.png",
+      "explanation": "Compare the returned arrays [7] and [3] on the left, merge them into [3, 7], and return. The right half has yet to be expanded. The figure retains [7, 3] as a snapshot of the input to the call. For the full history shown, see the records first appearing in steps 1 through 5 in “Merge sort calls and returns.”",
+      "id": "source-278",
+      "key_state": "The left half has returned [3, 7]. The right half has yet to be expanded.",
+      "title": "Merge the left half into [3,7]"
+    },
+    {
+      "announcement": "The left half is complete. Enter the right half [2, 6].",
+      "book_path": "chapter_sorting/merge_sort.assets/merge_sort_step6.png",
+      "explanation": "The left half has returned the sorted result [3, 7]. Now enter the right half [2, 6]. Its two single-element subproblems have yet to be expanded. For the full history shown, see the records first appearing in steps 1 through 6 in “Merge sort calls and returns.”",
+      "id": "source-279",
+      "key_state": "The left half has returned [3, 7]. Enter the right half [2, 6], whose single-element subproblems have yet to be expanded.",
+      "title": "Recursively process the right half"
+    },
+    {
+      "announcement": "Enter the single-element array [2] and return immediately.",
+      "book_path": "chapter_sorting/merge_sort.assets/merge_sort_step7.png",
+      "explanation": "The left half has returned the sorted result [3, 7]. Split the right half [2, 6], enter [2] first, and return immediately. The call for [6] has yet to be expanded. For the full history shown, see the records first appearing in steps 1 through 7 in “Merge sort calls and returns.”",
+      "id": "source-280",
+      "key_state": "The left half has returned [3, 7]. On the right, [2] has returned, and [6] has yet to be expanded.",
+      "title": "Split off the single element 2 on the right"
+    },
+    {
+      "announcement": "Enter the single-element array [6] and return immediately.",
+      "book_path": "chapter_sorting/merge_sort.assets/merge_sort_step8.png",
+      "explanation": "After [2] returns on the right, enter [6] and return immediately. Both single elements on the right are ready to merge. The left result remains [3, 7]. For the full history shown, see the records first appearing in steps 1 through 8 in “Merge sort calls and returns.”",
+      "id": "source-281",
+      "key_state": "The left half has returned [3, 7]. On the right, both [2] and [6] have returned and await merging.",
+      "title": "Split off the single element 6 on the right"
+    },
+    {
+      "announcement": "The right merge is complete and returns [2, 6].",
+      "book_path": "chapter_sorting/merge_sort.assets/merge_sort_step9.png",
+      "explanation": "Merge the returned arrays [2] and [6] into [2, 6]. The left result [3, 7] and right result [2, 6] are ready for the top-level merge. For the full history shown, see the records first appearing in steps 1 through 9 in “Merge sort calls and returns.”",
+      "id": "source-282",
+      "key_state": "The left and right results [3, 7] and [2, 6] are ready for the top-level merge.",
+      "title": "Merge the right half into [2,6]"
+    },
+    {
+      "announcement": "The top-level merge is complete. The final array is [2, 3, 6, 7].",
+      "book_path": "chapter_sorting/merge_sort.assets/merge_sort_step10.png",
+      "explanation": "At the top level, compare the first remaining elements of [3, 7] and [2, 6]. Take 2, then 3, then 6. The right half is exhausted, so append 7 from the left. The final result is [2, 3, 6, 7], completing the sort. The figure retains every input snapshot and returned result. For the full history shown, see the records first appearing in steps 1 through 10 in “Merge sort calls and returns.”",
+      "id": "source-283",
+      "key_state": "The top-level merge is complete. The final array is [2, 3, 6, 7].",
+      "title": "Merge the left and right halves"
+    }
+  ],
+  "input_tables": [
+    0,
+    1
+  ],
+  "schema_version": 2,
+  "summary": "First sort the left half [7,3] into [3,7], then process the right half [2,6], and finally merge them into [2,3,6,7].",
+  "tables": [
+    {
+      "caption": "Fixed input",
+      "headers": [
+        "Index",
+        "Value"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "0",
+          "7"
+        ],
+        [
+          "1",
+          "3"
+        ],
+        [
+          "2",
+          "2"
+        ],
+        [
+          "3",
+          "6"
+        ]
+      ]
+    },
+    {
+      "caption": "Merge sort calls and returns",
+      "headers": [
+        "Step first shown",
+        "Subproblem or result",
+        "Array",
+        "Meaning"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "1",
+          "Full input",
+          "[7, 3, 2, 6]",
+          "Input snapshot at division"
+        ],
+        [
+          "2",
+          "Left half input",
+          "[7, 3]",
+          "Input snapshot at division"
+        ],
+        [
+          "3",
+          "Single element 7",
+          "[7]",
+          "Single element, return immediately"
+        ],
+        [
+          "4",
+          "Single element 3",
+          "[3]",
+          "Single element, return immediately"
+        ],
+        [
+          "5",
+          "Result returned by the left half",
+          "[3, 7]",
+          "Sorted merge result"
+        ],
+        [
+          "6",
+          "Right half input",
+          "[2, 6]",
+          "Input snapshot at division"
+        ],
+        [
+          "7",
+          "Single element 2",
+          "[2]",
+          "Single element, return immediately"
+        ],
+        [
+          "8",
+          "Single element 6",
+          "[6]",
+          "Single element, return immediately"
+        ],
+        [
+          "9",
+          "Result returned by the right half",
+          "[2, 6]",
+          "Sorted merge result"
+        ],
+        [
+          "10",
+          "Top-level result",
+          "[2, 3, 6, 7]",
+          "Sorted merge result"
+        ]
+      ]
+    }
+  ],
+  "title": "Recursive execution order of merge sort on four elements"
+}

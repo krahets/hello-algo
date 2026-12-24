@@ -1,0 +1,66 @@
+{
+  "context": [
+    "The inputs are the traversals preorder = [3, 9, 2, 1, 7] and inorder = [9, 3, 1, 2, 7], with distinct node values.",
+    "The reconstructed tree has root 3, left child 9, and right child 2. Node 2 has left child 1 and right child 7. Nodes 9, 1, and 7 are leaves."
+  ],
+  "description": [
+    "Beside each of the five nodes is a pair of full-length preorder and inorder arrays. Only the segments for the current subproblem are colored. Unrelated positions are light gray. In each subproblem, teal marks its root, blue its left subtree, and purple its right subtree.",
+    "Light gray cells still belong to the original array but lie outside the current subproblem. At a leaf, the active sequence contains only the root, with both subtree segments empty. The table identifies the root and both segments of each active sequence. Its left and right subtree roots are read from the parent–child edges."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_divide_and_conquer/build_binary_tree_problem.assets/built_tree_overall.png",
+      "explanation": "A node value can have different colors in different subproblems. For example, 2 lies in the purple right-subtree segment of the top-level arrays for root 3. In the arrays for the subtree rooted at 2, it is the teal root element. All five circular nodes in the tree itself are green.",
+      "id": "source-316",
+      "title": "How each subproblem splits preorder and inorder"
+    }
+  ],
+  "result": "Each subproblem follows the same rule: preorder identifies the root, and inorder separates the left and right ranges. Empty intervals on either side of a leaf return null references.",
+  "schema_version": 2,
+  "summary": "Root 3 splits off left leaf 9 and a right subtree rooted at 2. Node 2 splits off left leaf 1 and right leaf 7. Each node is labeled with its active traversal ranges.",
+  "tables": [
+    {
+      "caption": "Active sequences for each nonempty recursive subproblem",
+      "headers": [
+        "Current root",
+        "Active preorder segment: root, left, right",
+        "Active inorder segment: left, root, right",
+        "Left and right subtree roots"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "3",
+          "Root 3, left [9], right [2, 1, 7]",
+          "Left [9], root 3, right [1, 2, 7]",
+          "Left 9, right 2"
+        ],
+        [
+          "9",
+          "Root 9, left empty, right empty",
+          "Left empty, root 9, right empty",
+          "Both empty"
+        ],
+        [
+          "2",
+          "Root 2, left [1], right [7]",
+          "Left [1], root 2, right [7]",
+          "Left 1, right 7"
+        ],
+        [
+          "1",
+          "Root 1, left empty, right empty",
+          "Left empty, root 1, right empty",
+          "Both empty"
+        ],
+        [
+          "7",
+          "Root 7, left empty, right empty",
+          "Left empty, root 7, right empty",
+          "Both empty"
+        ]
+      ]
+    }
+  ],
+  "title": "How each subproblem splits preorder and inorder"
+}

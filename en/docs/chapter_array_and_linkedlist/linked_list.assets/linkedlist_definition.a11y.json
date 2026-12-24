@@ -1,0 +1,15 @@
+{
+  "context": [],
+  "description": [],
+  "frames": [
+    {
+      "book_path": "chapter_array_and_linkedlist/linked_list.assets/linkedlist_definition.png",
+      "explanation": "The list has five nodes. Following next gives 1 → 3 → 2 → 5 → 4 → None. The head is 1, the tail is 4, and None indicates that there is no next node. In the memory grid, nodes 2 and 5 are near the bottom, while tail node 4 is near the top. Node 5's next still points to 4: references determine the logical order regardless of physical location.",
+      "id": "source-50",
+      "title": "Nodes and links in a linked list"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "A logical view and a memory grid show the same linked list. Each node occupies two adjacent cells in the grid, one for its value and the other for its next reference (pointer). The remaining light-colored cells show available space. Cell sizes are schematic.",
+  "title": "Nodes and links in a linked list"
+}

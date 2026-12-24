@@ -1,0 +1,17 @@
+{
+  "context": [],
+  "description": [
+    "On the left is a Python snippet from the text showing the level-order traversal function level_order. A green box highlights the file name binary_tree_bfs.py at the upper left of the code block. On the right, another green box marks the same file in a screenshot of the repository directory. A dotted green line with arrows at both ends connects the labels “Source file name” and “Matching source file.” Two gray arrows point from the labels to the file name above the code on the left and to the matching file on the right."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_preface/suggestions.assets/code_md_to_repo.png",
+      "explanation": "In the repository, open codes, then python, then chapter_tree. The full path is codes/python/chapter_tree/binary_tree_bfs.py. In general, look under codes/<language>/<chapter directory>/<file name>. The text shows the core algorithm. The matching repository file includes test cases and can be read and run. The file name connects the two.",
+      "id": "source-7",
+      "title": "Code in the text and its source file"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "Use the file name above a code block and the language and chapter directories in the repository to find the complete, runnable source.",
+  "title": "Code in the text and its source file"
+}

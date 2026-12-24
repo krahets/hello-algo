@@ -1,0 +1,52 @@
+{
+  "context": [
+    "In both examples, taking the largest denomination, 50, first leaves an amount that can be filled only with many coins of denomination 1. A different choice makes the same amount with fewer coins."
+  ],
+  "description": [
+    "The figure has two rows. From left to right, each shows the available denominations, the target amount, a column labeled “Best greedy solution (local optimum),” and a column labeled “Best dynamic programming solution (global optimum).” Coin icons, plus signs, and multipliers represent the two solutions.",
+    "The table gives the denominations, target amounts, and solutions from the figure. The two coin-count columns give totals obtained by counting the coins in each solution. The original figure does not list those totals separately. The “best” label in the greedy column does not imply a global minimum."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_greedy/greedy_algorithm.assets/coin_change_greedy_vs_dp.png",
+      "explanation": "Greedy selection starts with 50, leaving 10 in the first example and 48 in the second. Each remainder is smaller than the corresponding second denomination, 20 or 49, so only coins of denomination 1 can fill it. The solutions on the right avoid 50 and use substantially fewer coins. This greedy rule cannot be relied on for arbitrary sets of denominations.",
+      "id": "source-460",
+      "title": "Counterexamples to greedy coin change"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "Always choosing the largest usable denomination does not always give the fewest coins. Two counterexamples compare the greedy choices with globally better ways to make change.",
+  "tables": [
+    {
+      "caption": "Comparison of coin change solutions",
+      "headers": [
+        "Denominations",
+        "Target amount",
+        "Greedy solution",
+        "Greedy coin count",
+        "Optimal solution",
+        "Optimal coin count"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "1, 20, 50",
+          "60",
+          "50+1×10",
+          "11",
+          "20×3",
+          "3"
+        ],
+        [
+          "1, 49, 50",
+          "98",
+          "50+1×48",
+          "49",
+          "49×2",
+          "2"
+        ]
+      ]
+    }
+  ],
+  "title": "Counterexamples to greedy coin change"
+}

@@ -6,29 +6,29 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 require_relative '../utils/list_node'
 
-### 실행 코드 ###
+### 실행 예제 ###
 if __FILE__ == $0
   num = 3
   hash_num = num.hash
-  puts "정수 #{num}의 해시값: #{hash_num}"
+  puts "정수 #{num} → 해시값: #{hash_num}"
 
   bol = true
   hash_bol = bol.hash
-  puts "불리언 #{bol}의 해시값: #{hash_bol}"
+  puts "불리언 #{bol} → 해시값: #{hash_bol}"
 
   dec = 3.14159
   hash_dec = dec.hash
-  puts "소수 #{dec}의 해시값: #{hash_dec}"
+  puts "실수 #{dec} → 해시값: #{hash_dec}"
 
   str = "Hello 算法"
   hash_str = str.hash
-  puts "문자열 #{str}의 해시값: #{hash_str}"
+  puts "문자열 #{str} → 해시값: #{hash_str}"
 
-  tup = [12836, '小哈']
-  hash_tup = tup.hash
-  puts "튜플 #{tup}의 해시값: #{hash_tup}"
+  arr = [12836, '小哈']
+  hash_arr = arr.hash
+  puts "배열 #{arr} → 해시값: #{hash_arr}"
 
   obj = ListNode.new(0)
   hash_obj = obj.hash
-  puts "노드 객체 #{obj}의 해시값: #{hash_obj}"
+  puts "노드 객체 #{obj} → 해시값: #{hash_obj}"
 end

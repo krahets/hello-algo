@@ -1,0 +1,78 @@
+{
+  "animations": {
+    "dictionary-search": {
+      "kind": "source-frames",
+      "states": [
+        {
+          "frame_id": "source-10",
+          "id": "step-1"
+        },
+        {
+          "frame_id": "source-11",
+          "id": "step-2"
+        },
+        {
+          "frame_id": "source-12",
+          "id": "step-3"
+        },
+        {
+          "frame_id": "source-13",
+          "id": "step-4"
+        },
+        {
+          "frame_id": "source-14",
+          "id": "step-5"
+        }
+      ]
+    }
+  },
+  "context": [],
+  "description": [
+    "各画面では a から z までの 26 個の文字のマスが左から右に並びます。緑は探索範囲内、青緑は目標の r、薄い灰色は除外済みを表します。第 2 画面から第 5 画面では、下から上を指す「中央のページ」の矢印が、今開いた文字の位置を示します。"
+  ],
+  "frames": [
+    {
+      "announcement": "ピンインの頭文字が r の漢字を探します。最初の探索範囲は、順に並んだ a から z までの 26 文字すべてです。",
+      "book_path": "chapter_introduction/algorithms_are_everywhere.assets/binary_search_dictionary_step1.png",
+      "explanation": "最初の探索範囲は a から z までの 26 文字すべてで、まだページは開いていません。目標の r は青緑、残りの 25 文字は緑です。",
+      "id": "source-10",
+      "key_state": "手順 1 の初期状態。探索範囲は a から z までの全文字で、頭文字が r の漢字を探します。",
+      "title": "手順 1：探す文字と最初の範囲を確認する"
+    },
+    {
+      "announcement": "辞書の中央のページを開くと、頭文字は m です。r は m より後なので、前半の a から m を除き、探索範囲を n から z に絞ります。",
+      "book_path": "chapter_introduction/algorithms_are_everywhere.assets/binary_search_dictionary_step2.png",
+      "explanation": "初めて辞書のほぼ中央を開くと、矢印は m を指します。r は m より後なので、a から m を除外すると、それらが薄い灰色になります。残った n から z には色が付き、目標の r は青緑です。",
+      "id": "source-11",
+      "key_state": "手順 2：中央のページを開くと m です。r は m より後なので a から m を除き、残る範囲は n から z です。",
+      "title": "手順 2：中央の m を開き、前半を除外する"
+    },
+    {
+      "announcement": "残りの中央のページを開くと頭文字は t です。r は t より前なので後半の t から z を除き、探索範囲を n から s に絞ります。",
+      "book_path": "chapter_introduction/algorithms_are_everywhere.assets/binary_search_dictionary_step3.png",
+      "explanation": "残った n から z の中央を開くと、矢印は t を指します。r は t より前なので t から z を除きます。左の a から m と右の t から z が薄い灰色になり、n から s だけに色が残ります。そのうち r は青緑です。",
+      "id": "source-12",
+      "key_state": "残った n から z の中央のページを開くと t です。r は t より前なので t から z を除きます。現在の範囲は n から s で、左の a から m と右の t から z は除外済みです。",
+      "title": "手順 3：残った範囲の中央の t を開き、後半を除外する"
+    },
+    {
+      "announcement": "残りの中央のページを開くと頭文字は p です。r は p より後なので前半の n から p を除くと、探索範囲は q、r、s だけになります。",
+      "book_path": "chapter_introduction/algorithms_are_everywhere.assets/binary_search_dictionary_step4.png",
+      "explanation": "残った n から s の中央を開くと、矢印は p を指します。r は p より後なので、n から p を除きます。左の a から p と右の t から z は薄い灰色になり、色が残るのは q、r、s だけです。q と s は緑、r は青緑です。",
+      "id": "source-13",
+      "key_state": "残った n から s の中央のページを開くと p です。r は p より後なので n から p を除きます。残るのは q、r、s だけで、左の a から p と右の t から z は除外済みです。",
+      "title": "手順 4：残った範囲の中央の p を開き、再び前半を除外する"
+    },
+    {
+      "announcement": "残った q、r、s の中央のページを開くと、目標の頭文字 r に行き当たります。これで辞書を引く作業は完了です。",
+      "book_path": "chapter_introduction/algorithms_are_everywhere.assets/binary_search_dictionary_step5.png",
+      "explanation": "残った q、r、s の中央を開くと、矢印は目標の r を指します。頭文字が r の漢字が見つかり、探索は完了です。手順 5 で、ページを開くのは 4 回目です。画面にはこのページを開く直前の範囲が残り、q と s は緑、r は青緑です。a から p と t から z は引き続き薄い灰色です。",
+      "id": "source-14",
+      "key_state": "手順 5 で探索が完了します。残った q、r、s の中央のページで、目標の r が見つかります。",
+      "title": "手順 5：中央の r を開き、探索を終える"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "ピンインのアルファベット順に並んだ辞書で、頭文字が r の漢字をどれか 1 字探します。全 5 画面で、手順 1 に初期範囲を示し、手順 2 から 5 では毎回 1 回ずつページを開きます。",
+  "title": "辞書を二分探索で引く手順"
+}

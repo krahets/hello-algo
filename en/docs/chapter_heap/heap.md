@@ -1,453 +1,84 @@
-# Heaps
+# Heap
 
-A <u>heap</u> is a complete binary tree that satisfies a particular ordering condition. There are two main types, shown below.
+A <u>heap</u> is a complete binary tree that satisfies an ordering rule. The two main types are shown below.
 
-- <u>Min heap</u>: every node's value is $\leq$ the values of its children.
-- <u>Max heap</u>: every node's value is $\geq$ the values of its children.
+- <u>Min-heap</u>: For every parent-child pair, the parent's value $\leq$ the child's value.
+- <u>Max-heap</u>: For every parent-child pair, the parent's value $\geq$ the child's value.
 
-![A min heap and a max heap](heap.assets/min_heap_and_max_heap.svg)
+![Min-heaps and max-heaps](heap.assets/min_heap_and_max_heap.svg)
 
-As a special kind of complete binary tree, a heap has the following properties.
+As a special case of a complete binary tree, a heap has the following properties.
 
-- The lowest level is filled from left to right, and all other levels are full.
-- The root is the “top” of the heap, while the rightmost node on the lowest level is its “last” node.
-- In a max heap or min heap, the root holds the largest or smallest value, respectively.
+- The bottom level fills from left to right. Every other level is full.
+- The root of the tree is the top of the heap. The rightmost node on the bottom level is the last element of the heap.
+- In a max-heap the root holds the maximum value, and in a min-heap it holds the minimum.
 
 ## Common heap operations
 
-Many programming languages provide a <u>priority queue</u>, an abstract data structure whose elements are removed according to priority.
+Many programming languages provide a <u>priority queue</u>, an abstract data structure that orders queue elements by priority.
 
-**Heaps are commonly used to implement priority queues. A max heap corresponds to a priority queue that removes elements from largest to smallest**. From the user's perspective, the two can be treated as equivalent. This book therefore does not distinguish them strictly and uses the term “heap” for both.
+**Heaps commonly implement priority queues. A max-heap acts as a priority queue whose elements are removed from largest to smallest**. From the user's perspective, we can treat a priority queue and a heap as equivalent here. This book uses the term “heap” for both.
 
-The table below lists common operations. Method names depend on the programming language.
+The table below lists common heap operations. Method names depend on the programming language.
 
 <p align="center"> Table <id> &nbsp; Efficiency of heap operations </p>
 
-| Method      | Description                                             | Time complexity  |
+| Method name      | Description                                             | Time complexity  |
 | ----------- | ------------------------------------------------ | ----------- |
-| `push()`    | Insert an element                                         | $O(\log n)$ |
-| `pop()`     | Remove the root element                                     | $O(\log n)$ |
-| `peek()`    | Access the root: the maximum in a max heap or minimum in a min heap | $O(1)$      |
-| `size()`    | Get the number of elements                                 | $O(1)$      |
+| `push()`    | Push an element onto the heap                                         | $O(\log n)$ |
+| `pop()`     | Pop the root                                     | $O(\log n)$ |
+| `peek()`    | Access the root element (the maximum in a max-heap or the minimum in a min-heap) | $O(1)$      |
+| `size()`    | Get the number of elements in the heap                                 | $O(1)$      |
 | `isEmpty()` | Check whether the heap is empty                                   | $O(1)$      |
 
-In practice, use the heap or priority-queue class provided by the language.
+In practice, we can use the heap or priority queue class supplied by the programming language.
 
-Just as a sorting algorithm can order values in ascending or descending order, we can switch between min heaps and max heaps by setting a `flag` or changing the `Comparator`:
+Much as a sort can be set to ascending or descending order, we can switch between a min-heap and a max-heap by setting a `flag` or changing the `Comparator`, as shown below.
 
-=== "Python"
-
-    ```python title="heap.py"
-    # Initialize a min heap
-    min_heap, flag = [], 1
-    # Initialize a max heap
-    max_heap, flag = [], -1
-
-    # Python's heapq module implements a min heap by default
-    # Negate elements before insertion to reverse their order and implement a max heap
-    # Here, flag = 1 gives a min heap and flag = -1 gives a max heap
-
-    # Insert elements into the heap
-    heapq.heappush(max_heap, flag * 1)
-    heapq.heappush(max_heap, flag * 3)
-    heapq.heappush(max_heap, flag * 2)
-    heapq.heappush(max_heap, flag * 5)
-    heapq.heappush(max_heap, flag * 4)
-
-    # Access the root element
-    peek: int = flag * max_heap[0] # 5
-
-    # Remove root elements
-    # Removed elements form a descending sequence
-    val = flag * heapq.heappop(max_heap) # 5
-    val = flag * heapq.heappop(max_heap) # 4
-    val = flag * heapq.heappop(max_heap) # 3
-    val = flag * heapq.heappop(max_heap) # 2
-    val = flag * heapq.heappop(max_heap) # 1
-
-    # Get the heap size
-    size: int = len(max_heap)
-
-    # Check whether the heap is empty
-    is_empty: bool = not max_heap
-
-    # Build a heap from a list
-    min_heap: list[int] = [1, 3, 2, 5, 4]
-    heapq.heapify(min_heap)
-    ```
-
-=== "C++"
-
-    ```cpp title="heap.cpp"
-    /* Initialize a heap */
-    // Initialize a min heap
-    priority_queue<int, vector<int>, greater<int>> minHeap;
-    // Initialize a max heap
-    priority_queue<int, vector<int>, less<int>> maxHeap;
-
-    /* Insert elements into the heap */
-    maxHeap.push(1);
-    maxHeap.push(3);
-    maxHeap.push(2);
-    maxHeap.push(5);
-    maxHeap.push(4);
-
-    /* Access the root element */
-    int peek = maxHeap.top(); // 5
-
-    /* Remove root elements */
-    // Removed elements form a descending sequence
-    maxHeap.pop(); // 5
-    maxHeap.pop(); // 4
-    maxHeap.pop(); // 3
-    maxHeap.pop(); // 2
-    maxHeap.pop(); // 1
-
-    /* Get the heap size */
-    int size = maxHeap.size();
-
-    /* Check whether the heap is empty */
-    bool isEmpty = maxHeap.empty();
-
-    /* Build a heap from a list */
-    vector<int> input{1, 3, 2, 5, 4};
-    priority_queue<int, vector<int>, greater<int>> minHeap(input.begin(), input.end());
-    ```
-
-=== "Java"
-
-    ```java title="heap.java"
-    /* Initialize a heap */
-    // Initialize a min heap
-    Queue<Integer> minHeap = new PriorityQueue<>();
-    // Initialize a max heap by changing the Comparator with a lambda expression
-    Queue<Integer> maxHeap = new PriorityQueue<>((a, b) -> b - a);
-
-    /* Insert elements into the heap */
-    maxHeap.offer(1);
-    maxHeap.offer(3);
-    maxHeap.offer(2);
-    maxHeap.offer(5);
-    maxHeap.offer(4);
-
-    /* Access the root element */
-    int peek = maxHeap.peek(); // 5
-
-    /* Remove root elements */
-    // Removed elements form a descending sequence
-    peek = maxHeap.poll(); // 5
-    peek = maxHeap.poll(); // 4
-    peek = maxHeap.poll(); // 3
-    peek = maxHeap.poll(); // 2
-    peek = maxHeap.poll(); // 1
-
-    /* Get the heap size */
-    int size = maxHeap.size();
-
-    /* Check whether the heap is empty */
-    boolean isEmpty = maxHeap.isEmpty();
-
-    /* Build a heap from a list */
-    minHeap = new PriorityQueue<>(Arrays.asList(1, 3, 2, 5, 4));
-    ```
-
-=== "C#"
-
-    ```csharp title="heap.cs"
-    /* Initialize a heap */
-    // Initialize a min heap
-    PriorityQueue<int, int> minHeap = new();
-    // Initialize a max heap by changing the Comparer with a lambda expression
-    PriorityQueue<int, int> maxHeap = new(Comparer<int>.Create((x, y) => y.CompareTo(x)));
-
-    /* Insert elements into the heap */
-    maxHeap.Enqueue(1, 1);
-    maxHeap.Enqueue(3, 3);
-    maxHeap.Enqueue(2, 2);
-    maxHeap.Enqueue(5, 5);
-    maxHeap.Enqueue(4, 4);
-
-    /* Access the root element */
-    int peek = maxHeap.Peek();//5
-
-    /* Remove root elements */
-    // Removed elements form a descending sequence
-    peek = maxHeap.Dequeue();  // 5
-    peek = maxHeap.Dequeue();  // 4
-    peek = maxHeap.Dequeue();  // 3
-    peek = maxHeap.Dequeue();  // 2
-    peek = maxHeap.Dequeue();  // 1
-
-    /* Get the heap size */
-    int size = maxHeap.Count;
-
-    /* Check whether the heap is empty */
-    bool isEmpty = maxHeap.Count == 0;
-
-    /* Build a heap from a list */
-    minHeap = new PriorityQueue<int, int>([(1, 1), (3, 3), (2, 2), (5, 5), (4, 4)]);
-    ```
-
-=== "Go"
-
-    ```go title="heap.go"
-    // In Go, implement heap.Interface to build an integer max heap
-    // Implementing heap.Interface also requires implementing sort.Interface
-    type intHeap []any
-
-    // Push implements the heap.Interface method for inserting an element
-    func (h *intHeap) Push(x any) {
-        // Push and Pop use pointer receivers
-        // because they change the slice length as well as its contents.
-        *h = append(*h, x.(int))
-    }
-
-    // Pop implements the heap.Interface method used to remove the root element
-    func (h *intHeap) Pop() any {
-        // The element to remove has been placed at the end
-        last := (*h)[len(*h)-1]
-        *h = (*h)[:len(*h)-1]
-        return last
-    }
-
-    // Len implements a sort.Interface method
-    func (h *intHeap) Len() int {
-        return len(*h)
-    }
-
-    // Less implements a sort.Interface method
-    func (h *intHeap) Less(i, j int) bool {
-        // For a min heap, change this to a less-than comparison
-        return (*h)[i].(int) > (*h)[j].(int)
-    }
-
-    // Swap implements a sort.Interface method
-    func (h *intHeap) Swap(i, j int) {
-        (*h)[i], (*h)[j] = (*h)[j], (*h)[i]
-    }
-
-    // Top returns the root element
-    func (h *intHeap) Top() any {
-        return (*h)[0]
-    }
-
-    /* Driver Code */
-    func TestHeap(t *testing.T) {
-        /* Initialize a heap */
-        // Initialize a max heap
-        maxHeap := &intHeap{}
-        heap.Init(maxHeap)
-        /* Insert elements into the heap */
-        // Call the heap.Interface methods to add elements
-        heap.Push(maxHeap, 1)
-        heap.Push(maxHeap, 3)
-        heap.Push(maxHeap, 2)
-        heap.Push(maxHeap, 4)
-        heap.Push(maxHeap, 5)
-
-        /* Access the root element */
-        top := maxHeap.Top()
-        fmt.Printf("The root element is %d\n", top)
-
-        /* Remove root elements */
-        // Call the heap.Interface methods to remove elements
-        heap.Pop(maxHeap) // 5
-        heap.Pop(maxHeap) // 4
-        heap.Pop(maxHeap) // 3
-        heap.Pop(maxHeap) // 2
-        heap.Pop(maxHeap) // 1
-
-        /* Get the heap size */
-        size := len(*maxHeap)
-        fmt.Printf("The heap contains %d elements\n", size)
-
-        /* Check whether the heap is empty */
-        isEmpty := len(*maxHeap) == 0
-        fmt.Printf("Is the heap empty: %t\n", isEmpty)
-    }
-    ```
-
-=== "Swift"
-
-    ```swift title="heap.swift"
-    /* Initialize a heap */
-    // Swift's Heap type supports both minimum and maximum operations and requires swift-collections
-    var heap = Heap<Int>()
-
-    /* Insert elements into the heap */
-    heap.insert(1)
-    heap.insert(3)
-    heap.insert(2)
-    heap.insert(5)
-    heap.insert(4)
-
-    /* Access the root element */
-    var peek = heap.max()!
-
-    /* Remove root elements */
-    peek = heap.removeMax() // 5
-    peek = heap.removeMax() // 4
-    peek = heap.removeMax() // 3
-    peek = heap.removeMax() // 2
-    peek = heap.removeMax() // 1
-
-    /* Get the heap size */
-    let size = heap.count
-
-    /* Check whether the heap is empty */
-    let isEmpty = heap.isEmpty
-
-    /* Build a heap from a list */
-    let heap2 = Heap([1, 3, 2, 5, 4])
-    ```
-
-=== "JS"
-
-    ```javascript title="heap.js"
-    // JavaScript provides no built-in Heap class
-    ```
-
-=== "TS"
-
-    ```typescript title="heap.ts"
-    // TypeScript provides no built-in Heap class
-    ```
-
-=== "Dart"
-
-    ```dart title="heap.dart"
-    // Dart provides no built-in Heap class
-    ```
-
-=== "Rust"
-
-    ```rust title="heap.rs"
-    use std::collections::BinaryHeap;
-    use std::cmp::Reverse;
-
-    /* Initialize a heap */
-    // Initialize a min heap
-    let mut min_heap = BinaryHeap::<Reverse<i32>>::new();
-    // Initialize a max heap
-    let mut max_heap = BinaryHeap::new();
-
-    /* Insert elements into the heap */
-    max_heap.push(1);
-    max_heap.push(3);
-    max_heap.push(2);
-    max_heap.push(5);
-    max_heap.push(4);
-
-    /* Access the root element */
-    let peek = max_heap.peek().unwrap();  // 5
-
-    /* Remove root elements */
-    // Removed elements form a descending sequence
-    let peek = max_heap.pop().unwrap();   // 5
-    let peek = max_heap.pop().unwrap();   // 4
-    let peek = max_heap.pop().unwrap();   // 3
-    let peek = max_heap.pop().unwrap();   // 2
-    let peek = max_heap.pop().unwrap();   // 1
-
-    /* Get the heap size */
-    let size = max_heap.len();
-
-    /* Check whether the heap is empty */
-    let is_empty = max_heap.is_empty();
-
-    /* Build a heap from a list */
-    let min_heap = BinaryHeap::from(vec![Reverse(1), Reverse(3), Reverse(2), Reverse(5), Reverse(4)]);
-    ```
-
-=== "C"
-
-    ```c title="heap.c"
-    // C provides no built-in Heap class
-    ```
-
-=== "Kotlin"
-
-    ```kotlin title="heap.kt"
-    /* Initialize a heap */
-    // Initialize a min heap
-    var minHeap = PriorityQueue<Int>()
-    // Initialize a max heap by changing the Comparator with a lambda expression
-    val maxHeap = PriorityQueue { a: Int, b: Int -> b - a }
-
-    /* Insert elements into the heap */
-    maxHeap.offer(1)
-    maxHeap.offer(3)
-    maxHeap.offer(2)
-    maxHeap.offer(5)
-    maxHeap.offer(4)
-
-    /* Access the root element */
-    var peek = maxHeap.peek() // 5
-
-    /* Remove root elements */
-    // Removed elements form a descending sequence
-    peek = maxHeap.poll() // 5
-    peek = maxHeap.poll() // 4
-    peek = maxHeap.poll() // 3
-    peek = maxHeap.poll() // 2
-    peek = maxHeap.poll() // 1
-
-    /* Get the heap size */
-    val size = maxHeap.size
-
-    /* Check whether the heap is empty */
-    val isEmpty = maxHeap.isEmpty()
-
-    /* Build a heap from a list */
-    minHeap = PriorityQueue(mutableListOf(1, 3, 2, 5, 4))
-    ```
-
-=== "Ruby"
-
-    ```ruby title="heap.rb"
-    # Ruby provides no built-in Heap class
-    ```
+```snippet
+heap_operations
+```
 
 ??? pythontutor "Visualize execution"
 
-    https://pythontutor.com/render.html#code=import%20heapq%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20Initialize%20a%20min%20heap%0A%20%20%20%20min_heap%2C%20flag%20%3D%20%5B%5D%2C%201%0A%20%20%20%20%23%20Initialize%20a%20max%20heap%0A%20%20%20%20max_heap%2C%20flag%20%3D%20%5B%5D%2C%20-1%0A%20%20%20%20%0A%20%20%20%20%23%20Python%27s%20heapq%20module%20implements%20a%20min%20heap%20by%20default%0A%20%20%20%20%23%20Negate%20elements%20before%20insertion%20to%20reverse%20their%20order%20and%20implement%20a%20max%20heap%0A%20%20%20%20%23%20Here%2C%20flag%20%3D%201%20gives%20a%20min%20heap%20and%20flag%20%3D%20-1%20gives%20a%20max%20heap%0A%20%20%20%20%0A%20%20%20%20%23%20Insert%20elements%20into%20the%20heap%0A%20%20%20%20heapq.heappush%28max_heap%2C%20flag%20%2A%201%29%0A%20%20%20%20heapq.heappush%28max_heap%2C%20flag%20%2A%203%29%0A%20%20%20%20heapq.heappush%28max_heap%2C%20flag%20%2A%202%29%0A%20%20%20%20heapq.heappush%28max_heap%2C%20flag%20%2A%205%29%0A%20%20%20%20heapq.heappush%28max_heap%2C%20flag%20%2A%204%29%0A%20%20%20%20%0A%20%20%20%20%23%20Access%20the%20root%20element%0A%20%20%20%20peek%20%3D%20flag%20%2A%20max_heap%5B0%5D%20%23%205%0A%20%20%20%20%0A%20%20%20%20%23%20Remove%20root%20elements%0A%20%20%20%20%23%20Removed%20elements%20form%20a%20descending%20sequence%0A%20%20%20%20val%20%3D%20flag%20%2A%20heapq.heappop%28max_heap%29%20%23%205%0A%20%20%20%20val%20%3D%20flag%20%2A%20heapq.heappop%28max_heap%29%20%23%204%0A%20%20%20%20val%20%3D%20flag%20%2A%20heapq.heappop%28max_heap%29%20%23%203%0A%20%20%20%20val%20%3D%20flag%20%2A%20heapq.heappop%28max_heap%29%20%23%202%0A%20%20%20%20val%20%3D%20flag%20%2A%20heapq.heappop%28max_heap%29%20%23%201%0A%20%20%20%20%0A%20%20%20%20%23%20Get%20the%20heap%20size%0A%20%20%20%20size%20%3D%20len%28max_heap%29%0A%20%20%20%20%0A%20%20%20%20%23%20Check%20whether%20the%20heap%20is%20empty%0A%20%20%20%20is_empty%20%3D%20not%20max_heap%0A%20%20%20%20%0A%20%20%20%20%23%20Build%20a%20heap%20from%20a%20list%0A%20%20%20%20min_heap%20%3D%20%5B1%2C%203%2C%202%2C%205%2C%204%5D%0A%20%20%20%20heapq.heapify%28min_heap%29&cumulative=false&curInstr=3&heapPrimitives=nevernest&mode=display&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false
+    @tutor heap_operations_tutor
 
 ## Implementing a heap
 
-The following implementation is a max heap. To turn it into a min heap, reverse every ordering comparison, for example replacing $\geq$ with $\leq$. Interested readers can try this themselves.
+We implement a max-heap below. To turn it into a min-heap, reverse all value comparisons, for example by replacing $\geq$ with $\leq$. Try implementing this version yourself.
 
-### Storage and representation
+### Heap storage and representation
 
-The binary-tree chapter showed that complete binary trees are well suited to array representation. Since a heap is a complete binary tree, **we will store it in an array**.
+As we saw in the chapter on binary trees, arrays are well suited to complete binary trees. A heap is a complete binary tree, **so we will store it in an array**.
 
-In an array representation, elements store node values and indices identify positions in the tree. **Index-mapping formulas take the place of node pointers**.
+In an array representation of a binary tree, each element holds a node value, and its index gives the node's position in the tree. **Index formulas take the place of node pointers**.
 
-As shown below, a node at index $i$ has its left child at $2i + 1$, its right child at $2i + 2$, and its parent at $(i - 1) / 2$, rounded down. An out-of-bounds index represents a missing node.
+As the figure shows, for a node at index $i$, the left child is at $2i + 1$, the right child is at $2i + 2$, and the parent is at $(i - 1) / 2$ (using floor division). An out-of-bounds index indicates an empty position or a missing node.
 
-![Representing and storing a heap](heap.assets/representation_of_heap.svg)
+![Heap representation and storage](heap.assets/representation_of_heap.svg)
 
-Wrap the index formulas in functions for convenient use:
+We can put the index formulas in functions for later use.
 
 ```src
 [file]{my_heap}-[class]{max_heap}-[func]{parent}
 ```
 
-### Accessing the root
+### Peek at the root
 
-The heap's root is the first element of the list:
+The root element of the heap is the root of the binary tree and the first element of the list.
 
 ```src
 [file]{my_heap}-[class]{max_heap}-[func]{peek}
 ```
 
-### Inserting an element
+### Push an element onto the heap
 
-To insert `val`, first append it at the end of the heap. Since it may be larger than other elements, this can violate the heap property. **We must restore the property along the path from the inserted node to the root**, an operation called <u>heapifying</u>.
+To insert `val`, first append it to the end of the heap. Since `val` may be larger than other elements, the heap property may no longer hold. **We need to repair the nodes along the path from the inserted node to the root**. Restoring the heap property is called <u>heapifying</u>.
 
-Start at the inserted node and **sift upward**. As shown below, compare it with its parent and swap them if the inserted value is larger. Repeat upward until the root is reached or no swap is needed.
+Starting at the inserted node, **sift up from the bottom**. As shown below, compare the inserted node with its parent. If the inserted node is larger, swap them. Repeat up the tree until there is no parent left to check or no swap is needed.
 
 === "<1>"
-    ![Steps for inserting into a heap](heap.assets/heap_push_step1.svg)
+    ![Steps for pushing an element onto a heap](heap.assets/heap_push_step1.svg)
 
 === "<2>"
     ![heap_push_step2](heap.assets/heap_push_step2.svg)
@@ -473,24 +104,24 @@ Start at the inserted node and **sift upward**. As shown below, compare it with 
 === "<9>"
     ![heap_push_step9](heap.assets/heap_push_step9.svg)
 
-With $n$ nodes, the tree height is $O(\log n)$, so sifting takes at most $O(\log n)$ iterations. **Insertion therefore takes $O(\log n)$ time**. The code is as follows:
+With $n$ nodes, the tree has height $O(\log n)$. Sifting therefore takes at most $O(\log n)$ iterations, and **pushing an element onto a heap takes $O(\log n)$ time**. The code follows.
 
 ```src
 [file]{my_heap}-[class]{max_heap}-[func]{sift_up}
 ```
 
-### Removing the root
+### Pop the root
 
-The root is the first element of the list. Removing it directly would change every remaining index, making it difficult to restore the heap property. To minimize index changes, use the following steps.
+The heap root is the root of the binary tree and the first element of the list. Removing the first element directly would change every remaining node's index and make the heap hard to repair. To minimize index changes, use the following steps.
 
-1. Swap the root with the last element, the rightmost leaf.
-2. Remove the last element from the list. Because of the swap, this is the original root.
-3. Starting at the root, **sift downward**.
+1. Swap the root with the last element (the rightmost leaf).
+2. Remove the last element from the list. After the swap, this is the original root.
+3. Starting at the root, **sift down toward the leaves**.
 
-As shown below, **sifting down proceeds in the opposite direction from sifting up**. Compare the root with its two children and swap it with the larger child when needed. Continue downward until a leaf is reached or no swap is necessary.
+As the figure below shows, **sifting down moves in the opposite direction from sifting up**. Compare the root with its children and swap with the larger child if necessary. Repeat at the new position until there are no more children or no swap is needed.
 
 === "<1>"
-    ![Steps for removing the root of a heap](heap.assets/heap_pop_step1.svg)
+    ![Steps for popping the root of a heap](heap.assets/heap_pop_step1.svg)
 
 === "<2>"
     ![heap_pop_step2](heap.assets/heap_pop_step2.svg)
@@ -519,14 +150,14 @@ As shown below, **sifting down proceeds in the opposite direction from sifting u
 === "<10>"
     ![heap_pop_step10](heap.assets/heap_pop_step10.svg)
 
-Like insertion, removing the root takes $O(\log n)$ time. The code is as follows:
+As with insertion, popping the root takes $O(\log n)$ time. The code follows.
 
 ```src
 [file]{my_heap}-[class]{max_heap}-[func]{sift_down}
 ```
 
-## Common applications
+## Common applications of heaps
 
-- **Priority queues**: Heaps are usually the first choice for implementing priority queues. Enqueueing and dequeueing both take $O(\log n)$ time, and building a heap takes $O(n)$.
-- **Heap sort**: Build a heap from a dataset, then repeatedly remove its root to obtain sorted data. In practice, a more elegant implementation is usually used; see the heap-sort section.
-- **Finding the largest $k$ elements**: This is both a classic algorithm problem and a common application, such as selecting the 10 hottest news stories for Weibo's trending list or the 10 best-selling products.
+- **Priority queues**: A heap is usually the first choice for implementing a priority queue. Enqueueing and dequeueing each take $O(\log n)$ time, and building the heap takes $O(n)$. All three operations are efficient.
+- **Heapsort**: Given a collection of values, build a heap and repeatedly pop its root to obtain the values in sorted order. In practice, we usually use a more elegant implementation, described in the section on heapsort.
+- **Finding the $k$ largest elements**: This classic algorithm problem also arises in practice, for example when selecting the ten most popular news stories for Weibo's trending list or the ten best-selling products.

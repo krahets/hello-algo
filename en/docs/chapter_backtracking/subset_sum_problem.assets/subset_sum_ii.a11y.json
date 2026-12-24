@@ -1,0 +1,115 @@
+{
+  "context": [
+    "The input is choices = [4, 4, 5] at indices 0, 1, and 2. “First 4” and “second 4” distinguish indices 0 and 1. The figure marks the second 4 with a hat. Both have numerical value 4. The array is sorted, target = 9, and each circle shows the remaining target."
+  ],
+  "description": [
+    "Each index may be used at most once, and subset order does not matter. After choosing index i, begin the next round at start = i + 1. This skips earlier indices (rule 2) and prevents reuse of the current index (rule 3).",
+    "At the root, the second 4 has i = 1 greater than start = 0 and equals the preceding candidate. Rule 4 skips this same-round duplicate. After prefix [first 4], a new call starts at start = 1. The second 4 now has i = 1 equal to start, so i > start is false and it can be chosen. Choosing it leaves 1. Only 5 remains ahead, exceeding 1 and triggering a break under rule 1.",
+    "The first table explains the four scissors symbols. The next table lists each prefix and candidate. No pruned branch generates a recursive call. Rules 2 and 3 skip indices directly through start = i + 1, so the loop never tries those candidates. The figure includes them for comparison. Choosing the first 4 after [first 4, second 4] is marked as returning to an earlier index (rule 2). Its index, 0, is also already on the path."
+  ],
+  "frames": [
+    {
+      "book_path": "chapter_backtracking/subset_sum_problem.assets/subset_sum_ii.png",
+      "explanation": "Only one path reaches zero: choose the first 4, then 5, giving [4, 5].",
+      "id": "source-362",
+      "title": "Four pruning rules for subset sum II"
+    }
+  ],
+  "schema_version": 2,
+  "summary": "Search the sorted array [4, 4, 5] for subsets that sum to 9. Four pruning rules leave the unique solution [4, 5].",
+  "tables": [
+    {
+      "caption": "Meaning of the four pruning rules",
+      "headers": [
+        "Legend",
+        "Case ruled out"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "Rule 1 (red)",
+          "The choice would take the sum above 9, making the remaining target negative"
+        ],
+        [
+          "Rule 2 (blue)",
+          "Returning to an earlier index repeats a combination in a different order"
+        ],
+        [
+          "Rule 3 (purple)",
+          "Reusing the array index just chosen"
+        ],
+        [
+          "Rule 4 (teal)",
+          "Trying an equal-valued candidate again in the same round"
+        ]
+      ]
+    },
+    {
+      "caption": "Candidates and outcomes by prefix in the figure",
+      "headers": [
+        "Prefix and candidate shown",
+        "Remainder before considering the candidate",
+        "Result or reason for pruning"
+      ],
+      "row_header": 0,
+      "rows": [
+        [
+          "[]: first 4",
+          "9",
+          "Keep, leaving 5"
+        ],
+        [
+          "[]: second 4",
+          "9",
+          "Repeated value this round: rule 4"
+        ],
+        [
+          "[]: 5",
+          "9",
+          "Keep, leaving 4"
+        ],
+        [
+          "[first 4]: first 4",
+          "5",
+          "Reuses the current index: rule 3"
+        ],
+        [
+          "[first 4]: second 4",
+          "5",
+          "Distinct index, allowed, leaving 1"
+        ],
+        [
+          "[first 4]: 5",
+          "5",
+          "Remainder 0: record [4, 5]"
+        ],
+        [
+          "[first 4, second 4]: first 4",
+          "1",
+          "Returns to an earlier index: shown as rule 2"
+        ],
+        [
+          "[first 4, second 4]: second 4",
+          "1",
+          "Reuses the current index: rule 3"
+        ],
+        [
+          "[first 4, second 4]: 5",
+          "1",
+          "Exceeds the remainder: rule 1"
+        ],
+        [
+          "[5]: first 4 and second 4",
+          "4",
+          "Returns to earlier indices: rule 2"
+        ],
+        [
+          "[5]: 5",
+          "4",
+          "Reuses the current index: rule 3"
+        ]
+      ]
+    }
+  ],
+  "title": "Four pruning rules for subset sum II"
+}
