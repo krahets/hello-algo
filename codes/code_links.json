@@ -758,6 +758,7 @@
         "[class]{}-[func]{n_queens}"
       ],
       "c": [
+        "[class]{Solutions}-[func]{}",
         "[class]{}-[func]{backtrack}",
         "[class]{}-[func]{nQueens}"
       ],

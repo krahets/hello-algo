@@ -40,6 +40,10 @@ fn backtrack(
 
 /* Решение задачи о n ферзях */
 fn n_queens(n: usize) -> Vec<Vec<Vec<String>>> {
+    // У пустой доски одно решение — не ставить ни одного ферзя
+    if n == 0 {
+        return vec![vec![]];
+    }
     // Создаём доску n*n, где 'Q' обозначает ферзя, а '#' — пустую клетку
     let mut state: Vec<Vec<String>> = vec![vec!["#".to_string(); n]; n];
     let mut cols = vec![false; n]; // Отмечаем столбцы, занятые ферзями

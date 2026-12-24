@@ -36,6 +36,10 @@ func backtrack(row: Int, n: Int, state: inout [[String]], res: inout [[[String]]
 
 /* n クイーン問題を解く */
 func nQueens(n: Int) -> [[[String]]] {
+    // 空の盤面では、クイーンを 1 つも置かない方法が唯一の解となる
+    if n == 0 {
+        return [[]]
+    }
     // n*n の盤面を初期化する。'Q' はクイーン、'#' は空きマスを表す
     var state = Array(repeating: Array(repeating: "#", count: n), count: n)
     var cols = Array(repeating: false, count: n) // 各列にクイーンがあるか記録する

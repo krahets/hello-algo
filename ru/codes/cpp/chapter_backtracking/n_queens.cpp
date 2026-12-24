@@ -35,6 +35,9 @@ void backtrack(int row, int n, vector<vector<string>> &state, vector<vector<vect
 
 /* Решение задачи о n ферзях */
 vector<vector<vector<string>>> nQueens(int n) {
+    // У пустой доски одно решение — не ставить ни одного ферзя
+    if (n == 0)
+        return {{}};
     // Создаём доску n*n, где 'Q' обозначает ферзя, а '#' — пустую клетку
     vector<vector<string>> state(n, vector<string>(n, "#"));
     vector<bool> cols(n, false);           // Отмечаем столбцы, занятые ферзями

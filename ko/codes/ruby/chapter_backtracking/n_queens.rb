@@ -33,6 +33,8 @@ end
 
 ### n-퀸 문제 풀기 ###
 def n_queens(n)
+  # 빈 체스판에는 퀸을 하나도 놓지 않는 한 가지 방법만 있다
+  return [[]] if n == 0
   # n*n 크기의 체스판을 초기화한다. 'Q'는 퀸, '#'은 빈칸이다
   state = Array.new(n) { Array.new(n, "#") }
   cols = Array.new(n, false) # 각 열에 퀸이 있는지 기록한다

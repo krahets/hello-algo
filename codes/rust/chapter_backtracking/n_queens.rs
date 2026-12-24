@@ -40,6 +40,10 @@ fn backtrack(
 
 /* 求解 n 皇后 */
 fn n_queens(n: usize) -> Vec<Vec<Vec<String>>> {
+    // 空棋盘只有一种摆法，即不放置任何皇后
+    if n == 0 {
+        return vec![vec![]];
+    }
     // 初始化 n*n 大小的棋盘，其中 'Q' 代表皇后，'#' 代表空位
     let mut state: Vec<Vec<String>> = vec![vec!["#".to_string(); n]; n];
     let mut cols = vec![false; n]; // 记录列是否有皇后

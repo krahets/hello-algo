@@ -36,6 +36,10 @@ func backtrack(row: Int, n: Int, state: inout [[String]], res: inout [[[String]]
 
 /* Solve the n-queens problem */
 func nQueens(n: Int) -> [[[String]]] {
+    // An empty board has one solution: place no queens
+    if n == 0 {
+        return [[]]
+    }
     // Set up an n-by-n board with 'Q' for a queen and '#' for an empty square
     var state = Array(repeating: Array(repeating: "#", count: n), count: n)
     var cols = Array(repeating: false, count: n) // Track occupied columns

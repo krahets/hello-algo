@@ -42,6 +42,9 @@ public class n_queens {
 
     /* n-퀸 문제 풀기 */
     public static List<List<List<String>>> nQueens(int n) {
+        // 빈 체스판에는 퀸을 하나도 놓지 않는 한 가지 방법만 있다
+        if (n == 0)
+            return List.of(List.of());
         // n*n 크기의 체스판을 초기화한다. 'Q'는 퀸, '#'은 빈칸이다
         List<List<String>> state = new ArrayList<>();
         for (int i = 0; i < n; i++) {

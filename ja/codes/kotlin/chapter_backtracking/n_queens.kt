@@ -50,6 +50,8 @@ fun backtrack(
 
 /* n クイーン問題を解く */
 fun nQueens(n: Int): MutableList<MutableList<MutableList<String>>?> {
+    // 空の盤面では、クイーンを 1 つも置かない方法が唯一の解となる
+    if (n == 0) return mutableListOf(mutableListOf())
     // n*n の盤面を初期化する。'Q' はクイーン、'#' は空きマスを表す
     val state = mutableListOf<MutableList<String>>()
     for (i in 0..<n) {

@@ -33,6 +33,8 @@ end
 
 ### 求解 n 皇后 ###
 def n_queens(n)
+  # 空棋盘只有一种摆法，即不放置任何皇后
+  return [[]] if n == 0
   # 初始化 n*n 大小的棋盘，其中 'Q' 代表皇后，'#' 代表空位
   state = Array.new(n) { Array.new(n, "#") }
   cols = Array.new(n, false) # 记录列是否有皇后
