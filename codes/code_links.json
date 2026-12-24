@@ -4461,10 +4461,7 @@
         "[class]{}-[func]{top_k_heap}"
       ],
       "c": [
-        "[class]{}-[func]{pushMinHeap}",
-        "[class]{}-[func]{popMinHeap}",
-        "[class]{}-[func]{peekMinHeap}",
-        "[class]{}-[func]{getMinHeap}",
+        "[class]{}-[func]{siftDownMin}",
         "[class]{}-[func]{topKHeap}"
       ],
       "kotlin": [

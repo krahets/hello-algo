@@ -4,59 +4,45 @@
  * Author: krahets (krahets163.com)
  */
 
-#include "my_heap.c"
+#include "../utils/common.h"
 
-/* 將元素加入堆積 */
-void pushMinHeap(MaxHeap *maxHeap, int val) {
-    // 將元素變號
-    push(maxHeap, -val);
-}
-
-/* 從堆積取出元素 */
-int popMinHeap(MaxHeap *maxHeap) {
-    // 將元素變號
-    return -pop(maxHeap);
-}
-
-/* 讀取堆積頂端元素 */
-int peekMinHeap(MaxHeap *maxHeap) {
-    // 將元素變號
-    return -peek(maxHeap);
-}
-
-/* 取出堆積中的元素 */
-int *getMinHeap(MaxHeap *maxHeap) {
-    // 將堆積裡的所有元素變號，存入陣列 res
-    int *res = (int *)malloc(maxHeap->size * sizeof(int));
-    for (int i = 0; i < maxHeap->size; i++) {
-        res[i] = -maxHeap->data[i];
+/* 從節點 i 開始向下調整堆積 */
+void siftDownMin(int *heap, int size, int i) {
+    while (i < size / 2) {
+        // 選出值較小的子節點
+        int child = 2 * i + 1;
+        if (child + 1 < size && heap[child + 1] < heap[child])
+            child++;
+        if (heap[i] <= heap[child])
+            break;
+        int temp = heap[i];
+        heap[i] = heap[child];
+        heap[child] = temp;
+        i = child;
     }
-    return res;
 }
 
 /* 以堆積找出陣列中最大 k 個元素的函式 */
 int *topKHeap(int *nums, int sizeNums, int k) {
     if (k == 0)
         return NULL;
-    // 初始化最小堆積
-    // 注意：將堆積裡的所有元素變號，就能用最大堆積模擬最小堆積
-    MaxHeap *maxHeap = newMaxHeap(nums, 0);
-    // 將陣列的前 k 個元素加入堆積
-    for (int i = 0; i < k; i++) {
-        pushMinHeap(maxHeap, nums[i]);
+    // 用前 k 個元素建立最小堆積
+    int *heap = malloc(k * sizeof(int));
+    if (heap == NULL)
+        exit(EXIT_FAILURE);
+    memcpy(heap, nums, k * sizeof(int));
+    for (int i = k / 2 - 1; i >= 0; i--) {
+        siftDownMin(heap, k, i);
     }
     // 從第 k+1 個元素開始，讓堆積大小維持在 k
     for (int i = k; i < sizeNums; i++) {
-        // 若目前元素大於堆積頂端元素，就取出頂端元素，再將目前元素加入堆積
-        if (nums[i] > peekMinHeap(maxHeap)) {
-            popMinHeap(maxHeap);
-            pushMinHeap(maxHeap, nums[i]);
+        // 若目前元素大於堆積頂端元素，就替換頂端元素並向下調整堆積
+        if (nums[i] > heap[0]) {
+            heap[0] = nums[i];
+            siftDownMin(heap, k, 0);
         }
     }
-    int *res = getMinHeap(maxHeap);
-    // 釋放記憶體
-    delMaxHeap(maxHeap);
-    return res;
+    return heap;
 }
 
 /* Driver Code */
