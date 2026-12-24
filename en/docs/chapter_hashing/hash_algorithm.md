@@ -44,7 +44,7 @@ Designing a hash algorithm is complex and requires balancing many factors. For l
 - **Additive hashing** adds the ASCII codes of all the input characters and uses the sum as the hash value.
 - **Multiplicative hashing** mixes the character contributions by multiplying the running hash by a constant each round and accumulating each character’s ASCII code.
 - **XOR hashing** starts at 0 and applies XOR to the running hash and the ASCII code of each character in turn.
-- **Rotation hashing** shifts the current hash 4 bits to the left and, separately, 28 bits to the right. It combines both results and the ASCII code of the current character using XOR.
+- **Rotation hashing** rotates the 32-bit hash value 4 bits to the left, then XORs it with the ASCII code of the current character. The top 4 bits wrap around to the bottom, so the contribution of each character depends on its position.
 
 ```src
 [file]{simple_hash}-[class]{}-[func]{rot_hash}

@@ -39,7 +39,10 @@ def rot_hash(key)
   hash = 0
   modulus = 1_000_000_007
 
-  key.each_char { |c| hash = ((hash << 4) ^ (hash >> 28) ^ c.ord) % modulus }
+  key.each_char do |c|
+    hash = ((hash << 4) | (hash >> 28)) & 0xFFFFFFFF
+    hash = (hash ^ c.ord) % modulus
+  end
 
   hash
 end

@@ -39,7 +39,8 @@ int rotHash(String key) {
   int hash = 0;
   final int MODULUS = 1000000007;
   for (int i = 0; i < key.length; i++) {
-    hash = ((hash << 4) ^ (hash >> 28) ^ key.codeUnitAt(i)) % MODULUS;
+    hash = ((hash << 4) | (hash >> 28)) & 0xFFFFFFFF;
+    hash = (hash ^ key.codeUnitAt(i)) % MODULUS;
   }
   return hash;
 }

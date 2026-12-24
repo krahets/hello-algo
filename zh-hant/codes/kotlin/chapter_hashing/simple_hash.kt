@@ -38,10 +38,10 @@ fun xorHash(key: String): Int {
 
 /* 旋轉雜湊 */
 fun rotHash(key: String): Int {
-    var hash = 0L
-    val MODULUS = 1000000007
+    var hash = 0u
+    val MODULUS = 1000000007u
     for (c in key.toCharArray()) {
-        hash = ((hash shl 4) xor (hash shr 28) xor c.code.toLong()) % MODULUS
+        hash = (hash.rotateLeft(4) xor c.code.toUInt()) % MODULUS
     }
     return hash.toInt()
 }

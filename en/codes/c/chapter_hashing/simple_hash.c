@@ -4,6 +4,7 @@
  * Author: Gonglja (glj0@outlook.com)
  */
 
+#include <stdint.h>
 #include "../utils/common.h"
 
 /* Additive hashing */
@@ -39,10 +40,11 @@ int xorHash(char *key) {
 
 /* Rotation hashing */
 int rotHash(char *key) {
-    long long hash = 0;
+    uint32_t hash = 0;
     const int MODULUS = 1000000007;
     for (int i = 0; i < strlen(key); i++) {
-        hash = ((hash << 4) ^ (hash >> 28) ^ (unsigned char)key[i]) % MODULUS;
+        hash = (hash << 4) | (hash >> 28);
+        hash = (hash ^ (unsigned char)key[i]) % MODULUS;
     }
 
     return (int)hash;

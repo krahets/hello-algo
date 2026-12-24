@@ -39,12 +39,13 @@ public class simple_hash {
 
     /* 회전 해시 */
     static int rotHash(String key) {
-        long hash = 0;
+        int hash = 0;
         final int MODULUS = 1000000007;
         for (char c : key.toCharArray()) {
-            hash = ((hash << 4) ^ (hash >> 28) ^ (int) c) % MODULUS;
+            hash = Integer.rotateLeft(hash, 4);
+            hash = Integer.remainderUnsigned(hash ^ c, MODULUS);
         }
-        return (int) hash;
+        return hash;
     }
 
     public static void main(String[] args) {

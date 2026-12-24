@@ -39,10 +39,10 @@ public class simple_hash {
 
     /* Хеширование с циклическим сдвигом */
     int RotHash(string key) {
-        long hash = 0;
-        const int MODULUS = 1000000007;
+        uint hash = 0;
+        const uint MODULUS = 1000000007;
         foreach (char c in key) {
-            hash = ((hash << 4) ^ (hash >> 28) ^ c) % MODULUS;
+            hash = (uint.RotateLeft(hash, 4) ^ c) % MODULUS;
         }
         return (int)hash;
     }
