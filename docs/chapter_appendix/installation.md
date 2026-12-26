@@ -26,7 +26,7 @@ VS Code 拥有强大的扩展包生态系统，支持大多数编程语言的运
 
 ### Java 环境
 
-1. 下载并安装 [OpenJDK](https://jdk.java.net/18/)（版本需满足 > JDK 9）。
+1. 下载并安装 [OpenJDK](https://jdk.java.net/)（版本需满足 > JDK 9）。
 2. 在 VS Code 的插件市场中搜索 `java` ，安装 Extension Pack for Java 。
 
 ### C# 环境
@@ -44,7 +44,7 @@ VS Code 拥有强大的扩展包生态系统，支持大多数编程语言的运
 ### Swift 环境
 
 1. 下载并安装 [Swift](https://www.swift.org/download/) 。
-2. 在 VS Code 的插件市场中搜索 `swift` ，安装 [Swift for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=sswg.swift-lang) 。
+2. 在 VS Code 的插件市场中搜索 `swift` ，安装 [Swift for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode) 。
 
 ### JavaScript 环境
 
