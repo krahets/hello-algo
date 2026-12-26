@@ -66,9 +66,7 @@ However, **lazy deletion can make hash table performance degrade faster**. Each 
 
 To address this, record the index of the first `TOMBSTONE` encountered while probing. When you find the target, swap it with that `TOMBSTONE`. A lookup or insertion can thus move an element closer to its ideal position, the starting bucket for probing, and speed up later lookups.
 
-The following code implements an open-addressed hash table with linear probing and lazy deletion. To make fuller use of the available space, we treat the table as a circular array: when probing passes the last slot, it continues at the first.
-
-A lookup makes at most one pass around the table, even if every slot holds a deletion marker. If the key is absent and the search encountered any deleted slots, insertion reuses the first one.
+The following code implements an open-addressed hash table with linear probing and lazy deletion. We treat the table as a circular array. Probing wraps from the last slot to the first and makes at most one full pass. If the key is absent, insertion reuses the first deleted slot encountered during the search, if any.
 
 ```src
 [file]{hash_map_open_addressing}-[class]{hash_map_open_addressing}-[func]{}

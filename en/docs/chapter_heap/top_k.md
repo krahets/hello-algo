@@ -2,9 +2,9 @@
 
 !!! question
 
-    Given an unsorted array `nums` of length $n$ and an integer $k$ with $0 \le k \le n$, return the $k$ largest elements of the array.
+    Given an unsorted array `nums` of length $n$, return its $k$ largest elements.
 
-For $k > 0$, we begin with two straightforward solutions, then consider a more efficient approach using a heap.
+We begin with two straightforward solutions, then consider a more efficient approach using a heap.
 
 ## Method 1: repeated selection
 
@@ -68,6 +68,6 @@ Here is the implementation:
 [file]{top_k}-[class]{}-[func]{top_k_heap}
 ```
 
-As we scan the $n$ elements, the heap holds at most $k$ elements. For $k \ge 2$, each push or pop takes at most $O(\log k)$ time, giving a total time complexity of $O(n \log k)$. For fixed $k$, the algorithm takes at most linear time.
+As we scan the array, the heap holds at most $k$ elements. The time complexity is therefore $O(n \log k)$. This method is efficient: for small $k$, the time complexity approaches $O(n)$, and even for large $k$ it stays within $O(n \log n)$.
 
 This method also works with a data stream. As new values arrive, we can keep updating the heap so that it always contains the $k$ largest elements seen so far.

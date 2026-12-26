@@ -39,12 +39,12 @@ Cryptographic applications need stronger security properties to prevent someone 
 
 ## Designing a hash algorithm
 
-Designing a hash algorithm is complex and requires balancing many factors. For less demanding applications, however, we can design simple algorithms. The following four algorithms take ASCII strings as input.
+Designing a hash algorithm is complex and requires balancing many factors. For less demanding applications, however, we can design simple algorithms.
 
 - **Additive hashing** adds the ASCII codes of all the input characters and uses the sum as the hash value.
 - **Multiplicative hashing** mixes the character contributions by multiplying the running hash by a constant each round and accumulating each character’s ASCII code.
-- **XOR hashing** starts at 0 and applies XOR to the running hash and the ASCII code of each character in turn.
-- **Rotation hashing** rotates the 32-bit hash value 4 bits to the left, wrapping the top 4 bits around to the bottom. It then XORs the result with the ASCII code of the current character.
+- **XOR hashing** combines each input element with the running hash using XOR.
+- **Rotation hashing** rotates the running hash before incorporating the ASCII code of each character.
 
 ```src
 [file]{simple_hash}-[class]{}-[func]{rot_hash}
