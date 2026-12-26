@@ -50,12 +50,12 @@ public class radix_sort {
             if (num > m)
                 m = num;
         // 下位桁から上位桁へ順に走査
-        for (int exp = 1; exp <= m; exp *= 10) {
+        for (long exp = 1; exp <= m; exp *= 10) {
             // 配列要素の下から k 桁目にカウントソートを適用
             // k = 1 -> exp = 1
             // k = 2 -> exp = 10
             // すなわち exp = 10^(k-1)
-            countingSortDigit(nums, exp);
+            countingSortDigit(nums, (int) exp);
         }
     }
 
