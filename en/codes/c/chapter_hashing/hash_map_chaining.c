@@ -118,7 +118,7 @@ void extend(HashMapChaining *hashMap) {
 
 /* Insert a key-value pair */
 void put(HashMapChaining *hashMap, int key, const char *val) {
-    // Copy val before resizing or updating the table can invalidate it
+    // Copy val into a character array before resizing or updating the table can invalidate it
     Pair pair = {key, ""};
     snprintf(pair.val, sizeof(pair.val), "%s", val);
     // Expand the table when the load factor exceeds the threshold

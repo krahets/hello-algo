@@ -118,7 +118,7 @@ void extend(HashMapChaining *hashMap) {
 
 /* 추가 */
 void put(HashMapChaining *hashMap, int key, const char *val) {
-    // 크기 조정이나 갱신으로 원래 값이 무효화되기 전에 val을 복사한다
+    // 크기 조정이나 갱신으로 원래 값이 무효화되기 전에 val을 문자 배열에 복사한다
     Pair pair = {key, ""};
     snprintf(pair.val, sizeof(pair.val), "%s", val);
     // 적재율이 임계값을 넘으면 용량 늘리기

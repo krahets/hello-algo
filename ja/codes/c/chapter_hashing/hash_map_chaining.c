@@ -118,7 +118,7 @@ void extend(HashMapChaining *hashMap) {
 
 /* 追加 */
 void put(HashMapChaining *hashMap, int key, const char *val) {
-    // 拡張や更新で元の値が無効になる前に val をコピーする
+    // 拡張や更新で元の値が無効になる前に、val を文字配列にコピーする
     Pair pair = {key, ""};
     snprintf(pair.val, sizeof(pair.val), "%s", val);
     // 負荷率がしきい値を超えたら表を拡張する

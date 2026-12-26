@@ -118,7 +118,7 @@ void extend(HashMapChaining *hashMap) {
 
 /* 新增操作 */
 void put(HashMapChaining *hashMap, int key, const char *val) {
-    // 先複製 val，以免擴充容量或更新時原值失效
+    // 先將 val 複製到字元陣列中，以免擴充容量或更新時原值失效
     Pair pair = {key, ""};
     snprintf(pair.val, sizeof(pair.val), "%s", val);
     // 當負載因子超過門檻時，擴充容量

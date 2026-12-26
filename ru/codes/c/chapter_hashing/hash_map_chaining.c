@@ -118,7 +118,7 @@ void extend(HashMapChaining *hashMap) {
 
 /* Вставка */
 void put(HashMapChaining *hashMap, int key, const char *val) {
-    // Копируем val до расширения или обновления таблицы, пока исходное значение доступно
+    // Копируем val в массив символов до расширения или обновления таблицы, пока исходное значение доступно
     Pair pair = {key, ""};
     snprintf(pair.val, sizeof(pair.val), "%s", val);
     // Расширить таблицу, если коэффициент заполнения превысил порог
