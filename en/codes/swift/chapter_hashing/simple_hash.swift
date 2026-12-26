@@ -8,10 +8,8 @@
 func addHash(key: String) -> Int {
     var hash = 0
     let MODULUS = 1_000_000_007
-    for c in key {
-        for scalar in c.unicodeScalars {
-            hash = (hash + Int(scalar.value)) % MODULUS
-        }
+    for b in key.utf8 {
+        hash = (hash + Int(b)) % MODULUS
     }
     return hash
 }
@@ -20,10 +18,8 @@ func addHash(key: String) -> Int {
 func mulHash(key: String) -> Int {
     var hash = 0
     let MODULUS = 1_000_000_007
-    for c in key {
-        for scalar in c.unicodeScalars {
-            hash = (31 * hash + Int(scalar.value)) % MODULUS
-        }
+    for b in key.utf8 {
+        hash = (31 * hash + Int(b)) % MODULUS
     }
     return hash
 }
