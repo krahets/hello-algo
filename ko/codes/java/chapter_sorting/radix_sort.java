@@ -50,12 +50,12 @@ public class radix_sort {
             if (num > m)
                 m = num;
         // 낮은 자리부터 높은 자리까지 차례로 순회
-        for (int exp = 1; exp <= m; exp *= 10) {
+        for (long exp = 1; exp <= m; exp *= 10) {
             // 배열 원소의 k번째 자릿값을 기준으로 계수 정렬 수행
             // k = 1 -> exp = 1
             // k = 2 -> exp = 10
             // 즉, exp = 10^(k-1)
-            countingSortDigit(nums, exp);
+            countingSortDigit(nums, (int) exp);
         }
     }
 
