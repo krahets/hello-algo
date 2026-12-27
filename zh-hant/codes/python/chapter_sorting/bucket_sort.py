@@ -7,6 +7,8 @@ Author: krahets (krahets@163.com)
 
 def bucket_sort(nums: list[float]):
     """桶排序"""
+    if len(nums) < 2:
+        return
     # 初始化 k = n/2 個桶，預期每個桶會分到 2 個元素
     k = len(nums) // 2
     buckets = [[] for _ in range(k)]
