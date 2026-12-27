@@ -7,6 +7,8 @@ Author: krahets (krahets@163.com)
 
 def bucket_sort(nums: list[float]):
     """バケットソート"""
+    if len(nums) < 2:
+        return
     # k = n/2 個のバケットを初期化。各バケットには平均 2 要素が入る想定
     k = len(nums) // 2
     buckets = [[] for _ in range(k)]
