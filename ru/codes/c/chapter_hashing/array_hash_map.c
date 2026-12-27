@@ -69,12 +69,19 @@ void put(ArrayHashMap *hmap, const int key, const char *val) {
     strcpy(pair->val, val);
 
     int index = hashFunc(key);
+    if (hmap->buckets[index] != NULL) {
+        // Освободить старую пару
+        free(hmap->buckets[index]->val);
+        free(hmap->buckets[index]);
+    }
     hmap->buckets[index] = pair;
 }
 
 /* Удаление */
 void removeItem(ArrayHashMap *hmap, const int key) {
     int index = hashFunc(key);
+    if (hmap->buckets[index] == NULL)
+        return;
     free(hmap->buckets[index]->val);
     free(hmap->buckets[index]);
     hmap->buckets[index] = NULL;
@@ -156,6 +163,7 @@ void print(ArrayHashMap *hmap) {
     Pair *entries = (Pair *)set.set;
     for (i = 0; i < set.len; i++) {
         printf("%d -> %s\n", entries[i].key, entries[i].val);
+        free(entries[i].val);
     }
     free(set.set);
 }
