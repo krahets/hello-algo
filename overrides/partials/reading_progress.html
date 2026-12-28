@@ -1,0 +1,19 @@
+{% from "partials/i18n.html" import ui with context %}
+<template id="reading-progress">
+  <span class="ha-progress" role="progressbar" aria-valuenow="0">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.25" opacity=".22"/>
+      <circle class="ha-arc" cx="12" cy="12" r="9.25" pathLength="1" stroke-dasharray="1"
+              stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"/>
+    </svg>
+  </span>
+  <button type="button" class="ha-read" title="{{ ui.mark_unread | e }}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.25" pathLength="1" transform="rotate(180 12 12)" opacity="0"/>
+      <path class="ha-check" pathLength="1" d="m5 12 4.5 4.5L19 7"/>
+      <path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"/>
+    </svg>
+  </button>
+  <button type="button" class="ha-clear" data-confirm="{{ ui.confirm_clear_reading | e }}" hidden>{{ ui.clear_reading | e }}</button>
+</template>

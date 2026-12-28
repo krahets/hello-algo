@@ -22,10 +22,13 @@
 
 <!-- Previous and next pages link -->
 <nav
-class="md-footer__inner md-grid"
-aria-label="{{ lang.t('footer') }}"
-{{ hidden }}
+  class="md-footer__inner md-grid"
+  aria-label="{{ lang.t('footer') }}"
+  data-reading-end
+  {{ hidden }}
 >
+
+{% include "partials/reading_progress.html" %}
 
 <!-- Link to previous page -->
 {% if page.previous_page %}
