@@ -4,6 +4,7 @@ extra_css = [
   "stylesheets/animation_player.css",
 ]
 extra_javascript = [
+  "javascripts/reading_progress.js",
   "javascripts/mathjax.js",
   "https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js",
   "javascripts/animation_player.js",
