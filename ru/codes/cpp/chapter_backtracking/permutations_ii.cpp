@@ -18,7 +18,7 @@ void backtrack(vector<int> &state, const vector<int> &choices, vector<bool> &sel
     for (int i = 0; i < choices.size(); i++) {
         int choice = choices[i];
         // Отсечение: нельзя повторно брать тот же элемент или пробовать на этом уровне то же значение
-        if (!selected[i] && duplicated.find(choice) == duplicated.end()) {
+        if (!selected[i] && !duplicated.contains(choice)) {
             // Пробуем вариант и обновляем состояние
             duplicated.emplace(choice); // Отмечаем уже выбранные значения
             selected[i] = true;

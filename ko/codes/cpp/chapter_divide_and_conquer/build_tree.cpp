@@ -47,5 +47,6 @@ int main() {
     cout << "구성한 이진 트리:\n";
     printTree(root);
 
+    freeMemoryTree(root);
     return 0;
 }

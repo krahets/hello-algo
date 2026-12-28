@@ -152,5 +152,7 @@ int main() {
     /* Проверить, пуст ли дек */
     bool isEmpty = deque->isEmpty();
     cout << "Дек пуст = " << boolalpha << isEmpty << endl;
+
+    delete deque;
     return 0;
 }

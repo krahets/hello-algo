@@ -45,5 +45,6 @@ int main() {
     ListNode *node = linearSearchLinkedList(head, target);
     cout << "Node object for target value 3 = " << node << endl;
 
+    freeMemoryLinkedList(head);
     return 0;
 }

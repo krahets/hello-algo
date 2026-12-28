@@ -38,5 +38,6 @@ int main() {
     cout << endl << "层序遍历的节点打印序列 = ";
     printVector(vec);
 
+    freeMemoryTree(root);
     return 0;
 }

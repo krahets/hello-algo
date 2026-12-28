@@ -152,5 +152,7 @@ int main() {
     /* 両端キューが空かどうかを判定する */
     bool isEmpty = deque->isEmpty();
     cout << "両端キューは空か = " << boolalpha << isEmpty << endl;
+
+    delete deque;
     return 0;
 }

@@ -133,5 +133,6 @@ int main() {
     cout << "後序走訪的結果： ";
     printVector(res);
 
+    freeMemoryTree(root);
     return 0;
 }

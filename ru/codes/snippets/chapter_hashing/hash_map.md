@@ -279,8 +279,8 @@ for val in hmap.values():
 ```cpp title="hash_map.cpp"
 /* Обход хеш-таблицы */
 // Обход пар «ключ -> значение»
-for (auto kv : map) {
-    cout << kv.first << " -> " << kv.second << endl;
+for (const auto &[key, value] : map) {
+    cout << key << " -> " << value << endl;
 }
 
 // Обход пар «ключ -> значение» с помощью итератора

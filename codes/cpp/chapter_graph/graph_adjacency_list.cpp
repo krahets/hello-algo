@@ -39,7 +39,7 @@ class GraphAdjList {
 
     /* 添加边 */
     void addEdge(Vertex *vet1, Vertex *vet2) {
-        if (!adjList.count(vet1) || !adjList.count(vet2) || vet1 == vet2)
+        if (!adjList.contains(vet1) || !adjList.contains(vet2) || vet1 == vet2)
             throw invalid_argument("不存在顶点");
         // 添加边 vet1 - vet2
         adjList[vet1].push_back(vet2);
@@ -48,7 +48,7 @@ class GraphAdjList {
 
     /* 删除边 */
     void removeEdge(Vertex *vet1, Vertex *vet2) {
-        if (!adjList.count(vet1) || !adjList.count(vet2) || vet1 == vet2)
+        if (!adjList.contains(vet1) || !adjList.contains(vet2) || vet1 == vet2)
             throw invalid_argument("不存在顶点");
         // 删除边 vet1 - vet2
         remove(adjList[vet1], vet2);
@@ -57,7 +57,7 @@ class GraphAdjList {
 
     /* 添加顶点 */
     void addVertex(Vertex *vet) {
-        if (adjList.count(vet))
+        if (adjList.contains(vet))
             return;
         // 在邻接表中添加一个新链表
         adjList[vet] = vector<Vertex *>();
@@ -65,7 +65,7 @@ class GraphAdjList {
 
     /* 删除顶点 */
     void removeVertex(Vertex *vet) {
-        if (!adjList.count(vet))
+        if (!adjList.contains(vet))
             throw invalid_argument("不存在顶点");
         // 在邻接表中删除顶点 vet 对应的链表
         adjList.erase(vet);
@@ -78,11 +78,9 @@ class GraphAdjList {
     /* 打印邻接表 */
     void print() {
         cout << "邻接表 =" << endl;
-        for (auto &adj : adjList) {
-            const auto &key = adj.first;
-            const auto &vec = adj.second;
-            cout << key->val << ": ";
-            printVector(vetsToVals(vec));
+        for (const auto &[vertex, neighbors] : adjList) {
+            cout << vertex->val << ": ";
+            printVector(vetsToVals(neighbors));
         }
     }
 };

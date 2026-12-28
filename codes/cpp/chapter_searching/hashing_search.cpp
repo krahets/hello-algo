@@ -7,21 +7,23 @@
 #include "../utils/common.hpp"
 
 /* 哈希查找（数组） */
-int hashingSearchArray(unordered_map<int, int> map, int target) {
+int hashingSearchArray(const unordered_map<int, int> &map, int target) {
     // 哈希表的 key: 目标元素，value: 索引
     // 若哈希表中无此 key ，返回 -1
-    if (map.find(target) == map.end())
+    auto iter = map.find(target);
+    if (iter == map.end())
         return -1;
-    return map[target];
+    return iter->second;
 }
 
 /* 哈希查找（链表） */
-ListNode *hashingSearchLinkedList(unordered_map<int, ListNode *> map, int target) {
+ListNode *hashingSearchLinkedList(const unordered_map<int, ListNode *> &map, int target) {
     // 哈希表的 key: 目标节点值，value: 节点对象
     // 若哈希表中无此 key ，返回 nullptr
-    if (map.find(target) == map.end())
+    auto iter = map.find(target);
+    if (iter == map.end())
         return nullptr;
-    return map[target];
+    return iter->second;
 }
 
 /* Driver Code */
@@ -42,12 +44,12 @@ int main() {
     ListNode *head = vecToLinkedList(nums);
     // 初始化哈希表
     unordered_map<int, ListNode *> map1;
-    while (head != nullptr) {
-        map1[head->val] = head; // key: 节点值，value: 节点
-        head = head->next;
+    for (ListNode *cur = head; cur != nullptr; cur = cur->next) {
+        map1[cur->val] = cur; // key: 节点值，value: 节点
     }
     ListNode *node = hashingSearchLinkedList(map1, target);
     cout << "目标节点值 3 的对应节点对象为 " << node << endl;
 
+    freeMemoryLinkedList(head);
     return 0;
 }

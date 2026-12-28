@@ -45,5 +45,6 @@ int main() {
     ListNode *node = linearSearchLinkedList(head, target);
     cout << "目標值 3 對應的節點物件為 " << node << endl;
 
+    freeMemoryLinkedList(head);
     return 0;
 }

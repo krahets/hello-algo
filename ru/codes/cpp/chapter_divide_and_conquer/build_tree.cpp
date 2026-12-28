@@ -47,5 +47,6 @@ int main() {
     cout << "Построенное двоичное дерево:\n";
     printTree(root);
 
+    freeMemoryTree(root);
     return 0;
 }

@@ -47,5 +47,6 @@ int main() {
     cout << "構築した二分木：\n";
     printTree(root);
 
+    freeMemoryTree(root);
     return 0;
 }

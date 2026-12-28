@@ -39,7 +39,7 @@ class GraphAdjList {
 
     /* Add an edge */
     void addEdge(Vertex *vet1, Vertex *vet2) {
-        if (!adjList.count(vet1) || !adjList.count(vet2) || vet1 == vet2)
+        if (!adjList.contains(vet1) || !adjList.contains(vet2) || vet1 == vet2)
             throw invalid_argument("Vertex does not exist");
         // Add the edge vet1 - vet2
         adjList[vet1].push_back(vet2);
@@ -48,7 +48,7 @@ class GraphAdjList {
 
     /* Remove an edge */
     void removeEdge(Vertex *vet1, Vertex *vet2) {
-        if (!adjList.count(vet1) || !adjList.count(vet2) || vet1 == vet2)
+        if (!adjList.contains(vet1) || !adjList.contains(vet2) || vet1 == vet2)
             throw invalid_argument("Vertex does not exist");
         // Remove the edge vet1 - vet2
         remove(adjList[vet1], vet2);
@@ -57,7 +57,7 @@ class GraphAdjList {
 
     /* Add a vertex */
     void addVertex(Vertex *vet) {
-        if (adjList.count(vet))
+        if (adjList.contains(vet))
             return;
         // Add a new linked list to the adjacency list
         adjList[vet] = vector<Vertex *>();
@@ -65,7 +65,7 @@ class GraphAdjList {
 
     /* Remove a vertex */
     void removeVertex(Vertex *vet) {
-        if (!adjList.count(vet))
+        if (!adjList.contains(vet))
             throw invalid_argument("Vertex does not exist");
         // Remove the linked list for vertex vet from the adjacency list
         adjList.erase(vet);
@@ -78,11 +78,9 @@ class GraphAdjList {
     /* Print the adjacency list */
     void print() {
         cout << "Adjacency list =" << endl;
-        for (auto &adj : adjList) {
-            const auto &key = adj.first;
-            const auto &vec = adj.second;
-            cout << key->val << ": ";
-            printVector(vetsToVals(vec));
+        for (const auto &[vertex, neighbors] : adjList) {
+            cout << vertex->val << ": ";
+            printVector(vetsToVals(neighbors));
         }
     }
 };

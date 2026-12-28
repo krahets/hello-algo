@@ -13,7 +13,7 @@ void dfs(GraphAdjList &graph, unordered_set<Vertex *> &visited, vector<Vertex *>
     visited.emplace(vet); // Mark the vertex as visited
     // Iterate over all neighbors of this vertex
     for (Vertex *adjVet : graph.adjList[vet]) {
-        if (visited.count(adjVet))
+        if (visited.contains(adjVet))
             continue; // Skip visited vertices
         // Visit neighbors recursively
         dfs(graph, visited, res, adjVet);

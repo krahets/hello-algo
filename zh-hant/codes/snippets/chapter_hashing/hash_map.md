@@ -279,8 +279,8 @@ for val in hmap.values():
 ```cpp title="hash_map.cpp"
 /* 走訪雜湊表 */
 // 走訪鍵值對 key->value
-for (auto kv : map) {
-    cout << kv.first << " -> " << kv.second << endl;
+for (const auto &[key, value] : map) {
+    cout << key << " -> " << value << endl;
 }
 
 // 使用迭代器走訪 key->value

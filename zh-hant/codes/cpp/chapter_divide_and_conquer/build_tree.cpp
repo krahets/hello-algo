@@ -47,5 +47,6 @@ int main() {
     cout << "建構出的二元樹為：\n";
     printTree(root);
 
+    freeMemoryTree(root);
     return 0;
 }

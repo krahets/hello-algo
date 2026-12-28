@@ -26,8 +26,9 @@ vector<int> twoSumHashTable(vector<int> &nums, int target) {
     unordered_map<int, int> dic;
     // 반복문 하나만 사용하므로 시간 복잡도는 O(n)이다.
     for (int i = 0; i < size; i++) {
-        if (dic.find(target - nums[i]) != dic.end()) {
-            return {dic[target - nums[i]], i};
+        auto iter = dic.find(target - nums[i]);
+        if (iter != dic.end()) {
+            return {iter->second, i};
         }
         dic.emplace(nums[i], i);
     }

@@ -13,7 +13,7 @@ void dfs(GraphAdjList &graph, unordered_set<Vertex *> &visited, vector<Vertex *>
     visited.emplace(vet); // Отметить вершину как посещённую
     // Перебрать всех соседей этой вершины
     for (Vertex *adjVet : graph.adjList[vet]) {
-        if (visited.count(adjVet))
+        if (visited.contains(adjVet))
             continue; // Пропустить посещённые вершины
         // Рекурсивно посетить соседнюю вершину
         dfs(graph, visited, res, adjVet);

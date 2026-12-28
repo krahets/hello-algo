@@ -20,9 +20,16 @@ VS Code has a large collection of extensions that let you run and debug code in 
 
 ### C/C++
 
-1. On Windows, install [MinGW](https://sourceforge.net/projects/mingw-w64/files/) (see the [setup guide in Chinese](https://blog.csdn.net/qq_33698226/article/details/129031241)). On macOS, Clang is already included.
-2. Search for `c++` in the VS Code Extensions Marketplace and install the C/C++ Extension Pack.
-3. (Optional) Open Settings, search for the `Clang_format_fallback Style` formatting option, and set it to `{ BasedOnStyle: Microsoft, BreakBeforeBraces: Attach }`.
+1. Install a C++20-capable compiler.
+
+    - On Windows, install MinGW-w64 UCRT64 GCC through [MSYS2](https://www.msys2.org/) (run `pacman -S mingw-w64-ucrt-x86_64-gcc` in the MSYS2 UCRT64 terminal) and add `C:\msys64\ucrt64\bin` to `PATH` (see the [official VS Code MinGW guide](https://code.visualstudio.com/docs/cpp/config-mingw)).
+    - On macOS, run `xcode-select --install`.
+    - On Ubuntu, run `sudo apt install build-essential`.
+
+2. Search for `C/C++` in the VS Code Extensions Marketplace and install the Microsoft C/C++ extension.
+3. Open the `en/codes/cpp` folder in VS Code, then open a `.cpp` file containing `main` (for example, `chapter_array_and_linkedlist/array.cpp`).
+4. Select “Run Build Task” (`Ctrl + Shift + B`, or `Cmd + Shift + B` on macOS) to compile the file with C++20 and generate the executable in the same directory.
+5. Run the generated program in the VS Code terminal. For `chapter_array_and_linkedlist/array.cpp`, run `.\chapter_array_and_linkedlist\array.exe` on Windows, or `./chapter_array_and_linkedlist/array` on macOS and Linux.
 
 ### Java
 

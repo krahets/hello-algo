@@ -39,7 +39,7 @@ class GraphAdjList {
 
     /* 간선 추가 */
     void addEdge(Vertex *vet1, Vertex *vet2) {
-        if (!adjList.count(vet1) || !adjList.count(vet2) || vet1 == vet2)
+        if (!adjList.contains(vet1) || !adjList.contains(vet2) || vet1 == vet2)
             throw invalid_argument("해당 정점이 없음");
         // 간선 vet1 - vet2 추가
         adjList[vet1].push_back(vet2);
@@ -48,7 +48,7 @@ class GraphAdjList {
 
     /* 간선 삭제 */
     void removeEdge(Vertex *vet1, Vertex *vet2) {
-        if (!adjList.count(vet1) || !adjList.count(vet2) || vet1 == vet2)
+        if (!adjList.contains(vet1) || !adjList.contains(vet2) || vet1 == vet2)
             throw invalid_argument("해당 정점이 없음");
         // 간선 vet1 - vet2 삭제
         remove(adjList[vet1], vet2);
@@ -57,7 +57,7 @@ class GraphAdjList {
 
     /* 정점 추가 */
     void addVertex(Vertex *vet) {
-        if (adjList.count(vet))
+        if (adjList.contains(vet))
             return;
         // 인접 리스트에 새 연결 리스트 추가
         adjList[vet] = vector<Vertex *>();
@@ -65,7 +65,7 @@ class GraphAdjList {
 
     /* 정점 삭제 */
     void removeVertex(Vertex *vet) {
-        if (!adjList.count(vet))
+        if (!adjList.contains(vet))
             throw invalid_argument("해당 정점이 없음");
         // 인접 리스트에서 정점 vet에 해당하는 연결 리스트 삭제
         adjList.erase(vet);
@@ -78,11 +78,9 @@ class GraphAdjList {
     /* 인접 리스트 출력 */
     void print() {
         cout << "인접 리스트 =" << endl;
-        for (auto &adj : adjList) {
-            const auto &key = adj.first;
-            const auto &vec = adj.second;
-            cout << key->val << ": ";
-            printVector(vetsToVals(vec));
+        for (const auto &[vertex, neighbors] : adjList) {
+            cout << vertex->val << ": ";
+            printVector(vetsToVals(neighbors));
         }
     }
 };

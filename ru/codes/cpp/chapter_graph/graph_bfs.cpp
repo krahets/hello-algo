@@ -24,7 +24,7 @@ vector<Vertex *> graphBFS(GraphAdjList &graph, Vertex *startVet) {
         res.push_back(vet); // Записать посещённую вершину
         // Перебрать всех соседей этой вершины
         for (auto adjVet : graph.adjList[vet]) {
-            if (visited.count(adjVet))
+            if (visited.contains(adjVet))
                 continue;            // Пропустить посещённые вершины
             que.push(adjVet);        // Добавить в очередь только непосещённые вершины
             visited.emplace(adjVet); // Отметить вершину как посещённую

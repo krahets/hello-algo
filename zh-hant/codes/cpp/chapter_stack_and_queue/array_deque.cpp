@@ -152,5 +152,7 @@ int main() {
     /* 判斷雙端佇列是否為空 */
     bool isEmpty = deque->isEmpty();
     cout << "雙端佇列是否為空 = " << boolalpha << isEmpty << endl;
+
+    delete deque;
     return 0;
 }

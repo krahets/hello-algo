@@ -200,9 +200,9 @@ template <typename T> void printDeque(deque<T> deque) {
 
 /* 해시 테이블 출력 */
 // 키와 값의 타입을 지정하는 템플릿 매개변수 TKey와 TValue를 정의한다.
-template <typename TKey, typename TValue> void printHashMap(unordered_map<TKey, TValue> map) {
-    for (auto kv : map) {
-        cout << kv.first << " -> " << kv.second << '\n';
+template <typename TKey, typename TValue> void printHashMap(const unordered_map<TKey, TValue> &map) {
+    for (const auto &[key, value] : map) {
+        cout << key << " -> " << value << '\n';
     }
 }
 

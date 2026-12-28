@@ -13,7 +13,7 @@ void dfs(GraphAdjList &graph, unordered_set<Vertex *> &visited, vector<Vertex *>
     visited.emplace(vet); // 將此頂點標記為已走訪
     // 走訪此頂點的所有相鄰頂點
     for (Vertex *adjVet : graph.adjList[vet]) {
-        if (visited.count(adjVet))
+        if (visited.contains(adjVet))
             continue; // 略過已走訪的頂點
         // 遞迴走訪相鄰頂點
         dfs(graph, visited, res, adjVet);

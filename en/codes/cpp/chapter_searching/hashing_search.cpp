@@ -7,21 +7,23 @@
 #include "../utils/common.hpp"
 
 /* Hash lookup in an array */
-int hashingSearchArray(unordered_map<int, int> map, int target) {
+int hashingSearchArray(const unordered_map<int, int> &map, int target) {
     // Hash table key: target element, value: index
     // Return -1 if the key is absent
-    if (map.find(target) == map.end())
+    auto iter = map.find(target);
+    if (iter == map.end())
         return -1;
-    return map[target];
+    return iter->second;
 }
 
 /* Hash lookup in a linked list */
-ListNode *hashingSearchLinkedList(unordered_map<int, ListNode *> map, int target) {
+ListNode *hashingSearchLinkedList(const unordered_map<int, ListNode *> &map, int target) {
     // Hash table key: target node value, value: node object
     // Return nullptr if the key is absent
-    if (map.find(target) == map.end())
+    auto iter = map.find(target);
+    if (iter == map.end())
         return nullptr;
-    return map[target];
+    return iter->second;
 }
 
 /* Driver code */
@@ -42,12 +44,12 @@ int main() {
     ListNode *head = vecToLinkedList(nums);
     // Initialize the hash table
     unordered_map<int, ListNode *> map1;
-    while (head != nullptr) {
-        map1[head->val] = head; // key: node value, value: node
-        head = head->next;
+    for (ListNode *cur = head; cur != nullptr; cur = cur->next) {
+        map1[cur->val] = cur; // key: node value, value: node
     }
     ListNode *node = hashingSearchLinkedList(map1, target);
     cout << "Node object for target value 3 = " << node << endl;
 
+    freeMemoryLinkedList(head);
     return 0;
 }

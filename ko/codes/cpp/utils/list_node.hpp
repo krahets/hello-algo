@@ -21,13 +21,13 @@ struct ListNode {
 
 /* 리스트를 연결 리스트로 역직렬화 */
 ListNode *vecToLinkedList(vector<int> list) {
-    ListNode *dum = new ListNode(0);
-    ListNode *head = dum;
+    ListNode dum(0);
+    ListNode *head = &dum;
     for (int val : list) {
         head->next = new ListNode(val);
         head = head->next;
     }
-    return dum->next;
+    return dum.next;
 }
 
 /* 연결 리스트에 할당한 메모리 해제 */

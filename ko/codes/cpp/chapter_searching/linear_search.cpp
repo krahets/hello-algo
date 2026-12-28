@@ -45,5 +45,6 @@ int main() {
     ListNode *node = linearSearchLinkedList(head, target);
     cout << "값이 3인 목표 노드의 객체 = " << node << endl;
 
+    freeMemoryLinkedList(head);
     return 0;
 }

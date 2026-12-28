@@ -152,5 +152,7 @@ int main() {
     /* Check whether the deque is empty */
     bool isEmpty = deque->isEmpty();
     cout << "Deque is empty = " << boolalpha << isEmpty << endl;
+
+    delete deque;
     return 0;
 }

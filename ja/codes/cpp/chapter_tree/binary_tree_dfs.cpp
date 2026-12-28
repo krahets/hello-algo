@@ -65,5 +65,6 @@ int main() {
     cout << endl << "帰りがけ順に出力したノードの列 = ";
     printVector(vec);
 
+    freeMemoryTree(root);
     return 0;
 }

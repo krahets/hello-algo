@@ -133,5 +133,6 @@ int main() {
     cout << "后序遍历为： ";
     printVector(res);
 
+    freeMemoryTree(root);
     return 0;
 }

@@ -45,5 +45,6 @@ int main() {
     ListNode *node = linearSearchLinkedList(head, target);
     cout << "目標値 3 に対応するノードオブジェクトは " << node << endl;
 
+    freeMemoryLinkedList(head);
     return 0;
 }

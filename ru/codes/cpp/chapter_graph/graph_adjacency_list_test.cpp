@@ -41,6 +41,7 @@ int main() {
     graph.print();
 
     // Освободить память
+    delete v5;
     for (Vertex *vet : v) {
         delete vet;
     }

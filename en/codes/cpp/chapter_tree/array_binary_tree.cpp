@@ -133,5 +133,6 @@ int main() {
     cout << "Postorder traversal: ";
     printVector(res);
 
+    freeMemoryTree(root);
     return 0;
 }

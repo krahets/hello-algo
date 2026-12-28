@@ -279,8 +279,8 @@ for val in hmap.values():
 ```cpp title="hash_map.cpp"
 /* Iterate over the hash table */
 // Iterate over key-value pairs (key->value)
-for (auto kv : map) {
-    cout << kv.first << " -> " << kv.second << endl;
+for (const auto &[key, value] : map) {
+    cout << key << " -> " << value << endl;
 }
 
 // Iterate over key-value pairs with an iterator (key->value)

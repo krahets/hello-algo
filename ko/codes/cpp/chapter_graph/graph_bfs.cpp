@@ -24,7 +24,7 @@ vector<Vertex *> graphBFS(GraphAdjList &graph, Vertex *startVet) {
         res.push_back(vet); // 방문한 정점 기록
         // 현재 정점에 인접한 모든 정점 순회
         for (auto adjVet : graph.adjList[vet]) {
-            if (visited.count(adjVet))
+            if (visited.contains(adjVet))
                 continue;            // 이미 방문한 정점은 건너뜀
             que.push(adjVet);        // 아직 방문하지 않은 정점만 큐에 삽입
             visited.emplace(adjVet); // 이 정점을 방문한 것으로 표시

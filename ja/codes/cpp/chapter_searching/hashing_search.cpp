@@ -7,21 +7,23 @@
 #include "../utils/common.hpp"
 
 /* ハッシュ探索（配列） */
-int hashingSearchArray(unordered_map<int, int> map, int target) {
+int hashingSearchArray(const unordered_map<int, int> &map, int target) {
     // ハッシュテーブルのキーは目標の要素、値はインデックス
     // このキーがハッシュテーブルになければ -1 を返す
-    if (map.find(target) == map.end())
+    auto iter = map.find(target);
+    if (iter == map.end())
         return -1;
-    return map[target];
+    return iter->second;
 }
 
 /* ハッシュ探索（連結リスト） */
-ListNode *hashingSearchLinkedList(unordered_map<int, ListNode *> map, int target) {
+ListNode *hashingSearchLinkedList(const unordered_map<int, ListNode *> &map, int target) {
     // ハッシュテーブルのキーは目標ノードの値、値はノードオブジェクト
     // このキーがハッシュテーブルになければ nullptr を返す
-    if (map.find(target) == map.end())
+    auto iter = map.find(target);
+    if (iter == map.end())
         return nullptr;
-    return map[target];
+    return iter->second;
 }
 
 /* 実行例 */
@@ -42,12 +44,12 @@ int main() {
     ListNode *head = vecToLinkedList(nums);
     // ハッシュテーブルを初期化する
     unordered_map<int, ListNode *> map1;
-    while (head != nullptr) {
-        map1[head->val] = head; // キーはノードの値、値はノード
-        head = head->next;
+    for (ListNode *cur = head; cur != nullptr; cur = cur->next) {
+        map1[cur->val] = cur; // キーはノードの値、値はノード
     }
     ListNode *node = hashingSearchLinkedList(map1, target);
     cout << "目標値 3 に対応するノードオブジェクトは " << node << endl;
 
+    freeMemoryLinkedList(head);
     return 0;
 }

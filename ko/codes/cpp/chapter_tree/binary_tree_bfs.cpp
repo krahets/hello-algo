@@ -38,5 +38,6 @@ int main() {
     cout << endl << "레벨 순회로 출력한 노드 순서 = ";
     printVector(vec);
 
+    freeMemoryTree(root);
     return 0;
 }

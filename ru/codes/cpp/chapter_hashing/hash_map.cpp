@@ -34,8 +34,8 @@ int main() {
 
     /* Обход хеш-таблицы */
     cout << "\nОбход пар «ключ -> значение»" << endl;
-    for (auto kv : map) {
-        cout << kv.first << " -> " << kv.second << endl;
+    for (const auto &[key, value] : map) {
+        cout << key << " -> " << value << endl;
     }
     cout << "\nОбход пар «ключ -> значение» с помощью итератора" << endl;
     for (auto iter = map.begin(); iter != map.end(); iter++) {

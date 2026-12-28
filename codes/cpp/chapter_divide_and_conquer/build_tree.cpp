@@ -47,5 +47,6 @@ int main() {
     cout << "构建的二叉树为：\n";
     printTree(root);
 
+    freeMemoryTree(root);
     return 0;
 }

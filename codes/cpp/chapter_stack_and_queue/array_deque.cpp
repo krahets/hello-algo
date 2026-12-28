@@ -152,5 +152,7 @@ int main() {
     /* 判断双向队列是否为空 */
     bool isEmpty = deque->isEmpty();
     cout << "双向队列是否为空 = " << boolalpha << isEmpty << endl;
+
+    delete deque;
     return 0;
 }

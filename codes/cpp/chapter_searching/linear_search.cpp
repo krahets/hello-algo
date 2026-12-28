@@ -45,5 +45,6 @@ int main() {
     ListNode *node = linearSearchLinkedList(head, target);
     cout << "目标节点值 3 的对应节点对象为 " << node << endl;
 
+    freeMemoryLinkedList(head);
     return 0;
 }

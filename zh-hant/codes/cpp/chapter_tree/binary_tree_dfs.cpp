@@ -65,5 +65,6 @@ int main() {
     cout << endl << "依後序走訪印出的節點序列 = ";
     printVector(vec);
 
+    freeMemoryTree(root);
     return 0;
 }

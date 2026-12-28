@@ -200,9 +200,9 @@ template <typename T> void printDeque(deque<T> deque) {
 
 /* 打印哈希表 */
 // 定义模板参数 TKey 和 TValue ，用于指定键值对的类型
-template <typename TKey, typename TValue> void printHashMap(unordered_map<TKey, TValue> map) {
-    for (auto kv : map) {
-        cout << kv.first << " -> " << kv.second << '\n';
+template <typename TKey, typename TValue> void printHashMap(const unordered_map<TKey, TValue> &map) {
+    for (const auto &[key, value] : map) {
+        cout << key << " -> " << value << '\n';
     }
 }
 
