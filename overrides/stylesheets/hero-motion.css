@@ -293,6 +293,19 @@
 .home-div .profile-img { height: auto; aspect-ratio: 1; display: inline-block; overflow: hidden; }
 .home-div video.intro-image { height: auto; }
 
+/* Without starfield.js the four outer labels must align inward from the map edges. */
+@media (scripting: none) {
+  .hero-div > a:is([href="chapter_backtracking/"], [href="chapter_dynamic_programming/"]) > span {
+    left: 12px !important;
+    transform: translateY(-50%);
+  }
+  .hero-div > a:is([href="chapter_array_and_linkedlist/"], [href="chapter_tree/"]) > span {
+    left: auto !important;
+    right: 12px;
+    transform: translateY(-50%);
+  }
+}
+
 /* Keep the full chapter title centered above the hourglass on compact maps. */
 @media (max-width: 600px), (max-height: 600px) {
   .hero-div > a[href="chapter_computational_complexity/"] > span {
