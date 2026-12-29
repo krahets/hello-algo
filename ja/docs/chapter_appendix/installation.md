@@ -22,14 +22,11 @@ VS Code には豊富な拡張機能があり、ほとんどのプログラミン
 
 1. C++20 に対応したコンパイラをインストールします。
 
-    - Windows では [MSYS2](https://www.msys2.org/) を使って MinGW-w64 UCRT64 の GCC を入れ（MSYS2 UCRT64 ターミナルで `pacman -S mingw-w64-ucrt-x86_64-gcc` を実行）、`C:\msys64\ucrt64\bin` を `PATH` に追加します（詳しくは [VS Code 公式の MinGW ガイド](https://code.visualstudio.com/docs/cpp/config-mingw) を参照）。
+    - Windows では [VS Code の公式ガイド](https://code.visualstudio.com/docs/cpp/config-mingw#_installing-the-mingw-w64-toolchain)に従って MinGW-w64 をインストールします。
     - macOS ではターミナルで `xcode-select --install` を実行します。
     - Ubuntu では `sudo apt install build-essential` を実行します。
 
 2. VS Code の拡張機能マーケットプレースで `C/C++` を検索し、Microsoft の C/C++ 拡張機能をインストールします。
-3. VS Code で `ja/codes/cpp` フォルダを開き、`main` 関数を含む `.cpp` ファイル（たとえば `chapter_array_and_linkedlist/array.cpp`）を開きます。
-4. 「ビルド タスクの実行」（Run Build Task、`Ctrl + Shift + B`、macOS は `Cmd + Shift + B`）を実行して C++20 でコンパイルします。同じフォルダに実行ファイルが生成されます。
-5. VS Code のターミナルで生成されたプログラムを実行します。`chapter_array_and_linkedlist/array.cpp` の場合、Windows では `.\chapter_array_and_linkedlist\array.exe`、macOS や Linux では `./chapter_array_and_linkedlist/array` を実行します。
 
 ### Java の環境
 
