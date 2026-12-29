@@ -167,8 +167,8 @@ impl AVLTree {
     }
 
     /* Delete a node */
-    fn remove(&self, val: i32) {
-        Self::remove_helper(self.root.clone(), val);
+    fn remove(&mut self, val: i32) {
+        self.root = Self::remove_helper(self.root.clone(), val);
     }
 
     /* Delete a node recursively (helper method) */
@@ -257,7 +257,9 @@ fn main() {
     fn test_remove(tree: &mut AVLTree, val: i32) {
         tree.remove(val);
         println!("\nAVL tree after deleting {}:", val);
-        print_util::print_tree(&tree.root.clone().unwrap());
+        if let Some(root) = &tree.root {
+            print_util::print_tree(root);
+        }
     }
 
     /* Initialize an empty AVL tree */
