@@ -44,30 +44,40 @@ vector *_newVector(int size, void *elem, int elemSize) {
     return v;
 }
 
-/* ベクタを破棄する */
-void delVector(vector *v) {
-    if (v) {
-        if (v->depth == 0) {
-            return;
-        } else if (v->depth == 1) {
-            for (int i = 0; i < v->size; i++) {
-                free(v->data[i]);
-            }
-            free(v);
+void delVector(vector *v);
+
+/* ベクタを空にする */
+void vectorClear(vector *v) {
+    for (int i = 0; i < v->size; i++) {
+        if (v->depth > 1) {
+            delVector(v->data[i]);
         } else {
-            for (int i = 0; i < v->size; i++) {
-                delVector(v->data[i]);
-            }
-            v->depth--;
+            free(v->data[i]);
         }
     }
+    v->size = 0;
+    v->depth = 1;
+}
+
+/* ベクタを破棄する */
+void delVector(vector *v) {
+    if (v == NULL)
+        return;
+    vectorClear(v);
+    free(v->data);
+    free(v);
+}
+
+/* ベクタの容量を増やす */
+void vectorExpand(vector *v) {
+    v->capacity = v->capacity == 0 ? 4 : v->capacity * 2;
+    v->data = realloc(v->data, v->capacity * sizeof(void *));
 }
 
 /*  要素をコピーしてベクタの末尾に追加する */
 void vectorPushback(vector *v, void *elem, int elemSize) {
     if (v->size == v->capacity) {
-        v->capacity *= 2;
-        v->data = realloc(v->data, v->capacity * sizeof(void *));
+        vectorExpand(v);
     }
     void *tmp = malloc(sizeof(char) * elemSize);
     memcpy(tmp, elem, elemSize);
@@ -80,15 +90,6 @@ void vectorPopback(vector *v) {
         free(v->data[v->size - 1]);
         v->size--;
     }
-}
-
-/* ベクタを空にする */
-void vectorClear(vector *v) {
-    delVector(v);
-    v->size = 0;
-    v->capacity = 4;
-    v->depth = 1;
-    v->data = malloc(v->capacity * sizeof(void *));
 }
 
 /* ベクタの要素数を取得する */
@@ -126,12 +127,6 @@ void vectorSet(vector *v, int pos, void *elem, int elemSize) {
     void *tmp = malloc(sizeof(char) * elemSize);
     memcpy(tmp, elem, elemSize);
     v->data[pos] = tmp;
-}
-
-/* ベクタの容量を増やす */
-void vectorExpand(vector *v) {
-    v->capacity *= 2;
-    v->data = realloc(v->data, v->capacity * sizeof(void *));
 }
 
 /* ベクタの容量を減らす */
@@ -230,7 +225,6 @@ void printVector(vector *v, void (*printFunc)(vector *v, void *p)) {
             for (int i = 0; i < v->size; i++) {
                 printVector(v->data[i], printFunc);
             }
-            v->depth--;
         }
     }
 }
