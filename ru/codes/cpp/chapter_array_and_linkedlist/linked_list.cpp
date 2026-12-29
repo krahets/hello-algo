@@ -61,7 +61,7 @@ int main() {
     n1->next = n2;
     n2->next = n3;
     n3->next = n4;
-    LinkedList linkedList(n0);
+    LinkedList linkedList(n0); // Узлы списка автоматически освобождаются при выходе из main
     cout << "Исходный связный список:" << endl;
     printLinkedList(n0);
 

@@ -61,7 +61,7 @@ int main() {
     n1->next = n2;
     n2->next = n3;
     n3->next = n4;
-    LinkedList linkedList(n0);
+    LinkedList linkedList(n0); // main이 끝나면 연결 리스트의 노드를 자동으로 해제한다
     cout << "초기화한 연결 리스트:" << endl;
     printLinkedList(n0);
 

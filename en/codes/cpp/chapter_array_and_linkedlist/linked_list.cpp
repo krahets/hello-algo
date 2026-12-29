@@ -61,7 +61,7 @@ int main() {
     n1->next = n2;
     n2->next = n3;
     n3->next = n4;
-    LinkedList linkedList(n0);
+    LinkedList linkedList(n0); // Free the list nodes automatically when main returns
     cout << "Initial linked list:" << endl;
     printLinkedList(n0);
 

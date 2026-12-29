@@ -20,7 +20,7 @@ int main() {
     n1->right = n3;
     n2->left = n4;
     n2->right = n5;
-    BinaryTree tree(n1);
+    BinaryTree tree(n1); // Free the tree nodes automatically when main returns
     cout << endl << "Initialize the binary tree\n" << endl;
     printTree(n1);
 

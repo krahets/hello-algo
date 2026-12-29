@@ -20,7 +20,7 @@ int main() {
     n1->right = n3;
     n2->left = n4;
     n2->right = n5;
-    BinaryTree tree(n1);
+    BinaryTree tree(n1); // main の終了時に木のノードを自動的に解放する
     cout << endl << "二分木を初期化\n" << endl;
     printTree(n1);
 

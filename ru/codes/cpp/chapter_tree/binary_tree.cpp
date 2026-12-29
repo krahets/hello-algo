@@ -20,7 +20,7 @@ int main() {
     n1->right = n3;
     n2->left = n4;
     n2->right = n5;
-    BinaryTree tree(n1);
+    BinaryTree tree(n1); // Узлы дерева автоматически освобождаются при выходе из main
     cout << endl << "Инициализация двоичного дерева\n" << endl;
     printTree(n1);
 

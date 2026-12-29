@@ -20,7 +20,7 @@ int main() {
     n1->right = n3;
     n2->left = n4;
     n2->right = n5;
-    BinaryTree tree(n1);
+    BinaryTree tree(n1); // main 返回时自动释放树中的节点
     cout << endl << "初始化二叉树\n" << endl;
     printTree(n1);
 

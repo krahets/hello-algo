@@ -20,7 +20,7 @@ int main() {
     n1->right = n3;
     n2->left = n4;
     n2->right = n5;
-    BinaryTree tree(n1);
+    BinaryTree tree(n1); // main이 끝나면 트리의 노드를 자동으로 해제한다
     cout << endl << "이진 트리 초기화\n" << endl;
     printTree(n1);
 

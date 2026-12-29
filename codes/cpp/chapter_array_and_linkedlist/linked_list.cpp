@@ -61,7 +61,7 @@ int main() {
     n1->next = n2;
     n2->next = n3;
     n3->next = n4;
-    LinkedList linkedList(n0);
+    LinkedList linkedList(n0); // main 返回时自动释放链表中的节点
     cout << "初始化的链表为" << endl;
     printLinkedList(n0);
 

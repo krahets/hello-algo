@@ -61,7 +61,7 @@ int main() {
     n1->next = n2;
     n2->next = n3;
     n3->next = n4;
-    LinkedList linkedList(n0);
+    LinkedList linkedList(n0); // main の終了時に連結リストのノードを自動的に解放する
     cout << "初期化した連結リスト：" << endl;
     printLinkedList(n0);
 
