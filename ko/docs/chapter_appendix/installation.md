@@ -30,7 +30,7 @@ VS Code는 확장 팩 생태계가 잘 갖춰져 있어 대부분의 프로그�
 
 ### Java 환경
 
-1. [OpenJDK](https://jdk.java.net/18/)를 내려받아 설치한다. JDK 9보다 높은 버전이 필요하다.
+1. [Eclipse Temurin](https://adoptium.net/temurin/releases/)에서 JDK 17을 내려받아 설치한다.
 2. VS Code 확장 마켓플레이스에서 `java`를 검색해 Extension Pack for Java를 설치한다.
 
 ### C# 환경
@@ -48,7 +48,7 @@ VS Code는 확장 팩 생태계가 잘 갖춰져 있어 대부분의 프로그�
 ### Swift 환경
 
 1. [Swift](https://www.swift.org/download/)를 내려받아 설치한다.
-2. VS Code 확장 마켓플레이스에서 `swift`를 검색해 [Swift for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=sswg.swift-lang)를 설치한다.
+2. VS Code 확장 마켓플레이스에서 `swift`를 검색해 [Swift for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode)를 설치한다.
 
 ### JavaScript 환경
 
@@ -70,3 +70,13 @@ VS Code는 확장 팩 생태계가 잘 갖춰져 있어 대부분의 프로그�
 
 1. [Rust](https://www.rust-lang.org/tools/install)를 내려받아 설치한다.
 2. VS Code 확장 마켓플레이스에서 `rust`를 검색해 [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)를 설치한다.
+
+### Kotlin 환경
+
+1. Java 환경과 같은 방법으로 JDK를 설치한 다음 [Kotlin 명령줄 컴파일러](https://kotlinlang.org/docs/command-line.html)를 설치한다.
+2. 저장소 루트에서 `ko/codes/kotlin/chapter_sorting`으로 이동한다. `kotlinc bubble_sort.kt -include-runtime -d sort.jar`로 버블 정렬 예제를 컴파일한 다음 `java -jar sort.jar`로 실행한다.
+
+### Ruby 환경
+
+1. [Ruby](https://www.ruby-lang.org/en/documentation/installation/)를 내려받아 설치한다.
+2. 저장소 루트에서 `ko/codes/ruby/chapter_sorting`으로 이동한 다음 `ruby bubble_sort.rb`로 버블 정렬 예제를 실행한다.

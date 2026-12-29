@@ -14,9 +14,9 @@ VS Code 拥有强大的扩展包生态系统，支持大多数编程语言的运
 
 ### Python 环境
 
-1. 下载并安装 [Miniconda3](https://docs.conda.io/en/latest/miniconda.html) ，需要 Python 3.10 或更新版本。
-2. 在 VS Code 的插件市场中搜索 `python` ，安装 Python Extension Pack 。
-3. （可选）在命令行输入 `pip install black` ，安装代码格式化工具。
+1. 下载并安装 [Miniconda3](https://docs.conda.io/en/latest/miniconda.html)，需要 Python 3.10 或更新版本。
+2. 在 VS Code 的扩展市场中搜索 `python`，安装 Python Extension Pack。
+3. （可选）在命令行输入 `pip install black`，安装代码格式化工具。
 
 ### C/C++ 环境
 
@@ -30,43 +30,53 @@ VS Code 拥有强大的扩展包生态系统，支持大多数编程语言的运
 
 ### Java 环境
 
-1. 下载并安装 [OpenJDK](https://jdk.java.net/18/)（版本需满足 > JDK 9）。
-2. 在 VS Code 的插件市场中搜索 `java` ，安装 Extension Pack for Java 。
+1. 从 [Eclipse Temurin](https://adoptium.net/temurin/releases/) 下载并安装 JDK 17。
+2. 在 VS Code 的扩展市场中搜索 `java`，安装 Extension Pack for Java。
 
 ### C# 环境
 
-1. 下载并安装 [.NET 8.0](https://dotnet.microsoft.com/en-us/download) 。
-2. 在 VS Code 的插件市场中搜索 `C# Dev Kit` ，安装 C# Dev Kit （[配置教程](https://code.visualstudio.com/docs/csharp/get-started)）。
+1. 下载并安装 [.NET 8.0](https://dotnet.microsoft.com/en-us/download)。
+2. 在 VS Code 的扩展市场中搜索 `C# Dev Kit`，安装 C# Dev Kit（[配置教程](https://code.visualstudio.com/docs/csharp/get-started)）。
 3. 也可使用 Visual Studio（[安装教程](https://learn.microsoft.com/zh-cn/visualstudio/install/install-visual-studio?view=vs-2022)）。
 
 ### Go 环境
 
-1. 下载并安装 [go](https://go.dev/dl/) 。
-2. 在 VS Code 的插件市场中搜索 `go` ，安装 Go 。
-3. 按快捷键 `Ctrl + Shift + P` 呼出命令栏，输入 go ，选择 `Go: Install/Update Tools` ，全部勾选并安装即可。
+1. 下载并安装 [go](https://go.dev/dl/)。
+2. 在 VS Code 的扩展市场中搜索 `go`，安装 Go。
+3. 按快捷键 `Ctrl + Shift + P` 呼出命令栏，输入 go，选择 `Go: Install/Update Tools`，全部勾选并安装即可。
 
 ### Swift 环境
 
-1. 下载并安装 [Swift](https://www.swift.org/download/) 。
-2. 在 VS Code 的插件市场中搜索 `swift` ，安装 [Swift for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=sswg.swift-lang) 。
+1. 下载并安装 [Swift](https://www.swift.org/download/)。
+2. 在 VS Code 的扩展市场中搜索 `swift`，安装 [Swift for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode)。
 
 ### JavaScript 环境
 
-1. 下载并安装 [Node.js](https://nodejs.org/en/) 。
-2. （可选）在 VS Code 的插件市场中搜索 `Prettier` ，安装代码格式化工具。
+1. 下载并安装 [Node.js](https://nodejs.org/en/)。
+2. （可选）在 VS Code 的扩展市场中搜索 `Prettier`，安装代码格式化工具。
 
 ### TypeScript 环境
 
 1. 同 JavaScript 环境安装步骤。
-2. 安装 [TypeScript Execute (tsx)](https://github.com/privatenumber/tsx?tab=readme-ov-file#global-installation) 。
-3. 在 VS Code 的插件市场中搜索 `typescript` ，安装 [Pretty TypeScript Errors](https://marketplace.visualstudio.com/items?itemName=yoavbls.pretty-ts-errors) 。
+2. 安装 [TypeScript Execute (tsx)](https://github.com/privatenumber/tsx?tab=readme-ov-file#global-installation)。
+3. 在 VS Code 的扩展市场中搜索 `typescript`，安装 [Pretty TypeScript Errors](https://marketplace.visualstudio.com/items?itemName=yoavbls.pretty-ts-errors)。
 
 ### Dart 环境
 
-1. 下载并安装 [Dart](https://dart.dev/get-dart) 。
-2. 在 VS Code 的插件市场中搜索 `dart` ，安装 [Dart](https://marketplace.visualstudio.com/items?itemName=Dart-Code.dart-code) 。
+1. 下载并安装 [Dart](https://dart.dev/get-dart)。
+2. 在 VS Code 的扩展市场中搜索 `dart`，安装 [Dart](https://marketplace.visualstudio.com/items?itemName=Dart-Code.dart-code)。
 
 ### Rust 环境
 
-1. 下载并安装 [Rust](https://www.rust-lang.org/tools/install) 。
-2. 在 VS Code 的插件市场中搜索 `rust` ，安装 [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer) 。
+1. 下载并安装 [Rust](https://www.rust-lang.org/tools/install)。
+2. 在 VS Code 的扩展市场中搜索 `rust`，安装 [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)。
+
+### Kotlin 环境
+
+1. 按照 Java 环境的步骤安装 JDK，再安装 [Kotlin 命令行编译器](https://kotlinlang.org/docs/command-line.html)。
+2. 在仓库根目录下的 `codes/kotlin/chapter_sorting` 文件夹中，执行 `kotlinc bubble_sort.kt -include-runtime -d sort.jar` 编译冒泡排序示例，再执行 `java -jar sort.jar` 运行示例。
+
+### Ruby 环境
+
+1. 下载并安装 [Ruby](https://www.ruby-lang.org/en/documentation/installation/)。
+2. 在仓库根目录下的 `codes/ruby/chapter_sorting` 文件夹中，执行 `ruby bubble_sort.rb` 运行冒泡排序示例。

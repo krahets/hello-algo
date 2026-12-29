@@ -30,7 +30,7 @@
 
 ### Среда для Java
 
-1. Скачайте и установите [OpenJDK](https://jdk.java.net/18/). Версия JDK должна быть выше 9.
+1. Скачайте JDK 17 с сайта [Eclipse Temurin](https://adoptium.net/temurin/releases/) и установите его.
 2. Введите `java` в строке поиска каталога расширений VS Code и установите Extension Pack for Java.
 
 ### Среда для C#
@@ -48,7 +48,7 @@
 ### Среда для Swift
 
 1. Скачайте и установите [Swift](https://www.swift.org/download/).
-2. Введите `swift` в строке поиска каталога расширений VS Code и установите расширение [Swift for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=sswg.swift-lang).
+2. Введите `swift` в строке поиска каталога расширений VS Code и установите расширение [Swift for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode).
 
 ### Среда для JavaScript
 
@@ -70,3 +70,13 @@
 
 1. Скачайте и установите [Rust](https://www.rust-lang.org/tools/install).
 2. Введите `rust` в строке поиска каталога расширений VS Code и установите расширение [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer).
+
+### Среда для Kotlin
+
+1. Установите JDK, как описано в разделе о Java, а затем [компилятор Kotlin для командной строки](https://kotlinlang.org/docs/command-line.html).
+2. Из корня репозитория перейдите в `ru/codes/kotlin/chapter_sorting`. Скомпилируйте пример пузырьковой сортировки командой `kotlinc bubble_sort.kt -include-runtime -d sort.jar` и запустите его командой `java -jar sort.jar`.
+
+### Среда для Ruby
+
+1. Скачайте и установите [Ruby](https://www.ruby-lang.org/en/documentation/installation/).
+2. Из корня репозитория перейдите в `ru/codes/ruby/chapter_sorting` и запустите пример пузырьковой сортировки командой `ruby bubble_sort.rb`.

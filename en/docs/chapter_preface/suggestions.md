@@ -49,7 +49,7 @@ You can also click “Download ZIP” at the location shown below to download th
 
 ![Cloning the repository or downloading the code](suggestions.assets/download_code.png)
 
-**Step 3: Run the source code**. When a code block has a file name at the top, look for the matching source file in the repository's `codes` folder, as shown below. You can run the file with one click, saving setup and debugging time so you can focus on the material.
+**Step 3: Run the source code**. When a code block has a file name at the top, look for the matching source file in the repository's `en/codes` folder, as shown below. You can run the file with one click, saving setup and debugging time so you can focus on the material.
 
 ![Code block and its source file](suggestions.assets/code_md_to_repo.svg)
 

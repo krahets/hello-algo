@@ -6,7 +6,7 @@
   "frames": [
     {
       "book_path": "chapter_preface/suggestions.assets/code_md_to_repo.png",
-      "explanation": "In the repository, open codes, then python, then chapter_tree. The full path is codes/python/chapter_tree/binary_tree_bfs.py. In general, look under codes/<language>/<chapter directory>/<file name>. The text shows the core algorithm. The matching repository file includes test cases and can be read and run. The file name connects the two.",
+      "explanation": "The screenshot shows the Simplified Chinese edition under codes. For the English edition, open en/codes/python/chapter_tree/binary_tree_bfs.py. In general, look under en/codes/<language>/<chapter directory>/<file name>. The text shows the core algorithm. The matching repository file includes test cases and can be read and run. The file name connects the two.",
       "id": "source-7",
       "title": "Code in the text and its source file"
     }

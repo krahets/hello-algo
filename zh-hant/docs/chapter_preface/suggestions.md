@@ -49,7 +49,7 @@ git clone https://github.com/krahets/hello-algo.git
 
 ![複製儲存庫與下載程式碼](suggestions.assets/download_code.png)
 
-**第三步：執行原始碼**。如下圖所示，如果程式碼區塊頂端標有檔名，就能在儲存庫的 `codes` 資料夾裡找到對應的原始碼檔案。檔案只需按一下就能執行，可以省去不必要的除錯時間，讓你專心學習。
+**第三步：執行原始碼**。如下圖所示，如果程式碼區塊頂端標有檔名，就能在儲存庫的 `zh-hant/codes` 資料夾裡找到對應的原始碼檔案。檔案只需按一下就能執行，可以省去不必要的除錯時間，讓你專心學習。
 
 ![程式碼區塊與對應的原始碼檔案](suggestions.assets/code_md_to_repo.svg)
 
