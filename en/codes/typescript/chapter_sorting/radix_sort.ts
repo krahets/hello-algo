@@ -41,7 +41,10 @@ function countingSortDigit(nums: number[], exp: number): void {
 /* Radix sort */
 function radixSort(nums: number[]): void {
     // Find the largest element to determine the maximum number of digits
-    let m: number = Math.max(... nums);
+    let m: number = 0;
+    for (const num of nums) {
+        m = Math.max(m, num);
+    }
     // Work from the least significant digit to the most significant
     for (let exp = 1; exp <= m; exp *= 10) {
         // Apply counting sort to the array elements by digit k

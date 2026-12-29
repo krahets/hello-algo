@@ -8,7 +8,10 @@
 // 객체를 정렬할 수 없는 간단한 구현
 function countingSortNaive(nums) {
     // 1. 배열의 최댓값 m 구하기
-    let m = Math.max(...nums);
+    let m = 0;
+    for (const num of nums) {
+        m = Math.max(m, num);
+    }
     // 2. 각 숫자의 출현 횟수 세기
     // counter[num]은 num의 출현 횟수
     const counter = new Array(m + 1).fill(0);
@@ -28,7 +31,10 @@ function countingSortNaive(nums) {
 // 객체도 정렬할 수 있는 안정 정렬의 전체 구현
 function countingSort(nums) {
     // 1. 배열의 최댓값 m 구하기
-    let m = Math.max(...nums);
+    let m = 0;
+    for (const num of nums) {
+        m = Math.max(m, num);
+    }
     // 2. 각 숫자의 출현 횟수 세기
     // counter[num]은 num의 출현 횟수
     const counter = new Array(m + 1).fill(0);

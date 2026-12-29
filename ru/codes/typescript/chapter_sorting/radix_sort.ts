@@ -41,7 +41,10 @@ function countingSortDigit(nums: number[], exp: number): void {
 /* Поразрядная сортировка */
 function radixSort(nums: number[]): void {
     // Найти максимум массива, чтобы определить наибольшее число разрядов
-    let m: number = Math.max(... nums);
+    let m: number = 0;
+    for (const num of nums) {
+        m = Math.max(m, num);
+    }
     // Перебирать разряды от младшего к старшему
     for (let exp = 1; exp <= m; exp *= 10) {
         // Отсортировать элементы подсчётом по k-й цифре

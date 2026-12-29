@@ -41,7 +41,10 @@ function countingSortDigit(nums: number[], exp: number): void {
 /* 기수 정렬 */
 function radixSort(nums: number[]): void {
     // 최대 자릿수를 알아내기 위해 배열의 최댓값 구하기
-    let m: number = Math.max(... nums);
+    let m: number = 0;
+    for (const num of nums) {
+        m = Math.max(m, num);
+    }
     // 낮은 자리부터 높은 자리까지 차례로 순회
     for (let exp = 1; exp <= m; exp *= 10) {
         // 배열 원소의 k번째 자릿값을 기준으로 계수 정렬 수행

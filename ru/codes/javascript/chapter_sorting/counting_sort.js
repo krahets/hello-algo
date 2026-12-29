@@ -8,7 +8,10 @@
 // Простая реализация, непригодная для сортировки объектов
 function countingSortNaive(nums) {
     // 1. Найти максимальный элемент m в массиве
-    let m = Math.max(...nums);
+    let m = 0;
+    for (const num of nums) {
+        m = Math.max(m, num);
+    }
     // 2. Подсчитать число вхождений каждого значения
     // counter[num] — число вхождений num
     const counter = new Array(m + 1).fill(0);
@@ -28,7 +31,10 @@ function countingSortNaive(nums) {
 // Полная реализация: устойчивая сортировка с поддержкой объектов
 function countingSort(nums) {
     // 1. Найти максимальный элемент m в массиве
-    let m = Math.max(...nums);
+    let m = 0;
+    for (const num of nums) {
+        m = Math.max(m, num);
+    }
     // 2. Подсчитать число вхождений каждого значения
     // counter[num] — число вхождений num
     const counter = new Array(m + 1).fill(0);
