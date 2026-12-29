@@ -28,17 +28,13 @@ ListNode *newListNode(int val) {
 
 /* Восстановить связный список из массива */
 ListNode *arrToLinkedList(const int *arr, size_t size) {
-    if (size <= 0) {
-        return NULL;
-    }
-
-    ListNode *dummy = newListNode(0);
-    ListNode *node = dummy;
-    for (int i = 0; i < size; i++) {
+    ListNode dummy = {0, NULL};
+    ListNode *node = &dummy;
+    for (size_t i = 0; i < size; i++) {
         node->next = newListNode(arr[i]);
         node = node->next;
     }
-    return dummy->next;
+    return dummy.next;
 }
 
 /* Освободить память, выделенную под связный список */

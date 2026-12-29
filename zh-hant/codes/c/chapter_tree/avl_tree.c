@@ -144,7 +144,6 @@ void insert(AVLTree *tree, int val) {
 
 /* 以遞迴刪除節點（輔助函式） */
 TreeNode *removeHelper(TreeNode *node, int val) {
-    TreeNode *child, *grandChild;
     if (node == NULL) {
         return NULL;
     }
@@ -155,17 +154,10 @@ TreeNode *removeHelper(TreeNode *node, int val) {
         node->right = removeHelper(node->right, val);
     } else {
         if (node->left == NULL || node->right == NULL) {
-            child = node->left;
-            if (node->right != NULL) {
-                child = node->right;
-            }
-            // 若有 0 個子節點，直接刪除 node 並返回
-            if (child == NULL) {
-                return NULL;
-            } else {
-                // 若只有 1 個子節點，直接刪除 node
-                node = child;
-            }
+            // 若有 0 或 1 個子節點
+            TreeNode *child = node->left != NULL ? node->left : node->right;
+            free(node);
+            return child;
         } else {
             // 若有 2 個子節點，刪除中序走訪的下一個節點，並用它的值取代目前節點的值
             TreeNode *temp = node->right;
@@ -188,7 +180,7 @@ TreeNode *removeHelper(TreeNode *node, int val) {
 /* 刪除節點 */
 // 由於已引入 stdio.h，這裡無法使用 remove 這個名稱
 void removeItem(AVLTree *tree, int val) {
-    TreeNode *root = removeHelper(tree->root, val);
+    tree->root = removeHelper(tree->root, val);
 }
 
 /* 搜尋節點 */

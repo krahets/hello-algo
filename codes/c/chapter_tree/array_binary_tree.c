@@ -125,6 +125,7 @@ int main() {
     printArray(arr, arrSize);
     printf("二叉树的链表表示：\n");
     printTree(root);
+    freeMemoryTree(root);
 
     ArrayBinaryTree *abt = newArrayBinaryTree(arr, arrSize);
 

@@ -125,6 +125,7 @@ int main() {
     printArray(arr, arrSize);
     printf("二分木の連結表現：\n");
     printTree(root);
+    freeMemoryTree(root);
 
     ArrayBinaryTree *abt = newArrayBinaryTree(arr, arrSize);
 

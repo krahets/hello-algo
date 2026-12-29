@@ -144,7 +144,6 @@ void insert(AVLTree *tree, int val) {
 
 /* 再帰によるノードの削除（補助関数） */
 TreeNode *removeHelper(TreeNode *node, int val) {
-    TreeNode *child, *grandChild;
     if (node == NULL) {
         return NULL;
     }
@@ -155,17 +154,10 @@ TreeNode *removeHelper(TreeNode *node, int val) {
         node->right = removeHelper(node->right, val);
     } else {
         if (node->left == NULL || node->right == NULL) {
-            child = node->left;
-            if (node->right != NULL) {
-                child = node->right;
-            }
-            // 子が 0 個なら node を削除して戻る
-            if (child == NULL) {
-                return NULL;
-            } else {
-                // 子が 1 個なら node を削除する
-                node = child;
-            }
+            // 子が 0 個または 1 個の場合
+            TreeNode *child = node->left != NULL ? node->left : node->right;
+            free(node);
+            return child;
         } else {
             // 子が 2 個なら通りがけ順で次のノードを削除し、その値で現在のノードの値を置き換える
             TreeNode *temp = node->right;
@@ -188,7 +180,7 @@ TreeNode *removeHelper(TreeNode *node, int val) {
 /* ノードを削除する */
 // stdio.h をインクルードしているため、ここでは remove という名前は使えない
 void removeItem(AVLTree *tree, int val) {
-    TreeNode *root = removeHelper(tree->root, val);
+    tree->root = removeHelper(tree->root, val);
 }
 
 /* ノードを探索する */

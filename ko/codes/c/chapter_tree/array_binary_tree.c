@@ -125,6 +125,7 @@ int main() {
     printArray(arr, arrSize);
     printf("이진 트리의 연결 리스트 표현:\n");
     printTree(root);
+    freeMemoryTree(root);
 
     ArrayBinaryTree *abt = newArrayBinaryTree(arr, arrSize);
 
