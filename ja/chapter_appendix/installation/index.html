@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/fca789b86bc6a6c333322fdb.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/f5e7139be4262416ab06b407.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -1891,6 +1891,24 @@
 </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11-kotlin">
+<span class="md-ellipsis">
+<span class="md-typeset">
+        11.   Kotlin の環境
+      </span>
+</span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#12-ruby">
+<span class="md-ellipsis">
+<span class="md-typeset">
+        12.   Ruby の環境
+      </span>
+</span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -2075,6 +2093,24 @@
 </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11-kotlin">
+<span class="md-ellipsis">
+<span class="md-typeset">
+        11.   Kotlin の環境
+      </span>
+</span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#12-ruby">
+<span class="md-ellipsis">
+<span class="md-typeset">
+        12.   Ruby の環境
+      </span>
+</span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -2125,7 +2161,7 @@
 </ol>
 <h3 id="3-java">3.   Java の環境<a class="headerlink" href="#3-java" title="この見出しへのリンク">¶</a></h3>
 <ol>
-<li><a href="https://jdk.java.net/18/">OpenJDK</a> をダウンロードしてインストールします。JDK 9 より新しいバージョンが必要です。</li>
+<li><a href="https://adoptium.net/temurin/releases/">Eclipse Temurin</a> から JDK 17 をダウンロードしてインストールします。</li>
 <li>VS Code の拡張機能マーケットプレースで <code>java</code> を検索し、Extension Pack for Java をインストールします。</li>
 </ol>
 <h3 id="4-c">4.   C# の環境<a class="headerlink" href="#4-c" title="この見出しへのリンク">¶</a></h3>
@@ -2143,7 +2179,7 @@
 <h3 id="6-swift">6.   Swift の環境<a class="headerlink" href="#6-swift" title="この見出しへのリンク">¶</a></h3>
 <ol>
 <li><a href="https://www.swift.org/download/">Swift</a> をダウンロードしてインストールします。</li>
-<li>VS Code の拡張機能マーケットプレースで <code>swift</code> を検索し、<a href="https://marketplace.visualstudio.com/items?itemName=sswg.swift-lang">Swift for Visual Studio Code</a> をインストールします。</li>
+<li>VS Code の拡張機能マーケットプレースで <code>swift</code> を検索し、<a href="https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode">Swift for Visual Studio Code</a> をインストールします。</li>
 </ol>
 <h3 id="7-javascript">7.   JavaScript の環境<a class="headerlink" href="#7-javascript" title="この見出しへのリンク">¶</a></h3>
 <ol>
@@ -2165,6 +2201,16 @@
 <ol>
 <li><a href="https://www.rust-lang.org/tools/install">Rust</a> をダウンロードしてインストールします。</li>
 <li>VS Code の拡張機能マーケットプレースで <code>rust</code> を検索し、<a href="https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer">rust-analyzer</a> をインストールします。</li>
+</ol>
+<h3 id="11-kotlin">11.   Kotlin の環境<a class="headerlink" href="#11-kotlin" title="この見出しへのリンク">¶</a></h3>
+<ol>
+<li>Java の環境と同じ手順で JDK をインストールしてから、<a href="https://kotlinlang.org/docs/command-line.html">Kotlin のコマンドラインコンパイラ</a>をインストールします。</li>
+<li>リポジトリのルートから <code>ja/codes/kotlin/chapter_sorting</code> に移動します。<code>kotlinc bubble_sort.kt -include-runtime -d sort.jar</code> でバブルソートのサンプルをコンパイルし、<code>java -jar sort.jar</code> で実行します。</li>
+</ol>
+<h3 id="12-ruby">12.   Ruby の環境<a class="headerlink" href="#12-ruby" title="この見出しへのリンク">¶</a></h3>
+<ol>
+<li><a href="https://www.ruby-lang.org/en/documentation/installation/">Ruby</a> をダウンロードしてインストールします。</li>
+<li>リポジトリのルートから <code>ja/codes/ruby/chapter_sorting</code> に移動し、<code>ruby bubble_sort.rb</code> でバブルソートのサンプルを実行します。</li>
 </ol>
 <!-- Source file information -->
 <!-- Was this page helpful? -->
