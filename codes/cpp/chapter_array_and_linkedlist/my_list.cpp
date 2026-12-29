@@ -120,52 +120,49 @@ class MyList {
 /* Driver Code */
 int main() {
     /* 初始化列表 */
-    MyList *nums = new MyList();
+    MyList nums;
     /* 在尾部添加元素 */
-    nums->add(1);
-    nums->add(3);
-    nums->add(2);
-    nums->add(5);
-    nums->add(4);
+    nums.add(1);
+    nums.add(3);
+    nums.add(2);
+    nums.add(5);
+    nums.add(4);
     cout << "列表 nums = ";
-    vector<int> vec = nums->toVector();
+    vector<int> vec = nums.toVector();
     printVector(vec);
-    cout << "容量 = " << nums->capacity() << " ，长度 = " << nums->size() << endl;
+    cout << "容量 = " << nums.capacity() << " ，长度 = " << nums.size() << endl;
 
     /* 在中间插入元素 */
-    nums->insert(3, 6);
+    nums.insert(3, 6);
     cout << "在索引 3 处插入数字 6 ，得到 nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* 删除元素 */
-    nums->remove(3);
+    nums.remove(3);
     cout << "删除索引 3 处的元素，得到 nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* 访问元素 */
-    int num = nums->get(1);
+    int num = nums.get(1);
     cout << "访问索引 1 处的元素，得到 num = " << num << endl;
 
     /* 更新元素 */
-    nums->set(1, 0);
+    nums.set(1, 0);
     cout << "将索引 1 处的元素更新为 0 ，得到 nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* 测试扩容机制 */
     for (int i = 0; i < 10; i++) {
         // 在 i = 5 时，列表长度将超出列表容量，此时触发扩容机制
-        nums->add(i);
+        nums.add(i);
     }
     cout << "扩容后的列表 nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
-    cout << "容量 = " << nums->capacity() << " ，长度 = " << nums->size() << endl;
-
-    // 释放内存
-    delete nums;
+    cout << "容量 = " << nums.capacity() << " ，长度 = " << nums.size() << endl;
 
     return 0;
 }

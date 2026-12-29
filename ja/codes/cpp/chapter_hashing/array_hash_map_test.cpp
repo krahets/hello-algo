@@ -9,7 +9,7 @@
 /* 実行例 */
 int main() {
     /* ハッシュ表を初期化する */
-    ArrayHashMap map = ArrayHashMap();
+    ArrayHashMap map;
 
     /* 追加 */
     // ハッシュ表にペア (key, value) を追加する

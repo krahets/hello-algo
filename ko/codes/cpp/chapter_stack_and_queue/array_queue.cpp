@@ -86,44 +86,41 @@ class ArrayQueue {
 int main() {
     /* 큐 초기화 */
     int capacity = 10;
-    ArrayQueue *queue = new ArrayQueue(capacity);
+    ArrayQueue queue(capacity);
 
     /* 큐에 원소 삽입 */
-    queue->push(1);
-    queue->push(3);
-    queue->push(2);
-    queue->push(5);
-    queue->push(4);
+    queue.push(1);
+    queue.push(3);
+    queue.push(2);
+    queue.push(5);
+    queue.push(4);
     cout << "큐 queue = ";
-    printVector(queue->toVector());
+    printVector(queue.toVector());
 
     /* 맨 앞 원소 조회 */
-    int peek = queue->peek();
+    int peek = queue.peek();
     cout << "맨 앞 원소 peek = " << peek << endl;
 
     /* 큐에서 원소 꺼내기 */
-    peek = queue->pop();
+    peek = queue.pop();
     cout << "꺼낸 원소 pop = " << peek << ", 꺼낸 후 queue = ";
-    printVector(queue->toVector());
+    printVector(queue.toVector());
 
     /* 큐의 길이 조회 */
-    int size = queue->size();
+    int size = queue.size();
     cout << "큐의 길이 size = " << size << endl;
 
     /* 큐가 비어 있는지 확인 */
-    bool empty = queue->isEmpty();
+    bool empty = queue.isEmpty();
     cout << "큐가 비어 있는가 = " << empty << endl;
 
     /* 원형 배열 테스트 */
     for (int i = 0; i < 10; i++) {
-        queue->push(i);
-        queue->pop();
+        queue.push(i);
+        queue.pop();
         cout << "반복 " << i << " — 삽입 + 삭제 후 queue = ";
-        printVector(queue->toVector());
+        printVector(queue.toVector());
     }
-
-    // 메모리 해제
-    delete queue;
 
     return 0;
 }

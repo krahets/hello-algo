@@ -116,43 +116,42 @@ class ArrayDeque {
 /* Driver code */
 int main() {
     /* Initialize the deque */
-    ArrayDeque *deque = new ArrayDeque(10);
-    deque->pushLast(3);
-    deque->pushLast(2);
-    deque->pushLast(5);
+    ArrayDeque deque(10);
+    deque.pushLast(3);
+    deque.pushLast(2);
+    deque.pushLast(5);
     cout << "deque = ";
-    printVector(deque->toVector());
+    printVector(deque.toVector());
 
     /* Peek at the front and rear elements */
-    int peekFirst = deque->peekFirst();
+    int peekFirst = deque.peekFirst();
     cout << "Front element (peekFirst) = " << peekFirst << endl;
-    int peekLast = deque->peekLast();
+    int peekLast = deque.peekLast();
     cout << "Rear element (peekLast) = " << peekLast << endl;
 
     /* Add elements to the deque */
-    deque->pushLast(4);
+    deque.pushLast(4);
     cout << "After adding 4 at the rear, deque = ";
-    printVector(deque->toVector());
-    deque->pushFirst(1);
+    printVector(deque.toVector());
+    deque.pushFirst(1);
     cout << "After adding 1 at the front, deque = ";
-    printVector(deque->toVector());
+    printVector(deque.toVector());
 
     /* Remove elements from both ends */
-    int popLast = deque->popLast();
+    int popLast = deque.popLast();
     cout << "Removed from the rear = " << popLast << ", deque after removal = ";
-    printVector(deque->toVector());
-    int popFirst = deque->popFirst();
+    printVector(deque.toVector());
+    int popFirst = deque.popFirst();
     cout << "Removed from the front = " << popFirst << ", deque after removal = ";
-    printVector(deque->toVector());
+    printVector(deque.toVector());
 
     /* Get the deque size */
-    int size = deque->size();
+    int size = deque.size();
     cout << "Deque size = " << size << endl;
 
     /* Check whether the deque is empty */
-    bool isEmpty = deque->isEmpty();
+    bool isEmpty = deque.isEmpty();
     cout << "Deque is empty = " << boolalpha << isEmpty << endl;
 
-    delete deque;
     return 0;
 }

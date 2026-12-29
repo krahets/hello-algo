@@ -9,7 +9,7 @@
 /* Driver Code */
 int main() {
     /* 初始化哈希表 */
-    ArrayHashMap map = ArrayHashMap();
+    ArrayHashMap map;
 
     /* 添加操作 */
     // 在哈希表中添加键值对 (key, value)

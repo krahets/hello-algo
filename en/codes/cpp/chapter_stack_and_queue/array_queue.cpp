@@ -86,44 +86,41 @@ class ArrayQueue {
 int main() {
     /* Initialize the queue */
     int capacity = 10;
-    ArrayQueue *queue = new ArrayQueue(capacity);
+    ArrayQueue queue(capacity);
 
     /* Enqueue elements */
-    queue->push(1);
-    queue->push(3);
-    queue->push(2);
-    queue->push(5);
-    queue->push(4);
+    queue.push(1);
+    queue.push(3);
+    queue.push(2);
+    queue.push(5);
+    queue.push(4);
     cout << "queue = ";
-    printVector(queue->toVector());
+    printVector(queue.toVector());
 
     /* Peek at the front element */
-    int peek = queue->peek();
+    int peek = queue.peek();
     cout << "Front element (peek) = " << peek << endl;
 
     /* Dequeue an element */
-    peek = queue->pop();
+    peek = queue.pop();
     cout << "Dequeued element (pop) = " << peek << ", queue after removal = ";
-    printVector(queue->toVector());
+    printVector(queue.toVector());
 
     /* Get the queue size */
-    int size = queue->size();
+    int size = queue.size();
     cout << "Queue size = " << size << endl;
 
     /* Check whether the queue is empty */
-    bool empty = queue->isEmpty();
+    bool empty = queue.isEmpty();
     cout << "Queue is empty = " << empty << endl;
 
     /* Test the circular array */
     for (int i = 0; i < 10; i++) {
-        queue->push(i);
-        queue->pop();
+        queue.push(i);
+        queue.pop();
         cout << "After round " << i << " of enqueueing and dequeueing, queue = ";
-        printVector(queue->toVector());
+        printVector(queue.toVector());
     }
-
-    // Free the allocated memory
-    delete queue;
 
     return 0;
 }

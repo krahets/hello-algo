@@ -36,7 +36,7 @@ int func() {
 int algorithm(int n) {        // 輸入資料
     const int a = 0;          // 暫存資料（常數）
     int b = 0;                // 暫存資料（變數）
-    Node* node = new Node(0); // 暫存資料（物件）
+    Node node(0);             // 暫存資料（物件）
     int c = func();           // 堆疊框架空間（呼叫函式）
     return a + b + c;         // 輸出資料
 }

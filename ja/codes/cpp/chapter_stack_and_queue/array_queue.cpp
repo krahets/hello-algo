@@ -86,44 +86,41 @@ class ArrayQueue {
 int main() {
     /* キューを初期化する */
     int capacity = 10;
-    ArrayQueue *queue = new ArrayQueue(capacity);
+    ArrayQueue queue(capacity);
 
     /* 要素をキューに追加する */
-    queue->push(1);
-    queue->push(3);
-    queue->push(2);
-    queue->push(5);
-    queue->push(4);
+    queue.push(1);
+    queue.push(3);
+    queue.push(2);
+    queue.push(5);
+    queue.push(4);
     cout << "キュー queue = ";
-    printVector(queue->toVector());
+    printVector(queue.toVector());
 
     /* キューの先頭要素を参照する */
-    int peek = queue->peek();
+    int peek = queue.peek();
     cout << "先頭要素 peek = " << peek << endl;
 
     /* キューから要素を取り出す */
-    peek = queue->pop();
+    peek = queue.pop();
     cout << "デキューした要素 pop = " << peek << "、デキュー後の queue = ";
-    printVector(queue->toVector());
+    printVector(queue.toVector());
 
     /* キューの要素数を取得する */
-    int size = queue->size();
+    int size = queue.size();
     cout << "キューの要素数 size = " << size << endl;
 
     /* キューが空かどうかを判定する */
-    bool empty = queue->isEmpty();
+    bool empty = queue.isEmpty();
     cout << "キューは空か = " << empty << endl;
 
     /* 循環配列の動作を確認する */
     for (int i = 0; i < 10; i++) {
-        queue->push(i);
-        queue->pop();
+        queue.push(i);
+        queue.pop();
         cout << "第 " << i << " 回のエンキューとデキューを終えた後の queue = ";
-        printVector(queue->toVector());
+        printVector(queue.toVector());
     }
-
-    // メモリを解放する
-    delete queue;
 
     return 0;
 }

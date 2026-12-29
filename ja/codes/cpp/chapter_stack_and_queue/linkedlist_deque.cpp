@@ -153,45 +153,42 @@ class LinkedListDeque {
 /* 実行例 */
 int main() {
     /* 両端キューを初期化する */
-    LinkedListDeque *deque = new LinkedListDeque();
-    deque->pushLast(3);
-    deque->pushLast(2);
-    deque->pushLast(5);
+    LinkedListDeque deque;
+    deque.pushLast(3);
+    deque.pushLast(2);
+    deque.pushLast(5);
     cout << "両端キュー deque = ";
-    printVector(deque->toVector());
+    printVector(deque.toVector());
 
     /* 要素を参照する */
-    int peekFirst = deque->peekFirst();
+    int peekFirst = deque.peekFirst();
     cout << "先頭要素 peekFirst = " << peekFirst << endl;
-    int peekLast = deque->peekLast();
+    int peekLast = deque.peekLast();
     cout << "末尾要素 peekLast = " << peekLast << endl;
 
     /* 要素を両端キューに追加する */
-    deque->pushLast(4);
+    deque.pushLast(4);
     cout << "末尾に 4 を追加した後の deque =";
-    printVector(deque->toVector());
-    deque->pushFirst(1);
+    printVector(deque.toVector());
+    deque.pushFirst(1);
     cout << "先頭に 1 を追加した後の deque = ";
-    printVector(deque->toVector());
+    printVector(deque.toVector());
 
     /* 両端キューから要素を取り出す */
-    int popLast = deque->popLast();
+    int popLast = deque.popLast();
     cout << "末尾から取り出した要素 = " << popLast << "、末尾から取り出した後の deque = ";
-    printVector(deque->toVector());
-    int popFirst = deque->popFirst();
+    printVector(deque.toVector());
+    int popFirst = deque.popFirst();
     cout << "先頭から取り出した要素 = " << popFirst << "、先頭から取り出した後の deque = ";
-    printVector(deque->toVector());
+    printVector(deque.toVector());
 
     /* 両端キューの要素数を取得する */
-    int size = deque->size();
+    int size = deque.size();
     cout << "両端キューの要素数 size = " << size << endl;
 
     /* 両端キューが空かどうかを判定する */
-    bool isEmpty = deque->isEmpty();
+    bool isEmpty = deque.isEmpty();
     cout << "両端キューは空か = " << boolalpha << isEmpty << endl;
-
-    // メモリを解放する
-    delete deque;
 
     return 0;
 }

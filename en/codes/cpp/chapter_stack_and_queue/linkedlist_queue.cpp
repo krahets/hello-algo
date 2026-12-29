@@ -85,36 +85,33 @@ class LinkedListQueue {
 /* Driver code */
 int main() {
     /* Initialize the queue */
-    LinkedListQueue *queue = new LinkedListQueue();
+    LinkedListQueue queue;
 
     /* Enqueue elements */
-    queue->push(1);
-    queue->push(3);
-    queue->push(2);
-    queue->push(5);
-    queue->push(4);
+    queue.push(1);
+    queue.push(3);
+    queue.push(2);
+    queue.push(5);
+    queue.push(4);
     cout << "queue = ";
-    printVector(queue->toVector());
+    printVector(queue.toVector());
 
     /* Peek at the front element */
-    int peek = queue->peek();
+    int peek = queue.peek();
     cout << "Front element (peek) = " << peek << endl;
 
     /* Dequeue an element */
-    peek = queue->pop();
+    peek = queue.pop();
     cout << "Dequeued element (pop) = " << peek << ", queue after removal = ";
-    printVector(queue->toVector());
+    printVector(queue.toVector());
 
     /* Get the queue size */
-    int size = queue->size();
+    int size = queue.size();
     cout << "Queue size = " << size << endl;
 
     /* Check whether the queue is empty */
-    bool empty = queue->isEmpty();
+    bool empty = queue.isEmpty();
     cout << "Queue is empty = " << empty << endl;
-
-    // Free the allocated memory
-    delete queue;
 
     return 0;
 }

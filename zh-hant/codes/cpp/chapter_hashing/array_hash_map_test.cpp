@@ -9,7 +9,7 @@
 /* 主程式 */
 int main() {
     /* 初始化雜湊表 */
-    ArrayHashMap map = ArrayHashMap();
+    ArrayHashMap map;
 
     /* 新增操作 */
     // 在雜湊表中新增鍵值對 (key, value)

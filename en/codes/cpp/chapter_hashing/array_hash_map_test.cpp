@@ -9,7 +9,7 @@
 /* Driver code */
 int main() {
     /* Initialize the hash table */
-    ArrayHashMap map = ArrayHashMap();
+    ArrayHashMap map;
 
     /* Insert a key-value pair */
     // Insert the pair (key, value) into the hash table

@@ -120,52 +120,49 @@ class MyList {
 /* 실행 예제 */
 int main() {
     /* 리스트 초기화 */
-    MyList *nums = new MyList();
+    MyList nums;
     /* 맨 뒤에 원소 추가 */
-    nums->add(1);
-    nums->add(3);
-    nums->add(2);
-    nums->add(5);
-    nums->add(4);
+    nums.add(1);
+    nums.add(3);
+    nums.add(2);
+    nums.add(5);
+    nums.add(4);
     cout << "리스트 nums = ";
-    vector<int> vec = nums->toVector();
+    vector<int> vec = nums.toVector();
     printVector(vec);
-    cout << "용량 = " << nums->capacity() << " , 길이 = " << nums->size() << endl;
+    cout << "용량 = " << nums.capacity() << " , 길이 = " << nums.size() << endl;
 
     /* 중간에 원소 삽입 */
-    nums->insert(3, 6);
+    nums.insert(3, 6);
     cout << "인덱스 3에 숫자 6을 삽입한 후 nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* 원소 삭제 */
-    nums->remove(3);
+    nums.remove(3);
     cout << "인덱스 3의 원소를 삭제한 후 nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* 원소 접근 */
-    int num = nums->get(1);
+    int num = nums.get(1);
     cout << "인덱스 1의 원소를 읽은 결과 num = " << num << endl;
 
     /* 원소 갱신 */
-    nums->set(1, 0);
+    nums.set(1, 0);
     cout << "인덱스 1의 원소를 0으로 바꾼 후 nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* 용량 확장 동작 테스트 */
     for (int i = 0; i < 10; i++) {
         // i = 5일 때 리스트 길이가 용량을 초과하게 되어 용량 확장이 일어난다.
-        nums->add(i);
+        nums.add(i);
     }
     cout << "용량 확장 후 리스트 nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
-    cout << "용량 = " << nums->capacity() << " , 길이 = " << nums->size() << endl;
-
-    // 메모리 해제
-    delete nums;
+    cout << "용량 = " << nums.capacity() << " , 길이 = " << nums.size() << endl;
 
     return 0;
 }

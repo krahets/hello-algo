@@ -120,52 +120,49 @@ class MyList {
 /* ドライバコード */
 int main() {
     /* リストを初期化する */
-    MyList *nums = new MyList();
+    MyList nums;
     /* 末尾に要素を追加する */
-    nums->add(1);
-    nums->add(3);
-    nums->add(2);
-    nums->add(5);
-    nums->add(4);
+    nums.add(1);
+    nums.add(3);
+    nums.add(2);
+    nums.add(5);
+    nums.add(4);
     cout << "リスト nums = ";
-    vector<int> vec = nums->toVector();
+    vector<int> vec = nums.toVector();
     printVector(vec);
-    cout << "容量 = " << nums->capacity() << " 、長さ = " << nums->size() << endl;
+    cout << "容量 = " << nums.capacity() << " 、長さ = " << nums.size() << endl;
 
     /* 途中に要素を挿入する */
-    nums->insert(3, 6);
+    nums.insert(3, 6);
     cout << "インデックス 3 に 6 を挿入した後の nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* 要素を削除する */
-    nums->remove(3);
+    nums.remove(3);
     cout << "インデックス 3 の要素を削除した後の nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* 要素にアクセスする */
-    int num = nums->get(1);
+    int num = nums.get(1);
     cout << "インデックス 1 の要素を読み出した結果 num = " << num << endl;
 
     /* 要素を更新する */
-    nums->set(1, 0);
+    nums.set(1, 0);
     cout << "インデックス 1 の要素を 0 に更新した後の nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* 容量拡張の動作を確認する */
     for (int i = 0; i < 10; i++) {
         // i = 5 でリストの長さが容量を超えるため、容量を拡張する
-        nums->add(i);
+        nums.add(i);
     }
     cout << "容量拡張後のリスト nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
-    cout << "容量 = " << nums->capacity() << " 、長さ = " << nums->size() << endl;
-
-    // メモリを解放する
-    delete nums;
+    cout << "容量 = " << nums.capacity() << " 、長さ = " << nums.size() << endl;
 
     return 0;
 }

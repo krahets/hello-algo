@@ -134,37 +134,34 @@ class BinarySearchTree {
 /* Driver Code */
 int main() {
     /* 初始化二叉搜索树 */
-    BinarySearchTree *bst = new BinarySearchTree();
+    BinarySearchTree bst;
     // 请注意，不同的插入顺序会生成不同的二叉树，该序列可以生成一个完美二叉树
     vector<int> nums = {8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15};
     for (int num : nums) {
-        bst->insert(num);
+        bst.insert(num);
     }
     cout << endl << "初始化的二叉树为\n" << endl;
-    printTree(bst->getRoot());
+    printTree(bst.getRoot());
 
     /* 查找节点 */
-    TreeNode *node = bst->search(7);
+    TreeNode *node = bst.search(7);
     cout << endl << "查找到的节点对象为 " << node << "，节点值 = " << node->val << endl;
 
     /* 插入节点 */
-    bst->insert(16);
+    bst.insert(16);
     cout << endl << "插入节点 16 后，二叉树为\n" << endl;
-    printTree(bst->getRoot());
+    printTree(bst.getRoot());
 
     /* 删除节点 */
-    bst->remove(1);
+    bst.remove(1);
     cout << endl << "删除节点 1 后，二叉树为\n" << endl;
-    printTree(bst->getRoot());
-    bst->remove(2);
+    printTree(bst.getRoot());
+    bst.remove(2);
     cout << endl << "删除节点 2 后，二叉树为\n" << endl;
-    printTree(bst->getRoot());
-    bst->remove(4);
+    printTree(bst.getRoot());
+    bst.remove(4);
     cout << endl << "删除节点 4 后，二叉树为\n" << endl;
-    printTree(bst->getRoot());
-
-    // 释放内存
-    delete bst;
+    printTree(bst.getRoot());
 
     return 0;
 }

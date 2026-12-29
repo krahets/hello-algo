@@ -36,7 +36,7 @@ int func() {
 int algorithm(int n) {        // 入力データ
     const int a = 0;          // 一時データ（定数）
     int b = 0;                // 一時データ（変数）
-    Node* node = new Node(0); // 一時データ（オブジェクト）
+    Node node(0);             // 一時データ（オブジェクト）
     int c = func();           // スタックフレームの領域（関数呼び出し）
     return a + b + c;         // 出力データ
 }

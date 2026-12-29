@@ -85,36 +85,33 @@ class LinkedListQueue {
 /* Пример использования */
 int main() {
     /* Инициализировать очередь */
-    LinkedListQueue *queue = new LinkedListQueue();
+    LinkedListQueue queue;
 
     /* Добавить элементы в очередь */
-    queue->push(1);
-    queue->push(3);
-    queue->push(2);
-    queue->push(5);
-    queue->push(4);
+    queue.push(1);
+    queue.push(3);
+    queue.push(2);
+    queue.push(5);
+    queue.push(4);
     cout << "Очередь queue = ";
-    printVector(queue->toVector());
+    printVector(queue.toVector());
 
     /* Посмотреть первый элемент очереди */
-    int peek = queue->peek();
+    int peek = queue.peek();
     cout << "Первый элемент очереди peek = " << peek << endl;
 
     /* Извлечь элемент из очереди */
-    peek = queue->pop();
+    peek = queue.pop();
     cout << "Извлечённый элемент pop = " << peek << ", после извлечения queue = ";
-    printVector(queue->toVector());
+    printVector(queue.toVector());
 
     /* Получить длину очереди */
-    int size = queue->size();
+    int size = queue.size();
     cout << "Длина очереди size = " << size << endl;
 
     /* Проверить, пуста ли очередь */
-    bool empty = queue->isEmpty();
+    bool empty = queue.isEmpty();
     cout << "Очередь пуста = " << empty << endl;
-
-    // Освободить память
-    delete queue;
 
     return 0;
 }

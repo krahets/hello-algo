@@ -9,7 +9,7 @@
 /* 실행 예제 */
 int main() {
     /* 해시 테이블 초기화 */
-    ArrayHashMap map = ArrayHashMap();
+    ArrayHashMap map;
 
     /* 추가 */
     // 해시 테이블에 키-값 쌍 (key, value) 추가
