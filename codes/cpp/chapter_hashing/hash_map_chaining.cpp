@@ -9,26 +9,16 @@
 /* 链式地址哈希表 */
 class HashMapChaining {
   private:
-    int size;                       // 键值对数量
-    int capacity;                   // 哈希表容量
-    double loadThres;               // 触发扩容的负载因子阈值
-    int extendRatio;                // 扩容倍数
-    vector<vector<Pair *>> buckets; // 桶数组
+    int size;                     // 键值对数量
+    int capacity;                 // 哈希表容量
+    double loadThres;             // 触发扩容的负载因子阈值
+    int extendRatio;              // 扩容倍数
+    vector<vector<Pair>> buckets; // 桶数组
 
   public:
     /* 构造方法 */
     HashMapChaining() : size(0), capacity(4), loadThres(2.0 / 3.0), extendRatio(2) {
         buckets.resize(capacity);
-    }
-
-    /* 析构方法 */
-    ~HashMapChaining() {
-        for (auto &bucket : buckets) {
-            for (Pair *pair : bucket) {
-                // 释放内存
-                delete pair;
-            }
-        }
     }
 
     /* 哈希函数 */
@@ -45,9 +35,9 @@ class HashMapChaining {
     string get(int key) {
         int index = hashFunc(key);
         // 遍历桶，若找到 key ，则返回对应 val
-        for (Pair *pair : buckets[index]) {
-            if (pair->key == key) {
-                return pair->val;
+        for (const Pair &pair : buckets[index]) {
+            if (pair.key == key) {
+                return pair.val;
             }
         }
         // 若未找到 key ，则返回空字符串
@@ -62,14 +52,14 @@ class HashMapChaining {
         }
         int index = hashFunc(key);
         // 遍历桶，若遇到指定 key ，则更新对应 val 并返回
-        for (Pair *pair : buckets[index]) {
-            if (pair->key == key) {
-                pair->val = val;
+        for (Pair &pair : buckets[index]) {
+            if (pair.key == key) {
+                pair.val = val;
                 return;
             }
         }
         // 若无该 key ，则将键值对添加至尾部
-        buckets[index].push_back(new Pair(key, val));
+        buckets[index].push_back({key, val});
         size++;
     }
 
@@ -79,10 +69,8 @@ class HashMapChaining {
         auto &bucket = buckets[index];
         // 遍历桶，从中删除键值对
         for (int i = 0; i < bucket.size(); i++) {
-            if (bucket[i]->key == key) {
-                Pair *tmp = bucket[i];
+            if (bucket[i].key == key) {
                 bucket.erase(bucket.begin() + i); // 从中删除键值对
-                delete tmp;                       // 释放内存
                 size--;
                 return;
             }
@@ -92,28 +80,26 @@ class HashMapChaining {
     /* 扩容哈希表 */
     void extend() {
         // 暂存原哈希表
-        vector<vector<Pair *>> bucketsTmp = buckets;
+        vector<vector<Pair>> bucketsTmp;
+        bucketsTmp.swap(buckets);
         // 初始化扩容后的新哈希表
         capacity *= extendRatio;
-        buckets.clear();
         buckets.resize(capacity);
         size = 0;
         // 将键值对从原哈希表搬运至新哈希表
-        for (auto &bucket : bucketsTmp) {
-            for (Pair *pair : bucket) {
-                put(pair->key, pair->val);
-                // 释放内存
-                delete pair;
+        for (const auto &bucket : bucketsTmp) {
+            for (const Pair &pair : bucket) {
+                put(pair.key, pair.val);
             }
         }
     }
 
     /* 打印哈希表 */
     void print() {
-        for (auto &bucket : buckets) {
+        for (const auto &bucket : buckets) {
             cout << "[";
-            for (Pair *pair : bucket) {
-                cout << pair->key << " -> " << pair->val << ", ";
+            for (const Pair &pair : bucket) {
+                cout << pair.key << " -> " << pair.val << ", ";
             }
             cout << "]\n";
         }
@@ -123,7 +109,7 @@ class HashMapChaining {
 /* Driver Code */
 int main() {
     /* 初始化哈希表 */
-    HashMapChaining map = HashMapChaining();
+    HashMapChaining map;
 
     /* 添加操作 */
     // 在哈希表中添加键值对 (key, value)
