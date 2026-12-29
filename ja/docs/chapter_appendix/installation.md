@@ -38,7 +38,7 @@ VS Code には豊富な拡張機能があり、ほとんどのプログラミン
 
 ### 3. &nbsp; Java の環境
 
-1. [OpenJDK](https://jdk.java.net/18/) をダウンロードしてインストールします。JDK 9 より新しいバージョンが必要です。
+1. [Eclipse Temurin](https://adoptium.net/temurin/releases/) から JDK 17 をダウンロードしてインストールします。
 2. VS Code の拡張機能マーケットプレースで `java` を検索し、Extension Pack for Java をインストールします。
 
 ### 4. &nbsp; C# の環境
@@ -56,7 +56,7 @@ VS Code には豊富な拡張機能があり、ほとんどのプログラミン
 ### 6. &nbsp; Swift の環境
 
 1. [Swift](https://www.swift.org/download/) をダウンロードしてインストールします。
-2. VS Code の拡張機能マーケットプレースで `swift` を検索し、[Swift for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=sswg.swift-lang) をインストールします。
+2. VS Code の拡張機能マーケットプレースで `swift` を検索し、[Swift for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode) をインストールします。
 
 ### 7. &nbsp; JavaScript の環境
 
@@ -78,3 +78,13 @@ VS Code には豊富な拡張機能があり、ほとんどのプログラミン
 
 1. [Rust](https://www.rust-lang.org/tools/install) をダウンロードしてインストールします。
 2. VS Code の拡張機能マーケットプレースで `rust` を検索し、[rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer) をインストールします。
+
+### 11. &nbsp; Kotlin の環境
+
+1. Java の環境と同じ手順で JDK をインストールしてから、[Kotlin のコマンドラインコンパイラ](https://kotlinlang.org/docs/command-line.html)をインストールします。
+2. リポジトリのルートから `ja/codes/kotlin/chapter_sorting` に移動します。`kotlinc bubble_sort.kt -include-runtime -d sort.jar` でバブルソートのサンプルをコンパイルし、`java -jar sort.jar` で実行します。
+
+### 12. &nbsp; Ruby の環境
+
+1. [Ruby](https://www.ruby-lang.org/en/documentation/installation/) をダウンロードしてインストールします。
+2. リポジトリのルートから `ja/codes/ruby/chapter_sorting` に移動し、`ruby bubble_sort.rb` でバブルソートのサンプルを実行します。
