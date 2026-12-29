@@ -13,7 +13,7 @@ void dfs(GraphAdjList &graph, unordered_set<Vertex *> &visited, vector<Vertex *>
     visited.emplace(vet); // 이 정점을 방문한 것으로 표시
     // 현재 정점에 인접한 모든 정점 순회
     for (Vertex *adjVet : graph.adjList[vet]) {
-        if (visited.count(adjVet))
+        if (visited.contains(adjVet))
             continue; // 이미 방문한 정점은 건너뜀
         // 인접 정점을 재귀적으로 방문
         dfs(graph, visited, res, adjVet);

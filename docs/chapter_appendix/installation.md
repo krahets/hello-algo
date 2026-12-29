@@ -20,9 +20,16 @@ VS Code 拥有强大的扩展包生态系统，支持大多数编程语言的运
 
 ### C/C++ 环境
 
-1. Windows 系统需要安装 [MinGW](https://sourceforge.net/projects/mingw-w64/files/)（[配置教程](https://blog.csdn.net/qq_33698226/article/details/129031241)）；macOS 自带 Clang ，无须安装。
-2. 在 VS Code 的插件市场中搜索 `c++` ，安装 C/C++ Extension Pack 。
-3. （可选）打开 Settings 页面，搜索 `Clang_format_fallback Style` 代码格式化选项，设置为 `{ BasedOnStyle: Microsoft, BreakBeforeBraces: Attach }` 。
+1. 安装支持 C++20 的编译器。
+
+    - Windows 通过 [MSYS2](https://www.msys2.org/) 安装 MinGW-w64 UCRT64 GCC（在 MSYS2 UCRT64 终端执行 `pacman -S mingw-w64-ucrt-x86_64-gcc`），并将 `C:\msys64\ucrt64\bin` 加入系统 `PATH`（参考 [VS Code 官方 MinGW 教程](https://code.visualstudio.com/docs/cpp/config-mingw)）。
+    - macOS 在终端执行 `xcode-select --install`。
+    - Ubuntu 在终端执行 `sudo apt install build-essential`。
+
+2. 在 VS Code 的插件市场中搜索 `C/C++`，安装 Microsoft 提供的 C/C++ 扩展。
+3. 在 VS Code 中打开 `codes/cpp` 文件夹，然后打开任意包含 `main` 函数的 `.cpp` 文件（例如 `chapter_array_and_linkedlist/array.cpp`）。
+4. 执行“运行生成任务”（Run Build Task，快捷键 `Ctrl + Shift + B`，macOS 为 `Cmd + Shift + B`），按预设的 C++20 任务完成编译，在同目录生成可执行文件。
+5. 在 VS Code 终端中运行生成的程序。以 `chapter_array_and_linkedlist/array.cpp` 为例，Windows 运行 `.\chapter_array_and_linkedlist\array.exe`，macOS 和 Linux 运行 `./chapter_array_and_linkedlist/array`。
 
 ### Java 环境
 

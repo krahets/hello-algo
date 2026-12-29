@@ -38,5 +38,6 @@ int main() {
     cout << endl << "レベル順に出力したノードの列 = ";
     printVector(vec);
 
+    freeMemoryTree(root);
     return 0;
 }

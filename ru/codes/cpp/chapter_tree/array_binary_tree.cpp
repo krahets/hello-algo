@@ -133,5 +133,6 @@ int main() {
     cout << "Обратный обход: ";
     printVector(res);
 
+    freeMemoryTree(root);
     return 0;
 }

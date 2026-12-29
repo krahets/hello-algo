@@ -20,9 +20,16 @@ VS Code는 확장 팩 생태계가 잘 갖춰져 있어 대부분의 프로그�
 
 ### C/C++ 환경
 
-1. Windows에서는 [MinGW](https://sourceforge.net/projects/mingw-w64/files/)를 설치해야 한다([설정 안내](https://blog.csdn.net/qq_33698226/article/details/129031241)). macOS에는 Clang이 기본으로 포함되어 있어 따로 설치할 필요가 없다.
-2. VS Code 확장 마켓플레이스에서 `c++`를 검색해 C/C++ Extension Pack을 설치한다.
-3. (선택 사항) Settings 화면에서 코드 서식 옵션 `Clang_format_fallback Style`을 검색해 값을 `{ BasedOnStyle: Microsoft, BreakBeforeBraces: Attach }`로 설정한다.
+1. C++20을 지원하는 컴파일러를 설치한다.
+
+    - Windows에서는 [MSYS2](https://www.msys2.org/)로 MinGW-w64 UCRT64 GCC를 설치하고(MSYS2 UCRT64 터미널에서 `pacman -S mingw-w64-ucrt-x86_64-gcc` 실행) `C:\msys64\ucrt64\bin`을 시스템 `PATH`에 추가한다([VS Code 공식 MinGW 안내](https://code.visualstudio.com/docs/cpp/config-mingw) 참고).
+    - macOS에서는 터미널에서 `xcode-select --install`을 실행한다.
+    - Ubuntu에서는 `sudo apt install build-essential`을 실행한다.
+
+2. VS Code 확장 마켓플레이스에서 `C/C++`를 검색해 Microsoft의 C/C++ 확장을 설치한다.
+3. VS Code에서 `ko/codes/cpp` 폴더를 연 뒤, `main` 함수가 있는 `.cpp` 파일(예를 들어 `chapter_array_and_linkedlist/array.cpp`)을 연다.
+4. “빌드 작업 실행”(Run Build Task, 단축키 `Ctrl + Shift + B`, macOS는 `Cmd + Shift + B`)을 실행해 C++20으로 컴파일한다. 같은 폴더에 실행 파일이 생성된다.
+5. VS Code 터미널에서 생성된 프로그램을 실행한다. `chapter_array_and_linkedlist/array.cpp`의 경우 Windows에서는 `.\chapter_array_and_linkedlist\array.exe`, macOS와 Linux에서는 `./chapter_array_and_linkedlist/array`를 실행한다.
 
 ### Java 환경
 

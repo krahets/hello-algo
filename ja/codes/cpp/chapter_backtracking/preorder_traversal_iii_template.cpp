@@ -73,4 +73,6 @@ int main() {
         }
         printVector(vals);
     }
+
+    freeMemoryTree(root);
 }

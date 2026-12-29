@@ -200,9 +200,9 @@ template <typename T> void printDeque(deque<T> deque) {
 
 /* 印出雜湊表 */
 // 定義樣板參數 TKey 和 TValue，分別指定鍵和值的型別
-template <typename TKey, typename TValue> void printHashMap(unordered_map<TKey, TValue> map) {
-    for (auto kv : map) {
-        cout << kv.first << " -> " << kv.second << '\n';
+template <typename TKey, typename TValue> void printHashMap(const unordered_map<TKey, TValue> &map) {
+    for (const auto &[key, value] : map) {
+        cout << key << " -> " << value << '\n';
     }
 }
 

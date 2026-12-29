@@ -34,8 +34,8 @@ int main() {
 
     /* 遍历哈希表 */
     cout << "\n遍历键值对 Key->Value" << endl;
-    for (auto kv : map) {
-        cout << kv.first << " -> " << kv.second << endl;
+    for (const auto &[key, value] : map) {
+        cout << key << " -> " << value << endl;
     }
     cout << "\n使用迭代器遍历 Key->Value" << endl;
     for (auto iter = map.begin(); iter != map.end(); iter++) {

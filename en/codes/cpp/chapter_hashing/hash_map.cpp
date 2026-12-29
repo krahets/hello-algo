@@ -34,8 +34,8 @@ int main() {
 
     /* Iterate over the hash table */
     cout << "\nIterate over key-value pairs (Key->Value)" << endl;
-    for (auto kv : map) {
-        cout << kv.first << " -> " << kv.second << endl;
+    for (const auto &[key, value] : map) {
+        cout << key << " -> " << value << endl;
     }
     cout << "\nIterate over key-value pairs with an iterator (Key->Value)" << endl;
     for (auto iter = map.begin(); iter != map.end(); iter++) {

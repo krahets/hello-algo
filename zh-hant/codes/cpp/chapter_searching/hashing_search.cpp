@@ -7,21 +7,23 @@
 #include "../utils/common.hpp"
 
 /* 雜湊搜尋（陣列） */
-int hashingSearchArray(unordered_map<int, int> map, int target) {
+int hashingSearchArray(const unordered_map<int, int> &map, int target) {
     // 雜湊表的 key 為目標元素，value 為索引
     // 若雜湊表中沒有這個 key，則回傳 -1
-    if (map.find(target) == map.end())
+    auto iter = map.find(target);
+    if (iter == map.end())
         return -1;
-    return map[target];
+    return iter->second;
 }
 
 /* 雜湊搜尋（鏈結串列） */
-ListNode *hashingSearchLinkedList(unordered_map<int, ListNode *> map, int target) {
+ListNode *hashingSearchLinkedList(const unordered_map<int, ListNode *> &map, int target) {
     // 雜湊表的 key 為目標節點的值，value 為節點物件
     // 若雜湊表中沒有這個 key，則回傳 nullptr
-    if (map.find(target) == map.end())
+    auto iter = map.find(target);
+    if (iter == map.end())
         return nullptr;
-    return map[target];
+    return iter->second;
 }
 
 /* 主程式 */
@@ -42,12 +44,12 @@ int main() {
     ListNode *head = vecToLinkedList(nums);
     // 初始化雜湊表
     unordered_map<int, ListNode *> map1;
-    while (head != nullptr) {
-        map1[head->val] = head; // key 為節點的值，value 為節點
-        head = head->next;
+    for (ListNode *cur = head; cur != nullptr; cur = cur->next) {
+        map1[cur->val] = cur; // key 為節點的值，value 為節點
     }
     ListNode *node = hashingSearchLinkedList(map1, target);
     cout << "目標值 3 對應的節點物件為 " << node << endl;
 
+    freeMemoryLinkedList(head);
     return 0;
 }

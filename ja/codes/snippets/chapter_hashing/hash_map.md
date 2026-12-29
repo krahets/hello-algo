@@ -279,8 +279,8 @@ for val in hmap.values():
 ```cpp title="hash_map.cpp"
 /* ハッシュ表を走査する */
 // キーと値のペアを順に表示 key->value
-for (auto kv : map) {
-    cout << kv.first << " -> " << kv.second << endl;
+for (const auto &[key, value] : map) {
+    cout << key << " -> " << value << endl;
 }
 
 // イテレータでペアを順に表示 key->value

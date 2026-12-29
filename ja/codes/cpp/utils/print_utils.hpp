@@ -200,9 +200,9 @@ template <typename T> void printDeque(deque<T> deque) {
 
 /* ハッシュテーブルを表示する */
 // キーと値の型をそれぞれ指定するテンプレートパラメータ TKey と TValue を定義する
-template <typename TKey, typename TValue> void printHashMap(unordered_map<TKey, TValue> map) {
-    for (auto kv : map) {
-        cout << kv.first << " -> " << kv.second << '\n';
+template <typename TKey, typename TValue> void printHashMap(const unordered_map<TKey, TValue> &map) {
+    for (const auto &[key, value] : map) {
+        cout << key << " -> " << value << '\n';
     }
 }
 

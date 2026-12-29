@@ -36,4 +36,6 @@ int main() {
         vals.push_back(node->val);
     }
     printVector(vals);
+
+    freeMemoryTree(root);
 }

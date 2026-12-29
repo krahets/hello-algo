@@ -8,6 +8,8 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cmath>
+#include <cstdlib>
 #include <deque>
 #include <iostream>
 #include <list>
@@ -15,6 +17,7 @@
 #include <random>
 #include <set>
 #include <stack>
+#include <stdexcept>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>

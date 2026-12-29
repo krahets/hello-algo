@@ -1,0 +1,23 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build active C++20 file",
+            "type": "process",
+            "command": "g++",
+            "args": ["-std=c++20", "-g", "${file}", "-o", "${fileDirname}/${fileBasenameNoExtension}"],
+            "osx": {
+                "command": "clang++"
+            },
+            "windows": {
+                "command": "g++.exe",
+                "args": ["-std=c++20", "-g", "${file}", "-o", "${fileDirname}/${fileBasenameNoExtension}.exe"]
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$gcc"
+        }
+    ]
+}

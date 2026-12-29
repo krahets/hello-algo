@@ -47,5 +47,6 @@ int main() {
     cout << "Reconstructed binary tree:\n";
     printTree(root);
 
+    freeMemoryTree(root);
     return 0;
 }

@@ -200,9 +200,9 @@ template <typename T> void printDeque(deque<T> deque) {
 
 /* Вывести хеш-таблицу */
 // Параметры шаблона TKey и TValue задают тип ключа и тип значения в паре
-template <typename TKey, typename TValue> void printHashMap(unordered_map<TKey, TValue> map) {
-    for (auto kv : map) {
-        cout << kv.first << " -> " << kv.second << '\n';
+template <typename TKey, typename TValue> void printHashMap(const unordered_map<TKey, TValue> &map) {
+    for (const auto &[key, value] : map) {
+        cout << key << " -> " << value << '\n';
     }
 }
 

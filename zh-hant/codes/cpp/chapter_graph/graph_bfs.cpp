@@ -24,7 +24,7 @@ vector<Vertex *> graphBFS(GraphAdjList &graph, Vertex *startVet) {
         res.push_back(vet); // 記錄走訪的頂點
         // 走訪此頂點的所有相鄰頂點
         for (auto adjVet : graph.adjList[vet]) {
-            if (visited.count(adjVet))
+            if (visited.contains(adjVet))
                 continue;            // 略過已走訪的頂點
             que.push(adjVet);        // 只將尚未走訪的頂點加入佇列
             visited.emplace(adjVet); // 將此頂點標記為已走訪

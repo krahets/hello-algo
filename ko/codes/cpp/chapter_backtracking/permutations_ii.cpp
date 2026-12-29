@@ -18,7 +18,7 @@ void backtrack(vector<int> &state, const vector<int> &choices, vector<bool> &sel
     for (int i = 0; i < choices.size(); i++) {
         int choice = choices[i];
         // 가지치기: 이미 선택한 원소를 다시 고르거나 같은 층에서 값이 같은 원소를 다시 고르지 않는다
-        if (!selected[i] && duplicated.find(choice) == duplicated.end()) {
+        if (!selected[i] && !duplicated.contains(choice)) {
             // 시도: 하나를 선택하고 상태를 갱신한다
             duplicated.emplace(choice); // 선택한 원소의 값을 기록한다
             selected[i] = true;

@@ -20,9 +20,16 @@ VS Code 有豐富的擴充套件，可執行大多數程式語言寫成的程式
 
 ### C/C++ 環境
 
-1. Windows 需要安裝 [MinGW](https://sourceforge.net/projects/mingw-w64/files/)（[設定教學](https://blog.csdn.net/qq_33698226/article/details/129031241)）。macOS 內建 Clang，無須另外安裝。
-2. 在 VS Code 的擴充套件市集中搜尋 `c++`，並安裝 C/C++ Extension Pack。
-3. （選用）開啟 Settings 頁面，搜尋程式碼格式化選項 `Clang_format_fallback Style`，將它設為 `{ BasedOnStyle: Microsoft, BreakBeforeBraces: Attach }`。
+1. 安裝支援 C++20 的編譯器。
+
+    - Windows 透過 [MSYS2](https://www.msys2.org/) 安裝 MinGW-w64 UCRT64 GCC（在 MSYS2 UCRT64 終端機執行 `pacman -S mingw-w64-ucrt-x86_64-gcc`），並將 `C:\msys64\ucrt64\bin` 加入系統 `PATH`（參考 [VS Code 官方 MinGW 教學](https://code.visualstudio.com/docs/cpp/config-mingw)）。
+    - macOS 在終端機執行 `xcode-select --install`。
+    - Ubuntu 在終端機執行 `sudo apt install build-essential`。
+
+2. 在 VS Code 的擴充套件市集中搜尋 `C/C++`，並安裝 Microsoft 的 C/C++ 擴充套件。
+3. 在 VS Code 中開啟 `zh-hant/codes/cpp` 資料夾，再開啟任一個包含 `main` 函式的 `.cpp` 檔案（例如 `chapter_array_and_linkedlist/array.cpp`）。
+4. 執行「執行建置工作」（Run Build Task，快速鍵 `Ctrl + Shift + B`，macOS 為 `Cmd + Shift + B`），以預設的 C++20 工作完成編譯，並在同一個資料夾產生可執行檔。
+5. 在 VS Code 終端機中執行產生的程式。以 `chapter_array_and_linkedlist/array.cpp` 為例，Windows 執行 `.\chapter_array_and_linkedlist\array.exe`，macOS 與 Linux 執行 `./chapter_array_and_linkedlist/array`。
 
 ### Java 環境
 

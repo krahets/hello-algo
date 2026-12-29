@@ -21,13 +21,13 @@ struct ListNode {
 
 /* 将列表反序列化为链表 */
 ListNode *vecToLinkedList(vector<int> list) {
-    ListNode *dum = new ListNode(0);
-    ListNode *head = dum;
+    ListNode dum(0);
+    ListNode *head = &dum;
     for (int val : list) {
         head->next = new ListNode(val);
         head = head->next;
     }
-    return dum->next;
+    return dum.next;
 }
 
 /* 释放分配给链表的内存空间 */

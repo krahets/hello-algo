@@ -38,5 +38,6 @@ int main() {
     cout << endl << "Узлы в порядке обхода по уровням = ";
     printVector(vec);
 
+    freeMemoryTree(root);
     return 0;
 }

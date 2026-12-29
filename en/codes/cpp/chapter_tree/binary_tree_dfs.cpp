@@ -65,5 +65,6 @@ int main() {
     cout << endl << "Nodes in postorder = ";
     printVector(vec);
 
+    freeMemoryTree(root);
     return 0;
 }

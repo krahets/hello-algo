@@ -38,5 +38,6 @@ int main() {
     cout << endl << "Nodes in level order = ";
     printVector(vec);
 
+    freeMemoryTree(root);
     return 0;
 }

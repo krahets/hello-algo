@@ -133,5 +133,6 @@ int main() {
     cout << "帰りがけ順： ";
     printVector(res);
 
+    freeMemoryTree(root);
     return 0;
 }

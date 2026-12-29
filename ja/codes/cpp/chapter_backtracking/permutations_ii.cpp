@@ -18,7 +18,7 @@ void backtrack(vector<int> &state, const vector<int> &choices, vector<bool> &sel
     for (int i = 0; i < choices.size(); i++) {
         int choice = choices[i];
         // 枝刈り：同じ要素は二度選ばず、この段階で同じ値の要素も繰り返し試さない
-        if (!selected[i] && duplicated.find(choice) == duplicated.end()) {
+        if (!selected[i] && !duplicated.contains(choice)) {
             // 試行：選択して状態を更新する
             duplicated.emplace(choice); // 選んだ要素の値を記録する
             selected[i] = true;

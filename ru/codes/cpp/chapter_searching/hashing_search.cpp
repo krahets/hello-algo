@@ -7,21 +7,23 @@
 #include "../utils/common.hpp"
 
 /* Поиск по хеш-таблице в массиве */
-int hashingSearchArray(unordered_map<int, int> map, int target) {
+int hashingSearchArray(const unordered_map<int, int> &map, int target) {
     // Ключ хеш-таблицы — искомый элемент, значение — его индекс
     // Если ключа в хеш-таблице нет, возвращаем -1
-    if (map.find(target) == map.end())
+    auto iter = map.find(target);
+    if (iter == map.end())
         return -1;
-    return map[target];
+    return iter->second;
 }
 
 /* Поиск по хеш-таблице в связном списке */
-ListNode *hashingSearchLinkedList(unordered_map<int, ListNode *> map, int target) {
+ListNode *hashingSearchLinkedList(const unordered_map<int, ListNode *> &map, int target) {
     // Ключ хеш-таблицы — искомое значение узла, значение таблицы — сам узел
     // Если ключа в хеш-таблице нет, возвращаем nullptr
-    if (map.find(target) == map.end())
+    auto iter = map.find(target);
+    if (iter == map.end())
         return nullptr;
-    return map[target];
+    return iter->second;
 }
 
 /* Пример использования */
@@ -42,12 +44,12 @@ int main() {
     ListNode *head = vecToLinkedList(nums);
     // Создаём хеш-таблицу
     unordered_map<int, ListNode *> map1;
-    while (head != nullptr) {
-        map1[head->val] = head; // Ключ — значение узла, значение — сам узел
-        head = head->next;
+    for (ListNode *cur = head; cur != nullptr; cur = cur->next) {
+        map1[cur->val] = cur; // Ключ — значение узла, значение — сам узел
     }
     ListNode *node = hashingSearchLinkedList(map1, target);
     cout << "Узел со значением 3: " << node << endl;
 
+    freeMemoryLinkedList(head);
     return 0;
 }

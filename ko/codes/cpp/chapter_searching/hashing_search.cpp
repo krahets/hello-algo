@@ -7,21 +7,23 @@
 #include "../utils/common.hpp"
 
 /* 배열에서의 해시 탐색 */
-int hashingSearchArray(unordered_map<int, int> map, int target) {
+int hashingSearchArray(const unordered_map<int, int> &map, int target) {
     // 해시 테이블의 key는 목표 원소, value는 인덱스다.
     // 해시 테이블에 해당 키가 없으면 -1을 반환한다.
-    if (map.find(target) == map.end())
+    auto iter = map.find(target);
+    if (iter == map.end())
         return -1;
-    return map[target];
+    return iter->second;
 }
 
 /* 연결 리스트에서의 해시 탐색 */
-ListNode *hashingSearchLinkedList(unordered_map<int, ListNode *> map, int target) {
+ListNode *hashingSearchLinkedList(const unordered_map<int, ListNode *> &map, int target) {
     // 해시 테이블의 key는 찾을 노드의 값, value는 노드 객체다.
     // 해시 테이블에 해당 키가 없으면 nullptr를 반환한다.
-    if (map.find(target) == map.end())
+    auto iter = map.find(target);
+    if (iter == map.end())
         return nullptr;
-    return map[target];
+    return iter->second;
 }
 
 /* 실행 예제 */
@@ -42,12 +44,12 @@ int main() {
     ListNode *head = vecToLinkedList(nums);
     // 해시 테이블 초기화
     unordered_map<int, ListNode *> map1;
-    while (head != nullptr) {
-        map1[head->val] = head; // key는 노드의 값, value는 노드다.
-        head = head->next;
+    for (ListNode *cur = head; cur != nullptr; cur = cur->next) {
+        map1[cur->val] = cur; // key는 노드의 값, value는 노드다.
     }
     ListNode *node = hashingSearchLinkedList(map1, target);
     cout << "값이 3인 목표 노드의 객체 = " << node << endl;
 
+    freeMemoryLinkedList(head);
     return 0;
 }

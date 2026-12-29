@@ -133,5 +133,6 @@ int main() {
     cout << "후위 순회 결과: ";
     printVector(res);
 
+    freeMemoryTree(root);
     return 0;
 }

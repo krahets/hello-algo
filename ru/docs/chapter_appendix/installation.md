@@ -20,9 +20,16 @@
 
 ### Среда для C/C++
 
-1. В Windows необходимо установить [MinGW](https://sourceforge.net/projects/mingw-w64/files/) (см. [руководство по настройке на китайском языке](https://blog.csdn.net/qq_33698226/article/details/129031241)). В macOS уже есть Clang, устанавливать его отдельно не требуется.
-2. Введите `c++` в строке поиска каталога расширений VS Code и установите C/C++ Extension Pack.
-3. При желании откройте страницу настроек (Settings), найдите параметр форматирования кода `Clang_format_fallback Style` и задайте для него значение `{ BasedOnStyle: Microsoft, BreakBeforeBraces: Attach }`.
+1. Установите компилятор с поддержкой C++20.
+
+    - В Windows установите MinGW-w64 UCRT64 GCC через [MSYS2](https://www.msys2.org/) (выполните `pacman -S mingw-w64-ucrt-x86_64-gcc` в терминале MSYS2 UCRT64) и добавьте `C:\msys64\ucrt64\bin` в переменную `PATH` (см. [официальное руководство VS Code по MinGW](https://code.visualstudio.com/docs/cpp/config-mingw)).
+    - В macOS выполните в терминале `xcode-select --install`.
+    - В Ubuntu выполните `sudo apt install build-essential`.
+
+2. Введите `C/C++` в строке поиска каталога расширений VS Code и установите расширение C/C++ от Microsoft.
+3. Откройте в VS Code папку `ru/codes/cpp`, а затем любой файл `.cpp` с функцией `main` (например, `chapter_array_and_linkedlist/array.cpp`).
+4. Выполните команду «Выполнить задачу сборки» (Run Build Task, сочетание клавиш `Ctrl + Shift + B` или `Cmd + Shift + B` в macOS), чтобы скомпилировать файл по стандарту C++20. Исполняемый файл появится в том же каталоге.
+5. Запустите полученную программу в терминале VS Code. Например, для `chapter_array_and_linkedlist/array.cpp` в Windows выполните `.\chapter_array_and_linkedlist\array.exe`, а в macOS и Linux — `./chapter_array_and_linkedlist/array`.
 
 ### Среда для Java
 

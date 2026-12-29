@@ -24,7 +24,7 @@ vector<Vertex *> graphBFS(GraphAdjList &graph, Vertex *startVet) {
         res.push_back(vet); // 记录访问顶点
         // 遍历该顶点的所有邻接顶点
         for (auto adjVet : graph.adjList[vet]) {
-            if (visited.count(adjVet))
+            if (visited.contains(adjVet))
                 continue;            // 跳过已被访问的顶点
             que.push(adjVet);        // 只入队未访问的顶点
             visited.emplace(adjVet); // 标记该顶点已被访问

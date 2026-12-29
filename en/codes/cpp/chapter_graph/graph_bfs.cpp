@@ -24,7 +24,7 @@ vector<Vertex *> graphBFS(GraphAdjList &graph, Vertex *startVet) {
         res.push_back(vet); // Record the visited vertex
         // Iterate over all neighbors of this vertex
         for (auto adjVet : graph.adjList[vet]) {
-            if (visited.count(adjVet))
+            if (visited.contains(adjVet))
                 continue;            // Skip visited vertices
             que.push(adjVet);        // Enqueue only unvisited vertices
             visited.emplace(adjVet); // Mark the vertex as visited

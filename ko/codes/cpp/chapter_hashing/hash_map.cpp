@@ -34,8 +34,8 @@ int main() {
 
     /* 해시 테이블 순회 */
     cout << "\n키-값 쌍 순회 Key->Value" << endl;
-    for (auto kv : map) {
-        cout << kv.first << " -> " << kv.second << endl;
+    for (const auto &[key, value] : map) {
+        cout << key << " -> " << value << endl;
     }
     cout << "\n반복자로 키-값 쌍 순회 Key->Value" << endl;
     for (auto iter = map.begin(); iter != map.end(); iter++) {

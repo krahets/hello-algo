@@ -152,5 +152,7 @@ int main() {
     /* 덱이 비어 있는지 확인 */
     bool isEmpty = deque->isEmpty();
     cout << "덱이 비어 있는가 = " << boolalpha << isEmpty << endl;
+
+    delete deque;
     return 0;
 }

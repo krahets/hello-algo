@@ -34,8 +34,8 @@ int main() {
 
     /* 走訪雜湊表 */
     cout << "\n走訪鍵值對 Key->Value" << endl;
-    for (auto kv : map) {
-        cout << kv.first << " -> " << kv.second << endl;
+    for (const auto &[key, value] : map) {
+        cout << key << " -> " << value << endl;
     }
     cout << "\n使用迭代器走訪 Key->Value" << endl;
     for (auto iter = map.begin(); iter != map.end(); iter++) {

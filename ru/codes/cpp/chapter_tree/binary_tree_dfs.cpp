@@ -65,5 +65,6 @@ int main() {
     cout << endl << "Узлы в порядке обратного обхода = ";
     printVector(vec);
 
+    freeMemoryTree(root);
     return 0;
 }

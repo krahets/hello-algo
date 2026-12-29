@@ -34,8 +34,8 @@ int main() {
 
     /* ハッシュ表を走査する */
     cout << "\nキーと値のペアを順に表示 Key->Value" << endl;
-    for (auto kv : map) {
-        cout << kv.first << " -> " << kv.second << endl;
+    for (const auto &[key, value] : map) {
+        cout << key << " -> " << value << endl;
     }
     cout << "\nイテレータでペアを順に表示 Key->Value" << endl;
     for (auto iter = map.begin(); iter != map.end(); iter++) {
