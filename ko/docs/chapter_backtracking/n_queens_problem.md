@@ -6,7 +6,7 @@ comments: true
 
 !!! question
 
-    체스에서 퀸은 같은 행, 열 또는 대각선에 있는 기물을 공격할 수 있다. 퀸 $n$개와 $n \times n$ 체스판이 주어질 때 어느 두 퀸도 서로 공격할 수 없는 배치를 찾아라.
+    체스에서 퀸은 같은 행, 열 또는 대각선에 있는 기물을 공격할 수 있다. 퀸 $n$개($n \geq 1$)와 $n \times n$ 체스판이 주어질 때 어느 두 퀸도 서로 공격할 수 없는 배치를 찾아라.
 
 아래 그림(13-15)처럼 $n = 4$일 때 해는 두 개이다. 백트래킹의 관점에서 보면 $n \times n$ 체스판의 $n^2$개 칸이 전체 선택지 `choices`를 이룬다. 퀸을 하나씩 놓을 때마다 체스판이 달라지며, 매 순간의 체스판이 곧 상태 `state`이다.
 
@@ -580,17 +580,37 @@ comments: true
 === "C"
 
     ```c title="n_queens.c"
+    /* 체스판 크기 제한과 해 목록 */
+    #define MAX_SIZE 100
+
+    typedef struct {
+        char ***boards;
+        size_t size;
+        size_t capacity;
+    } Solutions;
+
     /* 백트래킹: n-퀸 */
-    void backtrack(int row, int n, char state[MAX_SIZE][MAX_SIZE], char ***res, int *resSize, bool cols[MAX_SIZE],
-                   bool diags1[2 * MAX_SIZE - 1], bool diags2[2 * MAX_SIZE - 1]) {
+    void backtrack(int row, int n, char state[MAX_SIZE][MAX_SIZE + 1], Solutions *res,
+                   bool cols[MAX_SIZE], bool diags1[2 * MAX_SIZE - 1], bool diags2[2 * MAX_SIZE - 1]) {
         // 모든 행에 퀸을 놓으면 해를 기록한다
         if (row == n) {
-            res[*resSize] = (char **)malloc(sizeof(char *) * n);
-            for (int i = 0; i < n; ++i) {
-                res[*resSize][i] = (char *)malloc(sizeof(char) * (n + 1));
-                strcpy(res[*resSize][i], state[i]);
+            // 결과 배열이 가득 차면 용량을 두 배로 늘린다
+            if (res->size == res->capacity) {
+                res->capacity = res->capacity == 0 ? 4 : res->capacity * 2;
+                res->boards = realloc(res->boards, res->capacity * sizeof(char **));
+                if (res->boards == NULL)
+                    exit(EXIT_FAILURE);
             }
-            (*resSize)++;
+            char **board = malloc(n * sizeof(char *));
+            if (board == NULL)
+                exit(EXIT_FAILURE);
+            for (int i = 0; i < n; ++i) {
+                board[i] = malloc(n + 1);
+                if (board[i] == NULL)
+                    exit(EXIT_FAILURE);
+                strcpy(board[i], state[i]);
+            }
+            res->boards[res->size++] = board;
             return;
         }
         // 모든 열을 순회한다
@@ -604,7 +624,7 @@ comments: true
                 state[row][col] = 'Q';
                 cols[col] = diags1[diag1] = diags2[diag2] = true;
                 // 다음 행에 퀸을 놓는다
-                backtrack(row + 1, n, state, res, resSize, cols, diags1, diags2);
+                backtrack(row + 1, n, state, res, cols, diags1, diags2);
                 // 되돌리기: 이 칸을 다시 비운다
                 state[row][col] = '#';
                 cols[col] = diags1[diag1] = diags2[diag2] = false;
@@ -613,8 +633,11 @@ comments: true
     }
 
     /* n-퀸 문제 풀기 */
-    char ***nQueens(int n, int *returnSize) {
-        char state[MAX_SIZE][MAX_SIZE];
+    char ***nQueens(int n, size_t *returnSize) {
+        *returnSize = 0;
+        if (n < 1 || n > MAX_SIZE)
+            return NULL;
+        char state[MAX_SIZE][MAX_SIZE + 1];
         // n*n 크기의 체스판을 초기화한다. 'Q'는 퀸, '#'은 빈칸이다
         for (int i = 0; i < n; ++i) {
             for (int j = 0; j < n; ++j) {
@@ -626,10 +649,10 @@ comments: true
         bool diags1[2 * MAX_SIZE - 1] = {false}; // 각 주대각선에 퀸이 있는지 기록한다
         bool diags2[2 * MAX_SIZE - 1] = {false}; // 각 부대각선에 퀸이 있는지 기록한다
 
-        char ***res = (char ***)malloc(sizeof(char **) * MAX_SIZE);
-        *returnSize = 0;
-        backtrack(0, n, state, res, returnSize, cols, diags1, diags2);
-        return res;
+        Solutions res = {0};
+        backtrack(0, n, state, &res, cols, diags1, diags2);
+        *returnSize = res.size;
+        return res.boards;
     }
     ```
 

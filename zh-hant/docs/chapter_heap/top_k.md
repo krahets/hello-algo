@@ -81,6 +81,8 @@ comments: true
         """以堆積找出陣列中最大的 k 個元素"""
         # 初始化最小堆積
         heap = []
+        if k == 0:
+            return heap
         # 將陣列的前 k 個元素加入堆積
         for i in range(k):
             heapq.heappush(heap, nums[i])
@@ -100,6 +102,8 @@ comments: true
     priority_queue<int, vector<int>, greater<int>> topKHeap(vector<int> &nums, int k) {
         // 初始化最小堆積
         priority_queue<int, vector<int>, greater<int>> heap;
+        if (k == 0)
+            return heap;
         // 將陣列的前 k 個元素加入堆積
         for (int i = 0; i < k; i++) {
             heap.push(nums[i]);
@@ -123,6 +127,8 @@ comments: true
     Queue<Integer> topKHeap(int[] nums, int k) {
         // 初始化最小堆積
         Queue<Integer> heap = new PriorityQueue<Integer>();
+        if (k == 0)
+            return heap;
         // 將陣列的前 k 個元素加入堆積
         for (int i = 0; i < k; i++) {
             heap.offer(nums[i]);
@@ -146,6 +152,7 @@ comments: true
     PriorityQueue<int, int> TopKHeap(int[] nums, int k) {
         // 初始化最小堆積
         PriorityQueue<int, int> heap = new();
+        if (k == 0) return heap;
         // 將陣列的前 k 個元素加入堆積
         for (int i = 0; i < k; i++) {
             heap.Enqueue(nums[i], nums[i]);
@@ -170,6 +177,9 @@ comments: true
         // 初始化最小堆積
         h := &minHeap{}
         heap.Init(h)
+        if k == 0 {
+            return h
+        }
         // 將陣列的前 k 個元素加入堆積
         for i := 0; i < k; i++ {
             heap.Push(h, nums[i])
@@ -191,6 +201,9 @@ comments: true
     ```swift title="top_k.swift"
     /* 以堆積找出陣列中最大的 k 個元素 */
     func topKHeap(nums: [Int], k: Int) -> [Int] {
+        guard k > 0 else {
+            return []
+        }
         // 初始化最小堆積，以前 k 個元素建立堆積
         var heap = Heap(nums.prefix(k))
         // 從第 k+1 個元素開始，讓堆積大小維持在 k
@@ -234,6 +247,7 @@ comments: true
 
     /* 以堆積找出陣列中最大的 k 個元素 */
     function topKHeap(nums, k) {
+        if (k === 0) return [];
         // 初始化最小堆積
         // 注意：將堆積裡的所有元素變號，就能用最大堆積模擬最小堆積
         const maxHeap = new MaxHeap([]);
@@ -283,6 +297,7 @@ comments: true
 
     /* 以堆積找出陣列中最大的 k 個元素 */
     function topKHeap(nums: number[], k: number): number[] {
+        if (k === 0) return [];
         // 初始化最小堆積
         // 注意：將堆積裡的所有元素變號，就能用最大堆積模擬最小堆積
         const maxHeap = new MaxHeap([]);
@@ -310,6 +325,7 @@ comments: true
     MinHeap topKHeap(List<int> nums, int k) {
       // 初始化最小堆積，將陣列的前 k 個元素加入堆積
       MinHeap heap = MinHeap(nums.sublist(0, k));
+      if (k == 0) return heap;
       // 從第 k+1 個元素開始，讓堆積大小維持在 k
       for (int i = k; i < nums.length; i++) {
         // 若目前元素大於堆積頂端元素，就取出頂端元素，再將目前元素加入堆積
@@ -329,6 +345,9 @@ comments: true
     fn top_k_heap(nums: Vec<i32>, k: usize) -> BinaryHeap<Reverse<i32>> {
         // BinaryHeap 是最大堆積，可用 Reverse 反轉元素的比較順序來實作最小堆積
         let mut heap = BinaryHeap::<Reverse<i32>>::new();
+        if k == 0 {
+            return heap;
+        }
         // 將陣列的前 k 個元素加入堆積
         for &num in nums.iter().take(k) {
             heap.push(Reverse(num));
@@ -348,56 +367,43 @@ comments: true
 === "C"
 
     ```c title="top_k.c"
-    /* 將元素加入堆積 */
-    void pushMinHeap(MaxHeap *maxHeap, int val) {
-        // 將元素變號
-        push(maxHeap, -val);
-    }
-
-    /* 從堆積取出元素 */
-    int popMinHeap(MaxHeap *maxHeap) {
-        // 將元素變號
-        return -pop(maxHeap);
-    }
-
-    /* 讀取堆積頂端元素 */
-    int peekMinHeap(MaxHeap *maxHeap) {
-        // 將元素變號
-        return -peek(maxHeap);
-    }
-
-    /* 取出堆積中的元素 */
-    int *getMinHeap(MaxHeap *maxHeap) {
-        // 將堆積裡的所有元素變號，存入陣列 res
-        int *res = (int *)malloc(maxHeap->size * sizeof(int));
-        for (int i = 0; i < maxHeap->size; i++) {
-            res[i] = -maxHeap->data[i];
+    /* 從節點 i 開始向下調整堆積 */
+    void siftDownMin(int *heap, int size, int i) {
+        while (i < size / 2) {
+            // 選出值較小的子節點
+            int child = 2 * i + 1;
+            if (child + 1 < size && heap[child + 1] < heap[child])
+                child++;
+            if (heap[i] <= heap[child])
+                break;
+            int temp = heap[i];
+            heap[i] = heap[child];
+            heap[child] = temp;
+            i = child;
         }
-        return res;
     }
 
     /* 以堆積找出陣列中最大 k 個元素的函式 */
     int *topKHeap(int *nums, int sizeNums, int k) {
-        // 初始化最小堆積
-        // 注意：將堆積裡的所有元素變號，就能用最大堆積模擬最小堆積
-        int *empty = (int *)malloc(0);
-        MaxHeap *maxHeap = newMaxHeap(empty, 0);
-        // 將陣列的前 k 個元素加入堆積
-        for (int i = 0; i < k; i++) {
-            pushMinHeap(maxHeap, nums[i]);
+        if (k == 0)
+            return NULL;
+        // 用前 k 個元素建立最小堆積
+        int *heap = malloc(k * sizeof(int));
+        if (heap == NULL)
+            exit(EXIT_FAILURE);
+        memcpy(heap, nums, k * sizeof(int));
+        for (int i = k / 2 - 1; i >= 0; i--) {
+            siftDownMin(heap, k, i);
         }
         // 從第 k+1 個元素開始，讓堆積大小維持在 k
         for (int i = k; i < sizeNums; i++) {
-            // 若目前元素大於堆積頂端元素，就取出頂端元素，再將目前元素加入堆積
-            if (nums[i] > peekMinHeap(maxHeap)) {
-                popMinHeap(maxHeap);
-                pushMinHeap(maxHeap, nums[i]);
+            // 若目前元素大於堆積頂端元素，就替換頂端元素並向下調整堆積
+            if (nums[i] > heap[0]) {
+                heap[0] = nums[i];
+                siftDownMin(heap, k, 0);
             }
         }
-        int *res = getMinHeap(maxHeap);
-        // 釋放記憶體
-        delMaxHeap(maxHeap);
-        return res;
+        return heap;
     }
     ```
 
@@ -408,6 +414,7 @@ comments: true
     fun topKHeap(nums: IntArray, k: Int): Queue<Int> {
         // 初始化最小堆積
         val heap = PriorityQueue<Int>()
+        if (k == 0) return heap
         // 將陣列的前 k 個元素加入堆積
         for (i in 0..<k) {
             heap.offer(nums[i])
@@ -429,6 +436,8 @@ comments: true
     ```ruby title="top_k.rb"
     ### 以堆積找出陣列中最大的 k 個元素 ###
     def top_k_heap(nums, k)
+      return [] if k == 0
+
       # 初始化最小堆積
       # 注意：將堆積裡的所有元素變號，就能用最大堆積模擬最小堆積
       max_heap = MaxHeap.new([])
@@ -453,9 +462,9 @@ comments: true
 
 ??? pythontutor "執行視覺化示範"
 
-    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="執行視覺化示範" src="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22%E4%BB%A5%E5%A0%86%E7%A9%8D%E6%89%BE%E5%87%BA%E9%99%A3%E5%88%97%E4%B8%AD%E6%9C%80%E5%A4%A7%E7%9A%84%20k%20%E5%80%8B%E5%85%83%E7%B4%A0%22%22%22%0A%20%20%20%20%23%20%E5%88%9D%E5%A7%8B%E5%8C%96%E6%9C%80%E5%B0%8F%E5%A0%86%E7%A9%8D%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20%23%20%E5%B0%87%E9%99%A3%E5%88%97%E7%9A%84%E5%89%8D%20k%20%E5%80%8B%E5%85%83%E7%B4%A0%E5%8A%A0%E5%85%A5%E5%A0%86%E7%A9%8D%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20%E5%BE%9E%E7%AC%AC%20k%2B1%20%E5%80%8B%E5%85%83%E7%B4%A0%E9%96%8B%E5%A7%8B%EF%BC%8C%E8%AE%93%E5%A0%86%E7%A9%8D%E5%A4%A7%E5%B0%8F%E7%B6%AD%E6%8C%81%E5%9C%A8%20k%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20%E8%8B%A5%E7%9B%AE%E5%89%8D%E5%85%83%E7%B4%A0%E5%A4%A7%E6%96%BC%E5%A0%86%E7%A9%8D%E9%A0%82%E7%AB%AF%E5%85%83%E7%B4%A0%EF%BC%8C%E5%B0%B1%E5%8F%96%E5%87%BA%E9%A0%82%E7%AB%AF%E5%85%83%E7%B4%A0%EF%BC%8C%E5%86%8D%E5%B0%87%E7%9B%AE%E5%89%8D%E5%85%83%E7%B4%A0%E5%8A%A0%E5%85%A5%E5%A0%86%E7%A9%8D%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
-    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22%E4%BB%A5%E5%A0%86%E7%A9%8D%E6%89%BE%E5%87%BA%E9%99%A3%E5%88%97%E4%B8%AD%E6%9C%80%E5%A4%A7%E7%9A%84%20k%20%E5%80%8B%E5%85%83%E7%B4%A0%22%22%22%0A%20%20%20%20%23%20%E5%88%9D%E5%A7%8B%E5%8C%96%E6%9C%80%E5%B0%8F%E5%A0%86%E7%A9%8D%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20%23%20%E5%B0%87%E9%99%A3%E5%88%97%E7%9A%84%E5%89%8D%20k%20%E5%80%8B%E5%85%83%E7%B4%A0%E5%8A%A0%E5%85%A5%E5%A0%86%E7%A9%8D%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20%E5%BE%9E%E7%AC%AC%20k%2B1%20%E5%80%8B%E5%85%83%E7%B4%A0%E9%96%8B%E5%A7%8B%EF%BC%8C%E8%AE%93%E5%A0%86%E7%A9%8D%E5%A4%A7%E5%B0%8F%E7%B6%AD%E6%8C%81%E5%9C%A8%20k%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20%E8%8B%A5%E7%9B%AE%E5%89%8D%E5%85%83%E7%B4%A0%E5%A4%A7%E6%96%BC%E5%A0%86%E7%A9%8D%E9%A0%82%E7%AB%AF%E5%85%83%E7%B4%A0%EF%BC%8C%E5%B0%B1%E5%8F%96%E5%87%BA%E9%A0%82%E7%AB%AF%E5%85%83%E7%B4%A0%EF%BC%8C%E5%86%8D%E5%B0%87%E7%9B%AE%E5%89%8D%E5%85%83%E7%B4%A0%E5%8A%A0%E5%85%A5%E5%A0%86%E7%A9%8D%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">全螢幕觀看 ></a></div>
+    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="執行視覺化示範" src="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22%E4%BB%A5%E5%A0%86%E7%A9%8D%E6%89%BE%E5%87%BA%E9%99%A3%E5%88%97%E4%B8%AD%E6%9C%80%E5%A4%A7%E7%9A%84%20k%20%E5%80%8B%E5%85%83%E7%B4%A0%22%22%22%0A%20%20%20%20%23%20%E5%88%9D%E5%A7%8B%E5%8C%96%E6%9C%80%E5%B0%8F%E5%A0%86%E7%A9%8D%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20if%20k%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20return%20heap%0A%20%20%20%20%23%20%E5%B0%87%E9%99%A3%E5%88%97%E7%9A%84%E5%89%8D%20k%20%E5%80%8B%E5%85%83%E7%B4%A0%E5%8A%A0%E5%85%A5%E5%A0%86%E7%A9%8D%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20%E5%BE%9E%E7%AC%AC%20k%2B1%20%E5%80%8B%E5%85%83%E7%B4%A0%E9%96%8B%E5%A7%8B%EF%BC%8C%E8%AE%93%E5%A0%86%E7%A9%8D%E5%A4%A7%E5%B0%8F%E7%B6%AD%E6%8C%81%E5%9C%A8%20k%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20%E8%8B%A5%E7%9B%AE%E5%89%8D%E5%85%83%E7%B4%A0%E5%A4%A7%E6%96%BC%E5%A0%86%E7%A9%8D%E9%A0%82%E7%AB%AF%E5%85%83%E7%B4%A0%EF%BC%8C%E5%B0%B1%E5%8F%96%E5%87%BA%E9%A0%82%E7%AB%AF%E5%85%83%E7%B4%A0%EF%BC%8C%E5%86%8D%E5%B0%87%E7%9B%AE%E5%89%8D%E5%85%83%E7%B4%A0%E5%8A%A0%E5%85%A5%E5%A0%86%E7%A9%8D%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
+    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22%E4%BB%A5%E5%A0%86%E7%A9%8D%E6%89%BE%E5%87%BA%E9%99%A3%E5%88%97%E4%B8%AD%E6%9C%80%E5%A4%A7%E7%9A%84%20k%20%E5%80%8B%E5%85%83%E7%B4%A0%22%22%22%0A%20%20%20%20%23%20%E5%88%9D%E5%A7%8B%E5%8C%96%E6%9C%80%E5%B0%8F%E5%A0%86%E7%A9%8D%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20if%20k%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20return%20heap%0A%20%20%20%20%23%20%E5%B0%87%E9%99%A3%E5%88%97%E7%9A%84%E5%89%8D%20k%20%E5%80%8B%E5%85%83%E7%B4%A0%E5%8A%A0%E5%85%A5%E5%A0%86%E7%A9%8D%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20%E5%BE%9E%E7%AC%AC%20k%2B1%20%E5%80%8B%E5%85%83%E7%B4%A0%E9%96%8B%E5%A7%8B%EF%BC%8C%E8%AE%93%E5%A0%86%E7%A9%8D%E5%A4%A7%E5%B0%8F%E7%B6%AD%E6%8C%81%E5%9C%A8%20k%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20%E8%8B%A5%E7%9B%AE%E5%89%8D%E5%85%83%E7%B4%A0%E5%A4%A7%E6%96%BC%E5%A0%86%E7%A9%8D%E9%A0%82%E7%AB%AF%E5%85%83%E7%B4%A0%EF%BC%8C%E5%B0%B1%E5%8F%96%E5%87%BA%E9%A0%82%E7%AB%AF%E5%85%83%E7%B4%A0%EF%BC%8C%E5%86%8D%E5%B0%87%E7%9B%AE%E5%89%8D%E5%85%83%E7%B4%A0%E5%8A%A0%E5%85%A5%E5%A0%86%E7%A9%8D%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">全螢幕觀看 ></a></div>
 
-總共執行 $n$ 輪加入與取出堆積元素的操作，堆積大小最多為 $k$，因此時間複雜度為 $O(n \log k)$。這種方法效率很高，當 $k$ 較小時，時間複雜度趨近 $O(n)$；當 $k$ 較大時，時間複雜度也不會超過 $O(n \log n)$。
+走訪陣列的過程中，堆積大小最多為 $k$，因此時間複雜度為 $O(n \log k)$。這種方法效率很高，當 $k$ 較小時，時間複雜度趨近 $O(n)$；當 $k$ 較大時，時間複雜度也不會超過 $O(n \log n)$。
 
 這個方法也適用於動態資料流。資料陸續進來時，可以持續維護堆積裡的元素，隨時更新最大的 $k$ 個元素。

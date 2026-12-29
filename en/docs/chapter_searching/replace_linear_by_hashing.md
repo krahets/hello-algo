@@ -293,8 +293,9 @@ The implementation needs just one loop:
         unordered_map<int, int> dic;
         // A single loop takes O(n) time
         for (int i = 0; i < size; i++) {
-            if (dic.find(target - nums[i]) != dic.end()) {
-                return {dic[target - nums[i]], i};
+            auto iter = dic.find(target - nums[i]);
+            if (iter != dic.end()) {
+                return {iter->second, i};
             }
             dic.emplace(nums[i], i);
         }
@@ -484,18 +485,25 @@ The implementation needs just one loop:
     /* Method 2: Auxiliary hash table */
     int *twoSumHashTable(int *nums, int numsSize, int target, int *returnSize) {
         HashTable *hashtable = NULL;
+        int *res = NULL;
+        *returnSize = 0;
         for (int i = 0; i < numsSize; i++) {
             HashTable *t = find(hashtable, target - nums[i]);
             if (t != NULL) {
-                int *res = malloc(sizeof(int) * 2);
+                res = malloc(sizeof(int) * 2);
                 res[0] = t->val, res[1] = i;
                 *returnSize = 2;
-                return res;
+                break;
             }
             insert(&hashtable, nums[i], i);
         }
-        *returnSize = 0;
-        return NULL;
+        // Free the hash table
+        HashTable *curr, *tmp;
+        HASH_ITER(hh, hashtable, curr, tmp) {
+            HASH_DEL(hashtable, curr);
+            free(curr);
+        }
+        return res;
     }
     ```
 

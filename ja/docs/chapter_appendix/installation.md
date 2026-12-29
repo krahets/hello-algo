@@ -28,9 +28,13 @@ VS Code には豊富な拡張機能があり、ほとんどのプログラミン
 
 ### 2. &nbsp; C/C++ の環境
 
-1. Windows では [MinGW](https://sourceforge.net/projects/mingw-w64/files/) をインストールする必要があります（[中国語の設定ガイド](https://blog.csdn.net/qq_33698226/article/details/129031241)）。macOS には Clang が付属しているので、インストールは不要です。
-2. VS Code の拡張機能マーケットプレースで `c++` を検索し、C/C++ Extension Pack をインストールします。
-3. （任意）設定画面（Settings）を開き、コード整形の設定項目 `Clang_format_fallback Style` を検索して、値を `{ BasedOnStyle: Microsoft, BreakBeforeBraces: Attach }` に設定します。
+1. C++20 に対応したコンパイラをインストールします。
+
+    - Windows では [VS Code の公式ガイド](https://code.visualstudio.com/docs/cpp/config-mingw#_installing-the-mingw-w64-toolchain)に従って MinGW-w64 をインストールします。
+    - macOS ではターミナルで `xcode-select --install` を実行します。
+    - Ubuntu では `sudo apt install build-essential` を実行します。
+
+2. VS Code の拡張機能マーケットプレースで `C/C++` を検索し、Microsoft の C/C++ 拡張機能をインストールします。
 
 ### 3. &nbsp; Java の環境
 

@@ -1343,7 +1343,7 @@ comments: true
 
         /* 新增邊 */
         void addEdge(Vertex *vet1, Vertex *vet2) {
-            if (!adjList.count(vet1) || !adjList.count(vet2) || vet1 == vet2)
+            if (!adjList.contains(vet1) || !adjList.contains(vet2) || vet1 == vet2)
                 throw invalid_argument("頂點不存在");
             // 新增邊 vet1 - vet2
             adjList[vet1].push_back(vet2);
@@ -1352,7 +1352,7 @@ comments: true
 
         /* 刪除邊 */
         void removeEdge(Vertex *vet1, Vertex *vet2) {
-            if (!adjList.count(vet1) || !adjList.count(vet2) || vet1 == vet2)
+            if (!adjList.contains(vet1) || !adjList.contains(vet2) || vet1 == vet2)
                 throw invalid_argument("頂點不存在");
             // 刪除邊 vet1 - vet2
             remove(adjList[vet1], vet2);
@@ -1361,7 +1361,7 @@ comments: true
 
         /* 新增頂點 */
         void addVertex(Vertex *vet) {
-            if (adjList.count(vet))
+            if (adjList.contains(vet))
                 return;
             // 在鄰接串列中新增一條鏈結串列
             adjList[vet] = vector<Vertex *>();
@@ -1369,7 +1369,7 @@ comments: true
 
         /* 刪除頂點 */
         void removeVertex(Vertex *vet) {
-            if (!adjList.count(vet))
+            if (!adjList.contains(vet))
                 throw invalid_argument("頂點不存在");
             // 從鄰接串列中刪除頂點 vet 對應的鏈結串列
             adjList.erase(vet);
@@ -1382,11 +1382,9 @@ comments: true
         /* 印出鄰接串列 */
         void print() {
             cout << "鄰接串列 =" << endl;
-            for (auto &adj : adjList) {
-                const auto &key = adj.first;
-                const auto &vec = adj.second;
-                cout << key->val << ": ";
-                printVector(vetsToVals(vec));
+            for (const auto &[vertex, neighbors] : adjList) {
+                cout << vertex->val << ": ";
+                printVector(vetsToVals(neighbors));
             }
         }
     };
@@ -2215,6 +2213,21 @@ comments: true
             node = next;
         }
         free(vet);
+    }
+
+    /* 印出鄰接串列 */
+    void printGraph(const GraphAdjList *graph) {
+        printf("鄰接串列 =\n");
+        for (int i = 0; i < graph->size; ++i) {
+            AdjListNode *node = graph->heads[i];
+            printf("%d: [", node->vertex->val);
+            node = node->next;
+            while (node) {
+                printf("%d, ", node->vertex->val);
+                node = node->next;
+            }
+            printf("]\n");
+        }
     }
     ```
 

@@ -108,13 +108,16 @@ comments: true
 
     def dfs(i: int, src: list[int], buf: list[int], tar: list[int]):
         """求解河內塔問題 f(i)"""
-        # 若 src 只剩一個圓盤，直接將它移到 tar
+        # 若沒有圓盤需要移動，直接返回
+        if i <= 0:
+            return
+        # 若只需移動一個圓盤，直接將它從 src 移到 tar
         if i == 1:
             move(src, tar)
             return
         # 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf
         dfs(i - 1, src, tar, buf)
-        # 子問題 f(1)：將 src 剩下的一個圓盤移到 tar
+        # 子問題 f(1)：將 src 頂端的圓盤移到 tar
         move(src, tar)
         # 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar
         dfs(i - 1, buf, src, tar)
@@ -140,14 +143,18 @@ comments: true
 
     /* 求解河內塔問題 f(i) */
     void dfs(int i, vector<int> &src, vector<int> &buf, vector<int> &tar) {
-        // 若 src 只剩一個圓盤，直接將它移到 tar
+        // 若沒有圓盤需要移動，直接返回
+        if (i <= 0) {
+            return;
+        }
+        // 若只需移動一個圓盤，直接將它從 src 移到 tar
         if (i == 1) {
             move(src, tar);
             return;
         }
         // 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf
         dfs(i - 1, src, tar, buf);
-        // 子問題 f(1)：將 src 剩下的一個圓盤移到 tar
+        // 子問題 f(1)：將 src 頂端的圓盤移到 tar
         move(src, tar);
         // 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar
         dfs(i - 1, buf, src, tar);
@@ -174,14 +181,18 @@ comments: true
 
     /* 求解河內塔問題 f(i) */
     void dfs(int i, List<Integer> src, List<Integer> buf, List<Integer> tar) {
-        // 若 src 只剩一個圓盤，直接將它移到 tar
+        // 若沒有圓盤需要移動，直接返回
+        if (i <= 0) {
+            return;
+        }
+        // 若只需移動一個圓盤，直接將它從 src 移到 tar
         if (i == 1) {
             move(src, tar);
             return;
         }
         // 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf
         dfs(i - 1, src, tar, buf);
-        // 子問題 f(1)：將 src 剩下的一個圓盤移到 tar
+        // 子問題 f(1)：將 src 頂端的圓盤移到 tar
         move(src, tar);
         // 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar
         dfs(i - 1, buf, src, tar);
@@ -209,14 +220,18 @@ comments: true
 
     /* 求解河內塔問題 f(i) */
     void DFS(int i, List<int> src, List<int> buf, List<int> tar) {
-        // 若 src 只剩一個圓盤，直接將它移到 tar
+        // 若沒有圓盤需要移動，直接返回
+        if (i <= 0) {
+            return;
+        }
+        // 若只需移動一個圓盤，直接將它從 src 移到 tar
         if (i == 1) {
             Move(src, tar);
             return;
         }
         // 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf
         DFS(i - 1, src, tar, buf);
-        // 子問題 f(1)：將 src 剩下的一個圓盤移到 tar
+        // 子問題 f(1)：將 src 頂端的圓盤移到 tar
         Move(src, tar);
         // 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar
         DFS(i - 1, buf, src, tar);
@@ -245,14 +260,18 @@ comments: true
 
     /* 求解河內塔問題 f(i) */
     func dfsHanota(i int, src, buf, tar *list.List) {
-        // 若 src 只剩一個圓盤，直接將它移到 tar
+        // 若沒有圓盤需要移動，直接返回
+        if i <= 0 {
+            return
+        }
+        // 若只需移動一個圓盤，直接將它從 src 移到 tar
         if i == 1 {
             move(src, tar)
             return
         }
         // 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf
         dfsHanota(i-1, src, tar, buf)
-        // 子問題 f(1)：將 src 剩下的一個圓盤移到 tar
+        // 子問題 f(1)：將 src 頂端的圓盤移到 tar
         move(src, tar)
         // 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar
         dfsHanota(i-1, buf, src, tar)
@@ -279,14 +298,18 @@ comments: true
 
     /* 求解河內塔問題 f(i) */
     func dfs(i: Int, src: inout [Int], buf: inout [Int], tar: inout [Int]) {
-        // 若 src 只剩一個圓盤，直接將它移到 tar
+        // 若沒有圓盤需要移動，直接返回
+        if i <= 0 {
+            return
+        }
+        // 若只需移動一個圓盤，直接將它從 src 移到 tar
         if i == 1 {
             move(src: &src, tar: &tar)
             return
         }
         // 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf
         dfs(i: i - 1, src: &src, buf: &tar, tar: &buf)
-        // 子問題 f(1)：將 src 剩下的一個圓盤移到 tar
+        // 子問題 f(1)：將 src 頂端的圓盤移到 tar
         move(src: &src, tar: &tar)
         // 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar
         dfs(i: i - 1, src: &buf, buf: &src, tar: &tar)
@@ -314,14 +337,18 @@ comments: true
 
     /* 求解河內塔問題 f(i) */
     function dfs(i, src, buf, tar) {
-        // 若 src 只剩一個圓盤，直接將它移到 tar
+        // 若沒有圓盤需要移動，直接返回
+        if (i <= 0) {
+            return;
+        }
+        // 若只需移動一個圓盤，直接將它從 src 移到 tar
         if (i === 1) {
             move(src, tar);
             return;
         }
         // 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf
         dfs(i - 1, src, tar, buf);
-        // 子問題 f(1)：將 src 剩下的一個圓盤移到 tar
+        // 子問題 f(1)：將 src 頂端的圓盤移到 tar
         move(src, tar);
         // 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar
         dfs(i - 1, buf, src, tar);
@@ -348,14 +375,18 @@ comments: true
 
     /* 求解河內塔問題 f(i) */
     function dfs(i: number, src: number[], buf: number[], tar: number[]): void {
-        // 若 src 只剩一個圓盤，直接將它移到 tar
+        // 若沒有圓盤需要移動，直接返回
+        if (i <= 0) {
+            return;
+        }
+        // 若只需移動一個圓盤，直接將它從 src 移到 tar
         if (i === 1) {
             move(src, tar);
             return;
         }
         // 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf
         dfs(i - 1, src, tar, buf);
-        // 子問題 f(1)：將 src 剩下的一個圓盤移到 tar
+        // 子問題 f(1)：將 src 頂端的圓盤移到 tar
         move(src, tar);
         // 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar
         dfs(i - 1, buf, src, tar);
@@ -382,14 +413,18 @@ comments: true
 
     /* 求解河內塔問題 f(i) */
     void dfs(int i, List<int> src, List<int> buf, List<int> tar) {
-      // 若 src 只剩一個圓盤，直接將它移到 tar
+      // 若沒有圓盤需要移動，直接返回
+      if (i <= 0) {
+        return;
+      }
+      // 若只需移動一個圓盤，直接將它從 src 移到 tar
       if (i == 1) {
         move(src, tar);
         return;
       }
       // 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf
       dfs(i - 1, src, tar, buf);
-      // 子問題 f(1)：將 src 剩下的一個圓盤移到 tar
+      // 子問題 f(1)：將 src 頂端的圓盤移到 tar
       move(src, tar);
       // 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar
       dfs(i - 1, buf, src, tar);
@@ -416,14 +451,18 @@ comments: true
 
     /* 求解河內塔問題 f(i) */
     fn dfs(i: i32, src: &mut Vec<i32>, buf: &mut Vec<i32>, tar: &mut Vec<i32>) {
-        // 若 src 只剩一個圓盤，直接將它移到 tar
+        // 若沒有圓盤需要移動，直接返回
+        if i <= 0 {
+            return;
+        }
+        // 若只需移動一個圓盤，直接將它從 src 移到 tar
         if i == 1 {
             move_pan(src, tar);
             return;
         }
         // 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf
         dfs(i - 1, src, tar, buf);
-        // 子問題 f(1)：將 src 剩下的一個圓盤移到 tar
+        // 子問題 f(1)：將 src 頂端的圓盤移到 tar
         move_pan(src, tar);
         // 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar
         dfs(i - 1, buf, src, tar);
@@ -453,14 +492,18 @@ comments: true
 
     /* 求解河內塔問題 f(i) */
     void dfs(int i, int *src, int *srcSize, int *buf, int *bufSize, int *tar, int *tarSize) {
-        // 若 src 只剩一個圓盤，直接將它移到 tar
+        // 若沒有圓盤需要移動，直接返回
+        if (i <= 0) {
+            return;
+        }
+        // 若只需移動一個圓盤，直接將它從 src 移到 tar
         if (i == 1) {
             move(src, srcSize, tar, tarSize);
             return;
         }
         // 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf
         dfs(i - 1, src, srcSize, tar, tarSize, buf, bufSize);
-        // 子問題 f(1)：將 src 剩下的一個圓盤移到 tar
+        // 子問題 f(1)：將 src 頂端的圓盤移到 tar
         move(src, srcSize, tar, tarSize);
         // 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar
         dfs(i - 1, buf, bufSize, src, srcSize, tar, tarSize);
@@ -486,14 +529,18 @@ comments: true
 
     /* 求解河內塔問題 f(i) */
     fun dfs(i: Int, src: MutableList<Int>, buf: MutableList<Int>, tar: MutableList<Int>) {
-        // 若 src 只剩一個圓盤，直接將它移到 tar
+        // 若沒有圓盤需要移動，直接返回
+        if (i <= 0) {
+            return
+        }
+        // 若只需移動一個圓盤，直接將它從 src 移到 tar
         if (i == 1) {
             move(src, tar)
             return
         }
         // 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf
         dfs(i - 1, src, tar, buf)
-        // 子問題 f(1)：將 src 剩下的一個圓盤移到 tar
+        // 子問題 f(1)：將 src 頂端的圓盤移到 tar
         move(src, tar)
         // 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar
         dfs(i - 1, buf, src, tar)
@@ -520,7 +567,11 @@ comments: true
 
     ### 求解河內塔問題 f(i) ###
     def dfs(i, src, buf, tar)
-      # 若 src 只剩一個圓盤，直接將它移到 tar
+      # 若沒有圓盤需要移動，直接返回
+      if i <= 0
+        return
+      end
+      # 若只需移動一個圓盤，直接將它從 src 移到 tar
       if i == 1
         move(src, tar)
         return
@@ -528,7 +579,7 @@ comments: true
 
       # 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf
       dfs(i - 1, src, tar, buf)
-      # 子問題 f(1)：將 src 剩下的一個圓盤移到 tar
+      # 子問題 f(1)：將 src 頂端的圓盤移到 tar
       move(src, tar)
       # 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar
       dfs(i - 1, buf, src, tar)
@@ -544,10 +595,10 @@ comments: true
 
 ??? pythontutor "執行視覺化示範"
 
-    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="執行視覺化示範" src="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E7%A7%BB%E5%8B%95%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%22%22%22%0A%20%20%20%20%23%20%E5%BE%9E%20src%20%E9%A0%82%E7%AB%AF%E5%8F%96%E5%87%BA%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%E5%B0%87%E5%9C%93%E7%9B%A4%E6%94%BE%E5%88%B0%20tar%20%E9%A0%82%E7%AB%AF%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E6%B1%82%E8%A7%A3%E6%B2%B3%E5%85%A7%E5%A1%94%E5%95%8F%E9%A1%8C%20f%28i%29%22%22%22%0A%20%20%20%20%23%20%E8%8B%A5%20src%20%E5%8F%AA%E5%89%A9%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%EF%BC%8C%E7%9B%B4%E6%8E%A5%E5%B0%87%E5%AE%83%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9A%E8%97%89%E5%8A%A9%20tar%EF%BC%8C%E5%B0%87%20src%20%E9%A0%82%E7%AB%AF%E7%9A%84%20i-1%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20buf%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%281%29%EF%BC%9A%E5%B0%87%20src%20%E5%89%A9%E4%B8%8B%E7%9A%84%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9A%E8%97%89%E5%8A%A9%20src%EF%BC%8C%E5%B0%87%20buf%20%E9%A0%82%E7%AB%AF%E7%9A%84%20i-1%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E6%B1%82%E8%A7%A3%E6%B2%B3%E5%85%A7%E5%A1%94%E5%95%8F%E9%A1%8C%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20%E8%97%89%E5%8A%A9%20B%EF%BC%8C%E5%B0%87%20A%20%E9%A0%82%E7%AB%AF%E7%9A%84%20n%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20C%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%E4%B8%B2%E5%88%97%E5%B0%BE%E7%AB%AF%E5%B0%8D%E6%87%89%E6%9F%B1%E5%AD%90%E9%A0%82%E7%AB%AF%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%E5%88%9D%E5%A7%8B%E7%8B%80%E6%85%8B%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%8B%95%E5%AE%8C%E6%88%90%E5%BE%8C%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=12&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
-    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E7%A7%BB%E5%8B%95%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%22%22%22%0A%20%20%20%20%23%20%E5%BE%9E%20src%20%E9%A0%82%E7%AB%AF%E5%8F%96%E5%87%BA%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%E5%B0%87%E5%9C%93%E7%9B%A4%E6%94%BE%E5%88%B0%20tar%20%E9%A0%82%E7%AB%AF%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E6%B1%82%E8%A7%A3%E6%B2%B3%E5%85%A7%E5%A1%94%E5%95%8F%E9%A1%8C%20f%28i%29%22%22%22%0A%20%20%20%20%23%20%E8%8B%A5%20src%20%E5%8F%AA%E5%89%A9%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%EF%BC%8C%E7%9B%B4%E6%8E%A5%E5%B0%87%E5%AE%83%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9A%E8%97%89%E5%8A%A9%20tar%EF%BC%8C%E5%B0%87%20src%20%E9%A0%82%E7%AB%AF%E7%9A%84%20i-1%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20buf%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%281%29%EF%BC%9A%E5%B0%87%20src%20%E5%89%A9%E4%B8%8B%E7%9A%84%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9A%E8%97%89%E5%8A%A9%20src%EF%BC%8C%E5%B0%87%20buf%20%E9%A0%82%E7%AB%AF%E7%9A%84%20i-1%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E6%B1%82%E8%A7%A3%E6%B2%B3%E5%85%A7%E5%A1%94%E5%95%8F%E9%A1%8C%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20%E8%97%89%E5%8A%A9%20B%EF%BC%8C%E5%B0%87%20A%20%E9%A0%82%E7%AB%AF%E7%9A%84%20n%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20C%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%E4%B8%B2%E5%88%97%E5%B0%BE%E7%AB%AF%E5%B0%8D%E6%87%89%E6%9F%B1%E5%AD%90%E9%A0%82%E7%AB%AF%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%E5%88%9D%E5%A7%8B%E7%8B%80%E6%85%8B%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%8B%95%E5%AE%8C%E6%88%90%E5%BE%8C%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=12&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">全螢幕觀看 ></a></div>
+    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="執行視覺化示範" src="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E7%A7%BB%E5%8B%95%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%22%22%22%0A%20%20%20%20%23%20%E5%BE%9E%20src%20%E9%A0%82%E7%AB%AF%E5%8F%96%E5%87%BA%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%E5%B0%87%E5%9C%93%E7%9B%A4%E6%94%BE%E5%88%B0%20tar%20%E9%A0%82%E7%AB%AF%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E6%B1%82%E8%A7%A3%E6%B2%B3%E5%85%A7%E5%A1%94%E5%95%8F%E9%A1%8C%20f%28i%29%22%22%22%0A%20%20%20%20%23%20%E8%8B%A5%E6%B2%92%E6%9C%89%E5%9C%93%E7%9B%A4%E9%9C%80%E8%A6%81%E7%A7%BB%E5%8B%95%EF%BC%8C%E7%9B%B4%E6%8E%A5%E8%BF%94%E5%9B%9E%0A%20%20%20%20if%20i%20%3C%3D%200%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E8%8B%A5%E5%8F%AA%E9%9C%80%E7%A7%BB%E5%8B%95%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%EF%BC%8C%E7%9B%B4%E6%8E%A5%E5%B0%87%E5%AE%83%E5%BE%9E%20src%20%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9A%E8%97%89%E5%8A%A9%20tar%EF%BC%8C%E5%B0%87%20src%20%E9%A0%82%E7%AB%AF%E7%9A%84%20i-1%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20buf%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%281%29%EF%BC%9A%E5%B0%87%20src%20%E9%A0%82%E7%AB%AF%E7%9A%84%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9A%E8%97%89%E5%8A%A9%20src%EF%BC%8C%E5%B0%87%20buf%20%E9%A0%82%E7%AB%AF%E7%9A%84%20i-1%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E6%B1%82%E8%A7%A3%E6%B2%B3%E5%85%A7%E5%A1%94%E5%95%8F%E9%A1%8C%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20%E8%97%89%E5%8A%A9%20B%EF%BC%8C%E5%B0%87%20A%20%E9%A0%82%E7%AB%AF%E7%9A%84%20n%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20C%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%E4%B8%B2%E5%88%97%E5%B0%BE%E7%AB%AF%E5%B0%8D%E6%87%89%E6%9F%B1%E5%AD%90%E9%A0%82%E7%AB%AF%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%E5%88%9D%E5%A7%8B%E7%8B%80%E6%85%8B%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%8B%95%E5%AE%8C%E6%88%90%E5%BE%8C%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=12&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
+    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E7%A7%BB%E5%8B%95%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%22%22%22%0A%20%20%20%20%23%20%E5%BE%9E%20src%20%E9%A0%82%E7%AB%AF%E5%8F%96%E5%87%BA%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%E5%B0%87%E5%9C%93%E7%9B%A4%E6%94%BE%E5%88%B0%20tar%20%E9%A0%82%E7%AB%AF%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E6%B1%82%E8%A7%A3%E6%B2%B3%E5%85%A7%E5%A1%94%E5%95%8F%E9%A1%8C%20f%28i%29%22%22%22%0A%20%20%20%20%23%20%E8%8B%A5%E6%B2%92%E6%9C%89%E5%9C%93%E7%9B%A4%E9%9C%80%E8%A6%81%E7%A7%BB%E5%8B%95%EF%BC%8C%E7%9B%B4%E6%8E%A5%E8%BF%94%E5%9B%9E%0A%20%20%20%20if%20i%20%3C%3D%200%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E8%8B%A5%E5%8F%AA%E9%9C%80%E7%A7%BB%E5%8B%95%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%EF%BC%8C%E7%9B%B4%E6%8E%A5%E5%B0%87%E5%AE%83%E5%BE%9E%20src%20%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9A%E8%97%89%E5%8A%A9%20tar%EF%BC%8C%E5%B0%87%20src%20%E9%A0%82%E7%AB%AF%E7%9A%84%20i-1%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20buf%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%281%29%EF%BC%9A%E5%B0%87%20src%20%E9%A0%82%E7%AB%AF%E7%9A%84%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9A%E8%97%89%E5%8A%A9%20src%EF%BC%8C%E5%B0%87%20buf%20%E9%A0%82%E7%AB%AF%E7%9A%84%20i-1%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E6%B1%82%E8%A7%A3%E6%B2%B3%E5%85%A7%E5%A1%94%E5%95%8F%E9%A1%8C%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20%E8%97%89%E5%8A%A9%20B%EF%BC%8C%E5%B0%87%20A%20%E9%A0%82%E7%AB%AF%E7%9A%84%20n%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20C%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%E4%B8%B2%E5%88%97%E5%B0%BE%E7%AB%AF%E5%B0%8D%E6%87%89%E6%9F%B1%E5%AD%90%E9%A0%82%E7%AB%AF%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%E5%88%9D%E5%A7%8B%E7%8B%80%E6%85%8B%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%8B%95%E5%AE%8C%E6%88%90%E5%BE%8C%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=12&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">全螢幕觀看 ></a></div>
 
-如圖 12-15 所示，河內塔問題形成一棵高度為 $n$ 的遞迴樹，每個節點代表一個子問題，對應一次 `dfs()` 函式呼叫。**因此，時間複雜度為 $O(2^n)$，空間複雜度為 $O(n)$**。
+如圖 12-15 所示，遞迴樹中的每個節點代表一個子問題。移動 $n$ 個圓盤共需 $2^n-1$ 步，遞迴深度為 $n$。**因此，時間複雜度為 $O(2^n)$，空間複雜度為 $O(n)$**。
 
 ![河內塔問題的遞迴樹](hanota_problem.assets/hanota_recursive_tree.svg){ class="animation-figure" }
 

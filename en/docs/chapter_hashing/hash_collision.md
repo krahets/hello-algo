@@ -126,26 +126,16 @@ The following code implements a simple hash table with chaining. Two details are
     /* Hash table with chaining */
     class HashMapChaining {
       private:
-        int size;                       // Number of key-value pairs
-        int capacity;                   // Hash table capacity
-        double loadThres;               // Load factor threshold for resizing
-        int extendRatio;                // Growth factor
-        vector<vector<Pair *>> buckets; // Bucket array
+        int size;                     // Number of key-value pairs
+        int capacity;                 // Hash table capacity
+        double loadThres;             // Load factor threshold for resizing
+        int extendRatio;              // Growth factor
+        vector<vector<Pair>> buckets; // Bucket array
 
       public:
         /* Constructor */
         HashMapChaining() : size(0), capacity(4), loadThres(2.0 / 3.0), extendRatio(2) {
             buckets.resize(capacity);
-        }
-
-        /* Destructor */
-        ~HashMapChaining() {
-            for (auto &bucket : buckets) {
-                for (Pair *pair : bucket) {
-                    // Free the memory
-                    delete pair;
-                }
-            }
         }
 
         /* Hash function */
@@ -162,9 +152,9 @@ The following code implements a simple hash table with chaining. Two details are
         string get(int key) {
             int index = hashFunc(key);
             // Scan the bucket and return the corresponding val if key is found
-            for (Pair *pair : buckets[index]) {
-                if (pair->key == key) {
-                    return pair->val;
+            for (const Pair &pair : buckets[index]) {
+                if (pair.key == key) {
+                    return pair.val;
                 }
             }
             // Return an empty string if key is absent
@@ -179,14 +169,14 @@ The following code implements a simple hash table with chaining. Two details are
             }
             int index = hashFunc(key);
             // Scan the bucket. If the specified key is found, update its val and return
-            for (Pair *pair : buckets[index]) {
-                if (pair->key == key) {
-                    pair->val = val;
+            for (Pair &pair : buckets[index]) {
+                if (pair.key == key) {
+                    pair.val = val;
                     return;
                 }
             }
             // If key is absent, append the pair to the end of the list
-            buckets[index].push_back(new Pair(key, val));
+            buckets[index].push_back({key, val});
             size++;
         }
 
@@ -196,10 +186,8 @@ The following code implements a simple hash table with chaining. Two details are
             auto &bucket = buckets[index];
             // Scan the bucket and remove the pair
             for (int i = 0; i < bucket.size(); i++) {
-                if (bucket[i]->key == key) {
-                    Pair *tmp = bucket[i];
+                if (bucket[i].key == key) {
                     bucket.erase(bucket.begin() + i); // Remove the pair from the list
-                    delete tmp;                       // Free the memory
                     size--;
                     return;
                 }
@@ -209,28 +197,26 @@ The following code implements a simple hash table with chaining. Two details are
         /* Expand the hash table */
         void extend() {
             // Save the original hash table
-            vector<vector<Pair *>> bucketsTmp = buckets;
+            vector<vector<Pair>> bucketsTmp;
+            bucketsTmp.swap(buckets);
             // Initialize the larger hash table
             capacity *= extendRatio;
-            buckets.clear();
             buckets.resize(capacity);
             size = 0;
             // Move the key-value pairs from the old table into the new one
-            for (auto &bucket : bucketsTmp) {
-                for (Pair *pair : bucket) {
-                    put(pair->key, pair->val);
-                    // Free the memory
-                    delete pair;
+            for (const auto &bucket : bucketsTmp) {
+                for (const Pair &pair : bucket) {
+                    put(pair.key, pair.val);
                 }
             }
         }
 
         /* Print the hash table */
         void print() {
-            for (auto &bucket : buckets) {
+            for (const auto &bucket : buckets) {
                 cout << "[";
-                for (Pair *pair : bucket) {
-                    cout << pair->key << " -> " << pair->val << ", ";
+                for (const Pair &pair : bucket) {
+                    cout << pair.key << " -> " << pair.val << ", ";
                 }
                 cout << "]\n";
             }
@@ -1213,6 +1199,9 @@ The following code implements a simple hash table with chaining. Two details are
 
     /* Insert a key-value pair */
     void put(HashMapChaining *hashMap, int key, const char *val) {
+        // Copy val into a character array before resizing or updating the table can invalidate it
+        Pair pair = {key, ""};
+        snprintf(pair.val, sizeof(pair.val), "%s", val);
         // Expand the table when the load factor exceeds the threshold
         if (loadFactor(hashMap) > hashMap->loadThres) {
             extend(hashMap);
@@ -1222,15 +1211,14 @@ The following code implements a simple hash table with chaining. Two details are
         Node *cur = hashMap->buckets[index];
         while (cur) {
             if (cur->pair->key == key) {
-                strcpy(cur->pair->val, val); // If the specified key is found, update its val and return
+                *cur->pair = pair; // If the specified key is found, update its val and return
                 return;
             }
             cur = cur->next;
         }
         // If key is absent, insert the pair at the head of the list
         Pair *newPair = (Pair *)malloc(sizeof(Pair));
-        newPair->key = key;
-        strcpy(newPair->val, val);
+        *newPair = pair;
         Node *newNode = (Node *)malloc(sizeof(Node));
         newNode->pair = newPair;
         newNode->next = hashMap->buckets[index];
@@ -1334,7 +1322,7 @@ The following code implements a simple hash table with chaining. Two details are
 
         /* Load factor */
         fun loadFactor(): Double {
-            return (size / capacity).toDouble()
+            return size.toDouble() / capacity
         }
 
         /* Look up a value */
@@ -1557,7 +1545,7 @@ However, **lazy deletion can make hash table performance degrade faster**. Each 
 
 To address this, record the index of the first `TOMBSTONE` encountered while probing. When you find the target, swap it with that `TOMBSTONE`. A lookup or insertion can thus move an element closer to its ideal position, the starting bucket for probing, and speed up later lookups.
 
-The following code implements an open-addressed hash table with linear probing and lazy deletion. To make fuller use of the available space, we treat the table as a circular array: when probing passes the last slot, it continues at the first.
+The following code implements an open-addressed hash table with linear probing and lazy deletion. We treat the table as a circular array. Probing wraps from the last slot to the first and makes at most one full pass. If the key is absent, insertion reuses the first deleted slot encountered during the search, if any.
 
 === "Python"
 
@@ -1707,21 +1695,24 @@ The following code implements an open-addressed hash table with linear probing a
         int findBucket(int key) {
             int index = hashFunc(key);
             int firstTombstone = -1;
-            // Probe linearly until an empty bucket is reached
-            while (buckets[index] != nullptr) {
-                // If key is found, return its bucket index
-                if (buckets[index]->key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair *bucket = buckets[index];
+                if (bucket == nullptr) {
+                    break;
+                }
+                // Record the first deletion marker encountered
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) {
+                        firstTombstone = index;
+                    }
+                } else if (bucket->key == key) {
                     // If a deletion marker was found earlier, move the pair to that index
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // Return the new bucket index
                     }
                     return index; // Return the bucket index
-                }
-                // Record the first deletion marker encountered
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // Compute the next bucket index, wrapping to the start at the end
                 index = (index + 1) % capacity;
@@ -1836,21 +1827,20 @@ The following code implements an open-addressed hash table with linear probing a
         private int findBucket(int key) {
             int index = hashFunc(key);
             int firstTombstone = -1;
-            // Probe linearly until an empty bucket is reached
-            while (buckets[index] != null) {
-                // If key is found, return its bucket index
-                if (buckets[index].key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair bucket = buckets[index];
+                if (bucket == null) break;
+                // Record the first deletion marker encountered
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index;
+                } else if (bucket.key == key) {
                     // If a deletion marker was found earlier, move the pair to that index
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // Return the new bucket index
                     }
                     return index; // Return the bucket index
-                }
-                // Record the first deletion marker encountered
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // Compute the next bucket index, wrapping to the start at the end
                 index = (index + 1) % capacity;
@@ -1963,21 +1953,20 @@ The following code implements an open-addressed hash table with linear probing a
         int FindBucket(int key) {
             int index = HashFunc(key);
             int firstTombstone = -1;
-            // Probe linearly until an empty bucket is reached
-            while (buckets[index] != null) {
-                // If key is found, return its bucket index
-                if (buckets[index].key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair bucket = buckets[index];
+                if (bucket == null) break;
+                // Record the first deletion marker encountered
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index;
+                } else if (bucket.key == key) {
                     // If a deletion marker was found earlier, move the pair to that index
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // Return the new bucket index
                     }
                     return index; // Return the bucket index
-                }
-                // Record the first deletion marker encountered
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // Compute the next bucket index, wrapping to the start at the end
                 index = (index + 1) % capacity;
@@ -2097,18 +2086,23 @@ The following code implements an open-addressed hash table with linear probing a
     func (h *hashMapOpenAddressing) findBucket(key int) int {
         index := h.hashFunc(key) // Get the starting index
         firstTombstone := -1     // Record the position of the first TOMBSTONE encountered
-        for h.buckets[index] != nil {
-            if h.buckets[index].key == key {
+        for i := 0; i < h.capacity; i++ {
+            bucket := h.buckets[index]
+            if bucket == nil {
+                break
+            }
+            if bucket == h.TOMBSTONE {
+                if firstTombstone == -1 {
+                    firstTombstone = index // Record the position of the first deletion marker encountered
+                }
+            } else if bucket.key == key {
                 if firstTombstone != -1 {
                     // If a deletion marker was found earlier, move the pair to that index
-                    h.buckets[firstTombstone] = h.buckets[index]
+                    h.buckets[firstTombstone] = bucket
                     h.buckets[index] = h.TOMBSTONE
                     return firstTombstone // Return the new bucket index
                 }
                 return index // Return the index found
-            }
-            if firstTombstone == -1 && h.buckets[index] == h.TOMBSTONE {
-                firstTombstone = index // Record the position of the first deletion marker encountered
             }
             index = (index + 1) % h.capacity // Probe linearly, wrapping to the start at the end
         }
@@ -2215,21 +2209,21 @@ The following code implements an open-addressed hash table with linear probing a
         func findBucket(key: Int) -> Int {
             var index = hashFunc(key: key)
             var firstTombstone = -1
-            // Probe linearly until an empty bucket is reached
-            while buckets[index] != nil {
-                // If key is found, return its bucket index
-                if buckets[index]!.key == key {
+            for _ in 0 ..< capacity {
+                guard let bucket = buckets[index] else { break }
+                // Record the first deletion marker encountered
+                if bucket === TOMBSTONE {
+                    if firstTombstone == -1 {
+                        firstTombstone = index
+                    }
+                } else if bucket.key == key {
                     // If a deletion marker was found earlier, move the pair to that index
                     if firstTombstone != -1 {
-                        buckets[firstTombstone] = buckets[index]
+                        buckets[firstTombstone] = bucket
                         buckets[index] = TOMBSTONE
                         return firstTombstone // Return the new bucket index
                     }
                     return index // Return the bucket index
-                }
-                // Record the first deletion marker encountered
-                if firstTombstone == -1 && buckets[index] == TOMBSTONE {
-                    firstTombstone = index
                 }
                 // Compute the next bucket index, wrapping to the start at the end
                 index = (index + 1) % capacity
@@ -2243,7 +2237,7 @@ The following code implements an open-addressed hash table with linear probing a
             // Find the bucket index for key
             let index = findBucket(key: key)
             // If the pair is found, return its val
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 return buckets[index]!.val
             }
             // Return null if the pair is absent
@@ -2259,7 +2253,7 @@ The following code implements an open-addressed hash table with linear probing a
             // Find the bucket index for key
             let index = findBucket(key: key)
             // If the pair is found, overwrite val and return
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 buckets[index]!.val = val
                 return
             }
@@ -2273,7 +2267,7 @@ The following code implements an open-addressed hash table with linear probing a
             // Find the bucket index for key
             let index = findBucket(key: key)
             // If the pair is found, replace it with a deletion marker
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 buckets[index] = TOMBSTONE
                 size -= 1
             }
@@ -2289,7 +2283,7 @@ The following code implements an open-addressed hash table with linear probing a
             size = 0
             // Move the key-value pairs from the old table into the new one
             for pair in bucketsTmp {
-                if let pair, pair != TOMBSTONE {
+                if let pair, pair !== TOMBSTONE {
                     put(key: pair.key, val: pair.val)
                 }
             }
@@ -2300,7 +2294,7 @@ The following code implements an open-addressed hash table with linear probing a
             for pair in buckets {
                 if pair == nil {
                     Swift.print("null")
-                } else if pair == TOMBSTONE {
+                } else if pair === TOMBSTONE {
                     Swift.print("TOMBSTONE")
                 } else {
                     Swift.print("\(pair!.key) -> \(pair!.val)")
@@ -2346,24 +2340,20 @@ The following code implements an open-addressed hash table with linear probing a
         #findBucket(key) {
             let index = this.#hashFunc(key);
             let firstTombstone = -1;
-            // Probe linearly until an empty bucket is reached
-            while (this.#buckets[index] !== null) {
-                // If key is found, return its bucket index
-                if (this.#buckets[index].key === key) {
+            for (let i = 0; i < this.#capacity; i++) {
+                const bucket = this.#buckets[index];
+                if (bucket === null) break;
+                // Record the first deletion marker encountered
+                if (bucket === this.#TOMBSTONE) {
+                    if (firstTombstone === -1) firstTombstone = index;
+                } else if (bucket.key === key) {
                     // If a deletion marker was found earlier, move the pair to that index
                     if (firstTombstone !== -1) {
-                        this.#buckets[firstTombstone] = this.#buckets[index];
+                        this.#buckets[firstTombstone] = bucket;
                         this.#buckets[index] = this.#TOMBSTONE;
                         return firstTombstone; // Return the new bucket index
                     }
                     return index; // Return the bucket index
-                }
-                // Record the first deletion marker encountered
-                if (
-                    firstTombstone === -1 &&
-                    this.#buckets[index] === this.#TOMBSTONE
-                ) {
-                    firstTombstone = index;
                 }
                 // Compute the next bucket index, wrapping to the start at the end
                 index = (index + 1) % this.#capacity;
@@ -2489,24 +2479,20 @@ The following code implements an open-addressed hash table with linear probing a
         private findBucket(key: number): number {
             let index = this.hashFunc(key);
             let firstTombstone = -1;
-            // Probe linearly until an empty bucket is reached
-            while (this.buckets[index] !== null) {
-                // If key is found, return its bucket index
-                if (this.buckets[index]!.key === key) {
+            for (let i = 0; i < this.capacity; i++) {
+                const bucket = this.buckets[index];
+                if (bucket === null) break;
+                // Record the first deletion marker encountered
+                if (bucket === this.TOMBSTONE) {
+                    if (firstTombstone === -1) firstTombstone = index;
+                } else if (bucket.key === key) {
                     // If a deletion marker was found earlier, move the pair to that index
                     if (firstTombstone !== -1) {
-                        this.buckets[firstTombstone] = this.buckets[index];
+                        this.buckets[firstTombstone] = bucket;
                         this.buckets[index] = this.TOMBSTONE;
                         return firstTombstone; // Return the new bucket index
                     }
                     return index; // Return the bucket index
-                }
-                // Record the first deletion marker encountered
-                if (
-                    firstTombstone === -1 &&
-                    this.buckets[index] === this.TOMBSTONE
-                ) {
-                    firstTombstone = index;
                 }
                 // Compute the next bucket index, wrapping to the start at the end
                 index = (index + 1) % this.capacity;
@@ -2764,32 +2750,28 @@ The following code implements an open-addressed hash table with linear probing a
         /* Find the bucket index for key */
         fn find_bucket(&mut self, key: i32) -> usize {
             let mut index = self.hash_func(key);
-            let mut first_tombstone = -1;
-            // Probe linearly until an empty bucket is reached
-            while self.buckets[index].is_some() {
-                // If key is found, return its bucket index
-                if self.buckets[index].as_ref().unwrap().key == key {
+            let mut first_tombstone = None;
+            for _ in 0..self.capacity {
+                let Some(bucket) = &self.buckets[index] else {
+                    break;
+                };
+                // Record the first deletion marker encountered
+                if Some(bucket) == self.TOMBSTONE.as_ref() {
+                    first_tombstone.get_or_insert(index);
+                } else if bucket.key == key {
                     // If a deletion marker was found earlier, move the pair to that index
-                    if first_tombstone != -1 {
-                        self.buckets[first_tombstone as usize] = self.buckets[index].take();
+                    if let Some(first) = first_tombstone {
+                        self.buckets[first] = self.buckets[index].take();
                         self.buckets[index] = self.TOMBSTONE.clone();
-                        return first_tombstone as usize; // Return the new bucket index
+                        return first; // Return the new bucket index
                     }
                     return index; // Return the bucket index
-                }
-                // Record the first deletion marker encountered
-                if first_tombstone == -1 && self.buckets[index] == self.TOMBSTONE {
-                    first_tombstone = index as i32;
                 }
                 // Compute the next bucket index, wrapping to the start at the end
                 index = (index + 1) % self.capacity;
             }
             // If key is absent, return the index for insertion
-            if first_tombstone == -1 {
-                index
-            } else {
-                first_tombstone as usize
-            }
+            first_tombstone.unwrap_or(index)
         }
 
         /* Look up a value */
@@ -2924,21 +2906,24 @@ The following code implements an open-addressed hash table with linear probing a
     int findBucket(HashMapOpenAddressing *hashMap, int key) {
         int index = hashFunc(hashMap, key);
         int firstTombstone = -1;
-        // Probe linearly until an empty bucket is reached
-        while (hashMap->buckets[index] != NULL) {
-            // If key is found, return its bucket index
-            if (hashMap->buckets[index]->key == key) {
+        for (int i = 0; i < hashMap->capacity; i++) {
+            Pair *bucket = hashMap->buckets[index];
+            if (bucket == NULL) {
+                break;
+            }
+            // Record the first deletion marker encountered
+            if (bucket == hashMap->TOMBSTONE) {
+                if (firstTombstone == -1) {
+                    firstTombstone = index;
+                }
+            } else if (bucket->key == key) {
                 // If a deletion marker was found earlier, move the pair to that index
                 if (firstTombstone != -1) {
-                    hashMap->buckets[firstTombstone] = hashMap->buckets[index];
+                    hashMap->buckets[firstTombstone] = bucket;
                     hashMap->buckets[index] = hashMap->TOMBSTONE;
                     return firstTombstone; // Return the new bucket index
                 }
                 return index; // Return the bucket index
-            }
-            // Record the first deletion marker encountered
-            if (firstTombstone == -1 && hashMap->buckets[index] == hashMap->TOMBSTONE) {
-                firstTombstone = index;
             }
             // Compute the next bucket index, wrapping to the start at the end
             index = (index + 1) % hashMap->capacity;
@@ -2961,6 +2946,11 @@ The following code implements an open-addressed hash table with linear probing a
 
     /* Insert a key-value pair */
     void put(HashMapOpenAddressing *hashMap, int key, char *val) {
+        // Copy val before resizing or updating the table can invalidate it
+        char *valCopy = malloc(strlen(val) + 1);
+        if (valCopy == NULL)
+            exit(EXIT_FAILURE);
+        strcpy(valCopy, val);
         // Expand the table when the load factor exceeds the threshold
         if (loadFactor(hashMap) > hashMap->loadThres) {
             extend(hashMap);
@@ -2970,17 +2960,13 @@ The following code implements an open-addressed hash table with linear probing a
         // If the pair is found, overwrite val and return
         if (hashMap->buckets[index] != NULL && hashMap->buckets[index] != hashMap->TOMBSTONE) {
             free(hashMap->buckets[index]->val);
-            hashMap->buckets[index]->val = (char *)malloc(strlen(val) + 1);
-            strcpy(hashMap->buckets[index]->val, val);
-            hashMap->buckets[index]->val[strlen(val)] = '\0';
+            hashMap->buckets[index]->val = valCopy;
             return;
         }
         // If the pair is absent, insert it
         Pair *pair = (Pair *)malloc(sizeof(Pair));
         pair->key = key;
-        pair->val = (char *)malloc(strlen(val) + 1);
-        strcpy(pair->val, val);
-        pair->val[strlen(val)] = '\0';
+        pair->val = valCopy;
 
         hashMap->buckets[index] = pair;
         hashMap->size++;
@@ -3065,28 +3051,26 @@ The following code implements an open-addressed hash table with linear probing a
 
         /* Load factor */
         fun loadFactor(): Double {
-            return (size / capacity).toDouble()
+            return size.toDouble() / capacity
         }
 
         /* Find the bucket index for key */
         fun findBucket(key: Int): Int {
             var index = hashFunc(key)
             var firstTombstone = -1
-            // Probe linearly until an empty bucket is reached
-            while (buckets[index] != null) {
-                // If key is found, return its bucket index
-                if (buckets[index]?.key == key) {
+            for (i in 0..<capacity) {
+                val bucket = buckets[index] ?: break
+                // Record the first deletion marker encountered
+                if (bucket === TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index
+                } else if (bucket.key == key) {
                     // If a deletion marker was found earlier, move the pair to that index
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index]
+                        buckets[firstTombstone] = bucket
                         buckets[index] = TOMBSTONE
                         return firstTombstone // Return the new bucket index
                     }
                     return index // Return the bucket index
-                }
-                // Record the first deletion marker encountered
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index
                 }
                 // Compute the next bucket index, wrapping to the start at the end
                 index = (index + 1) % capacity
@@ -3197,20 +3181,21 @@ The following code implements an open-addressed hash table with linear probing a
       def find_bucket(key)
         index = hash_func(key)
         first_tombstone = -1
-        # Probe linearly until an empty bucket is reached
-        while !@buckets[index].nil?
-          # If key is found, return its bucket index
-          if @buckets[index].key == key
+        @capacity.times do
+          bucket = @buckets[index]
+          break if bucket.nil?
+          # Record the first deletion marker encountered
+          if bucket.equal?(TOMBSTONE)
+            first_tombstone = index if first_tombstone == -1
+          elsif bucket.key == key
             # If a deletion marker was found earlier, move the pair to that index
             if first_tombstone != -1
-              @buckets[first_tombstone] = @buckets[index]
+              @buckets[first_tombstone] = bucket
               @buckets[index] = TOMBSTONE
               return first_tombstone # Return the new bucket index
             end
             return index # Return the bucket index
           end
-          # Record the first deletion marker encountered
-          first_tombstone = index if first_tombstone == -1 && @buckets[index] == TOMBSTONE
           # Compute the next bucket index, wrapping to the start at the end
           index = (index + 1) % @capacity
         end

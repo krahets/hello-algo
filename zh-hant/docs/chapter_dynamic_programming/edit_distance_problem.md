@@ -8,7 +8,7 @@ comments: true
 
 !!! question
 
-    輸入兩個字串 $s$ 和 $t$，回傳將 $s$ 轉成 $t$ 所需的最少編輯步數。
+    輸入兩個僅由小寫英文字母組成的字串 $s$ 和 $t$，回傳將 $s$ 轉成 $t$ 所需的最少編輯步數。
     
     對字串可以進行三種編輯操作：插入一個字元、刪除一個字元，或將一個字元換成任意字元。
 
@@ -37,7 +37,7 @@ comments: true
 為了建立子問題，我們希望問題規模隨每次編輯逐漸縮小。設字串 $s$ 與 $t$ 的長度分別為 $n$ 和 $m$，先考慮兩個字串的最後一個字元 $s[n-1]$ 和 $t[m-1]$。
 
 - 若 $s[n-1]$ 和 $t[m-1]$ 相同，就可以跳過這兩個字元，直接考慮 $s[n-2]$ 和 $t[m-2]$。
-- 若 $s[n-1]$ 和 $t[m-1]$ 不同，就需要對 $s$ 做一次編輯（插入、刪除或取代），使兩個字串的尾端字元相同，接著就能跳過它們，考慮規模更小的問題。
+- 若 $s[n-1]$ 和 $t[m-1]$ 不同，可以在 $s$ 的尾端插入 $t[m-1]$，也可以刪除 $s[n-1]$ 或將它換成 $t[m-1]$。不論選擇哪一種操作，剩下要配對的字元都會變少，因而得到規模更小的子問題。
 
 也就是說，每次對字串 $s$ 做出決策（編輯操作），都會改變 $s$ 與 $t$ 中剩下要配對的字元。因此，我們用目前考慮到 $s$ 的第 $i$ 個字元和 $t$ 的第 $j$ 個字元來定義狀態，記為 $[i, j]$。
 
@@ -229,21 +229,21 @@ $$
 
     ```swift title="edit_distance.swift"
     /* 編輯距離：動態規劃 */
-    func editDistanceDP(s: String, t: String) -> Int {
-        let n = s.utf8CString.count
-        let m = t.utf8CString.count
+    func editDistanceDP(s: [Character], t: [Character]) -> Int {
+        let n = s.count
+        let m = t.count
         var dp = Array(repeating: Array(repeating: 0, count: m + 1), count: n + 1)
         // 狀態轉移：第一列和第一欄
-        for i in 1 ... n {
+        for i in 1 ..< (n + 1) {
             dp[i][0] = i
         }
-        for j in 1 ... m {
+        for j in 1 ..< (m + 1) {
             dp[0][j] = j
         }
         // 狀態轉移：其餘各列與各欄
-        for i in 1 ... n {
-            for j in 1 ... m {
-                if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+        for i in 1 ..< (n + 1) {
+            for j in 1 ..< (m + 1) {
+                if s[i - 1] == t[j - 1] {
                     // 若兩個字元相同，直接跳過這兩個字元
                     dp[i][j] = dp[i - 1][j - 1]
                 } else {
@@ -356,20 +356,20 @@ $$
 
     ```rust title="edit_distance.rs"
     /* 編輯距離：動態規劃 */
-    fn edit_distance_dp(s: &str, t: &str) -> i32 {
+    fn edit_distance_dp(s: &[char], t: &[char]) -> i32 {
         let (n, m) = (s.len(), t.len());
         let mut dp = vec![vec![0; m + 1]; n + 1];
         // 狀態轉移：第一列和第一欄
         for i in 1..=n {
             dp[i][0] = i as i32;
         }
-        for j in 1..m {
+        for j in 1..=m {
             dp[0][j] = j as i32;
         }
         // 狀態轉移：其餘各列與各欄
         for i in 1..=n {
             for j in 1..=m {
-                if s.chars().nth(i - 1) == t.chars().nth(j - 1) {
+                if s[i - 1] == t[j - 1] {
                     // 若兩個字元相同，直接跳過這兩個字元
                     dp[i][j] = dp[i - 1][j - 1];
                 } else {
@@ -416,6 +416,7 @@ $$
         for (int i = 0; i <= n; i++) {
             free(dp[i]);
         }
+        free(dp);
         return res;
     }
     ```
@@ -702,23 +703,23 @@ $dp[i,j]$ 來自上方的 $dp[i-1, j]$、左方的 $dp[i, j-1]$ 和左上方的 
 
     ```swift title="edit_distance.swift"
     /* 編輯距離：空間最佳化後的動態規劃 */
-    func editDistanceDPComp(s: String, t: String) -> Int {
-        let n = s.utf8CString.count
-        let m = t.utf8CString.count
+    func editDistanceDPComp(s: [Character], t: [Character]) -> Int {
+        let n = s.count
+        let m = t.count
         var dp = Array(repeating: 0, count: m + 1)
         // 狀態轉移：第一列
-        for j in 1 ... m {
+        for j in 1 ..< (m + 1) {
             dp[j] = j
         }
         // 狀態轉移：其餘各列
-        for i in 1 ... n {
+        for i in 1 ..< (n + 1) {
             // 狀態轉移：第一欄
             var leftup = dp[0] // 暫存 dp[i-1, j-1]
             dp[0] = i
             // 狀態轉移：其餘各欄
-            for j in 1 ... m {
+            for j in 1 ..< (m + 1) {
                 let temp = dp[j]
-                if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+                if s[i - 1] == t[j - 1] {
                     // 若兩個字元相同，直接跳過這兩個字元
                     dp[j] = leftup
                 } else {
@@ -837,11 +838,11 @@ $dp[i,j]$ 來自上方的 $dp[i-1, j]$、左方的 $dp[i, j-1]$ 和左上方的 
 
     ```rust title="edit_distance.rs"
     /* 編輯距離：空間最佳化後的動態規劃 */
-    fn edit_distance_dp_comp(s: &str, t: &str) -> i32 {
+    fn edit_distance_dp_comp(s: &[char], t: &[char]) -> i32 {
         let (n, m) = (s.len(), t.len());
         let mut dp = vec![0; m + 1];
         // 狀態轉移：第一列
-        for j in 1..m {
+        for j in 1..=m {
             dp[j] = j as i32;
         }
         // 狀態轉移：其餘各列
@@ -852,7 +853,7 @@ $dp[i,j]$ 來自上方的 $dp[i-1, j]$、左方的 $dp[i, j-1]$ 和左上方的 
             // 狀態轉移：其餘各欄
             for j in 1..=m {
                 let temp = dp[j];
-                if s.chars().nth(i - 1) == t.chars().nth(j - 1) {
+                if s[i - 1] == t[j - 1] {
                     // 若兩個字元相同，直接跳過這兩個字元
                     dp[j] = leftup;
                 } else {

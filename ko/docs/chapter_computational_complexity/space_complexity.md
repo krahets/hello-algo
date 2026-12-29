@@ -71,7 +71,7 @@ comments: true
     int algorithm(int n) {        // 입력 데이터
         const int a = 0;          // 임시 데이터(상수)
         int b = 0;                // 임시 데이터(변수)
-        Node* node = new Node(0); // 임시 데이터(객체)
+        Node node(0);             // 임시 데이터(객체)
         int c = func();           // 스택 프레임 공간(함수 호출)
         return a + b + c;         // 출력 데이터
     }
@@ -1116,8 +1116,7 @@ $$
         const int a = 0;
         int b = 0;
         int nums[1000];
-        ListNode *node = newListNode(0);
-        free(node);
+        ListNode node = {0, NULL};
         // 반복문 안의 변수가 O(1)의 공간을 차지한다
         for (int i = 0; i < n; i++) {
             int c = 0;

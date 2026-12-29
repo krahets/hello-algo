@@ -71,7 +71,7 @@ comments: true
     int algorithm(int n) {        // Входные данные
         const int a = 0;          // Временные данные (константа)
         int b = 0;                // Временные данные (переменная)
-        Node* node = new Node(0); // Временные данные (объект)
+        Node node(0);             // Временные данные (объект)
         int c = func();           // Память для кадра стека (вызов функции)
         return a + b + c;         // Выходные данные
     }
@@ -1116,8 +1116,7 @@ $$
         const int a = 0;
         int b = 0;
         int nums[1000];
-        ListNode *node = newListNode(0);
-        free(node);
+        ListNode node = {0, NULL};
         // Переменные цикла занимают O(1) памяти
         for (int i = 0; i < n; i++) {
             int c = 0;

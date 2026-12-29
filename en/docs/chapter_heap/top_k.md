@@ -81,6 +81,8 @@ Here is the implementation:
         """Find the k largest elements in the array using a heap"""
         # Initialize a min-heap
         heap = []
+        if k == 0:
+            return heap
         # Push the first k array elements onto the heap
         for i in range(k):
             heapq.heappush(heap, nums[i])
@@ -100,6 +102,8 @@ Here is the implementation:
     priority_queue<int, vector<int>, greater<int>> topKHeap(vector<int> &nums, int k) {
         // Initialize a min-heap
         priority_queue<int, vector<int>, greater<int>> heap;
+        if (k == 0)
+            return heap;
         // Push the first k array elements onto the heap
         for (int i = 0; i < k; i++) {
             heap.push(nums[i]);
@@ -123,6 +127,8 @@ Here is the implementation:
     Queue<Integer> topKHeap(int[] nums, int k) {
         // Initialize a min-heap
         Queue<Integer> heap = new PriorityQueue<Integer>();
+        if (k == 0)
+            return heap;
         // Push the first k array elements onto the heap
         for (int i = 0; i < k; i++) {
             heap.offer(nums[i]);
@@ -146,6 +152,7 @@ Here is the implementation:
     PriorityQueue<int, int> TopKHeap(int[] nums, int k) {
         // Initialize a min-heap
         PriorityQueue<int, int> heap = new();
+        if (k == 0) return heap;
         // Push the first k array elements onto the heap
         for (int i = 0; i < k; i++) {
             heap.Enqueue(nums[i], nums[i]);
@@ -170,6 +177,9 @@ Here is the implementation:
         // Initialize a min-heap
         h := &minHeap{}
         heap.Init(h)
+        if k == 0 {
+            return h
+        }
         // Push the first k array elements onto the heap
         for i := 0; i < k; i++ {
             heap.Push(h, nums[i])
@@ -191,6 +201,9 @@ Here is the implementation:
     ```swift title="top_k.swift"
     /* Find the k largest elements in the array using a heap */
     func topKHeap(nums: [Int], k: Int) -> [Int] {
+        guard k > 0 else {
+            return []
+        }
         // Initialize a min-heap from the first k elements
         var heap = Heap(nums.prefix(k))
         // Starting with element k+1, keep the heap size at k
@@ -234,6 +247,7 @@ Here is the implementation:
 
     /* Find the k largest elements in the array using a heap */
     function topKHeap(nums, k) {
+        if (k === 0) return [];
         // Initialize a min-heap
         // Negate all values so the max-heap acts as a min-heap
         const maxHeap = new MaxHeap([]);
@@ -283,6 +297,7 @@ Here is the implementation:
 
     /* Find the k largest elements in the array using a heap */
     function topKHeap(nums: number[], k: number): number[] {
+        if (k === 0) return [];
         // Initialize a min-heap
         // Negate all values so the max-heap acts as a min-heap
         const maxHeap = new MaxHeap([]);
@@ -310,6 +325,7 @@ Here is the implementation:
     MinHeap topKHeap(List<int> nums, int k) {
       // Initialize a min-heap and push the first k elements of the array onto it
       MinHeap heap = MinHeap(nums.sublist(0, k));
+      if (k == 0) return heap;
       // Starting with element k+1, keep the heap size at k
       for (int i = k; i < nums.length; i++) {
         // If the current element exceeds the root, pop the root and push the current element
@@ -329,6 +345,9 @@ Here is the implementation:
     fn top_k_heap(nums: Vec<i32>, k: usize) -> BinaryHeap<Reverse<i32>> {
         // BinaryHeap is a max-heap. Use Reverse to reverse the ordering and obtain a min-heap
         let mut heap = BinaryHeap::<Reverse<i32>>::new();
+        if k == 0 {
+            return heap;
+        }
         // Push the first k array elements onto the heap
         for &num in nums.iter().take(k) {
             heap.push(Reverse(num));
@@ -348,56 +367,43 @@ Here is the implementation:
 === "C"
 
     ```c title="top_k.c"
-    /* Push an element onto the heap */
-    void pushMinHeap(MaxHeap *maxHeap, int val) {
-        // Negate the elements
-        push(maxHeap, -val);
-    }
-
-    /* Pop an element from the heap */
-    int popMinHeap(MaxHeap *maxHeap) {
-        // Negate the elements
-        return -pop(maxHeap);
-    }
-
-    /* Peek at the root */
-    int peekMinHeap(MaxHeap *maxHeap) {
-        // Negate the elements
-        return -peek(maxHeap);
-    }
-
-    /* Retrieve the elements in the heap */
-    int *getMinHeap(MaxHeap *maxHeap) {
-        // Negate each heap element and store it in the res array
-        int *res = (int *)malloc(maxHeap->size * sizeof(int));
-        for (int i = 0; i < maxHeap->size; i++) {
-            res[i] = -maxHeap->data[i];
+    /* Sift down from node i */
+    void siftDownMin(int *heap, int size, int i) {
+        while (i < size / 2) {
+            // Choose the smaller child
+            int child = 2 * i + 1;
+            if (child + 1 < size && heap[child + 1] < heap[child])
+                child++;
+            if (heap[i] <= heap[child])
+                break;
+            int temp = heap[i];
+            heap[i] = heap[child];
+            heap[child] = temp;
+            i = child;
         }
-        return res;
     }
 
     /* Find the k largest elements in an array using a heap */
     int *topKHeap(int *nums, int sizeNums, int k) {
-        // Initialize a min-heap
-        // Negate all values so the max-heap acts as a min-heap
-        int *empty = (int *)malloc(0);
-        MaxHeap *maxHeap = newMaxHeap(empty, 0);
-        // Push the first k array elements onto the heap
-        for (int i = 0; i < k; i++) {
-            pushMinHeap(maxHeap, nums[i]);
+        if (k == 0)
+            return NULL;
+        // Build a min-heap from the first k elements
+        int *heap = malloc(k * sizeof(int));
+        if (heap == NULL)
+            exit(EXIT_FAILURE);
+        memcpy(heap, nums, k * sizeof(int));
+        for (int i = k / 2 - 1; i >= 0; i--) {
+            siftDownMin(heap, k, i);
         }
         // Starting with element k+1, keep the heap size at k
         for (int i = k; i < sizeNums; i++) {
-            // If the current element exceeds the root, pop the root and push the current element
-            if (nums[i] > peekMinHeap(maxHeap)) {
-                popMinHeap(maxHeap);
-                pushMinHeap(maxHeap, nums[i]);
+            // If the current element is larger than the root, replace the root and sift down
+            if (nums[i] > heap[0]) {
+                heap[0] = nums[i];
+                siftDownMin(heap, k, 0);
             }
         }
-        int *res = getMinHeap(maxHeap);
-        // Free the memory
-        delMaxHeap(maxHeap);
-        return res;
+        return heap;
     }
     ```
 
@@ -408,6 +414,7 @@ Here is the implementation:
     fun topKHeap(nums: IntArray, k: Int): Queue<Int> {
         // Initialize a min-heap
         val heap = PriorityQueue<Int>()
+        if (k == 0) return heap
         // Push the first k array elements onto the heap
         for (i in 0..<k) {
             heap.offer(nums[i])
@@ -429,6 +436,8 @@ Here is the implementation:
     ```ruby title="top_k.rb"
     ### Find the k largest elements in the array using a heap ###
     def top_k_heap(nums, k)
+      return [] if k == 0
+
       # Initialize a min-heap
       # Negate all values so the max-heap acts as a min-heap
       max_heap = MaxHeap.new([])
@@ -453,9 +462,9 @@ Here is the implementation:
 
 ??? pythontutor "Visualize execution"
 
-    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="Visualize execution" src="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22Find%20the%20k%20largest%20elements%20in%20the%20array%20using%20a%20heap%22%22%22%0A%20%20%20%20%23%20Initialize%20a%20min-heap%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20%23%20Push%20the%20first%20k%20array%20elements%20onto%20the%20heap%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20Starting%20with%20element%20k%2B1,%20keep%20the%20heap%20size%20at%20k%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20If%20the%20current%20element%20exceeds%20the%20root,%20pop%20the%20root%20and%20push%20the%20current%20element%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
-    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22Find%20the%20k%20largest%20elements%20in%20the%20array%20using%20a%20heap%22%22%22%0A%20%20%20%20%23%20Initialize%20a%20min-heap%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20%23%20Push%20the%20first%20k%20array%20elements%20onto%20the%20heap%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20Starting%20with%20element%20k%2B1,%20keep%20the%20heap%20size%20at%20k%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20If%20the%20current%20element%20exceeds%20the%20root,%20pop%20the%20root%20and%20push%20the%20current%20element%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">View full screen ></a></div>
+    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="Visualize execution" src="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22Find%20the%20k%20largest%20elements%20in%20the%20array%20using%20a%20heap%22%22%22%0A%20%20%20%20%23%20Initialize%20a%20min-heap%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20if%20k%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20return%20heap%0A%20%20%20%20%23%20Push%20the%20first%20k%20array%20elements%20onto%20the%20heap%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20Starting%20with%20element%20k%2B1,%20keep%20the%20heap%20size%20at%20k%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20If%20the%20current%20element%20exceeds%20the%20root,%20pop%20the%20root%20and%20push%20the%20current%20element%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
+    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22Find%20the%20k%20largest%20elements%20in%20the%20array%20using%20a%20heap%22%22%22%0A%20%20%20%20%23%20Initialize%20a%20min-heap%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20if%20k%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20return%20heap%0A%20%20%20%20%23%20Push%20the%20first%20k%20array%20elements%20onto%20the%20heap%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20Starting%20with%20element%20k%2B1,%20keep%20the%20heap%20size%20at%20k%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20If%20the%20current%20element%20exceeds%20the%20root,%20pop%20the%20root%20and%20push%20the%20current%20element%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">View full screen ></a></div>
 
-There are $n$ rounds in which elements can be pushed or popped, and the heap size is at most $k$. The time complexity is therefore $O(n \log k)$. This method is efficient: for small $k$, the time complexity approaches $O(n)$, and even for large $k$ it stays within $O(n \log n)$.
+As we scan the array, the heap holds at most $k$ elements. The time complexity is therefore $O(n \log k)$. This method is efficient: for small $k$, the time complexity approaches $O(n)$, and even for large $k$ it stays within $O(n \log n)$.
 
 This method also works with a data stream. As new values arrive, we can keep updating the heap so that it always contains the $k$ largest elements seen so far.

@@ -126,26 +126,16 @@ comments: true
     /* 鏈結法雜湊表 */
     class HashMapChaining {
       private:
-        int size;                       // 鍵值對數量
-        int capacity;                   // 雜湊表容量
-        double loadThres;               // 觸發容量擴充的負載因子門檻
-        int extendRatio;                // 容量擴充倍數
-        vector<vector<Pair *>> buckets; // 桶陣列
+        int size;                     // 鍵值對數量
+        int capacity;                 // 雜湊表容量
+        double loadThres;             // 觸發容量擴充的負載因子門檻
+        int extendRatio;              // 容量擴充倍數
+        vector<vector<Pair>> buckets; // 桶陣列
 
       public:
         /* 建構方法 */
         HashMapChaining() : size(0), capacity(4), loadThres(2.0 / 3.0), extendRatio(2) {
             buckets.resize(capacity);
-        }
-
-        /* 解構方法 */
-        ~HashMapChaining() {
-            for (auto &bucket : buckets) {
-                for (Pair *pair : bucket) {
-                    // 釋放記憶體
-                    delete pair;
-                }
-            }
         }
 
         /* 雜湊函式 */
@@ -162,9 +152,9 @@ comments: true
         string get(int key) {
             int index = hashFunc(key);
             // 走訪桶中的元素，若找到 key，就回傳對應的 val
-            for (Pair *pair : buckets[index]) {
-                if (pair->key == key) {
-                    return pair->val;
+            for (const Pair &pair : buckets[index]) {
+                if (pair.key == key) {
+                    return pair.val;
                 }
             }
             // 若找不到 key，則回傳空字串
@@ -179,14 +169,14 @@ comments: true
             }
             int index = hashFunc(key);
             // 走訪桶中的元素，若遇到指定的 key，就更新對應的 val 並結束操作
-            for (Pair *pair : buckets[index]) {
-                if (pair->key == key) {
-                    pair->val = val;
+            for (Pair &pair : buckets[index]) {
+                if (pair.key == key) {
+                    pair.val = val;
                     return;
                 }
             }
             // 若沒有這個 key，就將鍵值對加到尾端
-            buckets[index].push_back(new Pair(key, val));
+            buckets[index].push_back({key, val});
             size++;
         }
 
@@ -196,10 +186,8 @@ comments: true
             auto &bucket = buckets[index];
             // 走訪桶中的元素，從中刪除鍵值對
             for (int i = 0; i < bucket.size(); i++) {
-                if (bucket[i]->key == key) {
-                    Pair *tmp = bucket[i];
+                if (bucket[i].key == key) {
                     bucket.erase(bucket.begin() + i); // 從中刪除鍵值對
-                    delete tmp;                       // 釋放記憶體
                     size--;
                     return;
                 }
@@ -209,28 +197,26 @@ comments: true
         /* 擴充雜湊表容量 */
         void extend() {
             // 暫存原本的雜湊表
-            vector<vector<Pair *>> bucketsTmp = buckets;
+            vector<vector<Pair>> bucketsTmp;
+            bucketsTmp.swap(buckets);
             // 初始化擴充後的新雜湊表
             capacity *= extendRatio;
-            buckets.clear();
             buckets.resize(capacity);
             size = 0;
             // 將鍵值對從原本的雜湊表移到新表
-            for (auto &bucket : bucketsTmp) {
-                for (Pair *pair : bucket) {
-                    put(pair->key, pair->val);
-                    // 釋放記憶體
-                    delete pair;
+            for (const auto &bucket : bucketsTmp) {
+                for (const Pair &pair : bucket) {
+                    put(pair.key, pair.val);
                 }
             }
         }
 
         /* 印出雜湊表 */
         void print() {
-            for (auto &bucket : buckets) {
+            for (const auto &bucket : buckets) {
                 cout << "[";
-                for (Pair *pair : bucket) {
-                    cout << pair->key << " -> " << pair->val << ", ";
+                for (const Pair &pair : bucket) {
+                    cout << pair.key << " -> " << pair.val << ", ";
                 }
                 cout << "]\n";
             }
@@ -1213,6 +1199,9 @@ comments: true
 
     /* 新增操作 */
     void put(HashMapChaining *hashMap, int key, const char *val) {
+        // 先將 val 複製到字元陣列中，以免擴充容量或更新時原值失效
+        Pair pair = {key, ""};
+        snprintf(pair.val, sizeof(pair.val), "%s", val);
         // 當負載因子超過門檻時，擴充容量
         if (loadFactor(hashMap) > hashMap->loadThres) {
             extend(hashMap);
@@ -1222,15 +1211,14 @@ comments: true
         Node *cur = hashMap->buckets[index];
         while (cur) {
             if (cur->pair->key == key) {
-                strcpy(cur->pair->val, val); // 若遇到指定的 key，就更新對應的 val 並結束操作
+                *cur->pair = pair; // 若遇到指定的 key，就更新對應的 val 並結束操作
                 return;
             }
             cur = cur->next;
         }
         // 若沒有這個 key，就將鍵值對加到鏈結串列的開頭
         Pair *newPair = (Pair *)malloc(sizeof(Pair));
-        newPair->key = key;
-        strcpy(newPair->val, val);
+        *newPair = pair;
         Node *newNode = (Node *)malloc(sizeof(Node));
         newNode->pair = newPair;
         newNode->next = hashMap->buckets[index];
@@ -1334,7 +1322,7 @@ comments: true
 
         /* 負載因子 */
         fun loadFactor(): Double {
-            return (size / capacity).toDouble()
+            return size.toDouble() / capacity
         }
 
         /* 查詢操作 */
@@ -1557,7 +1545,7 @@ comments: true
 
 為此，可以在線性探測時記下遇到的第一個 `TOMBSTONE` 的索引，找到目標元素後，再讓它和這個 `TOMBSTONE` 交換位置。如此一來，每次查詢或新增元素時，都有機會將元素移到更接近理想位置（探測起點）的桶，提升查詢效率。
 
-以下程式碼以開放定址法（線性探測）實作雜湊表，並支援延遲刪除。為了充分運用雜湊表的空間，我們把它視為「環狀陣列」：探測超過陣列尾端時，就回到開頭繼續走訪。
+以下程式碼以開放定址法（線性探測）實作雜湊表，並支援延遲刪除。我們把雜湊表視為「環狀陣列」，探測超過陣列尾端時，就回到開頭繼續走訪，最多走訪一圈。若找不到目標鍵，插入時優先使用遇到的第一個有刪除標記的桶。
 
 === "Python"
 
@@ -1707,21 +1695,24 @@ comments: true
         int findBucket(int key) {
             int index = hashFunc(key);
             int firstTombstone = -1;
-            // 進行線性探測，遇到空桶就跳出迴圈
-            while (buckets[index] != nullptr) {
-                // 若遇到 key，回傳對應的桶索引
-                if (buckets[index]->key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair *bucket = buckets[index];
+                if (bucket == nullptr) {
+                    break;
+                }
+                // 記錄遇到的第一個刪除標記
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) {
+                        firstTombstone = index;
+                    }
+                } else if (bucket->key == key) {
                     // 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // 回傳移動後的桶索引
                     }
                     return index; // 回傳桶索引
-                }
-                // 記錄遇到的第一個刪除標記
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // 計算桶索引，超過陣列尾端就回到開頭
                 index = (index + 1) % capacity;
@@ -1836,21 +1827,20 @@ comments: true
         private int findBucket(int key) {
             int index = hashFunc(key);
             int firstTombstone = -1;
-            // 進行線性探測，遇到空桶就跳出迴圈
-            while (buckets[index] != null) {
-                // 若遇到 key，回傳對應的桶索引
-                if (buckets[index].key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair bucket = buckets[index];
+                if (bucket == null) break;
+                // 記錄遇到的第一個刪除標記
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index;
+                } else if (bucket.key == key) {
                     // 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // 回傳移動後的桶索引
                     }
                     return index; // 回傳桶索引
-                }
-                // 記錄遇到的第一個刪除標記
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // 計算桶索引，超過陣列尾端就回到開頭
                 index = (index + 1) % capacity;
@@ -1963,21 +1953,20 @@ comments: true
         int FindBucket(int key) {
             int index = HashFunc(key);
             int firstTombstone = -1;
-            // 進行線性探測，遇到空桶就跳出迴圈
-            while (buckets[index] != null) {
-                // 若遇到 key，回傳對應的桶索引
-                if (buckets[index].key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair bucket = buckets[index];
+                if (bucket == null) break;
+                // 記錄遇到的第一個刪除標記
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index;
+                } else if (bucket.key == key) {
                     // 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // 回傳移動後的桶索引
                     }
                     return index; // 回傳桶索引
-                }
-                // 記錄遇到的第一個刪除標記
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // 計算桶索引，超過陣列尾端就回到開頭
                 index = (index + 1) % capacity;
@@ -2097,18 +2086,23 @@ comments: true
     func (h *hashMapOpenAddressing) findBucket(key int) int {
         index := h.hashFunc(key) // 取得起始索引
         firstTombstone := -1     // 記錄遇到的第一個 TOMBSTONE 的位置
-        for h.buckets[index] != nil {
-            if h.buckets[index].key == key {
+        for i := 0; i < h.capacity; i++ {
+            bucket := h.buckets[index]
+            if bucket == nil {
+                break
+            }
+            if bucket == h.TOMBSTONE {
+                if firstTombstone == -1 {
+                    firstTombstone = index // 記錄遇到的第一個刪除標記的位置
+                }
+            } else if bucket.key == key {
                 if firstTombstone != -1 {
                     // 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置
-                    h.buckets[firstTombstone] = h.buckets[index]
+                    h.buckets[firstTombstone] = bucket
                     h.buckets[index] = h.TOMBSTONE
                     return firstTombstone // 回傳移動後的桶索引
                 }
                 return index // 回傳找到的索引
-            }
-            if firstTombstone == -1 && h.buckets[index] == h.TOMBSTONE {
-                firstTombstone = index // 記錄遇到的第一個刪除標記的位置
             }
             index = (index + 1) % h.capacity // 進行線性探測，超過尾端就回到開頭
         }
@@ -2215,21 +2209,21 @@ comments: true
         func findBucket(key: Int) -> Int {
             var index = hashFunc(key: key)
             var firstTombstone = -1
-            // 進行線性探測，遇到空桶就跳出迴圈
-            while buckets[index] != nil {
-                // 若遇到 key，回傳對應的桶索引
-                if buckets[index]!.key == key {
+            for _ in 0 ..< capacity {
+                guard let bucket = buckets[index] else { break }
+                // 記錄遇到的第一個刪除標記
+                if bucket === TOMBSTONE {
+                    if firstTombstone == -1 {
+                        firstTombstone = index
+                    }
+                } else if bucket.key == key {
                     // 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置
                     if firstTombstone != -1 {
-                        buckets[firstTombstone] = buckets[index]
+                        buckets[firstTombstone] = bucket
                         buckets[index] = TOMBSTONE
                         return firstTombstone // 回傳移動後的桶索引
                     }
                     return index // 回傳桶索引
-                }
-                // 記錄遇到的第一個刪除標記
-                if firstTombstone == -1 && buckets[index] == TOMBSTONE {
-                    firstTombstone = index
                 }
                 // 計算桶索引，超過陣列尾端就回到開頭
                 index = (index + 1) % capacity
@@ -2243,7 +2237,7 @@ comments: true
             // 尋找 key 對應的桶索引
             let index = findBucket(key: key)
             // 若找到鍵值對，回傳對應的 val
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 return buckets[index]!.val
             }
             // 若鍵值對不存在，回傳 null
@@ -2259,7 +2253,7 @@ comments: true
             // 尋找 key 對應的桶索引
             let index = findBucket(key: key)
             // 若找到鍵值對，覆寫 val 並結束操作
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 buckets[index]!.val = val
                 return
             }
@@ -2273,7 +2267,7 @@ comments: true
             // 尋找 key 對應的桶索引
             let index = findBucket(key: key)
             // 若找到鍵值對，以刪除標記取代它
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 buckets[index] = TOMBSTONE
                 size -= 1
             }
@@ -2289,7 +2283,7 @@ comments: true
             size = 0
             // 將鍵值對從原本的雜湊表移到新表
             for pair in bucketsTmp {
-                if let pair, pair != TOMBSTONE {
+                if let pair, pair !== TOMBSTONE {
                     put(key: pair.key, val: pair.val)
                 }
             }
@@ -2300,7 +2294,7 @@ comments: true
             for pair in buckets {
                 if pair == nil {
                     Swift.print("null")
-                } else if pair == TOMBSTONE {
+                } else if pair === TOMBSTONE {
                     Swift.print("TOMBSTONE")
                 } else {
                     Swift.print("\(pair!.key) -> \(pair!.val)")
@@ -2346,24 +2340,20 @@ comments: true
         #findBucket(key) {
             let index = this.#hashFunc(key);
             let firstTombstone = -1;
-            // 進行線性探測，遇到空桶就跳出迴圈
-            while (this.#buckets[index] !== null) {
-                // 若遇到 key，回傳對應的桶索引
-                if (this.#buckets[index].key === key) {
+            for (let i = 0; i < this.#capacity; i++) {
+                const bucket = this.#buckets[index];
+                if (bucket === null) break;
+                // 記錄遇到的第一個刪除標記
+                if (bucket === this.#TOMBSTONE) {
+                    if (firstTombstone === -1) firstTombstone = index;
+                } else if (bucket.key === key) {
                     // 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置
                     if (firstTombstone !== -1) {
-                        this.#buckets[firstTombstone] = this.#buckets[index];
+                        this.#buckets[firstTombstone] = bucket;
                         this.#buckets[index] = this.#TOMBSTONE;
                         return firstTombstone; // 回傳移動後的桶索引
                     }
                     return index; // 回傳桶索引
-                }
-                // 記錄遇到的第一個刪除標記
-                if (
-                    firstTombstone === -1 &&
-                    this.#buckets[index] === this.#TOMBSTONE
-                ) {
-                    firstTombstone = index;
                 }
                 // 計算桶索引，超過陣列尾端就回到開頭
                 index = (index + 1) % this.#capacity;
@@ -2489,24 +2479,20 @@ comments: true
         private findBucket(key: number): number {
             let index = this.hashFunc(key);
             let firstTombstone = -1;
-            // 進行線性探測，遇到空桶就跳出迴圈
-            while (this.buckets[index] !== null) {
-                // 若遇到 key，回傳對應的桶索引
-                if (this.buckets[index]!.key === key) {
+            for (let i = 0; i < this.capacity; i++) {
+                const bucket = this.buckets[index];
+                if (bucket === null) break;
+                // 記錄遇到的第一個刪除標記
+                if (bucket === this.TOMBSTONE) {
+                    if (firstTombstone === -1) firstTombstone = index;
+                } else if (bucket.key === key) {
                     // 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置
                     if (firstTombstone !== -1) {
-                        this.buckets[firstTombstone] = this.buckets[index];
+                        this.buckets[firstTombstone] = bucket;
                         this.buckets[index] = this.TOMBSTONE;
                         return firstTombstone; // 回傳移動後的桶索引
                     }
                     return index; // 回傳桶索引
-                }
-                // 記錄遇到的第一個刪除標記
-                if (
-                    firstTombstone === -1 &&
-                    this.buckets[index] === this.TOMBSTONE
-                ) {
-                    firstTombstone = index;
                 }
                 // 計算桶索引，超過陣列尾端就回到開頭
                 index = (index + 1) % this.capacity;
@@ -2764,32 +2750,28 @@ comments: true
         /* 尋找 key 對應的桶索引 */
         fn find_bucket(&mut self, key: i32) -> usize {
             let mut index = self.hash_func(key);
-            let mut first_tombstone = -1;
-            // 進行線性探測，遇到空桶就跳出迴圈
-            while self.buckets[index].is_some() {
-                // 若遇到 key，回傳對應的桶索引
-                if self.buckets[index].as_ref().unwrap().key == key {
+            let mut first_tombstone = None;
+            for _ in 0..self.capacity {
+                let Some(bucket) = &self.buckets[index] else {
+                    break;
+                };
+                // 記錄遇到的第一個刪除標記
+                if Some(bucket) == self.TOMBSTONE.as_ref() {
+                    first_tombstone.get_or_insert(index);
+                } else if bucket.key == key {
                     // 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置
-                    if first_tombstone != -1 {
-                        self.buckets[first_tombstone as usize] = self.buckets[index].take();
+                    if let Some(first) = first_tombstone {
+                        self.buckets[first] = self.buckets[index].take();
                         self.buckets[index] = self.TOMBSTONE.clone();
-                        return first_tombstone as usize; // 回傳移動後的桶索引
+                        return first; // 回傳移動後的桶索引
                     }
                     return index; // 回傳桶索引
-                }
-                // 記錄遇到的第一個刪除標記
-                if first_tombstone == -1 && self.buckets[index] == self.TOMBSTONE {
-                    first_tombstone = index as i32;
                 }
                 // 計算桶索引，超過陣列尾端就回到開頭
                 index = (index + 1) % self.capacity;
             }
             // 若 key 不存在，回傳可插入位置的索引
-            if first_tombstone == -1 {
-                index
-            } else {
-                first_tombstone as usize
-            }
+            first_tombstone.unwrap_or(index)
         }
 
         /* 查詢操作 */
@@ -2924,21 +2906,24 @@ comments: true
     int findBucket(HashMapOpenAddressing *hashMap, int key) {
         int index = hashFunc(hashMap, key);
         int firstTombstone = -1;
-        // 進行線性探測，遇到空桶就跳出迴圈
-        while (hashMap->buckets[index] != NULL) {
-            // 若遇到 key，回傳對應的桶索引
-            if (hashMap->buckets[index]->key == key) {
+        for (int i = 0; i < hashMap->capacity; i++) {
+            Pair *bucket = hashMap->buckets[index];
+            if (bucket == NULL) {
+                break;
+            }
+            // 記錄遇到的第一個刪除標記
+            if (bucket == hashMap->TOMBSTONE) {
+                if (firstTombstone == -1) {
+                    firstTombstone = index;
+                }
+            } else if (bucket->key == key) {
                 // 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置
                 if (firstTombstone != -1) {
-                    hashMap->buckets[firstTombstone] = hashMap->buckets[index];
+                    hashMap->buckets[firstTombstone] = bucket;
                     hashMap->buckets[index] = hashMap->TOMBSTONE;
                     return firstTombstone; // 回傳移動後的桶索引
                 }
                 return index; // 回傳桶索引
-            }
-            // 記錄遇到的第一個刪除標記
-            if (firstTombstone == -1 && hashMap->buckets[index] == hashMap->TOMBSTONE) {
-                firstTombstone = index;
             }
             // 計算桶索引，超過陣列尾端就回到開頭
             index = (index + 1) % hashMap->capacity;
@@ -2961,6 +2946,11 @@ comments: true
 
     /* 新增操作 */
     void put(HashMapOpenAddressing *hashMap, int key, char *val) {
+        // 先複製 val，以免擴充容量或更新時原值失效
+        char *valCopy = malloc(strlen(val) + 1);
+        if (valCopy == NULL)
+            exit(EXIT_FAILURE);
+        strcpy(valCopy, val);
         // 當負載因子超過門檻時，擴充容量
         if (loadFactor(hashMap) > hashMap->loadThres) {
             extend(hashMap);
@@ -2970,17 +2960,13 @@ comments: true
         // 若找到鍵值對，覆寫 val 並結束操作
         if (hashMap->buckets[index] != NULL && hashMap->buckets[index] != hashMap->TOMBSTONE) {
             free(hashMap->buckets[index]->val);
-            hashMap->buckets[index]->val = (char *)malloc(strlen(val) + 1);
-            strcpy(hashMap->buckets[index]->val, val);
-            hashMap->buckets[index]->val[strlen(val)] = '\0';
+            hashMap->buckets[index]->val = valCopy;
             return;
         }
         // 若鍵值對不存在，新增該鍵值對
         Pair *pair = (Pair *)malloc(sizeof(Pair));
         pair->key = key;
-        pair->val = (char *)malloc(strlen(val) + 1);
-        strcpy(pair->val, val);
-        pair->val[strlen(val)] = '\0';
+        pair->val = valCopy;
 
         hashMap->buckets[index] = pair;
         hashMap->size++;
@@ -3065,28 +3051,26 @@ comments: true
 
         /* 負載因子 */
         fun loadFactor(): Double {
-            return (size / capacity).toDouble()
+            return size.toDouble() / capacity
         }
 
         /* 尋找 key 對應的桶索引 */
         fun findBucket(key: Int): Int {
             var index = hashFunc(key)
             var firstTombstone = -1
-            // 進行線性探測，遇到空桶就跳出迴圈
-            while (buckets[index] != null) {
-                // 若遇到 key，回傳對應的桶索引
-                if (buckets[index]?.key == key) {
+            for (i in 0..<capacity) {
+                val bucket = buckets[index] ?: break
+                // 記錄遇到的第一個刪除標記
+                if (bucket === TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index
+                } else if (bucket.key == key) {
                     // 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index]
+                        buckets[firstTombstone] = bucket
                         buckets[index] = TOMBSTONE
                         return firstTombstone // 回傳移動後的桶索引
                     }
                     return index // 回傳桶索引
-                }
-                // 記錄遇到的第一個刪除標記
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index
                 }
                 // 計算桶索引，超過陣列尾端就回到開頭
                 index = (index + 1) % capacity
@@ -3197,20 +3181,21 @@ comments: true
       def find_bucket(key)
         index = hash_func(key)
         first_tombstone = -1
-        # 進行線性探測，遇到空桶就跳出迴圈
-        while !@buckets[index].nil?
-          # 若遇到 key，回傳對應的桶索引
-          if @buckets[index].key == key
+        @capacity.times do
+          bucket = @buckets[index]
+          break if bucket.nil?
+          # 記錄遇到的第一個刪除標記
+          if bucket.equal?(TOMBSTONE)
+            first_tombstone = index if first_tombstone == -1
+          elsif bucket.key == key
             # 若先前遇過刪除標記，將鍵值對移到該標記所在的索引位置
             if first_tombstone != -1
-              @buckets[first_tombstone] = @buckets[index]
+              @buckets[first_tombstone] = bucket
               @buckets[index] = TOMBSTONE
               return first_tombstone # 回傳移動後的桶索引
             end
             return index # 回傳桶索引
           end
-          # 記錄遇到的第一個刪除標記
-          first_tombstone = index if first_tombstone == -1 && @buckets[index] == TOMBSTONE
           # 計算桶索引，超過陣列尾端就回到開頭
           index = (index + 1) % @capacity
         end

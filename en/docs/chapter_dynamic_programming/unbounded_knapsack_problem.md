@@ -319,6 +319,7 @@ Comparing the code for the two problems, just one index in the transition change
         for (int i = 0; i <= n; i++) {
             free(dp[i]);
         }
+        free(dp);
         return res;
     }
     ```

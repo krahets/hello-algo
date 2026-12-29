@@ -28,9 +28,13 @@ VS Code는 확장 팩 생태계가 잘 갖춰져 있어 대부분의 프로그�
 
 ### 2. &nbsp; C/C++ 환경
 
-1. Windows에서는 [MinGW](https://sourceforge.net/projects/mingw-w64/files/)를 설치해야 한다([설정 안내](https://blog.csdn.net/qq_33698226/article/details/129031241)). macOS에는 Clang이 기본으로 포함되어 있어 따로 설치할 필요가 없다.
-2. VS Code 확장 마켓플레이스에서 `c++`를 검색해 C/C++ Extension Pack을 설치한다.
-3. (선택 사항) Settings 화면에서 코드 서식 옵션 `Clang_format_fallback Style`을 검색해 값을 `{ BasedOnStyle: Microsoft, BreakBeforeBraces: Attach }`로 설정한다.
+1. C++20을 지원하는 컴파일러를 설치한다.
+
+    - Windows에서는 [VS Code 공식 가이드](https://code.visualstudio.com/docs/cpp/config-mingw#_installing-the-mingw-w64-toolchain)에 따라 MinGW-w64를 설치한다.
+    - macOS에서는 터미널에서 `xcode-select --install`을 실행한다.
+    - Ubuntu에서는 `sudo apt install build-essential`을 실행한다.
+
+2. VS Code 확장 마켓플레이스에서 `C/C++`를 검색해 Microsoft의 C/C++ 확장을 설치한다.
 
 ### 3. &nbsp; Java 환경
 

@@ -367,6 +367,8 @@ Here is the code:
             // Free memory
             free(buckets[i]);
         }
+        free(buckets);
+        free(sizes);
     }
     ```
 

@@ -71,7 +71,7 @@ comments: true
     int algorithm(int n) {        // 輸入資料
         const int a = 0;          // 暫存資料（常數）
         int b = 0;                // 暫存資料（變數）
-        Node* node = new Node(0); // 暫存資料（物件）
+        Node node(0);             // 暫存資料（物件）
         int c = func();           // 堆疊框架空間（呼叫函式）
         return a + b + c;         // 輸出資料
     }
@@ -1116,8 +1116,7 @@ $$
         const int a = 0;
         int b = 0;
         int nums[1000];
-        ListNode *node = newListNode(0);
-        free(node);
+        ListNode node = {0, NULL};
         // 迴圈內變數占用 O(1) 空間
         for (int i = 0; i < n; i++) {
             int c = 0;

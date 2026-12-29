@@ -1200,7 +1200,7 @@ AVL 樹的特色在於「旋轉」操作。旋轉能讓失衡節點恢復平衡�
 
 <p align="center"> 圖 7-32 &nbsp; AVL 樹的四種旋轉方式 </p>
 
-如下表所示，觀察失衡節點與其較高一側子節點的平衡因子符號，就能判斷它屬於圖 7-32 的哪一種情況。
+如表 7-3 所示，觀察失衡節點與其較高一側子節點的平衡因子符號，就能判斷它屬於圖 7-32 的哪一種情況。
 
 <p align="center"> 表 7-3 &nbsp; 四種旋轉方式的選擇條件 </p>
 
@@ -2444,8 +2444,8 @@ AVL 樹的特色在於「旋轉」操作。旋轉能讓失衡節點恢復平衡�
 
     ```rust title="avl_tree.rs"
     /* 刪除節點 */
-    fn remove(&self, val: i32) {
-        Self::remove_helper(self.root.clone(), val);
+    fn remove(&mut self, val: i32) {
+        self.root = Self::remove_helper(self.root.clone(), val);
     }
 
     /* 以遞迴刪除節點（輔助方法） */
@@ -2505,12 +2505,11 @@ AVL 樹的特色在於「旋轉」操作。旋轉能讓失衡節點恢復平衡�
     /* 刪除節點 */
     // 由於已引入 stdio.h，這裡無法使用 remove 這個名稱
     void removeItem(AVLTree *tree, int val) {
-        TreeNode *root = removeHelper(tree->root, val);
+        tree->root = removeHelper(tree->root, val);
     }
 
     /* 以遞迴刪除節點（輔助函式） */
     TreeNode *removeHelper(TreeNode *node, int val) {
-        TreeNode *child, *grandChild;
         if (node == NULL) {
             return NULL;
         }
@@ -2521,17 +2520,10 @@ AVL 樹的特色在於「旋轉」操作。旋轉能讓失衡節點恢復平衡�
             node->right = removeHelper(node->right, val);
         } else {
             if (node->left == NULL || node->right == NULL) {
-                child = node->left;
-                if (node->right != NULL) {
-                    child = node->right;
-                }
-                // 若有 0 個子節點，直接刪除 node 並返回
-                if (child == NULL) {
-                    return NULL;
-                } else {
-                    // 若只有 1 個子節點，直接刪除 node
-                    node = child;
-                }
+                // 若有 0 或 1 個子節點
+                TreeNode *child = node->left != NULL ? node->left : node->right;
+                free(node);
+                return child;
             } else {
                 // 若有 2 個子節點，刪除中序走訪的下一個節點，並用它的值取代目前節點的值
                 TreeNode *temp = node->right;

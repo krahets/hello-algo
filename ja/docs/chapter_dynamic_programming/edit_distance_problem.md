@@ -8,7 +8,7 @@ comments: true
 
 !!! question "問題"
 
-    2 つの文字列 $s$ と $t$ を受け取り、$s$ を $t$ に変換するのに必要な最少編集回数を返してください。
+    英小文字のみからなる 2 つの文字列 $s$ と $t$ を受け取り、$s$ を $t$ に変換するのに必要な最少編集回数を返してください。
     
     文字列に対してできる編集操作は、1 文字の挿入、1 文字の削除、1 文字を任意の 1 文字に置き換える置換の 3 種類です。
 
@@ -37,7 +37,7 @@ comments: true
 部分問題を作るには、編集に伴って問題が小さくなるように考えます。文字列 $s$ と $t$ の長さをそれぞれ $n$、$m$ とし、まず末尾の文字 $s[n-1]$ と $t[m-1]$ に注目します。
 
 - $s[n-1]$ と $t[m-1]$ が同じなら、この 2 文字を飛ばして $s[n-2]$ と $t[m-2]$ を考えられます。
-- $s[n-1]$ と $t[m-1]$ が異なるなら、$s$ に 1 回の編集（挿入、削除、置換）を施します。末尾を一致させれば、一致した文字を飛ばしてより小さな問題に進めます。
+- $s[n-1]$ と $t[m-1]$ が異なるなら、$s$ の末尾に $t[m-1]$ を挿入できます。ほかにも、$s[n-1]$ を削除するか、$t[m-1]$ に置き換えることができます。どの操作を選んでも、照合が必要な文字が減り、より小さな部分問題が得られます。
 
 つまり、文字列 $s$ に対する各段階の選択（編集操作）によって、$s$ と $t$ でまだ照合が必要な文字が変わります。そこで状態を、現在 $s$ と $t$ で考えている $i$ 番目と $j$ 番目の文字に対応させ、$[i, j]$ と表します。
 
@@ -229,21 +229,21 @@ $$
 
     ```swift title="edit_distance.swift"
     /* 編集距離：動的計画法 */
-    func editDistanceDP(s: String, t: String) -> Int {
-        let n = s.utf8CString.count
-        let m = t.utf8CString.count
+    func editDistanceDP(s: [Character], t: [Character]) -> Int {
+        let n = s.count
+        let m = t.count
         var dp = Array(repeating: Array(repeating: 0, count: m + 1), count: n + 1)
         // 状態遷移：先頭行と先頭列
-        for i in 1 ... n {
+        for i in 1 ..< (n + 1) {
             dp[i][0] = i
         }
-        for j in 1 ... m {
+        for j in 1 ..< (m + 1) {
             dp[0][j] = j
         }
         // 状態遷移：残りの行と列
-        for i in 1 ... n {
-            for j in 1 ... m {
-                if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+        for i in 1 ..< (n + 1) {
+            for j in 1 ..< (m + 1) {
+                if s[i - 1] == t[j - 1] {
                     // 2 文字が等しければ、両方とも読み飛ばす
                     dp[i][j] = dp[i - 1][j - 1]
                 } else {
@@ -356,20 +356,20 @@ $$
 
     ```rust title="edit_distance.rs"
     /* 編集距離：動的計画法 */
-    fn edit_distance_dp(s: &str, t: &str) -> i32 {
+    fn edit_distance_dp(s: &[char], t: &[char]) -> i32 {
         let (n, m) = (s.len(), t.len());
         let mut dp = vec![vec![0; m + 1]; n + 1];
         // 状態遷移：先頭行と先頭列
         for i in 1..=n {
             dp[i][0] = i as i32;
         }
-        for j in 1..m {
+        for j in 1..=m {
             dp[0][j] = j as i32;
         }
         // 状態遷移：残りの行と列
         for i in 1..=n {
             for j in 1..=m {
-                if s.chars().nth(i - 1) == t.chars().nth(j - 1) {
+                if s[i - 1] == t[j - 1] {
                     // 2 文字が等しければ、両方とも読み飛ばす
                     dp[i][j] = dp[i - 1][j - 1];
                 } else {
@@ -416,6 +416,7 @@ $$
         for (int i = 0; i <= n; i++) {
             free(dp[i]);
         }
+        free(dp);
         return res;
     }
     ```
@@ -702,23 +703,23 @@ $dp[i,j]$ は上の $dp[i-1, j]$、左の $dp[i, j-1]$、左上の $dp[i-1, j-1]
 
     ```swift title="edit_distance.swift"
     /* 編集距離：使用メモリを削減した動的計画法 */
-    func editDistanceDPComp(s: String, t: String) -> Int {
-        let n = s.utf8CString.count
-        let m = t.utf8CString.count
+    func editDistanceDPComp(s: [Character], t: [Character]) -> Int {
+        let n = s.count
+        let m = t.count
         var dp = Array(repeating: 0, count: m + 1)
         // 状態遷移：先頭行
-        for j in 1 ... m {
+        for j in 1 ..< (m + 1) {
             dp[j] = j
         }
         // 状態遷移：残りの行
-        for i in 1 ... n {
+        for i in 1 ..< (n + 1) {
             // 状態遷移：先頭列
             var leftup = dp[0] // dp[i-1, j-1] を一時保存する
             dp[0] = i
             // 状態遷移：残りの列
-            for j in 1 ... m {
+            for j in 1 ..< (m + 1) {
                 let temp = dp[j]
-                if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+                if s[i - 1] == t[j - 1] {
                     // 2 文字が等しければ、両方とも読み飛ばす
                     dp[j] = leftup
                 } else {
@@ -837,11 +838,11 @@ $dp[i,j]$ は上の $dp[i-1, j]$、左の $dp[i, j-1]$、左上の $dp[i-1, j-1]
 
     ```rust title="edit_distance.rs"
     /* 編集距離：使用メモリを削減した動的計画法 */
-    fn edit_distance_dp_comp(s: &str, t: &str) -> i32 {
+    fn edit_distance_dp_comp(s: &[char], t: &[char]) -> i32 {
         let (n, m) = (s.len(), t.len());
         let mut dp = vec![0; m + 1];
         // 状態遷移：先頭行
-        for j in 1..m {
+        for j in 1..=m {
             dp[j] = j as i32;
         }
         // 状態遷移：残りの行
@@ -852,7 +853,7 @@ $dp[i,j]$ は上の $dp[i-1, j]$、左の $dp[i, j-1]$、左上の $dp[i-1, j-1]
             // 状態遷移：残りの列
             for j in 1..=m {
                 let temp = dp[j];
-                if s.chars().nth(i - 1) == t.chars().nth(j - 1) {
+                if s[i - 1] == t[j - 1] {
                     // 2 文字が等しければ、両方とも読み飛ばす
                     dp[j] = leftup;
                 } else {

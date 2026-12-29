@@ -6,7 +6,7 @@ comments: true
 
 !!! question
 
-    In chess, a queen can attack a piece in the same row, column, or diagonal. Given $n$ queens and an $n \times n$ board, find the arrangements in which no two queens attack each other.
+    In chess, a queen can attack a piece in the same row, column, or diagonal. Given $n$ queens ($n \geq 1$) and an $n \times n$ board, find the arrangements in which no two queens attack each other.
 
 As the figure shows, there are two solutions when $n = 4$. In a backtracking search, the $n^2$ squares of the $n \times n$ board constitute the possible choices `choices`. As we place one queen after another, the board changes. Its arrangement at any point is the current state `state`.
 
@@ -580,17 +580,37 @@ In a square matrix with $n$ rows, $row - col$ ranges over $[-n + 1, n - 1]$, and
 === "C"
 
     ```c title="n_queens.c"
+    /* Board size limit and list of solutions */
+    #define MAX_SIZE 100
+
+    typedef struct {
+        char ***boards;
+        size_t size;
+        size_t capacity;
+    } Solutions;
+
     /* Backtracking: n-queens */
-    void backtrack(int row, int n, char state[MAX_SIZE][MAX_SIZE], char ***res, int *resSize, bool cols[MAX_SIZE],
-                   bool diags1[2 * MAX_SIZE - 1], bool diags2[2 * MAX_SIZE - 1]) {
+    void backtrack(int row, int n, char state[MAX_SIZE][MAX_SIZE + 1], Solutions *res,
+                   bool cols[MAX_SIZE], bool diags1[2 * MAX_SIZE - 1], bool diags2[2 * MAX_SIZE - 1]) {
         // Record the solution once every row has a queen
         if (row == n) {
-            res[*resSize] = (char **)malloc(sizeof(char *) * n);
-            for (int i = 0; i < n; ++i) {
-                res[*resSize][i] = (char *)malloc(sizeof(char) * (n + 1));
-                strcpy(res[*resSize][i], state[i]);
+            // Double the capacity when the result array is full
+            if (res->size == res->capacity) {
+                res->capacity = res->capacity == 0 ? 4 : res->capacity * 2;
+                res->boards = realloc(res->boards, res->capacity * sizeof(char **));
+                if (res->boards == NULL)
+                    exit(EXIT_FAILURE);
             }
-            (*resSize)++;
+            char **board = malloc(n * sizeof(char *));
+            if (board == NULL)
+                exit(EXIT_FAILURE);
+            for (int i = 0; i < n; ++i) {
+                board[i] = malloc(n + 1);
+                if (board[i] == NULL)
+                    exit(EXIT_FAILURE);
+                strcpy(board[i], state[i]);
+            }
+            res->boards[res->size++] = board;
             return;
         }
         // Try each column
@@ -604,7 +624,7 @@ In a square matrix with $n$ rows, $row - col$ ranges over $[-n + 1, n - 1]$, and
                 state[row][col] = 'Q';
                 cols[col] = diags1[diag1] = diags2[diag2] = true;
                 // Place a queen in the next row
-                backtrack(row + 1, n, state, res, resSize, cols, diags1, diags2);
+                backtrack(row + 1, n, state, res, cols, diags1, diags2);
                 // Backtrack: clear this square
                 state[row][col] = '#';
                 cols[col] = diags1[diag1] = diags2[diag2] = false;
@@ -613,8 +633,11 @@ In a square matrix with $n$ rows, $row - col$ ranges over $[-n + 1, n - 1]$, and
     }
 
     /* Solve the n-queens problem */
-    char ***nQueens(int n, int *returnSize) {
-        char state[MAX_SIZE][MAX_SIZE];
+    char ***nQueens(int n, size_t *returnSize) {
+        *returnSize = 0;
+        if (n < 1 || n > MAX_SIZE)
+            return NULL;
+        char state[MAX_SIZE][MAX_SIZE + 1];
         // Set up an n-by-n board with 'Q' for a queen and '#' for an empty square
         for (int i = 0; i < n; ++i) {
             for (int j = 0; j < n; ++j) {
@@ -626,10 +649,10 @@ In a square matrix with $n$ rows, $row - col$ ranges over $[-n + 1, n - 1]$, and
         bool diags1[2 * MAX_SIZE - 1] = {false}; // Track occupied main diagonals
         bool diags2[2 * MAX_SIZE - 1] = {false}; // Track occupied secondary diagonals
 
-        char ***res = (char ***)malloc(sizeof(char **) * MAX_SIZE);
-        *returnSize = 0;
-        backtrack(0, n, state, res, returnSize, cols, diags1, diags2);
-        return res;
+        Solutions res = {0};
+        backtrack(0, n, state, &res, cols, diags1, diags2);
+        *returnSize = res.size;
+        return res.boards;
     }
     ```
 

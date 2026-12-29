@@ -76,7 +76,7 @@ To avoid repeated visits, use a hash set `visited` to record which vertices have
             res.push_back(vet); // Record the visited vertex
             // Iterate over all neighbors of this vertex
             for (auto adjVet : graph.adjList[vet]) {
-                if (visited.count(adjVet))
+                if (visited.contains(adjVet))
                     continue;            // Skip visited vertices
                 que.push(adjVet);        // Enqueue only unvisited vertices
                 visited.emplace(adjVet); // Mark the vertex as visited
@@ -573,7 +573,7 @@ Recursion is a natural way to explore a path to its end and then return. As in b
         visited.emplace(vet); // Mark the vertex as visited
         // Iterate over all neighbors of this vertex
         for (Vertex *adjVet : graph.adjList[vet]) {
-            if (visited.count(adjVet))
+            if (visited.contains(adjVet))
                 continue; // Skip visited vertices
             // Visit neighbors recursively
             dfs(graph, visited, res, adjVet);

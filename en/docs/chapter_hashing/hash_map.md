@@ -349,8 +349,8 @@ There are three common ways to iterate over a hash table: visit its key-value pa
     ```cpp title="hash_map.cpp"
     /* Iterate over the hash table */
     // Iterate over key-value pairs (key->value)
-    for (auto kv : map) {
-        cout << kv.first << " -> " << kv.second << endl;
+    for (const auto &[key, value] : map) {
+        cout << key << " -> " << value << endl;
     }
 
     // Iterate over key-value pairs with an iterator (key->value)
@@ -709,6 +709,7 @@ The following code implements a simple hash table. We group `key` and `value` in
         void put(int key, string val) {
             Pair *pair = new Pair(key, val);
             int index = hashFunc(key);
+            delete buckets[index];
             buckets[index] = pair;
         }
 
@@ -1471,11 +1472,34 @@ The following code implements a simple hash table. We group `key` and `value` in
 === "C"
 
     ```c title="array_hash_map.c"
-    /* Key-value pair: int->string */
+    /* Default hash table size */
+    #define MAX_SIZE 100
+
+    // Key-value pair: int->string
     typedef struct {
         int key;
         char *val;
     } Pair;
+
+    /* Free a key-value pair */
+    void delPair(Pair *pair) {
+        if (pair == NULL)
+            return;
+        free(pair->val);
+        free(pair);
+    }
+
+    /* Collection of key-value pairs */
+    typedef struct {
+        void *set;
+        int len;
+    } MapSet;
+
+    /* Hash function */
+    int hashFunc(int key) {
+        int index = key % MAX_SIZE;
+        return index;
+    }
 
     /* Array-based hash table */
     typedef struct {
@@ -1485,7 +1509,7 @@ The following code implements a simple hash table. We group `key` and `value` in
     /* Constructor */
     ArrayHashMap *newArrayHashMap() {
         ArrayHashMap *hmap = malloc(sizeof(ArrayHashMap));
-        for (int i=0; i < MAX_SIZE; i++) {
+        for (int i = 0; i < MAX_SIZE; i++) {
             hmap->buckets[i] = NULL;
         }
         return hmap;
@@ -1494,12 +1518,18 @@ The following code implements a simple hash table. We group `key` and `value` in
     /* Destructor */
     void delArrayHashMap(ArrayHashMap *hmap) {
         for (int i = 0; i < MAX_SIZE; i++) {
-            if (hmap->buckets[i] != NULL) {
-                free(hmap->buckets[i]->val);
-                free(hmap->buckets[i]);
-            }
+            delPair(hmap->buckets[i]);
         }
         free(hmap);
+    }
+
+    /* Look up a value */
+    const char *get(const ArrayHashMap *hmap, const int key) {
+        int index = hashFunc(key);
+        const Pair *pair = hmap->buckets[index];
+        if (pair == NULL)
+            return NULL;
+        return pair->val;
     }
 
     /* Insert a key-value pair */
@@ -1510,14 +1540,14 @@ The following code implements a simple hash table. We group `key` and `value` in
         strcpy(pair->val, val);
 
         int index = hashFunc(key);
+        delPair(hmap->buckets[index]);
         hmap->buckets[index] = pair;
     }
 
     /* Remove a key-value pair */
     void removeItem(ArrayHashMap *hmap, const int key) {
         int index = hashFunc(key);
-        free(hmap->buckets[index]->val);
-        free(hmap->buckets[index]);
+        delPair(hmap->buckets[index]);
         hmap->buckets[index] = NULL;
     }
 
@@ -1535,10 +1565,8 @@ The following code implements a simple hash table. We group `key` and `value` in
         entries = malloc(sizeof(Pair) * total);
         for (i = 0; i < MAX_SIZE; i++) {
             if (hmap->buckets[i] != NULL) {
-                entries[index].key = hmap->buckets[i]->key;
-                entries[index].val = malloc(strlen(hmap->buckets[i]->val) + 1);
-                strcpy(entries[index].val, hmap->buckets[i]->val);
-                index++;
+                // The hash table owns the strings, so we only copy their pointers
+                entries[index++] = *hmap->buckets[i];
             }
         }
         set->set = entries;

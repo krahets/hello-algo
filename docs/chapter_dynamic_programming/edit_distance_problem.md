@@ -8,7 +8,7 @@ comments: true
 
 !!! question
 
-    输入两个字符串 $s$ 和 $t$ ，返回将 $s$ 转换为 $t$ 所需的最少编辑步数。
+    输入两个仅由小写英文字母组成的字符串 $s$ 和 $t$ ，返回将 $s$ 转换为 $t$ 所需的最少编辑步数。
     
     你可以在一个字符串中进行三种编辑操作：插入一个字符、删除一个字符、将字符替换为任意一个字符。
 
@@ -37,7 +37,7 @@ comments: true
 我们希望在编辑操作的过程中，问题的规模逐渐缩小，这样才能构建子问题。设字符串 $s$ 和 $t$ 的长度分别为 $n$ 和 $m$ ，我们先考虑两字符串尾部的字符 $s[n-1]$ 和 $t[m-1]$ 。
 
 - 若 $s[n-1]$ 和 $t[m-1]$ 相同，我们可以跳过它们，直接考虑 $s[n-2]$ 和 $t[m-2]$ 。
-- 若 $s[n-1]$ 和 $t[m-1]$ 不同，我们需要对 $s$ 进行一次编辑（插入、删除、替换），使得两字符串尾部的字符相同，从而可以跳过它们，考虑规模更小的问题。
+- 若 $s[n-1]$ 和 $t[m-1]$ 不同，我们可以在 $s$ 的末尾插入 $t[m-1]$ ，也可以删除 $s[n-1]$ 或将其替换为 $t[m-1]$ 。每种操作都会减少待匹配的字符数，从而得到规模更小的子问题。
 
 也就是说，我们在字符串 $s$ 中进行的每一轮决策（编辑操作），都会使得 $s$ 和 $t$ 中剩余的待匹配字符发生变化。因此，状态为当前在 $s$ 和 $t$ 中考虑的第 $i$ 和第 $j$ 个字符，记为 $[i, j]$ 。
 
@@ -229,21 +229,21 @@ $$
 
     ```swift title="edit_distance.swift"
     /* 编辑距离：动态规划 */
-    func editDistanceDP(s: String, t: String) -> Int {
-        let n = s.utf8CString.count
-        let m = t.utf8CString.count
+    func editDistanceDP(s: [Character], t: [Character]) -> Int {
+        let n = s.count
+        let m = t.count
         var dp = Array(repeating: Array(repeating: 0, count: m + 1), count: n + 1)
         // 状态转移：首行首列
-        for i in 1 ... n {
+        for i in 1 ..< (n + 1) {
             dp[i][0] = i
         }
-        for j in 1 ... m {
+        for j in 1 ..< (m + 1) {
             dp[0][j] = j
         }
         // 状态转移：其余行和列
-        for i in 1 ... n {
-            for j in 1 ... m {
-                if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+        for i in 1 ..< (n + 1) {
+            for j in 1 ..< (m + 1) {
+                if s[i - 1] == t[j - 1] {
                     // 若两字符相等，则直接跳过此两字符
                     dp[i][j] = dp[i - 1][j - 1]
                 } else {
@@ -356,20 +356,20 @@ $$
 
     ```rust title="edit_distance.rs"
     /* 编辑距离：动态规划 */
-    fn edit_distance_dp(s: &str, t: &str) -> i32 {
+    fn edit_distance_dp(s: &[char], t: &[char]) -> i32 {
         let (n, m) = (s.len(), t.len());
         let mut dp = vec![vec![0; m + 1]; n + 1];
         // 状态转移：首行首列
         for i in 1..=n {
             dp[i][0] = i as i32;
         }
-        for j in 1..m {
+        for j in 1..=m {
             dp[0][j] = j as i32;
         }
         // 状态转移：其余行和列
         for i in 1..=n {
             for j in 1..=m {
-                if s.chars().nth(i - 1) == t.chars().nth(j - 1) {
+                if s[i - 1] == t[j - 1] {
                     // 若两字符相等，则直接跳过此两字符
                     dp[i][j] = dp[i - 1][j - 1];
                 } else {
@@ -416,6 +416,7 @@ $$
         for (int i = 0; i <= n; i++) {
             free(dp[i]);
         }
+        free(dp);
         return res;
     }
     ```
@@ -702,23 +703,23 @@ $$
 
     ```swift title="edit_distance.swift"
     /* 编辑距离：空间优化后的动态规划 */
-    func editDistanceDPComp(s: String, t: String) -> Int {
-        let n = s.utf8CString.count
-        let m = t.utf8CString.count
+    func editDistanceDPComp(s: [Character], t: [Character]) -> Int {
+        let n = s.count
+        let m = t.count
         var dp = Array(repeating: 0, count: m + 1)
         // 状态转移：首行
-        for j in 1 ... m {
+        for j in 1 ..< (m + 1) {
             dp[j] = j
         }
         // 状态转移：其余行
-        for i in 1 ... n {
+        for i in 1 ..< (n + 1) {
             // 状态转移：首列
             var leftup = dp[0] // 暂存 dp[i-1, j-1]
             dp[0] = i
             // 状态转移：其余列
-            for j in 1 ... m {
+            for j in 1 ..< (m + 1) {
                 let temp = dp[j]
-                if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+                if s[i - 1] == t[j - 1] {
                     // 若两字符相等，则直接跳过此两字符
                     dp[j] = leftup
                 } else {
@@ -837,11 +838,11 @@ $$
 
     ```rust title="edit_distance.rs"
     /* 编辑距离：空间优化后的动态规划 */
-    fn edit_distance_dp_comp(s: &str, t: &str) -> i32 {
+    fn edit_distance_dp_comp(s: &[char], t: &[char]) -> i32 {
         let (n, m) = (s.len(), t.len());
         let mut dp = vec![0; m + 1];
         // 状态转移：首行
-        for j in 1..m {
+        for j in 1..=m {
             dp[j] = j as i32;
         }
         // 状态转移：其余行
@@ -852,7 +853,7 @@ $$
             // 状态转移：其余列
             for j in 1..=m {
                 let temp = dp[j];
-                if s.chars().nth(i - 1) == t.chars().nth(j - 1) {
+                if s[i - 1] == t[j - 1] {
                     // 若两字符相等，则直接跳过此两字符
                     dp[j] = leftup;
                 } else {

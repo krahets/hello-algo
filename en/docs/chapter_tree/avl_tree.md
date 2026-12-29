@@ -2444,8 +2444,8 @@ Similarly, we extend binary search tree deletion by applying rotations from the 
 
     ```rust title="avl_tree.rs"
     /* Delete a node */
-    fn remove(&self, val: i32) {
-        Self::remove_helper(self.root.clone(), val);
+    fn remove(&mut self, val: i32) {
+        self.root = Self::remove_helper(self.root.clone(), val);
     }
 
     /* Delete a node recursively (helper method) */
@@ -2505,12 +2505,11 @@ Similarly, we extend binary search tree deletion by applying rotations from the 
     /* Delete a node */
     // Including stdio.h prevents us from using the name remove here
     void removeItem(AVLTree *tree, int val) {
-        TreeNode *root = removeHelper(tree->root, val);
+        tree->root = removeHelper(tree->root, val);
     }
 
     /* Delete a node recursively (helper function) */
     TreeNode *removeHelper(TreeNode *node, int val) {
-        TreeNode *child, *grandChild;
         if (node == NULL) {
             return NULL;
         }
@@ -2521,17 +2520,10 @@ Similarly, we extend binary search tree deletion by applying rotations from the 
             node->right = removeHelper(node->right, val);
         } else {
             if (node->left == NULL || node->right == NULL) {
-                child = node->left;
-                if (node->right != NULL) {
-                    child = node->right;
-                }
-                // No children: delete node and return
-                if (child == NULL) {
-                    return NULL;
-                } else {
-                    // One child: delete node
-                    node = child;
-                }
+                // Zero or one child
+                TreeNode *child = node->left != NULL ? node->left : node->right;
+                free(node);
+                return child;
             } else {
                 // Two children: delete the inorder successor and use it to replace the current node
                 TreeNode *temp = node->right;

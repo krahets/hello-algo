@@ -2444,8 +2444,8 @@ comments: true
 
     ```rust title="avl_tree.rs"
     /* Удаление узла */
-    fn remove(&self, val: i32) {
-        Self::remove_helper(self.root.clone(), val);
+    fn remove(&mut self, val: i32) {
+        self.root = Self::remove_helper(self.root.clone(), val);
     }
 
     /* Рекурсивное удаление узла (вспомогательный метод) */
@@ -2505,12 +2505,11 @@ comments: true
     /* Удаление узла */
     // Заголовок stdio.h уже объявляет remove, поэтому здесь это имя использовать нельзя
     void removeItem(AVLTree *tree, int val) {
-        TreeNode *root = removeHelper(tree->root, val);
+        tree->root = removeHelper(tree->root, val);
     }
 
     /* Рекурсивное удаление узла (вспомогательная функция) */
     TreeNode *removeHelper(TreeNode *node, int val) {
-        TreeNode *child, *grandChild;
         if (node == NULL) {
             return NULL;
         }
@@ -2521,17 +2520,10 @@ comments: true
             node->right = removeHelper(node->right, val);
         } else {
             if (node->left == NULL || node->right == NULL) {
-                child = node->left;
-                if (node->right != NULL) {
-                    child = node->right;
-                }
-                // Нет потомков: удалить node и завершить вызов
-                if (child == NULL) {
-                    return NULL;
-                } else {
-                    // Один потомок: удалить node
-                    node = child;
-                }
+                // Нет потомков или один потомок
+                TreeNode *child = node->left != NULL ? node->left : node->right;
+                free(node);
+                return child;
             } else {
                 // Два потомка: удалить следующий узел симметричного обхода и заменить им текущий узел
                 TreeNode *temp = node->right;

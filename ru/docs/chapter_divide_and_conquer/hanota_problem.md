@@ -108,13 +108,16 @@ comments: true
 
     def dfs(i: int, src: list[int], buf: list[int], tar: list[int]):
         """Решение задачи о ханойских башнях f(i)"""
-        # Если с src осталось перенести один диск, кладём его сразу на tar
+        # Если переносить нечего, сразу выходим
+        if i <= 0:
+            return
+        # Если нужно перенести только один диск, перекладываем его с src сразу на tar
         if i == 1:
             move(src, tar)
             return
         # Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar
         dfs(i - 1, src, tar, buf)
-        # Подзадача f(1): переносим оставшийся диск с src на tar
+        # Подзадача f(1): переносим верхний диск с src на tar
         move(src, tar)
         # Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src
         dfs(i - 1, buf, src, tar)
@@ -140,14 +143,18 @@ comments: true
 
     /* Решение задачи о ханойских башнях f(i) */
     void dfs(int i, vector<int> &src, vector<int> &buf, vector<int> &tar) {
-        // Если с src осталось перенести один диск, кладём его сразу на tar
+        // Если переносить нечего, сразу выходим
+        if (i <= 0) {
+            return;
+        }
+        // Если нужно перенести только один диск, перекладываем его с src сразу на tar
         if (i == 1) {
             move(src, tar);
             return;
         }
         // Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar
         dfs(i - 1, src, tar, buf);
-        // Подзадача f(1): переносим оставшийся диск с src на tar
+        // Подзадача f(1): переносим верхний диск с src на tar
         move(src, tar);
         // Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src
         dfs(i - 1, buf, src, tar);
@@ -174,14 +181,18 @@ comments: true
 
     /* Решение задачи о ханойских башнях f(i) */
     void dfs(int i, List<Integer> src, List<Integer> buf, List<Integer> tar) {
-        // Если с src осталось перенести один диск, кладём его сразу на tar
+        // Если переносить нечего, сразу выходим
+        if (i <= 0) {
+            return;
+        }
+        // Если нужно перенести только один диск, перекладываем его с src сразу на tar
         if (i == 1) {
             move(src, tar);
             return;
         }
         // Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar
         dfs(i - 1, src, tar, buf);
-        // Подзадача f(1): переносим оставшийся диск с src на tar
+        // Подзадача f(1): переносим верхний диск с src на tar
         move(src, tar);
         // Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src
         dfs(i - 1, buf, src, tar);
@@ -209,14 +220,18 @@ comments: true
 
     /* Решение задачи о ханойских башнях f(i) */
     void DFS(int i, List<int> src, List<int> buf, List<int> tar) {
-        // Если с src осталось перенести один диск, кладём его сразу на tar
+        // Если переносить нечего, сразу выходим
+        if (i <= 0) {
+            return;
+        }
+        // Если нужно перенести только один диск, перекладываем его с src сразу на tar
         if (i == 1) {
             Move(src, tar);
             return;
         }
         // Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar
         DFS(i - 1, src, tar, buf);
-        // Подзадача f(1): переносим оставшийся диск с src на tar
+        // Подзадача f(1): переносим верхний диск с src на tar
         Move(src, tar);
         // Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src
         DFS(i - 1, buf, src, tar);
@@ -245,14 +260,18 @@ comments: true
 
     /* Решение задачи о ханойских башнях f(i) */
     func dfsHanota(i int, src, buf, tar *list.List) {
-        // Если с src осталось перенести один диск, кладём его сразу на tar
+        // Если переносить нечего, сразу выходим
+        if i <= 0 {
+            return
+        }
+        // Если нужно перенести только один диск, перекладываем его с src сразу на tar
         if i == 1 {
             move(src, tar)
             return
         }
         // Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar
         dfsHanota(i-1, src, tar, buf)
-        // Подзадача f(1): переносим оставшийся диск с src на tar
+        // Подзадача f(1): переносим верхний диск с src на tar
         move(src, tar)
         // Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src
         dfsHanota(i-1, buf, src, tar)
@@ -279,14 +298,18 @@ comments: true
 
     /* Решение задачи о ханойских башнях f(i) */
     func dfs(i: Int, src: inout [Int], buf: inout [Int], tar: inout [Int]) {
-        // Если с src осталось перенести один диск, кладём его сразу на tar
+        // Если переносить нечего, сразу выходим
+        if i <= 0 {
+            return
+        }
+        // Если нужно перенести только один диск, перекладываем его с src сразу на tar
         if i == 1 {
             move(src: &src, tar: &tar)
             return
         }
         // Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar
         dfs(i: i - 1, src: &src, buf: &tar, tar: &buf)
-        // Подзадача f(1): переносим оставшийся диск с src на tar
+        // Подзадача f(1): переносим верхний диск с src на tar
         move(src: &src, tar: &tar)
         // Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src
         dfs(i: i - 1, src: &buf, buf: &src, tar: &tar)
@@ -314,14 +337,18 @@ comments: true
 
     /* Решение задачи о ханойских башнях f(i) */
     function dfs(i, src, buf, tar) {
-        // Если с src осталось перенести один диск, кладём его сразу на tar
+        // Если переносить нечего, сразу выходим
+        if (i <= 0) {
+            return;
+        }
+        // Если нужно перенести только один диск, перекладываем его с src сразу на tar
         if (i === 1) {
             move(src, tar);
             return;
         }
         // Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar
         dfs(i - 1, src, tar, buf);
-        // Подзадача f(1): переносим оставшийся диск с src на tar
+        // Подзадача f(1): переносим верхний диск с src на tar
         move(src, tar);
         // Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src
         dfs(i - 1, buf, src, tar);
@@ -348,14 +375,18 @@ comments: true
 
     /* Решение задачи о ханойских башнях f(i) */
     function dfs(i: number, src: number[], buf: number[], tar: number[]): void {
-        // Если с src осталось перенести один диск, кладём его сразу на tar
+        // Если переносить нечего, сразу выходим
+        if (i <= 0) {
+            return;
+        }
+        // Если нужно перенести только один диск, перекладываем его с src сразу на tar
         if (i === 1) {
             move(src, tar);
             return;
         }
         // Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar
         dfs(i - 1, src, tar, buf);
-        // Подзадача f(1): переносим оставшийся диск с src на tar
+        // Подзадача f(1): переносим верхний диск с src на tar
         move(src, tar);
         // Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src
         dfs(i - 1, buf, src, tar);
@@ -382,14 +413,18 @@ comments: true
 
     /* Решение задачи о ханойских башнях f(i) */
     void dfs(int i, List<int> src, List<int> buf, List<int> tar) {
-      // Если с src осталось перенести один диск, кладём его сразу на tar
+      // Если переносить нечего, сразу выходим
+      if (i <= 0) {
+        return;
+      }
+      // Если нужно перенести только один диск, перекладываем его с src сразу на tar
       if (i == 1) {
         move(src, tar);
         return;
       }
       // Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar
       dfs(i - 1, src, tar, buf);
-      // Подзадача f(1): переносим оставшийся диск с src на tar
+      // Подзадача f(1): переносим верхний диск с src на tar
       move(src, tar);
       // Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src
       dfs(i - 1, buf, src, tar);
@@ -416,14 +451,18 @@ comments: true
 
     /* Решение задачи о ханойских башнях f(i) */
     fn dfs(i: i32, src: &mut Vec<i32>, buf: &mut Vec<i32>, tar: &mut Vec<i32>) {
-        // Если с src осталось перенести один диск, кладём его сразу на tar
+        // Если переносить нечего, сразу выходим
+        if i <= 0 {
+            return;
+        }
+        // Если нужно перенести только один диск, перекладываем его с src сразу на tar
         if i == 1 {
             move_pan(src, tar);
             return;
         }
         // Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar
         dfs(i - 1, src, tar, buf);
-        // Подзадача f(1): переносим оставшийся диск с src на tar
+        // Подзадача f(1): переносим верхний диск с src на tar
         move_pan(src, tar);
         // Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src
         dfs(i - 1, buf, src, tar);
@@ -453,14 +492,18 @@ comments: true
 
     /* Решение задачи о ханойских башнях f(i) */
     void dfs(int i, int *src, int *srcSize, int *buf, int *bufSize, int *tar, int *tarSize) {
-        // Если с src осталось перенести один диск, кладём его сразу на tar
+        // Если переносить нечего, сразу выходим
+        if (i <= 0) {
+            return;
+        }
+        // Если нужно перенести только один диск, перекладываем его с src сразу на tar
         if (i == 1) {
             move(src, srcSize, tar, tarSize);
             return;
         }
         // Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar
         dfs(i - 1, src, srcSize, tar, tarSize, buf, bufSize);
-        // Подзадача f(1): переносим оставшийся диск с src на tar
+        // Подзадача f(1): переносим верхний диск с src на tar
         move(src, srcSize, tar, tarSize);
         // Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src
         dfs(i - 1, buf, bufSize, src, srcSize, tar, tarSize);
@@ -486,14 +529,18 @@ comments: true
 
     /* Решение задачи о ханойских башнях f(i) */
     fun dfs(i: Int, src: MutableList<Int>, buf: MutableList<Int>, tar: MutableList<Int>) {
-        // Если с src осталось перенести один диск, кладём его сразу на tar
+        // Если переносить нечего, сразу выходим
+        if (i <= 0) {
+            return
+        }
+        // Если нужно перенести только один диск, перекладываем его с src сразу на tar
         if (i == 1) {
             move(src, tar)
             return
         }
         // Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar
         dfs(i - 1, src, tar, buf)
-        // Подзадача f(1): переносим оставшийся диск с src на tar
+        // Подзадача f(1): переносим верхний диск с src на tar
         move(src, tar)
         // Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src
         dfs(i - 1, buf, src, tar)
@@ -520,7 +567,11 @@ comments: true
 
     ### Решение задачи о ханойских башнях f(i) ###
     def dfs(i, src, buf, tar)
-      # Если с src осталось перенести один диск, кладём его сразу на tar
+      # Если переносить нечего, сразу выходим
+      if i <= 0
+        return
+      end
+      # Если нужно перенести только один диск, перекладываем его с src сразу на tar
       if i == 1
         move(src, tar)
         return
@@ -528,7 +579,7 @@ comments: true
 
       # Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar
       dfs(i - 1, src, tar, buf)
-      # Подзадача f(1): переносим оставшийся диск с src на tar
+      # Подзадача f(1): переносим верхний диск с src на tar
       move(src, tar)
       # Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src
       dfs(i - 1, buf, src, tar)
@@ -544,10 +595,10 @@ comments: true
 
 ??? pythontutor "Визуализация выполнения"
 
-    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="Визуализация выполнения" src="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%22%22%22%0A%20%20%20%20%23%20%D0%A1%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D0%BC%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B8%D1%81%D0%BA%20%D1%81%20src%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%D0%9A%D0%BB%D0%B0%D0%B4%D1%91%D0%BC%20%D0%B4%D0%B8%D1%81%D0%BA%20%D0%BD%D0%B0%20%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D1%83%20tar%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BE%20%D1%85%D0%B0%D0%BD%D0%BE%D0%B9%D1%81%D0%BA%D0%B8%D1%85%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F%D1%85%20f%28i%29%22%22%22%0A%20%20%20%20%23%20%D0%95%D1%81%D0%BB%D0%B8%20%D1%81%20src%20%D0%BE%D1%81%D1%82%D0%B0%D0%BB%D0%BE%D1%81%D1%8C%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%B5%D1%81%D1%82%D0%B8%20%D0%BE%D0%B4%D0%B8%D0%BD%20%D0%B4%D0%B8%D1%81%D0%BA,%20%D0%BA%D0%BB%D0%B0%D0%B4%D1%91%D0%BC%20%D0%B5%D0%B3%D0%BE%20%D1%81%D1%80%D0%B0%D0%B7%D1%83%20%D0%BD%D0%B0%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%28i-1%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20i-1%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20src%20%D0%BD%D0%B0%20buf%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20tar%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%281%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D1%88%D0%B8%D0%B9%D1%81%D1%8F%20%D0%B4%D0%B8%D1%81%D0%BA%20%D1%81%20src%20%D0%BD%D0%B0%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%28i-1%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20i-1%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20buf%20%D0%BD%D0%B0%20tar%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20src%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BE%20%D1%85%D0%B0%D0%BD%D0%BE%D0%B9%D1%81%D0%BA%D0%B8%D1%85%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F%D1%85%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20n%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20A%20%D0%BD%D0%B0%20C%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20B%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%20%D1%81%D0%BF%D0%B8%D1%81%D0%BA%D0%B0%20%D1%81%D0%BE%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D1%83%D0%B5%D1%82%20%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D0%B5%20%D1%81%D1%82%D0%B5%D1%80%D0%B6%D0%BD%D1%8F%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%D0%98%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B5%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B0%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=12&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
-    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%22%22%22%0A%20%20%20%20%23%20%D0%A1%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D0%BC%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B8%D1%81%D0%BA%20%D1%81%20src%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%D0%9A%D0%BB%D0%B0%D0%B4%D1%91%D0%BC%20%D0%B4%D0%B8%D1%81%D0%BA%20%D0%BD%D0%B0%20%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D1%83%20tar%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BE%20%D1%85%D0%B0%D0%BD%D0%BE%D0%B9%D1%81%D0%BA%D0%B8%D1%85%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F%D1%85%20f%28i%29%22%22%22%0A%20%20%20%20%23%20%D0%95%D1%81%D0%BB%D0%B8%20%D1%81%20src%20%D0%BE%D1%81%D1%82%D0%B0%D0%BB%D0%BE%D1%81%D1%8C%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%B5%D1%81%D1%82%D0%B8%20%D0%BE%D0%B4%D0%B8%D0%BD%20%D0%B4%D0%B8%D1%81%D0%BA,%20%D0%BA%D0%BB%D0%B0%D0%B4%D1%91%D0%BC%20%D0%B5%D0%B3%D0%BE%20%D1%81%D1%80%D0%B0%D0%B7%D1%83%20%D0%BD%D0%B0%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%28i-1%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20i-1%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20src%20%D0%BD%D0%B0%20buf%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20tar%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%281%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D1%88%D0%B8%D0%B9%D1%81%D1%8F%20%D0%B4%D0%B8%D1%81%D0%BA%20%D1%81%20src%20%D0%BD%D0%B0%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%28i-1%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20i-1%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20buf%20%D0%BD%D0%B0%20tar%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20src%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BE%20%D1%85%D0%B0%D0%BD%D0%BE%D0%B9%D1%81%D0%BA%D0%B8%D1%85%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F%D1%85%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20n%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20A%20%D0%BD%D0%B0%20C%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20B%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%20%D1%81%D0%BF%D0%B8%D1%81%D0%BA%D0%B0%20%D1%81%D0%BE%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D1%83%D0%B5%D1%82%20%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D0%B5%20%D1%81%D1%82%D0%B5%D1%80%D0%B6%D0%BD%D1%8F%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%D0%98%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B5%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B0%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=12&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">Во весь экран ></a></div>
+    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="Визуализация выполнения" src="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%22%22%22%0A%20%20%20%20%23%20%D0%A1%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D0%BC%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B8%D1%81%D0%BA%20%D1%81%20src%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%D0%9A%D0%BB%D0%B0%D0%B4%D1%91%D0%BC%20%D0%B4%D0%B8%D1%81%D0%BA%20%D0%BD%D0%B0%20%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D1%83%20tar%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BE%20%D1%85%D0%B0%D0%BD%D0%BE%D0%B9%D1%81%D0%BA%D0%B8%D1%85%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F%D1%85%20f%28i%29%22%22%22%0A%20%20%20%20%23%20%D0%95%D1%81%D0%BB%D0%B8%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B5%D1%87%D0%B5%D0%B3%D0%BE,%20%D1%81%D1%80%D0%B0%D0%B7%D1%83%20%D0%B2%D1%8B%D1%85%D0%BE%D0%B4%D0%B8%D0%BC%0A%20%20%20%20if%20i%20%3C%3D%200%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%D0%95%D1%81%D0%BB%D0%B8%20%D0%BD%D1%83%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%B5%D1%81%D1%82%D0%B8%20%D1%82%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BE%D0%B4%D0%B8%D0%BD%20%D0%B4%D0%B8%D1%81%D0%BA,%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%B4%D1%8B%D0%B2%D0%B0%D0%B5%D0%BC%20%D0%B5%D0%B3%D0%BE%20%D1%81%20src%20%D1%81%D1%80%D0%B0%D0%B7%D1%83%20%D0%BD%D0%B0%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%28i-1%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20i-1%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20src%20%D0%BD%D0%B0%20buf%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20tar%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%281%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B8%D1%81%D0%BA%20%D1%81%20src%20%D0%BD%D0%B0%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%28i-1%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20i-1%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20buf%20%D0%BD%D0%B0%20tar%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20src%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BE%20%D1%85%D0%B0%D0%BD%D0%BE%D0%B9%D1%81%D0%BA%D0%B8%D1%85%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F%D1%85%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20n%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20A%20%D0%BD%D0%B0%20C%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20B%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%20%D1%81%D0%BF%D0%B8%D1%81%D0%BA%D0%B0%20%D1%81%D0%BE%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D1%83%D0%B5%D1%82%20%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D0%B5%20%D1%81%D1%82%D0%B5%D1%80%D0%B6%D0%BD%D1%8F%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%D0%98%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B5%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B0%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=12&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
+    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%22%22%22%0A%20%20%20%20%23%20%D0%A1%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D0%BC%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B8%D1%81%D0%BA%20%D1%81%20src%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%D0%9A%D0%BB%D0%B0%D0%B4%D1%91%D0%BC%20%D0%B4%D0%B8%D1%81%D0%BA%20%D0%BD%D0%B0%20%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D1%83%20tar%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BE%20%D1%85%D0%B0%D0%BD%D0%BE%D0%B9%D1%81%D0%BA%D0%B8%D1%85%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F%D1%85%20f%28i%29%22%22%22%0A%20%20%20%20%23%20%D0%95%D1%81%D0%BB%D0%B8%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B5%D1%87%D0%B5%D0%B3%D0%BE,%20%D1%81%D1%80%D0%B0%D0%B7%D1%83%20%D0%B2%D1%8B%D1%85%D0%BE%D0%B4%D0%B8%D0%BC%0A%20%20%20%20if%20i%20%3C%3D%200%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%D0%95%D1%81%D0%BB%D0%B8%20%D0%BD%D1%83%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%B5%D1%81%D1%82%D0%B8%20%D1%82%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BE%D0%B4%D0%B8%D0%BD%20%D0%B4%D0%B8%D1%81%D0%BA,%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%B4%D1%8B%D0%B2%D0%B0%D0%B5%D0%BC%20%D0%B5%D0%B3%D0%BE%20%D1%81%20src%20%D1%81%D1%80%D0%B0%D0%B7%D1%83%20%D0%BD%D0%B0%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%28i-1%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20i-1%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20src%20%D0%BD%D0%B0%20buf%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20tar%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%281%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B8%D1%81%D0%BA%20%D1%81%20src%20%D0%BD%D0%B0%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%28i-1%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20i-1%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20buf%20%D0%BD%D0%B0%20tar%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20src%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BE%20%D1%85%D0%B0%D0%BD%D0%BE%D0%B9%D1%81%D0%BA%D0%B8%D1%85%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F%D1%85%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20n%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20A%20%D0%BD%D0%B0%20C%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20B%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%20%D1%81%D0%BF%D0%B8%D1%81%D0%BA%D0%B0%20%D1%81%D0%BE%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D1%83%D0%B5%D1%82%20%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D0%B5%20%D1%81%D1%82%D0%B5%D1%80%D0%B6%D0%BD%D1%8F%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%D0%98%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B5%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B0%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=12&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">Во весь экран ></a></div>
 
-Задача о ханойских башнях порождает дерево рекурсии высоты $n$, показанное на рисунке. Каждый узел представляет подзадачу и соответствует вызову `dfs()`. **Временная сложность составляет $O(2^n)$, а пространственная — $O(n)$**.
+Каждый узел дерева рекурсии на рисунке представляет подзадачу. Для $n$ дисков требуется $2^n-1$ перемещений, а глубина рекурсии равна $n$. **Временная сложность составляет $O(2^n)$, а пространственная — $O(n)$**.
 
 ![Дерево рекурсии для ханойских башен](hanota_problem.assets/hanota_recursive_tree.svg){ class="animation-figure" }
 

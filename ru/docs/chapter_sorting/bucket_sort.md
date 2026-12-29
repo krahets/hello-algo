@@ -367,6 +367,8 @@ comments: true
             // Освободить память
             free(buckets[i]);
         }
+        free(buckets);
+        free(sizes);
     }
     ```
 

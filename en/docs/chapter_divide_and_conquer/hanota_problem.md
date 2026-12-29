@@ -108,13 +108,16 @@ The recursive function `dfs(i, src, buf, tar)` moves the top $i$ disks from peg 
 
     def dfs(i: int, src: list[int], buf: list[int], tar: list[int]):
         """Solve Tower of Hanoi subproblem f(i)"""
-        # If only one disk remains on src, move it directly to tar
+        # If there are no disks to move, return immediately
+        if i <= 0:
+            return
+        # If only one disk needs to be moved, move it directly from src to tar
         if i == 1:
             move(src, tar)
             return
         # Subproblem f(i-1): move the top i-1 disks from src to buf using tar
         dfs(i - 1, src, tar, buf)
-        # Subproblem f(1): move the remaining disk from src to tar
+        # Subproblem f(1): move the top disk from src to tar
         move(src, tar)
         # Subproblem f(i-1): move the top i-1 disks from buf to tar using src
         dfs(i - 1, buf, src, tar)
@@ -140,14 +143,18 @@ The recursive function `dfs(i, src, buf, tar)` moves the top $i$ disks from peg 
 
     /* Solve Tower of Hanoi subproblem f(i) */
     void dfs(int i, vector<int> &src, vector<int> &buf, vector<int> &tar) {
-        // If only one disk remains on src, move it directly to tar
+        // If there are no disks to move, return immediately
+        if (i <= 0) {
+            return;
+        }
+        // If only one disk needs to be moved, move it directly from src to tar
         if (i == 1) {
             move(src, tar);
             return;
         }
         // Subproblem f(i-1): move the top i-1 disks from src to buf using tar
         dfs(i - 1, src, tar, buf);
-        // Subproblem f(1): move the remaining disk from src to tar
+        // Subproblem f(1): move the top disk from src to tar
         move(src, tar);
         // Subproblem f(i-1): move the top i-1 disks from buf to tar using src
         dfs(i - 1, buf, src, tar);
@@ -174,14 +181,18 @@ The recursive function `dfs(i, src, buf, tar)` moves the top $i$ disks from peg 
 
     /* Solve Tower of Hanoi subproblem f(i) */
     void dfs(int i, List<Integer> src, List<Integer> buf, List<Integer> tar) {
-        // If only one disk remains on src, move it directly to tar
+        // If there are no disks to move, return immediately
+        if (i <= 0) {
+            return;
+        }
+        // If only one disk needs to be moved, move it directly from src to tar
         if (i == 1) {
             move(src, tar);
             return;
         }
         // Subproblem f(i-1): move the top i-1 disks from src to buf using tar
         dfs(i - 1, src, tar, buf);
-        // Subproblem f(1): move the remaining disk from src to tar
+        // Subproblem f(1): move the top disk from src to tar
         move(src, tar);
         // Subproblem f(i-1): move the top i-1 disks from buf to tar using src
         dfs(i - 1, buf, src, tar);
@@ -209,14 +220,18 @@ The recursive function `dfs(i, src, buf, tar)` moves the top $i$ disks from peg 
 
     /* Solve Tower of Hanoi subproblem f(i) */
     void DFS(int i, List<int> src, List<int> buf, List<int> tar) {
-        // If only one disk remains on src, move it directly to tar
+        // If there are no disks to move, return immediately
+        if (i <= 0) {
+            return;
+        }
+        // If only one disk needs to be moved, move it directly from src to tar
         if (i == 1) {
             Move(src, tar);
             return;
         }
         // Subproblem f(i-1): move the top i-1 disks from src to buf using tar
         DFS(i - 1, src, tar, buf);
-        // Subproblem f(1): move the remaining disk from src to tar
+        // Subproblem f(1): move the top disk from src to tar
         Move(src, tar);
         // Subproblem f(i-1): move the top i-1 disks from buf to tar using src
         DFS(i - 1, buf, src, tar);
@@ -245,14 +260,18 @@ The recursive function `dfs(i, src, buf, tar)` moves the top $i$ disks from peg 
 
     /* Solve Tower of Hanoi subproblem f(i) */
     func dfsHanota(i int, src, buf, tar *list.List) {
-        // If only one disk remains on src, move it directly to tar
+        // If there are no disks to move, return immediately
+        if i <= 0 {
+            return
+        }
+        // If only one disk needs to be moved, move it directly from src to tar
         if i == 1 {
             move(src, tar)
             return
         }
         // Subproblem f(i-1): move the top i-1 disks from src to buf using tar
         dfsHanota(i-1, src, tar, buf)
-        // Subproblem f(1): move the remaining disk from src to tar
+        // Subproblem f(1): move the top disk from src to tar
         move(src, tar)
         // Subproblem f(i-1): move the top i-1 disks from buf to tar using src
         dfsHanota(i-1, buf, src, tar)
@@ -279,14 +298,18 @@ The recursive function `dfs(i, src, buf, tar)` moves the top $i$ disks from peg 
 
     /* Solve Tower of Hanoi subproblem f(i) */
     func dfs(i: Int, src: inout [Int], buf: inout [Int], tar: inout [Int]) {
-        // If only one disk remains on src, move it directly to tar
+        // If there are no disks to move, return immediately
+        if i <= 0 {
+            return
+        }
+        // If only one disk needs to be moved, move it directly from src to tar
         if i == 1 {
             move(src: &src, tar: &tar)
             return
         }
         // Subproblem f(i-1): move the top i-1 disks from src to buf using tar
         dfs(i: i - 1, src: &src, buf: &tar, tar: &buf)
-        // Subproblem f(1): move the remaining disk from src to tar
+        // Subproblem f(1): move the top disk from src to tar
         move(src: &src, tar: &tar)
         // Subproblem f(i-1): move the top i-1 disks from buf to tar using src
         dfs(i: i - 1, src: &buf, buf: &src, tar: &tar)
@@ -314,14 +337,18 @@ The recursive function `dfs(i, src, buf, tar)` moves the top $i$ disks from peg 
 
     /* Solve Tower of Hanoi subproblem f(i) */
     function dfs(i, src, buf, tar) {
-        // If only one disk remains on src, move it directly to tar
+        // If there are no disks to move, return immediately
+        if (i <= 0) {
+            return;
+        }
+        // If only one disk needs to be moved, move it directly from src to tar
         if (i === 1) {
             move(src, tar);
             return;
         }
         // Subproblem f(i-1): move the top i-1 disks from src to buf using tar
         dfs(i - 1, src, tar, buf);
-        // Subproblem f(1): move the remaining disk from src to tar
+        // Subproblem f(1): move the top disk from src to tar
         move(src, tar);
         // Subproblem f(i-1): move the top i-1 disks from buf to tar using src
         dfs(i - 1, buf, src, tar);
@@ -348,14 +375,18 @@ The recursive function `dfs(i, src, buf, tar)` moves the top $i$ disks from peg 
 
     /* Solve Tower of Hanoi subproblem f(i) */
     function dfs(i: number, src: number[], buf: number[], tar: number[]): void {
-        // If only one disk remains on src, move it directly to tar
+        // If there are no disks to move, return immediately
+        if (i <= 0) {
+            return;
+        }
+        // If only one disk needs to be moved, move it directly from src to tar
         if (i === 1) {
             move(src, tar);
             return;
         }
         // Subproblem f(i-1): move the top i-1 disks from src to buf using tar
         dfs(i - 1, src, tar, buf);
-        // Subproblem f(1): move the remaining disk from src to tar
+        // Subproblem f(1): move the top disk from src to tar
         move(src, tar);
         // Subproblem f(i-1): move the top i-1 disks from buf to tar using src
         dfs(i - 1, buf, src, tar);
@@ -382,14 +413,18 @@ The recursive function `dfs(i, src, buf, tar)` moves the top $i$ disks from peg 
 
     /* Solve Tower of Hanoi subproblem f(i) */
     void dfs(int i, List<int> src, List<int> buf, List<int> tar) {
-      // If only one disk remains on src, move it directly to tar
+      // If there are no disks to move, return immediately
+      if (i <= 0) {
+        return;
+      }
+      // If only one disk needs to be moved, move it directly from src to tar
       if (i == 1) {
         move(src, tar);
         return;
       }
       // Subproblem f(i-1): move the top i-1 disks from src to buf using tar
       dfs(i - 1, src, tar, buf);
-      // Subproblem f(1): move the remaining disk from src to tar
+      // Subproblem f(1): move the top disk from src to tar
       move(src, tar);
       // Subproblem f(i-1): move the top i-1 disks from buf to tar using src
       dfs(i - 1, buf, src, tar);
@@ -416,14 +451,18 @@ The recursive function `dfs(i, src, buf, tar)` moves the top $i$ disks from peg 
 
     /* Solve Tower of Hanoi subproblem f(i) */
     fn dfs(i: i32, src: &mut Vec<i32>, buf: &mut Vec<i32>, tar: &mut Vec<i32>) {
-        // If only one disk remains on src, move it directly to tar
+        // If there are no disks to move, return immediately
+        if i <= 0 {
+            return;
+        }
+        // If only one disk needs to be moved, move it directly from src to tar
         if i == 1 {
             move_pan(src, tar);
             return;
         }
         // Subproblem f(i-1): move the top i-1 disks from src to buf using tar
         dfs(i - 1, src, tar, buf);
-        // Subproblem f(1): move the remaining disk from src to tar
+        // Subproblem f(1): move the top disk from src to tar
         move_pan(src, tar);
         // Subproblem f(i-1): move the top i-1 disks from buf to tar using src
         dfs(i - 1, buf, src, tar);
@@ -453,14 +492,18 @@ The recursive function `dfs(i, src, buf, tar)` moves the top $i$ disks from peg 
 
     /* Solve Tower of Hanoi subproblem f(i) */
     void dfs(int i, int *src, int *srcSize, int *buf, int *bufSize, int *tar, int *tarSize) {
-        // If only one disk remains on src, move it directly to tar
+        // If there are no disks to move, return immediately
+        if (i <= 0) {
+            return;
+        }
+        // If only one disk needs to be moved, move it directly from src to tar
         if (i == 1) {
             move(src, srcSize, tar, tarSize);
             return;
         }
         // Subproblem f(i-1): move the top i-1 disks from src to buf using tar
         dfs(i - 1, src, srcSize, tar, tarSize, buf, bufSize);
-        // Subproblem f(1): move the remaining disk from src to tar
+        // Subproblem f(1): move the top disk from src to tar
         move(src, srcSize, tar, tarSize);
         // Subproblem f(i-1): move the top i-1 disks from buf to tar using src
         dfs(i - 1, buf, bufSize, src, srcSize, tar, tarSize);
@@ -486,14 +529,18 @@ The recursive function `dfs(i, src, buf, tar)` moves the top $i$ disks from peg 
 
     /* Solve Tower of Hanoi subproblem f(i) */
     fun dfs(i: Int, src: MutableList<Int>, buf: MutableList<Int>, tar: MutableList<Int>) {
-        // If only one disk remains on src, move it directly to tar
+        // If there are no disks to move, return immediately
+        if (i <= 0) {
+            return
+        }
+        // If only one disk needs to be moved, move it directly from src to tar
         if (i == 1) {
             move(src, tar)
             return
         }
         // Subproblem f(i-1): move the top i-1 disks from src to buf using tar
         dfs(i - 1, src, tar, buf)
-        // Subproblem f(1): move the remaining disk from src to tar
+        // Subproblem f(1): move the top disk from src to tar
         move(src, tar)
         // Subproblem f(i-1): move the top i-1 disks from buf to tar using src
         dfs(i - 1, buf, src, tar)
@@ -520,7 +567,11 @@ The recursive function `dfs(i, src, buf, tar)` moves the top $i$ disks from peg 
 
     ### Solve Tower of Hanoi subproblem f(i) ###
     def dfs(i, src, buf, tar)
-      # If only one disk remains on src, move it directly to tar
+      # If there are no disks to move, return immediately
+      if i <= 0
+        return
+      end
+      # If only one disk needs to be moved, move it directly from src to tar
       if i == 1
         move(src, tar)
         return
@@ -528,7 +579,7 @@ The recursive function `dfs(i, src, buf, tar)` moves the top $i$ disks from peg 
 
       # Subproblem f(i-1): move the top i-1 disks from src to buf using tar
       dfs(i - 1, src, tar, buf)
-      # Subproblem f(1): move the remaining disk from src to tar
+      # Subproblem f(1): move the top disk from src to tar
       move(src, tar)
       # Subproblem f(i-1): move the top i-1 disks from buf to tar using src
       dfs(i - 1, buf, src, tar)
@@ -544,10 +595,10 @@ The recursive function `dfs(i, src, buf, tar)` moves the top $i$ disks from peg 
 
 ??? pythontutor "Visualize execution"
 
-    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="Visualize execution" src="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22Move%20one%20disk%22%22%22%0A%20%20%20%20%23%20Take%20a%20disk%20from%20the%20top%20of%20src%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20Place%20the%20disk%20on%20top%20of%20tar%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22Solve%20Tower%20of%20Hanoi%20subproblem%20f%28i%29%22%22%22%0A%20%20%20%20%23%20If%20only%20one%20disk%20remains%20on%20src,%20move%20it%20directly%20to%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20Subproblem%20f%28i-1%29%3A%20move%20the%20top%20i-1%20disks%20from%20src%20to%20buf%20using%20tar%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20Subproblem%20f%281%29%3A%20move%20the%20remaining%20disk%20from%20src%20to%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20Subproblem%20f%28i-1%29%3A%20move%20the%20top%20i-1%20disks%20from%20buf%20to%20tar%20using%20src%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22Solve%20the%20Tower%20of%20Hanoi%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20Move%20the%20top%20n%20disks%20from%20A%20to%20C%20using%20B%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20The%20end%20of%20the%20list%20is%20the%20top%20of%20the%20peg%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22Initial%20state%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22After%20moving%20the%20disks%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=12&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
-    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22Move%20one%20disk%22%22%22%0A%20%20%20%20%23%20Take%20a%20disk%20from%20the%20top%20of%20src%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20Place%20the%20disk%20on%20top%20of%20tar%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22Solve%20Tower%20of%20Hanoi%20subproblem%20f%28i%29%22%22%22%0A%20%20%20%20%23%20If%20only%20one%20disk%20remains%20on%20src,%20move%20it%20directly%20to%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20Subproblem%20f%28i-1%29%3A%20move%20the%20top%20i-1%20disks%20from%20src%20to%20buf%20using%20tar%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20Subproblem%20f%281%29%3A%20move%20the%20remaining%20disk%20from%20src%20to%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20Subproblem%20f%28i-1%29%3A%20move%20the%20top%20i-1%20disks%20from%20buf%20to%20tar%20using%20src%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22Solve%20the%20Tower%20of%20Hanoi%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20Move%20the%20top%20n%20disks%20from%20A%20to%20C%20using%20B%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20The%20end%20of%20the%20list%20is%20the%20top%20of%20the%20peg%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22Initial%20state%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22After%20moving%20the%20disks%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=12&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">View full screen ></a></div>
+    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="Visualize execution" src="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22Move%20one%20disk%22%22%22%0A%20%20%20%20%23%20Take%20a%20disk%20from%20the%20top%20of%20src%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20Place%20the%20disk%20on%20top%20of%20tar%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22Solve%20Tower%20of%20Hanoi%20subproblem%20f%28i%29%22%22%22%0A%20%20%20%20%23%20If%20there%20are%20no%20disks%20to%20move,%20return%20immediately%0A%20%20%20%20if%20i%20%3C%3D%200%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20If%20only%20one%20disk%20needs%20to%20be%20moved,%20move%20it%20directly%20from%20src%20to%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20Subproblem%20f%28i-1%29%3A%20move%20the%20top%20i-1%20disks%20from%20src%20to%20buf%20using%20tar%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20Subproblem%20f%281%29%3A%20move%20the%20top%20disk%20from%20src%20to%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20Subproblem%20f%28i-1%29%3A%20move%20the%20top%20i-1%20disks%20from%20buf%20to%20tar%20using%20src%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22Solve%20the%20Tower%20of%20Hanoi%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20Move%20the%20top%20n%20disks%20from%20A%20to%20C%20using%20B%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20The%20end%20of%20the%20list%20is%20the%20top%20of%20the%20peg%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22Initial%20state%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22After%20moving%20the%20disks%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=12&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
+    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22Move%20one%20disk%22%22%22%0A%20%20%20%20%23%20Take%20a%20disk%20from%20the%20top%20of%20src%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20Place%20the%20disk%20on%20top%20of%20tar%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22Solve%20Tower%20of%20Hanoi%20subproblem%20f%28i%29%22%22%22%0A%20%20%20%20%23%20If%20there%20are%20no%20disks%20to%20move,%20return%20immediately%0A%20%20%20%20if%20i%20%3C%3D%200%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20If%20only%20one%20disk%20needs%20to%20be%20moved,%20move%20it%20directly%20from%20src%20to%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20Subproblem%20f%28i-1%29%3A%20move%20the%20top%20i-1%20disks%20from%20src%20to%20buf%20using%20tar%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20Subproblem%20f%281%29%3A%20move%20the%20top%20disk%20from%20src%20to%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20Subproblem%20f%28i-1%29%3A%20move%20the%20top%20i-1%20disks%20from%20buf%20to%20tar%20using%20src%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22Solve%20the%20Tower%20of%20Hanoi%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20Move%20the%20top%20n%20disks%20from%20A%20to%20C%20using%20B%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20The%20end%20of%20the%20list%20is%20the%20top%20of%20the%20peg%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22Initial%20state%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22After%20moving%20the%20disks%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=12&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">View full screen ></a></div>
 
-The figure shows the Tower of Hanoi recursion tree, which has height $n$. Each node represents a subproblem and corresponds to a call to `dfs()`. **The time complexity is therefore $O(2^n)$ and the space complexity is $O(n)$**.
+Each node in the recursion tree below represents a subproblem. Solving the puzzle for $n$ disks takes $2^n-1$ moves, and the recursion depth is $n$. **The time complexity is therefore $O(2^n)$ and the space complexity is $O(n)$**.
 
 ![Recursion tree for the Tower of Hanoi](hanota_problem.assets/hanota_recursive_tree.svg){ class="animation-figure" }
 

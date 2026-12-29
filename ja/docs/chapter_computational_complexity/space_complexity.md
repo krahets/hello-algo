@@ -71,7 +71,7 @@ comments: true
     int algorithm(int n) {        // 入力データ
         const int a = 0;          // 一時データ（定数）
         int b = 0;                // 一時データ（変数）
-        Node* node = new Node(0); // 一時データ（オブジェクト）
+        Node node(0);             // 一時データ（オブジェクト）
         int c = func();           // スタックフレームの領域（関数呼び出し）
         return a + b + c;         // 出力データ
     }
@@ -1116,8 +1116,7 @@ $$
         const int a = 0;
         int b = 0;
         int nums[1000];
-        ListNode *node = newListNode(0);
-        free(node);
+        ListNode node = {0, NULL};
         // ループ内の変数が使う領域は O(1)
         for (int i = 0; i < n; i++) {
             int c = 0;

@@ -8,7 +8,7 @@ comments: true
 
 !!! question
 
-    두 문자열 $s$와 $t$이 주어질 때 $s$를 $t$로 바꾸는 데 필요한 최소 편집 횟수를 반환하라.
+    영어 소문자로만 이루어진 두 문자열 $s$와 $t$가 주어질 때 $s$를 $t$로 바꾸는 데 필요한 최소 편집 횟수를 반환하라.
     
     문자열에 허용되는 편집은 세 가지다. 문자 하나를 삽입하거나 삭제하거나 임의의 다른 문자로 교체할 수 있다.
 
@@ -37,7 +37,7 @@ comments: true
 부분 문제를 구성하려면 편집할 때마다 문제의 크기가 줄어들어야 한다. 문자열 $s$와 $t$의 길이를 각각 $n$과 $m$이라 하고, 먼저 두 문자열의 마지막 문자 $s[n-1]$과 $t[m-1]$을 살펴보자.
 
 - $s[n-1]$과 $t[m-1]$이 같으면 두 문자를 건너뛰고 바로 $s[n-2]$와 $t[m-2]$를 살펴볼 수 있다.
-- $s[n-1]$과 $t[m-1]$이 다르면 $s$를 한 번 편집해(삽입, 삭제, 교체) 두 문자열의 끝을 맞춘다. 그러면 일치하는 문자를 건너뛰고 더 작은 문제를 다룰 수 있다.
+- $s[n-1]$과 $t[m-1]$이 다르면 $s$의 끝에 $t[m-1]$을 삽입하거나, $s[n-1]$을 삭제하거나 $t[m-1]$로 교체할 수 있다. 어느 연산을 선택해도 맞춰야 할 문자가 줄어들어 더 작은 부분 문제가 남는다.
 
 즉, 문자열 $s$에 대해 내리는 매번의 결정(편집 연산)에 따라 $s$와 $t$에서 아직 맞춰야 할 문자가 달라진다. 따라서 $s$의 $i$번째 문자와 $t$의 $j$번째 문자를 현재 고려하는 상태를 $[i, j]$로 나타낸다.
 
@@ -229,21 +229,21 @@ $$
 
     ```swift title="edit_distance.swift"
     /* 편집 거리: 동적 계획법 */
-    func editDistanceDP(s: String, t: String) -> Int {
-        let n = s.utf8CString.count
-        let m = t.utf8CString.count
+    func editDistanceDP(s: [Character], t: [Character]) -> Int {
+        let n = s.count
+        let m = t.count
         var dp = Array(repeating: Array(repeating: 0, count: m + 1), count: n + 1)
         // 상태 전이: 첫 행과 첫 열
-        for i in 1 ... n {
+        for i in 1 ..< (n + 1) {
             dp[i][0] = i
         }
-        for j in 1 ... m {
+        for j in 1 ..< (m + 1) {
             dp[0][j] = j
         }
         // 상태 전이: 나머지 행과 열
-        for i in 1 ... n {
-            for j in 1 ... m {
-                if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+        for i in 1 ..< (n + 1) {
+            for j in 1 ..< (m + 1) {
+                if s[i - 1] == t[j - 1] {
                     // 두 문자가 같으면 둘 다 건너뛴다
                     dp[i][j] = dp[i - 1][j - 1]
                 } else {
@@ -356,20 +356,20 @@ $$
 
     ```rust title="edit_distance.rs"
     /* 편집 거리: 동적 계획법 */
-    fn edit_distance_dp(s: &str, t: &str) -> i32 {
+    fn edit_distance_dp(s: &[char], t: &[char]) -> i32 {
         let (n, m) = (s.len(), t.len());
         let mut dp = vec![vec![0; m + 1]; n + 1];
         // 상태 전이: 첫 행과 첫 열
         for i in 1..=n {
             dp[i][0] = i as i32;
         }
-        for j in 1..m {
+        for j in 1..=m {
             dp[0][j] = j as i32;
         }
         // 상태 전이: 나머지 행과 열
         for i in 1..=n {
             for j in 1..=m {
-                if s.chars().nth(i - 1) == t.chars().nth(j - 1) {
+                if s[i - 1] == t[j - 1] {
                     // 두 문자가 같으면 둘 다 건너뛴다
                     dp[i][j] = dp[i - 1][j - 1];
                 } else {
@@ -416,6 +416,7 @@ $$
         for (int i = 0; i <= n; i++) {
             free(dp[i]);
         }
+        free(dp);
         return res;
     }
     ```
@@ -702,23 +703,23 @@ $dp[i,j]$는 위쪽 $dp[i-1, j]$, 왼쪽 $dp[i, j-1]$, 왼쪽 위 $dp[i-1, j-1]$
 
     ```swift title="edit_distance.swift"
     /* 편집 거리: 공간 최적화 동적 계획법 */
-    func editDistanceDPComp(s: String, t: String) -> Int {
-        let n = s.utf8CString.count
-        let m = t.utf8CString.count
+    func editDistanceDPComp(s: [Character], t: [Character]) -> Int {
+        let n = s.count
+        let m = t.count
         var dp = Array(repeating: 0, count: m + 1)
         // 상태 전이: 첫 행
-        for j in 1 ... m {
+        for j in 1 ..< (m + 1) {
             dp[j] = j
         }
         // 상태 전이: 나머지 행
-        for i in 1 ... n {
+        for i in 1 ..< (n + 1) {
             // 상태 전이: 첫 열
             var leftup = dp[0] // dp[i-1, j-1] 임시 저장
             dp[0] = i
             // 상태 전이: 나머지 열
-            for j in 1 ... m {
+            for j in 1 ..< (m + 1) {
                 let temp = dp[j]
-                if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+                if s[i - 1] == t[j - 1] {
                     // 두 문자가 같으면 둘 다 건너뛴다
                     dp[j] = leftup
                 } else {
@@ -837,11 +838,11 @@ $dp[i,j]$는 위쪽 $dp[i-1, j]$, 왼쪽 $dp[i, j-1]$, 왼쪽 위 $dp[i-1, j-1]$
 
     ```rust title="edit_distance.rs"
     /* 편집 거리: 공간 최적화 동적 계획법 */
-    fn edit_distance_dp_comp(s: &str, t: &str) -> i32 {
+    fn edit_distance_dp_comp(s: &[char], t: &[char]) -> i32 {
         let (n, m) = (s.len(), t.len());
         let mut dp = vec![0; m + 1];
         // 상태 전이: 첫 행
-        for j in 1..m {
+        for j in 1..=m {
             dp[j] = j as i32;
         }
         // 상태 전이: 나머지 행
@@ -852,7 +853,7 @@ $dp[i,j]$는 위쪽 $dp[i-1, j]$, 왼쪽 $dp[i, j-1]$, 왼쪽 위 $dp[i-1, j-1]$
             // 상태 전이: 나머지 열
             for j in 1..=m {
                 let temp = dp[j];
-                if s.chars().nth(i - 1) == t.chars().nth(j - 1) {
+                if s[i - 1] == t[j - 1] {
                     // 두 문자가 같으면 둘 다 건너뛴다
                     dp[j] = leftup;
                 } else {

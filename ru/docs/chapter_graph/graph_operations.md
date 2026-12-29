@@ -1343,7 +1343,7 @@ comments: true
 
         /* Добавить ребро */
         void addEdge(Vertex *vet1, Vertex *vet2) {
-            if (!adjList.count(vet1) || !adjList.count(vet2) || vet1 == vet2)
+            if (!adjList.contains(vet1) || !adjList.contains(vet2) || vet1 == vet2)
                 throw invalid_argument("Вершина отсутствует");
             // Добавить ребро vet1 — vet2
             adjList[vet1].push_back(vet2);
@@ -1352,7 +1352,7 @@ comments: true
 
         /* Удалить ребро */
         void removeEdge(Vertex *vet1, Vertex *vet2) {
-            if (!adjList.count(vet1) || !adjList.count(vet2) || vet1 == vet2)
+            if (!adjList.contains(vet1) || !adjList.contains(vet2) || vet1 == vet2)
                 throw invalid_argument("Вершина отсутствует");
             // Удалить ребро vet1 — vet2
             remove(adjList[vet1], vet2);
@@ -1361,7 +1361,7 @@ comments: true
 
         /* Добавить вершину */
         void addVertex(Vertex *vet) {
-            if (adjList.count(vet))
+            if (adjList.contains(vet))
                 return;
             // Добавить новый связный список в список смежности
             adjList[vet] = vector<Vertex *>();
@@ -1369,7 +1369,7 @@ comments: true
 
         /* Удалить вершину */
         void removeVertex(Vertex *vet) {
-            if (!adjList.count(vet))
+            if (!adjList.contains(vet))
                 throw invalid_argument("Вершина отсутствует");
             // Удалить из списка смежности список вершины vet
             adjList.erase(vet);
@@ -1382,11 +1382,9 @@ comments: true
         /* Вывести список смежности */
         void print() {
             cout << "Список смежности =" << endl;
-            for (auto &adj : adjList) {
-                const auto &key = adj.first;
-                const auto &vec = adj.second;
-                cout << key->val << ": ";
-                printVector(vetsToVals(vec));
+            for (const auto &[vertex, neighbors] : adjList) {
+                cout << vertex->val << ": ";
+                printVector(vetsToVals(neighbors));
             }
         }
     };
@@ -2215,6 +2213,21 @@ comments: true
             node = next;
         }
         free(vet);
+    }
+
+    /* Вывести список смежности */
+    void printGraph(const GraphAdjList *graph) {
+        printf("Список смежности =\n");
+        for (int i = 0; i < graph->size; ++i) {
+            AdjListNode *node = graph->heads[i];
+            printf("%d: [", node->vertex->val);
+            node = node->next;
+            while (node) {
+                printf("%d, ", node->vertex->val);
+                node = node->next;
+            }
+            printf("]\n");
+        }
     }
     ```
 

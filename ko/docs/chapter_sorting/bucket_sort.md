@@ -367,6 +367,8 @@ comments: true
             // 메모리 해제
             free(buckets[i]);
         }
+        free(buckets);
+        free(sizes);
     }
     ```
 

@@ -6,7 +6,7 @@ comments: true
 
 !!! question "問題"
 
-    チェスのクイーンは、同じ行、列、または対角線にある駒を攻撃できます。$n$ 個のクイーンと $n \times n$ の盤面が与えられたとき、どのクイーンも互いに攻撃できない配置を求めます。
+    チェスのクイーンは、同じ行、列、または対角線にある駒を攻撃できます。$n$ 個のクイーン（$n \geq 1$）と $n \times n$ の盤面が与えられたとき、どのクイーンも互いに攻撃できない配置を求めます。
 
 図 13-15 のように、$n = 4$ のときの解は 2 通りです。バックトラッキングの観点では、$n \times n$ の盤面にある $n^2$ 個のマスが選択肢 `choices` の全体を表します。クイーンを一つ置くたびに盤面は変化し、各時点の盤面が状態 `state` に当たります。
 
@@ -580,17 +580,37 @@ $n$ 次の正方行列では、$row - col$ の範囲は $[-n + 1, n - 1]$、$row
 === "C"
 
     ```c title="n_queens.c"
+    /* 盤面の大きさの上限と解のリスト */
+    #define MAX_SIZE 100
+
+    typedef struct {
+        char ***boards;
+        size_t size;
+        size_t capacity;
+    } Solutions;
+
     /* バックトラッキングによる n クイーン問題 */
-    void backtrack(int row, int n, char state[MAX_SIZE][MAX_SIZE], char ***res, int *resSize, bool cols[MAX_SIZE],
-                   bool diags1[2 * MAX_SIZE - 1], bool diags2[2 * MAX_SIZE - 1]) {
+    void backtrack(int row, int n, char state[MAX_SIZE][MAX_SIZE + 1], Solutions *res,
+                   bool cols[MAX_SIZE], bool diags1[2 * MAX_SIZE - 1], bool diags2[2 * MAX_SIZE - 1]) {
         // すべての行に置いたら解を記録する
         if (row == n) {
-            res[*resSize] = (char **)malloc(sizeof(char *) * n);
-            for (int i = 0; i < n; ++i) {
-                res[*resSize][i] = (char *)malloc(sizeof(char) * (n + 1));
-                strcpy(res[*resSize][i], state[i]);
+            // 結果の配列がいっぱいになったら容量を 2 倍にする
+            if (res->size == res->capacity) {
+                res->capacity = res->capacity == 0 ? 4 : res->capacity * 2;
+                res->boards = realloc(res->boards, res->capacity * sizeof(char **));
+                if (res->boards == NULL)
+                    exit(EXIT_FAILURE);
             }
-            (*resSize)++;
+            char **board = malloc(n * sizeof(char *));
+            if (board == NULL)
+                exit(EXIT_FAILURE);
+            for (int i = 0; i < n; ++i) {
+                board[i] = malloc(n + 1);
+                if (board[i] == NULL)
+                    exit(EXIT_FAILURE);
+                strcpy(board[i], state[i]);
+            }
+            res->boards[res->size++] = board;
             return;
         }
         // すべての列を調べる
@@ -604,7 +624,7 @@ $n$ 次の正方行列では、$row - col$ の範囲は $[-n + 1, n - 1]$、$row
                 state[row][col] = 'Q';
                 cols[col] = diags1[diag1] = diags2[diag2] = true;
                 // 次の行に置く
-                backtrack(row + 1, n, state, res, resSize, cols, diags1, diags2);
+                backtrack(row + 1, n, state, res, cols, diags1, diags2);
                 // 後戻り：このマスを空きに戻す
                 state[row][col] = '#';
                 cols[col] = diags1[diag1] = diags2[diag2] = false;
@@ -613,8 +633,11 @@ $n$ 次の正方行列では、$row - col$ の範囲は $[-n + 1, n - 1]$、$row
     }
 
     /* n クイーン問題を解く */
-    char ***nQueens(int n, int *returnSize) {
-        char state[MAX_SIZE][MAX_SIZE];
+    char ***nQueens(int n, size_t *returnSize) {
+        *returnSize = 0;
+        if (n < 1 || n > MAX_SIZE)
+            return NULL;
+        char state[MAX_SIZE][MAX_SIZE + 1];
         // n*n の盤面を初期化する。'Q' はクイーン、'#' は空きマスを表す
         for (int i = 0; i < n; ++i) {
             for (int j = 0; j < n; ++j) {
@@ -626,10 +649,10 @@ $n$ 次の正方行列では、$row - col$ の範囲は $[-n + 1, n - 1]$、$row
         bool diags1[2 * MAX_SIZE - 1] = {false}; // 各主対角線にクイーンがあるか記録する
         bool diags2[2 * MAX_SIZE - 1] = {false}; // 各副対角線にクイーンがあるか記録する
 
-        char ***res = (char ***)malloc(sizeof(char **) * MAX_SIZE);
-        *returnSize = 0;
-        backtrack(0, n, state, res, returnSize, cols, diags1, diags2);
-        return res;
+        Solutions res = {0};
+        backtrack(0, n, state, &res, cols, diags1, diags2);
+        *returnSize = res.size;
+        return res.boards;
     }
     ```
 

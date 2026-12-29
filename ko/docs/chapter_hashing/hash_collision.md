@@ -126,26 +126,16 @@ comments: true
     /* 체이닝 해시 테이블 */
     class HashMapChaining {
       private:
-        int size;                       // 키-값 쌍의 개수
-        int capacity;                   // 해시 테이블의 용량
-        double loadThres;               // 용량을 늘리는 기준이 되는 적재율
-        int extendRatio;                // 용량 증가 배수
-        vector<vector<Pair *>> buckets; // 버킷 배열
+        int size;                     // 키-값 쌍의 개수
+        int capacity;                 // 해시 테이블의 용량
+        double loadThres;             // 용량을 늘리는 기준이 되는 적재율
+        int extendRatio;              // 용량 증가 배수
+        vector<vector<Pair>> buckets; // 버킷 배열
 
       public:
         /* 생성자 */
         HashMapChaining() : size(0), capacity(4), loadThres(2.0 / 3.0), extendRatio(2) {
             buckets.resize(capacity);
-        }
-
-        /* 소멸자 */
-        ~HashMapChaining() {
-            for (auto &bucket : buckets) {
-                for (Pair *pair : bucket) {
-                    // 메모리 해제
-                    delete pair;
-                }
-            }
         }
 
         /* 해시 함수 */
@@ -162,9 +152,9 @@ comments: true
         string get(int key) {
             int index = hashFunc(key);
             // 버킷을 순회하다가 key를 찾으면 해당 val 반환
-            for (Pair *pair : buckets[index]) {
-                if (pair->key == key) {
-                    return pair->val;
+            for (const Pair &pair : buckets[index]) {
+                if (pair.key == key) {
+                    return pair.val;
                 }
             }
             // key를 찾지 못하면 빈 문자열 반환
@@ -179,14 +169,14 @@ comments: true
             }
             int index = hashFunc(key);
             // 버킷을 순회하다가 지정한 key를 만나면 해당 val을 갱신하고 반환
-            for (Pair *pair : buckets[index]) {
-                if (pair->key == key) {
-                    pair->val = val;
+            for (Pair &pair : buckets[index]) {
+                if (pair.key == key) {
+                    pair.val = val;
                     return;
                 }
             }
             // 해당 key가 없으면 맨 뒤에 키-값 쌍 추가
-            buckets[index].push_back(new Pair(key, val));
+            buckets[index].push_back({key, val});
             size++;
         }
 
@@ -196,10 +186,8 @@ comments: true
             auto &bucket = buckets[index];
             // 버킷을 순회하며 해당 키-값 쌍 삭제
             for (int i = 0; i < bucket.size(); i++) {
-                if (bucket[i]->key == key) {
-                    Pair *tmp = bucket[i];
+                if (bucket[i].key == key) {
                     bucket.erase(bucket.begin() + i); // 여기서 키-값 쌍 삭제
-                    delete tmp;                       // 메모리 해제
                     size--;
                     return;
                 }
@@ -209,28 +197,26 @@ comments: true
         /* 해시 테이블 용량 늘리기 */
         void extend() {
             // 기존 해시 테이블 임시 보관
-            vector<vector<Pair *>> bucketsTmp = buckets;
+            vector<vector<Pair>> bucketsTmp;
+            bucketsTmp.swap(buckets);
             // 용량을 늘린 새 해시 테이블 초기화
             capacity *= extendRatio;
-            buckets.clear();
             buckets.resize(capacity);
             size = 0;
             // 기존 해시 테이블의 키-값 쌍을 새 해시 테이블로 이동
-            for (auto &bucket : bucketsTmp) {
-                for (Pair *pair : bucket) {
-                    put(pair->key, pair->val);
-                    // 메모리 해제
-                    delete pair;
+            for (const auto &bucket : bucketsTmp) {
+                for (const Pair &pair : bucket) {
+                    put(pair.key, pair.val);
                 }
             }
         }
 
         /* 해시 테이블 출력 */
         void print() {
-            for (auto &bucket : buckets) {
+            for (const auto &bucket : buckets) {
                 cout << "[";
-                for (Pair *pair : bucket) {
-                    cout << pair->key << " -> " << pair->val << ", ";
+                for (const Pair &pair : bucket) {
+                    cout << pair.key << " -> " << pair.val << ", ";
                 }
                 cout << "]\n";
             }
@@ -1213,6 +1199,9 @@ comments: true
 
     /* 추가 */
     void put(HashMapChaining *hashMap, int key, const char *val) {
+        // 크기 조정이나 갱신으로 원래 값이 무효화되기 전에 val을 문자 배열에 복사한다
+        Pair pair = {key, ""};
+        snprintf(pair.val, sizeof(pair.val), "%s", val);
         // 적재율이 임계값을 넘으면 용량 늘리기
         if (loadFactor(hashMap) > hashMap->loadThres) {
             extend(hashMap);
@@ -1222,15 +1211,14 @@ comments: true
         Node *cur = hashMap->buckets[index];
         while (cur) {
             if (cur->pair->key == key) {
-                strcpy(cur->pair->val, val); // 지정한 key를 만나면 해당 val을 갱신하고 반환
+                *cur->pair = pair; // 지정한 key를 만나면 해당 val을 갱신하고 반환
                 return;
             }
             cur = cur->next;
         }
         // 해당 key가 없으면 연결 리스트의 맨 앞에 키-값 쌍 추가
         Pair *newPair = (Pair *)malloc(sizeof(Pair));
-        newPair->key = key;
-        strcpy(newPair->val, val);
+        *newPair = pair;
         Node *newNode = (Node *)malloc(sizeof(Node));
         newNode->pair = newPair;
         newNode->next = hashMap->buckets[index];
@@ -1334,7 +1322,7 @@ comments: true
 
         /* 적재율 */
         fun loadFactor(): Double {
-            return (size / capacity).toDouble()
+            return size.toDouble() / capacity
         }
 
         /* 조회 */
@@ -1557,7 +1545,7 @@ comments: true
 
 이를 개선하려면 선형 탐사 중 처음 만난 `TOMBSTONE`의 인덱스를 기록했다가 찾고 있던 원소와 그 `TOMBSTONE`의 위치를 맞바꾼다. 그러면 원소를 조회하거나 추가할 때마다 해당 원소가 원래의 이상적인 위치(탐사 시작점)에 더 가까운 버킷으로 옮겨져 조회 효율이 높아진다.
 
-아래 코드는 지연 삭제를 지원하는 개방 주소법(선형 탐사) 해시 테이블을 구현한다. 공간을 충분히 활용할 수 있도록 테이블을 원형 배열로 취급한다. 배열 끝을 지나면 처음으로 돌아와 순회를 이어 간다.
+아래 코드는 지연 삭제를 지원하는 개방 주소법(선형 탐사) 해시 테이블을 구현한다. 해시 테이블을 원형 배열로 보고, 배열 끝을 지나면 처음으로 돌아가 최대 한 바퀴까지만 탐사한다. 찾는 키가 없으면 삽입할 때 탐사 중 처음 만난 삭제 표시가 있는 버킷을 우선 재사용한다.
 
 === "Python"
 
@@ -1707,21 +1695,24 @@ comments: true
         int findBucket(int key) {
             int index = hashFunc(key);
             int firstTombstone = -1;
-            // 선형 탐사 중 빈 버킷을 만나면 반복 종료
-            while (buckets[index] != nullptr) {
-                // key를 만나면 해당 버킷 인덱스 반환
-                if (buckets[index]->key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair *bucket = buckets[index];
+                if (bucket == nullptr) {
+                    break;
+                }
+                // 처음 만난 삭제 표시의 위치 기록
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) {
+                        firstTombstone = index;
+                    }
+                } else if (bucket->key == key) {
                     // 앞서 삭제 표시를 만났으면 키-값 쌍을 그 위치로 이동
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // 옮긴 뒤의 버킷 인덱스 반환
                     }
                     return index; // 버킷 인덱스 반환
-                }
-                // 처음 만난 삭제 표시의 위치 기록
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // 다음 버킷 인덱스 계산. 끝을 지나면 처음으로 돌아감
                 index = (index + 1) % capacity;
@@ -1836,21 +1827,20 @@ comments: true
         private int findBucket(int key) {
             int index = hashFunc(key);
             int firstTombstone = -1;
-            // 선형 탐사 중 빈 버킷을 만나면 반복 종료
-            while (buckets[index] != null) {
-                // key를 만나면 해당 버킷 인덱스 반환
-                if (buckets[index].key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair bucket = buckets[index];
+                if (bucket == null) break;
+                // 처음 만난 삭제 표시의 위치 기록
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index;
+                } else if (bucket.key == key) {
                     // 앞서 삭제 표시를 만났으면 키-값 쌍을 그 위치로 이동
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // 옮긴 뒤의 버킷 인덱스 반환
                     }
                     return index; // 버킷 인덱스 반환
-                }
-                // 처음 만난 삭제 표시의 위치 기록
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // 다음 버킷 인덱스 계산. 끝을 지나면 처음으로 돌아감
                 index = (index + 1) % capacity;
@@ -1963,21 +1953,20 @@ comments: true
         int FindBucket(int key) {
             int index = HashFunc(key);
             int firstTombstone = -1;
-            // 선형 탐사 중 빈 버킷을 만나면 반복 종료
-            while (buckets[index] != null) {
-                // key를 만나면 해당 버킷 인덱스 반환
-                if (buckets[index].key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair bucket = buckets[index];
+                if (bucket == null) break;
+                // 처음 만난 삭제 표시의 위치 기록
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index;
+                } else if (bucket.key == key) {
                     // 앞서 삭제 표시를 만났으면 키-값 쌍을 그 위치로 이동
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // 옮긴 뒤의 버킷 인덱스 반환
                     }
                     return index; // 버킷 인덱스 반환
-                }
-                // 처음 만난 삭제 표시의 위치 기록
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // 다음 버킷 인덱스 계산. 끝을 지나면 처음으로 돌아감
                 index = (index + 1) % capacity;
@@ -2097,18 +2086,23 @@ comments: true
     func (h *hashMapOpenAddressing) findBucket(key int) int {
         index := h.hashFunc(key) // 시작 인덱스 구하기
         firstTombstone := -1     // 처음 만난 TOMBSTONE의 위치 기록
-        for h.buckets[index] != nil {
-            if h.buckets[index].key == key {
+        for i := 0; i < h.capacity; i++ {
+            bucket := h.buckets[index]
+            if bucket == nil {
+                break
+            }
+            if bucket == h.TOMBSTONE {
+                if firstTombstone == -1 {
+                    firstTombstone = index // 처음 만난 삭제 표시의 위치 기록
+                }
+            } else if bucket.key == key {
                 if firstTombstone != -1 {
                     // 앞서 삭제 표시를 만났으면 키-값 쌍을 그 위치로 이동
-                    h.buckets[firstTombstone] = h.buckets[index]
+                    h.buckets[firstTombstone] = bucket
                     h.buckets[index] = h.TOMBSTONE
                     return firstTombstone // 옮긴 뒤의 버킷 인덱스 반환
                 }
                 return index // 찾은 인덱스 반환
-            }
-            if firstTombstone == -1 && h.buckets[index] == h.TOMBSTONE {
-                firstTombstone = index // 처음 만난 삭제 표시의 위치 기록
             }
             index = (index + 1) % h.capacity // 선형 탐사 중 끝을 지나면 처음으로 돌아감
         }
@@ -2215,21 +2209,21 @@ comments: true
         func findBucket(key: Int) -> Int {
             var index = hashFunc(key: key)
             var firstTombstone = -1
-            // 선형 탐사 중 빈 버킷을 만나면 반복 종료
-            while buckets[index] != nil {
-                // key를 만나면 해당 버킷 인덱스 반환
-                if buckets[index]!.key == key {
+            for _ in 0 ..< capacity {
+                guard let bucket = buckets[index] else { break }
+                // 처음 만난 삭제 표시의 위치 기록
+                if bucket === TOMBSTONE {
+                    if firstTombstone == -1 {
+                        firstTombstone = index
+                    }
+                } else if bucket.key == key {
                     // 앞서 삭제 표시를 만났으면 키-값 쌍을 그 위치로 이동
                     if firstTombstone != -1 {
-                        buckets[firstTombstone] = buckets[index]
+                        buckets[firstTombstone] = bucket
                         buckets[index] = TOMBSTONE
                         return firstTombstone // 옮긴 뒤의 버킷 인덱스 반환
                     }
                     return index // 버킷 인덱스 반환
-                }
-                // 처음 만난 삭제 표시의 위치 기록
-                if firstTombstone == -1 && buckets[index] == TOMBSTONE {
-                    firstTombstone = index
                 }
                 // 다음 버킷 인덱스 계산. 끝을 지나면 처음으로 돌아감
                 index = (index + 1) % capacity
@@ -2243,7 +2237,7 @@ comments: true
             // key에 해당하는 버킷 인덱스 찾기
             let index = findBucket(key: key)
             // 키-값 쌍을 찾으면 해당 val 반환
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 return buckets[index]!.val
             }
             // 키-값 쌍이 없으면 null 반환
@@ -2259,7 +2253,7 @@ comments: true
             // key에 해당하는 버킷 인덱스 찾기
             let index = findBucket(key: key)
             // 키-값 쌍을 찾으면 val을 덮어쓰고 반환
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 buckets[index]!.val = val
                 return
             }
@@ -2273,7 +2267,7 @@ comments: true
             // key에 해당하는 버킷 인덱스 찾기
             let index = findBucket(key: key)
             // 키-값 쌍을 찾으면 삭제 표시로 덮어쓰기
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 buckets[index] = TOMBSTONE
                 size -= 1
             }
@@ -2289,7 +2283,7 @@ comments: true
             size = 0
             // 기존 해시 테이블의 키-값 쌍을 새 해시 테이블로 이동
             for pair in bucketsTmp {
-                if let pair, pair != TOMBSTONE {
+                if let pair, pair !== TOMBSTONE {
                     put(key: pair.key, val: pair.val)
                 }
             }
@@ -2300,7 +2294,7 @@ comments: true
             for pair in buckets {
                 if pair == nil {
                     Swift.print("null")
-                } else if pair == TOMBSTONE {
+                } else if pair === TOMBSTONE {
                     Swift.print("TOMBSTONE")
                 } else {
                     Swift.print("\(pair!.key) -> \(pair!.val)")
@@ -2346,24 +2340,20 @@ comments: true
         #findBucket(key) {
             let index = this.#hashFunc(key);
             let firstTombstone = -1;
-            // 선형 탐사 중 빈 버킷을 만나면 반복 종료
-            while (this.#buckets[index] !== null) {
-                // key를 만나면 해당 버킷 인덱스 반환
-                if (this.#buckets[index].key === key) {
+            for (let i = 0; i < this.#capacity; i++) {
+                const bucket = this.#buckets[index];
+                if (bucket === null) break;
+                // 처음 만난 삭제 표시의 위치 기록
+                if (bucket === this.#TOMBSTONE) {
+                    if (firstTombstone === -1) firstTombstone = index;
+                } else if (bucket.key === key) {
                     // 앞서 삭제 표시를 만났으면 키-값 쌍을 그 위치로 이동
                     if (firstTombstone !== -1) {
-                        this.#buckets[firstTombstone] = this.#buckets[index];
+                        this.#buckets[firstTombstone] = bucket;
                         this.#buckets[index] = this.#TOMBSTONE;
                         return firstTombstone; // 옮긴 뒤의 버킷 인덱스 반환
                     }
                     return index; // 버킷 인덱스 반환
-                }
-                // 처음 만난 삭제 표시의 위치 기록
-                if (
-                    firstTombstone === -1 &&
-                    this.#buckets[index] === this.#TOMBSTONE
-                ) {
-                    firstTombstone = index;
                 }
                 // 다음 버킷 인덱스 계산. 끝을 지나면 처음으로 돌아감
                 index = (index + 1) % this.#capacity;
@@ -2489,24 +2479,20 @@ comments: true
         private findBucket(key: number): number {
             let index = this.hashFunc(key);
             let firstTombstone = -1;
-            // 선형 탐사 중 빈 버킷을 만나면 반복 종료
-            while (this.buckets[index] !== null) {
-                // key를 만나면 해당 버킷 인덱스 반환
-                if (this.buckets[index]!.key === key) {
+            for (let i = 0; i < this.capacity; i++) {
+                const bucket = this.buckets[index];
+                if (bucket === null) break;
+                // 처음 만난 삭제 표시의 위치 기록
+                if (bucket === this.TOMBSTONE) {
+                    if (firstTombstone === -1) firstTombstone = index;
+                } else if (bucket.key === key) {
                     // 앞서 삭제 표시를 만났으면 키-값 쌍을 그 위치로 이동
                     if (firstTombstone !== -1) {
-                        this.buckets[firstTombstone] = this.buckets[index];
+                        this.buckets[firstTombstone] = bucket;
                         this.buckets[index] = this.TOMBSTONE;
                         return firstTombstone; // 옮긴 뒤의 버킷 인덱스 반환
                     }
                     return index; // 버킷 인덱스 반환
-                }
-                // 처음 만난 삭제 표시의 위치 기록
-                if (
-                    firstTombstone === -1 &&
-                    this.buckets[index] === this.TOMBSTONE
-                ) {
-                    firstTombstone = index;
                 }
                 // 다음 버킷 인덱스 계산. 끝을 지나면 처음으로 돌아감
                 index = (index + 1) % this.capacity;
@@ -2764,32 +2750,28 @@ comments: true
         /* key에 해당하는 버킷 인덱스 찾기 */
         fn find_bucket(&mut self, key: i32) -> usize {
             let mut index = self.hash_func(key);
-            let mut first_tombstone = -1;
-            // 선형 탐사 중 빈 버킷을 만나면 반복 종료
-            while self.buckets[index].is_some() {
-                // key를 만나면 해당 버킷 인덱스 반환
-                if self.buckets[index].as_ref().unwrap().key == key {
+            let mut first_tombstone = None;
+            for _ in 0..self.capacity {
+                let Some(bucket) = &self.buckets[index] else {
+                    break;
+                };
+                // 처음 만난 삭제 표시의 위치 기록
+                if Some(bucket) == self.TOMBSTONE.as_ref() {
+                    first_tombstone.get_or_insert(index);
+                } else if bucket.key == key {
                     // 앞서 삭제 표시를 만났으면 키-값 쌍을 그 위치로 이동
-                    if first_tombstone != -1 {
-                        self.buckets[first_tombstone as usize] = self.buckets[index].take();
+                    if let Some(first) = first_tombstone {
+                        self.buckets[first] = self.buckets[index].take();
                         self.buckets[index] = self.TOMBSTONE.clone();
-                        return first_tombstone as usize; // 옮긴 뒤의 버킷 인덱스 반환
+                        return first; // 옮긴 뒤의 버킷 인덱스 반환
                     }
                     return index; // 버킷 인덱스 반환
-                }
-                // 처음 만난 삭제 표시의 위치 기록
-                if first_tombstone == -1 && self.buckets[index] == self.TOMBSTONE {
-                    first_tombstone = index as i32;
                 }
                 // 다음 버킷 인덱스 계산. 끝을 지나면 처음으로 돌아감
                 index = (index + 1) % self.capacity;
             }
             // key가 없으면 삽입할 위치의 인덱스 반환
-            if first_tombstone == -1 {
-                index
-            } else {
-                first_tombstone as usize
-            }
+            first_tombstone.unwrap_or(index)
         }
 
         /* 조회 */
@@ -2924,21 +2906,24 @@ comments: true
     int findBucket(HashMapOpenAddressing *hashMap, int key) {
         int index = hashFunc(hashMap, key);
         int firstTombstone = -1;
-        // 선형 탐사 중 빈 버킷을 만나면 반복 종료
-        while (hashMap->buckets[index] != NULL) {
-            // key를 만나면 해당 버킷 인덱스 반환
-            if (hashMap->buckets[index]->key == key) {
+        for (int i = 0; i < hashMap->capacity; i++) {
+            Pair *bucket = hashMap->buckets[index];
+            if (bucket == NULL) {
+                break;
+            }
+            // 처음 만난 삭제 표시의 위치 기록
+            if (bucket == hashMap->TOMBSTONE) {
+                if (firstTombstone == -1) {
+                    firstTombstone = index;
+                }
+            } else if (bucket->key == key) {
                 // 앞서 삭제 표시를 만났으면 키-값 쌍을 그 위치로 이동
                 if (firstTombstone != -1) {
-                    hashMap->buckets[firstTombstone] = hashMap->buckets[index];
+                    hashMap->buckets[firstTombstone] = bucket;
                     hashMap->buckets[index] = hashMap->TOMBSTONE;
                     return firstTombstone; // 옮긴 뒤의 버킷 인덱스 반환
                 }
                 return index; // 버킷 인덱스 반환
-            }
-            // 처음 만난 삭제 표시의 위치 기록
-            if (firstTombstone == -1 && hashMap->buckets[index] == hashMap->TOMBSTONE) {
-                firstTombstone = index;
             }
             // 다음 버킷 인덱스 계산. 끝을 지나면 처음으로 돌아감
             index = (index + 1) % hashMap->capacity;
@@ -2961,6 +2946,11 @@ comments: true
 
     /* 추가 */
     void put(HashMapOpenAddressing *hashMap, int key, char *val) {
+        // 크기 조정이나 갱신으로 원래 값이 무효화되기 전에 val을 복사한다
+        char *valCopy = malloc(strlen(val) + 1);
+        if (valCopy == NULL)
+            exit(EXIT_FAILURE);
+        strcpy(valCopy, val);
         // 적재율이 임계값을 넘으면 용량 늘리기
         if (loadFactor(hashMap) > hashMap->loadThres) {
             extend(hashMap);
@@ -2970,17 +2960,13 @@ comments: true
         // 키-값 쌍을 찾으면 val을 덮어쓰고 반환
         if (hashMap->buckets[index] != NULL && hashMap->buckets[index] != hashMap->TOMBSTONE) {
             free(hashMap->buckets[index]->val);
-            hashMap->buckets[index]->val = (char *)malloc(strlen(val) + 1);
-            strcpy(hashMap->buckets[index]->val, val);
-            hashMap->buckets[index]->val[strlen(val)] = '\0';
+            hashMap->buckets[index]->val = valCopy;
             return;
         }
         // 키-값 쌍이 없으면 새로 추가
         Pair *pair = (Pair *)malloc(sizeof(Pair));
         pair->key = key;
-        pair->val = (char *)malloc(strlen(val) + 1);
-        strcpy(pair->val, val);
-        pair->val[strlen(val)] = '\0';
+        pair->val = valCopy;
 
         hashMap->buckets[index] = pair;
         hashMap->size++;
@@ -3065,28 +3051,26 @@ comments: true
 
         /* 적재율 */
         fun loadFactor(): Double {
-            return (size / capacity).toDouble()
+            return size.toDouble() / capacity
         }
 
         /* key에 해당하는 버킷 인덱스 찾기 */
         fun findBucket(key: Int): Int {
             var index = hashFunc(key)
             var firstTombstone = -1
-            // 선형 탐사 중 빈 버킷을 만나면 반복 종료
-            while (buckets[index] != null) {
-                // key를 만나면 해당 버킷 인덱스 반환
-                if (buckets[index]?.key == key) {
+            for (i in 0..<capacity) {
+                val bucket = buckets[index] ?: break
+                // 처음 만난 삭제 표시의 위치 기록
+                if (bucket === TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index
+                } else if (bucket.key == key) {
                     // 앞서 삭제 표시를 만났으면 키-값 쌍을 그 위치로 이동
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index]
+                        buckets[firstTombstone] = bucket
                         buckets[index] = TOMBSTONE
                         return firstTombstone // 옮긴 뒤의 버킷 인덱스 반환
                     }
                     return index // 버킷 인덱스 반환
-                }
-                // 처음 만난 삭제 표시의 위치 기록
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index
                 }
                 // 다음 버킷 인덱스 계산. 끝을 지나면 처음으로 돌아감
                 index = (index + 1) % capacity
@@ -3197,20 +3181,21 @@ comments: true
       def find_bucket(key)
         index = hash_func(key)
         first_tombstone = -1
-        # 선형 탐사 중 빈 버킷을 만나면 반복 종료
-        while !@buckets[index].nil?
-          # key를 만나면 해당 버킷 인덱스 반환
-          if @buckets[index].key == key
+        @capacity.times do
+          bucket = @buckets[index]
+          break if bucket.nil?
+          # 처음 만난 삭제 표시의 위치 기록
+          if bucket.equal?(TOMBSTONE)
+            first_tombstone = index if first_tombstone == -1
+          elsif bucket.key == key
             # 앞서 삭제 표시를 만났으면 키-값 쌍을 그 위치로 이동
             if first_tombstone != -1
-              @buckets[first_tombstone] = @buckets[index]
+              @buckets[first_tombstone] = bucket
               @buckets[index] = TOMBSTONE
               return first_tombstone # 옮긴 뒤의 버킷 인덱스 반환
             end
             return index # 버킷 인덱스 반환
           end
-          # 처음 만난 삭제 표시의 위치 기록
-          first_tombstone = index if first_tombstone == -1 && @buckets[index] == TOMBSTONE
           # 다음 버킷 인덱스 계산. 끝을 지나면 처음으로 돌아감
           index = (index + 1) % @capacity
         end

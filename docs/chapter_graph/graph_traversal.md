@@ -76,7 +76,7 @@ BFS 通常借助队列来实现，代码如下所示。队列具有“先入先�
             res.push_back(vet); // 记录访问顶点
             // 遍历该顶点的所有邻接顶点
             for (auto adjVet : graph.adjList[vet]) {
-                if (visited.count(adjVet))
+                if (visited.contains(adjVet))
                     continue;            // 跳过已被访问的顶点
                 que.push(adjVet);        // 只入队未访问的顶点
                 visited.emplace(adjVet); // 标记该顶点已被访问
@@ -573,7 +573,7 @@ BFS 通常借助队列来实现，代码如下所示。队列具有“先入先�
         visited.emplace(vet); // 标记该顶点已被访问
         // 遍历该顶点的所有邻接顶点
         for (Vertex *adjVet : graph.adjList[vet]) {
-            if (visited.count(adjVet))
+            if (visited.contains(adjVet))
                 continue; // 跳过已被访问的顶点
             // 递归访问邻接顶点
             dfs(graph, visited, res, adjVet);
@@ -654,7 +654,7 @@ BFS 通常借助队列来实现，代码如下所示。队列具有“先入先�
     ```go title="graph_dfs.go"
     /* 深度优先遍历辅助函数 */
     func dfs(g *graphAdjList, visited map[Vertex]struct{}, res *[]Vertex, vet Vertex) {
-        // append 操作会返回新的的引用，必须让原引用重新赋值为新slice的引用
+        // append 操作会返回新的引用，必须让原引用重新赋值为新slice的引用
         *res = append(*res, vet)
         visited[vet] = struct{}{}
         // 遍历该顶点的所有邻接顶点

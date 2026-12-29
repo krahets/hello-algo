@@ -28,9 +28,13 @@ VS Code has a large collection of extensions that let you run and debug code in 
 
 ### 2. &nbsp; C/C++
 
-1. On Windows, install [MinGW](https://sourceforge.net/projects/mingw-w64/files/) (see the [setup guide in Chinese](https://blog.csdn.net/qq_33698226/article/details/129031241)). On macOS, Clang is already included.
-2. Search for `c++` in the VS Code Extensions Marketplace and install the C/C++ Extension Pack.
-3. (Optional) Open Settings, search for the `Clang_format_fallback Style` formatting option, and set it to `{ BasedOnStyle: Microsoft, BreakBeforeBraces: Attach }`.
+1. Install a C++20-capable compiler.
+
+    - On Windows, follow the [official VS Code guide](https://code.visualstudio.com/docs/cpp/config-mingw#_installing-the-mingw-w64-toolchain) to install MinGW-w64.
+    - On macOS, run `xcode-select --install`.
+    - On Ubuntu, run `sudo apt install build-essential`.
+
+2. Search for `C/C++` in the VS Code Extensions Marketplace and install the Microsoft C/C++ extension.
 
 ### 3. &nbsp; Java
 

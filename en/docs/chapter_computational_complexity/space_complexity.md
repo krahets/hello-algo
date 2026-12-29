@@ -71,7 +71,7 @@ Here is the corresponding code:
     int algorithm(int n) {        // Input data
         const int a = 0;          // Temporary data (constant)
         int b = 0;                // Temporary data (variable)
-        Node* node = new Node(0); // Temporary data (object)
+        Node node(0);             // Temporary data (object)
         int c = func();           // Stack frame space (function call)
         return a + b + c;         // Output data
     }
@@ -1116,8 +1116,7 @@ Memory used to initialize a variable or call a function within an iteration is r
         const int a = 0;
         int b = 0;
         int nums[1000];
-        ListNode *node = newListNode(0);
-        free(node);
+        ListNode node = {0, NULL};
         // Variables in the loop use O(1) space
         for (int i = 0; i < n; i++) {
             int c = 0;

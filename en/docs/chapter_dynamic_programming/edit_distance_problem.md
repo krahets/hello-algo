@@ -8,7 +8,7 @@ Edit distance, also called Levenshtein distance, is the fewest edits needed to t
 
 !!! question
 
-    Given two strings $s$ and $t$, return the minimum number of edits needed to transform $s$ into $t$.
+    Given two strings $s$ and $t$ containing only lowercase English letters, return the minimum number of edits needed to transform $s$ into $t$.
     
     You may insert one character, delete one character, or replace one character with any character.
 
@@ -37,7 +37,7 @@ At each step, we choose an edit to apply to string $s$.
 To form subproblems, we want each editing decision to reduce the size of the remaining problem. Let $s$ and $t$ have lengths $n$ and $m$, respectively. Consider their final characters $s[n-1]$ and $t[m-1]$.
 
 - If $s[n-1]$ and $t[m-1]$ match, skip both and move on to $s[n-2]$ and $t[m-2]$.
-- If $s[n-1]$ and $t[m-1]$ differ, we need to edit $s$ (insert, delete, or replace a character) to resolve the mismatch at the end. We can then skip the resolved characters and work on a smaller problem.
+- If $s[n-1]$ and $t[m-1]$ differ, we can insert $t[m-1]$ at the end of $s$, delete $s[n-1]$, or replace it with $t[m-1]$. Each choice leaves fewer characters to match, so the remaining subproblem is smaller.
 
 Each editing decision on $s$ changes which characters in $s$ and $t$ remain to be matched. The state therefore identifies the characters currently under consideration in $s$ and $t$ by their positions $i$ and $j$. Write the state as $[i, j]$.
 
@@ -229,21 +229,21 @@ The recurrence for $dp[i, j]$ depends on the cells to the left, above, and diago
 
     ```swift title="edit_distance.swift"
     /* Edit distance with dynamic programming */
-    func editDistanceDP(s: String, t: String) -> Int {
-        let n = s.utf8CString.count
-        let m = t.utf8CString.count
+    func editDistanceDP(s: [Character], t: [Character]) -> Int {
+        let n = s.count
+        let m = t.count
         var dp = Array(repeating: Array(repeating: 0, count: m + 1), count: n + 1)
         // State transitions for the first row and column
-        for i in 1 ... n {
+        for i in 1 ..< (n + 1) {
             dp[i][0] = i
         }
-        for j in 1 ... m {
+        for j in 1 ..< (m + 1) {
             dp[0][j] = j
         }
         // State transitions for the remaining rows and columns
-        for i in 1 ... n {
-            for j in 1 ... m {
-                if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+        for i in 1 ..< (n + 1) {
+            for j in 1 ..< (m + 1) {
+                if s[i - 1] == t[j - 1] {
                     // Skip both characters if they match
                     dp[i][j] = dp[i - 1][j - 1]
                 } else {
@@ -356,20 +356,20 @@ The recurrence for $dp[i, j]$ depends on the cells to the left, above, and diago
 
     ```rust title="edit_distance.rs"
     /* Edit distance with dynamic programming */
-    fn edit_distance_dp(s: &str, t: &str) -> i32 {
+    fn edit_distance_dp(s: &[char], t: &[char]) -> i32 {
         let (n, m) = (s.len(), t.len());
         let mut dp = vec![vec![0; m + 1]; n + 1];
         // State transitions for the first row and column
         for i in 1..=n {
             dp[i][0] = i as i32;
         }
-        for j in 1..m {
+        for j in 1..=m {
             dp[0][j] = j as i32;
         }
         // State transitions for the remaining rows and columns
         for i in 1..=n {
             for j in 1..=m {
-                if s.chars().nth(i - 1) == t.chars().nth(j - 1) {
+                if s[i - 1] == t[j - 1] {
                     // Skip both characters if they match
                     dp[i][j] = dp[i - 1][j - 1];
                 } else {
@@ -416,6 +416,7 @@ The recurrence for $dp[i, j]$ depends on the cells to the left, above, and diago
         for (int i = 0; i <= n; i++) {
             free(dp[i]);
         }
+        free(dp);
         return res;
     }
     ```
@@ -702,23 +703,23 @@ Save the upper-left value $dp[i-1, j-1]$ in a variable `leftup`. That leaves onl
 
     ```swift title="edit_distance.swift"
     /* Edit distance with space-optimized dynamic programming */
-    func editDistanceDPComp(s: String, t: String) -> Int {
-        let n = s.utf8CString.count
-        let m = t.utf8CString.count
+    func editDistanceDPComp(s: [Character], t: [Character]) -> Int {
+        let n = s.count
+        let m = t.count
         var dp = Array(repeating: 0, count: m + 1)
         // State transitions for the first row
-        for j in 1 ... m {
+        for j in 1 ..< (m + 1) {
             dp[j] = j
         }
         // State transitions for the remaining rows
-        for i in 1 ... n {
+        for i in 1 ..< (n + 1) {
             // State transitions for the first column
             var leftup = dp[0] // Save dp[i-1, j-1] temporarily
             dp[0] = i
             // State transitions for the remaining columns
-            for j in 1 ... m {
+            for j in 1 ..< (m + 1) {
                 let temp = dp[j]
-                if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+                if s[i - 1] == t[j - 1] {
                     // Skip both characters if they match
                     dp[j] = leftup
                 } else {
@@ -837,11 +838,11 @@ Save the upper-left value $dp[i-1, j-1]$ in a variable `leftup`. That leaves onl
 
     ```rust title="edit_distance.rs"
     /* Edit distance with space-optimized dynamic programming */
-    fn edit_distance_dp_comp(s: &str, t: &str) -> i32 {
+    fn edit_distance_dp_comp(s: &[char], t: &[char]) -> i32 {
         let (n, m) = (s.len(), t.len());
         let mut dp = vec![0; m + 1];
         // State transitions for the first row
-        for j in 1..m {
+        for j in 1..=m {
             dp[j] = j as i32;
         }
         // State transitions for the remaining rows
@@ -852,7 +853,7 @@ Save the upper-left value $dp[i-1, j-1]$ in a variable `leftup`. That leaves onl
             // State transitions for the remaining columns
             for j in 1..=m {
                 let temp = dp[j];
-                if s.chars().nth(i - 1) == t.chars().nth(j - 1) {
+                if s[i - 1] == t[j - 1] {
                     // Skip both characters if they match
                     dp[j] = leftup;
                 } else {

@@ -623,7 +623,7 @@ comments: true
         for (int i = 0; i < choices.size(); i++) {
             int choice = choices[i];
             // 剪枝：不允许重复选择元素 且 不允许重复选择相等元素
-            if (!selected[i] && duplicated.find(choice) == duplicated.end()) {
+            if (!selected[i] && !duplicated.contains(choice)) {
                 // 尝试：做出选择，更新状态
                 duplicated.emplace(choice); // 记录选择过的元素值
                 selected[i] = true;

@@ -28,9 +28,13 @@ comments: true
 
 ### 2. &nbsp; Среда для C/C++
 
-1. В Windows необходимо установить [MinGW](https://sourceforge.net/projects/mingw-w64/files/) (см. [руководство по настройке на китайском языке](https://blog.csdn.net/qq_33698226/article/details/129031241)). В macOS уже есть Clang, устанавливать его отдельно не требуется.
-2. Введите `c++` в строке поиска каталога расширений VS Code и установите C/C++ Extension Pack.
-3. При желании откройте страницу настроек (Settings), найдите параметр форматирования кода `Clang_format_fallback Style` и задайте для него значение `{ BasedOnStyle: Microsoft, BreakBeforeBraces: Attach }`.
+1. Установите компилятор с поддержкой C++20.
+
+    - В Windows установите MinGW-w64 по [официальному руководству VS Code](https://code.visualstudio.com/docs/cpp/config-mingw#_installing-the-mingw-w64-toolchain).
+    - В macOS выполните в терминале `xcode-select --install`.
+    - В Ubuntu выполните `sudo apt install build-essential`.
+
+2. Найдите `C/C++` в каталоге расширений VS Code и установите расширение C/C++ от Microsoft.
 
 ### 3. &nbsp; Среда для Java
 

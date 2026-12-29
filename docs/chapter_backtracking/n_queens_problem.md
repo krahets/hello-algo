@@ -6,7 +6,7 @@ comments: true
 
 !!! question
 
-    根据国际象棋的规则，皇后可以攻击与同处一行、一列或一条斜线上的棋子。给定 $n$ 个皇后和一个 $n \times n$ 大小的棋盘，寻找使得所有皇后之间无法相互攻击的摆放方案。
+    根据国际象棋的规则，皇后可以攻击与同处一行、一列或一条斜线上的棋子。给定 $n$ 个皇后（$n \geq 1$）和一个 $n \times n$ 大小的棋盘，寻找使得所有皇后之间无法相互攻击的摆放方案。
 
 如图 13-15 所示，当 $n = 4$ 时，共可以找到两个解。从回溯算法的角度看，$n \times n$ 大小的棋盘共有 $n^2$ 个格子，给出了所有的选择 `choices` 。在逐个放置皇后的过程中，棋盘状态在不断地变化，每个时刻的棋盘就是状态 `state` 。
 
@@ -580,17 +580,37 @@ comments: true
 === "C"
 
     ```c title="n_queens.c"
+    /* 棋盘大小上限与解列表 */
+    #define MAX_SIZE 100
+
+    typedef struct {
+        char ***boards;
+        size_t size;
+        size_t capacity;
+    } Solutions;
+
     /* 回溯算法：n 皇后 */
-    void backtrack(int row, int n, char state[MAX_SIZE][MAX_SIZE], char ***res, int *resSize, bool cols[MAX_SIZE],
-                   bool diags1[2 * MAX_SIZE - 1], bool diags2[2 * MAX_SIZE - 1]) {
+    void backtrack(int row, int n, char state[MAX_SIZE][MAX_SIZE + 1], Solutions *res,
+                   bool cols[MAX_SIZE], bool diags1[2 * MAX_SIZE - 1], bool diags2[2 * MAX_SIZE - 1]) {
         // 当放置完所有行时，记录解
         if (row == n) {
-            res[*resSize] = (char **)malloc(sizeof(char *) * n);
-            for (int i = 0; i < n; ++i) {
-                res[*resSize][i] = (char *)malloc(sizeof(char) * (n + 1));
-                strcpy(res[*resSize][i], state[i]);
+            // 结果数组已满时，将容量扩大一倍
+            if (res->size == res->capacity) {
+                res->capacity = res->capacity == 0 ? 4 : res->capacity * 2;
+                res->boards = realloc(res->boards, res->capacity * sizeof(char **));
+                if (res->boards == NULL)
+                    exit(EXIT_FAILURE);
             }
-            (*resSize)++;
+            char **board = malloc(n * sizeof(char *));
+            if (board == NULL)
+                exit(EXIT_FAILURE);
+            for (int i = 0; i < n; ++i) {
+                board[i] = malloc(n + 1);
+                if (board[i] == NULL)
+                    exit(EXIT_FAILURE);
+                strcpy(board[i], state[i]);
+            }
+            res->boards[res->size++] = board;
             return;
         }
         // 遍历所有列
@@ -604,7 +624,7 @@ comments: true
                 state[row][col] = 'Q';
                 cols[col] = diags1[diag1] = diags2[diag2] = true;
                 // 放置下一行
-                backtrack(row + 1, n, state, res, resSize, cols, diags1, diags2);
+                backtrack(row + 1, n, state, res, cols, diags1, diags2);
                 // 回退：将该格子恢复为空位
                 state[row][col] = '#';
                 cols[col] = diags1[diag1] = diags2[diag2] = false;
@@ -613,8 +633,11 @@ comments: true
     }
 
     /* 求解 n 皇后 */
-    char ***nQueens(int n, int *returnSize) {
-        char state[MAX_SIZE][MAX_SIZE];
+    char ***nQueens(int n, size_t *returnSize) {
+        *returnSize = 0;
+        if (n < 1 || n > MAX_SIZE)
+            return NULL;
+        char state[MAX_SIZE][MAX_SIZE + 1];
         // 初始化 n*n 大小的棋盘，其中 'Q' 代表皇后，'#' 代表空位
         for (int i = 0; i < n; ++i) {
             for (int j = 0; j < n; ++j) {
@@ -626,10 +649,10 @@ comments: true
         bool diags1[2 * MAX_SIZE - 1] = {false}; // 记录主对角线上是否有皇后
         bool diags2[2 * MAX_SIZE - 1] = {false}; // 记录次对角线上是否有皇后
 
-        char ***res = (char ***)malloc(sizeof(char **) * MAX_SIZE);
-        *returnSize = 0;
-        backtrack(0, n, state, res, returnSize, cols, diags1, diags2);
-        return res;
+        Solutions res = {0};
+        backtrack(0, n, state, &res, cols, diags1, diags2);
+        *returnSize = res.size;
+        return res.boards;
     }
     ```
 

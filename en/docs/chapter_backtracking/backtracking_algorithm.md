@@ -12,7 +12,7 @@ Backtracking usually explores the solution space using depth-first search. In th
 
     Given a binary tree, find every node with value $7$ and return the list of matching nodes.
 
-Traverse the tree in preorder and check whether the current node’s value is $7$. If it is, add the node’s value to the result list `res`. The figure and code below show the process:
+Traverse the tree in preorder and check whether the current node’s value is $7$. If it is, add the node to the result list `res`. The figure and code below show the process:
 
 === "Python"
 

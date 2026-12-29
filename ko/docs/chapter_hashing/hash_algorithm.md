@@ -84,8 +84,9 @@ index = hash(key) % capacity
         hash = 0
         modulus = 1000000007
         for c in key:
-            hash = (hash << 4) ^ (hash >> 28) ^ ord(c)
-        return hash % modulus
+            hash = ((hash << 4) | (hash >> 28)) & 0xFFFFFFFF
+            hash = (hash ^ ord(c)) % modulus
+        return hash
     ```
 
 === "C++"
@@ -118,15 +119,16 @@ index = hash(key) % capacity
         for (unsigned char c : key) {
             hash ^= (int)c;
         }
-        return hash & MODULUS;
+        return hash % MODULUS;
     }
 
     /* 회전 해시 */
     int rotHash(string key) {
-        long long hash = 0;
+        std::uint32_t hash = 0;
         const int MODULUS = 1000000007;
         for (unsigned char c : key) {
-            hash = ((hash << 4) ^ (hash >> 28) ^ (int)c) % MODULUS;
+            hash = std::rotl(hash, 4);
+            hash = (hash ^ c) % MODULUS;
         }
         return (int)hash;
     }
@@ -162,17 +164,18 @@ index = hash(key) % capacity
         for (char c : key.toCharArray()) {
             hash ^= (int) c;
         }
-        return hash & MODULUS;
+        return hash % MODULUS;
     }
 
     /* 회전 해시 */
     int rotHash(String key) {
-        long hash = 0;
+        int hash = 0;
         final int MODULUS = 1000000007;
         for (char c : key.toCharArray()) {
-            hash = ((hash << 4) ^ (hash >> 28) ^ (int) c) % MODULUS;
+            hash = Integer.rotateLeft(hash, 4);
+            hash = Integer.remainderUnsigned(hash ^ c, MODULUS);
         }
-        return (int) hash;
+        return hash;
     }
     ```
 
@@ -206,15 +209,15 @@ index = hash(key) % capacity
         foreach (char c in key) {
             hash ^= c;
         }
-        return hash & MODULUS;
+        return hash % MODULUS;
     }
 
     /* 회전 해시 */
     int RotHash(string key) {
-        long hash = 0;
-        const int MODULUS = 1000000007;
+        uint hash = 0;
+        const uint MODULUS = 1000000007;
         foreach (char c in key) {
-            hash = ((hash << 4) ^ (hash >> 28) ^ c) % MODULUS;
+            hash = (uint.RotateLeft(hash, 4) ^ c) % MODULUS;
         }
         return (int)hash;
     }
@@ -252,21 +255,17 @@ index = hash(key) % capacity
         hash := 0
         modulus := 1000000007
         for _, b := range []byte(key) {
-            fmt.Println(int(b))
             hash ^= int(b)
-            hash = (31*hash + int(b)) % modulus
         }
-        return hash & modulus
+        return hash % modulus
     }
 
     /* 회전 해시 */
     func rotHash(key string) int {
-        var hash int64
-        var modulus int64
-
-        modulus = 1000000007
+        var hash uint32
+        const modulus = 1000000007
         for _, b := range []byte(key) {
-            hash = ((hash << 4) ^ (hash >> 28) ^ int64(b)) % modulus
+            hash = (bits.RotateLeft32(hash, 4) ^ uint32(b)) % modulus
         }
         return int(hash)
     }
@@ -279,10 +278,8 @@ index = hash(key) % capacity
     func addHash(key: String) -> Int {
         var hash = 0
         let MODULUS = 1_000_000_007
-        for c in key {
-            for scalar in c.unicodeScalars {
-                hash = (hash + Int(scalar.value)) % MODULUS
-            }
+        for b in key.utf8 {
+            hash = (hash + Int(b)) % MODULUS
         }
         return hash
     }
@@ -291,10 +288,8 @@ index = hash(key) % capacity
     func mulHash(key: String) -> Int {
         var hash = 0
         let MODULUS = 1_000_000_007
-        for c in key {
-            for scalar in c.unicodeScalars {
-                hash = (31 * hash + Int(scalar.value)) % MODULUS
-            }
+        for b in key.utf8 {
+            hash = (31 * hash + Int(b)) % MODULUS
         }
         return hash
     }
@@ -303,24 +298,21 @@ index = hash(key) % capacity
     func xorHash(key: String) -> Int {
         var hash = 0
         let MODULUS = 1_000_000_007
-        for c in key {
-            for scalar in c.unicodeScalars {
-                hash ^= Int(scalar.value)
-            }
+        for b in key.utf8 {
+            hash ^= Int(b)
         }
-        return hash & MODULUS
+        return hash % MODULUS
     }
 
     /* 회전 해시 */
     func rotHash(key: String) -> Int {
-        var hash = 0
-        let MODULUS = 1_000_000_007
-        for c in key {
-            for scalar in c.unicodeScalars {
-                hash = ((hash << 4) ^ (hash >> 28) ^ Int(scalar.value)) % MODULUS
-            }
+        var hash: UInt32 = 0
+        let MODULUS: UInt32 = 1_000_000_007
+        for b in key.utf8 {
+            hash = (hash << 4) | (hash >> 28)
+            hash = (hash ^ UInt32(b)) % MODULUS
         }
-        return hash
+        return Int(hash)
     }
     ```
 
@@ -362,7 +354,8 @@ index = hash(key) % capacity
         let hash = 0;
         const MODULUS = 1000000007;
         for (const c of key) {
-            hash = ((hash << 4) ^ (hash >> 28) ^ c.charCodeAt(0)) % MODULUS;
+            hash = (hash << 4) | (hash >>> 28);
+            hash = ((hash ^ c.charCodeAt(0)) >>> 0) % MODULUS;
         }
         return hash;
     }
@@ -406,7 +399,8 @@ index = hash(key) % capacity
         let hash = 0;
         const MODULUS = 1000000007;
         for (const c of key) {
-            hash = ((hash << 4) ^ (hash >> 28) ^ c.charCodeAt(0)) % MODULUS;
+            hash = (hash << 4) | (hash >>> 28);
+            hash = ((hash ^ c.charCodeAt(0)) >>> 0) % MODULUS;
         }
         return hash;
     }
@@ -442,7 +436,7 @@ index = hash(key) % capacity
       for (int i = 0; i < key.length; i++) {
         hash ^= key.codeUnitAt(i);
       }
-      return hash & MODULUS;
+      return hash % MODULUS;
     }
 
     /* 회전 해시 */
@@ -450,7 +444,8 @@ index = hash(key) % capacity
       int hash = 0;
       final int MODULUS = 1000000007;
       for (int i = 0; i < key.length; i++) {
-        hash = ((hash << 4) ^ (hash >> 28) ^ key.codeUnitAt(i)) % MODULUS;
+        hash = ((hash << 4) | (hash >> 28)) & 0xFFFFFFFF;
+        hash = (hash ^ key.codeUnitAt(i)) % MODULUS;
       }
       return hash;
     }
@@ -492,16 +487,16 @@ index = hash(key) % capacity
             hash ^= c as i64;
         }
 
-        (hash & MODULUS) as i32
+        (hash % MODULUS) as i32
     }
 
     /* 회전 해시 */
     fn rot_hash(key: &str) -> i32 {
-        let mut hash = 0_i64;
-        const MODULUS: i64 = 1000000007;
+        let mut hash = 0_u32;
+        const MODULUS: u32 = 1000000007;
 
         for c in key.chars() {
-            hash = ((hash << 4) ^ (hash >> 28) ^ c as i64) % MODULUS;
+            hash = (hash.rotate_left(4) ^ c as u32) % MODULUS;
         }
 
         hash as i32
@@ -539,15 +534,16 @@ index = hash(key) % capacity
         for (int i = 0; i < strlen(key); i++) {
             hash ^= (unsigned char)key[i];
         }
-        return hash & MODULUS;
+        return hash % MODULUS;
     }
 
     /* 회전 해시 */
     int rotHash(char *key) {
-        long long hash = 0;
+        uint32_t hash = 0;
         const int MODULUS = 1000000007;
         for (int i = 0; i < strlen(key); i++) {
-            hash = ((hash << 4) ^ (hash >> 28) ^ (unsigned char)key[i]) % MODULUS;
+            hash = (hash << 4) | (hash >> 28);
+            hash = (hash ^ (unsigned char)key[i]) % MODULUS;
         }
 
         return (int)hash;
@@ -584,15 +580,15 @@ index = hash(key) % capacity
         for (c in key.toCharArray()) {
             hash = hash xor c.code
         }
-        return hash and MODULUS
+        return hash % MODULUS
     }
 
     /* 회전 해시 */
     fun rotHash(key: String): Int {
-        var hash = 0L
-        val MODULUS = 1000000007
+        var hash = 0u
+        val MODULUS = 1000000007u
         for (c in key.toCharArray()) {
-            hash = ((hash shl 4) xor (hash shr 28) xor c.code.toLong()) % MODULUS
+            hash = (hash.rotateLeft(4) xor c.code.toUInt()) % MODULUS
         }
         return hash.toInt()
     }
@@ -636,18 +632,21 @@ index = hash(key) % capacity
       hash = 0
       modulus = 1_000_000_007
 
-      key.each_char { |c| hash = (hash << 4) ^ (hash >> 28) ^ c.ord }
+      key.each_char do |c|
+        hash = ((hash << 4) | (hash >> 28)) & 0xFFFFFFFF
+        hash = (hash ^ c.ord) % modulus
+      end
 
-      hash % modulus
+      hash
     end
     ```
 
 ??? pythontutor "실행 과정 시각화"
 
-    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="실행 과정 시각화" src="https://pythontutor.com/iframe-embed.html#code=def%20add_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22%EB%8D%A7%EC%85%88%20%ED%95%B4%EC%8B%9C%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%2B%3D%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20mul_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22%EA%B3%B1%EC%85%88%20%ED%95%B4%EC%8B%9C%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%3D%2031%20%2A%20hash%20%2B%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20xor_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22XOR%20%ED%95%B4%EC%8B%9C%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%5E%3D%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20rot_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22%ED%9A%8C%EC%A0%84%20%ED%95%B4%EC%8B%9C%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%3D%20%28hash%20%3C%3C%204%29%20%5E%20%28hash%20%3E%3E%2028%29%20%5E%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20key%20%3D%20%22Hello%20%E7%AE%97%E6%B3%95%22%0A%0A%20%20%20%20hash%20%3D%20add_hash%28key%29%0A%20%20%20%20print%28f%22%EB%8D%A7%EC%85%88%20%ED%95%B4%EC%8B%9C%EA%B0%92%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20mul_hash%28key%29%0A%20%20%20%20print%28f%22%EA%B3%B1%EC%85%88%20%ED%95%B4%EC%8B%9C%EA%B0%92%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20xor_hash%28key%29%0A%20%20%20%20print%28f%22XOR%20%ED%95%B4%EC%8B%9C%EA%B0%92%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20rot_hash%28key%29%0A%20%20%20%20print%28f%22%ED%9A%8C%EC%A0%84%20%ED%95%B4%EC%8B%9C%EA%B0%92%3A%20%7Bhash%7D%22%29%0A&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
-    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20add_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22%EB%8D%A7%EC%85%88%20%ED%95%B4%EC%8B%9C%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%2B%3D%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20mul_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22%EA%B3%B1%EC%85%88%20%ED%95%B4%EC%8B%9C%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%3D%2031%20%2A%20hash%20%2B%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20xor_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22XOR%20%ED%95%B4%EC%8B%9C%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%5E%3D%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20rot_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22%ED%9A%8C%EC%A0%84%20%ED%95%B4%EC%8B%9C%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%3D%20%28hash%20%3C%3C%204%29%20%5E%20%28hash%20%3E%3E%2028%29%20%5E%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20key%20%3D%20%22Hello%20%E7%AE%97%E6%B3%95%22%0A%0A%20%20%20%20hash%20%3D%20add_hash%28key%29%0A%20%20%20%20print%28f%22%EB%8D%A7%EC%85%88%20%ED%95%B4%EC%8B%9C%EA%B0%92%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20mul_hash%28key%29%0A%20%20%20%20print%28f%22%EA%B3%B1%EC%85%88%20%ED%95%B4%EC%8B%9C%EA%B0%92%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20xor_hash%28key%29%0A%20%20%20%20print%28f%22XOR%20%ED%95%B4%EC%8B%9C%EA%B0%92%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20rot_hash%28key%29%0A%20%20%20%20print%28f%22%ED%9A%8C%EC%A0%84%20%ED%95%B4%EC%8B%9C%EA%B0%92%3A%20%7Bhash%7D%22%29%0A&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">전체 화면으로 보기 ></a></div>
+    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="실행 과정 시각화" src="https://pythontutor.com/iframe-embed.html#code=def%20add_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22%EB%8D%A7%EC%85%88%20%ED%95%B4%EC%8B%9C%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%2B%3D%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20mul_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22%EA%B3%B1%EC%85%88%20%ED%95%B4%EC%8B%9C%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%3D%2031%20%2A%20hash%20%2B%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20xor_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22XOR%20%ED%95%B4%EC%8B%9C%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%5E%3D%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20rot_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22%ED%9A%8C%EC%A0%84%20%ED%95%B4%EC%8B%9C%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%3D%20%28%28hash%20%3C%3C%204%29%20%7C%20%28hash%20%3E%3E%2028%29%29%20%26%200xFFFFFFFF%0A%20%20%20%20%20%20%20%20hash%20%3D%20%28hash%20%5E%20ord%28c%29%29%20%25%20modulus%0A%20%20%20%20return%20hash%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20key%20%3D%20%22Hello%20Algo%22%0A%0A%20%20%20%20hash%20%3D%20add_hash%28key%29%0A%20%20%20%20print%28f%22%EB%8D%A7%EC%85%88%20%ED%95%B4%EC%8B%9C%EA%B0%92%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20mul_hash%28key%29%0A%20%20%20%20print%28f%22%EA%B3%B1%EC%85%88%20%ED%95%B4%EC%8B%9C%EA%B0%92%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20xor_hash%28key%29%0A%20%20%20%20print%28f%22XOR%20%ED%95%B4%EC%8B%9C%EA%B0%92%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20rot_hash%28key%29%0A%20%20%20%20print%28f%22%ED%9A%8C%EC%A0%84%20%ED%95%B4%EC%8B%9C%EA%B0%92%3A%20%7Bhash%7D%22%29%0A&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
+    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20add_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22%EB%8D%A7%EC%85%88%20%ED%95%B4%EC%8B%9C%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%2B%3D%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20mul_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22%EA%B3%B1%EC%85%88%20%ED%95%B4%EC%8B%9C%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%3D%2031%20%2A%20hash%20%2B%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20xor_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22XOR%20%ED%95%B4%EC%8B%9C%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%5E%3D%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20rot_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22%ED%9A%8C%EC%A0%84%20%ED%95%B4%EC%8B%9C%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%3D%20%28%28hash%20%3C%3C%204%29%20%7C%20%28hash%20%3E%3E%2028%29%29%20%26%200xFFFFFFFF%0A%20%20%20%20%20%20%20%20hash%20%3D%20%28hash%20%5E%20ord%28c%29%29%20%25%20modulus%0A%20%20%20%20return%20hash%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20key%20%3D%20%22Hello%20Algo%22%0A%0A%20%20%20%20hash%20%3D%20add_hash%28key%29%0A%20%20%20%20print%28f%22%EB%8D%A7%EC%85%88%20%ED%95%B4%EC%8B%9C%EA%B0%92%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20mul_hash%28key%29%0A%20%20%20%20print%28f%22%EA%B3%B1%EC%85%88%20%ED%95%B4%EC%8B%9C%EA%B0%92%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20xor_hash%28key%29%0A%20%20%20%20print%28f%22XOR%20%ED%95%B4%EC%8B%9C%EA%B0%92%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20rot_hash%28key%29%0A%20%20%20%20print%28f%22%ED%9A%8C%EC%A0%84%20%ED%95%B4%EC%8B%9C%EA%B0%92%3A%20%7Bhash%7D%22%29%0A&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">전체 화면으로 보기 ></a></div>
 
-각 알고리즘의 마지막 단계에서는 큰 소수 $1000000007$로 나눈 나머지를 구해 해시값이 적절한 범위에 들게 한다. 여기서 왜 소수를 강조할까? 합성수로 나눈 나머지를 쓰면 어떤 단점이 있을지 생각해 보자.
+네 알고리즘 모두 큰 소수 $1000000007$로 나눈 나머지를 구해 해시값이 적절한 범위에 들게 한다. 여기서 왜 소수를 강조할까? 합성수로 나눈 나머지를 쓰면 어떤 단점이 있을지 생각해 보자.
 
 먼저 결론부터 말하면, **큰 소수를 법으로 쓰면 해시값을 최대한 고르게 분포시킬 수 있다**. 소수는 다른 수와 1 이외의 공약수가 없어 나머지 연산에서 나타나는 주기적인 패턴을 줄이고 해시 충돌을 피하는 데 도움이 된다.
 

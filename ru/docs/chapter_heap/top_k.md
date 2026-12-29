@@ -81,6 +81,8 @@ comments: true
         """Найти k наибольших элементов массива с помощью кучи"""
         # Инициализировать мин-кучу
         heap = []
+        if k == 0:
+            return heap
         # Добавить в кучу первые k элементов массива
         for i in range(k):
             heapq.heappush(heap, nums[i])
@@ -100,6 +102,8 @@ comments: true
     priority_queue<int, vector<int>, greater<int>> topKHeap(vector<int> &nums, int k) {
         // Инициализировать мин-кучу
         priority_queue<int, vector<int>, greater<int>> heap;
+        if (k == 0)
+            return heap;
         // Добавить в кучу первые k элементов массива
         for (int i = 0; i < k; i++) {
             heap.push(nums[i]);
@@ -123,6 +127,8 @@ comments: true
     Queue<Integer> topKHeap(int[] nums, int k) {
         // Инициализировать мин-кучу
         Queue<Integer> heap = new PriorityQueue<Integer>();
+        if (k == 0)
+            return heap;
         // Добавить в кучу первые k элементов массива
         for (int i = 0; i < k; i++) {
             heap.offer(nums[i]);
@@ -146,6 +152,7 @@ comments: true
     PriorityQueue<int, int> TopKHeap(int[] nums, int k) {
         // Инициализировать мин-кучу
         PriorityQueue<int, int> heap = new();
+        if (k == 0) return heap;
         // Добавить в кучу первые k элементов массива
         for (int i = 0; i < k; i++) {
             heap.Enqueue(nums[i], nums[i]);
@@ -170,6 +177,9 @@ comments: true
         // Инициализировать мин-кучу
         h := &minHeap{}
         heap.Init(h)
+        if k == 0 {
+            return h
+        }
         // Добавить в кучу первые k элементов массива
         for i := 0; i < k; i++ {
             heap.Push(h, nums[i])
@@ -191,6 +201,9 @@ comments: true
     ```swift title="top_k.swift"
     /* Найти k наибольших элементов массива с помощью кучи */
     func topKHeap(nums: [Int], k: Int) -> [Int] {
+        guard k > 0 else {
+            return []
+        }
         // Инициализировать мин-кучу, построив её из первых k элементов
         var heap = Heap(nums.prefix(k))
         // Начиная с (k+1)-го элемента, поддерживать размер кучи равным k
@@ -234,6 +247,7 @@ comments: true
 
     /* Найти k наибольших элементов массива с помощью кучи */
     function topKHeap(nums, k) {
+        if (k === 0) return [];
         // Инициализировать мин-кучу
         // Меняем знак всех элементов, чтобы использовать макс-кучу как мин-кучу
         const maxHeap = new MaxHeap([]);
@@ -283,6 +297,7 @@ comments: true
 
     /* Найти k наибольших элементов массива с помощью кучи */
     function topKHeap(nums: number[], k: number): number[] {
+        if (k === 0) return [];
         // Инициализировать мин-кучу
         // Меняем знак всех элементов, чтобы использовать макс-кучу как мин-кучу
         const maxHeap = new MaxHeap([]);
@@ -310,6 +325,7 @@ comments: true
     MinHeap topKHeap(List<int> nums, int k) {
       // Инициализировать мин-кучу и добавить в неё первые k элементов массива
       MinHeap heap = MinHeap(nums.sublist(0, k));
+      if (k == 0) return heap;
       // Начиная с (k+1)-го элемента, поддерживать размер кучи равным k
       for (int i = k; i < nums.length; i++) {
         // Если текущий элемент больше корня, извлечь корень и вставить текущий элемент
@@ -329,6 +345,9 @@ comments: true
     fn top_k_heap(nums: Vec<i32>, k: usize) -> BinaryHeap<Reverse<i32>> {
         // BinaryHeap — макс-куча. Обёртка Reverse меняет порядок сравнения элементов и даёт мин-кучу
         let mut heap = BinaryHeap::<Reverse<i32>>::new();
+        if k == 0 {
+            return heap;
+        }
         // Добавить в кучу первые k элементов массива
         for &num in nums.iter().take(k) {
             heap.push(Reverse(num));
@@ -348,56 +367,43 @@ comments: true
 === "C"
 
     ```c title="top_k.c"
-    /* Вставить элемент в кучу */
-    void pushMinHeap(MaxHeap *maxHeap, int val) {
-        // Сменить знак элемента
-        push(maxHeap, -val);
-    }
-
-    /* Извлечь элемент из кучи */
-    int popMinHeap(MaxHeap *maxHeap) {
-        // Сменить знак элемента
-        return -pop(maxHeap);
-    }
-
-    /* Посмотреть элемент в корне */
-    int peekMinHeap(MaxHeap *maxHeap) {
-        // Сменить знак элемента
-        return -peek(maxHeap);
-    }
-
-    /* Извлечь элементы кучи */
-    int *getMinHeap(MaxHeap *maxHeap) {
-        // Сменить знак всех элементов кучи и записать их в массив res
-        int *res = (int *)malloc(maxHeap->size * sizeof(int));
-        for (int i = 0; i < maxHeap->size; i++) {
-            res[i] = -maxHeap->data[i];
+    /* Просеивать вниз от узла i */
+    void siftDownMin(int *heap, int size, int i) {
+        while (i < size / 2) {
+            // Выбрать дочерний узел с меньшим значением
+            int child = 2 * i + 1;
+            if (child + 1 < size && heap[child + 1] < heap[child])
+                child++;
+            if (heap[i] <= heap[child])
+                break;
+            int temp = heap[i];
+            heap[i] = heap[child];
+            heap[child] = temp;
+            i = child;
         }
-        return res;
     }
 
     /* Функция поиска k наибольших элементов массива с помощью кучи */
     int *topKHeap(int *nums, int sizeNums, int k) {
-        // Инициализировать мин-кучу
-        // Меняем знак всех элементов, чтобы использовать макс-кучу как мин-кучу
-        int *empty = (int *)malloc(0);
-        MaxHeap *maxHeap = newMaxHeap(empty, 0);
-        // Добавить в кучу первые k элементов массива
-        for (int i = 0; i < k; i++) {
-            pushMinHeap(maxHeap, nums[i]);
+        if (k == 0)
+            return NULL;
+        // Построить мин-кучу из первых k элементов
+        int *heap = malloc(k * sizeof(int));
+        if (heap == NULL)
+            exit(EXIT_FAILURE);
+        memcpy(heap, nums, k * sizeof(int));
+        for (int i = k / 2 - 1; i >= 0; i--) {
+            siftDownMin(heap, k, i);
         }
         // Начиная с (k+1)-го элемента, поддерживать размер кучи равным k
         for (int i = k; i < sizeNums; i++) {
-            // Если текущий элемент больше корня, извлечь корень и вставить текущий элемент
-            if (nums[i] > peekMinHeap(maxHeap)) {
-                popMinHeap(maxHeap);
-                pushMinHeap(maxHeap, nums[i]);
+            // Если текущий элемент больше корня, заменить корень и выполнить просеивание вниз
+            if (nums[i] > heap[0]) {
+                heap[0] = nums[i];
+                siftDownMin(heap, k, 0);
             }
         }
-        int *res = getMinHeap(maxHeap);
-        // Освободить память
-        delMaxHeap(maxHeap);
-        return res;
+        return heap;
     }
     ```
 
@@ -408,6 +414,7 @@ comments: true
     fun topKHeap(nums: IntArray, k: Int): Queue<Int> {
         // Инициализировать мин-кучу
         val heap = PriorityQueue<Int>()
+        if (k == 0) return heap
         // Добавить в кучу первые k элементов массива
         for (i in 0..<k) {
             heap.offer(nums[i])
@@ -429,6 +436,8 @@ comments: true
     ```ruby title="top_k.rb"
     ### Найти k наибольших элементов массива с помощью кучи ###
     def top_k_heap(nums, k)
+      return [] if k == 0
+
       # Инициализировать мин-кучу
       # Меняем знак всех элементов, чтобы использовать макс-кучу как мин-кучу
       max_heap = MaxHeap.new([])
@@ -453,9 +462,9 @@ comments: true
 
 ??? pythontutor "Визуализация выполнения"
 
-    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="Визуализация выполнения" src="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22%D0%9D%D0%B0%D0%B9%D1%82%D0%B8%20k%20%D0%BD%D0%B0%D0%B8%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B8%D1%85%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2%D0%B0%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20%D0%BA%D1%83%D1%87%D0%B8%22%22%22%0A%20%20%20%20%23%20%D0%98%D0%BD%D0%B8%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B8%D0%BD-%D0%BA%D1%83%D1%87%D1%83%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20%23%20%D0%94%D0%BE%D0%B1%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B2%20%D0%BA%D1%83%D1%87%D1%83%20%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%B5%20k%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2%D0%B0%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20%D0%9D%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%D1%8F%20%D1%81%20%28k%2B1%29-%D0%B3%D0%BE%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%B0,%20%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B8%D0%B2%D0%B0%D1%82%D1%8C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20%D0%BA%D1%83%D1%87%D0%B8%20%D1%80%D0%B0%D0%B2%D0%BD%D1%8B%D0%BC%20k%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20%D0%95%D1%81%D0%BB%D0%B8%20%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B8%D0%B9%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%20%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5%20%D0%BA%D0%BE%D1%80%D0%BD%D1%8F,%20%D0%B8%D0%B7%D0%B2%D0%BB%D0%B5%D1%87%D1%8C%20%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D1%8C%20%D0%B8%20%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B8%D0%B9%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
-    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22%D0%9D%D0%B0%D0%B9%D1%82%D0%B8%20k%20%D0%BD%D0%B0%D0%B8%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B8%D1%85%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2%D0%B0%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20%D0%BA%D1%83%D1%87%D0%B8%22%22%22%0A%20%20%20%20%23%20%D0%98%D0%BD%D0%B8%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B8%D0%BD-%D0%BA%D1%83%D1%87%D1%83%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20%23%20%D0%94%D0%BE%D0%B1%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B2%20%D0%BA%D1%83%D1%87%D1%83%20%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%B5%20k%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2%D0%B0%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20%D0%9D%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%D1%8F%20%D1%81%20%28k%2B1%29-%D0%B3%D0%BE%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%B0,%20%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B8%D0%B2%D0%B0%D1%82%D1%8C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20%D0%BA%D1%83%D1%87%D0%B8%20%D1%80%D0%B0%D0%B2%D0%BD%D1%8B%D0%BC%20k%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20%D0%95%D1%81%D0%BB%D0%B8%20%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B8%D0%B9%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%20%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5%20%D0%BA%D0%BE%D1%80%D0%BD%D1%8F,%20%D0%B8%D0%B7%D0%B2%D0%BB%D0%B5%D1%87%D1%8C%20%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D1%8C%20%D0%B8%20%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B8%D0%B9%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">Во весь экран ></a></div>
+    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="Визуализация выполнения" src="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22%D0%9D%D0%B0%D0%B9%D1%82%D0%B8%20k%20%D0%BD%D0%B0%D0%B8%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B8%D1%85%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2%D0%B0%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20%D0%BA%D1%83%D1%87%D0%B8%22%22%22%0A%20%20%20%20%23%20%D0%98%D0%BD%D0%B8%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B8%D0%BD-%D0%BA%D1%83%D1%87%D1%83%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20if%20k%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20return%20heap%0A%20%20%20%20%23%20%D0%94%D0%BE%D0%B1%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B2%20%D0%BA%D1%83%D1%87%D1%83%20%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%B5%20k%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2%D0%B0%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20%D0%9D%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%D1%8F%20%D1%81%20%28k%2B1%29-%D0%B3%D0%BE%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%B0,%20%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B8%D0%B2%D0%B0%D1%82%D1%8C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20%D0%BA%D1%83%D1%87%D0%B8%20%D1%80%D0%B0%D0%B2%D0%BD%D1%8B%D0%BC%20k%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20%D0%95%D1%81%D0%BB%D0%B8%20%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B8%D0%B9%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%20%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5%20%D0%BA%D0%BE%D1%80%D0%BD%D1%8F,%20%D0%B8%D0%B7%D0%B2%D0%BB%D0%B5%D1%87%D1%8C%20%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D1%8C%20%D0%B8%20%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B8%D0%B9%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
+    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22%D0%9D%D0%B0%D0%B9%D1%82%D0%B8%20k%20%D0%BD%D0%B0%D0%B8%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B8%D1%85%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2%D0%B0%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20%D0%BA%D1%83%D1%87%D0%B8%22%22%22%0A%20%20%20%20%23%20%D0%98%D0%BD%D0%B8%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B8%D0%BD-%D0%BA%D1%83%D1%87%D1%83%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20if%20k%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20return%20heap%0A%20%20%20%20%23%20%D0%94%D0%BE%D0%B1%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B2%20%D0%BA%D1%83%D1%87%D1%83%20%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%B5%20k%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2%D0%B0%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20%D0%9D%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%D1%8F%20%D1%81%20%28k%2B1%29-%D0%B3%D0%BE%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%B0,%20%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B8%D0%B2%D0%B0%D1%82%D1%8C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20%D0%BA%D1%83%D1%87%D0%B8%20%D1%80%D0%B0%D0%B2%D0%BD%D1%8B%D0%BC%20k%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20%D0%95%D1%81%D0%BB%D0%B8%20%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B8%D0%B9%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%20%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5%20%D0%BA%D0%BE%D1%80%D0%BD%D1%8F,%20%D0%B8%D0%B7%D0%B2%D0%BB%D0%B5%D1%87%D1%8C%20%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D1%8C%20%D0%B8%20%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B8%D0%B9%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">Во весь экран ></a></div>
 
-Всего выполняется $n$ шагов с возможной вставкой и извлечением, а размер кучи не превышает $k$. Поэтому временная сложность равна $O(n \log k)$. Метод эффективен: при малом $k$ сложность приближается к $O(n)$, а даже при большом $k$ не превышает $O(n \log n)$.
+При обходе массива в куче хранится не более $k$ элементов. Поэтому временная сложность равна $O(n \log k)$. Метод эффективен: при малом $k$ сложность приближается к $O(n)$, а даже при большом $k$ не превышает $O(n \log n)$.
 
 Этот метод подходит и для потока данных. По мере поступления новых элементов можно обновлять содержимое кучи и тем самым поддерживать набор из $k$ наибольших элементов.

@@ -76,7 +76,7 @@ BFS 通常以佇列實作，程式碼如下。佇列「先進先出」的特性�
             res.push_back(vet); // 記錄走訪的頂點
             // 走訪此頂點的所有相鄰頂點
             for (auto adjVet : graph.adjList[vet]) {
-                if (visited.count(adjVet))
+                if (visited.contains(adjVet))
                     continue;            // 略過已走訪的頂點
                 que.push(adjVet);        // 只將尚未走訪的頂點加入佇列
                 visited.emplace(adjVet); // 將此頂點標記為已走訪
@@ -573,7 +573,7 @@ BFS 通常以佇列實作，程式碼如下。佇列「先進先出」的特性�
         visited.emplace(vet); // 將此頂點標記為已走訪
         // 走訪此頂點的所有相鄰頂點
         for (Vertex *adjVet : graph.adjList[vet]) {
-            if (visited.count(adjVet))
+            if (visited.contains(adjVet))
                 continue; // 略過已走訪的頂點
             // 遞迴走訪相鄰頂點
             dfs(graph, visited, res, adjVet);

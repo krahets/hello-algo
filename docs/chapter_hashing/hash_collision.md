@@ -126,26 +126,16 @@ comments: true
     /* 链式地址哈希表 */
     class HashMapChaining {
       private:
-        int size;                       // 键值对数量
-        int capacity;                   // 哈希表容量
-        double loadThres;               // 触发扩容的负载因子阈值
-        int extendRatio;                // 扩容倍数
-        vector<vector<Pair *>> buckets; // 桶数组
+        int size;                     // 键值对数量
+        int capacity;                 // 哈希表容量
+        double loadThres;             // 触发扩容的负载因子阈值
+        int extendRatio;              // 扩容倍数
+        vector<vector<Pair>> buckets; // 桶数组
 
       public:
         /* 构造方法 */
         HashMapChaining() : size(0), capacity(4), loadThres(2.0 / 3.0), extendRatio(2) {
             buckets.resize(capacity);
-        }
-
-        /* 析构方法 */
-        ~HashMapChaining() {
-            for (auto &bucket : buckets) {
-                for (Pair *pair : bucket) {
-                    // 释放内存
-                    delete pair;
-                }
-            }
         }
 
         /* 哈希函数 */
@@ -162,9 +152,9 @@ comments: true
         string get(int key) {
             int index = hashFunc(key);
             // 遍历桶，若找到 key ，则返回对应 val
-            for (Pair *pair : buckets[index]) {
-                if (pair->key == key) {
-                    return pair->val;
+            for (const Pair &pair : buckets[index]) {
+                if (pair.key == key) {
+                    return pair.val;
                 }
             }
             // 若未找到 key ，则返回空字符串
@@ -179,14 +169,14 @@ comments: true
             }
             int index = hashFunc(key);
             // 遍历桶，若遇到指定 key ，则更新对应 val 并返回
-            for (Pair *pair : buckets[index]) {
-                if (pair->key == key) {
-                    pair->val = val;
+            for (Pair &pair : buckets[index]) {
+                if (pair.key == key) {
+                    pair.val = val;
                     return;
                 }
             }
             // 若无该 key ，则将键值对添加至尾部
-            buckets[index].push_back(new Pair(key, val));
+            buckets[index].push_back({key, val});
             size++;
         }
 
@@ -196,10 +186,8 @@ comments: true
             auto &bucket = buckets[index];
             // 遍历桶，从中删除键值对
             for (int i = 0; i < bucket.size(); i++) {
-                if (bucket[i]->key == key) {
-                    Pair *tmp = bucket[i];
+                if (bucket[i].key == key) {
                     bucket.erase(bucket.begin() + i); // 从中删除键值对
-                    delete tmp;                       // 释放内存
                     size--;
                     return;
                 }
@@ -209,28 +197,26 @@ comments: true
         /* 扩容哈希表 */
         void extend() {
             // 暂存原哈希表
-            vector<vector<Pair *>> bucketsTmp = buckets;
+            vector<vector<Pair>> bucketsTmp;
+            bucketsTmp.swap(buckets);
             // 初始化扩容后的新哈希表
             capacity *= extendRatio;
-            buckets.clear();
             buckets.resize(capacity);
             size = 0;
             // 将键值对从原哈希表搬运至新哈希表
-            for (auto &bucket : bucketsTmp) {
-                for (Pair *pair : bucket) {
-                    put(pair->key, pair->val);
-                    // 释放内存
-                    delete pair;
+            for (const auto &bucket : bucketsTmp) {
+                for (const Pair &pair : bucket) {
+                    put(pair.key, pair.val);
                 }
             }
         }
 
         /* 打印哈希表 */
         void print() {
-            for (auto &bucket : buckets) {
+            for (const auto &bucket : buckets) {
                 cout << "[";
-                for (Pair *pair : bucket) {
-                    cout << pair->key << " -> " << pair->val << ", ";
+                for (const Pair &pair : bucket) {
+                    cout << pair.key << " -> " << pair.val << ", ";
                 }
                 cout << "]\n";
             }
@@ -1213,6 +1199,9 @@ comments: true
 
     /* 添加操作 */
     void put(HashMapChaining *hashMap, int key, const char *val) {
+        // 先将 val 复制到字符数组中，以免扩容或更新时原值失效
+        Pair pair = {key, ""};
+        snprintf(pair.val, sizeof(pair.val), "%s", val);
         // 当负载因子超过阈值时，执行扩容
         if (loadFactor(hashMap) > hashMap->loadThres) {
             extend(hashMap);
@@ -1222,15 +1211,14 @@ comments: true
         Node *cur = hashMap->buckets[index];
         while (cur) {
             if (cur->pair->key == key) {
-                strcpy(cur->pair->val, val); // 若遇到指定 key ，则更新对应 val 并返回
+                *cur->pair = pair; // 若遇到指定 key ，则更新对应 val 并返回
                 return;
             }
             cur = cur->next;
         }
         // 若无该 key ，则将键值对添加至链表头部
         Pair *newPair = (Pair *)malloc(sizeof(Pair));
-        newPair->key = key;
-        strcpy(newPair->val, val);
+        *newPair = pair;
         Node *newNode = (Node *)malloc(sizeof(Node));
         newNode->pair = newPair;
         newNode->next = hashMap->buckets[index];
@@ -1334,7 +1322,7 @@ comments: true
 
         /* 负载因子 */
         fun loadFactor(): Double {
-            return (size / capacity).toDouble()
+            return size.toDouble() / capacity
         }
 
         /* 查询操作 */
@@ -1519,8 +1507,8 @@ comments: true
 
 ??? pythontutor "可视化运行"
 
-    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="可视化运行" src="https://pythontutor.com/iframe-embed.html#code=class%20Pair%3A%0A%20%20%20%20%22%22%22%E9%94%AE%E5%80%BC%E5%AF%B9%22%22%22%0A%20%20%20%20def%20__init__(self%2C%20key%3A%20int%2C%20val%3A%20str)%3A%0A%20%20%20%20%20%20%20%20self.key%20%3D%20key%0A%20%20%20%20%20%20%20%20self.val%20%3D%20val%0A%0Aclass%20HashMapChaining%3A%0A%20%20%20%20%22%22%22%E9%93%BE%E5%BC%8F%E5%9C%B0%E5%9D%80%E5%93%88%E5%B8%8C%E8%A1%A8%22%22%22%0A%0A%20%20%20%20def%20__init__(self)%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%9E%84%E9%80%A0%E6%96%B9%E6%B3%95%22%22%22%0A%20%20%20%20%20%20%20%20self.size%20%3D%200%0A%20%20%20%20%20%20%20%20self.capacity%20%3D%204%0A%20%20%20%20%20%20%20%20self.load_thres%20%3D%202.0%20%2F%203.0%0A%20%20%20%20%20%20%20%20self.extend_ratio%20%3D%202%0A%20%20%20%20%20%20%20%20self.buckets%20%3D%20%5B%5B%5D%20for%20_%20in%20range(self.capacity)%5D%0A%0A%20%20%20%20def%20hash_func(self%2C%20key%3A%20int)%20-%3E%20int%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E5%93%88%E5%B8%8C%E5%87%BD%E6%95%B0%22%22%22%0A%20%20%20%20%20%20%20%20return%20key%20%25%20self.capacity%0A%0A%20%20%20%20def%20load_factor(self)%20-%3E%20float%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E8%B4%9F%E8%BD%BD%E5%9B%A0%E5%AD%90%22%22%22%0A%20%20%20%20%20%20%20%20return%20self.size%20%2F%20self.capacity%0A%0A%20%20%20%20def%20get(self%2C%20key%3A%20int)%20-%3E%20str%20%7C%20None%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%9F%A5%E8%AF%A2%E6%93%8D%E4%BD%9C%22%22%22%0A%20%20%20%20%20%20%20%20index%20%3D%20self.hash_func(key)%0A%20%20%20%20%20%20%20%20bucket%20%3D%20self.buckets%5Bindex%5D%0A%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20pair.key%20%3D%3D%20key%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20pair.val%0A%20%20%20%20%20%20%20%20return%20None%0A%0A%20%20%20%20def%20put(self%2C%20key%3A%20int%2C%20val%3A%20str)%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%B7%BB%E5%8A%A0%E6%93%8D%E4%BD%9C%22%22%22%0A%20%20%20%20%20%20%20%20if%20self.load_factor()%20%3E%20self.load_thres%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.extend()%0A%20%20%20%20%20%20%20%20index%20%3D%20self.hash_func(key)%0A%20%20%20%20%20%20%20%20bucket%20%3D%20self.buckets%5Bindex%5D%0A%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20pair.key%20%3D%3D%20key%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20pair.val%20%3D%20val%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%0A%20%20%20%20%20%20%20%20pair%20%3D%20Pair(key%2C%20val)%0A%20%20%20%20%20%20%20%20bucket.append(pair)%0A%20%20%20%20%20%20%20%20self.size%20%2B%3D%201%0A%0A%20%20%20%20def%20remove(self%2C%20key%3A%20int)%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E5%88%A0%E9%99%A4%E6%93%8D%E4%BD%9C%22%22%22%0A%20%20%20%20%20%20%20%20index%20%3D%20self.hash_func(key)%0A%20%20%20%20%20%20%20%20bucket%20%3D%20self.buckets%5Bindex%5D%0A%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20pair.key%20%3D%3D%20key%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20bucket.remove(pair)%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20self.size%20-%3D%201%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20break%0A%0A%20%20%20%20def%20extend(self)%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%89%A9%E5%AE%B9%E5%93%88%E5%B8%8C%E8%A1%A8%22%22%22%0A%20%20%20%20%20%20%20%20buckets%20%3D%20self.buckets%0A%20%20%20%20%20%20%20%20self.capacity%20*%3D%20self.extend_ratio%0A%20%20%20%20%20%20%20%20self.buckets%20%3D%20%5B%5B%5D%20for%20_%20in%20range(self.capacity)%5D%0A%20%20%20%20%20%20%20%20self.size%20%3D%200%0A%20%20%20%20%20%20%20%20for%20bucket%20in%20buckets%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20self.put(pair.key%2C%20pair.val)%0A%0A%20%20%20%20def%20print(self)%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%89%93%E5%8D%B0%E5%93%88%E5%B8%8C%E8%A1%A8%22%22%22%0A%20%20%20%20%20%20%20%20for%20bucket%20in%20self.buckets%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20res%20%3D%20%5B%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20res.append(str(pair.key)%20%2B%20%22%20-%3E%20%22%20%2B%20pair.val)%0A%20%20%20%20%20%20%20%20%20%20%20%20print(res)%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%0A%20%20%20%20hashmap%20%3D%20HashMapChaining()%0A%0A%0A%20%20%20%20hashmap.put(12836%2C%20%22%E5%B0%8F%E5%93%88%22)%0A%20%20%20%20hashmap.put(15937%2C%20%22%E5%B0%8F%E5%95%B0%22)%0A%20%20%20%20hashmap.put(16750%2C%20%22%E5%B0%8F%E7%AE%97%22)%0A%20%20%20%20hashmap.put(13276%2C%20%22%E5%B0%8F%E6%B3%95%22)%0A%20%20%20%20hashmap.put(10583%2C%20%22%E5%B0%8F%E9%B8%AD%22)%0A%0A%0A%20%20%20%20name%20%3D%20hashmap.get(13276)%0A%0A%0A%20%20%20%20hashmap.remove(12836)&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=4&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
-    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=class%20Pair%3A%0A%20%20%20%20%22%22%22%E9%94%AE%E5%80%BC%E5%AF%B9%22%22%22%0A%20%20%20%20def%20__init__(self%2C%20key%3A%20int%2C%20val%3A%20str)%3A%0A%20%20%20%20%20%20%20%20self.key%20%3D%20key%0A%20%20%20%20%20%20%20%20self.val%20%3D%20val%0A%0Aclass%20HashMapChaining%3A%0A%20%20%20%20%22%22%22%E9%93%BE%E5%BC%8F%E5%9C%B0%E5%9D%80%E5%93%88%E5%B8%8C%E8%A1%A8%22%22%22%0A%0A%20%20%20%20def%20__init__(self)%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%9E%84%E9%80%A0%E6%96%B9%E6%B3%95%22%22%22%0A%20%20%20%20%20%20%20%20self.size%20%3D%200%0A%20%20%20%20%20%20%20%20self.capacity%20%3D%204%0A%20%20%20%20%20%20%20%20self.load_thres%20%3D%202.0%20%2F%203.0%0A%20%20%20%20%20%20%20%20self.extend_ratio%20%3D%202%0A%20%20%20%20%20%20%20%20self.buckets%20%3D%20%5B%5B%5D%20for%20_%20in%20range(self.capacity)%5D%0A%0A%20%20%20%20def%20hash_func(self%2C%20key%3A%20int)%20-%3E%20int%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E5%93%88%E5%B8%8C%E5%87%BD%E6%95%B0%22%22%22%0A%20%20%20%20%20%20%20%20return%20key%20%25%20self.capacity%0A%0A%20%20%20%20def%20load_factor(self)%20-%3E%20float%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E8%B4%9F%E8%BD%BD%E5%9B%A0%E5%AD%90%22%22%22%0A%20%20%20%20%20%20%20%20return%20self.size%20%2F%20self.capacity%0A%0A%20%20%20%20def%20get(self%2C%20key%3A%20int)%20-%3E%20str%20%7C%20None%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%9F%A5%E8%AF%A2%E6%93%8D%E4%BD%9C%22%22%22%0A%20%20%20%20%20%20%20%20index%20%3D%20self.hash_func(key)%0A%20%20%20%20%20%20%20%20bucket%20%3D%20self.buckets%5Bindex%5D%0A%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20pair.key%20%3D%3D%20key%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20pair.val%0A%20%20%20%20%20%20%20%20return%20None%0A%0A%20%20%20%20def%20put(self%2C%20key%3A%20int%2C%20val%3A%20str)%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%B7%BB%E5%8A%A0%E6%93%8D%E4%BD%9C%22%22%22%0A%20%20%20%20%20%20%20%20if%20self.load_factor()%20%3E%20self.load_thres%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.extend()%0A%20%20%20%20%20%20%20%20index%20%3D%20self.hash_func(key)%0A%20%20%20%20%20%20%20%20bucket%20%3D%20self.buckets%5Bindex%5D%0A%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20pair.key%20%3D%3D%20key%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20pair.val%20%3D%20val%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%0A%20%20%20%20%20%20%20%20pair%20%3D%20Pair(key%2C%20val)%0A%20%20%20%20%20%20%20%20bucket.append(pair)%0A%20%20%20%20%20%20%20%20self.size%20%2B%3D%201%0A%0A%20%20%20%20def%20remove(self%2C%20key%3A%20int)%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E5%88%A0%E9%99%A4%E6%93%8D%E4%BD%9C%22%22%22%0A%20%20%20%20%20%20%20%20index%20%3D%20self.hash_func(key)%0A%20%20%20%20%20%20%20%20bucket%20%3D%20self.buckets%5Bindex%5D%0A%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20pair.key%20%3D%3D%20key%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20bucket.remove(pair)%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20self.size%20-%3D%201%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20break%0A%0A%20%20%20%20def%20extend(self)%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%89%A9%E5%AE%B9%E5%93%88%E5%B8%8C%E8%A1%A8%22%22%22%0A%20%20%20%20%20%20%20%20buckets%20%3D%20self.buckets%0A%20%20%20%20%20%20%20%20self.capacity%20*%3D%20self.extend_ratio%0A%20%20%20%20%20%20%20%20self.buckets%20%3D%20%5B%5B%5D%20for%20_%20in%20range(self.capacity)%5D%0A%20%20%20%20%20%20%20%20self.size%20%3D%200%0A%20%20%20%20%20%20%20%20for%20bucket%20in%20buckets%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20self.put(pair.key%2C%20pair.val)%0A%0A%20%20%20%20def%20print(self)%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%89%93%E5%8D%B0%E5%93%88%E5%B8%8C%E8%A1%A8%22%22%22%0A%20%20%20%20%20%20%20%20for%20bucket%20in%20self.buckets%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20res%20%3D%20%5B%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20res.append(str(pair.key)%20%2B%20%22%20-%3E%20%22%20%2B%20pair.val)%0A%20%20%20%20%20%20%20%20%20%20%20%20print(res)%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%0A%20%20%20%20hashmap%20%3D%20HashMapChaining()%0A%0A%0A%20%20%20%20hashmap.put(12836%2C%20%22%E5%B0%8F%E5%93%88%22)%0A%20%20%20%20hashmap.put(15937%2C%20%22%E5%B0%8F%E5%95%B0%22)%0A%20%20%20%20hashmap.put(16750%2C%20%22%E5%B0%8F%E7%AE%97%22)%0A%20%20%20%20hashmap.put(13276%2C%20%22%E5%B0%8F%E6%B3%95%22)%0A%20%20%20%20hashmap.put(10583%2C%20%22%E5%B0%8F%E9%B8%AD%22)%0A%0A%0A%20%20%20%20name%20%3D%20hashmap.get(13276)%0A%0A%0A%20%20%20%20hashmap.remove(12836)&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=4&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">全屏观看 ></a></div>
+    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="可视化运行" src="https://pythontutor.com/iframe-embed.html#code=class%20Pair%3A%0A%20%20%20%20%22%22%22%E9%94%AE%E5%80%BC%E5%AF%B9%22%22%22%0A%20%20%20%20def%20__init__%28self,%20key%3A%20int,%20val%3A%20str%29%3A%0A%20%20%20%20%20%20%20%20self.key%20%3D%20key%0A%20%20%20%20%20%20%20%20self.val%20%3D%20val%0A%0Aclass%20HashMapChaining%3A%0A%20%20%20%20%22%22%22%E9%93%BE%E5%BC%8F%E5%9C%B0%E5%9D%80%E5%93%88%E5%B8%8C%E8%A1%A8%22%22%22%0A%0A%20%20%20%20def%20__init__%28self%29%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%9E%84%E9%80%A0%E6%96%B9%E6%B3%95%22%22%22%0A%20%20%20%20%20%20%20%20self.size%20%3D%200%0A%20%20%20%20%20%20%20%20self.capacity%20%3D%204%0A%20%20%20%20%20%20%20%20self.load_thres%20%3D%202.0%20/%203.0%0A%20%20%20%20%20%20%20%20self.extend_ratio%20%3D%202%0A%20%20%20%20%20%20%20%20self.buckets%20%3D%20%5B%5B%5D%20for%20_%20in%20range%28self.capacity%29%5D%0A%0A%20%20%20%20def%20hash_func%28self,%20key%3A%20int%29%20-%3E%20int%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E5%93%88%E5%B8%8C%E5%87%BD%E6%95%B0%22%22%22%0A%20%20%20%20%20%20%20%20return%20key%20%25%20self.capacity%0A%0A%20%20%20%20def%20load_factor%28self%29%20-%3E%20float%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E8%B4%9F%E8%BD%BD%E5%9B%A0%E5%AD%90%22%22%22%0A%20%20%20%20%20%20%20%20return%20self.size%20/%20self.capacity%0A%0A%20%20%20%20def%20get%28self,%20key%3A%20int%29%20-%3E%20str%20%7C%20None%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%9F%A5%E8%AF%A2%E6%93%8D%E4%BD%9C%22%22%22%0A%20%20%20%20%20%20%20%20index%20%3D%20self.hash_func%28key%29%0A%20%20%20%20%20%20%20%20bucket%20%3D%20self.buckets%5Bindex%5D%0A%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20pair.key%20%3D%3D%20key%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20pair.val%0A%20%20%20%20%20%20%20%20return%20None%0A%0A%20%20%20%20def%20put%28self,%20key%3A%20int,%20val%3A%20str%29%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%B7%BB%E5%8A%A0%E6%93%8D%E4%BD%9C%22%22%22%0A%20%20%20%20%20%20%20%20if%20self.load_factor%28%29%20%3E%20self.load_thres%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.extend%28%29%0A%20%20%20%20%20%20%20%20index%20%3D%20self.hash_func%28key%29%0A%20%20%20%20%20%20%20%20bucket%20%3D%20self.buckets%5Bindex%5D%0A%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20pair.key%20%3D%3D%20key%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20pair.val%20%3D%20val%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%0A%20%20%20%20%20%20%20%20pair%20%3D%20Pair%28key,%20val%29%0A%20%20%20%20%20%20%20%20bucket.append%28pair%29%0A%20%20%20%20%20%20%20%20self.size%20%2B%3D%201%0A%0A%20%20%20%20def%20remove%28self,%20key%3A%20int%29%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E5%88%A0%E9%99%A4%E6%93%8D%E4%BD%9C%22%22%22%0A%20%20%20%20%20%20%20%20index%20%3D%20self.hash_func%28key%29%0A%20%20%20%20%20%20%20%20bucket%20%3D%20self.buckets%5Bindex%5D%0A%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20pair.key%20%3D%3D%20key%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20bucket.remove%28pair%29%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20self.size%20-%3D%201%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20break%0A%0A%20%20%20%20def%20extend%28self%29%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%89%A9%E5%AE%B9%E5%93%88%E5%B8%8C%E8%A1%A8%22%22%22%0A%20%20%20%20%20%20%20%20buckets%20%3D%20self.buckets%0A%20%20%20%20%20%20%20%20self.capacity%20*%3D%20self.extend_ratio%0A%20%20%20%20%20%20%20%20self.buckets%20%3D%20%5B%5B%5D%20for%20_%20in%20range%28self.capacity%29%5D%0A%20%20%20%20%20%20%20%20self.size%20%3D%200%0A%20%20%20%20%20%20%20%20for%20bucket%20in%20buckets%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20self.put%28pair.key,%20pair.val%29%0A%0A%20%20%20%20def%20print%28self%29%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%89%93%E5%8D%B0%E5%93%88%E5%B8%8C%E8%A1%A8%22%22%22%0A%20%20%20%20%20%20%20%20for%20bucket%20in%20self.buckets%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20res%20%3D%20%5B%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20res.append%28str%28pair.key%29%20%2B%20%22%20-%3E%20%22%20%2B%20pair.val%29%0A%20%20%20%20%20%20%20%20%20%20%20%20print%28res%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%E5%88%9D%E5%A7%8B%E5%8C%96%E5%93%88%E5%B8%8C%E8%A1%A8%0A%20%20%20%20hashmap%20%3D%20HashMapChaining%28%29%0A%0A%20%20%20%20%23%20%E6%B7%BB%E5%8A%A0%E6%93%8D%E4%BD%9C%0A%20%20%20%20hashmap.put%2812836,%20%22%E5%B0%8F%E5%93%88%22%29%0A%20%20%20%20hashmap.put%2815937,%20%22%E5%B0%8F%E5%95%B0%22%29%0A%20%20%20%20hashmap.put%2816750,%20%22%E5%B0%8F%E7%AE%97%22%29%0A%20%20%20%20hashmap.put%2813276,%20%22%E5%B0%8F%E6%B3%95%22%29%0A%20%20%20%20hashmap.put%2810583,%20%22%E5%B0%8F%E9%B8%AD%22%29%0A%0A%20%20%20%20%23%20%E6%9F%A5%E8%AF%A2%E6%93%8D%E4%BD%9C%0A%20%20%20%20name%20%3D%20hashmap.get%2813276%29%0A%0A%20%20%20%20%23%20%E5%88%A0%E9%99%A4%E6%93%8D%E4%BD%9C%0A%20%20%20%20hashmap.remove%2812836%29&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=4&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
+    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=class%20Pair%3A%0A%20%20%20%20%22%22%22%E9%94%AE%E5%80%BC%E5%AF%B9%22%22%22%0A%20%20%20%20def%20__init__%28self,%20key%3A%20int,%20val%3A%20str%29%3A%0A%20%20%20%20%20%20%20%20self.key%20%3D%20key%0A%20%20%20%20%20%20%20%20self.val%20%3D%20val%0A%0Aclass%20HashMapChaining%3A%0A%20%20%20%20%22%22%22%E9%93%BE%E5%BC%8F%E5%9C%B0%E5%9D%80%E5%93%88%E5%B8%8C%E8%A1%A8%22%22%22%0A%0A%20%20%20%20def%20__init__%28self%29%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%9E%84%E9%80%A0%E6%96%B9%E6%B3%95%22%22%22%0A%20%20%20%20%20%20%20%20self.size%20%3D%200%0A%20%20%20%20%20%20%20%20self.capacity%20%3D%204%0A%20%20%20%20%20%20%20%20self.load_thres%20%3D%202.0%20/%203.0%0A%20%20%20%20%20%20%20%20self.extend_ratio%20%3D%202%0A%20%20%20%20%20%20%20%20self.buckets%20%3D%20%5B%5B%5D%20for%20_%20in%20range%28self.capacity%29%5D%0A%0A%20%20%20%20def%20hash_func%28self,%20key%3A%20int%29%20-%3E%20int%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E5%93%88%E5%B8%8C%E5%87%BD%E6%95%B0%22%22%22%0A%20%20%20%20%20%20%20%20return%20key%20%25%20self.capacity%0A%0A%20%20%20%20def%20load_factor%28self%29%20-%3E%20float%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E8%B4%9F%E8%BD%BD%E5%9B%A0%E5%AD%90%22%22%22%0A%20%20%20%20%20%20%20%20return%20self.size%20/%20self.capacity%0A%0A%20%20%20%20def%20get%28self,%20key%3A%20int%29%20-%3E%20str%20%7C%20None%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%9F%A5%E8%AF%A2%E6%93%8D%E4%BD%9C%22%22%22%0A%20%20%20%20%20%20%20%20index%20%3D%20self.hash_func%28key%29%0A%20%20%20%20%20%20%20%20bucket%20%3D%20self.buckets%5Bindex%5D%0A%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20pair.key%20%3D%3D%20key%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20pair.val%0A%20%20%20%20%20%20%20%20return%20None%0A%0A%20%20%20%20def%20put%28self,%20key%3A%20int,%20val%3A%20str%29%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%B7%BB%E5%8A%A0%E6%93%8D%E4%BD%9C%22%22%22%0A%20%20%20%20%20%20%20%20if%20self.load_factor%28%29%20%3E%20self.load_thres%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.extend%28%29%0A%20%20%20%20%20%20%20%20index%20%3D%20self.hash_func%28key%29%0A%20%20%20%20%20%20%20%20bucket%20%3D%20self.buckets%5Bindex%5D%0A%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20pair.key%20%3D%3D%20key%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20pair.val%20%3D%20val%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%0A%20%20%20%20%20%20%20%20pair%20%3D%20Pair%28key,%20val%29%0A%20%20%20%20%20%20%20%20bucket.append%28pair%29%0A%20%20%20%20%20%20%20%20self.size%20%2B%3D%201%0A%0A%20%20%20%20def%20remove%28self,%20key%3A%20int%29%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E5%88%A0%E9%99%A4%E6%93%8D%E4%BD%9C%22%22%22%0A%20%20%20%20%20%20%20%20index%20%3D%20self.hash_func%28key%29%0A%20%20%20%20%20%20%20%20bucket%20%3D%20self.buckets%5Bindex%5D%0A%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20pair.key%20%3D%3D%20key%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20bucket.remove%28pair%29%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20self.size%20-%3D%201%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20break%0A%0A%20%20%20%20def%20extend%28self%29%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%89%A9%E5%AE%B9%E5%93%88%E5%B8%8C%E8%A1%A8%22%22%22%0A%20%20%20%20%20%20%20%20buckets%20%3D%20self.buckets%0A%20%20%20%20%20%20%20%20self.capacity%20*%3D%20self.extend_ratio%0A%20%20%20%20%20%20%20%20self.buckets%20%3D%20%5B%5B%5D%20for%20_%20in%20range%28self.capacity%29%5D%0A%20%20%20%20%20%20%20%20self.size%20%3D%200%0A%20%20%20%20%20%20%20%20for%20bucket%20in%20buckets%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20self.put%28pair.key,%20pair.val%29%0A%0A%20%20%20%20def%20print%28self%29%3A%0A%20%20%20%20%20%20%20%20%22%22%22%E6%89%93%E5%8D%B0%E5%93%88%E5%B8%8C%E8%A1%A8%22%22%22%0A%20%20%20%20%20%20%20%20for%20bucket%20in%20self.buckets%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20res%20%3D%20%5B%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20for%20pair%20in%20bucket%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20res.append%28str%28pair.key%29%20%2B%20%22%20-%3E%20%22%20%2B%20pair.val%29%0A%20%20%20%20%20%20%20%20%20%20%20%20print%28res%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%E5%88%9D%E5%A7%8B%E5%8C%96%E5%93%88%E5%B8%8C%E8%A1%A8%0A%20%20%20%20hashmap%20%3D%20HashMapChaining%28%29%0A%0A%20%20%20%20%23%20%E6%B7%BB%E5%8A%A0%E6%93%8D%E4%BD%9C%0A%20%20%20%20hashmap.put%2812836,%20%22%E5%B0%8F%E5%93%88%22%29%0A%20%20%20%20hashmap.put%2815937,%20%22%E5%B0%8F%E5%95%B0%22%29%0A%20%20%20%20hashmap.put%2816750,%20%22%E5%B0%8F%E7%AE%97%22%29%0A%20%20%20%20hashmap.put%2813276,%20%22%E5%B0%8F%E6%B3%95%22%29%0A%20%20%20%20hashmap.put%2810583,%20%22%E5%B0%8F%E9%B8%AD%22%29%0A%0A%20%20%20%20%23%20%E6%9F%A5%E8%AF%A2%E6%93%8D%E4%BD%9C%0A%20%20%20%20name%20%3D%20hashmap.get%2813276%29%0A%0A%20%20%20%20%23%20%E5%88%A0%E9%99%A4%E6%93%8D%E4%BD%9C%0A%20%20%20%20hashmap.remove%2812836%29&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=4&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">全屏观看 ></a></div>
 
 值得注意的是，当链表很长时，查询效率 $O(n)$ 很差。**此时可以将链表转换为“AVL 树”或“红黑树”**，从而将查询操作的时间复杂度优化至 $O(\log n)$ 。
 
@@ -1557,7 +1545,7 @@ comments: true
 
 为此，考虑在线性探测中记录遇到的首个 `TOMBSTONE` 的索引，并将搜索到的目标元素与该 `TOMBSTONE` 交换位置。这样做的好处是当每次查询或添加元素时，元素会被移动至距离理想位置（探测起始点）更近的桶，从而优化查询效率。
 
-以下代码实现了一个包含懒删除的开放寻址（线性探测）哈希表。为了更加充分地使用哈希表的空间，我们将哈希表看作一个“环形数组”，当越过数组尾部时，回到头部继续遍历。
+以下代码实现了一个包含懒删除的开放寻址（线性探测）哈希表。我们将哈希表看作一个“环形数组”，当越过数组尾部时，回到头部继续遍历，最多遍历一圈。若未找到目标键，插入时优先复用遇到的第一个带删除标记的桶。
 
 === "Python"
 
@@ -1707,21 +1695,24 @@ comments: true
         int findBucket(int key) {
             int index = hashFunc(key);
             int firstTombstone = -1;
-            // 线性探测，当遇到空桶时跳出
-            while (buckets[index] != nullptr) {
-                // 若遇到 key ，返回对应的桶索引
-                if (buckets[index]->key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair *bucket = buckets[index];
+                if (bucket == nullptr) {
+                    break;
+                }
+                // 记录遇到的首个删除标记
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) {
+                        firstTombstone = index;
+                    }
+                } else if (bucket->key == key) {
                     // 若之前遇到了删除标记，则将键值对移动至该索引处
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // 返回移动后的桶索引
                     }
                     return index; // 返回桶索引
-                }
-                // 记录遇到的首个删除标记
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // 计算桶索引，越过尾部则返回头部
                 index = (index + 1) % capacity;
@@ -1836,21 +1827,20 @@ comments: true
         private int findBucket(int key) {
             int index = hashFunc(key);
             int firstTombstone = -1;
-            // 线性探测，当遇到空桶时跳出
-            while (buckets[index] != null) {
-                // 若遇到 key ，返回对应的桶索引
-                if (buckets[index].key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair bucket = buckets[index];
+                if (bucket == null) break;
+                // 记录遇到的首个删除标记
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index;
+                } else if (bucket.key == key) {
                     // 若之前遇到了删除标记，则将键值对移动至该索引处
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // 返回移动后的桶索引
                     }
                     return index; // 返回桶索引
-                }
-                // 记录遇到的首个删除标记
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // 计算桶索引，越过尾部则返回头部
                 index = (index + 1) % capacity;
@@ -1963,21 +1953,20 @@ comments: true
         int FindBucket(int key) {
             int index = HashFunc(key);
             int firstTombstone = -1;
-            // 线性探测，当遇到空桶时跳出
-            while (buckets[index] != null) {
-                // 若遇到 key ，返回对应的桶索引
-                if (buckets[index].key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair bucket = buckets[index];
+                if (bucket == null) break;
+                // 记录遇到的首个删除标记
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index;
+                } else if (bucket.key == key) {
                     // 若之前遇到了删除标记，则将键值对移动至该索引处
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // 返回移动后的桶索引
                     }
                     return index; // 返回桶索引
-                }
-                // 记录遇到的首个删除标记
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // 计算桶索引，越过尾部则返回头部
                 index = (index + 1) % capacity;
@@ -2097,18 +2086,23 @@ comments: true
     func (h *hashMapOpenAddressing) findBucket(key int) int {
         index := h.hashFunc(key) // 获取初始索引
         firstTombstone := -1     // 记录遇到的第一个TOMBSTONE的位置
-        for h.buckets[index] != nil {
-            if h.buckets[index].key == key {
+        for i := 0; i < h.capacity; i++ {
+            bucket := h.buckets[index]
+            if bucket == nil {
+                break
+            }
+            if bucket == h.TOMBSTONE {
+                if firstTombstone == -1 {
+                    firstTombstone = index // 记录遇到的首个删除标记的位置
+                }
+            } else if bucket.key == key {
                 if firstTombstone != -1 {
                     // 若之前遇到了删除标记，则将键值对移动至该索引处
-                    h.buckets[firstTombstone] = h.buckets[index]
+                    h.buckets[firstTombstone] = bucket
                     h.buckets[index] = h.TOMBSTONE
                     return firstTombstone // 返回移动后的桶索引
                 }
                 return index // 返回找到的索引
-            }
-            if firstTombstone == -1 && h.buckets[index] == h.TOMBSTONE {
-                firstTombstone = index // 记录遇到的首个删除标记的位置
             }
             index = (index + 1) % h.capacity // 线性探测，越过尾部则返回头部
         }
@@ -2215,21 +2209,21 @@ comments: true
         func findBucket(key: Int) -> Int {
             var index = hashFunc(key: key)
             var firstTombstone = -1
-            // 线性探测，当遇到空桶时跳出
-            while buckets[index] != nil {
-                // 若遇到 key ，返回对应的桶索引
-                if buckets[index]!.key == key {
+            for _ in 0 ..< capacity {
+                guard let bucket = buckets[index] else { break }
+                // 记录遇到的首个删除标记
+                if bucket === TOMBSTONE {
+                    if firstTombstone == -1 {
+                        firstTombstone = index
+                    }
+                } else if bucket.key == key {
                     // 若之前遇到了删除标记，则将键值对移动至该索引处
                     if firstTombstone != -1 {
-                        buckets[firstTombstone] = buckets[index]
+                        buckets[firstTombstone] = bucket
                         buckets[index] = TOMBSTONE
                         return firstTombstone // 返回移动后的桶索引
                     }
                     return index // 返回桶索引
-                }
-                // 记录遇到的首个删除标记
-                if firstTombstone == -1 && buckets[index] == TOMBSTONE {
-                    firstTombstone = index
                 }
                 // 计算桶索引，越过尾部则返回头部
                 index = (index + 1) % capacity
@@ -2243,7 +2237,7 @@ comments: true
             // 搜索 key 对应的桶索引
             let index = findBucket(key: key)
             // 若找到键值对，则返回对应 val
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 return buckets[index]!.val
             }
             // 若键值对不存在，则返回 null
@@ -2259,7 +2253,7 @@ comments: true
             // 搜索 key 对应的桶索引
             let index = findBucket(key: key)
             // 若找到键值对，则覆盖 val 并返回
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 buckets[index]!.val = val
                 return
             }
@@ -2273,7 +2267,7 @@ comments: true
             // 搜索 key 对应的桶索引
             let index = findBucket(key: key)
             // 若找到键值对，则用删除标记覆盖它
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 buckets[index] = TOMBSTONE
                 size -= 1
             }
@@ -2289,7 +2283,7 @@ comments: true
             size = 0
             // 将键值对从原哈希表搬运至新哈希表
             for pair in bucketsTmp {
-                if let pair, pair != TOMBSTONE {
+                if let pair, pair !== TOMBSTONE {
                     put(key: pair.key, val: pair.val)
                 }
             }
@@ -2300,7 +2294,7 @@ comments: true
             for pair in buckets {
                 if pair == nil {
                     Swift.print("null")
-                } else if pair == TOMBSTONE {
+                } else if pair === TOMBSTONE {
                     Swift.print("TOMBSTONE")
                 } else {
                     Swift.print("\(pair!.key) -> \(pair!.val)")
@@ -2346,24 +2340,20 @@ comments: true
         #findBucket(key) {
             let index = this.#hashFunc(key);
             let firstTombstone = -1;
-            // 线性探测，当遇到空桶时跳出
-            while (this.#buckets[index] !== null) {
-                // 若遇到 key ，返回对应的桶索引
-                if (this.#buckets[index].key === key) {
+            for (let i = 0; i < this.#capacity; i++) {
+                const bucket = this.#buckets[index];
+                if (bucket === null) break;
+                // 记录遇到的首个删除标记
+                if (bucket === this.#TOMBSTONE) {
+                    if (firstTombstone === -1) firstTombstone = index;
+                } else if (bucket.key === key) {
                     // 若之前遇到了删除标记，则将键值对移动至该索引处
                     if (firstTombstone !== -1) {
-                        this.#buckets[firstTombstone] = this.#buckets[index];
+                        this.#buckets[firstTombstone] = bucket;
                         this.#buckets[index] = this.#TOMBSTONE;
                         return firstTombstone; // 返回移动后的桶索引
                     }
                     return index; // 返回桶索引
-                }
-                // 记录遇到的首个删除标记
-                if (
-                    firstTombstone === -1 &&
-                    this.#buckets[index] === this.#TOMBSTONE
-                ) {
-                    firstTombstone = index;
                 }
                 // 计算桶索引，越过尾部则返回头部
                 index = (index + 1) % this.#capacity;
@@ -2489,24 +2479,20 @@ comments: true
         private findBucket(key: number): number {
             let index = this.hashFunc(key);
             let firstTombstone = -1;
-            // 线性探测，当遇到空桶时跳出
-            while (this.buckets[index] !== null) {
-                // 若遇到 key ，返回对应的桶索引
-                if (this.buckets[index]!.key === key) {
+            for (let i = 0; i < this.capacity; i++) {
+                const bucket = this.buckets[index];
+                if (bucket === null) break;
+                // 记录遇到的首个删除标记
+                if (bucket === this.TOMBSTONE) {
+                    if (firstTombstone === -1) firstTombstone = index;
+                } else if (bucket.key === key) {
                     // 若之前遇到了删除标记，则将键值对移动至该索引处
                     if (firstTombstone !== -1) {
-                        this.buckets[firstTombstone] = this.buckets[index];
+                        this.buckets[firstTombstone] = bucket;
                         this.buckets[index] = this.TOMBSTONE;
                         return firstTombstone; // 返回移动后的桶索引
                     }
                     return index; // 返回桶索引
-                }
-                // 记录遇到的首个删除标记
-                if (
-                    firstTombstone === -1 &&
-                    this.buckets[index] === this.TOMBSTONE
-                ) {
-                    firstTombstone = index;
                 }
                 // 计算桶索引，越过尾部则返回头部
                 index = (index + 1) % this.capacity;
@@ -2764,32 +2750,28 @@ comments: true
         /* 搜索 key 对应的桶索引 */
         fn find_bucket(&mut self, key: i32) -> usize {
             let mut index = self.hash_func(key);
-            let mut first_tombstone = -1;
-            // 线性探测，当遇到空桶时跳出
-            while self.buckets[index].is_some() {
-                // 若遇到 key，返回对应的桶索引
-                if self.buckets[index].as_ref().unwrap().key == key {
-                    // 若之前遇到了删除标记，则将建值对移动至该索引
-                    if first_tombstone != -1 {
-                        self.buckets[first_tombstone as usize] = self.buckets[index].take();
+            let mut first_tombstone = None;
+            for _ in 0..self.capacity {
+                let Some(bucket) = &self.buckets[index] else {
+                    break;
+                };
+                // 记录遇到的首个删除标记
+                if Some(bucket) == self.TOMBSTONE.as_ref() {
+                    first_tombstone.get_or_insert(index);
+                } else if bucket.key == key {
+                    // 若之前遇到了删除标记，则将键值对移动至该索引
+                    if let Some(first) = first_tombstone {
+                        self.buckets[first] = self.buckets[index].take();
                         self.buckets[index] = self.TOMBSTONE.clone();
-                        return first_tombstone as usize; // 返回移动后的桶索引
+                        return first; // 返回移动后的桶索引
                     }
                     return index; // 返回桶索引
-                }
-                // 记录遇到的首个删除标记
-                if first_tombstone == -1 && self.buckets[index] == self.TOMBSTONE {
-                    first_tombstone = index as i32;
                 }
                 // 计算桶索引，越过尾部则返回头部
                 index = (index + 1) % self.capacity;
             }
             // 若 key 不存在，则返回添加点的索引
-            if first_tombstone == -1 {
-                index
-            } else {
-                first_tombstone as usize
-            }
+            first_tombstone.unwrap_or(index)
         }
 
         /* 查询操作 */
@@ -2924,21 +2906,24 @@ comments: true
     int findBucket(HashMapOpenAddressing *hashMap, int key) {
         int index = hashFunc(hashMap, key);
         int firstTombstone = -1;
-        // 线性探测，当遇到空桶时跳出
-        while (hashMap->buckets[index] != NULL) {
-            // 若遇到 key ，返回对应的桶索引
-            if (hashMap->buckets[index]->key == key) {
+        for (int i = 0; i < hashMap->capacity; i++) {
+            Pair *bucket = hashMap->buckets[index];
+            if (bucket == NULL) {
+                break;
+            }
+            // 记录遇到的首个删除标记
+            if (bucket == hashMap->TOMBSTONE) {
+                if (firstTombstone == -1) {
+                    firstTombstone = index;
+                }
+            } else if (bucket->key == key) {
                 // 若之前遇到了删除标记，则将键值对移动至该索引处
                 if (firstTombstone != -1) {
-                    hashMap->buckets[firstTombstone] = hashMap->buckets[index];
+                    hashMap->buckets[firstTombstone] = bucket;
                     hashMap->buckets[index] = hashMap->TOMBSTONE;
                     return firstTombstone; // 返回移动后的桶索引
                 }
                 return index; // 返回桶索引
-            }
-            // 记录遇到的首个删除标记
-            if (firstTombstone == -1 && hashMap->buckets[index] == hashMap->TOMBSTONE) {
-                firstTombstone = index;
             }
             // 计算桶索引，越过尾部则返回头部
             index = (index + 1) % hashMap->capacity;
@@ -2961,6 +2946,11 @@ comments: true
 
     /* 添加操作 */
     void put(HashMapOpenAddressing *hashMap, int key, char *val) {
+        // 先复制 val，以免扩容或更新时原值失效
+        char *valCopy = malloc(strlen(val) + 1);
+        if (valCopy == NULL)
+            exit(EXIT_FAILURE);
+        strcpy(valCopy, val);
         // 当负载因子超过阈值时，执行扩容
         if (loadFactor(hashMap) > hashMap->loadThres) {
             extend(hashMap);
@@ -2970,17 +2960,13 @@ comments: true
         // 若找到键值对，则覆盖 val 并返回
         if (hashMap->buckets[index] != NULL && hashMap->buckets[index] != hashMap->TOMBSTONE) {
             free(hashMap->buckets[index]->val);
-            hashMap->buckets[index]->val = (char *)malloc(strlen(val) + 1);
-            strcpy(hashMap->buckets[index]->val, val);
-            hashMap->buckets[index]->val[strlen(val)] = '\0';
+            hashMap->buckets[index]->val = valCopy;
             return;
         }
         // 若键值对不存在，则添加该键值对
         Pair *pair = (Pair *)malloc(sizeof(Pair));
         pair->key = key;
-        pair->val = (char *)malloc(strlen(val) + 1);
-        strcpy(pair->val, val);
-        pair->val[strlen(val)] = '\0';
+        pair->val = valCopy;
 
         hashMap->buckets[index] = pair;
         hashMap->size++;
@@ -3065,28 +3051,26 @@ comments: true
 
         /* 负载因子 */
         fun loadFactor(): Double {
-            return (size / capacity).toDouble()
+            return size.toDouble() / capacity
         }
 
         /* 搜索 key 对应的桶索引 */
         fun findBucket(key: Int): Int {
             var index = hashFunc(key)
             var firstTombstone = -1
-            // 线性探测，当遇到空桶时跳出
-            while (buckets[index] != null) {
-                // 若遇到 key ，返回对应的桶索引
-                if (buckets[index]?.key == key) {
+            for (i in 0..<capacity) {
+                val bucket = buckets[index] ?: break
+                // 记录遇到的首个删除标记
+                if (bucket === TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index
+                } else if (bucket.key == key) {
                     // 若之前遇到了删除标记，则将键值对移动至该索引处
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index]
+                        buckets[firstTombstone] = bucket
                         buckets[index] = TOMBSTONE
                         return firstTombstone // 返回移动后的桶索引
                     }
                     return index // 返回桶索引
-                }
-                // 记录遇到的首个删除标记
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index
                 }
                 // 计算桶索引，越过尾部则返回头部
                 index = (index + 1) % capacity
@@ -3197,20 +3181,21 @@ comments: true
       def find_bucket(key)
         index = hash_func(key)
         first_tombstone = -1
-        # 线性探测，当遇到空桶时跳出
-        while !@buckets[index].nil?
-          # 若遇到 key ，返回对应的桶索引
-          if @buckets[index].key == key
+        @capacity.times do
+          bucket = @buckets[index]
+          break if bucket.nil?
+          # 记录遇到的首个删除标记
+          if bucket.equal?(TOMBSTONE)
+            first_tombstone = index if first_tombstone == -1
+          elsif bucket.key == key
             # 若之前遇到了删除标记，则将键值对移动至该索引处
             if first_tombstone != -1
-              @buckets[first_tombstone] = @buckets[index]
+              @buckets[first_tombstone] = bucket
               @buckets[index] = TOMBSTONE
               return first_tombstone # 返回移动后的桶索引
             end
             return index # 返回桶索引
           end
-          # 记录遇到的首个删除标记
-          first_tombstone = index if first_tombstone == -1 && @buckets[index] == TOMBSTONE
           # 计算桶索引，越过尾部则返回头部
           index = (index + 1) % @capacity
         end
@@ -3234,7 +3219,7 @@ comments: true
         extend if load_factor > @load_thres
         # 搜索 key 对应的桶索引
         index = find_bucket(key)
-        # 若找到键值对，则覆盖 val 开返回
+        # 若找到键值对，则覆盖 val 并返回
         unless [nil, TOMBSTONE].include?(@buckets[index])
           @buckets[index].val = val
           return

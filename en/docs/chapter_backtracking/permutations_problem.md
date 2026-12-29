@@ -623,7 +623,7 @@ Extend the previous implementation with a fresh hash set `duplicated` in each ro
         for (int i = 0; i < choices.size(); i++) {
             int choice = choices[i];
             // Skip elements already in use and values already tried at this level
-            if (!selected[i] && duplicated.find(choice) == duplicated.end()) {
+            if (!selected[i] && !duplicated.contains(choice)) {
                 // Make a choice and update the state
                 duplicated.emplace(choice); // Track values already tried
                 selected[i] = true;

@@ -349,8 +349,8 @@ comments: true
     ```cpp title="hash_map.cpp"
     /* Обход хеш-таблицы */
     // Обход пар «ключ -> значение»
-    for (auto kv : map) {
-        cout << kv.first << " -> " << kv.second << endl;
+    for (const auto &[key, value] : map) {
+        cout << key << " -> " << value << endl;
     }
 
     // Обход пар «ключ -> значение» с помощью итератора
@@ -709,6 +709,7 @@ index = hash(key) % capacity
         void put(int key, string val) {
             Pair *pair = new Pair(key, val);
             int index = hashFunc(key);
+            delete buckets[index];
             buckets[index] = pair;
         }
 
@@ -1471,11 +1472,34 @@ index = hash(key) % capacity
 === "C"
 
     ```c title="array_hash_map.c"
-    /* Пара «ключ — значение» типа int->string */
+    /* Размер хеш-таблицы по умолчанию */
+    #define MAX_SIZE 100
+
+    // Пара «ключ — значение» типа int->string
     typedef struct {
         int key;
         char *val;
     } Pair;
+
+    /* Освобождение пары «ключ — значение» */
+    void delPair(Pair *pair) {
+        if (pair == NULL)
+            return;
+        free(pair->val);
+        free(pair);
+    }
+
+    /* Набор пар «ключ — значение» */
+    typedef struct {
+        void *set;
+        int len;
+    } MapSet;
+
+    /* Хеш-функция */
+    int hashFunc(int key) {
+        int index = key % MAX_SIZE;
+        return index;
+    }
 
     /* Хеш-таблица на основе массива */
     typedef struct {
@@ -1485,7 +1509,7 @@ index = hash(key) % capacity
     /* Конструктор */
     ArrayHashMap *newArrayHashMap() {
         ArrayHashMap *hmap = malloc(sizeof(ArrayHashMap));
-        for (int i=0; i < MAX_SIZE; i++) {
+        for (int i = 0; i < MAX_SIZE; i++) {
             hmap->buckets[i] = NULL;
         }
         return hmap;
@@ -1494,12 +1518,18 @@ index = hash(key) % capacity
     /* Деструктор */
     void delArrayHashMap(ArrayHashMap *hmap) {
         for (int i = 0; i < MAX_SIZE; i++) {
-            if (hmap->buckets[i] != NULL) {
-                free(hmap->buckets[i]->val);
-                free(hmap->buckets[i]);
-            }
+            delPair(hmap->buckets[i]);
         }
         free(hmap);
+    }
+
+    /* Поиск */
+    const char *get(const ArrayHashMap *hmap, const int key) {
+        int index = hashFunc(key);
+        const Pair *pair = hmap->buckets[index];
+        if (pair == NULL)
+            return NULL;
+        return pair->val;
     }
 
     /* Вставка */
@@ -1510,14 +1540,14 @@ index = hash(key) % capacity
         strcpy(pair->val, val);
 
         int index = hashFunc(key);
+        delPair(hmap->buckets[index]);
         hmap->buckets[index] = pair;
     }
 
     /* Удаление */
     void removeItem(ArrayHashMap *hmap, const int key) {
         int index = hashFunc(key);
-        free(hmap->buckets[index]->val);
-        free(hmap->buckets[index]);
+        delPair(hmap->buckets[index]);
         hmap->buckets[index] = NULL;
     }
 
@@ -1535,10 +1565,8 @@ index = hash(key) % capacity
         entries = malloc(sizeof(Pair) * total);
         for (i = 0; i < MAX_SIZE; i++) {
             if (hmap->buckets[i] != NULL) {
-                entries[index].key = hmap->buckets[i]->key;
-                entries[index].val = malloc(strlen(hmap->buckets[i]->val) + 1);
-                strcpy(entries[index].val, hmap->buckets[i]->val);
-                index++;
+                // Строки принадлежат хеш-таблице, поэтому копируем только указатели
+                entries[index++] = *hmap->buckets[i];
             }
         }
         set->set = entries;

@@ -8,7 +8,7 @@ comments: true
 
 !!! question
 
-    Даны две строки $s$ и $t$. Верните наименьшее число правок, необходимых для преобразования $s$ в $t$.
+    Даны две строки $s$ и $t$, состоящие только из строчных букв английского алфавита. Верните наименьшее число правок, необходимых для преобразования $s$ в $t$.
     
     Со строкой можно выполнить три операции: вставить один символ, удалить один символ или заменить один символ любым другим.
 
@@ -37,7 +37,7 @@ comments: true
 Чтобы выделить подзадачи, будем с каждой правкой уменьшать размер оставшейся задачи. Пусть строки $s$ и $t$ имеют длину $n$ и $m$ соответственно. Начнём с их последних символов $s[n-1]$ и $t[m-1]$.
 
 - Если $s[n-1]$ и $t[m-1]$ совпадают, пропустим их и сразу перейдём к $s[n-2]$ и $t[m-2]$.
-- Если $s[n-1]$ и $t[m-1]$ различаются, выполним над $s$ одну правку: вставку, удаление или замену. Так мы согласуем окончания строк и сможем перейти к меньшей задаче, отложив уже обработанные символы.
+- Если $s[n-1]$ и $t[m-1]$ различаются, можно вставить в конец строки $s$ символ $t[m-1]$, удалить $s[n-1]$ или заменить его на $t[m-1]$. В каждом случае остаётся сопоставить меньше символов, поэтому размер подзадачи уменьшается.
 
 Каждая правка строки $s$ меняет то, какие символы в $s$ и $t$ остаётся сопоставить. Поэтому состояние зададим позициями рассматриваемых символов в строках $s$ и $t$ — соответственно $i$ и $j$. Обозначим его $[i, j]$.
 
@@ -229,21 +229,21 @@ $$
 
     ```swift title="edit_distance.swift"
     /* Редакционное расстояние: динамическое программирование */
-    func editDistanceDP(s: String, t: String) -> Int {
-        let n = s.utf8CString.count
-        let m = t.utf8CString.count
+    func editDistanceDP(s: [Character], t: [Character]) -> Int {
+        let n = s.count
+        let m = t.count
         var dp = Array(repeating: Array(repeating: 0, count: m + 1), count: n + 1)
         // Переход: первая строка и первый столбец
-        for i in 1 ... n {
+        for i in 1 ..< (n + 1) {
             dp[i][0] = i
         }
-        for j in 1 ... m {
+        for j in 1 ..< (m + 1) {
             dp[0][j] = j
         }
         // Переход: остальные строки и столбцы
-        for i in 1 ... n {
-            for j in 1 ... m {
-                if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+        for i in 1 ..< (n + 1) {
+            for j in 1 ..< (m + 1) {
+                if s[i - 1] == t[j - 1] {
                     // Если символы совпадают, пропустить оба
                     dp[i][j] = dp[i - 1][j - 1]
                 } else {
@@ -356,20 +356,20 @@ $$
 
     ```rust title="edit_distance.rs"
     /* Редакционное расстояние: динамическое программирование */
-    fn edit_distance_dp(s: &str, t: &str) -> i32 {
+    fn edit_distance_dp(s: &[char], t: &[char]) -> i32 {
         let (n, m) = (s.len(), t.len());
         let mut dp = vec![vec![0; m + 1]; n + 1];
         // Переход: первая строка и первый столбец
         for i in 1..=n {
             dp[i][0] = i as i32;
         }
-        for j in 1..m {
+        for j in 1..=m {
             dp[0][j] = j as i32;
         }
         // Переход: остальные строки и столбцы
         for i in 1..=n {
             for j in 1..=m {
-                if s.chars().nth(i - 1) == t.chars().nth(j - 1) {
+                if s[i - 1] == t[j - 1] {
                     // Если символы совпадают, пропустить оба
                     dp[i][j] = dp[i - 1][j - 1];
                 } else {
@@ -416,6 +416,7 @@ $$
         for (int i = 0; i <= n; i++) {
             free(dp[i]);
         }
+        free(dp);
         return res;
     }
     ```
@@ -702,23 +703,23 @@ $$
 
     ```swift title="edit_distance.swift"
     /* Редакционное расстояние: динамическое программирование с экономией памяти */
-    func editDistanceDPComp(s: String, t: String) -> Int {
-        let n = s.utf8CString.count
-        let m = t.utf8CString.count
+    func editDistanceDPComp(s: [Character], t: [Character]) -> Int {
+        let n = s.count
+        let m = t.count
         var dp = Array(repeating: 0, count: m + 1)
         // Переход: первая строка
-        for j in 1 ... m {
+        for j in 1 ..< (m + 1) {
             dp[j] = j
         }
         // Переход: остальные строки
-        for i in 1 ... n {
+        for i in 1 ..< (n + 1) {
             // Переход: первый столбец
             var leftup = dp[0] // Временно сохранить dp[i-1, j-1]
             dp[0] = i
             // Переход: остальные столбцы
-            for j in 1 ... m {
+            for j in 1 ..< (m + 1) {
                 let temp = dp[j]
-                if s.utf8CString[i - 1] == t.utf8CString[j - 1] {
+                if s[i - 1] == t[j - 1] {
                     // Если символы совпадают, пропустить оба
                     dp[j] = leftup
                 } else {
@@ -837,11 +838,11 @@ $$
 
     ```rust title="edit_distance.rs"
     /* Редакционное расстояние: динамическое программирование с экономией памяти */
-    fn edit_distance_dp_comp(s: &str, t: &str) -> i32 {
+    fn edit_distance_dp_comp(s: &[char], t: &[char]) -> i32 {
         let (n, m) = (s.len(), t.len());
         let mut dp = vec![0; m + 1];
         // Переход: первая строка
-        for j in 1..m {
+        for j in 1..=m {
             dp[j] = j as i32;
         }
         // Переход: остальные строки
@@ -852,7 +853,7 @@ $$
             // Переход: остальные столбцы
             for j in 1..=m {
                 let temp = dp[j];
-                if s.chars().nth(i - 1) == t.chars().nth(j - 1) {
+                if s[i - 1] == t[j - 1] {
                     // Если символы совпадают, пропустить оба
                     dp[j] = leftup;
                 } else {

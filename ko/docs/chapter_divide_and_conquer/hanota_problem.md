@@ -108,13 +108,16 @@ $f(1)$과 $f(2)$의 해를 이미 알고 있으므로 분할 정복으로 생각
 
     def dfs(i: int, src: list[int], buf: list[int], tar: list[int]):
         """하노이의 탑 문제 f(i)를 푼다"""
-        # src에 원판 하나만 남으면 바로 tar로 옮긴다
+        # 옮길 원판이 없으면 바로 반환한다
+        if i <= 0:
+            return
+        # 옮길 원판이 하나뿐이면 src에서 tar로 바로 옮긴다
         if i == 1:
             move(src, tar)
             return
         # 부분 문제 f(i-1): tar를 보조 기둥으로 써서 src 위의 원판 i-1개를 buf로 옮긴다
         dfs(i - 1, src, tar, buf)
-        # 부분 문제 f(1): src에 남은 원판 하나를 tar로 옮긴다
+        # 부분 문제 f(1): src 맨 위의 원판을 tar로 옮긴다
         move(src, tar)
         # 부분 문제 f(i-1): src를 보조 기둥으로 써서 buf 위의 원판 i-1개를 tar로 옮긴다
         dfs(i - 1, buf, src, tar)
@@ -140,14 +143,18 @@ $f(1)$과 $f(2)$의 해를 이미 알고 있으므로 분할 정복으로 생각
 
     /* 하노이의 탑 문제 f(i)를 푼다 */
     void dfs(int i, vector<int> &src, vector<int> &buf, vector<int> &tar) {
-        // src에 원판 하나만 남으면 바로 tar로 옮긴다
+        // 옮길 원판이 없으면 바로 반환한다
+        if (i <= 0) {
+            return;
+        }
+        // 옮길 원판이 하나뿐이면 src에서 tar로 바로 옮긴다
         if (i == 1) {
             move(src, tar);
             return;
         }
         // 부분 문제 f(i-1): tar를 보조 기둥으로 써서 src 위의 원판 i-1개를 buf로 옮긴다
         dfs(i - 1, src, tar, buf);
-        // 부분 문제 f(1): src에 남은 원판 하나를 tar로 옮긴다
+        // 부분 문제 f(1): src 맨 위의 원판을 tar로 옮긴다
         move(src, tar);
         // 부분 문제 f(i-1): src를 보조 기둥으로 써서 buf 위의 원판 i-1개를 tar로 옮긴다
         dfs(i - 1, buf, src, tar);
@@ -174,14 +181,18 @@ $f(1)$과 $f(2)$의 해를 이미 알고 있으므로 분할 정복으로 생각
 
     /* 하노이의 탑 문제 f(i)를 푼다 */
     void dfs(int i, List<Integer> src, List<Integer> buf, List<Integer> tar) {
-        // src에 원판 하나만 남으면 바로 tar로 옮긴다
+        // 옮길 원판이 없으면 바로 반환한다
+        if (i <= 0) {
+            return;
+        }
+        // 옮길 원판이 하나뿐이면 src에서 tar로 바로 옮긴다
         if (i == 1) {
             move(src, tar);
             return;
         }
         // 부분 문제 f(i-1): tar를 보조 기둥으로 써서 src 위의 원판 i-1개를 buf로 옮긴다
         dfs(i - 1, src, tar, buf);
-        // 부분 문제 f(1): src에 남은 원판 하나를 tar로 옮긴다
+        // 부분 문제 f(1): src 맨 위의 원판을 tar로 옮긴다
         move(src, tar);
         // 부분 문제 f(i-1): src를 보조 기둥으로 써서 buf 위의 원판 i-1개를 tar로 옮긴다
         dfs(i - 1, buf, src, tar);
@@ -209,14 +220,18 @@ $f(1)$과 $f(2)$의 해를 이미 알고 있으므로 분할 정복으로 생각
 
     /* 하노이의 탑 문제 f(i)를 푼다 */
     void DFS(int i, List<int> src, List<int> buf, List<int> tar) {
-        // src에 원판 하나만 남으면 바로 tar로 옮긴다
+        // 옮길 원판이 없으면 바로 반환한다
+        if (i <= 0) {
+            return;
+        }
+        // 옮길 원판이 하나뿐이면 src에서 tar로 바로 옮긴다
         if (i == 1) {
             Move(src, tar);
             return;
         }
         // 부분 문제 f(i-1): tar를 보조 기둥으로 써서 src 위의 원판 i-1개를 buf로 옮긴다
         DFS(i - 1, src, tar, buf);
-        // 부분 문제 f(1): src에 남은 원판 하나를 tar로 옮긴다
+        // 부분 문제 f(1): src 맨 위의 원판을 tar로 옮긴다
         Move(src, tar);
         // 부분 문제 f(i-1): src를 보조 기둥으로 써서 buf 위의 원판 i-1개를 tar로 옮긴다
         DFS(i - 1, buf, src, tar);
@@ -245,14 +260,18 @@ $f(1)$과 $f(2)$의 해를 이미 알고 있으므로 분할 정복으로 생각
 
     /* 하노이의 탑 문제 f(i)를 푼다 */
     func dfsHanota(i int, src, buf, tar *list.List) {
-        // src에 원판 하나만 남으면 바로 tar로 옮긴다
+        // 옮길 원판이 없으면 바로 반환한다
+        if i <= 0 {
+            return
+        }
+        // 옮길 원판이 하나뿐이면 src에서 tar로 바로 옮긴다
         if i == 1 {
             move(src, tar)
             return
         }
         // 부분 문제 f(i-1): tar를 보조 기둥으로 써서 src 위의 원판 i-1개를 buf로 옮긴다
         dfsHanota(i-1, src, tar, buf)
-        // 부분 문제 f(1): src에 남은 원판 하나를 tar로 옮긴다
+        // 부분 문제 f(1): src 맨 위의 원판을 tar로 옮긴다
         move(src, tar)
         // 부분 문제 f(i-1): src를 보조 기둥으로 써서 buf 위의 원판 i-1개를 tar로 옮긴다
         dfsHanota(i-1, buf, src, tar)
@@ -279,14 +298,18 @@ $f(1)$과 $f(2)$의 해를 이미 알고 있으므로 분할 정복으로 생각
 
     /* 하노이의 탑 문제 f(i)를 푼다 */
     func dfs(i: Int, src: inout [Int], buf: inout [Int], tar: inout [Int]) {
-        // src에 원판 하나만 남으면 바로 tar로 옮긴다
+        // 옮길 원판이 없으면 바로 반환한다
+        if i <= 0 {
+            return
+        }
+        // 옮길 원판이 하나뿐이면 src에서 tar로 바로 옮긴다
         if i == 1 {
             move(src: &src, tar: &tar)
             return
         }
         // 부분 문제 f(i-1): tar를 보조 기둥으로 써서 src 위의 원판 i-1개를 buf로 옮긴다
         dfs(i: i - 1, src: &src, buf: &tar, tar: &buf)
-        // 부분 문제 f(1): src에 남은 원판 하나를 tar로 옮긴다
+        // 부분 문제 f(1): src 맨 위의 원판을 tar로 옮긴다
         move(src: &src, tar: &tar)
         // 부분 문제 f(i-1): src를 보조 기둥으로 써서 buf 위의 원판 i-1개를 tar로 옮긴다
         dfs(i: i - 1, src: &buf, buf: &src, tar: &tar)
@@ -314,14 +337,18 @@ $f(1)$과 $f(2)$의 해를 이미 알고 있으므로 분할 정복으로 생각
 
     /* 하노이의 탑 문제 f(i)를 푼다 */
     function dfs(i, src, buf, tar) {
-        // src에 원판 하나만 남으면 바로 tar로 옮긴다
+        // 옮길 원판이 없으면 바로 반환한다
+        if (i <= 0) {
+            return;
+        }
+        // 옮길 원판이 하나뿐이면 src에서 tar로 바로 옮긴다
         if (i === 1) {
             move(src, tar);
             return;
         }
         // 부분 문제 f(i-1): tar를 보조 기둥으로 써서 src 위의 원판 i-1개를 buf로 옮긴다
         dfs(i - 1, src, tar, buf);
-        // 부분 문제 f(1): src에 남은 원판 하나를 tar로 옮긴다
+        // 부분 문제 f(1): src 맨 위의 원판을 tar로 옮긴다
         move(src, tar);
         // 부분 문제 f(i-1): src를 보조 기둥으로 써서 buf 위의 원판 i-1개를 tar로 옮긴다
         dfs(i - 1, buf, src, tar);
@@ -348,14 +375,18 @@ $f(1)$과 $f(2)$의 해를 이미 알고 있으므로 분할 정복으로 생각
 
     /* 하노이의 탑 문제 f(i)를 푼다 */
     function dfs(i: number, src: number[], buf: number[], tar: number[]): void {
-        // src에 원판 하나만 남으면 바로 tar로 옮긴다
+        // 옮길 원판이 없으면 바로 반환한다
+        if (i <= 0) {
+            return;
+        }
+        // 옮길 원판이 하나뿐이면 src에서 tar로 바로 옮긴다
         if (i === 1) {
             move(src, tar);
             return;
         }
         // 부분 문제 f(i-1): tar를 보조 기둥으로 써서 src 위의 원판 i-1개를 buf로 옮긴다
         dfs(i - 1, src, tar, buf);
-        // 부분 문제 f(1): src에 남은 원판 하나를 tar로 옮긴다
+        // 부분 문제 f(1): src 맨 위의 원판을 tar로 옮긴다
         move(src, tar);
         // 부분 문제 f(i-1): src를 보조 기둥으로 써서 buf 위의 원판 i-1개를 tar로 옮긴다
         dfs(i - 1, buf, src, tar);
@@ -382,14 +413,18 @@ $f(1)$과 $f(2)$의 해를 이미 알고 있으므로 분할 정복으로 생각
 
     /* 하노이의 탑 문제 f(i)를 푼다 */
     void dfs(int i, List<int> src, List<int> buf, List<int> tar) {
-      // src에 원판 하나만 남으면 바로 tar로 옮긴다
+      // 옮길 원판이 없으면 바로 반환한다
+      if (i <= 0) {
+        return;
+      }
+      // 옮길 원판이 하나뿐이면 src에서 tar로 바로 옮긴다
       if (i == 1) {
         move(src, tar);
         return;
       }
       // 부분 문제 f(i-1): tar를 보조 기둥으로 써서 src 위의 원판 i-1개를 buf로 옮긴다
       dfs(i - 1, src, tar, buf);
-      // 부분 문제 f(1): src에 남은 원판 하나를 tar로 옮긴다
+      // 부분 문제 f(1): src 맨 위의 원판을 tar로 옮긴다
       move(src, tar);
       // 부분 문제 f(i-1): src를 보조 기둥으로 써서 buf 위의 원판 i-1개를 tar로 옮긴다
       dfs(i - 1, buf, src, tar);
@@ -416,14 +451,18 @@ $f(1)$과 $f(2)$의 해를 이미 알고 있으므로 분할 정복으로 생각
 
     /* 하노이의 탑 문제 f(i)를 푼다 */
     fn dfs(i: i32, src: &mut Vec<i32>, buf: &mut Vec<i32>, tar: &mut Vec<i32>) {
-        // src에 원판 하나만 남으면 바로 tar로 옮긴다
+        // 옮길 원판이 없으면 바로 반환한다
+        if i <= 0 {
+            return;
+        }
+        // 옮길 원판이 하나뿐이면 src에서 tar로 바로 옮긴다
         if i == 1 {
             move_pan(src, tar);
             return;
         }
         // 부분 문제 f(i-1): tar를 보조 기둥으로 써서 src 위의 원판 i-1개를 buf로 옮긴다
         dfs(i - 1, src, tar, buf);
-        // 부분 문제 f(1): src에 남은 원판 하나를 tar로 옮긴다
+        // 부분 문제 f(1): src 맨 위의 원판을 tar로 옮긴다
         move_pan(src, tar);
         // 부분 문제 f(i-1): src를 보조 기둥으로 써서 buf 위의 원판 i-1개를 tar로 옮긴다
         dfs(i - 1, buf, src, tar);
@@ -453,14 +492,18 @@ $f(1)$과 $f(2)$의 해를 이미 알고 있으므로 분할 정복으로 생각
 
     /* 하노이의 탑 문제 f(i)를 푼다 */
     void dfs(int i, int *src, int *srcSize, int *buf, int *bufSize, int *tar, int *tarSize) {
-        // src에 원판 하나만 남으면 바로 tar로 옮긴다
+        // 옮길 원판이 없으면 바로 반환한다
+        if (i <= 0) {
+            return;
+        }
+        // 옮길 원판이 하나뿐이면 src에서 tar로 바로 옮긴다
         if (i == 1) {
             move(src, srcSize, tar, tarSize);
             return;
         }
         // 부분 문제 f(i-1): tar를 보조 기둥으로 써서 src 위의 원판 i-1개를 buf로 옮긴다
         dfs(i - 1, src, srcSize, tar, tarSize, buf, bufSize);
-        // 부분 문제 f(1): src에 남은 원판 하나를 tar로 옮긴다
+        // 부분 문제 f(1): src 맨 위의 원판을 tar로 옮긴다
         move(src, srcSize, tar, tarSize);
         // 부분 문제 f(i-1): src를 보조 기둥으로 써서 buf 위의 원판 i-1개를 tar로 옮긴다
         dfs(i - 1, buf, bufSize, src, srcSize, tar, tarSize);
@@ -486,14 +529,18 @@ $f(1)$과 $f(2)$의 해를 이미 알고 있으므로 분할 정복으로 생각
 
     /* 하노이의 탑 문제 f(i)를 푼다 */
     fun dfs(i: Int, src: MutableList<Int>, buf: MutableList<Int>, tar: MutableList<Int>) {
-        // src에 원판 하나만 남으면 바로 tar로 옮긴다
+        // 옮길 원판이 없으면 바로 반환한다
+        if (i <= 0) {
+            return
+        }
+        // 옮길 원판이 하나뿐이면 src에서 tar로 바로 옮긴다
         if (i == 1) {
             move(src, tar)
             return
         }
         // 부분 문제 f(i-1): tar를 보조 기둥으로 써서 src 위의 원판 i-1개를 buf로 옮긴다
         dfs(i - 1, src, tar, buf)
-        // 부분 문제 f(1): src에 남은 원판 하나를 tar로 옮긴다
+        // 부분 문제 f(1): src 맨 위의 원판을 tar로 옮긴다
         move(src, tar)
         // 부분 문제 f(i-1): src를 보조 기둥으로 써서 buf 위의 원판 i-1개를 tar로 옮긴다
         dfs(i - 1, buf, src, tar)
@@ -520,7 +567,11 @@ $f(1)$과 $f(2)$의 해를 이미 알고 있으므로 분할 정복으로 생각
 
     ### 하노이의 탑 문제 f(i)를 푼다 ###
     def dfs(i, src, buf, tar)
-      # src에 원판 하나만 남으면 바로 tar로 옮긴다
+      # 옮길 원판이 없으면 바로 반환한다
+      if i <= 0
+        return
+      end
+      # 옮길 원판이 하나뿐이면 src에서 tar로 바로 옮긴다
       if i == 1
         move(src, tar)
         return
@@ -528,7 +579,7 @@ $f(1)$과 $f(2)$의 해를 이미 알고 있으므로 분할 정복으로 생각
 
       # 부분 문제 f(i-1): tar를 보조 기둥으로 써서 src 위의 원판 i-1개를 buf로 옮긴다
       dfs(i - 1, src, tar, buf)
-      # 부분 문제 f(1): src에 남은 원판 하나를 tar로 옮긴다
+      # 부분 문제 f(1): src 맨 위의 원판을 tar로 옮긴다
       move(src, tar)
       # 부분 문제 f(i-1): src를 보조 기둥으로 써서 buf 위의 원판 i-1개를 tar로 옮긴다
       dfs(i - 1, buf, src, tar)
@@ -544,10 +595,10 @@ $f(1)$과 $f(2)$의 해를 이미 알고 있으므로 분할 정복으로 생각
 
 ??? pythontutor "실행 과정 시각화"
 
-    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="실행 과정 시각화" src="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%EC%9B%90%ED%8C%90%20%ED%95%98%EB%82%98%EB%A5%BC%20%EC%98%AE%EA%B8%B4%EB%8B%A4%22%22%22%0A%20%20%20%20%23%20src%20%EB%A7%A8%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%20%ED%95%98%EB%82%98%EB%A5%BC%20%EA%BA%BC%EB%82%B8%EB%8B%A4%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%EC%9B%90%ED%8C%90%EC%9D%84%20tar%20%EB%A7%A8%20%EC%9C%84%EC%97%90%20%EB%86%93%EB%8A%94%EB%8B%A4%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%ED%95%98%EB%85%B8%EC%9D%B4%EC%9D%98%20%ED%83%91%20%EB%AC%B8%EC%A0%9C%20f%28i%29%EB%A5%BC%20%ED%91%BC%EB%8B%A4%22%22%22%0A%20%20%20%20%23%20src%EC%97%90%20%EC%9B%90%ED%8C%90%20%ED%95%98%EB%82%98%EB%A7%8C%20%EB%82%A8%EC%9C%BC%EB%A9%B4%20%EB%B0%94%EB%A1%9C%20tar%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%EB%B6%80%EB%B6%84%20%EB%AC%B8%EC%A0%9C%20f%28i-1%29%3A%20tar%EB%A5%BC%20%EB%B3%B4%EC%A1%B0%20%EA%B8%B0%EB%91%A5%EC%9C%BC%EB%A1%9C%20%EC%8D%A8%EC%84%9C%20src%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%20i-1%EA%B0%9C%EB%A5%BC%20buf%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%EB%B6%80%EB%B6%84%20%EB%AC%B8%EC%A0%9C%20f%281%29%3A%20src%EC%97%90%20%EB%82%A8%EC%9D%80%20%EC%9B%90%ED%8C%90%20%ED%95%98%EB%82%98%EB%A5%BC%20tar%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%EB%B6%80%EB%B6%84%20%EB%AC%B8%EC%A0%9C%20f%28i-1%29%3A%20src%EB%A5%BC%20%EB%B3%B4%EC%A1%B0%20%EA%B8%B0%EB%91%A5%EC%9C%BC%EB%A1%9C%20%EC%8D%A8%EC%84%9C%20buf%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%20i-1%EA%B0%9C%EB%A5%BC%20tar%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%ED%95%98%EB%85%B8%EC%9D%B4%EC%9D%98%20%ED%83%91%20%EB%AC%B8%EC%A0%9C%20%ED%92%80%EA%B8%B0%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20B%EB%A5%BC%20%EB%B3%B4%EC%A1%B0%20%EA%B8%B0%EB%91%A5%EC%9C%BC%EB%A1%9C%20%EC%8D%A8%EC%84%9C%20A%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%20n%EA%B0%9C%EB%A5%BC%20C%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%9D%98%20%EB%81%9D%EC%9D%B4%20%EA%B8%B0%EB%91%A5%EC%9D%98%20%EB%A7%A8%20%EC%9C%84%EC%97%90%20%ED%95%B4%EB%8B%B9%ED%95%9C%EB%8B%A4%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%EC%B4%88%EA%B8%B0%20%EC%83%81%ED%83%9C%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%EC%9B%90%ED%8C%90%20%EC%9D%B4%EB%8F%99%20%EC%99%84%EB%A3%8C%20%ED%9B%84%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=12&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
-    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%EC%9B%90%ED%8C%90%20%ED%95%98%EB%82%98%EB%A5%BC%20%EC%98%AE%EA%B8%B4%EB%8B%A4%22%22%22%0A%20%20%20%20%23%20src%20%EB%A7%A8%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%20%ED%95%98%EB%82%98%EB%A5%BC%20%EA%BA%BC%EB%82%B8%EB%8B%A4%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%EC%9B%90%ED%8C%90%EC%9D%84%20tar%20%EB%A7%A8%20%EC%9C%84%EC%97%90%20%EB%86%93%EB%8A%94%EB%8B%A4%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%ED%95%98%EB%85%B8%EC%9D%B4%EC%9D%98%20%ED%83%91%20%EB%AC%B8%EC%A0%9C%20f%28i%29%EB%A5%BC%20%ED%91%BC%EB%8B%A4%22%22%22%0A%20%20%20%20%23%20src%EC%97%90%20%EC%9B%90%ED%8C%90%20%ED%95%98%EB%82%98%EB%A7%8C%20%EB%82%A8%EC%9C%BC%EB%A9%B4%20%EB%B0%94%EB%A1%9C%20tar%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%EB%B6%80%EB%B6%84%20%EB%AC%B8%EC%A0%9C%20f%28i-1%29%3A%20tar%EB%A5%BC%20%EB%B3%B4%EC%A1%B0%20%EA%B8%B0%EB%91%A5%EC%9C%BC%EB%A1%9C%20%EC%8D%A8%EC%84%9C%20src%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%20i-1%EA%B0%9C%EB%A5%BC%20buf%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%EB%B6%80%EB%B6%84%20%EB%AC%B8%EC%A0%9C%20f%281%29%3A%20src%EC%97%90%20%EB%82%A8%EC%9D%80%20%EC%9B%90%ED%8C%90%20%ED%95%98%EB%82%98%EB%A5%BC%20tar%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%EB%B6%80%EB%B6%84%20%EB%AC%B8%EC%A0%9C%20f%28i-1%29%3A%20src%EB%A5%BC%20%EB%B3%B4%EC%A1%B0%20%EA%B8%B0%EB%91%A5%EC%9C%BC%EB%A1%9C%20%EC%8D%A8%EC%84%9C%20buf%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%20i-1%EA%B0%9C%EB%A5%BC%20tar%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%ED%95%98%EB%85%B8%EC%9D%B4%EC%9D%98%20%ED%83%91%20%EB%AC%B8%EC%A0%9C%20%ED%92%80%EA%B8%B0%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20B%EB%A5%BC%20%EB%B3%B4%EC%A1%B0%20%EA%B8%B0%EB%91%A5%EC%9C%BC%EB%A1%9C%20%EC%8D%A8%EC%84%9C%20A%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%20n%EA%B0%9C%EB%A5%BC%20C%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%9D%98%20%EB%81%9D%EC%9D%B4%20%EA%B8%B0%EB%91%A5%EC%9D%98%20%EB%A7%A8%20%EC%9C%84%EC%97%90%20%ED%95%B4%EB%8B%B9%ED%95%9C%EB%8B%A4%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%EC%B4%88%EA%B8%B0%20%EC%83%81%ED%83%9C%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%EC%9B%90%ED%8C%90%20%EC%9D%B4%EB%8F%99%20%EC%99%84%EB%A3%8C%20%ED%9B%84%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=12&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">전체 화면으로 보기 ></a></div>
+    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="실행 과정 시각화" src="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%EC%9B%90%ED%8C%90%20%ED%95%98%EB%82%98%EB%A5%BC%20%EC%98%AE%EA%B8%B4%EB%8B%A4%22%22%22%0A%20%20%20%20%23%20src%20%EB%A7%A8%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%20%ED%95%98%EB%82%98%EB%A5%BC%20%EA%BA%BC%EB%82%B8%EB%8B%A4%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%EC%9B%90%ED%8C%90%EC%9D%84%20tar%20%EB%A7%A8%20%EC%9C%84%EC%97%90%20%EB%86%93%EB%8A%94%EB%8B%A4%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%ED%95%98%EB%85%B8%EC%9D%B4%EC%9D%98%20%ED%83%91%20%EB%AC%B8%EC%A0%9C%20f%28i%29%EB%A5%BC%20%ED%91%BC%EB%8B%A4%22%22%22%0A%20%20%20%20%23%20%EC%98%AE%EA%B8%B8%20%EC%9B%90%ED%8C%90%EC%9D%B4%20%EC%97%86%EC%9C%BC%EB%A9%B4%20%EB%B0%94%EB%A1%9C%20%EB%B0%98%ED%99%98%ED%95%9C%EB%8B%A4%0A%20%20%20%20if%20i%20%3C%3D%200%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%EC%98%AE%EA%B8%B8%20%EC%9B%90%ED%8C%90%EC%9D%B4%20%ED%95%98%EB%82%98%EB%BF%90%EC%9D%B4%EB%A9%B4%20src%EC%97%90%EC%84%9C%20tar%EB%A1%9C%20%EB%B0%94%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%EB%B6%80%EB%B6%84%20%EB%AC%B8%EC%A0%9C%20f%28i-1%29%3A%20tar%EB%A5%BC%20%EB%B3%B4%EC%A1%B0%20%EA%B8%B0%EB%91%A5%EC%9C%BC%EB%A1%9C%20%EC%8D%A8%EC%84%9C%20src%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%20i-1%EA%B0%9C%EB%A5%BC%20buf%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%EB%B6%80%EB%B6%84%20%EB%AC%B8%EC%A0%9C%20f%281%29%3A%20src%20%EB%A7%A8%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%EC%9D%84%20tar%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%EB%B6%80%EB%B6%84%20%EB%AC%B8%EC%A0%9C%20f%28i-1%29%3A%20src%EB%A5%BC%20%EB%B3%B4%EC%A1%B0%20%EA%B8%B0%EB%91%A5%EC%9C%BC%EB%A1%9C%20%EC%8D%A8%EC%84%9C%20buf%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%20i-1%EA%B0%9C%EB%A5%BC%20tar%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%ED%95%98%EB%85%B8%EC%9D%B4%EC%9D%98%20%ED%83%91%20%EB%AC%B8%EC%A0%9C%20%ED%92%80%EA%B8%B0%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20B%EB%A5%BC%20%EB%B3%B4%EC%A1%B0%20%EA%B8%B0%EB%91%A5%EC%9C%BC%EB%A1%9C%20%EC%8D%A8%EC%84%9C%20A%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%20n%EA%B0%9C%EB%A5%BC%20C%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%9D%98%20%EB%81%9D%EC%9D%B4%20%EA%B8%B0%EB%91%A5%EC%9D%98%20%EB%A7%A8%20%EC%9C%84%EC%97%90%20%ED%95%B4%EB%8B%B9%ED%95%9C%EB%8B%A4%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%EC%B4%88%EA%B8%B0%20%EC%83%81%ED%83%9C%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%EC%9B%90%ED%8C%90%20%EC%9D%B4%EB%8F%99%20%EC%99%84%EB%A3%8C%20%ED%9B%84%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=12&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
+    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%EC%9B%90%ED%8C%90%20%ED%95%98%EB%82%98%EB%A5%BC%20%EC%98%AE%EA%B8%B4%EB%8B%A4%22%22%22%0A%20%20%20%20%23%20src%20%EB%A7%A8%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%20%ED%95%98%EB%82%98%EB%A5%BC%20%EA%BA%BC%EB%82%B8%EB%8B%A4%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%EC%9B%90%ED%8C%90%EC%9D%84%20tar%20%EB%A7%A8%20%EC%9C%84%EC%97%90%20%EB%86%93%EB%8A%94%EB%8B%A4%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%ED%95%98%EB%85%B8%EC%9D%B4%EC%9D%98%20%ED%83%91%20%EB%AC%B8%EC%A0%9C%20f%28i%29%EB%A5%BC%20%ED%91%BC%EB%8B%A4%22%22%22%0A%20%20%20%20%23%20%EC%98%AE%EA%B8%B8%20%EC%9B%90%ED%8C%90%EC%9D%B4%20%EC%97%86%EC%9C%BC%EB%A9%B4%20%EB%B0%94%EB%A1%9C%20%EB%B0%98%ED%99%98%ED%95%9C%EB%8B%A4%0A%20%20%20%20if%20i%20%3C%3D%200%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%EC%98%AE%EA%B8%B8%20%EC%9B%90%ED%8C%90%EC%9D%B4%20%ED%95%98%EB%82%98%EB%BF%90%EC%9D%B4%EB%A9%B4%20src%EC%97%90%EC%84%9C%20tar%EB%A1%9C%20%EB%B0%94%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%EB%B6%80%EB%B6%84%20%EB%AC%B8%EC%A0%9C%20f%28i-1%29%3A%20tar%EB%A5%BC%20%EB%B3%B4%EC%A1%B0%20%EA%B8%B0%EB%91%A5%EC%9C%BC%EB%A1%9C%20%EC%8D%A8%EC%84%9C%20src%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%20i-1%EA%B0%9C%EB%A5%BC%20buf%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%EB%B6%80%EB%B6%84%20%EB%AC%B8%EC%A0%9C%20f%281%29%3A%20src%20%EB%A7%A8%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%EC%9D%84%20tar%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%EB%B6%80%EB%B6%84%20%EB%AC%B8%EC%A0%9C%20f%28i-1%29%3A%20src%EB%A5%BC%20%EB%B3%B4%EC%A1%B0%20%EA%B8%B0%EB%91%A5%EC%9C%BC%EB%A1%9C%20%EC%8D%A8%EC%84%9C%20buf%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%20i-1%EA%B0%9C%EB%A5%BC%20tar%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%ED%95%98%EB%85%B8%EC%9D%B4%EC%9D%98%20%ED%83%91%20%EB%AC%B8%EC%A0%9C%20%ED%92%80%EA%B8%B0%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20B%EB%A5%BC%20%EB%B3%B4%EC%A1%B0%20%EA%B8%B0%EB%91%A5%EC%9C%BC%EB%A1%9C%20%EC%8D%A8%EC%84%9C%20A%20%EC%9C%84%EC%9D%98%20%EC%9B%90%ED%8C%90%20n%EA%B0%9C%EB%A5%BC%20C%EB%A1%9C%20%EC%98%AE%EA%B8%B4%EB%8B%A4%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%9D%98%20%EB%81%9D%EC%9D%B4%20%EA%B8%B0%EB%91%A5%EC%9D%98%20%EB%A7%A8%20%EC%9C%84%EC%97%90%20%ED%95%B4%EB%8B%B9%ED%95%9C%EB%8B%A4%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%EC%B4%88%EA%B8%B0%20%EC%83%81%ED%83%9C%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%EC%9B%90%ED%8C%90%20%EC%9D%B4%EB%8F%99%20%EC%99%84%EB%A3%8C%20%ED%9B%84%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=12&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">전체 화면으로 보기 ></a></div>
 
-아래 그림(12-15)처럼 하노이의 탑 문제는 높이가 $n$인 재귀 트리를 이룬다. 각 노드는 하나의 부분 문제이며 `dfs()` 함수 호출 하나에 대응한다. **따라서 시간 복잡도는 $O(2^n)$이고 공간 복잡도는 $O(n)$이다**.
+아래 그림(12-15)에서 재귀 트리의 각 노드는 하나의 부분 문제를 나타낸다. 원판 $n$개를 옮기려면 총 $2^n-1$번의 이동이 필요하며 재귀 깊이는 $n$이다. **따라서 시간 복잡도는 $O(2^n)$이고 공간 복잡도는 $O(n)$이다**.
 
 ![하노이의 탑 문제의 재귀 트리](hanota_problem.assets/hanota_recursive_tree.svg){ class="animation-figure" }
 

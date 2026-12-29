@@ -349,8 +349,8 @@ comments: true
     ```cpp title="hash_map.cpp"
     /* 해시 테이블 순회 */
     // 키-값 쌍 순회 key->value
-    for (auto kv : map) {
-        cout << kv.first << " -> " << kv.second << endl;
+    for (const auto &[key, value] : map) {
+        cout << key << " -> " << value << endl;
     }
 
     // 반복자로 키-값 쌍 순회 key->value
@@ -709,6 +709,7 @@ index = hash(key) % capacity
         void put(int key, string val) {
             Pair *pair = new Pair(key, val);
             int index = hashFunc(key);
+            delete buckets[index];
             buckets[index] = pair;
         }
 
@@ -1471,11 +1472,34 @@ index = hash(key) % capacity
 === "C"
 
     ```c title="array_hash_map.c"
-    /* int->string 키-값 쌍 */
+    /* 해시 테이블의 기본 크기 */
+    #define MAX_SIZE 100
+
+    // int->string 키-값 쌍
     typedef struct {
         int key;
         char *val;
     } Pair;
+
+    /* 키-값 쌍 해제 */
+    void delPair(Pair *pair) {
+        if (pair == NULL)
+            return;
+        free(pair->val);
+        free(pair);
+    }
+
+    /* 키-값 쌍의 집합 */
+    typedef struct {
+        void *set;
+        int len;
+    } MapSet;
+
+    /* 해시 함수 */
+    int hashFunc(int key) {
+        int index = key % MAX_SIZE;
+        return index;
+    }
 
     /* 배열로 구현한 해시 테이블 */
     typedef struct {
@@ -1485,7 +1509,7 @@ index = hash(key) % capacity
     /* 생성자 */
     ArrayHashMap *newArrayHashMap() {
         ArrayHashMap *hmap = malloc(sizeof(ArrayHashMap));
-        for (int i=0; i < MAX_SIZE; i++) {
+        for (int i = 0; i < MAX_SIZE; i++) {
             hmap->buckets[i] = NULL;
         }
         return hmap;
@@ -1494,12 +1518,18 @@ index = hash(key) % capacity
     /* 소멸자 */
     void delArrayHashMap(ArrayHashMap *hmap) {
         for (int i = 0; i < MAX_SIZE; i++) {
-            if (hmap->buckets[i] != NULL) {
-                free(hmap->buckets[i]->val);
-                free(hmap->buckets[i]);
-            }
+            delPair(hmap->buckets[i]);
         }
         free(hmap);
+    }
+
+    /* 조회 */
+    const char *get(const ArrayHashMap *hmap, const int key) {
+        int index = hashFunc(key);
+        const Pair *pair = hmap->buckets[index];
+        if (pair == NULL)
+            return NULL;
+        return pair->val;
     }
 
     /* 추가 */
@@ -1510,14 +1540,14 @@ index = hash(key) % capacity
         strcpy(pair->val, val);
 
         int index = hashFunc(key);
+        delPair(hmap->buckets[index]);
         hmap->buckets[index] = pair;
     }
 
     /* 삭제 */
     void removeItem(ArrayHashMap *hmap, const int key) {
         int index = hashFunc(key);
-        free(hmap->buckets[index]->val);
-        free(hmap->buckets[index]);
+        delPair(hmap->buckets[index]);
         hmap->buckets[index] = NULL;
     }
 
@@ -1535,10 +1565,8 @@ index = hash(key) % capacity
         entries = malloc(sizeof(Pair) * total);
         for (i = 0; i < MAX_SIZE; i++) {
             if (hmap->buckets[i] != NULL) {
-                entries[index].key = hmap->buckets[i]->key;
-                entries[index].val = malloc(strlen(hmap->buckets[i]->val) + 1);
-                strcpy(entries[index].val, hmap->buckets[i]->val);
-                index++;
+                // 문자열은 해시 테이블이 관리하므로 포인터만 복사한다
+                entries[index++] = *hmap->buckets[i];
             }
         }
         set->set = entries;

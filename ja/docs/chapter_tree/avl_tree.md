@@ -1200,7 +1200,7 @@ AVL 木の特徴は「回転」という操作です。二分木の通りがけ�
 
 <p align="center"> 図 7-32 &nbsp; AVL 木の回転の 4 つの場合 </p>
 
-下表のように、平衡が崩れたノードの平衡係数と、高い側の子の平衡係数の符号から、図 7-32 のどの場合に当たるかを判定できます。
+表 7-3 のように、平衡が崩れたノードの平衡係数と、高い側の子の平衡係数の符号から、図 7-32 のどの場合に当たるかを判定できます。
 
 <p align="center"> 表 7-3 &nbsp; 4 種類の回転を選ぶ条件 </p>
 
@@ -2444,8 +2444,8 @@ AVL 木への挿入は、基本的に二分探索木への挿入と同じです�
 
     ```rust title="avl_tree.rs"
     /* ノードを削除する */
-    fn remove(&self, val: i32) {
-        Self::remove_helper(self.root.clone(), val);
+    fn remove(&mut self, val: i32) {
+        self.root = Self::remove_helper(self.root.clone(), val);
     }
 
     /* 再帰によるノードの削除（補助メソッド） */
@@ -2505,12 +2505,11 @@ AVL 木への挿入は、基本的に二分探索木への挿入と同じです�
     /* ノードを削除する */
     // stdio.h をインクルードしているため、ここでは remove という名前は使えない
     void removeItem(AVLTree *tree, int val) {
-        TreeNode *root = removeHelper(tree->root, val);
+        tree->root = removeHelper(tree->root, val);
     }
 
     /* 再帰によるノードの削除（補助関数） */
     TreeNode *removeHelper(TreeNode *node, int val) {
-        TreeNode *child, *grandChild;
         if (node == NULL) {
             return NULL;
         }
@@ -2521,17 +2520,10 @@ AVL 木への挿入は、基本的に二分探索木への挿入と同じです�
             node->right = removeHelper(node->right, val);
         } else {
             if (node->left == NULL || node->right == NULL) {
-                child = node->left;
-                if (node->right != NULL) {
-                    child = node->right;
-                }
-                // 子が 0 個なら node を削除して戻る
-                if (child == NULL) {
-                    return NULL;
-                } else {
-                    // 子が 1 個なら node を削除する
-                    node = child;
-                }
+                // 子が 0 個または 1 個の場合
+                TreeNode *child = node->left != NULL ? node->left : node->right;
+                free(node);
+                return child;
             } else {
                 // 子が 2 個なら通りがけ順で次のノードを削除し、その値で現在のノードの値を置き換える
                 TreeNode *temp = node->right;

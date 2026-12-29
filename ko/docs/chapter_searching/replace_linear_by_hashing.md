@@ -293,8 +293,9 @@ comments: true
         unordered_map<int, int> dic;
         // 반복문 하나만 사용하므로 시간 복잡도는 O(n)이다.
         for (int i = 0; i < size; i++) {
-            if (dic.find(target - nums[i]) != dic.end()) {
-                return {dic[target - nums[i]], i};
+            auto iter = dic.find(target - nums[i]);
+            if (iter != dic.end()) {
+                return {iter->second, i};
             }
             dic.emplace(nums[i], i);
         }
@@ -484,18 +485,25 @@ comments: true
     /* 방법 2. 보조 해시 테이블 사용 */
     int *twoSumHashTable(int *nums, int numsSize, int target, int *returnSize) {
         HashTable *hashtable = NULL;
+        int *res = NULL;
+        *returnSize = 0;
         for (int i = 0; i < numsSize; i++) {
             HashTable *t = find(hashtable, target - nums[i]);
             if (t != NULL) {
-                int *res = malloc(sizeof(int) * 2);
+                res = malloc(sizeof(int) * 2);
                 res[0] = t->val, res[1] = i;
                 *returnSize = 2;
-                return res;
+                break;
             }
             insert(&hashtable, nums[i], i);
         }
-        *returnSize = 0;
-        return NULL;
+        // 해시 테이블 해제
+        HashTable *curr, *tmp;
+        HASH_ITER(hh, hashtable, curr, tmp) {
+            HASH_DEL(hashtable, curr);
+            free(curr);
+        }
+        return res;
     }
     ```
 

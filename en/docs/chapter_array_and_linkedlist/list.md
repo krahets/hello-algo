@@ -1974,8 +1974,8 @@ To see how a list works, let's implement a simple one. The design has three main
 
         /* Increase the list capacity */
         pub fn extend_capacity(&mut self) {
-            // Create an array extend_ratio times as long and copy the original array into it
-            let new_capacity = self.capacity * self.extend_ratio;
+            // Grow a zero capacity to 1. Otherwise, multiply the capacity by extend_ratio
+            let new_capacity = (self.capacity * self.extend_ratio).max(1);
             self.arr.resize(new_capacity, 0);
             // Update the list capacity
             self.capacity = new_capacity;

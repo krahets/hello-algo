@@ -1200,7 +1200,7 @@ AVL 树的特点在于“旋转”操作，它能够在不影响二叉树的中�
 
 <p align="center"> 图 7-32 &nbsp; AVL 树的四种旋转情况 </p>
 
-如下表所示，我们通过判断失衡节点的平衡因子以及较高一侧子节点的平衡因子的正负号，来确定失衡节点属于图 7-32 中的哪种情况。
+如表 7-3 所示，我们通过判断失衡节点的平衡因子以及较高一侧子节点的平衡因子的正负号，来确定失衡节点属于图 7-32 中的哪种情况。
 
 <p align="center"> 表 7-3 &nbsp; 四种旋转情况的选择条件 </p>
 
@@ -2444,8 +2444,8 @@ AVL 树的节点插入操作与二叉搜索树在主体上类似。唯一的区�
 
     ```rust title="avl_tree.rs"
     /* 删除节点 */
-    fn remove(&self, val: i32) {
-        Self::remove_helper(self.root.clone(), val);
+    fn remove(&mut self, val: i32) {
+        self.root = Self::remove_helper(self.root.clone(), val);
     }
 
     /* 递归删除节点（辅助方法） */
@@ -2505,12 +2505,11 @@ AVL 树的节点插入操作与二叉搜索树在主体上类似。唯一的区�
     /* 删除节点 */
     // 由于引入了 stdio.h ，此处无法使用 remove 关键词
     void removeItem(AVLTree *tree, int val) {
-        TreeNode *root = removeHelper(tree->root, val);
+        tree->root = removeHelper(tree->root, val);
     }
 
     /* 递归删除节点（辅助函数） */
     TreeNode *removeHelper(TreeNode *node, int val) {
-        TreeNode *child, *grandChild;
         if (node == NULL) {
             return NULL;
         }
@@ -2521,17 +2520,10 @@ AVL 树的节点插入操作与二叉搜索树在主体上类似。唯一的区�
             node->right = removeHelper(node->right, val);
         } else {
             if (node->left == NULL || node->right == NULL) {
-                child = node->left;
-                if (node->right != NULL) {
-                    child = node->right;
-                }
-                // 子节点数量 = 0 ，直接删除 node 并返回
-                if (child == NULL) {
-                    return NULL;
-                } else {
-                    // 子节点数量 = 1 ，直接删除 node
-                    node = child;
-                }
+                // 子节点数量 = 0 或 1
+                TreeNode *child = node->left != NULL ? node->left : node->right;
+                free(node);
+                return child;
             } else {
                 // 子节点数量 = 2 ，则将中序遍历的下个节点删除，并用该节点替换当前节点
                 TreeNode *temp = node->right;

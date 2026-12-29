@@ -76,7 +76,7 @@ BFS は通常、次のコードのようにキューを使って実装します�
             res.push_back(vet); // 訪問した頂点を記録する
             // この頂点の隣接頂点をすべて調べる
             for (auto adjVet : graph.adjList[vet]) {
-                if (visited.count(adjVet))
+                if (visited.contains(adjVet))
                     continue;            // 訪問済みの頂点を飛ばす
                 que.push(adjVet);        // 未訪問の頂点だけをキューに追加する
                 visited.emplace(adjVet); // この頂点を訪問済みにする
@@ -573,7 +573,7 @@ BFS は通常、次のコードのようにキューを使って実装します�
         visited.emplace(vet); // この頂点を訪問済みにする
         // この頂点の隣接頂点をすべて調べる
         for (Vertex *adjVet : graph.adjList[vet]) {
-            if (visited.count(adjVet))
+            if (visited.contains(adjVet))
                 continue; // 訪問済みの頂点を飛ばす
             // 隣接頂点を再帰的に訪問する
             dfs(graph, visited, res, adjVet);

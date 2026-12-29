@@ -126,26 +126,16 @@ comments: true
     /* Хеш-таблица с цепочками */
     class HashMapChaining {
       private:
-        int size;                       // Число пар «ключ — значение»
-        int capacity;                   // Ёмкость хеш-таблицы
-        double loadThres;               // Порог коэффициента заполнения для расширения
-        int extendRatio;                // Во сколько раз увеличивается ёмкость
-        vector<vector<Pair *>> buckets; // Массив корзин
+        int size;                     // Число пар «ключ — значение»
+        int capacity;                 // Ёмкость хеш-таблицы
+        double loadThres;             // Порог коэффициента заполнения для расширения
+        int extendRatio;              // Во сколько раз увеличивается ёмкость
+        vector<vector<Pair>> buckets; // Массив корзин
 
       public:
         /* Конструктор */
         HashMapChaining() : size(0), capacity(4), loadThres(2.0 / 3.0), extendRatio(2) {
             buckets.resize(capacity);
-        }
-
-        /* Деструктор */
-        ~HashMapChaining() {
-            for (auto &bucket : buckets) {
-                for (Pair *pair : bucket) {
-                    // Освободить память
-                    delete pair;
-                }
-            }
         }
 
         /* Хеш-функция */
@@ -162,9 +152,9 @@ comments: true
         string get(int key) {
             int index = hashFunc(key);
             // Обойти корзину и при совпадении ключа key вернуть соответствующее значение val
-            for (Pair *pair : buckets[index]) {
-                if (pair->key == key) {
-                    return pair->val;
+            for (const Pair &pair : buckets[index]) {
+                if (pair.key == key) {
+                    return pair.val;
                 }
             }
             // Если ключ key не найден, вернуть пустую строку
@@ -179,14 +169,14 @@ comments: true
             }
             int index = hashFunc(key);
             // Обойти корзину. Если найден ключ key, обновить val и завершить операцию
-            for (Pair *pair : buckets[index]) {
-                if (pair->key == key) {
-                    pair->val = val;
+            for (Pair &pair : buckets[index]) {
+                if (pair.key == key) {
+                    pair.val = val;
                     return;
                 }
             }
             // Если ключа key нет, добавить пару в конец списка
-            buckets[index].push_back(new Pair(key, val));
+            buckets[index].push_back({key, val});
             size++;
         }
 
@@ -196,10 +186,8 @@ comments: true
             auto &bucket = buckets[index];
             // Обойти корзину и удалить из неё нужную пару
             for (int i = 0; i < bucket.size(); i++) {
-                if (bucket[i]->key == key) {
-                    Pair *tmp = bucket[i];
+                if (bucket[i].key == key) {
                     bucket.erase(bucket.begin() + i); // Удалить из списка пару «ключ — значение»
-                    delete tmp;                       // Освободить память
                     size--;
                     return;
                 }
@@ -209,28 +197,26 @@ comments: true
         /* Расширить хеш-таблицу */
         void extend() {
             // Временно сохранить исходную хеш-таблицу
-            vector<vector<Pair *>> bucketsTmp = buckets;
+            vector<vector<Pair>> bucketsTmp;
+            bucketsTmp.swap(buckets);
             // Создать новую таблицу увеличенной ёмкости
             capacity *= extendRatio;
-            buckets.clear();
             buckets.resize(capacity);
             size = 0;
             // Перенести пары из исходной таблицы в новую
-            for (auto &bucket : bucketsTmp) {
-                for (Pair *pair : bucket) {
-                    put(pair->key, pair->val);
-                    // Освободить память
-                    delete pair;
+            for (const auto &bucket : bucketsTmp) {
+                for (const Pair &pair : bucket) {
+                    put(pair.key, pair.val);
                 }
             }
         }
 
         /* Вывести хеш-таблицу */
         void print() {
-            for (auto &bucket : buckets) {
+            for (const auto &bucket : buckets) {
                 cout << "[";
-                for (Pair *pair : bucket) {
-                    cout << pair->key << " -> " << pair->val << ", ";
+                for (const Pair &pair : bucket) {
+                    cout << pair.key << " -> " << pair.val << ", ";
                 }
                 cout << "]\n";
             }
@@ -1213,6 +1199,9 @@ comments: true
 
     /* Вставка */
     void put(HashMapChaining *hashMap, int key, const char *val) {
+        // Копируем val в массив символов до расширения или обновления таблицы, пока исходное значение доступно
+        Pair pair = {key, ""};
+        snprintf(pair.val, sizeof(pair.val), "%s", val);
         // Расширить таблицу, если коэффициент заполнения превысил порог
         if (loadFactor(hashMap) > hashMap->loadThres) {
             extend(hashMap);
@@ -1222,15 +1211,14 @@ comments: true
         Node *cur = hashMap->buckets[index];
         while (cur) {
             if (cur->pair->key == key) {
-                strcpy(cur->pair->val, val); // Если найден ключ key, обновить val и завершить операцию
+                *cur->pair = pair; // Если найден ключ key, обновить val и завершить операцию
                 return;
             }
             cur = cur->next;
         }
         // Если ключа key нет, добавить пару в начало списка
         Pair *newPair = (Pair *)malloc(sizeof(Pair));
-        newPair->key = key;
-        strcpy(newPair->val, val);
+        *newPair = pair;
         Node *newNode = (Node *)malloc(sizeof(Node));
         newNode->pair = newPair;
         newNode->next = hashMap->buckets[index];
@@ -1334,7 +1322,7 @@ comments: true
 
         /* Коэффициент заполнения */
         fun loadFactor(): Double {
-            return (size / capacity).toDouble()
+            return size.toDouble() / capacity
         }
 
         /* Поиск */
@@ -1557,7 +1545,7 @@ comments: true
 
 Поэтому при линейном пробировании запомним индекс первой метки `TOMBSTONE`. Когда искомый элемент найден, поменяем его местами с этой меткой `TOMBSTONE`. Тогда при поиске или вставке найденный элемент перемещается ближе к своей идеальной позиции — началу пробирования. Это ускоряет последующие поиски.
 
-Следующий код реализует хеш-таблицу с открытой адресацией, линейным пробированием и ленивым удалением. Чтобы полнее использовать её ёмкость, рассматриваем массив как кольцевой: дойдя до конца, продолжаем обход с начала.
+Следующий код реализует хеш-таблицу с открытой адресацией, линейным пробированием и ленивым удалением. Рассматриваем массив как кольцевой. Дойдя до конца, продолжаем поиск с начала, обходя таблицу не более одного раза. Если ключ не найден, а при поиске встретились корзины с меткой удаления, при вставке используем первую из них.
 
 === "Python"
 
@@ -1707,21 +1695,24 @@ comments: true
         int findBucket(int key) {
             int index = hashFunc(key);
             int firstTombstone = -1;
-            // Линейное пробирование до первой пустой корзины
-            while (buckets[index] != nullptr) {
-                // При совпадении ключа key вернуть индекс его корзины
-                if (buckets[index]->key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair *bucket = buckets[index];
+                if (bucket == nullptr) {
+                    break;
+                }
+                // Запомнить первую встретившуюся метку удаления
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) {
+                        firstTombstone = index;
+                    }
+                } else if (bucket->key == key) {
                     // Если ранее встретилась метка удаления, переместить пару на её место
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // Вернуть индекс корзины после перемещения
                     }
                     return index; // Вернуть индекс корзины
-                }
-                // Запомнить первую встретившуюся метку удаления
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // Вычислить индекс корзины, после конца массива перейти в начало
                 index = (index + 1) % capacity;
@@ -1836,21 +1827,20 @@ comments: true
         private int findBucket(int key) {
             int index = hashFunc(key);
             int firstTombstone = -1;
-            // Линейное пробирование до первой пустой корзины
-            while (buckets[index] != null) {
-                // При совпадении ключа key вернуть индекс его корзины
-                if (buckets[index].key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair bucket = buckets[index];
+                if (bucket == null) break;
+                // Запомнить первую встретившуюся метку удаления
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index;
+                } else if (bucket.key == key) {
                     // Если ранее встретилась метка удаления, переместить пару на её место
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // Вернуть индекс корзины после перемещения
                     }
                     return index; // Вернуть индекс корзины
-                }
-                // Запомнить первую встретившуюся метку удаления
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // Вычислить индекс корзины, после конца массива перейти в начало
                 index = (index + 1) % capacity;
@@ -1963,21 +1953,20 @@ comments: true
         int FindBucket(int key) {
             int index = HashFunc(key);
             int firstTombstone = -1;
-            // Линейное пробирование до первой пустой корзины
-            while (buckets[index] != null) {
-                // При совпадении ключа key вернуть индекс его корзины
-                if (buckets[index].key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair bucket = buckets[index];
+                if (bucket == null) break;
+                // Запомнить первую встретившуюся метку удаления
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index;
+                } else if (bucket.key == key) {
                     // Если ранее встретилась метка удаления, переместить пару на её место
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // Вернуть индекс корзины после перемещения
                     }
                     return index; // Вернуть индекс корзины
-                }
-                // Запомнить первую встретившуюся метку удаления
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // Вычислить индекс корзины, после конца массива перейти в начало
                 index = (index + 1) % capacity;
@@ -2097,18 +2086,23 @@ comments: true
     func (h *hashMapOpenAddressing) findBucket(key int) int {
         index := h.hashFunc(key) // Получить начальный индекс
         firstTombstone := -1     // Запомнить позицию первой встретившейся метки TOMBSTONE
-        for h.buckets[index] != nil {
-            if h.buckets[index].key == key {
+        for i := 0; i < h.capacity; i++ {
+            bucket := h.buckets[index]
+            if bucket == nil {
+                break
+            }
+            if bucket == h.TOMBSTONE {
+                if firstTombstone == -1 {
+                    firstTombstone = index // Запомнить позицию первой встретившейся метки удаления
+                }
+            } else if bucket.key == key {
                 if firstTombstone != -1 {
                     // Если ранее встретилась метка удаления, переместить пару на её место
-                    h.buckets[firstTombstone] = h.buckets[index]
+                    h.buckets[firstTombstone] = bucket
                     h.buckets[index] = h.TOMBSTONE
                     return firstTombstone // Вернуть индекс корзины после перемещения
                 }
                 return index // Вернуть найденный индекс
-            }
-            if firstTombstone == -1 && h.buckets[index] == h.TOMBSTONE {
-                firstTombstone = index // Запомнить позицию первой встретившейся метки удаления
             }
             index = (index + 1) % h.capacity // Линейное пробирование с переходом из конца массива в начало
         }
@@ -2215,21 +2209,21 @@ comments: true
         func findBucket(key: Int) -> Int {
             var index = hashFunc(key: key)
             var firstTombstone = -1
-            // Линейное пробирование до первой пустой корзины
-            while buckets[index] != nil {
-                // При совпадении ключа key вернуть индекс его корзины
-                if buckets[index]!.key == key {
+            for _ in 0 ..< capacity {
+                guard let bucket = buckets[index] else { break }
+                // Запомнить первую встретившуюся метку удаления
+                if bucket === TOMBSTONE {
+                    if firstTombstone == -1 {
+                        firstTombstone = index
+                    }
+                } else if bucket.key == key {
                     // Если ранее встретилась метка удаления, переместить пару на её место
                     if firstTombstone != -1 {
-                        buckets[firstTombstone] = buckets[index]
+                        buckets[firstTombstone] = bucket
                         buckets[index] = TOMBSTONE
                         return firstTombstone // Вернуть индекс корзины после перемещения
                     }
                     return index // Вернуть индекс корзины
-                }
-                // Запомнить первую встретившуюся метку удаления
-                if firstTombstone == -1 && buckets[index] == TOMBSTONE {
-                    firstTombstone = index
                 }
                 // Вычислить индекс корзины, после конца массива перейти в начало
                 index = (index + 1) % capacity
@@ -2243,7 +2237,7 @@ comments: true
             // Найти индекс корзины для ключа key
             let index = findBucket(key: key)
             // Если пара найдена, вернуть её значение val
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 return buckets[index]!.val
             }
             // Если пары нет, вернуть null
@@ -2259,7 +2253,7 @@ comments: true
             // Найти индекс корзины для ключа key
             let index = findBucket(key: key)
             // Если пара найдена, заменить val и завершить операцию
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 buckets[index]!.val = val
                 return
             }
@@ -2273,7 +2267,7 @@ comments: true
             // Найти индекс корзины для ключа key
             let index = findBucket(key: key)
             // Если пара найдена, заменить её меткой удаления
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 buckets[index] = TOMBSTONE
                 size -= 1
             }
@@ -2289,7 +2283,7 @@ comments: true
             size = 0
             // Перенести пары из исходной таблицы в новую
             for pair in bucketsTmp {
-                if let pair, pair != TOMBSTONE {
+                if let pair, pair !== TOMBSTONE {
                     put(key: pair.key, val: pair.val)
                 }
             }
@@ -2300,7 +2294,7 @@ comments: true
             for pair in buckets {
                 if pair == nil {
                     Swift.print("null")
-                } else if pair == TOMBSTONE {
+                } else if pair === TOMBSTONE {
                     Swift.print("TOMBSTONE")
                 } else {
                     Swift.print("\(pair!.key) -> \(pair!.val)")
@@ -2346,24 +2340,20 @@ comments: true
         #findBucket(key) {
             let index = this.#hashFunc(key);
             let firstTombstone = -1;
-            // Линейное пробирование до первой пустой корзины
-            while (this.#buckets[index] !== null) {
-                // При совпадении ключа key вернуть индекс его корзины
-                if (this.#buckets[index].key === key) {
+            for (let i = 0; i < this.#capacity; i++) {
+                const bucket = this.#buckets[index];
+                if (bucket === null) break;
+                // Запомнить первую встретившуюся метку удаления
+                if (bucket === this.#TOMBSTONE) {
+                    if (firstTombstone === -1) firstTombstone = index;
+                } else if (bucket.key === key) {
                     // Если ранее встретилась метка удаления, переместить пару на её место
                     if (firstTombstone !== -1) {
-                        this.#buckets[firstTombstone] = this.#buckets[index];
+                        this.#buckets[firstTombstone] = bucket;
                         this.#buckets[index] = this.#TOMBSTONE;
                         return firstTombstone; // Вернуть индекс корзины после перемещения
                     }
                     return index; // Вернуть индекс корзины
-                }
-                // Запомнить первую встретившуюся метку удаления
-                if (
-                    firstTombstone === -1 &&
-                    this.#buckets[index] === this.#TOMBSTONE
-                ) {
-                    firstTombstone = index;
                 }
                 // Вычислить индекс корзины, после конца массива перейти в начало
                 index = (index + 1) % this.#capacity;
@@ -2489,24 +2479,20 @@ comments: true
         private findBucket(key: number): number {
             let index = this.hashFunc(key);
             let firstTombstone = -1;
-            // Линейное пробирование до первой пустой корзины
-            while (this.buckets[index] !== null) {
-                // При совпадении ключа key вернуть индекс его корзины
-                if (this.buckets[index]!.key === key) {
+            for (let i = 0; i < this.capacity; i++) {
+                const bucket = this.buckets[index];
+                if (bucket === null) break;
+                // Запомнить первую встретившуюся метку удаления
+                if (bucket === this.TOMBSTONE) {
+                    if (firstTombstone === -1) firstTombstone = index;
+                } else if (bucket.key === key) {
                     // Если ранее встретилась метка удаления, переместить пару на её место
                     if (firstTombstone !== -1) {
-                        this.buckets[firstTombstone] = this.buckets[index];
+                        this.buckets[firstTombstone] = bucket;
                         this.buckets[index] = this.TOMBSTONE;
                         return firstTombstone; // Вернуть индекс корзины после перемещения
                     }
                     return index; // Вернуть индекс корзины
-                }
-                // Запомнить первую встретившуюся метку удаления
-                if (
-                    firstTombstone === -1 &&
-                    this.buckets[index] === this.TOMBSTONE
-                ) {
-                    firstTombstone = index;
                 }
                 // Вычислить индекс корзины, после конца массива перейти в начало
                 index = (index + 1) % this.capacity;
@@ -2764,32 +2750,28 @@ comments: true
         /* Найти индекс корзины для ключа key */
         fn find_bucket(&mut self, key: i32) -> usize {
             let mut index = self.hash_func(key);
-            let mut first_tombstone = -1;
-            // Линейное пробирование до первой пустой корзины
-            while self.buckets[index].is_some() {
-                // При совпадении ключа key вернуть индекс его корзины
-                if self.buckets[index].as_ref().unwrap().key == key {
+            let mut first_tombstone = None;
+            for _ in 0..self.capacity {
+                let Some(bucket) = &self.buckets[index] else {
+                    break;
+                };
+                // Запомнить первую встретившуюся метку удаления
+                if Some(bucket) == self.TOMBSTONE.as_ref() {
+                    first_tombstone.get_or_insert(index);
+                } else if bucket.key == key {
                     // Если ранее встретилась метка удаления, переместить пару на её место
-                    if first_tombstone != -1 {
-                        self.buckets[first_tombstone as usize] = self.buckets[index].take();
+                    if let Some(first) = first_tombstone {
+                        self.buckets[first] = self.buckets[index].take();
                         self.buckets[index] = self.TOMBSTONE.clone();
-                        return first_tombstone as usize; // Вернуть индекс корзины после перемещения
+                        return first; // Вернуть индекс корзины после перемещения
                     }
                     return index; // Вернуть индекс корзины
-                }
-                // Запомнить первую встретившуюся метку удаления
-                if first_tombstone == -1 && self.buckets[index] == self.TOMBSTONE {
-                    first_tombstone = index as i32;
                 }
                 // Вычислить индекс корзины, после конца массива перейти в начало
                 index = (index + 1) % self.capacity;
             }
             // Если ключа key нет, вернуть индекс для вставки
-            if first_tombstone == -1 {
-                index
-            } else {
-                first_tombstone as usize
-            }
+            first_tombstone.unwrap_or(index)
         }
 
         /* Поиск */
@@ -2924,21 +2906,24 @@ comments: true
     int findBucket(HashMapOpenAddressing *hashMap, int key) {
         int index = hashFunc(hashMap, key);
         int firstTombstone = -1;
-        // Линейное пробирование до первой пустой корзины
-        while (hashMap->buckets[index] != NULL) {
-            // При совпадении ключа key вернуть индекс его корзины
-            if (hashMap->buckets[index]->key == key) {
+        for (int i = 0; i < hashMap->capacity; i++) {
+            Pair *bucket = hashMap->buckets[index];
+            if (bucket == NULL) {
+                break;
+            }
+            // Запомнить первую встретившуюся метку удаления
+            if (bucket == hashMap->TOMBSTONE) {
+                if (firstTombstone == -1) {
+                    firstTombstone = index;
+                }
+            } else if (bucket->key == key) {
                 // Если ранее встретилась метка удаления, переместить пару на её место
                 if (firstTombstone != -1) {
-                    hashMap->buckets[firstTombstone] = hashMap->buckets[index];
+                    hashMap->buckets[firstTombstone] = bucket;
                     hashMap->buckets[index] = hashMap->TOMBSTONE;
                     return firstTombstone; // Вернуть индекс корзины после перемещения
                 }
                 return index; // Вернуть индекс корзины
-            }
-            // Запомнить первую встретившуюся метку удаления
-            if (firstTombstone == -1 && hashMap->buckets[index] == hashMap->TOMBSTONE) {
-                firstTombstone = index;
             }
             // Вычислить индекс корзины, после конца массива перейти в начало
             index = (index + 1) % hashMap->capacity;
@@ -2961,6 +2946,11 @@ comments: true
 
     /* Вставка */
     void put(HashMapOpenAddressing *hashMap, int key, char *val) {
+        // Копируем val до расширения или обновления таблицы, пока исходное значение доступно
+        char *valCopy = malloc(strlen(val) + 1);
+        if (valCopy == NULL)
+            exit(EXIT_FAILURE);
+        strcpy(valCopy, val);
         // Расширить таблицу, если коэффициент заполнения превысил порог
         if (loadFactor(hashMap) > hashMap->loadThres) {
             extend(hashMap);
@@ -2970,17 +2960,13 @@ comments: true
         // Если пара найдена, заменить val и завершить операцию
         if (hashMap->buckets[index] != NULL && hashMap->buckets[index] != hashMap->TOMBSTONE) {
             free(hashMap->buckets[index]->val);
-            hashMap->buckets[index]->val = (char *)malloc(strlen(val) + 1);
-            strcpy(hashMap->buckets[index]->val, val);
-            hashMap->buckets[index]->val[strlen(val)] = '\0';
+            hashMap->buckets[index]->val = valCopy;
             return;
         }
         // Если пары нет, добавить её
         Pair *pair = (Pair *)malloc(sizeof(Pair));
         pair->key = key;
-        pair->val = (char *)malloc(strlen(val) + 1);
-        strcpy(pair->val, val);
-        pair->val[strlen(val)] = '\0';
+        pair->val = valCopy;
 
         hashMap->buckets[index] = pair;
         hashMap->size++;
@@ -3065,28 +3051,26 @@ comments: true
 
         /* Коэффициент заполнения */
         fun loadFactor(): Double {
-            return (size / capacity).toDouble()
+            return size.toDouble() / capacity
         }
 
         /* Найти индекс корзины для ключа key */
         fun findBucket(key: Int): Int {
             var index = hashFunc(key)
             var firstTombstone = -1
-            // Линейное пробирование до первой пустой корзины
-            while (buckets[index] != null) {
-                // При совпадении ключа key вернуть индекс его корзины
-                if (buckets[index]?.key == key) {
+            for (i in 0..<capacity) {
+                val bucket = buckets[index] ?: break
+                // Запомнить первую встретившуюся метку удаления
+                if (bucket === TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index
+                } else if (bucket.key == key) {
                     // Если ранее встретилась метка удаления, переместить пару на её место
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index]
+                        buckets[firstTombstone] = bucket
                         buckets[index] = TOMBSTONE
                         return firstTombstone // Вернуть индекс корзины после перемещения
                     }
                     return index // Вернуть индекс корзины
-                }
-                // Запомнить первую встретившуюся метку удаления
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index
                 }
                 // Вычислить индекс корзины, после конца массива перейти в начало
                 index = (index + 1) % capacity
@@ -3197,20 +3181,21 @@ comments: true
       def find_bucket(key)
         index = hash_func(key)
         first_tombstone = -1
-        # Линейное пробирование до первой пустой корзины
-        while !@buckets[index].nil?
-          # При совпадении ключа key вернуть индекс его корзины
-          if @buckets[index].key == key
+        @capacity.times do
+          bucket = @buckets[index]
+          break if bucket.nil?
+          # Запомнить первую встретившуюся метку удаления
+          if bucket.equal?(TOMBSTONE)
+            first_tombstone = index if first_tombstone == -1
+          elsif bucket.key == key
             # Если ранее встретилась метка удаления, переместить пару на её место
             if first_tombstone != -1
-              @buckets[first_tombstone] = @buckets[index]
+              @buckets[first_tombstone] = bucket
               @buckets[index] = TOMBSTONE
               return first_tombstone # Вернуть индекс корзины после перемещения
             end
             return index # Вернуть индекс корзины
           end
-          # Запомнить первую встретившуюся метку удаления
-          first_tombstone = index if first_tombstone == -1 && @buckets[index] == TOMBSTONE
           # Вычислить индекс корзины, после конца массива перейти в начало
           index = (index + 1) % @capacity
         end

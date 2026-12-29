@@ -81,6 +81,8 @@ comments: true
         """힙을 이용해 배열에서 가장 큰 원소 k개 찾기"""
         # 최소 힙 초기화
         heap = []
+        if k == 0:
+            return heap
         # 배열의 처음 k개 원소를 힙에 삽입
         for i in range(k):
             heapq.heappush(heap, nums[i])
@@ -100,6 +102,8 @@ comments: true
     priority_queue<int, vector<int>, greater<int>> topKHeap(vector<int> &nums, int k) {
         // 최소 힙 초기화
         priority_queue<int, vector<int>, greater<int>> heap;
+        if (k == 0)
+            return heap;
         // 배열의 처음 k개 원소를 힙에 삽입
         for (int i = 0; i < k; i++) {
             heap.push(nums[i]);
@@ -123,6 +127,8 @@ comments: true
     Queue<Integer> topKHeap(int[] nums, int k) {
         // 최소 힙 초기화
         Queue<Integer> heap = new PriorityQueue<Integer>();
+        if (k == 0)
+            return heap;
         // 배열의 처음 k개 원소를 힙에 삽입
         for (int i = 0; i < k; i++) {
             heap.offer(nums[i]);
@@ -146,6 +152,7 @@ comments: true
     PriorityQueue<int, int> TopKHeap(int[] nums, int k) {
         // 최소 힙 초기화
         PriorityQueue<int, int> heap = new();
+        if (k == 0) return heap;
         // 배열의 처음 k개 원소를 힙에 삽입
         for (int i = 0; i < k; i++) {
             heap.Enqueue(nums[i], nums[i]);
@@ -170,6 +177,9 @@ comments: true
         // 최소 힙 초기화
         h := &minHeap{}
         heap.Init(h)
+        if k == 0 {
+            return h
+        }
         // 배열의 처음 k개 원소를 힙에 삽입
         for i := 0; i < k; i++ {
             heap.Push(h, nums[i])
@@ -191,6 +201,9 @@ comments: true
     ```swift title="top_k.swift"
     /* 힙을 이용해 배열에서 가장 큰 원소 k개 찾기 */
     func topKHeap(nums: [Int], k: Int) -> [Int] {
+        guard k > 0 else {
+            return []
+        }
         // 최소 힙을 초기화하고 처음 k개 원소로 힙 구성
         var heap = Heap(nums.prefix(k))
         // k+1번째 원소부터 힙의 크기를 k로 유지
@@ -234,6 +247,7 @@ comments: true
 
     /* 힙을 이용해 배열에서 가장 큰 원소 k개 찾기 */
     function topKHeap(nums, k) {
+        if (k === 0) return [];
         // 최소 힙 초기화
         // 모든 원소의 부호를 바꾸면 최대 힙을 최소 힙처럼 사용할 수 있음
         const maxHeap = new MaxHeap([]);
@@ -283,6 +297,7 @@ comments: true
 
     /* 힙을 이용해 배열에서 가장 큰 원소 k개 찾기 */
     function topKHeap(nums: number[], k: number): number[] {
+        if (k === 0) return [];
         // 최소 힙 초기화
         // 모든 원소의 부호를 바꾸면 최대 힙을 최소 힙처럼 사용할 수 있음
         const maxHeap = new MaxHeap([]);
@@ -310,6 +325,7 @@ comments: true
     MinHeap topKHeap(List<int> nums, int k) {
       // 최소 힙을 초기화하고 배열의 처음 k개 원소 삽입
       MinHeap heap = MinHeap(nums.sublist(0, k));
+      if (k == 0) return heap;
       // k+1번째 원소부터 힙의 크기를 k로 유지
       for (int i = k; i < nums.length; i++) {
         // 현재 원소가 루트보다 크면 루트를 꺼내고 현재 원소를 삽입
@@ -329,6 +345,9 @@ comments: true
     fn top_k_heap(nums: Vec<i32>, k: usize) -> BinaryHeap<Reverse<i32>> {
         // BinaryHeap은 최대 힙이므로 Reverse로 원소의 비교 순서를 뒤집어 최소 힙 구현
         let mut heap = BinaryHeap::<Reverse<i32>>::new();
+        if k == 0 {
+            return heap;
+        }
         // 배열의 처음 k개 원소를 힙에 삽입
         for &num in nums.iter().take(k) {
             heap.push(Reverse(num));
@@ -348,56 +367,43 @@ comments: true
 === "C"
 
     ```c title="top_k.c"
-    /* 힙에 원소 삽입 */
-    void pushMinHeap(MaxHeap *maxHeap, int val) {
-        // 원소의 부호 반전
-        push(maxHeap, -val);
-    }
-
-    /* 힙에서 원소 꺼내기 */
-    int popMinHeap(MaxHeap *maxHeap) {
-        // 원소의 부호 반전
-        return -pop(maxHeap);
-    }
-
-    /* 힙의 루트 원소 조회 */
-    int peekMinHeap(MaxHeap *maxHeap) {
-        // 원소의 부호 반전
-        return -peek(maxHeap);
-    }
-
-    /* 최소 힙의 모든 원소를 배열로 반환 */
-    int *getMinHeap(MaxHeap *maxHeap) {
-        // 힙의 모든 원소의 부호를 바꿔 배열 res에 저장
-        int *res = (int *)malloc(maxHeap->size * sizeof(int));
-        for (int i = 0; i < maxHeap->size; i++) {
-            res[i] = -maxHeap->data[i];
+    /* 노드 i부터 위에서 아래로 힙 복구 */
+    void siftDownMin(int *heap, int size, int i) {
+        while (i < size / 2) {
+            // 두 자식 중 값이 더 작은 노드 선택
+            int child = 2 * i + 1;
+            if (child + 1 < size && heap[child + 1] < heap[child])
+                child++;
+            if (heap[i] <= heap[child])
+                break;
+            int temp = heap[i];
+            heap[i] = heap[child];
+            heap[child] = temp;
+            i = child;
         }
-        return res;
     }
 
     /* 힙을 이용해 배열에서 가장 큰 원소 k개를 찾는 함수 */
     int *topKHeap(int *nums, int sizeNums, int k) {
-        // 최소 힙 초기화
-        // 모든 원소의 부호를 바꾸면 최대 힙을 최소 힙처럼 사용할 수 있음
-        int *empty = (int *)malloc(0);
-        MaxHeap *maxHeap = newMaxHeap(empty, 0);
-        // 배열의 처음 k개 원소를 힙에 삽입
-        for (int i = 0; i < k; i++) {
-            pushMinHeap(maxHeap, nums[i]);
+        if (k == 0)
+            return NULL;
+        // 처음 k개 원소로 최소 힙 구성
+        int *heap = malloc(k * sizeof(int));
+        if (heap == NULL)
+            exit(EXIT_FAILURE);
+        memcpy(heap, nums, k * sizeof(int));
+        for (int i = k / 2 - 1; i >= 0; i--) {
+            siftDownMin(heap, k, i);
         }
         // k+1번째 원소부터 힙의 크기를 k로 유지
         for (int i = k; i < sizeNums; i++) {
-            // 현재 원소가 루트보다 크면 루트를 꺼내고 현재 원소를 삽입
-            if (nums[i] > peekMinHeap(maxHeap)) {
-                popMinHeap(maxHeap);
-                pushMinHeap(maxHeap, nums[i]);
+            // 현재 원소가 루트보다 크면 루트를 교체하고 아래로 내려가며 힙 복구
+            if (nums[i] > heap[0]) {
+                heap[0] = nums[i];
+                siftDownMin(heap, k, 0);
             }
         }
-        int *res = getMinHeap(maxHeap);
-        // 메모리 해제
-        delMaxHeap(maxHeap);
-        return res;
+        return heap;
     }
     ```
 
@@ -408,6 +414,7 @@ comments: true
     fun topKHeap(nums: IntArray, k: Int): Queue<Int> {
         // 최소 힙 초기화
         val heap = PriorityQueue<Int>()
+        if (k == 0) return heap
         // 배열의 처음 k개 원소를 힙에 삽입
         for (i in 0..<k) {
             heap.offer(nums[i])
@@ -429,6 +436,8 @@ comments: true
     ```ruby title="top_k.rb"
     ### 힙을 이용해 배열에서 가장 큰 원소 k개 찾기 ###
     def top_k_heap(nums, k)
+      return [] if k == 0
+
       # 최소 힙 초기화
       # 모든 원소의 부호를 바꾸면 최대 힙을 최소 힙처럼 사용할 수 있음
       max_heap = MaxHeap.new([])
@@ -453,9 +462,9 @@ comments: true
 
 ??? pythontutor "실행 과정 시각화"
 
-    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="실행 과정 시각화" src="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22%ED%9E%99%EC%9D%84%20%EC%9D%B4%EC%9A%A9%ED%95%B4%20%EB%B0%B0%EC%97%B4%EC%97%90%EC%84%9C%20%EA%B0%80%EC%9E%A5%20%ED%81%B0%20%EC%9B%90%EC%86%8C%20k%EA%B0%9C%20%EC%B0%BE%EA%B8%B0%22%22%22%0A%20%20%20%20%23%20%EC%B5%9C%EC%86%8C%20%ED%9E%99%20%EC%B4%88%EA%B8%B0%ED%99%94%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20%23%20%EB%B0%B0%EC%97%B4%EC%9D%98%20%EC%B2%98%EC%9D%8C%20k%EA%B0%9C%20%EC%9B%90%EC%86%8C%EB%A5%BC%20%ED%9E%99%EC%97%90%20%EC%82%BD%EC%9E%85%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20k%2B1%EB%B2%88%EC%A7%B8%20%EC%9B%90%EC%86%8C%EB%B6%80%ED%84%B0%20%ED%9E%99%EC%9D%98%20%ED%81%AC%EA%B8%B0%EB%A5%BC%20k%EB%A1%9C%20%EC%9C%A0%EC%A7%80%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20%ED%98%84%EC%9E%AC%20%EC%9B%90%EC%86%8C%EA%B0%80%20%EB%A3%A8%ED%8A%B8%EB%B3%B4%EB%8B%A4%20%ED%81%AC%EB%A9%B4%20%EB%A3%A8%ED%8A%B8%EB%A5%BC%20%EA%BA%BC%EB%82%B4%EA%B3%A0%20%ED%98%84%EC%9E%AC%20%EC%9B%90%EC%86%8C%EB%A5%BC%20%EC%82%BD%EC%9E%85%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
-    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22%ED%9E%99%EC%9D%84%20%EC%9D%B4%EC%9A%A9%ED%95%B4%20%EB%B0%B0%EC%97%B4%EC%97%90%EC%84%9C%20%EA%B0%80%EC%9E%A5%20%ED%81%B0%20%EC%9B%90%EC%86%8C%20k%EA%B0%9C%20%EC%B0%BE%EA%B8%B0%22%22%22%0A%20%20%20%20%23%20%EC%B5%9C%EC%86%8C%20%ED%9E%99%20%EC%B4%88%EA%B8%B0%ED%99%94%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20%23%20%EB%B0%B0%EC%97%B4%EC%9D%98%20%EC%B2%98%EC%9D%8C%20k%EA%B0%9C%20%EC%9B%90%EC%86%8C%EB%A5%BC%20%ED%9E%99%EC%97%90%20%EC%82%BD%EC%9E%85%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20k%2B1%EB%B2%88%EC%A7%B8%20%EC%9B%90%EC%86%8C%EB%B6%80%ED%84%B0%20%ED%9E%99%EC%9D%98%20%ED%81%AC%EA%B8%B0%EB%A5%BC%20k%EB%A1%9C%20%EC%9C%A0%EC%A7%80%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20%ED%98%84%EC%9E%AC%20%EC%9B%90%EC%86%8C%EA%B0%80%20%EB%A3%A8%ED%8A%B8%EB%B3%B4%EB%8B%A4%20%ED%81%AC%EB%A9%B4%20%EB%A3%A8%ED%8A%B8%EB%A5%BC%20%EA%BA%BC%EB%82%B4%EA%B3%A0%20%ED%98%84%EC%9E%AC%20%EC%9B%90%EC%86%8C%EB%A5%BC%20%EC%82%BD%EC%9E%85%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">전체 화면으로 보기 ></a></div>
+    <div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" title="실행 과정 시각화" src="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22%ED%9E%99%EC%9D%84%20%EC%9D%B4%EC%9A%A9%ED%95%B4%20%EB%B0%B0%EC%97%B4%EC%97%90%EC%84%9C%20%EA%B0%80%EC%9E%A5%20%ED%81%B0%20%EC%9B%90%EC%86%8C%20k%EA%B0%9C%20%EC%B0%BE%EA%B8%B0%22%22%22%0A%20%20%20%20%23%20%EC%B5%9C%EC%86%8C%20%ED%9E%99%20%EC%B4%88%EA%B8%B0%ED%99%94%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20if%20k%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20return%20heap%0A%20%20%20%20%23%20%EB%B0%B0%EC%97%B4%EC%9D%98%20%EC%B2%98%EC%9D%8C%20k%EA%B0%9C%20%EC%9B%90%EC%86%8C%EB%A5%BC%20%ED%9E%99%EC%97%90%20%EC%82%BD%EC%9E%85%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20k%2B1%EB%B2%88%EC%A7%B8%20%EC%9B%90%EC%86%8C%EB%B6%80%ED%84%B0%20%ED%9E%99%EC%9D%98%20%ED%81%AC%EA%B8%B0%EB%A5%BC%20k%EB%A1%9C%20%EC%9C%A0%EC%A7%80%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20%ED%98%84%EC%9E%AC%20%EC%9B%90%EC%86%8C%EA%B0%80%20%EB%A3%A8%ED%8A%B8%EB%B3%B4%EB%8B%A4%20%ED%81%AC%EB%A9%B4%20%EB%A3%A8%ED%8A%B8%EB%A5%BC%20%EA%BA%BC%EB%82%B4%EA%B3%A0%20%ED%98%84%EC%9E%AC%20%EC%9B%90%EC%86%8C%EB%A5%BC%20%EC%82%BD%EC%9E%85%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&codeDivHeight=472&codeDivWidth=350&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe></div>
+    <div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22%ED%9E%99%EC%9D%84%20%EC%9D%B4%EC%9A%A9%ED%95%B4%20%EB%B0%B0%EC%97%B4%EC%97%90%EC%84%9C%20%EA%B0%80%EC%9E%A5%20%ED%81%B0%20%EC%9B%90%EC%86%8C%20k%EA%B0%9C%20%EC%B0%BE%EA%B8%B0%22%22%22%0A%20%20%20%20%23%20%EC%B5%9C%EC%86%8C%20%ED%9E%99%20%EC%B4%88%EA%B8%B0%ED%99%94%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20if%20k%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20return%20heap%0A%20%20%20%20%23%20%EB%B0%B0%EC%97%B4%EC%9D%98%20%EC%B2%98%EC%9D%8C%20k%EA%B0%9C%20%EC%9B%90%EC%86%8C%EB%A5%BC%20%ED%9E%99%EC%97%90%20%EC%82%BD%EC%9E%85%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20k%2B1%EB%B2%88%EC%A7%B8%20%EC%9B%90%EC%86%8C%EB%B6%80%ED%84%B0%20%ED%9E%99%EC%9D%98%20%ED%81%AC%EA%B8%B0%EB%A5%BC%20k%EB%A1%9C%20%EC%9C%A0%EC%A7%80%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20%ED%98%84%EC%9E%AC%20%EC%9B%90%EC%86%8C%EA%B0%80%20%EB%A3%A8%ED%8A%B8%EB%B3%B4%EB%8B%A4%20%ED%81%AC%EB%A9%B4%20%EB%A3%A8%ED%8A%B8%EB%A5%BC%20%EA%BA%BC%EB%82%B4%EA%B3%A0%20%ED%98%84%EC%9E%AC%20%EC%9B%90%EC%86%8C%EB%A5%BC%20%EC%82%BD%EC%9E%85%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&codeDivHeight=800&codeDivWidth=600&cumulative=false&curInstr=6&heapPrimitives=nevernest&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false" target="_blank" rel="noopener noreferrer">전체 화면으로 보기 ></a></div>
 
-삽입과 삭제를 처리하는 횟수는 총 $n$회이고 힙의 최대 길이는 $k$이므로 시간 복잡도는 $O(n \log k)$이다. 이 방법은 매우 효율적이다. $k$가 작으면 시간 복잡도가 $O(n)$에 가까워지고, $k$가 커도 $O(n \log n)$을 넘지 않는다.
+배열을 순회하는 동안 힙에는 최대 $k$개의 원소가 들어 있으므로 시간 복잡도는 $O(n \log k)$이다. 이 방법은 매우 효율적이다. $k$가 작으면 시간 복잡도가 $O(n)$에 가까워지고, $k$가 커도 $O(n \log n)$을 넘지 않는다.
 
 이 방법은 데이터가 계속 들어오는 스트림에도 적합하다. 새 데이터가 추가될 때마다 힙 안의 원소를 관리하면 가장 큰 원소 $k$개를 계속 갱신할 수 있다.

@@ -126,26 +126,16 @@ comments: true
     /* チェイン法によるハッシュ表 */
     class HashMapChaining {
       private:
-        int size;                       // キーと値のペアの数
-        int capacity;                   // ハッシュ表の容量
-        double loadThres;               // 表を拡張する負荷率のしきい値
-        int extendRatio;                // 容量の拡張倍率
-        vector<vector<Pair *>> buckets; // バケットの配列
+        int size;                     // キーと値のペアの数
+        int capacity;                 // ハッシュ表の容量
+        double loadThres;             // 表を拡張する負荷率のしきい値
+        int extendRatio;              // 容量の拡張倍率
+        vector<vector<Pair>> buckets; // バケットの配列
 
       public:
         /* コンストラクタ */
         HashMapChaining() : size(0), capacity(4), loadThres(2.0 / 3.0), extendRatio(2) {
             buckets.resize(capacity);
-        }
-
-        /* デストラクタ */
-        ~HashMapChaining() {
-            for (auto &bucket : buckets) {
-                for (Pair *pair : bucket) {
-                    // メモリを解放する
-                    delete pair;
-                }
-            }
         }
 
         /* ハッシュ関数 */
@@ -162,9 +152,9 @@ comments: true
         string get(int key) {
             int index = hashFunc(key);
             // バケットを走査し、key が見つかったら対応する val を返す
-            for (Pair *pair : buckets[index]) {
-                if (pair->key == key) {
-                    return pair->val;
+            for (const Pair &pair : buckets[index]) {
+                if (pair.key == key) {
+                    return pair.val;
                 }
             }
             // key が見つからなければ空文字列を返す
@@ -179,14 +169,14 @@ comments: true
             }
             int index = hashFunc(key);
             // バケットを走査し、指定の key が見つかったら対応する val を更新して処理を終える
-            for (Pair *pair : buckets[index]) {
-                if (pair->key == key) {
-                    pair->val = val;
+            for (Pair &pair : buckets[index]) {
+                if (pair.key == key) {
+                    pair.val = val;
                     return;
                 }
             }
             // key がなければ末尾にペアを追加する
-            buckets[index].push_back(new Pair(key, val));
+            buckets[index].push_back({key, val});
             size++;
         }
 
@@ -196,10 +186,8 @@ comments: true
             auto &bucket = buckets[index];
             // バケットを走査し、該当するペアを削除する
             for (int i = 0; i < bucket.size(); i++) {
-                if (bucket[i]->key == key) {
-                    Pair *tmp = bucket[i];
+                if (bucket[i].key == key) {
                     bucket.erase(bucket.begin() + i); // 該当するペアを削除する
-                    delete tmp;                       // メモリを解放する
                     size--;
                     return;
                 }
@@ -209,28 +197,26 @@ comments: true
         /* ハッシュ表を拡張する */
         void extend() {
             // 元のハッシュ表を一時保存する
-            vector<vector<Pair *>> bucketsTmp = buckets;
+            vector<vector<Pair>> bucketsTmp;
+            bucketsTmp.swap(buckets);
             // 拡張後の新しいハッシュ表を初期化する
             capacity *= extendRatio;
-            buckets.clear();
             buckets.resize(capacity);
             size = 0;
             // 元のハッシュ表から新しい表にペアを移す
-            for (auto &bucket : bucketsTmp) {
-                for (Pair *pair : bucket) {
-                    put(pair->key, pair->val);
-                    // メモリを解放する
-                    delete pair;
+            for (const auto &bucket : bucketsTmp) {
+                for (const Pair &pair : bucket) {
+                    put(pair.key, pair.val);
                 }
             }
         }
 
         /* ハッシュ表を表示する */
         void print() {
-            for (auto &bucket : buckets) {
+            for (const auto &bucket : buckets) {
                 cout << "[";
-                for (Pair *pair : bucket) {
-                    cout << pair->key << " -> " << pair->val << ", ";
+                for (const Pair &pair : bucket) {
+                    cout << pair.key << " -> " << pair.val << ", ";
                 }
                 cout << "]\n";
             }
@@ -1213,6 +1199,9 @@ comments: true
 
     /* 追加 */
     void put(HashMapChaining *hashMap, int key, const char *val) {
+        // 拡張や更新で元の値が無効になる前に、val を文字配列にコピーする
+        Pair pair = {key, ""};
+        snprintf(pair.val, sizeof(pair.val), "%s", val);
         // 負荷率がしきい値を超えたら表を拡張する
         if (loadFactor(hashMap) > hashMap->loadThres) {
             extend(hashMap);
@@ -1222,15 +1211,14 @@ comments: true
         Node *cur = hashMap->buckets[index];
         while (cur) {
             if (cur->pair->key == key) {
-                strcpy(cur->pair->val, val); // 指定の key が見つかったら対応する val を更新して処理を終える
+                *cur->pair = pair; // 指定の key が見つかったら対応する val を更新して処理を終える
                 return;
             }
             cur = cur->next;
         }
         // key がなければ連結リストの先頭にペアを追加する
         Pair *newPair = (Pair *)malloc(sizeof(Pair));
-        newPair->key = key;
-        strcpy(newPair->val, val);
+        *newPair = pair;
         Node *newNode = (Node *)malloc(sizeof(Node));
         newNode->pair = newPair;
         newNode->next = hashMap->buckets[index];
@@ -1334,7 +1322,7 @@ comments: true
 
         /* 負荷率 */
         fun loadFactor(): Double {
-            return (size / capacity).toDouble()
+            return size.toDouble() / capacity
         }
 
         /* 検索 */
@@ -1557,7 +1545,7 @@ comments: true
 
 そこで、線形探索中に最初に出会った `TOMBSTONE` のインデックスを記録し、見つけた目的の要素とその `TOMBSTONE` の位置を入れ替える方法が考えられます。こうすれば、要素を検索または追加するたびに、その要素を本来の位置（探索の開始位置）に近いバケットに移せるため、検索効率が上がります。
 
-次のコードは、遅延削除を取り入れたオープンアドレス法（線形探索法）のハッシュ表です。容量を十分に生かすため、表を「循環配列」とみなし、配列の末尾を越えたら先頭に戻って探索を続けます。
+次のコードは、遅延削除を取り入れたオープンアドレス法（線形探索法）のハッシュ表です。表を「循環配列」とみなし、末尾を越えたら先頭に戻って探索を続けます。探索は長くても一周で終わります。目的のキーが見つからなかった場合、挿入時には探索中に最初に見つけた削除済みのバケットを優先して再利用します。
 
 === "Python"
 
@@ -1707,21 +1695,24 @@ comments: true
         int findBucket(int key) {
             int index = hashFunc(key);
             int firstTombstone = -1;
-            // 線形探索を行い、空のバケットに出会ったらループを抜ける
-            while (buckets[index] != nullptr) {
-                // key が見つかったら、そのバケットのインデックスを返す
-                if (buckets[index]->key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair *bucket = buckets[index];
+                if (bucket == nullptr) {
+                    break;
+                }
+                // 最初に見つかった削除済みマーカーの位置を記録する
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) {
+                        firstTombstone = index;
+                    }
+                } else if (bucket->key == key) {
                     // それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // 移動先のバケットのインデックスを返す
                     }
                     return index; // バケットのインデックスを返す
-                }
-                // 最初に見つかった削除済みマーカーの位置を記録する
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
                 index = (index + 1) % capacity;
@@ -1836,21 +1827,20 @@ comments: true
         private int findBucket(int key) {
             int index = hashFunc(key);
             int firstTombstone = -1;
-            // 線形探索を行い、空のバケットに出会ったらループを抜ける
-            while (buckets[index] != null) {
-                // key が見つかったら、そのバケットのインデックスを返す
-                if (buckets[index].key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair bucket = buckets[index];
+                if (bucket == null) break;
+                // 最初に見つかった削除済みマーカーの位置を記録する
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index;
+                } else if (bucket.key == key) {
                     // それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // 移動先のバケットのインデックスを返す
                     }
                     return index; // バケットのインデックスを返す
-                }
-                // 最初に見つかった削除済みマーカーの位置を記録する
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
                 index = (index + 1) % capacity;
@@ -1963,21 +1953,20 @@ comments: true
         int FindBucket(int key) {
             int index = HashFunc(key);
             int firstTombstone = -1;
-            // 線形探索を行い、空のバケットに出会ったらループを抜ける
-            while (buckets[index] != null) {
-                // key が見つかったら、そのバケットのインデックスを返す
-                if (buckets[index].key == key) {
+            for (int i = 0; i < capacity; i++) {
+                Pair bucket = buckets[index];
+                if (bucket == null) break;
+                // 最初に見つかった削除済みマーカーの位置を記録する
+                if (bucket == TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index;
+                } else if (bucket.key == key) {
                     // それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index];
+                        buckets[firstTombstone] = bucket;
                         buckets[index] = TOMBSTONE;
                         return firstTombstone; // 移動先のバケットのインデックスを返す
                     }
                     return index; // バケットのインデックスを返す
-                }
-                // 最初に見つかった削除済みマーカーの位置を記録する
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index;
                 }
                 // 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
                 index = (index + 1) % capacity;
@@ -2097,18 +2086,23 @@ comments: true
     func (h *hashMapOpenAddressing) findBucket(key int) int {
         index := h.hashFunc(key) // 最初のインデックスを取得する
         firstTombstone := -1     // 最初に見つかった TOMBSTONE の位置を記録する
-        for h.buckets[index] != nil {
-            if h.buckets[index].key == key {
+        for i := 0; i < h.capacity; i++ {
+            bucket := h.buckets[index]
+            if bucket == nil {
+                break
+            }
+            if bucket == h.TOMBSTONE {
+                if firstTombstone == -1 {
+                    firstTombstone = index // 最初に見つかった削除済みマーカーの位置を記録する
+                }
+            } else if bucket.key == key {
                 if firstTombstone != -1 {
                     // それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
-                    h.buckets[firstTombstone] = h.buckets[index]
+                    h.buckets[firstTombstone] = bucket
                     h.buckets[index] = h.TOMBSTONE
                     return firstTombstone // 移動先のバケットのインデックスを返す
                 }
                 return index // 見つかったインデックスを返す
-            }
-            if firstTombstone == -1 && h.buckets[index] == h.TOMBSTONE {
-                firstTombstone = index // 最初に見つかった削除済みマーカーの位置を記録する
             }
             index = (index + 1) % h.capacity // 線形探索を行い、末尾を越えたら先頭に戻る
         }
@@ -2215,21 +2209,21 @@ comments: true
         func findBucket(key: Int) -> Int {
             var index = hashFunc(key: key)
             var firstTombstone = -1
-            // 線形探索を行い、空のバケットに出会ったらループを抜ける
-            while buckets[index] != nil {
-                // key が見つかったら、そのバケットのインデックスを返す
-                if buckets[index]!.key == key {
+            for _ in 0 ..< capacity {
+                guard let bucket = buckets[index] else { break }
+                // 最初に見つかった削除済みマーカーの位置を記録する
+                if bucket === TOMBSTONE {
+                    if firstTombstone == -1 {
+                        firstTombstone = index
+                    }
+                } else if bucket.key == key {
                     // それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
                     if firstTombstone != -1 {
-                        buckets[firstTombstone] = buckets[index]
+                        buckets[firstTombstone] = bucket
                         buckets[index] = TOMBSTONE
                         return firstTombstone // 移動先のバケットのインデックスを返す
                     }
                     return index // バケットのインデックスを返す
-                }
-                // 最初に見つかった削除済みマーカーの位置を記録する
-                if firstTombstone == -1 && buckets[index] == TOMBSTONE {
-                    firstTombstone = index
                 }
                 // 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
                 index = (index + 1) % capacity
@@ -2243,7 +2237,7 @@ comments: true
             // key に対応するバケットのインデックスを探す
             let index = findBucket(key: key)
             // ペアが見つかったら対応する val を返す
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 return buckets[index]!.val
             }
             // ペアがなければ null を返す
@@ -2259,7 +2253,7 @@ comments: true
             // key に対応するバケットのインデックスを探す
             let index = findBucket(key: key)
             // ペアが見つかったら val を上書きして処理を終える
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 buckets[index]!.val = val
                 return
             }
@@ -2273,7 +2267,7 @@ comments: true
             // key に対応するバケットのインデックスを探す
             let index = findBucket(key: key)
             // ペアが見つかったら削除済みマーカーで置き換える
-            if buckets[index] != nil, buckets[index] != TOMBSTONE {
+            if buckets[index] != nil, buckets[index] !== TOMBSTONE {
                 buckets[index] = TOMBSTONE
                 size -= 1
             }
@@ -2289,7 +2283,7 @@ comments: true
             size = 0
             // 元のハッシュ表から新しい表にペアを移す
             for pair in bucketsTmp {
-                if let pair, pair != TOMBSTONE {
+                if let pair, pair !== TOMBSTONE {
                     put(key: pair.key, val: pair.val)
                 }
             }
@@ -2300,7 +2294,7 @@ comments: true
             for pair in buckets {
                 if pair == nil {
                     Swift.print("null")
-                } else if pair == TOMBSTONE {
+                } else if pair === TOMBSTONE {
                     Swift.print("TOMBSTONE")
                 } else {
                     Swift.print("\(pair!.key) -> \(pair!.val)")
@@ -2346,24 +2340,20 @@ comments: true
         #findBucket(key) {
             let index = this.#hashFunc(key);
             let firstTombstone = -1;
-            // 線形探索を行い、空のバケットに出会ったらループを抜ける
-            while (this.#buckets[index] !== null) {
-                // key が見つかったら、そのバケットのインデックスを返す
-                if (this.#buckets[index].key === key) {
+            for (let i = 0; i < this.#capacity; i++) {
+                const bucket = this.#buckets[index];
+                if (bucket === null) break;
+                // 最初に見つかった削除済みマーカーの位置を記録する
+                if (bucket === this.#TOMBSTONE) {
+                    if (firstTombstone === -1) firstTombstone = index;
+                } else if (bucket.key === key) {
                     // それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
                     if (firstTombstone !== -1) {
-                        this.#buckets[firstTombstone] = this.#buckets[index];
+                        this.#buckets[firstTombstone] = bucket;
                         this.#buckets[index] = this.#TOMBSTONE;
                         return firstTombstone; // 移動先のバケットのインデックスを返す
                     }
                     return index; // バケットのインデックスを返す
-                }
-                // 最初に見つかった削除済みマーカーの位置を記録する
-                if (
-                    firstTombstone === -1 &&
-                    this.#buckets[index] === this.#TOMBSTONE
-                ) {
-                    firstTombstone = index;
                 }
                 // 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
                 index = (index + 1) % this.#capacity;
@@ -2489,24 +2479,20 @@ comments: true
         private findBucket(key: number): number {
             let index = this.hashFunc(key);
             let firstTombstone = -1;
-            // 線形探索を行い、空のバケットに出会ったらループを抜ける
-            while (this.buckets[index] !== null) {
-                // key が見つかったら、そのバケットのインデックスを返す
-                if (this.buckets[index]!.key === key) {
+            for (let i = 0; i < this.capacity; i++) {
+                const bucket = this.buckets[index];
+                if (bucket === null) break;
+                // 最初に見つかった削除済みマーカーの位置を記録する
+                if (bucket === this.TOMBSTONE) {
+                    if (firstTombstone === -1) firstTombstone = index;
+                } else if (bucket.key === key) {
                     // それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
                     if (firstTombstone !== -1) {
-                        this.buckets[firstTombstone] = this.buckets[index];
+                        this.buckets[firstTombstone] = bucket;
                         this.buckets[index] = this.TOMBSTONE;
                         return firstTombstone; // 移動先のバケットのインデックスを返す
                     }
                     return index; // バケットのインデックスを返す
-                }
-                // 最初に見つかった削除済みマーカーの位置を記録する
-                if (
-                    firstTombstone === -1 &&
-                    this.buckets[index] === this.TOMBSTONE
-                ) {
-                    firstTombstone = index;
                 }
                 // 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
                 index = (index + 1) % this.capacity;
@@ -2764,32 +2750,28 @@ comments: true
         /* key に対応するバケットのインデックスを探す */
         fn find_bucket(&mut self, key: i32) -> usize {
             let mut index = self.hash_func(key);
-            let mut first_tombstone = -1;
-            // 線形探索を行い、空のバケットに出会ったらループを抜ける
-            while self.buckets[index].is_some() {
-                // key が見つかったら、そのバケットのインデックスを返す
-                if self.buckets[index].as_ref().unwrap().key == key {
+            let mut first_tombstone = None;
+            for _ in 0..self.capacity {
+                let Some(bucket) = &self.buckets[index] else {
+                    break;
+                };
+                // 最初に見つかった削除済みマーカーの位置を記録する
+                if Some(bucket) == self.TOMBSTONE.as_ref() {
+                    first_tombstone.get_or_insert(index);
+                } else if bucket.key == key {
                     // それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
-                    if first_tombstone != -1 {
-                        self.buckets[first_tombstone as usize] = self.buckets[index].take();
+                    if let Some(first) = first_tombstone {
+                        self.buckets[first] = self.buckets[index].take();
                         self.buckets[index] = self.TOMBSTONE.clone();
-                        return first_tombstone as usize; // 移動先のバケットのインデックスを返す
+                        return first; // 移動先のバケットのインデックスを返す
                     }
                     return index; // バケットのインデックスを返す
-                }
-                // 最初に見つかった削除済みマーカーの位置を記録する
-                if first_tombstone == -1 && self.buckets[index] == self.TOMBSTONE {
-                    first_tombstone = index as i32;
                 }
                 // 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
                 index = (index + 1) % self.capacity;
             }
             // key がなければ挿入位置のインデックスを返す
-            if first_tombstone == -1 {
-                index
-            } else {
-                first_tombstone as usize
-            }
+            first_tombstone.unwrap_or(index)
         }
 
         /* 検索 */
@@ -2924,21 +2906,24 @@ comments: true
     int findBucket(HashMapOpenAddressing *hashMap, int key) {
         int index = hashFunc(hashMap, key);
         int firstTombstone = -1;
-        // 線形探索を行い、空のバケットに出会ったらループを抜ける
-        while (hashMap->buckets[index] != NULL) {
-            // key が見つかったら、そのバケットのインデックスを返す
-            if (hashMap->buckets[index]->key == key) {
+        for (int i = 0; i < hashMap->capacity; i++) {
+            Pair *bucket = hashMap->buckets[index];
+            if (bucket == NULL) {
+                break;
+            }
+            // 最初に見つかった削除済みマーカーの位置を記録する
+            if (bucket == hashMap->TOMBSTONE) {
+                if (firstTombstone == -1) {
+                    firstTombstone = index;
+                }
+            } else if (bucket->key == key) {
                 // それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
                 if (firstTombstone != -1) {
-                    hashMap->buckets[firstTombstone] = hashMap->buckets[index];
+                    hashMap->buckets[firstTombstone] = bucket;
                     hashMap->buckets[index] = hashMap->TOMBSTONE;
                     return firstTombstone; // 移動先のバケットのインデックスを返す
                 }
                 return index; // バケットのインデックスを返す
-            }
-            // 最初に見つかった削除済みマーカーの位置を記録する
-            if (firstTombstone == -1 && hashMap->buckets[index] == hashMap->TOMBSTONE) {
-                firstTombstone = index;
             }
             // 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
             index = (index + 1) % hashMap->capacity;
@@ -2961,6 +2946,11 @@ comments: true
 
     /* 追加 */
     void put(HashMapOpenAddressing *hashMap, int key, char *val) {
+        // 拡張や更新で元の値が無効になる前に val をコピーする
+        char *valCopy = malloc(strlen(val) + 1);
+        if (valCopy == NULL)
+            exit(EXIT_FAILURE);
+        strcpy(valCopy, val);
         // 負荷率がしきい値を超えたら表を拡張する
         if (loadFactor(hashMap) > hashMap->loadThres) {
             extend(hashMap);
@@ -2970,17 +2960,13 @@ comments: true
         // ペアが見つかったら val を上書きして処理を終える
         if (hashMap->buckets[index] != NULL && hashMap->buckets[index] != hashMap->TOMBSTONE) {
             free(hashMap->buckets[index]->val);
-            hashMap->buckets[index]->val = (char *)malloc(strlen(val) + 1);
-            strcpy(hashMap->buckets[index]->val, val);
-            hashMap->buckets[index]->val[strlen(val)] = '\0';
+            hashMap->buckets[index]->val = valCopy;
             return;
         }
         // ペアがなければ新しく追加する
         Pair *pair = (Pair *)malloc(sizeof(Pair));
         pair->key = key;
-        pair->val = (char *)malloc(strlen(val) + 1);
-        strcpy(pair->val, val);
-        pair->val[strlen(val)] = '\0';
+        pair->val = valCopy;
 
         hashMap->buckets[index] = pair;
         hashMap->size++;
@@ -3065,28 +3051,26 @@ comments: true
 
         /* 負荷率 */
         fun loadFactor(): Double {
-            return (size / capacity).toDouble()
+            return size.toDouble() / capacity
         }
 
         /* key に対応するバケットのインデックスを探す */
         fun findBucket(key: Int): Int {
             var index = hashFunc(key)
             var firstTombstone = -1
-            // 線形探索を行い、空のバケットに出会ったらループを抜ける
-            while (buckets[index] != null) {
-                // key が見つかったら、そのバケットのインデックスを返す
-                if (buckets[index]?.key == key) {
+            for (i in 0..<capacity) {
+                val bucket = buckets[index] ?: break
+                // 最初に見つかった削除済みマーカーの位置を記録する
+                if (bucket === TOMBSTONE) {
+                    if (firstTombstone == -1) firstTombstone = index
+                } else if (bucket.key == key) {
                     // それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
                     if (firstTombstone != -1) {
-                        buckets[firstTombstone] = buckets[index]
+                        buckets[firstTombstone] = bucket
                         buckets[index] = TOMBSTONE
                         return firstTombstone // 移動先のバケットのインデックスを返す
                     }
                     return index // バケットのインデックスを返す
-                }
-                // 最初に見つかった削除済みマーカーの位置を記録する
-                if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                    firstTombstone = index
                 }
                 // 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
                 index = (index + 1) % capacity
@@ -3197,20 +3181,21 @@ comments: true
       def find_bucket(key)
         index = hash_func(key)
         first_tombstone = -1
-        # 線形探索を行い、空のバケットに出会ったらループを抜ける
-        while !@buckets[index].nil?
-          # key が見つかったら、そのバケットのインデックスを返す
-          if @buckets[index].key == key
+        @capacity.times do
+          bucket = @buckets[index]
+          break if bucket.nil?
+          # 最初に見つかった削除済みマーカーの位置を記録する
+          if bucket.equal?(TOMBSTONE)
+            first_tombstone = index if first_tombstone == -1
+          elsif bucket.key == key
             # それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
             if first_tombstone != -1
-              @buckets[first_tombstone] = @buckets[index]
+              @buckets[first_tombstone] = bucket
               @buckets[index] = TOMBSTONE
               return first_tombstone # 移動先のバケットのインデックスを返す
             end
             return index # バケットのインデックスを返す
           end
-          # 最初に見つかった削除済みマーカーの位置を記録する
-          first_tombstone = index if first_tombstone == -1 && @buckets[index] == TOMBSTONE
           # 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
           index = (index + 1) % @capacity
         end

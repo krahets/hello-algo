@@ -6,7 +6,7 @@ comments: true
 
 !!! question
 
-    По правилам шахмат ферзь бьёт фигуры в своей строке, столбце и на обеих диагоналях. Даны $n$ ферзей и доска размером $n \times n$. Найдите все способы расставить ферзей так, чтобы они не били друг друга.
+    По правилам шахмат ферзь бьёт фигуры в своей строке, столбце и на обеих диагоналях. Даны $n$ ферзей ($n \geq 1$) и доска размером $n \times n$. Найдите все способы расставить ферзей так, чтобы они не били друг друга.
 
 Как показано на рисунке, при $n = 4$ имеются два решения. Для поиска с возвратом все $n^2$ клеток доски размером $n \times n$ образуют множество вариантов `choices`. С каждым новым ферзём расстановка меняется. В каждый момент она задаёт состояние `state`.
 
@@ -580,17 +580,37 @@ comments: true
 === "C"
 
     ```c title="n_queens.c"
+    /* Предельный размер доски и список решений */
+    #define MAX_SIZE 100
+
+    typedef struct {
+        char ***boards;
+        size_t size;
+        size_t capacity;
+    } Solutions;
+
     /* Поиск с возвратом: задача о n ферзях */
-    void backtrack(int row, int n, char state[MAX_SIZE][MAX_SIZE], char ***res, int *resSize, bool cols[MAX_SIZE],
-                   bool diags1[2 * MAX_SIZE - 1], bool diags2[2 * MAX_SIZE - 1]) {
+    void backtrack(int row, int n, char state[MAX_SIZE][MAX_SIZE + 1], Solutions *res,
+                   bool cols[MAX_SIZE], bool diags1[2 * MAX_SIZE - 1], bool diags2[2 * MAX_SIZE - 1]) {
         // Когда ферзи расставлены во всех строках, сохраняем решение
         if (row == n) {
-            res[*resSize] = (char **)malloc(sizeof(char *) * n);
-            for (int i = 0; i < n; ++i) {
-                res[*resSize][i] = (char *)malloc(sizeof(char) * (n + 1));
-                strcpy(res[*resSize][i], state[i]);
+            // Если массив решений заполнен, удваиваем его вместимость
+            if (res->size == res->capacity) {
+                res->capacity = res->capacity == 0 ? 4 : res->capacity * 2;
+                res->boards = realloc(res->boards, res->capacity * sizeof(char **));
+                if (res->boards == NULL)
+                    exit(EXIT_FAILURE);
             }
-            (*resSize)++;
+            char **board = malloc(n * sizeof(char *));
+            if (board == NULL)
+                exit(EXIT_FAILURE);
+            for (int i = 0; i < n; ++i) {
+                board[i] = malloc(n + 1);
+                if (board[i] == NULL)
+                    exit(EXIT_FAILURE);
+                strcpy(board[i], state[i]);
+            }
+            res->boards[res->size++] = board;
             return;
         }
         // Перебираем все столбцы
@@ -604,7 +624,7 @@ comments: true
                 state[row][col] = 'Q';
                 cols[col] = diags1[diag1] = diags2[diag2] = true;
                 // Переходим к следующей строке
-                backtrack(row + 1, n, state, res, resSize, cols, diags1, diags2);
+                backtrack(row + 1, n, state, res, cols, diags1, diags2);
                 // Возврат: освобождаем клетку
                 state[row][col] = '#';
                 cols[col] = diags1[diag1] = diags2[diag2] = false;
@@ -613,8 +633,11 @@ comments: true
     }
 
     /* Решение задачи о n ферзях */
-    char ***nQueens(int n, int *returnSize) {
-        char state[MAX_SIZE][MAX_SIZE];
+    char ***nQueens(int n, size_t *returnSize) {
+        *returnSize = 0;
+        if (n < 1 || n > MAX_SIZE)
+            return NULL;
+        char state[MAX_SIZE][MAX_SIZE + 1];
         // Создаём доску n*n, где 'Q' обозначает ферзя, а '#' — пустую клетку
         for (int i = 0; i < n; ++i) {
             for (int j = 0; j < n; ++j) {
@@ -626,10 +649,10 @@ comments: true
         bool diags1[2 * MAX_SIZE - 1] = {false}; // Отмечаем прямые диагонали, занятые ферзями
         bool diags2[2 * MAX_SIZE - 1] = {false}; // Отмечаем обратные диагонали, занятые ферзями
 
-        char ***res = (char ***)malloc(sizeof(char **) * MAX_SIZE);
-        *returnSize = 0;
-        backtrack(0, n, state, res, returnSize, cols, diags1, diags2);
-        return res;
+        Solutions res = {0};
+        backtrack(0, n, state, &res, cols, diags1, diags2);
+        *returnSize = res.size;
+        return res.boards;
     }
     ```
 
