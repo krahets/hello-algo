@@ -22,14 +22,11 @@ VS Code 拥有强大的扩展包生态系统，支持大多数编程语言的运
 
 1. 安装支持 C++20 的编译器。
 
-    - Windows 通过 [MSYS2](https://www.msys2.org/) 安装 MinGW-w64 UCRT64 GCC（在 MSYS2 UCRT64 终端执行 `pacman -S mingw-w64-ucrt-x86_64-gcc`），并将 `C:\msys64\ucrt64\bin` 加入系统 `PATH`（参考 [VS Code 官方 MinGW 教程](https://code.visualstudio.com/docs/cpp/config-mingw)）。
+    - Windows 按照 [VS Code 官方教程](https://code.visualstudio.com/docs/cpp/config-mingw#_installing-the-mingw-w64-toolchain) 安装 MinGW-w64。
     - macOS 在终端执行 `xcode-select --install`。
     - Ubuntu 在终端执行 `sudo apt install build-essential`。
 
-2. 在 VS Code 的插件市场中搜索 `C/C++`，安装 Microsoft 提供的 C/C++ 扩展。
-3. 在 VS Code 中打开 `codes/cpp` 文件夹，然后打开任意包含 `main` 函数的 `.cpp` 文件（例如 `chapter_array_and_linkedlist/array.cpp`）。
-4. 执行“运行生成任务”（Run Build Task，快捷键 `Ctrl + Shift + B`，macOS 为 `Cmd + Shift + B`），按预设的 C++20 任务完成编译，在同目录生成可执行文件。
-5. 在 VS Code 终端中运行生成的程序。以 `chapter_array_and_linkedlist/array.cpp` 为例，Windows 运行 `.\chapter_array_and_linkedlist\array.exe`，macOS 和 Linux 运行 `./chapter_array_and_linkedlist/array`。
+2. 在 VS Code 的扩展市场中搜索 `C/C++`，安装 Microsoft 提供的 C/C++ 扩展。
 
 ### Java 环境
 
