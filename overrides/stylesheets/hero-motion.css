@@ -306,6 +306,19 @@
 }
 
 @media (max-width: 600px), (max-height: 600px) {
+  /* The minimum label size outgrows the gaps between planets on small screens. */
+  .hero-div > a > span {
+    text-shadow: 0 0 2px #171717, 0 1px 3px #171717;
+  }
+  .hero-div:is(.hero-div--en, .hero-div--ru) > a[href="chapter_divide_and_conquer/"] > span {
+    margin-left: -11%;
+  }
+  .hero-div--ja > a[href="chapter_divide_and_conquer/"] > span {
+    margin-left: -6%;
+  }
+  .hero-div--ja > a[href="chapter_hashing/"] > span {
+    margin-left: 4%;
+  }
   .hero-div:is(.hero-div--ja, .hero-div--ru) > a[href="chapter_sorting/"] > span {
     margin-top: 3%;
   }

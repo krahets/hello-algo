@@ -6,7 +6,7 @@
   "frames": [
     {
       "book_path": "chapter_preface/suggestions.assets/code_md_to_repo.png",
-      "explanation": "リポジトリで codes、python、chapter_tree の順に開くと見つかります。完全なパスは codes/python/chapter_tree/binary_tree_bfs.py です。一般に codes/<言語>/<章のディレクトリ>/<ファイル名> に対応するソースがあります。本文はアルゴリズムの中心部分を示し、リポジトリのファイルにはテスト例も付いていて、読んで実行できます。両者は同じファイル名で対応付けられます。",
+      "explanation": "図の codes は簡体字中国語版のフォルダです。日本語版でのファイルのパスは ja/codes/python/chapter_tree/binary_tree_bfs.py です。一般に ja/codes/<言語>/<章のディレクトリ>/<ファイル名> に対応するソースがあります。本文はアルゴリズムの中心部分を示し、リポジトリのファイルにはテスト例も付いていて、読んで実行できます。両者は同じファイル名で対応付けられます。",
       "id": "source-7",
       "title": "本文のコードとソースファイル"
     }

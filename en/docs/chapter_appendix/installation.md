@@ -30,7 +30,7 @@ VS Code has a large collection of extensions that let you run and debug code in 
 
 ### Java
 
-1. Download and install a version of [OpenJDK](https://jdk.java.net/18/) newer than JDK 9.
+1. Download and install JDK 17 from [Eclipse Temurin](https://adoptium.net/temurin/releases/).
 2. Search for `java` in the VS Code Extensions Marketplace and install the Extension Pack for Java.
 
 ### C#
@@ -48,7 +48,7 @@ VS Code has a large collection of extensions that let you run and debug code in 
 ### Swift
 
 1. Download and install [Swift](https://www.swift.org/download/).
-2. Search for `swift` in the VS Code Extensions Marketplace and install [Swift for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=sswg.swift-lang).
+2. Search for `swift` in the VS Code Extensions Marketplace and install [Swift for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode).
 
 ### JavaScript
 
@@ -70,3 +70,13 @@ VS Code has a large collection of extensions that let you run and debug code in 
 
 1. Download and install [Rust](https://www.rust-lang.org/tools/install).
 2. Search for `rust` in the VS Code Extensions Marketplace and install [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer).
+
+### Kotlin
+
+1. Install the JDK as described in the Java section, then install the [Kotlin command-line compiler](https://kotlinlang.org/docs/command-line.html).
+2. From the code directory, open `kotlin/chapter_sorting`. Compile the bubble sort example with `kotlinc bubble_sort.kt -include-runtime -d sort.jar`, then run it with `java -jar sort.jar`.
+
+### Ruby
+
+1. Download and install [Ruby](https://www.ruby-lang.org/en/documentation/installation/).
+2. From the code directory, open `ruby/chapter_sorting` and run `ruby bubble_sort.rb` to try the bubble sort example.

@@ -30,7 +30,7 @@ VS Code 有豐富的擴充套件，可執行大多數程式語言寫成的程式
 
 ### Java 環境
 
-1. 下載並安裝 [OpenJDK](https://jdk.java.net/18/)，版本須高於 JDK 9。
+1. 從 [Eclipse Temurin](https://adoptium.net/temurin/releases/) 下載並安裝 JDK 17。
 2. 在 VS Code 的擴充套件市集中搜尋 `java`，並安裝 Extension Pack for Java。
 
 ### C# 環境
@@ -48,7 +48,7 @@ VS Code 有豐富的擴充套件，可執行大多數程式語言寫成的程式
 ### Swift 環境
 
 1. 下載並安裝 [Swift](https://www.swift.org/download/)。
-2. 在 VS Code 的擴充套件市集中搜尋 `swift`，並安裝 [Swift for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=sswg.swift-lang)。
+2. 在 VS Code 的擴充套件市集中搜尋 `swift`，並安裝 [Swift for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode)。
 
 ### JavaScript 環境
 
@@ -70,3 +70,13 @@ VS Code 有豐富的擴充套件，可執行大多數程式語言寫成的程式
 
 1. 下載並安裝 [Rust](https://www.rust-lang.org/tools/install)。
 2. 在 VS Code 的擴充套件市集中搜尋 `rust`，並安裝 [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)。
+
+### Kotlin 環境
+
+1. 依照 Java 環境的步驟安裝 JDK，再安裝 [Kotlin 命令列編譯器](https://kotlinlang.org/docs/command-line.html)。
+2. 在程式碼目錄下的 `kotlin/chapter_sorting` 資料夾中，執行 `kotlinc bubble_sort.kt -include-runtime -d sort.jar` 編譯氣泡排序範例，再執行 `java -jar sort.jar` 啟動程式。
+
+### Ruby 環境
+
+1. 下載並安裝 [Ruby](https://www.ruby-lang.org/en/documentation/installation/)。
+2. 在程式碼目錄下的 `ruby/chapter_sorting` 資料夾中，執行 `ruby bubble_sort.rb` 啟動氣泡排序範例。

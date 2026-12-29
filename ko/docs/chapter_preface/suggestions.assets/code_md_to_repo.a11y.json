@@ -6,7 +6,7 @@
   "frames": [
     {
       "book_path": "chapter_preface/suggestions.assets/code_md_to_repo.png",
-      "explanation": "저장소에서 codes, python, chapter_tree 순으로 들어가면 파일이 있다. 전체 경로는 codes/python/chapter_tree/binary_tree_bfs.py이다. 보통 codes/<언어>/<장 디렉터리>/<파일 이름>에서 대응하는 소스를 찾을 수 있다. 본문은 핵심 알고리즘 부분을 보여 주고 저장소 파일에는 직접 읽고 실행할 수 있는 테스트 예제가 있다. 두 곳의 파일 이름이 같아 서로 대응하는 코드를 찾을 수 있다.",
+      "explanation": "그림의 codes는 중국어 간체판의 코드 디렉터리다. 한국어판의 전체 경로는 ko/codes/python/chapter_tree/binary_tree_bfs.py이다. 보통 ko/codes/<언어>/<장 디렉터리>/<파일 이름>에서 대응하는 소스를 찾을 수 있다. 본문은 핵심 알고리즘 부분을 보여 주고 저장소 파일에는 직접 읽고 실행할 수 있는 테스트 예제가 있다. 두 곳의 파일 이름이 같아 서로 대응하는 코드를 찾을 수 있다.",
       "id": "source-7",
       "title": "본문 코드와 소스 파일"
     }

@@ -13,7 +13,7 @@
   <a href="https://www.hello-algo.com/ja/">
     <img src="/en/docs/index.assets/btn_read_online_dark.svg" height="45" alt="オンラインで読む"></a>
   <a href="https://github.com/krahets/hello-algo/releases">
-    <img src="/en/docs/index.assets/btn_download_pdf_epub_dark.svg" height="45" alt="既存の PDF/EPUB を確認"></a>
+    <img src="/en/docs/index.assets/btn_download_pdf_epub_dark.svg" height="45" alt="入手できる PDF/EPUB を確認"></a>
 </p>
 
 <p align="center">
@@ -51,7 +51,7 @@
   <a href="https://github.com/krahets/hello-algo/blob/main/ko/README.md">한국어</a>
 </p>
 
-<p align="center">この日本語版はオンライン版です。ダウンロード先には既存の各言語版のファイルが掲載されており、今回の公開に伴う新たな日本語 PDF/EPUB の配布はありません。</p>
+<p align="center">ダウンロードページでは、リリースごとに入手できるPDF版とEPUB版の言語を確認できます。</p>
 
 ## 本書について
 

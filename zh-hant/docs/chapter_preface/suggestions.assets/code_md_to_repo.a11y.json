@@ -6,7 +6,7 @@
   "frames": [
     {
       "book_path": "chapter_preface/suggestions.assets/code_md_to_repo.png",
-      "explanation": "在儲存庫中依序進入 codes、python、chapter_tree，就會找到這個檔案，完整路徑是 codes/python/chapter_tree/binary_tree_bfs.py。一般可依 codes/<語言>/<章節目錄>/<檔名> 找到對應的原始碼。正文顯示演算法的核心片段，儲存庫中的檔案另附測試案例，可以直接閱讀和執行。兩者以相同的檔名對應。",
+      "explanation": "圖中的 codes 是簡體中文版的程式碼資料夾。繁體中文版的完整路徑是 zh-hant/codes/python/chapter_tree/binary_tree_bfs.py。一般可依 zh-hant/codes/<語言>/<章節目錄>/<檔名> 找到對應的原始碼。正文顯示演算法的核心片段，儲存庫中的檔案另附測試案例，可以直接閱讀和執行。兩者以相同的檔名對應。",
       "id": "source-7",
       "title": "正文的程式碼與原始碼檔案"
     }
