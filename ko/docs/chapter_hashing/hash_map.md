@@ -976,7 +976,7 @@ index = hash(key) % capacity
         index := a.hashFunc(key)
         pair := a.buckets[index]
         if pair == nil {
-            return "찾을 수 없음"
+            return "Not Found"
         }
         return pair.val
     }
