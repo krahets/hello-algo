@@ -85,36 +85,33 @@ class LinkedListQueue {
 /* 範例程式 */
 int main() {
     /* 初始化佇列 */
-    LinkedListQueue *queue = new LinkedListQueue();
+    LinkedListQueue queue;
 
     /* 將元素加入佇列 */
-    queue->push(1);
-    queue->push(3);
-    queue->push(2);
-    queue->push(5);
-    queue->push(4);
+    queue.push(1);
+    queue.push(3);
+    queue.push(2);
+    queue.push(5);
+    queue.push(4);
     cout << "佇列 queue = ";
-    printVector(queue->toVector());
+    printVector(queue.toVector());
 
     /* 讀取隊首元素 */
-    int peek = queue->peek();
+    int peek = queue.peek();
     cout << "隊首元素 peek = " << peek << endl;
 
     /* 從佇列取出元素 */
-    peek = queue->pop();
+    peek = queue.pop();
     cout << "出隊元素 pop = " << peek << "，出隊後 queue = ";
-    printVector(queue->toVector());
+    printVector(queue.toVector());
 
     /* 取得佇列長度 */
-    int size = queue->size();
+    int size = queue.size();
     cout << "佇列長度 size = " << size << endl;
 
     /* 判斷佇列是否為空 */
-    bool empty = queue->isEmpty();
+    bool empty = queue.isEmpty();
     cout << "佇列是否為空 = " << empty << endl;
-
-    // 釋放記憶體
-    delete queue;
 
     return 0;
 }

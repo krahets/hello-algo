@@ -9,7 +9,7 @@
 /* Демонстрационный код */
 int main() {
     /* Создать хеш-таблицу */
-    ArrayHashMap map = ArrayHashMap();
+    ArrayHashMap map;
 
     /* Вставка */
     // Добавить в таблицу пару (key, value)

@@ -144,7 +144,6 @@ void insert(AVLTree *tree, int val) {
 
 /* 재귀적 노드 삭제(보조 함수) */
 TreeNode *removeHelper(TreeNode *node, int val) {
-    TreeNode *child, *grandChild;
     if (node == NULL) {
         return NULL;
     }
@@ -155,17 +154,10 @@ TreeNode *removeHelper(TreeNode *node, int val) {
         node->right = removeHelper(node->right, val);
     } else {
         if (node->left == NULL || node->right == NULL) {
-            child = node->left;
-            if (node->right != NULL) {
-                child = node->right;
-            }
-            // 자식 수 = 0. node를 바로 삭제하고 반환한다
-            if (child == NULL) {
-                return NULL;
-            } else {
-                // 자식 수 = 1. node를 바로 삭제한다
-                node = child;
-            }
+            // 자식 수 = 0 또는 1
+            TreeNode *child = node->left != NULL ? node->left : node->right;
+            free(node);
+            return child;
         } else {
             // 자식 수 = 2. 중위 순회에서 다음에 오는 노드를 삭제하고 그 값으로 현재 노드의 값을 대체한다
             TreeNode *temp = node->right;
@@ -188,7 +180,7 @@ TreeNode *removeHelper(TreeNode *node, int val) {
 /* 노드 삭제 */
 // stdio.h를 포함했으므로 여기서는 remove라는 이름을 쓸 수 없다
 void removeItem(AVLTree *tree, int val) {
-    TreeNode *root = removeHelper(tree->root, val);
+    tree->root = removeHelper(tree->root, val);
 }
 
 /* 노드 탐색 */

@@ -144,7 +144,6 @@ void insert(AVLTree *tree, int val) {
 
 /* Delete a node recursively (helper function) */
 TreeNode *removeHelper(TreeNode *node, int val) {
-    TreeNode *child, *grandChild;
     if (node == NULL) {
         return NULL;
     }
@@ -155,17 +154,10 @@ TreeNode *removeHelper(TreeNode *node, int val) {
         node->right = removeHelper(node->right, val);
     } else {
         if (node->left == NULL || node->right == NULL) {
-            child = node->left;
-            if (node->right != NULL) {
-                child = node->right;
-            }
-            // No children: delete node and return
-            if (child == NULL) {
-                return NULL;
-            } else {
-                // One child: delete node
-                node = child;
-            }
+            // Zero or one child
+            TreeNode *child = node->left != NULL ? node->left : node->right;
+            free(node);
+            return child;
         } else {
             // Two children: delete the inorder successor and use it to replace the current node
             TreeNode *temp = node->right;
@@ -188,7 +180,7 @@ TreeNode *removeHelper(TreeNode *node, int val) {
 /* Delete a node */
 // Including stdio.h prevents us from using the name remove here
 void removeItem(AVLTree *tree, int val) {
-    TreeNode *root = removeHelper(tree->root, val);
+    tree->root = removeHelper(tree->root, val);
 }
 
 /* Search for a node */

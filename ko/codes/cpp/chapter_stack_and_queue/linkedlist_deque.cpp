@@ -153,45 +153,42 @@ class LinkedListDeque {
 /* 실행 예제 */
 int main() {
     /* 덱 초기화 */
-    LinkedListDeque *deque = new LinkedListDeque();
-    deque->pushLast(3);
-    deque->pushLast(2);
-    deque->pushLast(5);
+    LinkedListDeque deque;
+    deque.pushLast(3);
+    deque.pushLast(2);
+    deque.pushLast(5);
     cout << "덱 deque = ";
-    printVector(deque->toVector());
+    printVector(deque.toVector());
 
     /* 원소 조회 */
-    int peekFirst = deque->peekFirst();
+    int peekFirst = deque.peekFirst();
     cout << "맨 앞 원소 peekFirst = " << peekFirst << endl;
-    int peekLast = deque->peekLast();
+    int peekLast = deque.peekLast();
     cout << "맨 뒤 원소 peekLast = " << peekLast << endl;
 
     /* 덱에 원소 삽입 */
-    deque->pushLast(4);
+    deque.pushLast(4);
     cout << "맨 뒤에 원소 4를 삽입한 후 deque =";
-    printVector(deque->toVector());
-    deque->pushFirst(1);
+    printVector(deque.toVector());
+    deque.pushFirst(1);
     cout << "맨 앞에 원소 1을 삽입한 후 deque = ";
-    printVector(deque->toVector());
+    printVector(deque.toVector());
 
     /* 덱에서 원소 꺼내기 */
-    int popLast = deque->popLast();
+    int popLast = deque.popLast();
     cout << "맨 뒤에서 꺼낸 원소 = " << popLast << ", 맨 뒤에서 꺼낸 후 deque = ";
-    printVector(deque->toVector());
-    int popFirst = deque->popFirst();
+    printVector(deque.toVector());
+    int popFirst = deque.popFirst();
     cout << "맨 앞에서 꺼낸 원소 = " << popFirst << ", 맨 앞에서 꺼낸 후 deque = ";
-    printVector(deque->toVector());
+    printVector(deque.toVector());
 
     /* 덱의 길이 조회 */
-    int size = deque->size();
+    int size = deque.size();
     cout << "덱의 길이 size = " << size << endl;
 
     /* 덱이 비어 있는지 확인 */
-    bool isEmpty = deque->isEmpty();
+    bool isEmpty = deque.isEmpty();
     cout << "덱이 비어 있는가 = " << boolalpha << isEmpty << endl;
-
-    // 메모리 해제
-    delete deque;
 
     return 0;
 }

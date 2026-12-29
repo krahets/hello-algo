@@ -50,36 +50,33 @@ class ArrayStack {
 /* Пример использования */
 int main() {
     /* Инициализировать стек */
-    ArrayStack *stack = new ArrayStack();
+    ArrayStack stack;
 
     /* Поместить элементы в стек */
-    stack->push(1);
-    stack->push(3);
-    stack->push(2);
-    stack->push(5);
-    stack->push(4);
+    stack.push(1);
+    stack.push(3);
+    stack.push(2);
+    stack.push(5);
+    stack.push(4);
     cout << "Стек stack = ";
-    printVector(stack->toVector());
+    printVector(stack.toVector());
 
     /* Посмотреть элемент на вершине стека */
-    int top = stack->top();
+    int top = stack.top();
     cout << "Элемент на вершине стека top = " << top << endl;
 
     /* Снять элемент со стека */
-    top = stack->pop();
+    top = stack.pop();
     cout << "Снятый элемент pop = " << top << ", после снятия stack = ";
-    printVector(stack->toVector());
+    printVector(stack.toVector());
 
     /* Получить размер стека */
-    int size = stack->size();
+    int size = stack.size();
     cout << "Размер стека size = " << size << endl;
 
     /* Проверить, пуст ли стек */
-    bool empty = stack->isEmpty();
+    bool empty = stack.isEmpty();
     cout << "Стек пуст = " << empty << endl;
-
-    // Освободить память
-    delete stack;
 
     return 0;
 }

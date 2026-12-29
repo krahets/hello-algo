@@ -116,43 +116,42 @@ class ArrayDeque {
 /* 範例程式 */
 int main() {
     /* 初始化雙端佇列 */
-    ArrayDeque *deque = new ArrayDeque(10);
-    deque->pushLast(3);
-    deque->pushLast(2);
-    deque->pushLast(5);
+    ArrayDeque deque(10);
+    deque.pushLast(3);
+    deque.pushLast(2);
+    deque.pushLast(5);
     cout << "雙端佇列 deque = ";
-    printVector(deque->toVector());
+    printVector(deque.toVector());
 
     /* 讀取隊首與隊尾元素 */
-    int peekFirst = deque->peekFirst();
+    int peekFirst = deque.peekFirst();
     cout << "隊首元素 peekFirst = " << peekFirst << endl;
-    int peekLast = deque->peekLast();
+    int peekLast = deque.peekLast();
     cout << "隊尾元素 peekLast = " << peekLast << endl;
 
     /* 將元素加入雙端佇列 */
-    deque->pushLast(4);
+    deque.pushLast(4);
     cout << "將元素 4 加到隊尾後 deque = ";
-    printVector(deque->toVector());
-    deque->pushFirst(1);
+    printVector(deque.toVector());
+    deque.pushFirst(1);
     cout << "將元素 1 加到隊首後 deque = ";
-    printVector(deque->toVector());
+    printVector(deque.toVector());
 
     /* 從雙端佇列取出元素 */
-    int popLast = deque->popLast();
+    int popLast = deque.popLast();
     cout << "從隊尾取出的元素 = " << popLast << "，從隊尾取出後 deque = ";
-    printVector(deque->toVector());
-    int popFirst = deque->popFirst();
+    printVector(deque.toVector());
+    int popFirst = deque.popFirst();
     cout << "從隊首取出的元素 = " << popFirst << "，從隊首取出後 deque = ";
-    printVector(deque->toVector());
+    printVector(deque.toVector());
 
     /* 取得雙端佇列長度 */
-    int size = deque->size();
+    int size = deque.size();
     cout << "雙端佇列長度 size = " << size << endl;
 
     /* 判斷雙端佇列是否為空 */
-    bool isEmpty = deque->isEmpty();
+    bool isEmpty = deque.isEmpty();
     cout << "雙端佇列是否為空 = " << boolalpha << isEmpty << endl;
 
-    delete deque;
     return 0;
 }

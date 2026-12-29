@@ -134,37 +134,34 @@ class BinarySearchTree {
 /* 실행 코드 */
 int main() {
     /* 이진 탐색 트리 초기화 */
-    BinarySearchTree *bst = new BinarySearchTree();
+    BinarySearchTree bst;
     // 삽입 순서가 다르면 이진 트리의 모양도 달라진다. 이 순서로 삽입하면 포화 이진 트리가 만들어진다
     vector<int> nums = {8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15};
     for (int num : nums) {
-        bst->insert(num);
+        bst.insert(num);
     }
     cout << endl << "초기화한 이진 트리:\n" << endl;
-    printTree(bst->getRoot());
+    printTree(bst.getRoot());
 
     /* 노드 탐색 */
-    TreeNode *node = bst->search(7);
+    TreeNode *node = bst.search(7);
     cout << endl << "찾은 노드 객체: " << node << ", 노드 값 = " << node->val << endl;
 
     /* 노드 삽입 */
-    bst->insert(16);
+    bst.insert(16);
     cout << endl << "노드 16 삽입 후 이진 트리:\n" << endl;
-    printTree(bst->getRoot());
+    printTree(bst.getRoot());
 
     /* 노드 삭제 */
-    bst->remove(1);
+    bst.remove(1);
     cout << endl << "노드 1 삭제 후 이진 트리:\n" << endl;
-    printTree(bst->getRoot());
-    bst->remove(2);
+    printTree(bst.getRoot());
+    bst.remove(2);
     cout << endl << "노드 2 삭제 후 이진 트리:\n" << endl;
-    printTree(bst->getRoot());
-    bst->remove(4);
+    printTree(bst.getRoot());
+    bst.remove(4);
     cout << endl << "노드 4 삭제 후 이진 트리:\n" << endl;
-    printTree(bst->getRoot());
-
-    // 메모리 해제
-    delete bst;
+    printTree(bst.getRoot());
 
     return 0;
 }

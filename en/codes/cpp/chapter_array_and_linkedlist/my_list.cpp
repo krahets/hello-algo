@@ -120,52 +120,49 @@ class MyList {
 /* Driver Code */
 int main() {
     /* Initialize the list */
-    MyList *nums = new MyList();
+    MyList nums;
     /* Append an element */
-    nums->add(1);
-    nums->add(3);
-    nums->add(2);
-    nums->add(5);
-    nums->add(4);
+    nums.add(1);
+    nums.add(3);
+    nums.add(2);
+    nums.add(5);
+    nums.add(4);
     cout << "List nums = ";
-    vector<int> vec = nums->toVector();
+    vector<int> vec = nums.toVector();
     printVector(vec);
-    cout << "Capacity = " << nums->capacity() << " and length = " << nums->size() << endl;
+    cout << "Capacity = " << nums.capacity() << " and length = " << nums.size() << endl;
 
     /* Insert an element in the middle */
-    nums->insert(3, 6);
+    nums.insert(3, 6);
     cout << "After inserting 6 at index 3, nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* Remove an element */
-    nums->remove(3);
+    nums.remove(3);
     cout << "After removing the element at index 3, nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* Access an element */
-    int num = nums->get(1);
+    int num = nums.get(1);
     cout << "Reading index 1 gives num = " << num << endl;
 
     /* Update an element */
-    nums->set(1, 0);
+    nums.set(1, 0);
     cout << "After setting the element at index 1 to 0, nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* Test capacity growth */
     for (int i = 0; i < 10; i++) {
         // At i = 5, the list length would exceed its capacity, so the list grows
-        nums->add(i);
+        nums.add(i);
     }
     cout << "After increasing capacity, nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
-    cout << "Capacity = " << nums->capacity() << " and length = " << nums->size() << endl;
-
-    // Free memory
-    delete nums;
+    cout << "Capacity = " << nums.capacity() << " and length = " << nums.size() << endl;
 
     return 0;
 }

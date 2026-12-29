@@ -125,6 +125,7 @@ int main() {
     printArray(arr, arrSize);
     printf("二元樹的鏈結串列表示法：\n");
     printTree(root);
+    freeMemoryTree(root);
 
     ArrayBinaryTree *abt = newArrayBinaryTree(arr, arrSize);
 

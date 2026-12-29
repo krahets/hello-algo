@@ -107,9 +107,11 @@ int main() {
     int visitedSize = 0;
     graphBFS(graph, v[0], res, &resSize, visited, &visitedSize);
     printf("\n广度优先遍历（BFS）顶点序列为\n");
-    printArray(vetsToVals(res, resSize), resSize);
+    int *resVals = vetsToVals(res, resSize);
+    printArray(resVals, resSize);
 
     // 释放内存
+    free(resVals);
     delGraphAdjList(graph);
     free(v);
     return 0;

@@ -50,36 +50,33 @@ class ArrayStack {
 /* Driver code */
 int main() {
     /* Initialize the stack */
-    ArrayStack *stack = new ArrayStack();
+    ArrayStack stack;
 
     /* Push elements onto the stack */
-    stack->push(1);
-    stack->push(3);
-    stack->push(2);
-    stack->push(5);
-    stack->push(4);
+    stack.push(1);
+    stack.push(3);
+    stack.push(2);
+    stack.push(5);
+    stack.push(4);
     cout << "stack = ";
-    printVector(stack->toVector());
+    printVector(stack.toVector());
 
     /* Peek at the top element */
-    int top = stack->top();
+    int top = stack.top();
     cout << "Top element (top) = " << top << endl;
 
     /* Pop the top element */
-    top = stack->pop();
+    top = stack.pop();
     cout << "Popped element (pop) = " << top << ", stack after the pop = ";
-    printVector(stack->toVector());
+    printVector(stack.toVector());
 
     /* Get the stack size */
-    int size = stack->size();
+    int size = stack.size();
     cout << "Stack size = " << size << endl;
 
     /* Check whether the stack is empty */
-    bool empty = stack->isEmpty();
+    bool empty = stack.isEmpty();
     cout << "Stack is empty = " << empty << endl;
-
-    // Free the allocated memory
-    delete stack;
 
     return 0;
 }

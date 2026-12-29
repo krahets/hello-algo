@@ -36,7 +36,7 @@ int func() {
 int algorithm(int n) {        // Input data
     const int a = 0;          // Temporary data (constant)
     int b = 0;                // Temporary data (variable)
-    Node* node = new Node(0); // Temporary data (object)
+    Node node(0);             // Temporary data (object)
     int c = func();           // Stack frame space (function call)
     return a + b + c;         // Output data
 }

@@ -107,9 +107,11 @@ int main() {
     int visitedSize = 0;
     graphBFS(graph, v[0], res, &resSize, visited, &visitedSize);
     printf("\nBreadth-first search (BFS) visits the vertices in this order:\n");
-    printArray(vetsToVals(res, resSize), resSize);
+    int *resVals = vetsToVals(res, resSize);
+    printArray(resVals, resSize);
 
     // Free the memory
+    free(resVals);
     delGraphAdjList(graph);
     free(v);
     return 0;

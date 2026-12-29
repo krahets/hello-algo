@@ -58,16 +58,8 @@ void printLinkedList(ListNode *node) {
 
 typedef struct Trunk {
     struct Trunk *prev;
-    char *str;
+    const char *str;
 } Trunk;
-
-Trunk *newTrunk(Trunk *prev, char *str) {
-    Trunk *trunk = (Trunk *)malloc(sizeof(Trunk));
-    trunk->prev = prev;
-    trunk->str = (char *)malloc(strlen(str) + 1);
-    snprintf(trunk->str, strlen(str) + 1, "%s", str);
-    return trunk;
-}
 
 void showTrunks(Trunk *trunk) {
     if (trunk == NULL) {
@@ -86,27 +78,27 @@ void printTreeHelper(TreeNode *node, Trunk *prev, bool isRight) {
     if (node == NULL) {
         return;
     }
-    char *prev_str = "    ";
-    Trunk *trunk = newTrunk(prev, prev_str);
-    printTreeHelper(node->right, trunk, true);
+    const char *prev_str = "    ";
+    Trunk trunk = {prev, prev_str};
+    printTreeHelper(node->right, &trunk, true);
     if (prev == NULL) {
-        trunk->str = "———";
+        trunk.str = "———";
     } else if (isRight) {
-        trunk->str = "/———";
+        trunk.str = "/———";
         prev_str = "   |";
     } else {
-        trunk->str = "\\———";
+        trunk.str = "\\———";
         prev->str = prev_str;
     }
-    showTrunks(trunk);
+    showTrunks(&trunk);
     printf("%d\n", node->val);
 
     if (prev != NULL) {
         prev->str = prev_str;
     }
-    trunk->str = "   |";
+    trunk.str = "   |";
 
-    printTreeHelper(node->left, trunk, false);
+    printTreeHelper(node->left, &trunk, false);
 }
 
 /* 이진 트리 출력 */
@@ -122,6 +114,7 @@ void printHeap(int arr[], int size) {
     printf("힙의 트리 표현:\n");
     root = arrayToTree(arr, size);
     printTree(root);
+    freeMemoryTree(root);
 }
 
 #ifdef __cplusplus

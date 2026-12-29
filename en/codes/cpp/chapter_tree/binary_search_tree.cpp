@@ -134,37 +134,34 @@ class BinarySearchTree {
 /* Driver code */
 int main() {
     /* Initialize the binary search tree */
-    BinarySearchTree *bst = new BinarySearchTree();
+    BinarySearchTree bst;
     // Different insertion orders produce different tree shapes. This sequence produces a perfect binary tree.
     vector<int> nums = {8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15};
     for (int num : nums) {
-        bst->insert(num);
+        bst.insert(num);
     }
     cout << endl << "Initial binary tree:\n" << endl;
-    printTree(bst->getRoot());
+    printTree(bst.getRoot());
 
     /* Search for a node */
-    TreeNode *node = bst->search(7);
+    TreeNode *node = bst.search(7);
     cout << endl << "Node found: " << node << ", node value = " << node->val << endl;
 
     /* Insert a node */
-    bst->insert(16);
+    bst.insert(16);
     cout << endl << "Binary tree after inserting node 16:\n" << endl;
-    printTree(bst->getRoot());
+    printTree(bst.getRoot());
 
     /* Delete a node */
-    bst->remove(1);
+    bst.remove(1);
     cout << endl << "Binary tree after deleting node 1:\n" << endl;
-    printTree(bst->getRoot());
-    bst->remove(2);
+    printTree(bst.getRoot());
+    bst.remove(2);
     cout << endl << "Binary tree after deleting node 2:\n" << endl;
-    printTree(bst->getRoot());
-    bst->remove(4);
+    printTree(bst.getRoot());
+    bst.remove(4);
     cout << endl << "Binary tree after deleting node 4:\n" << endl;
-    printTree(bst->getRoot());
-
-    // Free memory
-    delete bst;
+    printTree(bst.getRoot());
 
     return 0;
 }

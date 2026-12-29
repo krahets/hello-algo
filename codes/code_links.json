@@ -4151,6 +4151,8 @@
       ],
       "c": [
         "[class]{Pair}-[func]{}",
+        "[class]{MapSet}-[func]{}",
+        "[class]{}-[func]{hashFunc}",
         "[class]{ArrayHashMap}-[func]{}"
       ],
       "kotlin": [

@@ -66,9 +66,11 @@ int main() {
     int resSize = 0;
     graphDFS(graph, v[0], res, &resSize);
     printf("\nDepth-first search (DFS) visits the vertices in this order:\n");
-    printArray(vetsToVals(res, resSize), resSize);
+    int *resVals = vetsToVals(res, resSize);
+    printArray(resVals, resSize);
 
     // Free the memory
+    free(resVals);
     delGraphAdjList(graph);
     free(v);
     return 0;

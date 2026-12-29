@@ -9,26 +9,16 @@
 /* チェイン法によるハッシュ表 */
 class HashMapChaining {
   private:
-    int size;                       // キーと値のペアの数
-    int capacity;                   // ハッシュ表の容量
-    double loadThres;               // 表を拡張する負荷率のしきい値
-    int extendRatio;                // 容量の拡張倍率
-    vector<vector<Pair *>> buckets; // バケットの配列
+    int size;                     // キーと値のペアの数
+    int capacity;                 // ハッシュ表の容量
+    double loadThres;             // 表を拡張する負荷率のしきい値
+    int extendRatio;              // 容量の拡張倍率
+    vector<vector<Pair>> buckets; // バケットの配列
 
   public:
     /* コンストラクタ */
     HashMapChaining() : size(0), capacity(4), loadThres(2.0 / 3.0), extendRatio(2) {
         buckets.resize(capacity);
-    }
-
-    /* デストラクタ */
-    ~HashMapChaining() {
-        for (auto &bucket : buckets) {
-            for (Pair *pair : bucket) {
-                // メモリを解放する
-                delete pair;
-            }
-        }
     }
 
     /* ハッシュ関数 */
@@ -45,9 +35,9 @@ class HashMapChaining {
     string get(int key) {
         int index = hashFunc(key);
         // バケットを走査し、key が見つかったら対応する val を返す
-        for (Pair *pair : buckets[index]) {
-            if (pair->key == key) {
-                return pair->val;
+        for (const Pair &pair : buckets[index]) {
+            if (pair.key == key) {
+                return pair.val;
             }
         }
         // key が見つからなければ空文字列を返す
@@ -62,14 +52,14 @@ class HashMapChaining {
         }
         int index = hashFunc(key);
         // バケットを走査し、指定の key が見つかったら対応する val を更新して処理を終える
-        for (Pair *pair : buckets[index]) {
-            if (pair->key == key) {
-                pair->val = val;
+        for (Pair &pair : buckets[index]) {
+            if (pair.key == key) {
+                pair.val = val;
                 return;
             }
         }
         // key がなければ末尾にペアを追加する
-        buckets[index].push_back(new Pair(key, val));
+        buckets[index].push_back({key, val});
         size++;
     }
 
@@ -79,10 +69,8 @@ class HashMapChaining {
         auto &bucket = buckets[index];
         // バケットを走査し、該当するペアを削除する
         for (int i = 0; i < bucket.size(); i++) {
-            if (bucket[i]->key == key) {
-                Pair *tmp = bucket[i];
+            if (bucket[i].key == key) {
                 bucket.erase(bucket.begin() + i); // 該当するペアを削除する
-                delete tmp;                       // メモリを解放する
                 size--;
                 return;
             }
@@ -92,28 +80,26 @@ class HashMapChaining {
     /* ハッシュ表を拡張する */
     void extend() {
         // 元のハッシュ表を一時保存する
-        vector<vector<Pair *>> bucketsTmp = buckets;
+        vector<vector<Pair>> bucketsTmp;
+        bucketsTmp.swap(buckets);
         // 拡張後の新しいハッシュ表を初期化する
         capacity *= extendRatio;
-        buckets.clear();
         buckets.resize(capacity);
         size = 0;
         // 元のハッシュ表から新しい表にペアを移す
-        for (auto &bucket : bucketsTmp) {
-            for (Pair *pair : bucket) {
-                put(pair->key, pair->val);
-                // メモリを解放する
-                delete pair;
+        for (const auto &bucket : bucketsTmp) {
+            for (const Pair &pair : bucket) {
+                put(pair.key, pair.val);
             }
         }
     }
 
     /* ハッシュ表を表示する */
     void print() {
-        for (auto &bucket : buckets) {
+        for (const auto &bucket : buckets) {
             cout << "[";
-            for (Pair *pair : bucket) {
-                cout << pair->key << " -> " << pair->val << ", ";
+            for (const Pair &pair : bucket) {
+                cout << pair.key << " -> " << pair.val << ", ";
             }
             cout << "]\n";
         }
@@ -123,7 +109,7 @@ class HashMapChaining {
 /* 実行例 */
 int main() {
     /* ハッシュ表を初期化する */
-    HashMapChaining map = HashMapChaining();
+    HashMapChaining map;
 
     /* 追加 */
     // ハッシュ表にペア (key, value) を追加する

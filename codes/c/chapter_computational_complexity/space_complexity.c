@@ -18,8 +18,7 @@ void constant(int n) {
     const int a = 0;
     int b = 0;
     int nums[1000];
-    ListNode *node = newListNode(0);
-    free(node);
+    ListNode node = {0, NULL};
     // 循环中的变量占用 O(1) 空间
     for (int i = 0; i < n; i++) {
         int c = 0;

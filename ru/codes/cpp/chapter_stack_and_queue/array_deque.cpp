@@ -116,43 +116,42 @@ class ArrayDeque {
 /* Пример использования */
 int main() {
     /* Инициализировать дек */
-    ArrayDeque *deque = new ArrayDeque(10);
-    deque->pushLast(3);
-    deque->pushLast(2);
-    deque->pushLast(5);
+    ArrayDeque deque(10);
+    deque.pushLast(3);
+    deque.pushLast(2);
+    deque.pushLast(5);
     cout << "Дек deque = ";
-    printVector(deque->toVector());
+    printVector(deque.toVector());
 
     /* Посмотреть первый и последний элементы */
-    int peekFirst = deque->peekFirst();
+    int peekFirst = deque.peekFirst();
     cout << "Первый элемент дека peekFirst = " << peekFirst << endl;
-    int peekLast = deque->peekLast();
+    int peekLast = deque.peekLast();
     cout << "Последний элемент дека peekLast = " << peekLast << endl;
 
     /* Добавить элементы в дек */
-    deque->pushLast(4);
+    deque.pushLast(4);
     cout << "После добавления 4 в конец дека deque = ";
-    printVector(deque->toVector());
-    deque->pushFirst(1);
+    printVector(deque.toVector());
+    deque.pushFirst(1);
     cout << "После добавления 1 в начало дека deque = ";
-    printVector(deque->toVector());
+    printVector(deque.toVector());
 
     /* Извлечь элементы из дека */
-    int popLast = deque->popLast();
+    int popLast = deque.popLast();
     cout << "Извлечённый последний элемент = " << popLast << ", после извлечения из конца deque = ";
-    printVector(deque->toVector());
-    int popFirst = deque->popFirst();
+    printVector(deque.toVector());
+    int popFirst = deque.popFirst();
     cout << "Извлечённый первый элемент = " << popFirst << ", после извлечения из начала deque = ";
-    printVector(deque->toVector());
+    printVector(deque.toVector());
 
     /* Получить длину дека */
-    int size = deque->size();
+    int size = deque.size();
     cout << "Длина дека size = " << size << endl;
 
     /* Проверить, пуст ли дек */
-    bool isEmpty = deque->isEmpty();
+    bool isEmpty = deque.isEmpty();
     cout << "Дек пуст = " << boolalpha << isEmpty << endl;
 
-    delete deque;
     return 0;
 }

@@ -36,7 +36,7 @@ int func() {
 int algorithm(int n) {        // 입력 데이터
     const int a = 0;          // 임시 데이터(상수)
     int b = 0;                // 임시 데이터(변수)
-    Node* node = new Node(0); // 임시 데이터(객체)
+    Node node(0);             // 임시 데이터(객체)
     int c = func();           // 스택 프레임 공간(함수 호출)
     return a + b + c;         // 출력 데이터
 }

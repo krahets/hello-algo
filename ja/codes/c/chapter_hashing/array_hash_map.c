@@ -9,11 +9,19 @@
 /* ハッシュ表の既定のサイズ */
 #define MAX_SIZE 100
 
-/* キーと値のペア int->string */
+// キーと値のペア int->string
 typedef struct {
     int key;
     char *val;
 } Pair;
+
+/* キーと値のペアを解放する */
+void delPair(Pair *pair) {
+    if (pair == NULL)
+        return;
+    free(pair->val);
+    free(pair);
+}
 
 /* キーと値のペアの集合 */
 typedef struct {
@@ -29,7 +37,7 @@ typedef struct {
 /* コンストラクタ */
 ArrayHashMap *newArrayHashMap() {
     ArrayHashMap *hmap = malloc(sizeof(ArrayHashMap));
-    for (int i=0; i < MAX_SIZE; i++) {
+    for (int i = 0; i < MAX_SIZE; i++) {
         hmap->buckets[i] = NULL;
     }
     return hmap;
@@ -38,10 +46,7 @@ ArrayHashMap *newArrayHashMap() {
 /* デストラクタ */
 void delArrayHashMap(ArrayHashMap *hmap) {
     for (int i = 0; i < MAX_SIZE; i++) {
-        if (hmap->buckets[i] != NULL) {
-            free(hmap->buckets[i]->val);
-            free(hmap->buckets[i]);
-        }
+        delPair(hmap->buckets[i]);
     }
     free(hmap);
 }
@@ -55,10 +60,10 @@ int hashFunc(int key) {
 /* 検索 */
 const char *get(const ArrayHashMap *hmap, const int key) {
     int index = hashFunc(key);
-    const Pair *Pair = hmap->buckets[index];
-    if (Pair == NULL)
+    const Pair *pair = hmap->buckets[index];
+    if (pair == NULL)
         return NULL;
-    return Pair->val;
+    return pair->val;
 }
 
 /* 追加 */
@@ -69,14 +74,14 @@ void put(ArrayHashMap *hmap, const int key, const char *val) {
     strcpy(pair->val, val);
 
     int index = hashFunc(key);
+    delPair(hmap->buckets[index]);
     hmap->buckets[index] = pair;
 }
 
 /* 削除 */
 void removeItem(ArrayHashMap *hmap, const int key) {
     int index = hashFunc(key);
-    free(hmap->buckets[index]->val);
-    free(hmap->buckets[index]);
+    delPair(hmap->buckets[index]);
     hmap->buckets[index] = NULL;
 }
 
@@ -94,10 +99,8 @@ void pairSet(ArrayHashMap *hmap, MapSet *set) {
     entries = malloc(sizeof(Pair) * total);
     for (i = 0; i < MAX_SIZE; i++) {
         if (hmap->buckets[i] != NULL) {
-            entries[index].key = hmap->buckets[i]->key;
-            entries[index].val = malloc(strlen(hmap->buckets[i]->val) + 1);
-            strcpy(entries[index].val, hmap->buckets[i]->val);
-            index++;
+            // 文字列はハッシュ表が管理するため、ポインタだけをコピーする
+            entries[index++] = *hmap->buckets[i];
         }
     }
     set->set = entries;

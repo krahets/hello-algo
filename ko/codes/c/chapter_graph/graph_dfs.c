@@ -66,9 +66,11 @@ int main() {
     int resSize = 0;
     graphDFS(graph, v[0], res, &resSize);
     printf("\n깊이 우선 순회(DFS)의 정점 방문 순서\n");
-    printArray(vetsToVals(res, resSize), resSize);
+    int *resVals = vetsToVals(res, resSize);
+    printArray(resVals, resSize);
 
     // 메모리 해제
+    free(resVals);
     delGraphAdjList(graph);
     free(v);
     return 0;

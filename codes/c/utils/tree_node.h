@@ -12,6 +12,9 @@ extern "C" {
 #endif
 
 #include <limits.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdlib.h>
 
 #define MAX_NODE_SIZE 5000
 
@@ -56,8 +59,7 @@ TreeNode *arrayToTreeDFS(int *arr, int size, int i) {
     if (i < 0 || i >= size || arr[i] == INT_MAX) {
         return NULL;
     }
-    TreeNode *root = (TreeNode *)malloc(sizeof(TreeNode));
-    root->val = arr[i];
+    TreeNode *root = newTreeNode(arr[i]);
     root->left = arrayToTreeDFS(arr, size, 2 * i + 1);
     root->right = arrayToTreeDFS(arr, size, 2 * i + 2);
     return root;
@@ -69,25 +71,34 @@ TreeNode *arrayToTree(int *arr, int size) {
 }
 
 /* 将二叉树序列化为列表：递归 */
-void treeToArrayDFS(TreeNode *root, int i, int *res, int *size) {
-    if (root == NULL) {
-        return;
+bool treeToArrayDFS(TreeNode *root, size_t i, int **res, int *size) {
+    if (root == NULL)
+        return true;
+    if (i >= INT_MAX || i >= SIZE_MAX / sizeof(int))
+        return false;
+    if (i >= (size_t)*size) {
+        int *tmp = realloc(*res, (i + 1) * sizeof(int));
+        if (tmp == NULL)
+            return false;
+        *res = tmp;
+        for (size_t j = *size; j < i; j++)
+            tmp[j] = INT_MAX;
+        *size = (int)i + 1;
     }
-    while (i >= *size) {
-        res = realloc(res, (*size + 1) * sizeof(int));
-        res[*size] = INT_MAX;
-        (*size)++;
-    }
-    res[i] = root->val;
-    treeToArrayDFS(root->left, 2 * i + 1, res, size);
-    treeToArrayDFS(root->right, 2 * i + 2, res, size);
+    (*res)[i] = root->val;
+    return treeToArrayDFS(root->left, 2 * i + 1, res, size) &&
+           treeToArrayDFS(root->right, 2 * i + 2, res, size);
 }
 
 /* 将二叉树序列化为列表 */
 int *treeToArray(TreeNode *root, int *size) {
     *size = 0;
     int *res = NULL;
-    treeToArrayDFS(root, 0, res, size);
+    if (!treeToArrayDFS(root, 0, &res, size)) {
+        free(res);
+        *size = 0;
+        return NULL;
+    }
     return res;
 }
 

@@ -167,8 +167,8 @@ impl AVLTree {
     }
 
     /* 刪除節點 */
-    fn remove(&self, val: i32) {
-        Self::remove_helper(self.root.clone(), val);
+    fn remove(&mut self, val: i32) {
+        self.root = Self::remove_helper(self.root.clone(), val);
     }
 
     /* 以遞迴刪除節點（輔助方法） */
@@ -257,7 +257,9 @@ fn main() {
     fn test_remove(tree: &mut AVLTree, val: i32) {
         tree.remove(val);
         println!("\n刪除節點 {} 後的 AVL 樹為", val);
-        print_util::print_tree(&tree.root.clone().unwrap());
+        if let Some(root) = &tree.root {
+            print_util::print_tree(root);
+        }
     }
 
     /* 初始化一棵空的 AVL 樹 */

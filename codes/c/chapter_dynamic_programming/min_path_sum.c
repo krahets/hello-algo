@@ -80,6 +80,7 @@ int minPathSumDP(int grid[MAX_SIZE][MAX_SIZE], int n, int m) {
     for (int i = 0; i < n; i++) {
         free(dp[i]);
     }
+    free(dp);
     return res;
 }
 

@@ -120,52 +120,49 @@ class MyList {
 /* Демонстрационный код */
 int main() {
     /* Инициализация списка */
-    MyList *nums = new MyList();
+    MyList nums;
     /* Добавление элемента в конец */
-    nums->add(1);
-    nums->add(3);
-    nums->add(2);
-    nums->add(5);
-    nums->add(4);
+    nums.add(1);
+    nums.add(3);
+    nums.add(2);
+    nums.add(5);
+    nums.add(4);
     cout << "Список nums = ";
-    vector<int> vec = nums->toVector();
+    vector<int> vec = nums.toVector();
     printVector(vec);
-    cout << "Ёмкость = " << nums->capacity() << " | длина = " << nums->size() << endl;
+    cout << "Ёмкость = " << nums.capacity() << " | длина = " << nums.size() << endl;
 
     /* Вставка элемента в середину */
-    nums->insert(3, 6);
+    nums.insert(3, 6);
     cout << "После вставки числа 6 по индексу 3 nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* Удаление элемента */
-    nums->remove(3);
+    nums.remove(3);
     cout << "После удаления элемента по индексу 3 nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* Доступ к элементу */
-    int num = nums->get(1);
+    int num = nums.get(1);
     cout << "Элемент по индексу 1: num = " << num << endl;
 
     /* Изменение элемента */
-    nums->set(1, 0);
+    nums.set(1, 0);
     cout << "После записи 0 по индексу 1 nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* Проверка увеличения ёмкости */
     for (int i = 0; i < 10; i++) {
         // При i = 5 длина списка превысит его ёмкость, поэтому потребуется увеличить ёмкость
-        nums->add(i);
+        nums.add(i);
     }
     cout << "После увеличения ёмкости список nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
-    cout << "Ёмкость = " << nums->capacity() << " | длина = " << nums->size() << endl;
-
-    // Освободить память
-    delete nums;
+    cout << "Ёмкость = " << nums.capacity() << " | длина = " << nums.size() << endl;
 
     return 0;
 }

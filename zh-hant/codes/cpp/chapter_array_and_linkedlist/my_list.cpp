@@ -120,52 +120,49 @@ class MyList {
 /* 範例主程式 */
 int main() {
     /* 初始化列表 */
-    MyList *nums = new MyList();
+    MyList nums;
     /* 在尾端加入元素 */
-    nums->add(1);
-    nums->add(3);
-    nums->add(2);
-    nums->add(5);
-    nums->add(4);
+    nums.add(1);
+    nums.add(3);
+    nums.add(2);
+    nums.add(5);
+    nums.add(4);
     cout << "列表 nums = ";
-    vector<int> vec = nums->toVector();
+    vector<int> vec = nums.toVector();
     printVector(vec);
-    cout << "容量 = " << nums->capacity() << " ，長度 = " << nums->size() << endl;
+    cout << "容量 = " << nums.capacity() << " ，長度 = " << nums.size() << endl;
 
     /* 在中間插入元素 */
-    nums->insert(3, 6);
+    nums.insert(3, 6);
     cout << "在索引 3 處插入數字 6，得到 nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* 刪除元素 */
-    nums->remove(3);
+    nums.remove(3);
     cout << "刪除索引 3 處的元素，得到 nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* 存取元素 */
-    int num = nums->get(1);
+    int num = nums.get(1);
     cout << "存取索引 1 處的元素，得到 num = " << num << endl;
 
     /* 更新元素 */
-    nums->set(1, 0);
+    nums.set(1, 0);
     cout << "將索引 1 處的元素更新為 0，得到 nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
 
     /* 測試容量擴充機制 */
     for (int i = 0; i < 10; i++) {
         // 當 i = 5，列表長度將超過容量，此時會觸發擴充機制
-        nums->add(i);
+        nums.add(i);
     }
     cout << "擴充後的列表 nums = ";
-    vec = nums->toVector();
+    vec = nums.toVector();
     printVector(vec);
-    cout << "容量 = " << nums->capacity() << " ，長度 = " << nums->size() << endl;
-
-    // 釋放記憶體
-    delete nums;
+    cout << "容量 = " << nums.capacity() << " ，長度 = " << nums.size() << endl;
 
     return 0;
 }

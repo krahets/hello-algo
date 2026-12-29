@@ -85,36 +85,33 @@ class LinkedListQueue {
 /* Driver Code */
 int main() {
     /* 初始化队列 */
-    LinkedListQueue *queue = new LinkedListQueue();
+    LinkedListQueue queue;
 
     /* 元素入队 */
-    queue->push(1);
-    queue->push(3);
-    queue->push(2);
-    queue->push(5);
-    queue->push(4);
+    queue.push(1);
+    queue.push(3);
+    queue.push(2);
+    queue.push(5);
+    queue.push(4);
     cout << "队列 queue = ";
-    printVector(queue->toVector());
+    printVector(queue.toVector());
 
     /* 访问队首元素 */
-    int peek = queue->peek();
+    int peek = queue.peek();
     cout << "队首元素 peek = " << peek << endl;
 
     /* 元素出队 */
-    peek = queue->pop();
+    peek = queue.pop();
     cout << "出队元素 pop = " << peek << "，出队后 queue = ";
-    printVector(queue->toVector());
+    printVector(queue.toVector());
 
     /* 获取队列的长度 */
-    int size = queue->size();
+    int size = queue.size();
     cout << "队列长度 size = " << size << endl;
 
     /* 判断队列是否为空 */
-    bool empty = queue->isEmpty();
+    bool empty = queue.isEmpty();
     cout << "队列是否为空 = " << empty << endl;
-
-    // 释放内存
-    delete queue;
 
     return 0;
 }

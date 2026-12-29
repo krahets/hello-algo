@@ -125,6 +125,7 @@ int main() {
     printArray(arr, arrSize);
     printf("Linked representation of the binary tree:\n");
     printTree(root);
+    freeMemoryTree(root);
 
     ArrayBinaryTree *abt = newArrayBinaryTree(arr, arrSize);
 

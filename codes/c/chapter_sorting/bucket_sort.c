@@ -43,6 +43,8 @@ void bucketSort(float nums[], int n) {
         // 释放内存
         free(buckets[i]);
     }
+    free(buckets);
+    free(sizes);
 }
 
 /* Driver Code */

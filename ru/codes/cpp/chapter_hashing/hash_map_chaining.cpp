@@ -9,26 +9,16 @@
 /* Хеш-таблица с цепочками */
 class HashMapChaining {
   private:
-    int size;                       // Число пар «ключ — значение»
-    int capacity;                   // Ёмкость хеш-таблицы
-    double loadThres;               // Порог коэффициента заполнения для расширения
-    int extendRatio;                // Во сколько раз увеличивается ёмкость
-    vector<vector<Pair *>> buckets; // Массив корзин
+    int size;                     // Число пар «ключ — значение»
+    int capacity;                 // Ёмкость хеш-таблицы
+    double loadThres;             // Порог коэффициента заполнения для расширения
+    int extendRatio;              // Во сколько раз увеличивается ёмкость
+    vector<vector<Pair>> buckets; // Массив корзин
 
   public:
     /* Конструктор */
     HashMapChaining() : size(0), capacity(4), loadThres(2.0 / 3.0), extendRatio(2) {
         buckets.resize(capacity);
-    }
-
-    /* Деструктор */
-    ~HashMapChaining() {
-        for (auto &bucket : buckets) {
-            for (Pair *pair : bucket) {
-                // Освободить память
-                delete pair;
-            }
-        }
     }
 
     /* Хеш-функция */
@@ -45,9 +35,9 @@ class HashMapChaining {
     string get(int key) {
         int index = hashFunc(key);
         // Обойти корзину и при совпадении ключа key вернуть соответствующее значение val
-        for (Pair *pair : buckets[index]) {
-            if (pair->key == key) {
-                return pair->val;
+        for (const Pair &pair : buckets[index]) {
+            if (pair.key == key) {
+                return pair.val;
             }
         }
         // Если ключ key не найден, вернуть пустую строку
@@ -62,14 +52,14 @@ class HashMapChaining {
         }
         int index = hashFunc(key);
         // Обойти корзину. Если найден ключ key, обновить val и завершить операцию
-        for (Pair *pair : buckets[index]) {
-            if (pair->key == key) {
-                pair->val = val;
+        for (Pair &pair : buckets[index]) {
+            if (pair.key == key) {
+                pair.val = val;
                 return;
             }
         }
         // Если ключа key нет, добавить пару в конец списка
-        buckets[index].push_back(new Pair(key, val));
+        buckets[index].push_back({key, val});
         size++;
     }
 
@@ -79,10 +69,8 @@ class HashMapChaining {
         auto &bucket = buckets[index];
         // Обойти корзину и удалить из неё нужную пару
         for (int i = 0; i < bucket.size(); i++) {
-            if (bucket[i]->key == key) {
-                Pair *tmp = bucket[i];
+            if (bucket[i].key == key) {
                 bucket.erase(bucket.begin() + i); // Удалить из списка пару «ключ — значение»
-                delete tmp;                       // Освободить память
                 size--;
                 return;
             }
@@ -92,28 +80,26 @@ class HashMapChaining {
     /* Расширить хеш-таблицу */
     void extend() {
         // Временно сохранить исходную хеш-таблицу
-        vector<vector<Pair *>> bucketsTmp = buckets;
+        vector<vector<Pair>> bucketsTmp;
+        bucketsTmp.swap(buckets);
         // Создать новую таблицу увеличенной ёмкости
         capacity *= extendRatio;
-        buckets.clear();
         buckets.resize(capacity);
         size = 0;
         // Перенести пары из исходной таблицы в новую
-        for (auto &bucket : bucketsTmp) {
-            for (Pair *pair : bucket) {
-                put(pair->key, pair->val);
-                // Освободить память
-                delete pair;
+        for (const auto &bucket : bucketsTmp) {
+            for (const Pair &pair : bucket) {
+                put(pair.key, pair.val);
             }
         }
     }
 
     /* Вывести хеш-таблицу */
     void print() {
-        for (auto &bucket : buckets) {
+        for (const auto &bucket : buckets) {
             cout << "[";
-            for (Pair *pair : bucket) {
-                cout << pair->key << " -> " << pair->val << ", ";
+            for (const Pair &pair : bucket) {
+                cout << pair.key << " -> " << pair.val << ", ";
             }
             cout << "]\n";
         }
@@ -123,7 +109,7 @@ class HashMapChaining {
 /* Демонстрационный код */
 int main() {
     /* Создать хеш-таблицу */
-    HashMapChaining map = HashMapChaining();
+    HashMapChaining map;
 
     /* Вставка */
     // Добавить в таблицу пару (key, value)

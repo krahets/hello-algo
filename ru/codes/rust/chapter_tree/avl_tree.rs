@@ -167,8 +167,8 @@ impl AVLTree {
     }
 
     /* Удаление узла */
-    fn remove(&self, val: i32) {
-        Self::remove_helper(self.root.clone(), val);
+    fn remove(&mut self, val: i32) {
+        self.root = Self::remove_helper(self.root.clone(), val);
     }
 
     /* Рекурсивное удаление узла (вспомогательный метод) */
@@ -257,7 +257,9 @@ fn main() {
     fn test_remove(tree: &mut AVLTree, val: i32) {
         tree.remove(val);
         println!("\nАВЛ-дерево после удаления узла {}:", val);
-        print_util::print_tree(&tree.root.clone().unwrap());
+        if let Some(root) = &tree.root {
+            print_util::print_tree(root);
+        }
     }
 
     /* Инициализация пустого АВЛ-дерева */

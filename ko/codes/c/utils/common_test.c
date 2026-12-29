@@ -11,6 +11,7 @@ void testListNode() {
     int size = sizeof(nums) / sizeof(int);
     ListNode *head = arrToLinkedList(nums, size);
     printLinkedList(head);
+    freeMemoryLinkedList(head);
 }
 
 void testTreeNode() {
@@ -24,6 +25,8 @@ void testTreeNode() {
     // 트리를 배열로 변환
     int *arr = treeToArray(root, &size);
     printArray(arr, size);
+    free(arr);
+    freeMemoryTree(root);
 }
 
 int main(int argc, char *argv[]) {

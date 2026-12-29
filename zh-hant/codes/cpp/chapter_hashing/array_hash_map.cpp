@@ -55,6 +55,7 @@ class ArrayHashMap {
     void put(int key, string val) {
         Pair *pair = new Pair(key, val);
         int index = hashFunc(key);
+        delete buckets[index];
         buckets[index] = pair;
     }
 

@@ -125,6 +125,7 @@ int main() {
     printArray(arr, arrSize);
     printf("Связное представление двоичного дерева:\n");
     printTree(root);
+    freeMemoryTree(root);
 
     ArrayBinaryTree *abt = newArrayBinaryTree(arr, arrSize);
 

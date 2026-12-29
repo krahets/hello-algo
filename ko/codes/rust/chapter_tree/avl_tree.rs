@@ -167,8 +167,8 @@ impl AVLTree {
     }
 
     /* 노드 삭제 */
-    fn remove(&self, val: i32) {
-        Self::remove_helper(self.root.clone(), val);
+    fn remove(&mut self, val: i32) {
+        self.root = Self::remove_helper(self.root.clone(), val);
     }
 
     /* 재귀적 노드 삭제(보조 메서드) */
@@ -257,7 +257,9 @@ fn main() {
     fn test_remove(tree: &mut AVLTree, val: i32) {
         tree.remove(val);
         println!("\n노드 {} 삭제 후 AVL 트리:", val);
-        print_util::print_tree(&tree.root.clone().unwrap());
+        if let Some(root) = &tree.root {
+            print_util::print_tree(root);
+        }
     }
 
     /* 빈 AVL 트리 초기화 */

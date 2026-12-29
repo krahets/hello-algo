@@ -9,26 +9,16 @@
 /* Hash table with chaining */
 class HashMapChaining {
   private:
-    int size;                       // Number of key-value pairs
-    int capacity;                   // Hash table capacity
-    double loadThres;               // Load factor threshold for resizing
-    int extendRatio;                // Growth factor
-    vector<vector<Pair *>> buckets; // Bucket array
+    int size;                     // Number of key-value pairs
+    int capacity;                 // Hash table capacity
+    double loadThres;             // Load factor threshold for resizing
+    int extendRatio;              // Growth factor
+    vector<vector<Pair>> buckets; // Bucket array
 
   public:
     /* Constructor */
     HashMapChaining() : size(0), capacity(4), loadThres(2.0 / 3.0), extendRatio(2) {
         buckets.resize(capacity);
-    }
-
-    /* Destructor */
-    ~HashMapChaining() {
-        for (auto &bucket : buckets) {
-            for (Pair *pair : bucket) {
-                // Free the memory
-                delete pair;
-            }
-        }
     }
 
     /* Hash function */
@@ -45,9 +35,9 @@ class HashMapChaining {
     string get(int key) {
         int index = hashFunc(key);
         // Scan the bucket and return the corresponding val if key is found
-        for (Pair *pair : buckets[index]) {
-            if (pair->key == key) {
-                return pair->val;
+        for (const Pair &pair : buckets[index]) {
+            if (pair.key == key) {
+                return pair.val;
             }
         }
         // Return an empty string if key is absent
@@ -62,14 +52,14 @@ class HashMapChaining {
         }
         int index = hashFunc(key);
         // Scan the bucket. If the specified key is found, update its val and return
-        for (Pair *pair : buckets[index]) {
-            if (pair->key == key) {
-                pair->val = val;
+        for (Pair &pair : buckets[index]) {
+            if (pair.key == key) {
+                pair.val = val;
                 return;
             }
         }
         // If key is absent, append the pair to the end of the list
-        buckets[index].push_back(new Pair(key, val));
+        buckets[index].push_back({key, val});
         size++;
     }
 
@@ -79,10 +69,8 @@ class HashMapChaining {
         auto &bucket = buckets[index];
         // Scan the bucket and remove the pair
         for (int i = 0; i < bucket.size(); i++) {
-            if (bucket[i]->key == key) {
-                Pair *tmp = bucket[i];
+            if (bucket[i].key == key) {
                 bucket.erase(bucket.begin() + i); // Remove the pair from the list
-                delete tmp;                       // Free the memory
                 size--;
                 return;
             }
@@ -92,28 +80,26 @@ class HashMapChaining {
     /* Expand the hash table */
     void extend() {
         // Save the original hash table
-        vector<vector<Pair *>> bucketsTmp = buckets;
+        vector<vector<Pair>> bucketsTmp;
+        bucketsTmp.swap(buckets);
         // Initialize the larger hash table
         capacity *= extendRatio;
-        buckets.clear();
         buckets.resize(capacity);
         size = 0;
         // Move the key-value pairs from the old table into the new one
-        for (auto &bucket : bucketsTmp) {
-            for (Pair *pair : bucket) {
-                put(pair->key, pair->val);
-                // Free the memory
-                delete pair;
+        for (const auto &bucket : bucketsTmp) {
+            for (const Pair &pair : bucket) {
+                put(pair.key, pair.val);
             }
         }
     }
 
     /* Print the hash table */
     void print() {
-        for (auto &bucket : buckets) {
+        for (const auto &bucket : buckets) {
             cout << "[";
-            for (Pair *pair : bucket) {
-                cout << pair->key << " -> " << pair->val << ", ";
+            for (const Pair &pair : bucket) {
+                cout << pair.key << " -> " << pair.val << ", ";
             }
             cout << "]\n";
         }
@@ -123,7 +109,7 @@ class HashMapChaining {
 /* Driver code */
 int main() {
     /* Initialize the hash table */
-    HashMapChaining map = HashMapChaining();
+    HashMapChaining map;
 
     /* Insert a key-value pair */
     // Insert the pair (key, value) into the hash table

@@ -107,9 +107,11 @@ int main() {
     int visitedSize = 0;
     graphBFS(graph, v[0], res, &resSize, visited, &visitedSize);
     printf("\n너비 우선 순회(BFS)의 정점 방문 순서\n");
-    printArray(vetsToVals(res, resSize), resSize);
+    int *resVals = vetsToVals(res, resSize);
+    printArray(resVals, resSize);
 
     // 메모리 해제
+    free(resVals);
     delGraphAdjList(graph);
     free(v);
     return 0;

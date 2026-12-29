@@ -50,36 +50,33 @@ class ArrayStack {
 /* 실행 예제 */
 int main() {
     /* 스택 초기화 */
-    ArrayStack *stack = new ArrayStack();
+    ArrayStack stack;
 
     /* 스택에 원소 삽입 */
-    stack->push(1);
-    stack->push(3);
-    stack->push(2);
-    stack->push(5);
-    stack->push(4);
+    stack.push(1);
+    stack.push(3);
+    stack.push(2);
+    stack.push(5);
+    stack.push(4);
     cout << "스택 stack = ";
-    printVector(stack->toVector());
+    printVector(stack.toVector());
 
     /* 스택 맨 위의 원소 조회 */
-    int top = stack->top();
+    int top = stack.top();
     cout << "맨 위 원소 top = " << top << endl;
 
     /* 스택에서 원소 꺼내기 */
-    top = stack->pop();
+    top = stack.pop();
     cout << "꺼낸 원소 pop = " << top << ", 꺼낸 후 stack = ";
-    printVector(stack->toVector());
+    printVector(stack.toVector());
 
     /* 스택의 길이 조회 */
-    int size = stack->size();
+    int size = stack.size();
     cout << "스택의 길이 size = " << size << endl;
 
     /* 비어 있는지 확인 */
-    bool empty = stack->isEmpty();
+    bool empty = stack.isEmpty();
     cout << "스택이 비어 있는가 = " << empty << endl;
-
-    // 메모리 해제
-    delete stack;
 
     return 0;
 }

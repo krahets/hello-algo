@@ -9,26 +9,16 @@
 /* 鏈結法雜湊表 */
 class HashMapChaining {
   private:
-    int size;                       // 鍵值對數量
-    int capacity;                   // 雜湊表容量
-    double loadThres;               // 觸發容量擴充的負載因子門檻
-    int extendRatio;                // 容量擴充倍數
-    vector<vector<Pair *>> buckets; // 桶陣列
+    int size;                     // 鍵值對數量
+    int capacity;                 // 雜湊表容量
+    double loadThres;             // 觸發容量擴充的負載因子門檻
+    int extendRatio;              // 容量擴充倍數
+    vector<vector<Pair>> buckets; // 桶陣列
 
   public:
     /* 建構方法 */
     HashMapChaining() : size(0), capacity(4), loadThres(2.0 / 3.0), extendRatio(2) {
         buckets.resize(capacity);
-    }
-
-    /* 解構方法 */
-    ~HashMapChaining() {
-        for (auto &bucket : buckets) {
-            for (Pair *pair : bucket) {
-                // 釋放記憶體
-                delete pair;
-            }
-        }
     }
 
     /* 雜湊函式 */
@@ -45,9 +35,9 @@ class HashMapChaining {
     string get(int key) {
         int index = hashFunc(key);
         // 走訪桶中的元素，若找到 key，就回傳對應的 val
-        for (Pair *pair : buckets[index]) {
-            if (pair->key == key) {
-                return pair->val;
+        for (const Pair &pair : buckets[index]) {
+            if (pair.key == key) {
+                return pair.val;
             }
         }
         // 若找不到 key，則回傳空字串
@@ -62,14 +52,14 @@ class HashMapChaining {
         }
         int index = hashFunc(key);
         // 走訪桶中的元素，若遇到指定的 key，就更新對應的 val 並結束操作
-        for (Pair *pair : buckets[index]) {
-            if (pair->key == key) {
-                pair->val = val;
+        for (Pair &pair : buckets[index]) {
+            if (pair.key == key) {
+                pair.val = val;
                 return;
             }
         }
         // 若沒有這個 key，就將鍵值對加到尾端
-        buckets[index].push_back(new Pair(key, val));
+        buckets[index].push_back({key, val});
         size++;
     }
 
@@ -79,10 +69,8 @@ class HashMapChaining {
         auto &bucket = buckets[index];
         // 走訪桶中的元素，從中刪除鍵值對
         for (int i = 0; i < bucket.size(); i++) {
-            if (bucket[i]->key == key) {
-                Pair *tmp = bucket[i];
+            if (bucket[i].key == key) {
                 bucket.erase(bucket.begin() + i); // 從中刪除鍵值對
-                delete tmp;                       // 釋放記憶體
                 size--;
                 return;
             }
@@ -92,28 +80,26 @@ class HashMapChaining {
     /* 擴充雜湊表容量 */
     void extend() {
         // 暫存原本的雜湊表
-        vector<vector<Pair *>> bucketsTmp = buckets;
+        vector<vector<Pair>> bucketsTmp;
+        bucketsTmp.swap(buckets);
         // 初始化擴充後的新雜湊表
         capacity *= extendRatio;
-        buckets.clear();
         buckets.resize(capacity);
         size = 0;
         // 將鍵值對從原本的雜湊表移到新表
-        for (auto &bucket : bucketsTmp) {
-            for (Pair *pair : bucket) {
-                put(pair->key, pair->val);
-                // 釋放記憶體
-                delete pair;
+        for (const auto &bucket : bucketsTmp) {
+            for (const Pair &pair : bucket) {
+                put(pair.key, pair.val);
             }
         }
     }
 
     /* 印出雜湊表 */
     void print() {
-        for (auto &bucket : buckets) {
+        for (const auto &bucket : buckets) {
             cout << "[";
-            for (Pair *pair : bucket) {
-                cout << pair->key << " -> " << pair->val << ", ";
+            for (const Pair &pair : bucket) {
+                cout << pair.key << " -> " << pair.val << ", ";
             }
             cout << "]\n";
         }
@@ -123,7 +109,7 @@ class HashMapChaining {
 /* 主程式 */
 int main() {
     /* 初始化雜湊表 */
-    HashMapChaining map = HashMapChaining();
+    HashMapChaining map;
 
     /* 新增操作 */
     // 在雜湊表中新增鍵值對 (key, value)
