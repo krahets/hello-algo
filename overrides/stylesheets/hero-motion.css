@@ -293,13 +293,26 @@
 .home-div .profile-img { height: auto; aspect-ratio: 1; display: inline-block; overflow: hidden; }
 .home-div video.intro-image { height: auto; }
 
-/* Without starfield.js the four outer labels must align inward from the map edges. */
-@media (scripting: none) {
-  .hero-div > a:is([href="chapter_backtracking/"], [href="chapter_dynamic_programming/"]) > span {
+/* Without starfield.js, align long labels inward where the map fills the viewport. */
+@media (scripting: none) and ((max-aspect-ratio: 13/10) or (max-width: 480px)) {
+  .hero-div:is(.hero-div--en, .hero-div--ru, .hero-div--ja) > a[href="chapter_backtracking/"] > span,
+  .hero-div:is(.hero-div--en, .hero-div--ru) > a[href="chapter_dynamic_programming/"] > span {
     left: 12px !important;
     transform: translateY(-50%);
   }
-  .hero-div > a:is([href="chapter_array_and_linkedlist/"], [href="chapter_tree/"]) > span {
+  .hero-div--en > a[href="chapter_array_and_linkedlist/"] > span,
+  .hero-div--ru > a[href="chapter_tree/"] > span {
+    left: auto !important;
+    right: 12px;
+    transform: translateY(-50%);
+  }
+}
+@media (scripting: none) and (max-width: 480px) {
+  .hero-div--ko > a[href="chapter_backtracking/"] > span {
+    left: 12px !important;
+    transform: translateY(-50%);
+  }
+  .hero-div > a[href="chapter_array_and_linkedlist/"] > span {
     left: auto !important;
     right: 12px;
     transform: translateY(-50%);
