@@ -107,9 +107,11 @@ int main() {
     int visitedSize = 0;
     graphBFS(graph, v[0], res, &resSize, visited, &visitedSize);
     printf("\nПорядок обхода вершин в ширину (BFS):\n");
-    printArray(vetsToVals(res, resSize), resSize);
+    int *resVals = vetsToVals(res, resSize);
+    printArray(resVals, resSize);
 
     // Освободить память
+    free(resVals);
     delGraphAdjList(graph);
     free(v);
     return 0;

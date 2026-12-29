@@ -36,6 +36,7 @@ int unboundedKnapsackDP(int wgt[], int val[], int cap, int wgtSize) {
     for (int i = 0; i <= n; i++) {
         free(dp[i]);
     }
+    free(dp);
     return res;
 }
 

@@ -51,18 +51,25 @@ void insert(HashTable **h, int key, int val) {
 /* 方法二：辅助哈希表 */
 int *twoSumHashTable(int *nums, int numsSize, int target, int *returnSize) {
     HashTable *hashtable = NULL;
+    int *res = NULL;
+    *returnSize = 0;
     for (int i = 0; i < numsSize; i++) {
         HashTable *t = find(hashtable, target - nums[i]);
         if (t != NULL) {
-            int *res = malloc(sizeof(int) * 2);
+            res = malloc(sizeof(int) * 2);
             res[0] = t->val, res[1] = i;
             *returnSize = 2;
-            return res;
+            break;
         }
         insert(&hashtable, nums[i], i);
     }
-    *returnSize = 0;
-    return NULL;
+    // 释放哈希表
+    HashTable *curr, *tmp;
+    HASH_ITER(hh, hashtable, curr, tmp) {
+        HASH_DEL(hashtable, curr);
+        free(curr);
+    }
+    return res;
 }
 
 /* Driver Code */
@@ -76,11 +83,13 @@ int main() {
     // 方法一
     printf("方法一 res = ");
     printArray(res, returnSize);
+    free(res);
 
     // 方法二
     res = twoSumHashTable(nums, sizeof(nums) / sizeof(int), target, &returnSize);
     printf("方法二 res = ");
     printArray(res, returnSize);
+    free(res);
 
     return 0;
 }

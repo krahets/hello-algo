@@ -43,6 +43,8 @@ void bucketSort(float nums[], int n) {
         // メモリを解放
         free(buckets[i]);
     }
+    free(buckets);
+    free(sizes);
 }
 
 /* 実行例 */

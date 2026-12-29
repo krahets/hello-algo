@@ -66,9 +66,11 @@ int main() {
     int resSize = 0;
     graphDFS(graph, v[0], res, &resSize);
     printf("\n深度優先走訪（DFS）的頂點順序為\n");
-    printArray(vetsToVals(res, resSize), resSize);
+    int *resVals = vetsToVals(res, resSize);
+    printArray(resVals, resSize);
 
     // 釋放記憶體
+    free(resVals);
     delGraphAdjList(graph);
     free(v);
     return 0;

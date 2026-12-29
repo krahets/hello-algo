@@ -51,18 +51,25 @@ void insert(HashTable **h, int key, int val) {
 /* 방법 2. 보조 해시 테이블 사용 */
 int *twoSumHashTable(int *nums, int numsSize, int target, int *returnSize) {
     HashTable *hashtable = NULL;
+    int *res = NULL;
+    *returnSize = 0;
     for (int i = 0; i < numsSize; i++) {
         HashTable *t = find(hashtable, target - nums[i]);
         if (t != NULL) {
-            int *res = malloc(sizeof(int) * 2);
+            res = malloc(sizeof(int) * 2);
             res[0] = t->val, res[1] = i;
             *returnSize = 2;
-            return res;
+            break;
         }
         insert(&hashtable, nums[i], i);
     }
-    *returnSize = 0;
-    return NULL;
+    // 해시 테이블 해제
+    HashTable *curr, *tmp;
+    HASH_ITER(hh, hashtable, curr, tmp) {
+        HASH_DEL(hashtable, curr);
+        free(curr);
+    }
+    return res;
 }
 
 /* 실행 예제 */
@@ -76,11 +83,13 @@ int main() {
     // 방법 1
     printf("방법 1 res = ");
     printArray(res, returnSize);
+    free(res);
 
     // 방법 2
     res = twoSumHashTable(nums, sizeof(nums) / sizeof(int), target, &returnSize);
     printf("방법 2 res = ");
     printArray(res, returnSize);
+    free(res);
 
     return 0;
 }
