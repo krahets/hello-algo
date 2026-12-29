@@ -2817,7 +2817,7 @@
 <a href="#__codelineno-31-27" id="__codelineno-31-27"></a>    index <span class="sh-3">:=</span> a.<span class="sh-5">hashFunc</span>(key)
 <a href="#__codelineno-31-28" id="__codelineno-31-28"></a>    pair <span class="sh-3">:=</span> a.buckets[index]
 <a href="#__codelineno-31-29" id="__codelineno-31-29"></a>    <span class="sh-3">if</span> pair <span class="sh-3">==</span> <span class="sh-2">nil</span> {
-<a href="#__codelineno-31-30" id="__codelineno-31-30"></a>        <span class="sh-3">return</span> <span class="sh-6">"찾을 수 없음"</span>
+<a href="#__codelineno-31-30" id="__codelineno-31-30"></a>        <span class="sh-3">return</span> <span class="sh-6">"Not Found"</span>
 <a href="#__codelineno-31-31" id="__codelineno-31-31"></a>    }
 <a href="#__codelineno-31-32" id="__codelineno-31-32"></a>    <span class="sh-3">return</span> pair.val
 <a href="#__codelineno-31-33" id="__codelineno-31-33"></a>}
