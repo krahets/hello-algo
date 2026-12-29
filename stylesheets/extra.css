@@ -143,6 +143,152 @@ html:has(body[data-md-color-scheme="default"]) {
   background-color: var(--md-default-fg-color--lighter);
 }
 
+/* Chapter reading progress. Leave the link and the TOC label as separate targets. */
+.md-nav--primary .ha-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2rem;
+}
+
+.md-nav--primary .ha-section > .md-nav__link {
+  grid-area: 1 / 1 / 2 / -1;
+  padding-inline-end: 2.1rem;
+}
+
+.ha-progress,
+.ha-read {
+  grid-area: 1 / 2;
+  place-self: center;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  color: var(--md-typeset-a-color);
+}
+
+.ha-progress {
+  pointer-events: none;
+}
+
+.ha-read {
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.ha-progress svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ha-read svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.ha-arc[stroke-dashoffset="1"],
+.ha-undo,
+.ha-read:focus-visible :is(circle, .ha-check) {
+  visibility: hidden;
+}
+
+.ha-read:focus-visible .ha-undo {
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .ha-clear:hover {
+    color: var(--md-accent-fg-color);
+  }
+
+  .ha-read:hover {
+    background: var(--md-accent-fg-color--transparent);
+  }
+
+  .ha-read:hover :is(circle, .ha-check) {
+    visibility: hidden;
+  }
+
+  .ha-read:hover .ha-undo {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ha-arc {
+    transition: stroke-dashoffset 80ms linear;
+  }
+
+  /* The ring unwinds to the left, where the check stroke begins. */
+  .ha-finish circle {
+    stroke-dasharray: 1;
+    animation: ha-unwind 300ms cubic-bezier(0.45, 0, 0.55, 1);
+  }
+
+  .ha-finish .ha-check {
+    stroke-dasharray: 1;
+    animation: ha-draw 260ms 235ms ease-out backwards;
+  }
+
+  .ha-finish svg {
+    animation: ha-settle 580ms ease-in-out;
+  }
+}
+
+@keyframes ha-unwind {
+  from { stroke-dashoffset: 0; opacity: 1; }
+  82% { opacity: 1; }
+  to { stroke-dashoffset: -1; opacity: 0; }
+}
+
+@keyframes ha-draw {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  15% { opacity: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ha-settle {
+  0% { transform: scale(1.11); }
+  45% { transform: scale(0.88); }
+  77% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.ha-clear:not([hidden]) {
+  display: block;
+  margin: 0.5rem auto 0;
+  padding: 0.5rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.65rem;
+  cursor: pointer;
+}
+
+.ha-read:focus-visible,
+.ha-clear:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: -2px;
+}
+
+@media (pointer: coarse) {
+  .md-nav--primary .ha-section {
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+
+  .ha-ready nav[data-md-level="1"] > .md-nav__list > .md-nav__item > .md-nav__link,
+  .ha-clear {
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .md-nav--primary .ha-section > .md-nav__link {
+    padding-inline-end: 46px;
+  }
+
+  .ha-read {
+    width: 44px;
+    height: 44px;
+  }
+}
+
 /* Banner and footer */
 .md-banner {
   background-color: var(--md-default-bg-color);

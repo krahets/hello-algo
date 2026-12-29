@@ -4294,8 +4294,8 @@
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">avl_tree.rs</span><pre><code class="language-rust"><a href="#__codelineno-100-1" id="__codelineno-100-1"></a><span class="sh-1">/* Delete a node */</span>
-<a href="#__codelineno-100-2" id="__codelineno-100-2"></a><span class="sh-3">fn</span> <span class="sh-5">remove</span>(<span class="sh-3">&amp;</span><span class="sh-2">self</span>, val<span class="sh-3">:</span> <span class="sh-3">i32</span>) {
-<a href="#__codelineno-100-3" id="__codelineno-100-3"></a>    <span class="sh-2">Self</span><span class="sh-3">::</span><span class="sh-5">remove_helper</span>(<span class="sh-2">self</span><span class="sh-3">.</span>root<span class="sh-3">.</span><span class="sh-5">clone</span>(), val);
+<a href="#__codelineno-100-2" id="__codelineno-100-2"></a><span class="sh-3">fn</span> <span class="sh-5">remove</span>(<span class="sh-3">&amp;mut</span> <span class="sh-2">self</span>, val<span class="sh-3">:</span> <span class="sh-3">i32</span>) {
+<a href="#__codelineno-100-3" id="__codelineno-100-3"></a>    <span class="sh-2">self</span><span class="sh-3">.</span>root <span class="sh-3">=</span> <span class="sh-2">Self</span><span class="sh-3">::</span><span class="sh-5">remove_helper</span>(<span class="sh-2">self</span><span class="sh-3">.</span>root<span class="sh-3">.</span><span class="sh-5">clone</span>(), val);
 <a href="#__codelineno-100-4" id="__codelineno-100-4"></a>}
 <a href="#__codelineno-100-5" id="__codelineno-100-5"></a>
 <a href="#__codelineno-100-6" id="__codelineno-100-6"></a><span class="sh-1">/* Delete a node recursively (helper method) */</span>
@@ -4352,51 +4352,43 @@
 <div class="highlight"><span class="filename">avl_tree.c</span><pre><code class="language-c"><a href="#__codelineno-101-1" id="__codelineno-101-1"></a><span class="sh-1">/* Delete a node */</span>
 <a href="#__codelineno-101-2" id="__codelineno-101-2"></a><span class="sh-1">// Including stdio.h prevents us from using the name remove here</span>
 <a href="#__codelineno-101-3" id="__codelineno-101-3"></a><span class="sh-3">void</span> <span class="sh-5">removeItem</span>(AVLTree <span class="sh-3">*</span><span class="sh-4">tree</span>, <span class="sh-3">int</span> <span class="sh-4">val</span>) {
-<a href="#__codelineno-101-4" id="__codelineno-101-4"></a>    TreeNode <span class="sh-3">*</span>root <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(tree-&gt;root, val);
+<a href="#__codelineno-101-4" id="__codelineno-101-4"></a>    tree-&gt;root <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(tree-&gt;root, val);
 <a href="#__codelineno-101-5" id="__codelineno-101-5"></a>}
 <a href="#__codelineno-101-6" id="__codelineno-101-6"></a>
 <a href="#__codelineno-101-7" id="__codelineno-101-7"></a><span class="sh-1">/* Delete a node recursively (helper function) */</span>
 <a href="#__codelineno-101-8" id="__codelineno-101-8"></a>TreeNode <span class="sh-3">*</span><span class="sh-5">removeHelper</span>(TreeNode <span class="sh-3">*</span><span class="sh-4">node</span>, <span class="sh-3">int</span> <span class="sh-4">val</span>) {
-<a href="#__codelineno-101-9" id="__codelineno-101-9"></a>    TreeNode <span class="sh-3">*</span>child, <span class="sh-3">*</span>grandChild;
-<a href="#__codelineno-101-10" id="__codelineno-101-10"></a>    <span class="sh-3">if</span> (node <span class="sh-3">==</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-101-11" id="__codelineno-101-11"></a>        <span class="sh-3">return</span> <span class="sh-2">NULL</span>;
-<a href="#__codelineno-101-12" id="__codelineno-101-12"></a>    }
-<a href="#__codelineno-101-13" id="__codelineno-101-13"></a><span class="sh-1">    /* 1. Find the node and delete it */</span>
-<a href="#__codelineno-101-14" id="__codelineno-101-14"></a>    <span class="sh-3">if</span> (val <span class="sh-3">&lt;</span> node-&gt;val) {
-<a href="#__codelineno-101-15" id="__codelineno-101-15"></a>        node-&gt;left <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;left, val);
-<a href="#__codelineno-101-16" id="__codelineno-101-16"></a>    } <span class="sh-3">else</span> <span class="sh-3">if</span> (val <span class="sh-3">&gt;</span> node-&gt;val) {
-<a href="#__codelineno-101-17" id="__codelineno-101-17"></a>        node-&gt;right <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;right, val);
-<a href="#__codelineno-101-18" id="__codelineno-101-18"></a>    } <span class="sh-3">else</span> {
-<a href="#__codelineno-101-19" id="__codelineno-101-19"></a>        <span class="sh-3">if</span> (node-&gt;left <span class="sh-3">==</span> <span class="sh-2">NULL</span> <span class="sh-3">||</span> node-&gt;right <span class="sh-3">==</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-101-20" id="__codelineno-101-20"></a>            child <span class="sh-3">=</span> node-&gt;left;
-<a href="#__codelineno-101-21" id="__codelineno-101-21"></a>            <span class="sh-3">if</span> (node-&gt;right <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-101-22" id="__codelineno-101-22"></a>                child <span class="sh-3">=</span> node-&gt;right;
-<a href="#__codelineno-101-23" id="__codelineno-101-23"></a>            }
-<a href="#__codelineno-101-24" id="__codelineno-101-24"></a>            <span class="sh-1">// No children: delete node and return</span>
-<a href="#__codelineno-101-25" id="__codelineno-101-25"></a>            <span class="sh-3">if</span> (child <span class="sh-3">==</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-101-26" id="__codelineno-101-26"></a>                <span class="sh-3">return</span> <span class="sh-2">NULL</span>;
-<a href="#__codelineno-101-27" id="__codelineno-101-27"></a>            } <span class="sh-3">else</span> {
-<a href="#__codelineno-101-28" id="__codelineno-101-28"></a>                <span class="sh-1">// One child: delete node</span>
-<a href="#__codelineno-101-29" id="__codelineno-101-29"></a>                node <span class="sh-3">=</span> child;
-<a href="#__codelineno-101-30" id="__codelineno-101-30"></a>            }
-<a href="#__codelineno-101-31" id="__codelineno-101-31"></a>        } <span class="sh-3">else</span> {
-<a href="#__codelineno-101-32" id="__codelineno-101-32"></a>            <span class="sh-1">// Two children: delete the inorder successor and use it to replace the current node</span>
-<a href="#__codelineno-101-33" id="__codelineno-101-33"></a>            TreeNode <span class="sh-3">*</span>temp <span class="sh-3">=</span> node-&gt;right;
-<a href="#__codelineno-101-34" id="__codelineno-101-34"></a>            <span class="sh-3">while</span> (temp-&gt;left <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-101-35" id="__codelineno-101-35"></a>                temp <span class="sh-3">=</span> temp-&gt;left;
-<a href="#__codelineno-101-36" id="__codelineno-101-36"></a>            }
-<a href="#__codelineno-101-37" id="__codelineno-101-37"></a>            <span class="sh-3">int</span> tempVal <span class="sh-3">=</span> temp-&gt;val;
-<a href="#__codelineno-101-38" id="__codelineno-101-38"></a>            node-&gt;right <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;right, temp-&gt;val);
-<a href="#__codelineno-101-39" id="__codelineno-101-39"></a>            node-&gt;val <span class="sh-3">=</span> tempVal;
-<a href="#__codelineno-101-40" id="__codelineno-101-40"></a>        }
-<a href="#__codelineno-101-41" id="__codelineno-101-41"></a>    }
-<a href="#__codelineno-101-42" id="__codelineno-101-42"></a>    <span class="sh-1">// Update the node height</span>
-<a href="#__codelineno-101-43" id="__codelineno-101-43"></a>    <span class="sh-5">updateHeight</span>(node);
-<a href="#__codelineno-101-44" id="__codelineno-101-44"></a><span class="sh-1">    /* 2. Rebalance the subtree by rotating it */</span>
-<a href="#__codelineno-101-45" id="__codelineno-101-45"></a>    node <span class="sh-3">=</span> <span class="sh-5">rotate</span>(node);
-<a href="#__codelineno-101-46" id="__codelineno-101-46"></a>    <span class="sh-1">// Return the root of the subtree</span>
-<a href="#__codelineno-101-47" id="__codelineno-101-47"></a>    <span class="sh-3">return</span> node;
-<a href="#__codelineno-101-48" id="__codelineno-101-48"></a>}</code></pre></div>
+<a href="#__codelineno-101-9" id="__codelineno-101-9"></a>    <span class="sh-3">if</span> (node <span class="sh-3">==</span> <span class="sh-2">NULL</span>) {
+<a href="#__codelineno-101-10" id="__codelineno-101-10"></a>        <span class="sh-3">return</span> <span class="sh-2">NULL</span>;
+<a href="#__codelineno-101-11" id="__codelineno-101-11"></a>    }
+<a href="#__codelineno-101-12" id="__codelineno-101-12"></a><span class="sh-1">    /* 1. Find the node and delete it */</span>
+<a href="#__codelineno-101-13" id="__codelineno-101-13"></a>    <span class="sh-3">if</span> (val <span class="sh-3">&lt;</span> node-&gt;val) {
+<a href="#__codelineno-101-14" id="__codelineno-101-14"></a>        node-&gt;left <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;left, val);
+<a href="#__codelineno-101-15" id="__codelineno-101-15"></a>    } <span class="sh-3">else</span> <span class="sh-3">if</span> (val <span class="sh-3">&gt;</span> node-&gt;val) {
+<a href="#__codelineno-101-16" id="__codelineno-101-16"></a>        node-&gt;right <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;right, val);
+<a href="#__codelineno-101-17" id="__codelineno-101-17"></a>    } <span class="sh-3">else</span> {
+<a href="#__codelineno-101-18" id="__codelineno-101-18"></a>        <span class="sh-3">if</span> (node-&gt;left <span class="sh-3">==</span> <span class="sh-2">NULL</span> <span class="sh-3">||</span> node-&gt;right <span class="sh-3">==</span> <span class="sh-2">NULL</span>) {
+<a href="#__codelineno-101-19" id="__codelineno-101-19"></a>            <span class="sh-1">// Zero or one child</span>
+<a href="#__codelineno-101-20" id="__codelineno-101-20"></a>            TreeNode <span class="sh-3">*</span>child <span class="sh-3">=</span> node-&gt;left <span class="sh-3">!=</span> <span class="sh-2">NULL</span> <span class="sh-3">?</span> node-&gt;left <span class="sh-3">:</span> node-&gt;right;
+<a href="#__codelineno-101-21" id="__codelineno-101-21"></a>            <span class="sh-5">free</span>(node);
+<a href="#__codelineno-101-22" id="__codelineno-101-22"></a>            <span class="sh-3">return</span> child;
+<a href="#__codelineno-101-23" id="__codelineno-101-23"></a>        } <span class="sh-3">else</span> {
+<a href="#__codelineno-101-24" id="__codelineno-101-24"></a>            <span class="sh-1">// Two children: delete the inorder successor and use it to replace the current node</span>
+<a href="#__codelineno-101-25" id="__codelineno-101-25"></a>            TreeNode <span class="sh-3">*</span>temp <span class="sh-3">=</span> node-&gt;right;
+<a href="#__codelineno-101-26" id="__codelineno-101-26"></a>            <span class="sh-3">while</span> (temp-&gt;left <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
+<a href="#__codelineno-101-27" id="__codelineno-101-27"></a>                temp <span class="sh-3">=</span> temp-&gt;left;
+<a href="#__codelineno-101-28" id="__codelineno-101-28"></a>            }
+<a href="#__codelineno-101-29" id="__codelineno-101-29"></a>            <span class="sh-3">int</span> tempVal <span class="sh-3">=</span> temp-&gt;val;
+<a href="#__codelineno-101-30" id="__codelineno-101-30"></a>            node-&gt;right <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;right, temp-&gt;val);
+<a href="#__codelineno-101-31" id="__codelineno-101-31"></a>            node-&gt;val <span class="sh-3">=</span> tempVal;
+<a href="#__codelineno-101-32" id="__codelineno-101-32"></a>        }
+<a href="#__codelineno-101-33" id="__codelineno-101-33"></a>    }
+<a href="#__codelineno-101-34" id="__codelineno-101-34"></a>    <span class="sh-1">// Update the node height</span>
+<a href="#__codelineno-101-35" id="__codelineno-101-35"></a>    <span class="sh-5">updateHeight</span>(node);
+<a href="#__codelineno-101-36" id="__codelineno-101-36"></a><span class="sh-1">    /* 2. Rebalance the subtree by rotating it */</span>
+<a href="#__codelineno-101-37" id="__codelineno-101-37"></a>    node <span class="sh-3">=</span> <span class="sh-5">rotate</span>(node);
+<a href="#__codelineno-101-38" id="__codelineno-101-38"></a>    <span class="sh-1">// Return the root of the subtree</span>
+<a href="#__codelineno-101-39" id="__codelineno-101-39"></a>    <span class="sh-3">return</span> node;
+<a href="#__codelineno-101-40" id="__codelineno-101-40"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">avl_tree.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-102-1" id="__codelineno-102-1"></a><span class="sh-1">/* Delete a node */</span>
@@ -4491,7 +4483,23 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="Footer" class="md-footer__inner md-grid">
+<nav aria-label="Footer" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="Mark as unread" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="Clear reading progress for all languages in this browser? This cannot be undone." hidden="" type="button">Clear reading progress</button>
+</template>
 <!-- Link to previous page -->
 <a aria-label="Previous: 7.4   Binary search tree" class="md-footer__link md-footer__link--prev" href="../binary_search_tree/" rel="prev">
 <div class="md-footer__button md-icon">
@@ -4522,7 +4530,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">Share your thoughts, questions, or suggestions in the comments.</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="en" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -4606,6 +4613,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.18904a2707b75f4803b5f399ec04efddc26d2905c9a76bf403f1ac609a779475.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

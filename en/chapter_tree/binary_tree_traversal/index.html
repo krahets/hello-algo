@@ -2790,7 +2790,23 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="Footer" class="md-footer__inner md-grid">
+<nav aria-label="Footer" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="Mark as unread" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="Clear reading progress for all languages in this browser? This cannot be undone." hidden="" type="button">Clear reading progress</button>
+</template>
 <!-- Link to previous page -->
 <a aria-label="Previous: 7.1   Binary tree" class="md-footer__link md-footer__link--prev" href="../binary_tree/" rel="prev">
 <div class="md-footer__button md-icon">
@@ -2821,7 +2837,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">Share your thoughts, questions, or suggestions in the comments.</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="en" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -2905,6 +2920,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.18904a2707b75f4803b5f399ec04efddc26d2905c9a76bf403f1ac609a779475.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

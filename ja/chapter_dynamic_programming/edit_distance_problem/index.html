@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/174d5a532b6d7fb339718ff3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/fca789b86bc6a6c333322fdb.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -1928,7 +1928,7 @@
 <p>編集距離はレーベンシュタイン距離（Levenshtein 距離）とも呼ばれ、一方の文字列をもう一方に変えるのに必要な最少の編集回数を指します。情報検索や自然言語処理では、2 つの列の類似度を測るためによく使われます。</p>
 <div class="admonition question">
 <p class="admonition-title">問題</p>
-<p>2 つの文字列 <span class="arithmatex">\(s\)</span> と <span class="arithmatex">\(t\)</span> を受け取り、<span class="arithmatex">\(s\)</span> を <span class="arithmatex">\(t\)</span> に変換するのに必要な最少編集回数を返してください。</p>
+<p>英小文字のみからなる 2 つの文字列 <span class="arithmatex">\(s\)</span> と <span class="arithmatex">\(t\)</span> を受け取り、<span class="arithmatex">\(s\)</span> を <span class="arithmatex">\(t\)</span> に変換するのに必要な最少編集回数を返してください。</p>
 <p>文字列に対してできる編集操作は、1 文字の挿入、1 文字の削除、1 文字を任意の 1 文字に置き換える置換の 3 種類です。</p>
 </div>
 <p>図 14-27 のように、<code>kitten</code> から <code>sitting</code> への変換には置換 2 回と追加 1 回の計 3 回、<code>hello</code> から <code>algo</code> への変換には置換 2 回と削除 1 回の計 3 回の編集が必要です。</p>
@@ -1945,7 +1945,7 @@
 <p>部分問題を作るには、編集に伴って問題が小さくなるように考えます。文字列 <span class="arithmatex">\(s\)</span> と <span class="arithmatex">\(t\)</span> の長さをそれぞれ <span class="arithmatex">\(n\)</span>、<span class="arithmatex">\(m\)</span> とし、まず末尾の文字 <span class="arithmatex">\(s[n-1]\)</span> と <span class="arithmatex">\(t[m-1]\)</span> に注目します。</p>
 <ul>
 <li><span class="arithmatex">\(s[n-1]\)</span> と <span class="arithmatex">\(t[m-1]\)</span> が同じなら、この 2 文字を飛ばして <span class="arithmatex">\(s[n-2]\)</span> と <span class="arithmatex">\(t[m-2]\)</span> を考えられます。</li>
-<li><span class="arithmatex">\(s[n-1]\)</span> と <span class="arithmatex">\(t[m-1]\)</span> が異なるなら、<span class="arithmatex">\(s\)</span> に 1 回の編集（挿入、削除、置換）を施します。末尾を一致させれば、一致した文字を飛ばしてより小さな問題に進めます。</li>
+<li><span class="arithmatex">\(s[n-1]\)</span> と <span class="arithmatex">\(t[m-1]\)</span> が異なるなら、<span class="arithmatex">\(s\)</span> の末尾に <span class="arithmatex">\(t[m-1]\)</span> を挿入できます。ほかにも、<span class="arithmatex">\(s[n-1]\)</span> を削除するか、<span class="arithmatex">\(t[m-1]\)</span> に置き換えることができます。どの操作を選んでも、照合が必要な文字が減り、より小さな部分問題が得られます。</li>
 </ul>
 <p>つまり、文字列 <span class="arithmatex">\(s\)</span> に対する各段階の選択（編集操作）によって、<span class="arithmatex">\(s\)</span> と <span class="arithmatex">\(t\)</span> でまだ照合が必要な文字が変わります。そこで状態を、現在 <span class="arithmatex">\(s\)</span> と <span class="arithmatex">\(t\)</span> で考えている <span class="arithmatex">\(i\)</span> 番目と <span class="arithmatex">\(j\)</span> 番目の文字に対応させ、<span class="arithmatex">\([i, j]\)</span> と表します。</p>
 <p>状態 <span class="arithmatex">\([i, j]\)</span> の部分問題は、<strong><span class="arithmatex">\(s\)</span> の先頭 <span class="arithmatex">\(i\)</span> 文字を <span class="arithmatex">\(t\)</span> の先頭 <span class="arithmatex">\(j\)</span> 文字に変えるための最少編集回数を求めることです</strong>。</p>
@@ -2108,21 +2108,21 @@ dp[i, j] = dp[i-1, j-1]
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">edit_distance.swift</span><pre><code class="language-swift"><a href="#__codelineno-5-1" id="__codelineno-5-1"></a><span class="sh-1">/* 編集距離：動的計画法 */</span>
-<a href="#__codelineno-5-2" id="__codelineno-5-2"></a><span class="sh-3">func</span> <span class="sh-5">editDistanceDP</span>(<span class="sh-5">s</span>: <span class="sh-2">String</span>, <span class="sh-5">t</span>: <span class="sh-2">String</span>) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
-<a href="#__codelineno-5-3" id="__codelineno-5-3"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> s.<span class="sh-2">utf8CString</span>.<span class="sh-2">count</span>
-<a href="#__codelineno-5-4" id="__codelineno-5-4"></a>    <span class="sh-3">let</span> m <span class="sh-3">=</span> t.<span class="sh-2">utf8CString</span>.<span class="sh-2">count</span>
+<a href="#__codelineno-5-2" id="__codelineno-5-2"></a><span class="sh-3">func</span> <span class="sh-5">editDistanceDP</span>(<span class="sh-5">s</span>: [<span class="sh-2">Character</span>], <span class="sh-5">t</span>: [<span class="sh-2">Character</span>]) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
+<a href="#__codelineno-5-3" id="__codelineno-5-3"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> s.<span class="sh-2">count</span>
+<a href="#__codelineno-5-4" id="__codelineno-5-4"></a>    <span class="sh-3">let</span> m <span class="sh-3">=</span> t.<span class="sh-2">count</span>
 <a href="#__codelineno-5-5" id="__codelineno-5-5"></a>    <span class="sh-3">var</span> dp <span class="sh-3">=</span> <span class="sh-2">Array</span>(<span class="sh-5">repeating</span>: <span class="sh-2">Array</span>(<span class="sh-5">repeating</span>: <span class="sh-2">0</span>, <span class="sh-5">count</span>: m <span class="sh-3">+</span> <span class="sh-2">1</span>), <span class="sh-5">count</span>: n <span class="sh-3">+</span> <span class="sh-2">1</span>)
 <a href="#__codelineno-5-6" id="__codelineno-5-6"></a>    <span class="sh-1">// 状態遷移：先頭行と先頭列</span>
-<a href="#__codelineno-5-7" id="__codelineno-5-7"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> n {
+<a href="#__codelineno-5-7" id="__codelineno-5-7"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (n <span class="sh-3">+</span> <span class="sh-2">1</span>) {
 <a href="#__codelineno-5-8" id="__codelineno-5-8"></a>        dp[i][<span class="sh-2">0</span>] <span class="sh-3">=</span> i
 <a href="#__codelineno-5-9" id="__codelineno-5-9"></a>    }
-<a href="#__codelineno-5-10" id="__codelineno-5-10"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> m {
+<a href="#__codelineno-5-10" id="__codelineno-5-10"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (m <span class="sh-3">+</span> <span class="sh-2">1</span>) {
 <a href="#__codelineno-5-11" id="__codelineno-5-11"></a>        dp[<span class="sh-2">0</span>][j] <span class="sh-3">=</span> j
 <a href="#__codelineno-5-12" id="__codelineno-5-12"></a>    }
 <a href="#__codelineno-5-13" id="__codelineno-5-13"></a>    <span class="sh-1">// 状態遷移：残りの行と列</span>
-<a href="#__codelineno-5-14" id="__codelineno-5-14"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> n {
-<a href="#__codelineno-5-15" id="__codelineno-5-15"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> m {
-<a href="#__codelineno-5-16" id="__codelineno-5-16"></a>            <span class="sh-3">if</span> s.<span class="sh-2">utf8CString</span>[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t.<span class="sh-2">utf8CString</span>[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
+<a href="#__codelineno-5-14" id="__codelineno-5-14"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (n <span class="sh-3">+</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-5-15" id="__codelineno-5-15"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (m <span class="sh-3">+</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-5-16" id="__codelineno-5-16"></a>            <span class="sh-3">if</span> s[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
 <a href="#__codelineno-5-17" id="__codelineno-5-17"></a>                <span class="sh-1">// 2 文字が等しければ、両方とも読み飛ばす</span>
 <a href="#__codelineno-5-18" id="__codelineno-5-18"></a>                dp[i][j] <span class="sh-3">=</span> dp[i <span class="sh-3">-</span> <span class="sh-2">1</span>][j <span class="sh-3">-</span> <span class="sh-2">1</span>]
 <a href="#__codelineno-5-19" id="__codelineno-5-19"></a>            } <span class="sh-3">else</span> {
@@ -2223,20 +2223,20 @@ dp[i, j] = dp[i-1, j-1]
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">edit_distance.rs</span><pre><code class="language-rust"><a href="#__codelineno-9-1" id="__codelineno-9-1"></a><span class="sh-1">/* 編集距離：動的計画法 */</span>
-<a href="#__codelineno-9-2" id="__codelineno-9-2"></a><span class="sh-3">fn</span> <span class="sh-5">edit_distance_dp</span>(s<span class="sh-3">:</span> <span class="sh-3">&amp;str</span>, t<span class="sh-3">:</span> <span class="sh-3">&amp;str</span>) <span class="sh-3">-&gt;</span> <span class="sh-3">i32</span> {
+<a href="#__codelineno-9-2" id="__codelineno-9-2"></a><span class="sh-3">fn</span> <span class="sh-5">edit_distance_dp</span>(s<span class="sh-3">:</span> <span class="sh-3">&amp;</span>[<span class="sh-3">char</span>], t<span class="sh-3">:</span> <span class="sh-3">&amp;</span>[<span class="sh-3">char</span>]) <span class="sh-3">-&gt;</span> <span class="sh-3">i32</span> {
 <a href="#__codelineno-9-3" id="__codelineno-9-3"></a>    <span class="sh-3">let</span> (n, m) <span class="sh-3">=</span> (s<span class="sh-3">.</span><span class="sh-5">len</span>(), t<span class="sh-3">.</span><span class="sh-5">len</span>());
 <a href="#__codelineno-9-4" id="__codelineno-9-4"></a>    <span class="sh-3">let</span> <span class="sh-3">mut</span> dp <span class="sh-3">=</span> <span class="sh-5">vec!</span>[<span class="sh-5">vec!</span>[<span class="sh-2">0</span>; m <span class="sh-3">+</span> <span class="sh-2">1</span>]; n <span class="sh-3">+</span> <span class="sh-2">1</span>];
 <a href="#__codelineno-9-5" id="__codelineno-9-5"></a>    <span class="sh-1">// 状態遷移：先頭行と先頭列</span>
 <a href="#__codelineno-9-6" id="__codelineno-9-6"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>n {
 <a href="#__codelineno-9-7" id="__codelineno-9-7"></a>        dp[i][<span class="sh-2">0</span>] <span class="sh-3">=</span> i <span class="sh-3">as</span> <span class="sh-3">i32</span>;
 <a href="#__codelineno-9-8" id="__codelineno-9-8"></a>    }
-<a href="#__codelineno-9-9" id="__codelineno-9-9"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..</span>m {
+<a href="#__codelineno-9-9" id="__codelineno-9-9"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>m {
 <a href="#__codelineno-9-10" id="__codelineno-9-10"></a>        dp[<span class="sh-2">0</span>][j] <span class="sh-3">=</span> j <span class="sh-3">as</span> <span class="sh-3">i32</span>;
 <a href="#__codelineno-9-11" id="__codelineno-9-11"></a>    }
 <a href="#__codelineno-9-12" id="__codelineno-9-12"></a>    <span class="sh-1">// 状態遷移：残りの行と列</span>
 <a href="#__codelineno-9-13" id="__codelineno-9-13"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>n {
 <a href="#__codelineno-9-14" id="__codelineno-9-14"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>m {
-<a href="#__codelineno-9-15" id="__codelineno-9-15"></a>            <span class="sh-3">if</span> s<span class="sh-3">.</span><span class="sh-5">chars</span>()<span class="sh-3">.</span><span class="sh-5">nth</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>) <span class="sh-3">==</span> t<span class="sh-3">.</span><span class="sh-5">chars</span>()<span class="sh-3">.</span><span class="sh-5">nth</span>(j <span class="sh-3">-</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-9-15" id="__codelineno-9-15"></a>            <span class="sh-3">if</span> s[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
 <a href="#__codelineno-9-16" id="__codelineno-9-16"></a>                <span class="sh-1">// 2 文字が等しければ、両方とも読み飛ばす</span>
 <a href="#__codelineno-9-17" id="__codelineno-9-17"></a>                dp[i][j] <span class="sh-3">=</span> dp[i <span class="sh-3">-</span> <span class="sh-2">1</span>][j <span class="sh-3">-</span> <span class="sh-2">1</span>];
 <a href="#__codelineno-9-18" id="__codelineno-9-18"></a>            } <span class="sh-3">else</span> {
@@ -2280,8 +2280,9 @@ dp[i, j] = dp[i-1, j-1]
 <a href="#__codelineno-10-28" id="__codelineno-10-28"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;=</span> n; i<span class="sh-3">++</span>) {
 <a href="#__codelineno-10-29" id="__codelineno-10-29"></a>        <span class="sh-5">free</span>(<span class="sh-4">dp</span>[i]);
 <a href="#__codelineno-10-30" id="__codelineno-10-30"></a>    }
-<a href="#__codelineno-10-31" id="__codelineno-10-31"></a>    <span class="sh-3">return</span> res;
-<a href="#__codelineno-10-32" id="__codelineno-10-32"></a>}</code></pre></div>
+<a href="#__codelineno-10-31" id="__codelineno-10-31"></a>    <span class="sh-5">free</span>(dp);
+<a href="#__codelineno-10-32" id="__codelineno-10-32"></a>    <span class="sh-3">return</span> res;
+<a href="#__codelineno-10-33" id="__codelineno-10-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">edit_distance.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-11-1" id="__codelineno-11-1"></a><span class="sh-1">/* 編集距離：動的計画法 */</span>
@@ -2545,23 +2546,23 @@ dp[i, j] = dp[i-1, j-1]
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">edit_distance.swift</span><pre><code class="language-swift"><a href="#__codelineno-18-1" id="__codelineno-18-1"></a><span class="sh-1">/* 編集距離：使用メモリを削減した動的計画法 */</span>
-<a href="#__codelineno-18-2" id="__codelineno-18-2"></a><span class="sh-3">func</span> <span class="sh-5">editDistanceDPComp</span>(<span class="sh-5">s</span>: <span class="sh-2">String</span>, <span class="sh-5">t</span>: <span class="sh-2">String</span>) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
-<a href="#__codelineno-18-3" id="__codelineno-18-3"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> s.<span class="sh-2">utf8CString</span>.<span class="sh-2">count</span>
-<a href="#__codelineno-18-4" id="__codelineno-18-4"></a>    <span class="sh-3">let</span> m <span class="sh-3">=</span> t.<span class="sh-2">utf8CString</span>.<span class="sh-2">count</span>
+<a href="#__codelineno-18-2" id="__codelineno-18-2"></a><span class="sh-3">func</span> <span class="sh-5">editDistanceDPComp</span>(<span class="sh-5">s</span>: [<span class="sh-2">Character</span>], <span class="sh-5">t</span>: [<span class="sh-2">Character</span>]) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
+<a href="#__codelineno-18-3" id="__codelineno-18-3"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> s.<span class="sh-2">count</span>
+<a href="#__codelineno-18-4" id="__codelineno-18-4"></a>    <span class="sh-3">let</span> m <span class="sh-3">=</span> t.<span class="sh-2">count</span>
 <a href="#__codelineno-18-5" id="__codelineno-18-5"></a>    <span class="sh-3">var</span> dp <span class="sh-3">=</span> <span class="sh-2">Array</span>(<span class="sh-5">repeating</span>: <span class="sh-2">0</span>, <span class="sh-5">count</span>: m <span class="sh-3">+</span> <span class="sh-2">1</span>)
 <a href="#__codelineno-18-6" id="__codelineno-18-6"></a>    <span class="sh-1">// 状態遷移：先頭行</span>
-<a href="#__codelineno-18-7" id="__codelineno-18-7"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> m {
+<a href="#__codelineno-18-7" id="__codelineno-18-7"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (m <span class="sh-3">+</span> <span class="sh-2">1</span>) {
 <a href="#__codelineno-18-8" id="__codelineno-18-8"></a>        dp[j] <span class="sh-3">=</span> j
 <a href="#__codelineno-18-9" id="__codelineno-18-9"></a>    }
 <a href="#__codelineno-18-10" id="__codelineno-18-10"></a>    <span class="sh-1">// 状態遷移：残りの行</span>
-<a href="#__codelineno-18-11" id="__codelineno-18-11"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> n {
+<a href="#__codelineno-18-11" id="__codelineno-18-11"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (n <span class="sh-3">+</span> <span class="sh-2">1</span>) {
 <a href="#__codelineno-18-12" id="__codelineno-18-12"></a>        <span class="sh-1">// 状態遷移：先頭列</span>
 <a href="#__codelineno-18-13" id="__codelineno-18-13"></a>        <span class="sh-3">var</span> leftup <span class="sh-3">=</span> dp[<span class="sh-2">0</span>] <span class="sh-1">// dp[i-1, j-1] を一時保存する</span>
 <a href="#__codelineno-18-14" id="__codelineno-18-14"></a>        dp[<span class="sh-2">0</span>] <span class="sh-3">=</span> i
 <a href="#__codelineno-18-15" id="__codelineno-18-15"></a>        <span class="sh-1">// 状態遷移：残りの列</span>
-<a href="#__codelineno-18-16" id="__codelineno-18-16"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> m {
+<a href="#__codelineno-18-16" id="__codelineno-18-16"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (m <span class="sh-3">+</span> <span class="sh-2">1</span>) {
 <a href="#__codelineno-18-17" id="__codelineno-18-17"></a>            <span class="sh-3">let</span> temp <span class="sh-3">=</span> dp[j]
-<a href="#__codelineno-18-18" id="__codelineno-18-18"></a>            <span class="sh-3">if</span> s.<span class="sh-2">utf8CString</span>[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t.<span class="sh-2">utf8CString</span>[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
+<a href="#__codelineno-18-18" id="__codelineno-18-18"></a>            <span class="sh-3">if</span> s[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
 <a href="#__codelineno-18-19" id="__codelineno-18-19"></a>                <span class="sh-1">// 2 文字が等しければ、両方とも読み飛ばす</span>
 <a href="#__codelineno-18-20" id="__codelineno-18-20"></a>                dp[j] <span class="sh-3">=</span> leftup
 <a href="#__codelineno-18-21" id="__codelineno-18-21"></a>            } <span class="sh-3">else</span> {
@@ -2668,11 +2669,11 @@ dp[i, j] = dp[i-1, j-1]
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">edit_distance.rs</span><pre><code class="language-rust"><a href="#__codelineno-22-1" id="__codelineno-22-1"></a><span class="sh-1">/* 編集距離：使用メモリを削減した動的計画法 */</span>
-<a href="#__codelineno-22-2" id="__codelineno-22-2"></a><span class="sh-3">fn</span> <span class="sh-5">edit_distance_dp_comp</span>(s<span class="sh-3">:</span> <span class="sh-3">&amp;str</span>, t<span class="sh-3">:</span> <span class="sh-3">&amp;str</span>) <span class="sh-3">-&gt;</span> <span class="sh-3">i32</span> {
+<a href="#__codelineno-22-2" id="__codelineno-22-2"></a><span class="sh-3">fn</span> <span class="sh-5">edit_distance_dp_comp</span>(s<span class="sh-3">:</span> <span class="sh-3">&amp;</span>[<span class="sh-3">char</span>], t<span class="sh-3">:</span> <span class="sh-3">&amp;</span>[<span class="sh-3">char</span>]) <span class="sh-3">-&gt;</span> <span class="sh-3">i32</span> {
 <a href="#__codelineno-22-3" id="__codelineno-22-3"></a>    <span class="sh-3">let</span> (n, m) <span class="sh-3">=</span> (s<span class="sh-3">.</span><span class="sh-5">len</span>(), t<span class="sh-3">.</span><span class="sh-5">len</span>());
 <a href="#__codelineno-22-4" id="__codelineno-22-4"></a>    <span class="sh-3">let</span> <span class="sh-3">mut</span> dp <span class="sh-3">=</span> <span class="sh-5">vec!</span>[<span class="sh-2">0</span>; m <span class="sh-3">+</span> <span class="sh-2">1</span>];
 <a href="#__codelineno-22-5" id="__codelineno-22-5"></a>    <span class="sh-1">// 状態遷移：先頭行</span>
-<a href="#__codelineno-22-6" id="__codelineno-22-6"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..</span>m {
+<a href="#__codelineno-22-6" id="__codelineno-22-6"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>m {
 <a href="#__codelineno-22-7" id="__codelineno-22-7"></a>        dp[j] <span class="sh-3">=</span> j <span class="sh-3">as</span> <span class="sh-3">i32</span>;
 <a href="#__codelineno-22-8" id="__codelineno-22-8"></a>    }
 <a href="#__codelineno-22-9" id="__codelineno-22-9"></a>    <span class="sh-1">// 状態遷移：残りの行</span>
@@ -2683,7 +2684,7 @@ dp[i, j] = dp[i-1, j-1]
 <a href="#__codelineno-22-14" id="__codelineno-22-14"></a>        <span class="sh-1">// 状態遷移：残りの列</span>
 <a href="#__codelineno-22-15" id="__codelineno-22-15"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>m {
 <a href="#__codelineno-22-16" id="__codelineno-22-16"></a>            <span class="sh-3">let</span> temp <span class="sh-3">=</span> dp[j];
-<a href="#__codelineno-22-17" id="__codelineno-22-17"></a>            <span class="sh-3">if</span> s<span class="sh-3">.</span><span class="sh-5">chars</span>()<span class="sh-3">.</span><span class="sh-5">nth</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>) <span class="sh-3">==</span> t<span class="sh-3">.</span><span class="sh-5">chars</span>()<span class="sh-3">.</span><span class="sh-5">nth</span>(j <span class="sh-3">-</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-22-17" id="__codelineno-22-17"></a>            <span class="sh-3">if</span> s[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
 <a href="#__codelineno-22-18" id="__codelineno-22-18"></a>                <span class="sh-1">// 2 文字が等しければ、両方とも読み飛ばす</span>
 <a href="#__codelineno-22-19" id="__codelineno-22-19"></a>                dp[j] <span class="sh-3">=</span> leftup;
 <a href="#__codelineno-22-20" id="__codelineno-22-20"></a>            } <span class="sh-3">else</span> {
@@ -2797,7 +2798,23 @@ dp[i, j] = dp[i-1, j-1]
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="フッター" class="md-footer__inner md-grid">
+<nav aria-label="フッター" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="未読に戻す" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="このブラウザに保存されたすべての言語の読書履歴を消去しますか？この操作は取り消せません。" hidden="" type="button">読書履歴を消去</button>
+</template>
 <!-- Link to previous page -->
 <a aria-label="前: 14.5   個数制限なしナップサック問題" class="md-footer__link md-footer__link--prev" href="../unbounded_knapsack_problem/" rel="prev">
 <div class="md-footer__button md-icon">
@@ -2828,7 +2845,6 @@ dp[i, j] = dp[i-1, j-1]
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">ご意見、ご質問、ご提案をコメント欄にお寄せください。</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="ja" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -2912,6 +2928,7 @@ dp[i, j] = dp[i-1, j-1]
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.196948135a4269c18233e33e47fd4bec6b98a7ae38264d86305fc24707a64a8d.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

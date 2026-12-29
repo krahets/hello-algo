@@ -2145,9 +2145,17 @@
 </ol>
 <h3 id="2-cc">2.   C/C++ 环境<a class="headerlink" href="#2-cc" title="Permanent link">¶</a></h3>
 <ol>
-<li>Windows 系统需要安装 <a href="https://sourceforge.net/projects/mingw-w64/files/">MinGW</a>（<a href="https://blog.csdn.net/qq_33698226/article/details/129031241">配置教程</a>）；macOS 自带 Clang ，无须安装。</li>
-<li>在 VS Code 的插件市场中搜索 <code>c++</code> ，安装 C/C++ Extension Pack 。</li>
-<li>（可选）打开 Settings 页面，搜索 <code>Clang_format_fallback Style</code> 代码格式化选项，设置为 <code>{ BasedOnStyle: Microsoft, BreakBeforeBraces: Attach }</code> 。</li>
+<li>
+<p>安装支持 C++20 的编译器。</p>
+<ul>
+<li>Windows 按照 <a href="https://code.visualstudio.com/docs/cpp/config-mingw#_installing-the-mingw-w64-toolchain">VS Code 官方教程</a> 安装 MinGW-w64。</li>
+<li>macOS 在终端执行 <code>xcode-select --install</code>。</li>
+<li>Ubuntu 在终端执行 <code>sudo apt install build-essential</code>。</li>
+</ul>
+</li>
+<li>
+<p>在 VS Code 的扩展市场中搜索 <code>C/C++</code>，安装 Microsoft 提供的 C/C++ 扩展。</p>
+</li>
 </ol>
 <h3 id="3-java">3.   Java 环境<a class="headerlink" href="#3-java" title="Permanent link">¶</a></h3>
 <ol>
@@ -2195,9 +2203,25 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="页脚" class="md-footer__inner md-grid">
+<nav aria-label="页脚" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="标为未读" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="清空此浏览器中所有语言版本的阅读记录？此操作无法撤销。" hidden="" type="button">清空阅读记录</button>
+</template>
 <!-- Link to previous page -->
-<a aria-label="上一页: 第 16 章 &amp;nbsp; 附录" class="md-footer__link md-footer__link--prev" href="../" rel="prev">
+<a aria-label="上一页: 第 16 章   附录" class="md-footer__link md-footer__link--prev" href="../" rel="prev">
 <div class="md-footer__button md-icon">
 <svg class="lucide lucide-arrow-left" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 19-7-7 7-7M19 12H5"></path></svg>
 </div>
@@ -2211,7 +2235,7 @@
 </div>
 </a>
 <!-- Link to next page -->
-<a aria-label="下一页: 16.2 &amp;nbsp; 一起参与创作" class="md-footer__link md-footer__link--next" href="../contribution/" rel="next">
+<a aria-label="下一页: 16.2   一起参与创作" class="md-footer__link md-footer__link--next" href="../contribution/" rel="next">
 <div class="md-footer__title">
 <span class="md-footer__direction">
         下一页
@@ -2226,7 +2250,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">欢迎在评论区留下你的见解、问题或建议</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="zh-CN" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -2310,6 +2333,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.6f4972e2734696ae5db73d8a4519c97cb12bcd8dba6192f9adc6542843c26b53.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

@@ -2090,7 +2090,7 @@
 <a href="#__codelineno-1-15" id="__codelineno-1-15"></a>        res.<span class="sh-5">push_back</span>(vet);<span class="sh-1"> // 记录访问顶点</span>
 <a href="#__codelineno-1-16" id="__codelineno-1-16"></a><span class="sh-1">        // 遍历该顶点的所有邻接顶点</span>
 <a href="#__codelineno-1-17" id="__codelineno-1-17"></a>        <span class="sh-3">for</span> (<span class="sh-3">auto</span> adjVet : graph.adjList[vet]) {
-<a href="#__codelineno-1-18" id="__codelineno-1-18"></a>            <span class="sh-3">if</span> (visited.<span class="sh-5">count</span>(adjVet))
+<a href="#__codelineno-1-18" id="__codelineno-1-18"></a>            <span class="sh-3">if</span> (visited.<span class="sh-5">contains</span>(adjVet))
 <a href="#__codelineno-1-19" id="__codelineno-1-19"></a>                <span class="sh-3">continue</span>;<span class="sh-1">            // 跳过已被访问的顶点</span>
 <a href="#__codelineno-1-20" id="__codelineno-1-20"></a>            que.<span class="sh-5">push</span>(adjVet);<span class="sh-1">        // 只入队未访问的顶点</span>
 <a href="#__codelineno-1-21" id="__codelineno-1-21"></a>            visited.<span class="sh-5">emplace</span>(adjVet);<span class="sh-1"> // 标记该顶点已被访问</span>
@@ -2545,7 +2545,7 @@
 <a href="#__codelineno-14-4" id="__codelineno-14-4"></a>    visited.<span class="sh-5">emplace</span>(vet);<span class="sh-1"> // 标记该顶点已被访问</span>
 <a href="#__codelineno-14-5" id="__codelineno-14-5"></a><span class="sh-1">    // 遍历该顶点的所有邻接顶点</span>
 <a href="#__codelineno-14-6" id="__codelineno-14-6"></a>    <span class="sh-3">for</span> (<span class="sh-4">Vertex</span> <span class="sh-3">*</span>adjVet : graph.adjList[vet]) {
-<a href="#__codelineno-14-7" id="__codelineno-14-7"></a>        <span class="sh-3">if</span> (visited.<span class="sh-5">count</span>(adjVet))
+<a href="#__codelineno-14-7" id="__codelineno-14-7"></a>        <span class="sh-3">if</span> (visited.<span class="sh-5">contains</span>(adjVet))
 <a href="#__codelineno-14-8" id="__codelineno-14-8"></a>            <span class="sh-3">continue</span>;<span class="sh-1"> // 跳过已被访问的顶点</span>
 <a href="#__codelineno-14-9" id="__codelineno-14-9"></a><span class="sh-1">        // 递归访问邻接顶点</span>
 <a href="#__codelineno-14-10" id="__codelineno-14-10"></a>        <span class="sh-5">dfs</span>(graph, visited, res, adjVet);
@@ -2617,7 +2617,7 @@
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">graph_dfs.go</span><pre><code class="language-go"><a href="#__codelineno-17-1" id="__codelineno-17-1"></a><span class="sh-1">/* 深度优先遍历辅助函数 */</span>
 <a href="#__codelineno-17-2" id="__codelineno-17-2"></a><span class="sh-3">func</span> <span class="sh-5">dfs</span>(<span class="sh-4">g</span> <span class="sh-3">*</span><span class="sh-4">graphAdjList</span>, <span class="sh-4">visited</span> <span class="sh-3">map</span>[<span class="sh-4">Vertex</span>]<span class="sh-3">struct</span>{}, <span class="sh-4">res</span> <span class="sh-3">*</span>[]<span class="sh-4">Vertex</span>, <span class="sh-4">vet</span> <span class="sh-4">Vertex</span>) {
-<a href="#__codelineno-17-3" id="__codelineno-17-3"></a>    <span class="sh-1">// append 操作会返回新的的引用，必须让原引用重新赋值为新slice的引用</span>
+<a href="#__codelineno-17-3" id="__codelineno-17-3"></a>    <span class="sh-1">// append 操作会返回新的引用，必须让原引用重新赋值为新slice的引用</span>
 <a href="#__codelineno-17-4" id="__codelineno-17-4"></a>    <span class="sh-3">*</span>res <span class="sh-3">=</span> <span class="sh-5">append</span>(<span class="sh-3">*</span>res, vet)
 <a href="#__codelineno-17-5" id="__codelineno-17-5"></a>    visited[vet] <span class="sh-3">=</span> <span class="sh-3">struct</span>{}{}
 <a href="#__codelineno-17-6" id="__codelineno-17-6"></a>    <span class="sh-1">// 遍历该顶点的所有邻接顶点</span>
@@ -2935,9 +2935,25 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="页脚" class="md-footer__inner md-grid">
+<nav aria-label="页脚" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="标为未读" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="清空此浏览器中所有语言版本的阅读记录？此操作无法撤销。" hidden="" type="button">清空阅读记录</button>
+</template>
 <!-- Link to previous page -->
-<a aria-label="上一页: 9.2 &amp;nbsp; 图基础操作" class="md-footer__link md-footer__link--prev" href="../graph_operations/" rel="prev">
+<a aria-label="上一页: 9.2   图基础操作" class="md-footer__link md-footer__link--prev" href="../graph_operations/" rel="prev">
 <div class="md-footer__button md-icon">
 <svg class="lucide lucide-arrow-left" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 19-7-7 7-7M19 12H5"></path></svg>
 </div>
@@ -2951,7 +2967,7 @@
 </div>
 </a>
 <!-- Link to next page -->
-<a aria-label="下一页: 9.4 &amp;nbsp; 小结" class="md-footer__link md-footer__link--next" href="../summary/" rel="next">
+<a aria-label="下一页: 9.4   小结" class="md-footer__link md-footer__link--next" href="../summary/" rel="next">
 <div class="md-footer__title">
 <span class="md-footer__direction">
         下一页
@@ -2966,7 +2982,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">欢迎在评论区留下你的见解、问题或建议</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="zh-CN" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -3050,6 +3065,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.6f4972e2734696ae5db73d8a4519c97cb12bcd8dba6192f9adc6542843c26b53.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

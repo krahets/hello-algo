@@ -2016,8 +2016,9 @@
 <a href="#__codelineno-1-27" id="__codelineno-1-27"></a>    <span class="sh-5">hash</span> <span class="sh-3">=</span> <span class="sh-2">0</span>
 <a href="#__codelineno-1-28" id="__codelineno-1-28"></a>    modulus <span class="sh-3">=</span> <span class="sh-2">1000000007</span>
 <a href="#__codelineno-1-29" id="__codelineno-1-29"></a>    <span class="sh-3">for</span> c <span class="sh-3">in</span> key:
-<a href="#__codelineno-1-30" id="__codelineno-1-30"></a>        <span class="sh-5">hash</span> <span class="sh-3">=</span> (<span class="sh-5">hash</span> <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">^</span> (<span class="sh-5">hash</span> <span class="sh-3">&gt;&gt;</span> <span class="sh-2">28</span>) <span class="sh-3">^</span> <span class="sh-5">ord</span>(c)
-<a href="#__codelineno-1-31" id="__codelineno-1-31"></a>    <span class="sh-3">return</span> <span class="sh-5">hash</span> <span class="sh-3">%</span> modulus</code></pre></div>
+<a href="#__codelineno-1-30" id="__codelineno-1-30"></a>        <span class="sh-5">hash</span> <span class="sh-3">=</span> ((<span class="sh-5">hash</span> <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">|</span> (<span class="sh-5">hash</span> <span class="sh-3">&gt;&gt;</span> <span class="sh-2">28</span>)) <span class="sh-3">&amp;</span> <span class="sh-3">0x</span><span class="sh-2">FFFFFFFF</span>
+<a href="#__codelineno-1-31" id="__codelineno-1-31"></a>        <span class="sh-5">hash</span> <span class="sh-3">=</span> (<span class="sh-5">hash</span> <span class="sh-3">^</span> <span class="sh-5">ord</span>(c)) <span class="sh-3">%</span> modulus
+<a href="#__codelineno-1-32" id="__codelineno-1-32"></a>    <span class="sh-3">return</span> <span class="sh-5">hash</span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">simple_hash.cpp</span><pre><code class="language-cpp"><a href="#__codelineno-2-1" id="__codelineno-2-1"></a><span class="sh-1">/* Additive hashing */</span>
@@ -2047,18 +2048,19 @@
 <a href="#__codelineno-2-25" id="__codelineno-2-25"></a>    <span class="sh-3">for</span> (<span class="sh-3">unsigned</span> <span class="sh-3">char</span> c : key) {
 <a href="#__codelineno-2-26" id="__codelineno-2-26"></a>        hash <span class="sh-3">^=</span> (<span class="sh-3">int</span>)c;
 <a href="#__codelineno-2-27" id="__codelineno-2-27"></a>    }
-<a href="#__codelineno-2-28" id="__codelineno-2-28"></a>    <span class="sh-3">return</span> hash <span class="sh-3">&amp;</span> MODULUS;
+<a href="#__codelineno-2-28" id="__codelineno-2-28"></a>    <span class="sh-3">return</span> hash <span class="sh-3">%</span> MODULUS;
 <a href="#__codelineno-2-29" id="__codelineno-2-29"></a>}
 <a href="#__codelineno-2-30" id="__codelineno-2-30"></a>
 <a href="#__codelineno-2-31" id="__codelineno-2-31"></a><span class="sh-1">/* Rotation hashing */</span>
 <a href="#__codelineno-2-32" id="__codelineno-2-32"></a><span class="sh-3">int</span> <span class="sh-5">rotHash</span>(<span class="sh-4">string</span> <span class="sh-4">key</span>) {
-<a href="#__codelineno-2-33" id="__codelineno-2-33"></a>    <span class="sh-3">long</span> <span class="sh-3">long</span> hash <span class="sh-3">=</span> <span class="sh-2">0</span>;
+<a href="#__codelineno-2-33" id="__codelineno-2-33"></a>    <span class="sh-4">std</span>::<span class="sh-3">uint32_t</span> hash <span class="sh-3">=</span> <span class="sh-2">0</span>;
 <a href="#__codelineno-2-34" id="__codelineno-2-34"></a>    <span class="sh-3">const</span> <span class="sh-3">int</span> MODULUS <span class="sh-3">=</span> <span class="sh-2">1000000007</span>;
 <a href="#__codelineno-2-35" id="__codelineno-2-35"></a>    <span class="sh-3">for</span> (<span class="sh-3">unsigned</span> <span class="sh-3">char</span> c : key) {
-<a href="#__codelineno-2-36" id="__codelineno-2-36"></a>        hash <span class="sh-3">=</span> ((hash <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">^</span> (hash <span class="sh-3">&gt;&gt;</span> <span class="sh-2">28</span>) <span class="sh-3">^</span> (<span class="sh-3">int</span>)c) <span class="sh-3">%</span> MODULUS;
-<a href="#__codelineno-2-37" id="__codelineno-2-37"></a>    }
-<a href="#__codelineno-2-38" id="__codelineno-2-38"></a>    <span class="sh-3">return</span> (<span class="sh-3">int</span>)hash;
-<a href="#__codelineno-2-39" id="__codelineno-2-39"></a>}</code></pre></div>
+<a href="#__codelineno-2-36" id="__codelineno-2-36"></a>        hash <span class="sh-3">=</span> <span class="sh-4">std</span>::<span class="sh-5">rotl</span>(hash, <span class="sh-2">4</span>);
+<a href="#__codelineno-2-37" id="__codelineno-2-37"></a>        hash <span class="sh-3">=</span> (hash <span class="sh-3">^</span> c) <span class="sh-3">%</span> MODULUS;
+<a href="#__codelineno-2-38" id="__codelineno-2-38"></a>    }
+<a href="#__codelineno-2-39" id="__codelineno-2-39"></a>    <span class="sh-3">return</span> (<span class="sh-3">int</span>)hash;
+<a href="#__codelineno-2-40" id="__codelineno-2-40"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">simple_hash.java</span><pre><code class="language-java"><a href="#__codelineno-3-1" id="__codelineno-3-1"></a><span class="sh-1">/* Additive hashing */</span>
@@ -2088,18 +2090,19 @@
 <a href="#__codelineno-3-25" id="__codelineno-3-25"></a>    <span class="sh-3">for</span> (<span class="sh-3">char</span><span class="sh-4"> </span>c<span class="sh-4"> </span><span class="sh-3">:</span> key.<span class="sh-5">toCharArray</span>()) {
 <a href="#__codelineno-3-26" id="__codelineno-3-26"></a>        hash <span class="sh-3">^=</span> (<span class="sh-3">int</span>) c;
 <a href="#__codelineno-3-27" id="__codelineno-3-27"></a>    }
-<a href="#__codelineno-3-28" id="__codelineno-3-28"></a>    <span class="sh-3">return</span> hash <span class="sh-3">&amp;</span> MODULUS;
+<a href="#__codelineno-3-28" id="__codelineno-3-28"></a>    <span class="sh-3">return</span> hash <span class="sh-3">%</span> MODULUS;
 <a href="#__codelineno-3-29" id="__codelineno-3-29"></a>}
 <a href="#__codelineno-3-30" id="__codelineno-3-30"></a>
 <a href="#__codelineno-3-31" id="__codelineno-3-31"></a><span class="sh-1">/* Rotation hashing */</span>
 <a href="#__codelineno-3-32" id="__codelineno-3-32"></a><span class="sh-3">int</span> <span class="sh-5">rotHash</span>(String key) {
-<a href="#__codelineno-3-33" id="__codelineno-3-33"></a>    <span class="sh-3">long</span><span class="sh-4"> </span>hash<span class="sh-4"> </span><span class="sh-3">=</span> <span class="sh-2">0</span>;
+<a href="#__codelineno-3-33" id="__codelineno-3-33"></a>    <span class="sh-3">int</span><span class="sh-4"> </span>hash<span class="sh-4"> </span><span class="sh-3">=</span> <span class="sh-2">0</span>;
 <a href="#__codelineno-3-34" id="__codelineno-3-34"></a>    <span class="sh-3">final</span> <span class="sh-3">int</span><span class="sh-4"> </span>MODULUS<span class="sh-4"> </span><span class="sh-3">=</span> <span class="sh-2">1000000007</span>;
 <a href="#__codelineno-3-35" id="__codelineno-3-35"></a>    <span class="sh-3">for</span> (<span class="sh-3">char</span><span class="sh-4"> </span>c<span class="sh-4"> </span><span class="sh-3">:</span> key.<span class="sh-5">toCharArray</span>()) {
-<a href="#__codelineno-3-36" id="__codelineno-3-36"></a>        hash <span class="sh-3">=</span> ((hash <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">^</span> (hash <span class="sh-3">&gt;&gt;</span> <span class="sh-2">28</span>) <span class="sh-3">^</span> (<span class="sh-3">int</span>) c) <span class="sh-3">%</span> MODULUS;
-<a href="#__codelineno-3-37" id="__codelineno-3-37"></a>    }
-<a href="#__codelineno-3-38" id="__codelineno-3-38"></a>    <span class="sh-3">return</span> (<span class="sh-3">int</span>) hash;
-<a href="#__codelineno-3-39" id="__codelineno-3-39"></a>}</code></pre></div>
+<a href="#__codelineno-3-36" id="__codelineno-3-36"></a>        hash <span class="sh-3">=</span> Integer.<span class="sh-5">rotateLeft</span>(hash, <span class="sh-2">4</span>);
+<a href="#__codelineno-3-37" id="__codelineno-3-37"></a>        hash <span class="sh-3">=</span> Integer.<span class="sh-5">remainderUnsigned</span>(hash <span class="sh-3">^</span> c, MODULUS);
+<a href="#__codelineno-3-38" id="__codelineno-3-38"></a>    }
+<a href="#__codelineno-3-39" id="__codelineno-3-39"></a>    <span class="sh-3">return</span> hash;
+<a href="#__codelineno-3-40" id="__codelineno-3-40"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">simple_hash.cs</span><pre><code class="language-csharp"><a href="#__codelineno-4-1" id="__codelineno-4-1"></a><span class="sh-1">/* Additive hashing */</span>
@@ -2129,15 +2132,15 @@
 <a href="#__codelineno-4-25" id="__codelineno-4-25"></a>    <span class="sh-3">foreach</span> (<span class="sh-3">char</span> <span class="sh-4">c</span> <span class="sh-3">in</span> key) {
 <a href="#__codelineno-4-26" id="__codelineno-4-26"></a>        hash <span class="sh-3">^=</span> c;
 <a href="#__codelineno-4-27" id="__codelineno-4-27"></a>    }
-<a href="#__codelineno-4-28" id="__codelineno-4-28"></a>    <span class="sh-3">return</span> hash <span class="sh-3">&amp;</span> MODULUS;
+<a href="#__codelineno-4-28" id="__codelineno-4-28"></a>    <span class="sh-3">return</span> hash <span class="sh-3">%</span> MODULUS;
 <a href="#__codelineno-4-29" id="__codelineno-4-29"></a>}
 <a href="#__codelineno-4-30" id="__codelineno-4-30"></a>
 <a href="#__codelineno-4-31" id="__codelineno-4-31"></a><span class="sh-1">/* Rotation hashing */</span>
 <a href="#__codelineno-4-32" id="__codelineno-4-32"></a><span class="sh-3">int</span> <span class="sh-5">RotHash</span>(<span class="sh-3">string</span> <span class="sh-4">key</span>) {
-<a href="#__codelineno-4-33" id="__codelineno-4-33"></a>    <span class="sh-3">long</span> <span class="sh-4">hash</span> <span class="sh-3">=</span> <span class="sh-2">0</span>;
-<a href="#__codelineno-4-34" id="__codelineno-4-34"></a>    <span class="sh-3">const</span> <span class="sh-3">int</span> <span class="sh-4">MODULUS</span> <span class="sh-3">=</span> <span class="sh-2">1000000007</span>;
+<a href="#__codelineno-4-33" id="__codelineno-4-33"></a>    <span class="sh-3">uint</span> <span class="sh-4">hash</span> <span class="sh-3">=</span> <span class="sh-2">0</span>;
+<a href="#__codelineno-4-34" id="__codelineno-4-34"></a>    <span class="sh-3">const</span> <span class="sh-3">uint</span> <span class="sh-4">MODULUS</span> <span class="sh-3">=</span> <span class="sh-2">1000000007</span>;
 <a href="#__codelineno-4-35" id="__codelineno-4-35"></a>    <span class="sh-3">foreach</span> (<span class="sh-3">char</span> <span class="sh-4">c</span> <span class="sh-3">in</span> key) {
-<a href="#__codelineno-4-36" id="__codelineno-4-36"></a>        hash <span class="sh-3">=</span> ((hash <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">^</span> (hash <span class="sh-3">&gt;&gt;</span> <span class="sh-2">28</span>) <span class="sh-3">^</span> c) <span class="sh-3">%</span> MODULUS;
+<a href="#__codelineno-4-36" id="__codelineno-4-36"></a>        hash <span class="sh-3">=</span> (<span class="sh-3">uint</span>.<span class="sh-5">RotateLeft</span>(hash, <span class="sh-2">4</span>) <span class="sh-3">^</span> c) <span class="sh-3">%</span> MODULUS;
 <a href="#__codelineno-4-37" id="__codelineno-4-37"></a>    }
 <a href="#__codelineno-4-38" id="__codelineno-4-38"></a>    <span class="sh-3">return</span> (<span class="sh-3">int</span>)hash;
 <a href="#__codelineno-4-39" id="__codelineno-4-39"></a>}</code></pre></div>
@@ -2172,73 +2175,62 @@
 <a href="#__codelineno-5-27" id="__codelineno-5-27"></a>    hash <span class="sh-3">:=</span> <span class="sh-2">0</span>
 <a href="#__codelineno-5-28" id="__codelineno-5-28"></a>    modulus <span class="sh-3">:=</span> <span class="sh-2">1000000007</span>
 <a href="#__codelineno-5-29" id="__codelineno-5-29"></a>    <span class="sh-3">for</span> _, b <span class="sh-3">:=</span> <span class="sh-3">range</span> []<span class="sh-3">byte</span>(key) {
-<a href="#__codelineno-5-30" id="__codelineno-5-30"></a>        fmt.<span class="sh-5">Println</span>(<span class="sh-3">int</span>(b))
-<a href="#__codelineno-5-31" id="__codelineno-5-31"></a>        hash <span class="sh-3">^=</span> <span class="sh-3">int</span>(b)
-<a href="#__codelineno-5-32" id="__codelineno-5-32"></a>        hash <span class="sh-3">=</span> (<span class="sh-2">31</span><span class="sh-3">*</span>hash <span class="sh-3">+</span> <span class="sh-3">int</span>(b)) <span class="sh-3">%</span> modulus
-<a href="#__codelineno-5-33" id="__codelineno-5-33"></a>    }
-<a href="#__codelineno-5-34" id="__codelineno-5-34"></a>    <span class="sh-3">return</span> hash <span class="sh-3">&amp;</span> modulus
-<a href="#__codelineno-5-35" id="__codelineno-5-35"></a>}
-<a href="#__codelineno-5-36" id="__codelineno-5-36"></a>
-<a href="#__codelineno-5-37" id="__codelineno-5-37"></a><span class="sh-1">/* Rotation hashing */</span>
-<a href="#__codelineno-5-38" id="__codelineno-5-38"></a><span class="sh-3">func</span> <span class="sh-5">rotHash</span>(<span class="sh-4">key</span> <span class="sh-3">string</span>) <span class="sh-3">int</span> {
-<a href="#__codelineno-5-39" id="__codelineno-5-39"></a>    <span class="sh-3">var</span> hash <span class="sh-3">int64</span>
-<a href="#__codelineno-5-40" id="__codelineno-5-40"></a>    <span class="sh-3">var</span> modulus <span class="sh-3">int64</span>
-<a href="#__codelineno-5-41" id="__codelineno-5-41"></a>
-<a href="#__codelineno-5-42" id="__codelineno-5-42"></a>    modulus <span class="sh-3">=</span> <span class="sh-2">1000000007</span>
-<a href="#__codelineno-5-43" id="__codelineno-5-43"></a>    <span class="sh-3">for</span> _, b <span class="sh-3">:=</span> <span class="sh-3">range</span> []<span class="sh-3">byte</span>(key) {
-<a href="#__codelineno-5-44" id="__codelineno-5-44"></a>        hash <span class="sh-3">=</span> ((hash <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">^</span> (hash <span class="sh-3">&gt;&gt;</span> <span class="sh-2">28</span>) <span class="sh-3">^</span> <span class="sh-3">int64</span>(b)) <span class="sh-3">%</span> modulus
-<a href="#__codelineno-5-45" id="__codelineno-5-45"></a>    }
-<a href="#__codelineno-5-46" id="__codelineno-5-46"></a>    <span class="sh-3">return</span> <span class="sh-3">int</span>(hash)
-<a href="#__codelineno-5-47" id="__codelineno-5-47"></a>}</code></pre></div>
+<a href="#__codelineno-5-30" id="__codelineno-5-30"></a>        hash <span class="sh-3">^=</span> <span class="sh-3">int</span>(b)
+<a href="#__codelineno-5-31" id="__codelineno-5-31"></a>    }
+<a href="#__codelineno-5-32" id="__codelineno-5-32"></a>    <span class="sh-3">return</span> hash <span class="sh-3">%</span> modulus
+<a href="#__codelineno-5-33" id="__codelineno-5-33"></a>}
+<a href="#__codelineno-5-34" id="__codelineno-5-34"></a>
+<a href="#__codelineno-5-35" id="__codelineno-5-35"></a><span class="sh-1">/* Rotation hashing */</span>
+<a href="#__codelineno-5-36" id="__codelineno-5-36"></a><span class="sh-3">func</span> <span class="sh-5">rotHash</span>(<span class="sh-4">key</span> <span class="sh-3">string</span>) <span class="sh-3">int</span> {
+<a href="#__codelineno-5-37" id="__codelineno-5-37"></a>    <span class="sh-3">var</span> hash <span class="sh-3">uint32</span>
+<a href="#__codelineno-5-38" id="__codelineno-5-38"></a>    <span class="sh-3">const</span> <span class="sh-2">modulus</span> <span class="sh-3">=</span> <span class="sh-2">1000000007</span>
+<a href="#__codelineno-5-39" id="__codelineno-5-39"></a>    <span class="sh-3">for</span> _, b <span class="sh-3">:=</span> <span class="sh-3">range</span> []<span class="sh-3">byte</span>(key) {
+<a href="#__codelineno-5-40" id="__codelineno-5-40"></a>        hash <span class="sh-3">=</span> (bits.<span class="sh-5">RotateLeft32</span>(hash, <span class="sh-2">4</span>) <span class="sh-3">^</span> <span class="sh-3">uint32</span>(b)) <span class="sh-3">%</span> modulus
+<a href="#__codelineno-5-41" id="__codelineno-5-41"></a>    }
+<a href="#__codelineno-5-42" id="__codelineno-5-42"></a>    <span class="sh-3">return</span> <span class="sh-3">int</span>(hash)
+<a href="#__codelineno-5-43" id="__codelineno-5-43"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">simple_hash.swift</span><pre><code class="language-swift"><a href="#__codelineno-6-1" id="__codelineno-6-1"></a><span class="sh-1">/* Additive hashing */</span>
 <a href="#__codelineno-6-2" id="__codelineno-6-2"></a><span class="sh-3">func</span> <span class="sh-5">addHash</span>(<span class="sh-5">key</span>: <span class="sh-2">String</span>) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
 <a href="#__codelineno-6-3" id="__codelineno-6-3"></a>    <span class="sh-3">var</span> hash <span class="sh-3">=</span> <span class="sh-2">0</span>
 <a href="#__codelineno-6-4" id="__codelineno-6-4"></a>    <span class="sh-3">let</span> MODULUS <span class="sh-3">=</span> <span class="sh-2">1_000_000_007</span>
-<a href="#__codelineno-6-5" id="__codelineno-6-5"></a>    <span class="sh-3">for</span> c <span class="sh-3">in</span> key {
-<a href="#__codelineno-6-6" id="__codelineno-6-6"></a>        <span class="sh-3">for</span> scalar <span class="sh-3">in</span> c.<span class="sh-2">unicodeScalars</span> {
-<a href="#__codelineno-6-7" id="__codelineno-6-7"></a>            hash <span class="sh-3">=</span> (hash <span class="sh-3">+</span> <span class="sh-2">Int</span>(scalar.<span class="sh-2">value</span>)) <span class="sh-3">%</span> MODULUS
-<a href="#__codelineno-6-8" id="__codelineno-6-8"></a>        }
-<a href="#__codelineno-6-9" id="__codelineno-6-9"></a>    }
-<a href="#__codelineno-6-10" id="__codelineno-6-10"></a>    <span class="sh-3">return</span> hash
-<a href="#__codelineno-6-11" id="__codelineno-6-11"></a>}
-<a href="#__codelineno-6-12" id="__codelineno-6-12"></a>
-<a href="#__codelineno-6-13" id="__codelineno-6-13"></a><span class="sh-1">/* Multiplicative hashing */</span>
-<a href="#__codelineno-6-14" id="__codelineno-6-14"></a><span class="sh-3">func</span> <span class="sh-5">mulHash</span>(<span class="sh-5">key</span>: <span class="sh-2">String</span>) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
-<a href="#__codelineno-6-15" id="__codelineno-6-15"></a>    <span class="sh-3">var</span> hash <span class="sh-3">=</span> <span class="sh-2">0</span>
-<a href="#__codelineno-6-16" id="__codelineno-6-16"></a>    <span class="sh-3">let</span> MODULUS <span class="sh-3">=</span> <span class="sh-2">1_000_000_007</span>
-<a href="#__codelineno-6-17" id="__codelineno-6-17"></a>    <span class="sh-3">for</span> c <span class="sh-3">in</span> key {
-<a href="#__codelineno-6-18" id="__codelineno-6-18"></a>        <span class="sh-3">for</span> scalar <span class="sh-3">in</span> c.<span class="sh-2">unicodeScalars</span> {
-<a href="#__codelineno-6-19" id="__codelineno-6-19"></a>            hash <span class="sh-3">=</span> (<span class="sh-2">31</span> <span class="sh-3">*</span> hash <span class="sh-3">+</span> <span class="sh-2">Int</span>(scalar.<span class="sh-2">value</span>)) <span class="sh-3">%</span> MODULUS
-<a href="#__codelineno-6-20" id="__codelineno-6-20"></a>        }
-<a href="#__codelineno-6-21" id="__codelineno-6-21"></a>    }
-<a href="#__codelineno-6-22" id="__codelineno-6-22"></a>    <span class="sh-3">return</span> hash
-<a href="#__codelineno-6-23" id="__codelineno-6-23"></a>}
-<a href="#__codelineno-6-24" id="__codelineno-6-24"></a>
-<a href="#__codelineno-6-25" id="__codelineno-6-25"></a><span class="sh-1">/* XOR hashing */</span>
-<a href="#__codelineno-6-26" id="__codelineno-6-26"></a><span class="sh-3">func</span> <span class="sh-5">xorHash</span>(<span class="sh-5">key</span>: <span class="sh-2">String</span>) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
-<a href="#__codelineno-6-27" id="__codelineno-6-27"></a>    <span class="sh-3">var</span> hash <span class="sh-3">=</span> <span class="sh-2">0</span>
-<a href="#__codelineno-6-28" id="__codelineno-6-28"></a>    <span class="sh-3">let</span> MODULUS <span class="sh-3">=</span> <span class="sh-2">1_000_000_007</span>
-<a href="#__codelineno-6-29" id="__codelineno-6-29"></a>    <span class="sh-3">for</span> c <span class="sh-3">in</span> key {
-<a href="#__codelineno-6-30" id="__codelineno-6-30"></a>        <span class="sh-3">for</span> scalar <span class="sh-3">in</span> c.<span class="sh-2">unicodeScalars</span> {
-<a href="#__codelineno-6-31" id="__codelineno-6-31"></a>            hash <span class="sh-3">^=</span> <span class="sh-2">Int</span>(scalar.<span class="sh-2">value</span>)
-<a href="#__codelineno-6-32" id="__codelineno-6-32"></a>        }
-<a href="#__codelineno-6-33" id="__codelineno-6-33"></a>    }
-<a href="#__codelineno-6-34" id="__codelineno-6-34"></a>    <span class="sh-3">return</span> hash <span class="sh-3">&amp;</span> MODULUS
-<a href="#__codelineno-6-35" id="__codelineno-6-35"></a>}
-<a href="#__codelineno-6-36" id="__codelineno-6-36"></a>
-<a href="#__codelineno-6-37" id="__codelineno-6-37"></a><span class="sh-1">/* Rotation hashing */</span>
-<a href="#__codelineno-6-38" id="__codelineno-6-38"></a><span class="sh-3">func</span> <span class="sh-5">rotHash</span>(<span class="sh-5">key</span>: <span class="sh-2">String</span>) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
-<a href="#__codelineno-6-39" id="__codelineno-6-39"></a>    <span class="sh-3">var</span> hash <span class="sh-3">=</span> <span class="sh-2">0</span>
-<a href="#__codelineno-6-40" id="__codelineno-6-40"></a>    <span class="sh-3">let</span> MODULUS <span class="sh-3">=</span> <span class="sh-2">1_000_000_007</span>
-<a href="#__codelineno-6-41" id="__codelineno-6-41"></a>    <span class="sh-3">for</span> c <span class="sh-3">in</span> key {
-<a href="#__codelineno-6-42" id="__codelineno-6-42"></a>        <span class="sh-3">for</span> scalar <span class="sh-3">in</span> c.<span class="sh-2">unicodeScalars</span> {
-<a href="#__codelineno-6-43" id="__codelineno-6-43"></a>            hash <span class="sh-3">=</span> ((hash <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">^</span> (hash <span class="sh-3">&gt;&gt;</span> <span class="sh-2">28</span>) <span class="sh-3">^</span> <span class="sh-2">Int</span>(scalar.<span class="sh-2">value</span>)) <span class="sh-3">%</span> MODULUS
-<a href="#__codelineno-6-44" id="__codelineno-6-44"></a>        }
-<a href="#__codelineno-6-45" id="__codelineno-6-45"></a>    }
-<a href="#__codelineno-6-46" id="__codelineno-6-46"></a>    <span class="sh-3">return</span> hash
-<a href="#__codelineno-6-47" id="__codelineno-6-47"></a>}</code></pre></div>
+<a href="#__codelineno-6-5" id="__codelineno-6-5"></a>    <span class="sh-3">for</span> b <span class="sh-3">in</span> key.<span class="sh-2">utf8</span> {
+<a href="#__codelineno-6-6" id="__codelineno-6-6"></a>        hash <span class="sh-3">=</span> (hash <span class="sh-3">+</span> <span class="sh-2">Int</span>(b)) <span class="sh-3">%</span> MODULUS
+<a href="#__codelineno-6-7" id="__codelineno-6-7"></a>    }
+<a href="#__codelineno-6-8" id="__codelineno-6-8"></a>    <span class="sh-3">return</span> hash
+<a href="#__codelineno-6-9" id="__codelineno-6-9"></a>}
+<a href="#__codelineno-6-10" id="__codelineno-6-10"></a>
+<a href="#__codelineno-6-11" id="__codelineno-6-11"></a><span class="sh-1">/* Multiplicative hashing */</span>
+<a href="#__codelineno-6-12" id="__codelineno-6-12"></a><span class="sh-3">func</span> <span class="sh-5">mulHash</span>(<span class="sh-5">key</span>: <span class="sh-2">String</span>) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
+<a href="#__codelineno-6-13" id="__codelineno-6-13"></a>    <span class="sh-3">var</span> hash <span class="sh-3">=</span> <span class="sh-2">0</span>
+<a href="#__codelineno-6-14" id="__codelineno-6-14"></a>    <span class="sh-3">let</span> MODULUS <span class="sh-3">=</span> <span class="sh-2">1_000_000_007</span>
+<a href="#__codelineno-6-15" id="__codelineno-6-15"></a>    <span class="sh-3">for</span> b <span class="sh-3">in</span> key.<span class="sh-2">utf8</span> {
+<a href="#__codelineno-6-16" id="__codelineno-6-16"></a>        hash <span class="sh-3">=</span> (<span class="sh-2">31</span> <span class="sh-3">*</span> hash <span class="sh-3">+</span> <span class="sh-2">Int</span>(b)) <span class="sh-3">%</span> MODULUS
+<a href="#__codelineno-6-17" id="__codelineno-6-17"></a>    }
+<a href="#__codelineno-6-18" id="__codelineno-6-18"></a>    <span class="sh-3">return</span> hash
+<a href="#__codelineno-6-19" id="__codelineno-6-19"></a>}
+<a href="#__codelineno-6-20" id="__codelineno-6-20"></a>
+<a href="#__codelineno-6-21" id="__codelineno-6-21"></a><span class="sh-1">/* XOR hashing */</span>
+<a href="#__codelineno-6-22" id="__codelineno-6-22"></a><span class="sh-3">func</span> <span class="sh-5">xorHash</span>(<span class="sh-5">key</span>: <span class="sh-2">String</span>) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
+<a href="#__codelineno-6-23" id="__codelineno-6-23"></a>    <span class="sh-3">var</span> hash <span class="sh-3">=</span> <span class="sh-2">0</span>
+<a href="#__codelineno-6-24" id="__codelineno-6-24"></a>    <span class="sh-3">let</span> MODULUS <span class="sh-3">=</span> <span class="sh-2">1_000_000_007</span>
+<a href="#__codelineno-6-25" id="__codelineno-6-25"></a>    <span class="sh-3">for</span> b <span class="sh-3">in</span> key.<span class="sh-2">utf8</span> {
+<a href="#__codelineno-6-26" id="__codelineno-6-26"></a>        hash <span class="sh-3">^=</span> <span class="sh-2">Int</span>(b)
+<a href="#__codelineno-6-27" id="__codelineno-6-27"></a>    }
+<a href="#__codelineno-6-28" id="__codelineno-6-28"></a>    <span class="sh-3">return</span> hash <span class="sh-3">%</span> MODULUS
+<a href="#__codelineno-6-29" id="__codelineno-6-29"></a>}
+<a href="#__codelineno-6-30" id="__codelineno-6-30"></a>
+<a href="#__codelineno-6-31" id="__codelineno-6-31"></a><span class="sh-1">/* Rotation hashing */</span>
+<a href="#__codelineno-6-32" id="__codelineno-6-32"></a><span class="sh-3">func</span> <span class="sh-5">rotHash</span>(<span class="sh-5">key</span>: <span class="sh-2">String</span>) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
+<a href="#__codelineno-6-33" id="__codelineno-6-33"></a>    <span class="sh-3">var</span> hash: <span class="sh-2">UInt32</span> <span class="sh-3">=</span> <span class="sh-2">0</span>
+<a href="#__codelineno-6-34" id="__codelineno-6-34"></a>    <span class="sh-3">let</span> MODULUS: <span class="sh-2">UInt32</span> <span class="sh-3">=</span> <span class="sh-2">1_000_000_007</span>
+<a href="#__codelineno-6-35" id="__codelineno-6-35"></a>    <span class="sh-3">for</span> b <span class="sh-3">in</span> key.<span class="sh-2">utf8</span> {
+<a href="#__codelineno-6-36" id="__codelineno-6-36"></a>        hash <span class="sh-3">=</span> (hash <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">|</span> (hash <span class="sh-3">&gt;&gt;</span> <span class="sh-2">28</span>)
+<a href="#__codelineno-6-37" id="__codelineno-6-37"></a>        hash <span class="sh-3">=</span> (hash <span class="sh-3">^</span> <span class="sh-2">UInt32</span>(b)) <span class="sh-3">%</span> MODULUS
+<a href="#__codelineno-6-38" id="__codelineno-6-38"></a>    }
+<a href="#__codelineno-6-39" id="__codelineno-6-39"></a>    <span class="sh-3">return</span> <span class="sh-2">Int</span>(hash)
+<a href="#__codelineno-6-40" id="__codelineno-6-40"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">simple_hash.js</span><pre><code class="language-javascript"><a href="#__codelineno-7-1" id="__codelineno-7-1"></a><span class="sh-1">/* Additive hashing */</span>
@@ -2276,10 +2268,11 @@
 <a href="#__codelineno-7-33" id="__codelineno-7-33"></a>    <span class="sh-3">let</span> hash <span class="sh-3">=</span> <span class="sh-2">0</span>;
 <a href="#__codelineno-7-34" id="__codelineno-7-34"></a>    <span class="sh-3">const</span> <span class="sh-2">MODULUS</span> <span class="sh-3">=</span> <span class="sh-2">1000000007</span>;
 <a href="#__codelineno-7-35" id="__codelineno-7-35"></a>    <span class="sh-3">for</span> (<span class="sh-3">const</span> <span class="sh-2">c</span> <span class="sh-3">of</span> key) {
-<a href="#__codelineno-7-36" id="__codelineno-7-36"></a>        hash <span class="sh-3">=</span> ((hash <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">^</span> (hash <span class="sh-3">&gt;&gt;</span> <span class="sh-2">28</span>) <span class="sh-3">^</span> c.<span class="sh-5">charCodeAt</span>(<span class="sh-2">0</span>)) <span class="sh-3">%</span> <span class="sh-2">MODULUS</span>;
-<a href="#__codelineno-7-37" id="__codelineno-7-37"></a>    }
-<a href="#__codelineno-7-38" id="__codelineno-7-38"></a>    <span class="sh-3">return</span> hash;
-<a href="#__codelineno-7-39" id="__codelineno-7-39"></a>}</code></pre></div>
+<a href="#__codelineno-7-36" id="__codelineno-7-36"></a>        hash <span class="sh-3">=</span> (hash <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">|</span> (hash <span class="sh-3">&gt;&gt;&gt;</span> <span class="sh-2">28</span>);
+<a href="#__codelineno-7-37" id="__codelineno-7-37"></a>        hash <span class="sh-3">=</span> ((hash <span class="sh-3">^</span> c.<span class="sh-5">charCodeAt</span>(<span class="sh-2">0</span>)) <span class="sh-3">&gt;&gt;&gt;</span> <span class="sh-2">0</span>) <span class="sh-3">%</span> <span class="sh-2">MODULUS</span>;
+<a href="#__codelineno-7-38" id="__codelineno-7-38"></a>    }
+<a href="#__codelineno-7-39" id="__codelineno-7-39"></a>    <span class="sh-3">return</span> hash;
+<a href="#__codelineno-7-40" id="__codelineno-7-40"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">simple_hash.ts</span><pre><code class="language-typescript"><a href="#__codelineno-8-1" id="__codelineno-8-1"></a><span class="sh-1">/* Additive hashing */</span>
@@ -2317,10 +2310,11 @@
 <a href="#__codelineno-8-33" id="__codelineno-8-33"></a>    <span class="sh-3">let</span> hash <span class="sh-3">=</span> <span class="sh-2">0</span>;
 <a href="#__codelineno-8-34" id="__codelineno-8-34"></a>    <span class="sh-3">const</span> <span class="sh-2">MODULUS</span> <span class="sh-3">=</span> <span class="sh-2">1000000007</span>;
 <a href="#__codelineno-8-35" id="__codelineno-8-35"></a>    <span class="sh-3">for</span> (<span class="sh-3">const</span> <span class="sh-2">c</span> <span class="sh-3">of</span> key) {
-<a href="#__codelineno-8-36" id="__codelineno-8-36"></a>        hash <span class="sh-3">=</span> ((hash <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">^</span> (hash <span class="sh-3">&gt;&gt;</span> <span class="sh-2">28</span>) <span class="sh-3">^</span> c.<span class="sh-5">charCodeAt</span>(<span class="sh-2">0</span>)) <span class="sh-3">%</span> <span class="sh-2">MODULUS</span>;
-<a href="#__codelineno-8-37" id="__codelineno-8-37"></a>    }
-<a href="#__codelineno-8-38" id="__codelineno-8-38"></a>    <span class="sh-3">return</span> hash;
-<a href="#__codelineno-8-39" id="__codelineno-8-39"></a>}</code></pre></div>
+<a href="#__codelineno-8-36" id="__codelineno-8-36"></a>        hash <span class="sh-3">=</span> (hash <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">|</span> (hash <span class="sh-3">&gt;&gt;&gt;</span> <span class="sh-2">28</span>);
+<a href="#__codelineno-8-37" id="__codelineno-8-37"></a>        hash <span class="sh-3">=</span> ((hash <span class="sh-3">^</span> c.<span class="sh-5">charCodeAt</span>(<span class="sh-2">0</span>)) <span class="sh-3">&gt;&gt;&gt;</span> <span class="sh-2">0</span>) <span class="sh-3">%</span> <span class="sh-2">MODULUS</span>;
+<a href="#__codelineno-8-38" id="__codelineno-8-38"></a>    }
+<a href="#__codelineno-8-39" id="__codelineno-8-39"></a>    <span class="sh-3">return</span> hash;
+<a href="#__codelineno-8-40" id="__codelineno-8-40"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">simple_hash.dart</span><pre><code class="language-dart"><a href="#__codelineno-9-1" id="__codelineno-9-1"></a><span class="sh-1">/* Additive hashing */</span>
@@ -2350,7 +2344,7 @@
 <a href="#__codelineno-9-25" id="__codelineno-9-25"></a>  <span class="sh-3">for</span> (<span class="sh-2">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> key.length; i<span class="sh-3">++</span>) {
 <a href="#__codelineno-9-26" id="__codelineno-9-26"></a>    hash <span class="sh-3">^=</span> key.<span class="sh-5">codeUnitAt</span>(i);
 <a href="#__codelineno-9-27" id="__codelineno-9-27"></a>  }
-<a href="#__codelineno-9-28" id="__codelineno-9-28"></a>  <span class="sh-3">return</span> hash <span class="sh-3">&amp;</span> <span class="sh-2">MODULUS</span>;
+<a href="#__codelineno-9-28" id="__codelineno-9-28"></a>  <span class="sh-3">return</span> hash <span class="sh-3">%</span> <span class="sh-2">MODULUS</span>;
 <a href="#__codelineno-9-29" id="__codelineno-9-29"></a>}
 <a href="#__codelineno-9-30" id="__codelineno-9-30"></a>
 <a href="#__codelineno-9-31" id="__codelineno-9-31"></a><span class="sh-1">/* Rotation hashing */</span>
@@ -2358,10 +2352,11 @@
 <a href="#__codelineno-9-33" id="__codelineno-9-33"></a>  <span class="sh-2">int</span> hash <span class="sh-3">=</span> <span class="sh-2">0</span>;
 <a href="#__codelineno-9-34" id="__codelineno-9-34"></a>  <span class="sh-3">final</span> <span class="sh-2">int</span> <span class="sh-2">MODULUS</span> <span class="sh-3">=</span> <span class="sh-2">1000000007</span>;
 <a href="#__codelineno-9-35" id="__codelineno-9-35"></a>  <span class="sh-3">for</span> (<span class="sh-2">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> key.length; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-9-36" id="__codelineno-9-36"></a>    hash <span class="sh-3">=</span> ((hash <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">^</span> (hash <span class="sh-3">&gt;&gt;</span> <span class="sh-2">28</span>) <span class="sh-3">^</span> key.<span class="sh-5">codeUnitAt</span>(i)) <span class="sh-3">%</span> <span class="sh-2">MODULUS</span>;
-<a href="#__codelineno-9-37" id="__codelineno-9-37"></a>  }
-<a href="#__codelineno-9-38" id="__codelineno-9-38"></a>  <span class="sh-3">return</span> hash;
-<a href="#__codelineno-9-39" id="__codelineno-9-39"></a>}</code></pre></div>
+<a href="#__codelineno-9-36" id="__codelineno-9-36"></a>    hash <span class="sh-3">=</span> ((hash <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">|</span> (hash <span class="sh-3">&gt;&gt;</span> <span class="sh-2">28</span>)) <span class="sh-3">&amp;</span> <span class="sh-2">0xFFFFFFFF</span>;
+<a href="#__codelineno-9-37" id="__codelineno-9-37"></a>    hash <span class="sh-3">=</span> (hash <span class="sh-3">^</span> key.<span class="sh-5">codeUnitAt</span>(i)) <span class="sh-3">%</span> <span class="sh-2">MODULUS</span>;
+<a href="#__codelineno-9-38" id="__codelineno-9-38"></a>  }
+<a href="#__codelineno-9-39" id="__codelineno-9-39"></a>  <span class="sh-3">return</span> hash;
+<a href="#__codelineno-9-40" id="__codelineno-9-40"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">simple_hash.rs</span><pre><code class="language-rust"><a href="#__codelineno-10-1" id="__codelineno-10-1"></a><span class="sh-1">/* Additive hashing */</span>
@@ -2397,16 +2392,16 @@
 <a href="#__codelineno-10-31" id="__codelineno-10-31"></a>        hash <span class="sh-3">^=</span> c <span class="sh-3">as</span> <span class="sh-3">i64</span>;
 <a href="#__codelineno-10-32" id="__codelineno-10-32"></a>    }
 <a href="#__codelineno-10-33" id="__codelineno-10-33"></a>
-<a href="#__codelineno-10-34" id="__codelineno-10-34"></a>    (hash <span class="sh-3">&amp;</span> <span class="sh-2">MODULUS</span>) <span class="sh-3">as</span> <span class="sh-3">i32</span>
+<a href="#__codelineno-10-34" id="__codelineno-10-34"></a>    (hash <span class="sh-3">%</span> <span class="sh-2">MODULUS</span>) <span class="sh-3">as</span> <span class="sh-3">i32</span>
 <a href="#__codelineno-10-35" id="__codelineno-10-35"></a>}
 <a href="#__codelineno-10-36" id="__codelineno-10-36"></a>
 <a href="#__codelineno-10-37" id="__codelineno-10-37"></a><span class="sh-1">/* Rotation hashing */</span>
 <a href="#__codelineno-10-38" id="__codelineno-10-38"></a><span class="sh-3">fn</span> <span class="sh-5">rot_hash</span>(key<span class="sh-3">:</span> <span class="sh-3">&amp;str</span>) <span class="sh-3">-&gt;</span> <span class="sh-3">i32</span> {
-<a href="#__codelineno-10-39" id="__codelineno-10-39"></a>    <span class="sh-3">let</span> <span class="sh-3">mut</span> hash <span class="sh-3">=</span> <span class="sh-2">0_</span><span class="sh-3">i64</span>;
-<a href="#__codelineno-10-40" id="__codelineno-10-40"></a>    <span class="sh-3">const</span> <span class="sh-2">MODULUS</span><span class="sh-3">:</span> <span class="sh-3">i64</span> <span class="sh-3">=</span> <span class="sh-2">1000000007</span>;
+<a href="#__codelineno-10-39" id="__codelineno-10-39"></a>    <span class="sh-3">let</span> <span class="sh-3">mut</span> hash <span class="sh-3">=</span> <span class="sh-2">0_</span><span class="sh-3">u32</span>;
+<a href="#__codelineno-10-40" id="__codelineno-10-40"></a>    <span class="sh-3">const</span> <span class="sh-2">MODULUS</span><span class="sh-3">:</span> <span class="sh-3">u32</span> <span class="sh-3">=</span> <span class="sh-2">1000000007</span>;
 <a href="#__codelineno-10-41" id="__codelineno-10-41"></a>
 <a href="#__codelineno-10-42" id="__codelineno-10-42"></a>    <span class="sh-3">for</span> c <span class="sh-3">in</span> key<span class="sh-3">.</span><span class="sh-5">chars</span>() {
-<a href="#__codelineno-10-43" id="__codelineno-10-43"></a>        hash <span class="sh-3">=</span> ((hash <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">^</span> (hash <span class="sh-3">&gt;&gt;</span> <span class="sh-2">28</span>) <span class="sh-3">^</span> c <span class="sh-3">as</span> <span class="sh-3">i64</span>) <span class="sh-3">%</span> <span class="sh-2">MODULUS</span>;
+<a href="#__codelineno-10-43" id="__codelineno-10-43"></a>        hash <span class="sh-3">=</span> (hash<span class="sh-3">.</span><span class="sh-5">rotate_left</span>(<span class="sh-2">4</span>) <span class="sh-3">^</span> c <span class="sh-3">as</span> <span class="sh-3">u32</span>) <span class="sh-3">%</span> <span class="sh-2">MODULUS</span>;
 <a href="#__codelineno-10-44" id="__codelineno-10-44"></a>    }
 <a href="#__codelineno-10-45" id="__codelineno-10-45"></a>
 <a href="#__codelineno-10-46" id="__codelineno-10-46"></a>    hash <span class="sh-3">as</span> <span class="sh-3">i32</span>
@@ -2441,19 +2436,20 @@
 <a href="#__codelineno-11-26" id="__codelineno-11-26"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> <span class="sh-5">strlen</span>(key); i<span class="sh-3">++</span>) {
 <a href="#__codelineno-11-27" id="__codelineno-11-27"></a>        hash <span class="sh-3">^=</span> (<span class="sh-3">unsigned</span> <span class="sh-3">char</span>)<span class="sh-4">key</span>[i];
 <a href="#__codelineno-11-28" id="__codelineno-11-28"></a>    }
-<a href="#__codelineno-11-29" id="__codelineno-11-29"></a>    <span class="sh-3">return</span> hash <span class="sh-3">&amp;</span> MODULUS;
+<a href="#__codelineno-11-29" id="__codelineno-11-29"></a>    <span class="sh-3">return</span> hash <span class="sh-3">%</span> MODULUS;
 <a href="#__codelineno-11-30" id="__codelineno-11-30"></a>}
 <a href="#__codelineno-11-31" id="__codelineno-11-31"></a>
 <a href="#__codelineno-11-32" id="__codelineno-11-32"></a><span class="sh-1">/* Rotation hashing */</span>
 <a href="#__codelineno-11-33" id="__codelineno-11-33"></a><span class="sh-3">int</span> <span class="sh-5">rotHash</span>(<span class="sh-3">char</span> <span class="sh-3">*</span><span class="sh-4">key</span>) {
-<a href="#__codelineno-11-34" id="__codelineno-11-34"></a>    <span class="sh-3">long</span> <span class="sh-3">long</span> hash <span class="sh-3">=</span> <span class="sh-2">0</span>;
+<a href="#__codelineno-11-34" id="__codelineno-11-34"></a>    <span class="sh-3">uint32_t</span> hash <span class="sh-3">=</span> <span class="sh-2">0</span>;
 <a href="#__codelineno-11-35" id="__codelineno-11-35"></a>    <span class="sh-3">const</span> <span class="sh-3">int</span> MODULUS <span class="sh-3">=</span> <span class="sh-2">1000000007</span>;
 <a href="#__codelineno-11-36" id="__codelineno-11-36"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> <span class="sh-5">strlen</span>(key); i<span class="sh-3">++</span>) {
-<a href="#__codelineno-11-37" id="__codelineno-11-37"></a>        hash <span class="sh-3">=</span> ((hash <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">^</span> (hash <span class="sh-3">&gt;&gt;</span> <span class="sh-2">28</span>) <span class="sh-3">^</span> (<span class="sh-3">unsigned</span> <span class="sh-3">char</span>)<span class="sh-4">key</span>[i]) <span class="sh-3">%</span> MODULUS;
-<a href="#__codelineno-11-38" id="__codelineno-11-38"></a>    }
-<a href="#__codelineno-11-39" id="__codelineno-11-39"></a>
-<a href="#__codelineno-11-40" id="__codelineno-11-40"></a>    <span class="sh-3">return</span> (<span class="sh-3">int</span>)hash;
-<a href="#__codelineno-11-41" id="__codelineno-11-41"></a>}</code></pre></div>
+<a href="#__codelineno-11-37" id="__codelineno-11-37"></a>        hash <span class="sh-3">=</span> (hash <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">|</span> (hash <span class="sh-3">&gt;&gt;</span> <span class="sh-2">28</span>);
+<a href="#__codelineno-11-38" id="__codelineno-11-38"></a>        hash <span class="sh-3">=</span> (hash <span class="sh-3">^</span> (<span class="sh-3">unsigned</span> <span class="sh-3">char</span>)<span class="sh-4">key</span>[i]) <span class="sh-3">%</span> MODULUS;
+<a href="#__codelineno-11-39" id="__codelineno-11-39"></a>    }
+<a href="#__codelineno-11-40" id="__codelineno-11-40"></a>
+<a href="#__codelineno-11-41" id="__codelineno-11-41"></a>    <span class="sh-3">return</span> (<span class="sh-3">int</span>)hash;
+<a href="#__codelineno-11-42" id="__codelineno-11-42"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">simple_hash.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-12-1" id="__codelineno-12-1"></a><span class="sh-1">/* Additive hashing */</span>
@@ -2483,15 +2479,15 @@
 <a href="#__codelineno-12-25" id="__codelineno-12-25"></a>    <span class="sh-3">for</span> (c <span class="sh-3">in</span> key.<span class="sh-5">toCharArray</span>()) {
 <a href="#__codelineno-12-26" id="__codelineno-12-26"></a>        hash <span class="sh-3">=</span> hash xor c.code
 <a href="#__codelineno-12-27" id="__codelineno-12-27"></a>    }
-<a href="#__codelineno-12-28" id="__codelineno-12-28"></a>    <span class="sh-3">return</span> hash and MODULUS
+<a href="#__codelineno-12-28" id="__codelineno-12-28"></a>    <span class="sh-3">return</span> hash <span class="sh-3">%</span> MODULUS
 <a href="#__codelineno-12-29" id="__codelineno-12-29"></a>}
 <a href="#__codelineno-12-30" id="__codelineno-12-30"></a>
 <a href="#__codelineno-12-31" id="__codelineno-12-31"></a><span class="sh-1">/* Rotation hashing */</span>
 <a href="#__codelineno-12-32" id="__codelineno-12-32"></a><span class="sh-3">fun</span> <span class="sh-5">rotHash</span>(key: <span class="sh-4">String</span>): <span class="sh-4">Int</span> {
-<a href="#__codelineno-12-33" id="__codelineno-12-33"></a>    <span class="sh-3">var</span> hash <span class="sh-3">=</span> <span class="sh-2">0L</span>
-<a href="#__codelineno-12-34" id="__codelineno-12-34"></a>    <span class="sh-3">val</span> MODULUS <span class="sh-3">=</span> <span class="sh-2">1000000007</span>
+<a href="#__codelineno-12-33" id="__codelineno-12-33"></a>    <span class="sh-3">var</span> hash <span class="sh-3">=</span> <span class="sh-2">0u</span>
+<a href="#__codelineno-12-34" id="__codelineno-12-34"></a>    <span class="sh-3">val</span> MODULUS <span class="sh-3">=</span> <span class="sh-2">1000000007u</span>
 <a href="#__codelineno-12-35" id="__codelineno-12-35"></a>    <span class="sh-3">for</span> (c <span class="sh-3">in</span> key.<span class="sh-5">toCharArray</span>()) {
-<a href="#__codelineno-12-36" id="__codelineno-12-36"></a>        hash <span class="sh-3">=</span> ((hash shl <span class="sh-2">4</span>) <span class="sh-5">xor</span> (hash shr <span class="sh-2">28</span>) xor c.code.<span class="sh-5">toLong</span>()) <span class="sh-3">%</span> MODULUS
+<a href="#__codelineno-12-36" id="__codelineno-12-36"></a>        hash <span class="sh-3">=</span> (hash.<span class="sh-5">rotateLeft</span>(<span class="sh-2">4</span>) xor c.code.<span class="sh-5">toUInt</span>()) <span class="sh-3">%</span> MODULUS
 <a href="#__codelineno-12-37" id="__codelineno-12-37"></a>    }
 <a href="#__codelineno-12-38" id="__codelineno-12-38"></a>    <span class="sh-3">return</span> hash.<span class="sh-5">toInt</span>()
 <a href="#__codelineno-12-39" id="__codelineno-12-39"></a>}</code></pre></div>
@@ -2532,19 +2528,22 @@
 <a href="#__codelineno-13-33" id="__codelineno-13-33"></a>  <span class="sh-4">hash</span> <span class="sh-3">=</span> <span class="sh-2">0</span>
 <a href="#__codelineno-13-34" id="__codelineno-13-34"></a>  <span class="sh-4">modulus</span> <span class="sh-3">=</span> <span class="sh-2">1_000_000_007</span>
 <a href="#__codelineno-13-35" id="__codelineno-13-35"></a>
-<a href="#__codelineno-13-36" id="__codelineno-13-36"></a>  key.<span class="sh-5">each_char</span> { |c| hash <span class="sh-3">=</span> (hash <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">^</span> (hash <span class="sh-3">&gt;&gt;</span> <span class="sh-2">28</span>) <span class="sh-3">^</span> c.<span class="sh-5">ord</span> }
-<a href="#__codelineno-13-37" id="__codelineno-13-37"></a>
-<a href="#__codelineno-13-38" id="__codelineno-13-38"></a>  hash <span class="sh-3">%</span> modulus
-<a href="#__codelineno-13-39" id="__codelineno-13-39"></a><span class="sh-3">end</span></code></pre></div>
+<a href="#__codelineno-13-36" id="__codelineno-13-36"></a>  key.<span class="sh-5">each_char</span> <span class="sh-3">do</span> |c|
+<a href="#__codelineno-13-37" id="__codelineno-13-37"></a>    <span class="sh-4">hash</span> <span class="sh-3">=</span> ((hash <span class="sh-3">&lt;&lt;</span> <span class="sh-2">4</span>) <span class="sh-3">|</span> (hash <span class="sh-3">&gt;&gt;</span> <span class="sh-2">28</span>)) <span class="sh-3">&amp;</span> <span class="sh-2">0xFFFFFFFF</span>
+<a href="#__codelineno-13-38" id="__codelineno-13-38"></a>    <span class="sh-4">hash</span> <span class="sh-3">=</span> (hash <span class="sh-3">^</span> c.<span class="sh-5">ord</span>) <span class="sh-3">%</span> modulus
+<a href="#__codelineno-13-39" id="__codelineno-13-39"></a>  <span class="sh-3">end</span>
+<a href="#__codelineno-13-40" id="__codelineno-13-40"></a>
+<a href="#__codelineno-13-41" id="__codelineno-13-41"></a>  hash
+<a href="#__codelineno-13-42" id="__codelineno-13-42"></a><span class="sh-3">end</span></code></pre></div>
 </div>
 </div>
 </div>
 <details class="pythontutor">
 <summary>Visualize execution</summary>
-<p><div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" src="https://pythontutor.com/iframe-embed.html#code=def%20add_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22Additive%20hashing%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%2B%3D%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20mul_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22Multiplicative%20hashing%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%3D%2031%20%2A%20hash%20%2B%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20xor_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22XOR%20hashing%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%5E%3D%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20rot_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22Rotation%20hashing%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%3D%20%28hash%20%3C%3C%204%29%20%5E%20%28hash%20%3E%3E%2028%29%20%5E%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20key%20%3D%20%22Hello%20%E7%AE%97%E6%B3%95%22%0A%0A%20%20%20%20hash%20%3D%20add_hash%28key%29%0A%20%20%20%20print%28f%22Additive%20hash%20value%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20mul_hash%28key%29%0A%20%20%20%20print%28f%22Multiplicative%20hash%20value%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20xor_hash%28key%29%0A%20%20%20%20print%28f%22XOR%20hash%20value%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20rot_hash%28key%29%0A%20%20%20%20print%28f%22Rotation%20hash%20value%3A%20%7Bhash%7D%22%29%0A&amp;codeDivHeight=472&amp;codeDivWidth=350&amp;cumulative=false&amp;curInstr=6&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" title="Visualize execution"> </iframe></div>
-<div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20add_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22Additive%20hashing%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%2B%3D%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20mul_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22Multiplicative%20hashing%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%3D%2031%20%2A%20hash%20%2B%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20xor_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22XOR%20hashing%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%5E%3D%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20rot_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22Rotation%20hashing%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%3D%20%28hash%20%3C%3C%204%29%20%5E%20%28hash%20%3E%3E%2028%29%20%5E%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20key%20%3D%20%22Hello%20%E7%AE%97%E6%B3%95%22%0A%0A%20%20%20%20hash%20%3D%20add_hash%28key%29%0A%20%20%20%20print%28f%22Additive%20hash%20value%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20mul_hash%28key%29%0A%20%20%20%20print%28f%22Multiplicative%20hash%20value%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20xor_hash%28key%29%0A%20%20%20%20print%28f%22XOR%20hash%20value%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20rot_hash%28key%29%0A%20%20%20%20print%28f%22Rotation%20hash%20value%3A%20%7Bhash%7D%22%29%0A&amp;codeDivHeight=800&amp;codeDivWidth=600&amp;cumulative=false&amp;curInstr=6&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" rel="noopener noreferrer" target="_blank">View full screen &gt;</a></div></p>
+<p><div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" src="https://pythontutor.com/iframe-embed.html#code=def%20add_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22Additive%20hashing%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%2B%3D%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20mul_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22Multiplicative%20hashing%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%3D%2031%20%2A%20hash%20%2B%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20xor_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22XOR%20hashing%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%5E%3D%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20rot_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22Rotation%20hashing%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%3D%20%28%28hash%20%3C%3C%204%29%20%7C%20%28hash%20%3E%3E%2028%29%29%20%26%200xFFFFFFFF%0A%20%20%20%20%20%20%20%20hash%20%3D%20%28hash%20%5E%20ord%28c%29%29%20%25%20modulus%0A%20%20%20%20return%20hash%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20key%20%3D%20%22Hello%20Algo%22%0A%0A%20%20%20%20hash%20%3D%20add_hash%28key%29%0A%20%20%20%20print%28f%22Additive%20hash%20value%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20mul_hash%28key%29%0A%20%20%20%20print%28f%22Multiplicative%20hash%20value%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20xor_hash%28key%29%0A%20%20%20%20print%28f%22XOR%20hash%20value%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20rot_hash%28key%29%0A%20%20%20%20print%28f%22Rotation%20hash%20value%3A%20%7Bhash%7D%22%29%0A&amp;codeDivHeight=472&amp;codeDivWidth=350&amp;cumulative=false&amp;curInstr=6&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" title="Visualize execution"> </iframe></div>
+<div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20add_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22Additive%20hashing%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%2B%3D%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20mul_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22Multiplicative%20hashing%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%3D%2031%20%2A%20hash%20%2B%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20xor_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22XOR%20hashing%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%5E%3D%20ord%28c%29%0A%20%20%20%20return%20hash%20%25%20modulus%0A%0A%0Adef%20rot_hash%28key%3A%20str%29%20-%3E%20int%3A%0A%20%20%20%20%22%22%22Rotation%20hashing%22%22%22%0A%20%20%20%20hash%20%3D%200%0A%20%20%20%20modulus%20%3D%201000000007%0A%20%20%20%20for%20c%20in%20key%3A%0A%20%20%20%20%20%20%20%20hash%20%3D%20%28%28hash%20%3C%3C%204%29%20%7C%20%28hash%20%3E%3E%2028%29%29%20%26%200xFFFFFFFF%0A%20%20%20%20%20%20%20%20hash%20%3D%20%28hash%20%5E%20ord%28c%29%29%20%25%20modulus%0A%20%20%20%20return%20hash%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20key%20%3D%20%22Hello%20Algo%22%0A%0A%20%20%20%20hash%20%3D%20add_hash%28key%29%0A%20%20%20%20print%28f%22Additive%20hash%20value%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20mul_hash%28key%29%0A%20%20%20%20print%28f%22Multiplicative%20hash%20value%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20xor_hash%28key%29%0A%20%20%20%20print%28f%22XOR%20hash%20value%3A%20%7Bhash%7D%22%29%0A%0A%20%20%20%20hash%20%3D%20rot_hash%28key%29%0A%20%20%20%20print%28f%22Rotation%20hash%20value%3A%20%7Bhash%7D%22%29%0A&amp;codeDivHeight=800&amp;codeDivWidth=600&amp;cumulative=false&amp;curInstr=6&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" rel="noopener noreferrer" target="_blank">View full screen &gt;</a></div></p>
 </details>
-<p>Each algorithm takes the result modulo the large prime <span class="arithmatex">\(1000000007\)</span> as its final step to keep the hash in a suitable range. Why use a prime modulus? What can go wrong with a composite modulus?</p>
+<p>All four algorithms use the large prime <span class="arithmatex">\(1000000007\)</span> as the modulus to keep the hash in a suitable range. Why use a prime modulus? What can go wrong with a composite modulus?</p>
 <p><strong>A large prime modulus gives the best chance of distributing hash values evenly</strong>. Because a prime shares no nontrivial factor with numbers that are not its multiples, it can reduce periodic patterns introduced by the remainder operation and help avoid collisions.</p>
 <p>For example, suppose we choose the composite modulus <span class="arithmatex">\(9\)</span>. It is divisible by <span class="arithmatex">\(3\)</span>, so every <code>key</code> divisible by <span class="arithmatex">\(3\)</span> maps to one of just three hash values: <span class="arithmatex">\(0\)</span>, <span class="arithmatex">\(3\)</span>, or <span class="arithmatex">\(6\)</span>.</p>
 <div class="arithmatex">\[
@@ -2950,7 +2949,23 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="Footer" class="md-footer__inner md-grid">
+<nav aria-label="Footer" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="Mark as unread" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="Clear reading progress for all languages in this browser? This cannot be undone." hidden="" type="button">Clear reading progress</button>
+</template>
 <!-- Link to previous page -->
 <a aria-label="Previous: 6.2   Hash collisions" class="md-footer__link md-footer__link--prev" href="../hash_collision/" rel="prev">
 <div class="md-footer__button md-icon">
@@ -2981,7 +2996,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">Share your thoughts, questions, or suggestions in the comments.</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="en" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -3065,6 +3079,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.18904a2707b75f4803b5f399ec04efddc26d2905c9a76bf403f1ac609a779475.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

@@ -2062,7 +2062,7 @@
 <a href="#__codelineno-1-15" id="__codelineno-1-15"></a>        res.<span class="sh-5">push_back</span>(vet);<span class="sh-1"> // Записать посещённую вершину</span>
 <a href="#__codelineno-1-16" id="__codelineno-1-16"></a><span class="sh-1">        // Перебрать всех соседей этой вершины</span>
 <a href="#__codelineno-1-17" id="__codelineno-1-17"></a>        <span class="sh-3">for</span> (<span class="sh-3">auto</span> adjVet : graph.adjList[vet]) {
-<a href="#__codelineno-1-18" id="__codelineno-1-18"></a>            <span class="sh-3">if</span> (visited.<span class="sh-5">count</span>(adjVet))
+<a href="#__codelineno-1-18" id="__codelineno-1-18"></a>            <span class="sh-3">if</span> (visited.<span class="sh-5">contains</span>(adjVet))
 <a href="#__codelineno-1-19" id="__codelineno-1-19"></a>                <span class="sh-3">continue</span>;<span class="sh-1">            // Пропустить посещённые вершины</span>
 <a href="#__codelineno-1-20" id="__codelineno-1-20"></a>            que.<span class="sh-5">push</span>(adjVet);<span class="sh-1">        // Добавить в очередь только непосещённые вершины</span>
 <a href="#__codelineno-1-21" id="__codelineno-1-21"></a>            visited.<span class="sh-5">emplace</span>(adjVet);<span class="sh-1"> // Отметить вершину как посещённую</span>
@@ -2517,7 +2517,7 @@
 <a href="#__codelineno-14-4" id="__codelineno-14-4"></a>    visited.<span class="sh-5">emplace</span>(vet);<span class="sh-1"> // Отметить вершину как посещённую</span>
 <a href="#__codelineno-14-5" id="__codelineno-14-5"></a><span class="sh-1">    // Перебрать всех соседей этой вершины</span>
 <a href="#__codelineno-14-6" id="__codelineno-14-6"></a>    <span class="sh-3">for</span> (<span class="sh-4">Vertex</span> <span class="sh-3">*</span>adjVet : graph.adjList[vet]) {
-<a href="#__codelineno-14-7" id="__codelineno-14-7"></a>        <span class="sh-3">if</span> (visited.<span class="sh-5">count</span>(adjVet))
+<a href="#__codelineno-14-7" id="__codelineno-14-7"></a>        <span class="sh-3">if</span> (visited.<span class="sh-5">contains</span>(adjVet))
 <a href="#__codelineno-14-8" id="__codelineno-14-8"></a>            <span class="sh-3">continue</span>;<span class="sh-1"> // Пропустить посещённые вершины</span>
 <a href="#__codelineno-14-9" id="__codelineno-14-9"></a><span class="sh-1">        // Рекурсивно посетить соседнюю вершину</span>
 <a href="#__codelineno-14-10" id="__codelineno-14-10"></a>        <span class="sh-5">dfs</span>(graph, visited, res, adjVet);
@@ -2907,7 +2907,23 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="Нижний колонтитул" class="md-footer__inner md-grid">
+<nav aria-label="Нижний колонтитул" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="Отметить как непрочитанное" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="Сбросить прогресс чтения на всех языках в этом браузере? Это действие нельзя отменить." hidden="" type="button">Сбросить прогресс чтения</button>
+</template>
 <!-- Link to previous page -->
 <a aria-label="Назад: 9.2 Основные операции с графом" class="md-footer__link md-footer__link--prev" href="../graph_operations/" rel="prev">
 <div class="md-footer__button md-icon">
@@ -2938,7 +2954,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">Поделитесь своим мнением, задайте вопрос или оставьте предложение в комментариях</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="ru" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -3022,6 +3037,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"Скопировано в буфер","clipboard.copy":"Копировать в буфер","search.result.more.one":"Ещё 1 на этой странице","search.result.more.other":"Ещё # на этой странице","search.result.none":"Совпадений не найдено","search.result.one":"Найдено 1 совпадение","search.result.other":"Найдено совпадений: #","search.result.placeholder":"Начните печатать для поиска","search.result.term.missing":"Отсутствует","select.version":"Выберите версию"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.c14dfd00549a42415ad39f11698a44840394334ca6c2e5be8ce68b23dd434e70.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

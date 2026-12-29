@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/174d5a532b6d7fb339718ff3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/fca789b86bc6a6c333322fdb.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -2024,22 +2024,25 @@
 <a href="#__codelineno-0-7" id="__codelineno-0-7"></a>
 <a href="#__codelineno-0-8" id="__codelineno-0-8"></a><span class="sh-3">def</span> <span class="sh-5">dfs</span>(i: <span class="sh-2">int</span>, src: list[<span class="sh-2">int</span>], buf: list[<span class="sh-2">int</span>], tar: list[<span class="sh-2">int</span>]):
 <a href="#__codelineno-0-9" id="__codelineno-0-9"></a>    <span class="sh-6">"""ハノイの塔の問題 f(i) を解く"""</span>
-<a href="#__codelineno-0-10" id="__codelineno-0-10"></a>    <span class="sh-1"># src の円盤が残り 1 枚なら、そのまま tar に移す</span>
-<a href="#__codelineno-0-11" id="__codelineno-0-11"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span>:
-<a href="#__codelineno-0-12" id="__codelineno-0-12"></a>        move(src, tar)
-<a href="#__codelineno-0-13" id="__codelineno-0-13"></a>        <span class="sh-3">return</span>
-<a href="#__codelineno-0-14" id="__codelineno-0-14"></a>    <span class="sh-1"># 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
-<a href="#__codelineno-0-15" id="__codelineno-0-15"></a>    dfs(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
-<a href="#__codelineno-0-16" id="__codelineno-0-16"></a>    <span class="sh-1"># 部分問題 f(1)：src に残った 1 枚を tar に移す</span>
-<a href="#__codelineno-0-17" id="__codelineno-0-17"></a>    move(src, tar)
-<a href="#__codelineno-0-18" id="__codelineno-0-18"></a>    <span class="sh-1"># 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
-<a href="#__codelineno-0-19" id="__codelineno-0-19"></a>    dfs(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
-<a href="#__codelineno-0-20" id="__codelineno-0-20"></a>
-<a href="#__codelineno-0-21" id="__codelineno-0-21"></a><span class="sh-3">def</span> <span class="sh-5">solve_hanota</span>(A: list[<span class="sh-2">int</span>], B: list[<span class="sh-2">int</span>], C: list[<span class="sh-2">int</span>]):
-<a href="#__codelineno-0-22" id="__codelineno-0-22"></a>    <span class="sh-6">"""ハノイの塔を解く"""</span>
-<a href="#__codelineno-0-23" id="__codelineno-0-23"></a>    n <span class="sh-3">=</span> <span class="sh-5">len</span>(A)
-<a href="#__codelineno-0-24" id="__codelineno-0-24"></a>    <span class="sh-1"># A の上から n 枚の円盤を B を使って C に移す</span>
-<a href="#__codelineno-0-25" id="__codelineno-0-25"></a>    dfs(n, A, B, C)</code></pre></div>
+<a href="#__codelineno-0-10" id="__codelineno-0-10"></a>    <span class="sh-1"># 移す円盤がなければ、そのまま戻る</span>
+<a href="#__codelineno-0-11" id="__codelineno-0-11"></a>    <span class="sh-3">if</span> i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>:
+<a href="#__codelineno-0-12" id="__codelineno-0-12"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-0-13" id="__codelineno-0-13"></a>    <span class="sh-1"># 移す円盤が 1 枚なら、src から tar に直接移す</span>
+<a href="#__codelineno-0-14" id="__codelineno-0-14"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span>:
+<a href="#__codelineno-0-15" id="__codelineno-0-15"></a>        move(src, tar)
+<a href="#__codelineno-0-16" id="__codelineno-0-16"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-0-17" id="__codelineno-0-17"></a>    <span class="sh-1"># 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
+<a href="#__codelineno-0-18" id="__codelineno-0-18"></a>    dfs(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
+<a href="#__codelineno-0-19" id="__codelineno-0-19"></a>    <span class="sh-1"># 部分問題 f(1)：src の一番上の円盤を tar に移す</span>
+<a href="#__codelineno-0-20" id="__codelineno-0-20"></a>    move(src, tar)
+<a href="#__codelineno-0-21" id="__codelineno-0-21"></a>    <span class="sh-1"># 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
+<a href="#__codelineno-0-22" id="__codelineno-0-22"></a>    dfs(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
+<a href="#__codelineno-0-23" id="__codelineno-0-23"></a>
+<a href="#__codelineno-0-24" id="__codelineno-0-24"></a><span class="sh-3">def</span> <span class="sh-5">solve_hanota</span>(A: list[<span class="sh-2">int</span>], B: list[<span class="sh-2">int</span>], C: list[<span class="sh-2">int</span>]):
+<a href="#__codelineno-0-25" id="__codelineno-0-25"></a>    <span class="sh-6">"""ハノイの塔を解く"""</span>
+<a href="#__codelineno-0-26" id="__codelineno-0-26"></a>    n <span class="sh-3">=</span> <span class="sh-5">len</span>(A)
+<a href="#__codelineno-0-27" id="__codelineno-0-27"></a>    <span class="sh-1"># A の上から n 枚の円盤を B を使って C に移す</span>
+<a href="#__codelineno-0-28" id="__codelineno-0-28"></a>    dfs(n, A, B, C)</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.cpp</span><pre><code class="language-cpp"><a href="#__codelineno-1-1" id="__codelineno-1-1"></a><span class="sh-1">/* 円盤を 1 枚移す */</span>
@@ -2053,25 +2056,29 @@
 <a href="#__codelineno-1-9" id="__codelineno-1-9"></a>
 <a href="#__codelineno-1-10" id="__codelineno-1-10"></a><span class="sh-1">/* ハノイの塔の問題 f(i) を解く */</span>
 <a href="#__codelineno-1-11" id="__codelineno-1-11"></a><span class="sh-3">void</span> <span class="sh-5">dfs</span>(<span class="sh-3">int</span> <span class="sh-4">i</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">src</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">buf</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">tar</span>) {
-<a href="#__codelineno-1-12" id="__codelineno-1-12"></a><span class="sh-1">    // src の円盤が残り 1 枚なら、そのまま tar に移す</span>
-<a href="#__codelineno-1-13" id="__codelineno-1-13"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-1-14" id="__codelineno-1-14"></a>        <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-1-15" id="__codelineno-1-15"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-1-16" id="__codelineno-1-16"></a>    }
-<a href="#__codelineno-1-17" id="__codelineno-1-17"></a><span class="sh-1">    // 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
-<a href="#__codelineno-1-18" id="__codelineno-1-18"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-1-19" id="__codelineno-1-19"></a><span class="sh-1">    // 部分問題 f(1)：src に残った 1 枚を tar に移す</span>
-<a href="#__codelineno-1-20" id="__codelineno-1-20"></a>    <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-1-21" id="__codelineno-1-21"></a><span class="sh-1">    // 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
-<a href="#__codelineno-1-22" id="__codelineno-1-22"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-1-23" id="__codelineno-1-23"></a>}
-<a href="#__codelineno-1-24" id="__codelineno-1-24"></a>
-<a href="#__codelineno-1-25" id="__codelineno-1-25"></a><span class="sh-1">/* ハノイの塔を解く */</span>
-<a href="#__codelineno-1-26" id="__codelineno-1-26"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">A</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">B</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">C</span>) {
-<a href="#__codelineno-1-27" id="__codelineno-1-27"></a>    <span class="sh-3">int</span> n <span class="sh-3">=</span> A.<span class="sh-5">size</span>();
-<a href="#__codelineno-1-28" id="__codelineno-1-28"></a><span class="sh-1">    // A の上から n 枚の円盤を B を使って C に移す</span>
-<a href="#__codelineno-1-29" id="__codelineno-1-29"></a>    <span class="sh-5">dfs</span>(n, A, B, C);
-<a href="#__codelineno-1-30" id="__codelineno-1-30"></a>}</code></pre></div>
+<a href="#__codelineno-1-12" id="__codelineno-1-12"></a><span class="sh-1">    // 移す円盤がなければ、そのまま戻る</span>
+<a href="#__codelineno-1-13" id="__codelineno-1-13"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-1-14" id="__codelineno-1-14"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-1-15" id="__codelineno-1-15"></a>    }
+<a href="#__codelineno-1-16" id="__codelineno-1-16"></a><span class="sh-1">    // 移す円盤が 1 枚なら、src から tar に直接移す</span>
+<a href="#__codelineno-1-17" id="__codelineno-1-17"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-1-18" id="__codelineno-1-18"></a>        <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-1-19" id="__codelineno-1-19"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-1-20" id="__codelineno-1-20"></a>    }
+<a href="#__codelineno-1-21" id="__codelineno-1-21"></a><span class="sh-1">    // 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
+<a href="#__codelineno-1-22" id="__codelineno-1-22"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-1-23" id="__codelineno-1-23"></a><span class="sh-1">    // 部分問題 f(1)：src の一番上の円盤を tar に移す</span>
+<a href="#__codelineno-1-24" id="__codelineno-1-24"></a>    <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-1-25" id="__codelineno-1-25"></a><span class="sh-1">    // 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
+<a href="#__codelineno-1-26" id="__codelineno-1-26"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-1-27" id="__codelineno-1-27"></a>}
+<a href="#__codelineno-1-28" id="__codelineno-1-28"></a>
+<a href="#__codelineno-1-29" id="__codelineno-1-29"></a><span class="sh-1">/* ハノイの塔を解く */</span>
+<a href="#__codelineno-1-30" id="__codelineno-1-30"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">A</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">B</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">C</span>) {
+<a href="#__codelineno-1-31" id="__codelineno-1-31"></a>    <span class="sh-3">int</span> n <span class="sh-3">=</span> A.<span class="sh-5">size</span>();
+<a href="#__codelineno-1-32" id="__codelineno-1-32"></a><span class="sh-1">    // A の上から n 枚の円盤を B を使って C に移す</span>
+<a href="#__codelineno-1-33" id="__codelineno-1-33"></a>    <span class="sh-5">dfs</span>(n, A, B, C);
+<a href="#__codelineno-1-34" id="__codelineno-1-34"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.java</span><pre><code class="language-java"><a href="#__codelineno-2-1" id="__codelineno-2-1"></a><span class="sh-1">/* 円盤を 1 枚移す */</span>
@@ -2084,25 +2091,29 @@
 <a href="#__codelineno-2-8" id="__codelineno-2-8"></a>
 <a href="#__codelineno-2-9" id="__codelineno-2-9"></a><span class="sh-1">/* ハノイの塔の問題 f(i) を解く */</span>
 <a href="#__codelineno-2-10" id="__codelineno-2-10"></a><span class="sh-3">void</span> <span class="sh-5">dfs</span>(<span class="sh-3">int</span> i, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> src, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> buf, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> tar) {
-<a href="#__codelineno-2-11" id="__codelineno-2-11"></a>    <span class="sh-1">// src の円盤が残り 1 枚なら、そのまま tar に移す</span>
-<a href="#__codelineno-2-12" id="__codelineno-2-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-2-13" id="__codelineno-2-13"></a>        <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-2-14" id="__codelineno-2-14"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-2-15" id="__codelineno-2-15"></a>    }
-<a href="#__codelineno-2-16" id="__codelineno-2-16"></a>    <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
-<a href="#__codelineno-2-17" id="__codelineno-2-17"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-2-18" id="__codelineno-2-18"></a>    <span class="sh-1">// 部分問題 f(1)：src に残った 1 枚を tar に移す</span>
-<a href="#__codelineno-2-19" id="__codelineno-2-19"></a>    <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-2-20" id="__codelineno-2-20"></a>    <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
-<a href="#__codelineno-2-21" id="__codelineno-2-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-2-22" id="__codelineno-2-22"></a>}
-<a href="#__codelineno-2-23" id="__codelineno-2-23"></a>
-<a href="#__codelineno-2-24" id="__codelineno-2-24"></a><span class="sh-1">/* ハノイの塔を解く */</span>
-<a href="#__codelineno-2-25" id="__codelineno-2-25"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> A, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> B, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> C) {
-<a href="#__codelineno-2-26" id="__codelineno-2-26"></a>    <span class="sh-3">int</span><span class="sh-4"> </span>n<span class="sh-4"> </span><span class="sh-3">=</span> A.<span class="sh-5">size</span>();
-<a href="#__codelineno-2-27" id="__codelineno-2-27"></a>    <span class="sh-1">// A の上から n 枚の円盤を B を使って C に移す</span>
-<a href="#__codelineno-2-28" id="__codelineno-2-28"></a>    <span class="sh-5">dfs</span>(n, A, B, C);
-<a href="#__codelineno-2-29" id="__codelineno-2-29"></a>}</code></pre></div>
+<a href="#__codelineno-2-11" id="__codelineno-2-11"></a>    <span class="sh-1">// 移す円盤がなければ、そのまま戻る</span>
+<a href="#__codelineno-2-12" id="__codelineno-2-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-2-13" id="__codelineno-2-13"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-2-14" id="__codelineno-2-14"></a>    }
+<a href="#__codelineno-2-15" id="__codelineno-2-15"></a>    <span class="sh-1">// 移す円盤が 1 枚なら、src から tar に直接移す</span>
+<a href="#__codelineno-2-16" id="__codelineno-2-16"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-2-17" id="__codelineno-2-17"></a>        <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-2-18" id="__codelineno-2-18"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-2-19" id="__codelineno-2-19"></a>    }
+<a href="#__codelineno-2-20" id="__codelineno-2-20"></a>    <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
+<a href="#__codelineno-2-21" id="__codelineno-2-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-2-22" id="__codelineno-2-22"></a>    <span class="sh-1">// 部分問題 f(1)：src の一番上の円盤を tar に移す</span>
+<a href="#__codelineno-2-23" id="__codelineno-2-23"></a>    <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-2-24" id="__codelineno-2-24"></a>    <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
+<a href="#__codelineno-2-25" id="__codelineno-2-25"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-2-26" id="__codelineno-2-26"></a>}
+<a href="#__codelineno-2-27" id="__codelineno-2-27"></a>
+<a href="#__codelineno-2-28" id="__codelineno-2-28"></a><span class="sh-1">/* ハノイの塔を解く */</span>
+<a href="#__codelineno-2-29" id="__codelineno-2-29"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> A, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> B, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> C) {
+<a href="#__codelineno-2-30" id="__codelineno-2-30"></a>    <span class="sh-3">int</span><span class="sh-4"> </span>n<span class="sh-4"> </span><span class="sh-3">=</span> A.<span class="sh-5">size</span>();
+<a href="#__codelineno-2-31" id="__codelineno-2-31"></a>    <span class="sh-1">// A の上から n 枚の円盤を B を使って C に移す</span>
+<a href="#__codelineno-2-32" id="__codelineno-2-32"></a>    <span class="sh-5">dfs</span>(n, A, B, C);
+<a href="#__codelineno-2-33" id="__codelineno-2-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.cs</span><pre><code class="language-csharp"><a href="#__codelineno-3-1" id="__codelineno-3-1"></a><span class="sh-1">/* 円盤を 1 枚移す */</span>
@@ -2116,25 +2127,29 @@
 <a href="#__codelineno-3-9" id="__codelineno-3-9"></a>
 <a href="#__codelineno-3-10" id="__codelineno-3-10"></a><span class="sh-1">/* ハノイの塔の問題 f(i) を解く */</span>
 <a href="#__codelineno-3-11" id="__codelineno-3-11"></a><span class="sh-3">void</span> <span class="sh-5">DFS</span>(<span class="sh-3">int</span> <span class="sh-4">i</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">src</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">buf</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">tar</span>) {
-<a href="#__codelineno-3-12" id="__codelineno-3-12"></a><span class="sh-1">    // src の円盤が残り 1 枚なら、そのまま tar に移す</span>
-<a href="#__codelineno-3-13" id="__codelineno-3-13"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-3-14" id="__codelineno-3-14"></a>        <span class="sh-5">Move</span>(src, tar);
-<a href="#__codelineno-3-15" id="__codelineno-3-15"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-3-16" id="__codelineno-3-16"></a>    }
-<a href="#__codelineno-3-17" id="__codelineno-3-17"></a><span class="sh-1">    // 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
-<a href="#__codelineno-3-18" id="__codelineno-3-18"></a>    <span class="sh-5">DFS</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-3-19" id="__codelineno-3-19"></a><span class="sh-1">    // 部分問題 f(1)：src に残った 1 枚を tar に移す</span>
-<a href="#__codelineno-3-20" id="__codelineno-3-20"></a>    <span class="sh-5">Move</span>(src, tar);
-<a href="#__codelineno-3-21" id="__codelineno-3-21"></a><span class="sh-1">    // 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
-<a href="#__codelineno-3-22" id="__codelineno-3-22"></a>    <span class="sh-5">DFS</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-3-23" id="__codelineno-3-23"></a>}
-<a href="#__codelineno-3-24" id="__codelineno-3-24"></a>
-<a href="#__codelineno-3-25" id="__codelineno-3-25"></a><span class="sh-1">/* ハノイの塔を解く */</span>
-<a href="#__codelineno-3-26" id="__codelineno-3-26"></a><span class="sh-3">void</span> <span class="sh-5">SolveHanota</span>(<span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">A</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">B</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">C</span>) {
-<a href="#__codelineno-3-27" id="__codelineno-3-27"></a>    <span class="sh-3">int</span> <span class="sh-4">n</span> <span class="sh-3">=</span> A.Count;
-<a href="#__codelineno-3-28" id="__codelineno-3-28"></a><span class="sh-1">    // A の上から n 枚の円盤を B を使って C に移す</span>
-<a href="#__codelineno-3-29" id="__codelineno-3-29"></a>    <span class="sh-5">DFS</span>(n, A, B, C);
-<a href="#__codelineno-3-30" id="__codelineno-3-30"></a>}</code></pre></div>
+<a href="#__codelineno-3-12" id="__codelineno-3-12"></a><span class="sh-1">    // 移す円盤がなければ、そのまま戻る</span>
+<a href="#__codelineno-3-13" id="__codelineno-3-13"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-3-14" id="__codelineno-3-14"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-3-15" id="__codelineno-3-15"></a>    }
+<a href="#__codelineno-3-16" id="__codelineno-3-16"></a><span class="sh-1">    // 移す円盤が 1 枚なら、src から tar に直接移す</span>
+<a href="#__codelineno-3-17" id="__codelineno-3-17"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-3-18" id="__codelineno-3-18"></a>        <span class="sh-5">Move</span>(src, tar);
+<a href="#__codelineno-3-19" id="__codelineno-3-19"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-3-20" id="__codelineno-3-20"></a>    }
+<a href="#__codelineno-3-21" id="__codelineno-3-21"></a><span class="sh-1">    // 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
+<a href="#__codelineno-3-22" id="__codelineno-3-22"></a>    <span class="sh-5">DFS</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-3-23" id="__codelineno-3-23"></a><span class="sh-1">    // 部分問題 f(1)：src の一番上の円盤を tar に移す</span>
+<a href="#__codelineno-3-24" id="__codelineno-3-24"></a>    <span class="sh-5">Move</span>(src, tar);
+<a href="#__codelineno-3-25" id="__codelineno-3-25"></a><span class="sh-1">    // 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
+<a href="#__codelineno-3-26" id="__codelineno-3-26"></a>    <span class="sh-5">DFS</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-3-27" id="__codelineno-3-27"></a>}
+<a href="#__codelineno-3-28" id="__codelineno-3-28"></a>
+<a href="#__codelineno-3-29" id="__codelineno-3-29"></a><span class="sh-1">/* ハノイの塔を解く */</span>
+<a href="#__codelineno-3-30" id="__codelineno-3-30"></a><span class="sh-3">void</span> <span class="sh-5">SolveHanota</span>(<span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">A</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">B</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">C</span>) {
+<a href="#__codelineno-3-31" id="__codelineno-3-31"></a>    <span class="sh-3">int</span> <span class="sh-4">n</span> <span class="sh-3">=</span> A.Count;
+<a href="#__codelineno-3-32" id="__codelineno-3-32"></a><span class="sh-1">    // A の上から n 枚の円盤を B を使って C に移す</span>
+<a href="#__codelineno-3-33" id="__codelineno-3-33"></a>    <span class="sh-5">DFS</span>(n, A, B, C);
+<a href="#__codelineno-3-34" id="__codelineno-3-34"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.go</span><pre><code class="language-go"><a href="#__codelineno-4-1" id="__codelineno-4-1"></a><span class="sh-1">/* 円盤を 1 枚移す */</span>
@@ -2149,25 +2164,29 @@
 <a href="#__codelineno-4-10" id="__codelineno-4-10"></a>
 <a href="#__codelineno-4-11" id="__codelineno-4-11"></a><span class="sh-1">/* ハノイの塔の問題 f(i) を解く */</span>
 <a href="#__codelineno-4-12" id="__codelineno-4-12"></a><span class="sh-3">func</span> <span class="sh-5">dfsHanota</span>(<span class="sh-4">i</span> <span class="sh-3">int</span>, <span class="sh-4">src</span>, <span class="sh-4">buf</span>, <span class="sh-4">tar</span> <span class="sh-3">*</span><span class="sh-4">list</span>.<span class="sh-4">List</span>) {
-<a href="#__codelineno-4-13" id="__codelineno-4-13"></a>    <span class="sh-1">// src の円盤が残り 1 枚なら、そのまま tar に移す</span>
-<a href="#__codelineno-4-14" id="__codelineno-4-14"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
-<a href="#__codelineno-4-15" id="__codelineno-4-15"></a>        <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-4-16" id="__codelineno-4-16"></a>        <span class="sh-3">return</span>
-<a href="#__codelineno-4-17" id="__codelineno-4-17"></a>    }
-<a href="#__codelineno-4-18" id="__codelineno-4-18"></a>    <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
-<a href="#__codelineno-4-19" id="__codelineno-4-19"></a>    <span class="sh-5">dfsHanota</span>(i<span class="sh-3">-</span><span class="sh-2">1</span>, src, tar, buf)
-<a href="#__codelineno-4-20" id="__codelineno-4-20"></a>    <span class="sh-1">// 部分問題 f(1)：src に残った 1 枚を tar に移す</span>
-<a href="#__codelineno-4-21" id="__codelineno-4-21"></a>    <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-4-22" id="__codelineno-4-22"></a>    <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
-<a href="#__codelineno-4-23" id="__codelineno-4-23"></a>    <span class="sh-5">dfsHanota</span>(i<span class="sh-3">-</span><span class="sh-2">1</span>, buf, src, tar)
-<a href="#__codelineno-4-24" id="__codelineno-4-24"></a>}
-<a href="#__codelineno-4-25" id="__codelineno-4-25"></a>
-<a href="#__codelineno-4-26" id="__codelineno-4-26"></a><span class="sh-1">/* ハノイの塔を解く */</span>
-<a href="#__codelineno-4-27" id="__codelineno-4-27"></a><span class="sh-3">func</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span> <span class="sh-3">*</span><span class="sh-4">list</span>.<span class="sh-4">List</span>) {
-<a href="#__codelineno-4-28" id="__codelineno-4-28"></a>    n <span class="sh-3">:=</span> A.<span class="sh-5">Len</span>()
-<a href="#__codelineno-4-29" id="__codelineno-4-29"></a>    <span class="sh-1">// A の上から n 枚の円盤を B を使って C に移す</span>
-<a href="#__codelineno-4-30" id="__codelineno-4-30"></a>    <span class="sh-5">dfsHanota</span>(n, A, B, C)
-<a href="#__codelineno-4-31" id="__codelineno-4-31"></a>}</code></pre></div>
+<a href="#__codelineno-4-13" id="__codelineno-4-13"></a>    <span class="sh-1">// 移す円盤がなければ、そのまま戻る</span>
+<a href="#__codelineno-4-14" id="__codelineno-4-14"></a>    <span class="sh-3">if</span> i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span> {
+<a href="#__codelineno-4-15" id="__codelineno-4-15"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-4-16" id="__codelineno-4-16"></a>    }
+<a href="#__codelineno-4-17" id="__codelineno-4-17"></a>    <span class="sh-1">// 移す円盤が 1 枚なら、src から tar に直接移す</span>
+<a href="#__codelineno-4-18" id="__codelineno-4-18"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
+<a href="#__codelineno-4-19" id="__codelineno-4-19"></a>        <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-4-20" id="__codelineno-4-20"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-4-21" id="__codelineno-4-21"></a>    }
+<a href="#__codelineno-4-22" id="__codelineno-4-22"></a>    <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
+<a href="#__codelineno-4-23" id="__codelineno-4-23"></a>    <span class="sh-5">dfsHanota</span>(i<span class="sh-3">-</span><span class="sh-2">1</span>, src, tar, buf)
+<a href="#__codelineno-4-24" id="__codelineno-4-24"></a>    <span class="sh-1">// 部分問題 f(1)：src の一番上の円盤を tar に移す</span>
+<a href="#__codelineno-4-25" id="__codelineno-4-25"></a>    <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-4-26" id="__codelineno-4-26"></a>    <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
+<a href="#__codelineno-4-27" id="__codelineno-4-27"></a>    <span class="sh-5">dfsHanota</span>(i<span class="sh-3">-</span><span class="sh-2">1</span>, buf, src, tar)
+<a href="#__codelineno-4-28" id="__codelineno-4-28"></a>}
+<a href="#__codelineno-4-29" id="__codelineno-4-29"></a>
+<a href="#__codelineno-4-30" id="__codelineno-4-30"></a><span class="sh-1">/* ハノイの塔を解く */</span>
+<a href="#__codelineno-4-31" id="__codelineno-4-31"></a><span class="sh-3">func</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span> <span class="sh-3">*</span><span class="sh-4">list</span>.<span class="sh-4">List</span>) {
+<a href="#__codelineno-4-32" id="__codelineno-4-32"></a>    n <span class="sh-3">:=</span> A.<span class="sh-5">Len</span>()
+<a href="#__codelineno-4-33" id="__codelineno-4-33"></a>    <span class="sh-1">// A の上から n 枚の円盤を B を使って C に移す</span>
+<a href="#__codelineno-4-34" id="__codelineno-4-34"></a>    <span class="sh-5">dfsHanota</span>(n, A, B, C)
+<a href="#__codelineno-4-35" id="__codelineno-4-35"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.swift</span><pre><code class="language-swift"><a href="#__codelineno-5-1" id="__codelineno-5-1"></a><span class="sh-1">/* 円盤を 1 枚移す */</span>
@@ -2180,26 +2199,30 @@
 <a href="#__codelineno-5-8" id="__codelineno-5-8"></a>
 <a href="#__codelineno-5-9" id="__codelineno-5-9"></a><span class="sh-1">/* ハノイの塔の問題 f(i) を解く */</span>
 <a href="#__codelineno-5-10" id="__codelineno-5-10"></a><span class="sh-3">func</span> <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: <span class="sh-2">Int</span>, <span class="sh-5">src</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">buf</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">tar</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>]) {
-<a href="#__codelineno-5-11" id="__codelineno-5-11"></a>    <span class="sh-1">// src の円盤が残り 1 枚なら、そのまま tar に移す</span>
-<a href="#__codelineno-5-12" id="__codelineno-5-12"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
-<a href="#__codelineno-5-13" id="__codelineno-5-13"></a>        <span class="sh-5">move</span>(<span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
-<a href="#__codelineno-5-14" id="__codelineno-5-14"></a>        <span class="sh-3">return</span>
-<a href="#__codelineno-5-15" id="__codelineno-5-15"></a>    }
-<a href="#__codelineno-5-16" id="__codelineno-5-16"></a>    <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
-<a href="#__codelineno-5-17" id="__codelineno-5-17"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: i <span class="sh-3">-</span> <span class="sh-2">1</span>, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>tar, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>buf)
-<a href="#__codelineno-5-18" id="__codelineno-5-18"></a>    <span class="sh-1">// 部分問題 f(1)：src に残った 1 枚を tar に移す</span>
-<a href="#__codelineno-5-19" id="__codelineno-5-19"></a>    <span class="sh-5">move</span>(<span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
-<a href="#__codelineno-5-20" id="__codelineno-5-20"></a>    <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
-<a href="#__codelineno-5-21" id="__codelineno-5-21"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: i <span class="sh-3">-</span> <span class="sh-2">1</span>, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>buf, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
-<a href="#__codelineno-5-22" id="__codelineno-5-22"></a>}
-<a href="#__codelineno-5-23" id="__codelineno-5-23"></a>
-<a href="#__codelineno-5-24" id="__codelineno-5-24"></a><span class="sh-1">/* ハノイの塔を解く */</span>
-<a href="#__codelineno-5-25" id="__codelineno-5-25"></a><span class="sh-3">func</span> <span class="sh-5">solveHanota</span>(<span class="sh-5">A</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">B</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">C</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>]) {
-<a href="#__codelineno-5-26" id="__codelineno-5-26"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> A.<span class="sh-2">count</span>
-<a href="#__codelineno-5-27" id="__codelineno-5-27"></a>    <span class="sh-1">// リストの末尾が棒の一番上に対応する</span>
-<a href="#__codelineno-5-28" id="__codelineno-5-28"></a>    <span class="sh-1">// src の上から n 枚の円盤を B を使って C に移す</span>
-<a href="#__codelineno-5-29" id="__codelineno-5-29"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: n, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>A, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>B, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>C)
-<a href="#__codelineno-5-30" id="__codelineno-5-30"></a>}</code></pre></div>
+<a href="#__codelineno-5-11" id="__codelineno-5-11"></a>    <span class="sh-1">// 移す円盤がなければ、そのまま戻る</span>
+<a href="#__codelineno-5-12" id="__codelineno-5-12"></a>    <span class="sh-3">if</span> i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span> {
+<a href="#__codelineno-5-13" id="__codelineno-5-13"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-5-14" id="__codelineno-5-14"></a>    }
+<a href="#__codelineno-5-15" id="__codelineno-5-15"></a>    <span class="sh-1">// 移す円盤が 1 枚なら、src から tar に直接移す</span>
+<a href="#__codelineno-5-16" id="__codelineno-5-16"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
+<a href="#__codelineno-5-17" id="__codelineno-5-17"></a>        <span class="sh-5">move</span>(<span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
+<a href="#__codelineno-5-18" id="__codelineno-5-18"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-5-19" id="__codelineno-5-19"></a>    }
+<a href="#__codelineno-5-20" id="__codelineno-5-20"></a>    <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
+<a href="#__codelineno-5-21" id="__codelineno-5-21"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: i <span class="sh-3">-</span> <span class="sh-2">1</span>, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>tar, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>buf)
+<a href="#__codelineno-5-22" id="__codelineno-5-22"></a>    <span class="sh-1">// 部分問題 f(1)：src の一番上の円盤を tar に移す</span>
+<a href="#__codelineno-5-23" id="__codelineno-5-23"></a>    <span class="sh-5">move</span>(<span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
+<a href="#__codelineno-5-24" id="__codelineno-5-24"></a>    <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
+<a href="#__codelineno-5-25" id="__codelineno-5-25"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: i <span class="sh-3">-</span> <span class="sh-2">1</span>, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>buf, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
+<a href="#__codelineno-5-26" id="__codelineno-5-26"></a>}
+<a href="#__codelineno-5-27" id="__codelineno-5-27"></a>
+<a href="#__codelineno-5-28" id="__codelineno-5-28"></a><span class="sh-1">/* ハノイの塔を解く */</span>
+<a href="#__codelineno-5-29" id="__codelineno-5-29"></a><span class="sh-3">func</span> <span class="sh-5">solveHanota</span>(<span class="sh-5">A</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">B</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">C</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>]) {
+<a href="#__codelineno-5-30" id="__codelineno-5-30"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> A.<span class="sh-2">count</span>
+<a href="#__codelineno-5-31" id="__codelineno-5-31"></a>    <span class="sh-1">// リストの末尾が棒の一番上に対応する</span>
+<a href="#__codelineno-5-32" id="__codelineno-5-32"></a>    <span class="sh-1">// src の上から n 枚の円盤を B を使って C に移す</span>
+<a href="#__codelineno-5-33" id="__codelineno-5-33"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: n, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>A, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>B, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>C)
+<a href="#__codelineno-5-34" id="__codelineno-5-34"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.js</span><pre><code class="language-javascript"><a href="#__codelineno-6-1" id="__codelineno-6-1"></a><span class="sh-1">/* 円盤を 1 枚移す */</span>
@@ -2212,25 +2235,29 @@
 <a href="#__codelineno-6-8" id="__codelineno-6-8"></a>
 <a href="#__codelineno-6-9" id="__codelineno-6-9"></a><span class="sh-1">/* ハノイの塔の問題 f(i) を解く */</span>
 <a href="#__codelineno-6-10" id="__codelineno-6-10"></a><span class="sh-3">function</span> <span class="sh-5">dfs</span>(<span class="sh-4">i</span>, <span class="sh-4">src</span>, <span class="sh-4">buf</span>, <span class="sh-4">tar</span>) {
-<a href="#__codelineno-6-11" id="__codelineno-6-11"></a>    <span class="sh-1">// src の円盤が残り 1 枚なら、そのまま tar に移す</span>
-<a href="#__codelineno-6-12" id="__codelineno-6-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">===</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-6-13" id="__codelineno-6-13"></a>        <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-6-14" id="__codelineno-6-14"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-6-15" id="__codelineno-6-15"></a>    }
-<a href="#__codelineno-6-16" id="__codelineno-6-16"></a>    <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
-<a href="#__codelineno-6-17" id="__codelineno-6-17"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-6-18" id="__codelineno-6-18"></a>    <span class="sh-1">// 部分問題 f(1)：src に残った 1 枚を tar に移す</span>
-<a href="#__codelineno-6-19" id="__codelineno-6-19"></a>    <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-6-20" id="__codelineno-6-20"></a>    <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
-<a href="#__codelineno-6-21" id="__codelineno-6-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-6-22" id="__codelineno-6-22"></a>}
-<a href="#__codelineno-6-23" id="__codelineno-6-23"></a>
-<a href="#__codelineno-6-24" id="__codelineno-6-24"></a><span class="sh-1">/* ハノイの塔を解く */</span>
-<a href="#__codelineno-6-25" id="__codelineno-6-25"></a><span class="sh-3">function</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span>) {
-<a href="#__codelineno-6-26" id="__codelineno-6-26"></a>    <span class="sh-3">const</span> <span class="sh-2">n</span> <span class="sh-3">=</span> <span class="sh-2">A</span>.<span class="sh-2">length</span>;
-<a href="#__codelineno-6-27" id="__codelineno-6-27"></a>    <span class="sh-1">// A の上から n 枚の円盤を B を使って C に移す</span>
-<a href="#__codelineno-6-28" id="__codelineno-6-28"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
-<a href="#__codelineno-6-29" id="__codelineno-6-29"></a>}</code></pre></div>
+<a href="#__codelineno-6-11" id="__codelineno-6-11"></a>    <span class="sh-1">// 移す円盤がなければ、そのまま戻る</span>
+<a href="#__codelineno-6-12" id="__codelineno-6-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-6-13" id="__codelineno-6-13"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-6-14" id="__codelineno-6-14"></a>    }
+<a href="#__codelineno-6-15" id="__codelineno-6-15"></a>    <span class="sh-1">// 移す円盤が 1 枚なら、src から tar に直接移す</span>
+<a href="#__codelineno-6-16" id="__codelineno-6-16"></a>    <span class="sh-3">if</span> (i <span class="sh-3">===</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-6-17" id="__codelineno-6-17"></a>        <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-6-18" id="__codelineno-6-18"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-6-19" id="__codelineno-6-19"></a>    }
+<a href="#__codelineno-6-20" id="__codelineno-6-20"></a>    <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
+<a href="#__codelineno-6-21" id="__codelineno-6-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-6-22" id="__codelineno-6-22"></a>    <span class="sh-1">// 部分問題 f(1)：src の一番上の円盤を tar に移す</span>
+<a href="#__codelineno-6-23" id="__codelineno-6-23"></a>    <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-6-24" id="__codelineno-6-24"></a>    <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
+<a href="#__codelineno-6-25" id="__codelineno-6-25"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-6-26" id="__codelineno-6-26"></a>}
+<a href="#__codelineno-6-27" id="__codelineno-6-27"></a>
+<a href="#__codelineno-6-28" id="__codelineno-6-28"></a><span class="sh-1">/* ハノイの塔を解く */</span>
+<a href="#__codelineno-6-29" id="__codelineno-6-29"></a><span class="sh-3">function</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span>) {
+<a href="#__codelineno-6-30" id="__codelineno-6-30"></a>    <span class="sh-3">const</span> <span class="sh-2">n</span> <span class="sh-3">=</span> <span class="sh-2">A</span>.<span class="sh-2">length</span>;
+<a href="#__codelineno-6-31" id="__codelineno-6-31"></a>    <span class="sh-1">// A の上から n 枚の円盤を B を使って C に移す</span>
+<a href="#__codelineno-6-32" id="__codelineno-6-32"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
+<a href="#__codelineno-6-33" id="__codelineno-6-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.ts</span><pre><code class="language-typescript"><a href="#__codelineno-7-1" id="__codelineno-7-1"></a><span class="sh-1">/* 円盤を 1 枚移す */</span>
@@ -2243,25 +2270,29 @@
 <a href="#__codelineno-7-8" id="__codelineno-7-8"></a>
 <a href="#__codelineno-7-9" id="__codelineno-7-9"></a><span class="sh-1">/* ハノイの塔の問題 f(i) を解く */</span>
 <a href="#__codelineno-7-10" id="__codelineno-7-10"></a><span class="sh-3">function</span> <span class="sh-5">dfs</span>(<span class="sh-4">i</span><span class="sh-3">:</span> <span class="sh-2">number</span>, <span class="sh-4">src</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">buf</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">tar</span><span class="sh-3">:</span> <span class="sh-2">number</span>[])<span class="sh-3">:</span> <span class="sh-2">void</span> {
-<a href="#__codelineno-7-11" id="__codelineno-7-11"></a>    <span class="sh-1">// src の円盤が残り 1 枚なら、そのまま tar に移す</span>
-<a href="#__codelineno-7-12" id="__codelineno-7-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">===</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-7-13" id="__codelineno-7-13"></a>        <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-7-14" id="__codelineno-7-14"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-7-15" id="__codelineno-7-15"></a>    }
-<a href="#__codelineno-7-16" id="__codelineno-7-16"></a>    <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
-<a href="#__codelineno-7-17" id="__codelineno-7-17"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-7-18" id="__codelineno-7-18"></a>    <span class="sh-1">// 部分問題 f(1)：src に残った 1 枚を tar に移す</span>
-<a href="#__codelineno-7-19" id="__codelineno-7-19"></a>    <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-7-20" id="__codelineno-7-20"></a>    <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
-<a href="#__codelineno-7-21" id="__codelineno-7-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-7-22" id="__codelineno-7-22"></a>}
-<a href="#__codelineno-7-23" id="__codelineno-7-23"></a>
-<a href="#__codelineno-7-24" id="__codelineno-7-24"></a><span class="sh-1">/* ハノイの塔を解く */</span>
-<a href="#__codelineno-7-25" id="__codelineno-7-25"></a><span class="sh-3">function</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">B</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">C</span><span class="sh-3">:</span> <span class="sh-2">number</span>[])<span class="sh-3">:</span> <span class="sh-2">void</span> {
-<a href="#__codelineno-7-26" id="__codelineno-7-26"></a>    <span class="sh-3">const</span> <span class="sh-2">n</span> <span class="sh-3">=</span> <span class="sh-2">A</span>.<span class="sh-2">length</span>;
-<a href="#__codelineno-7-27" id="__codelineno-7-27"></a>    <span class="sh-1">// A の上から n 枚の円盤を B を使って C に移す</span>
-<a href="#__codelineno-7-28" id="__codelineno-7-28"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
-<a href="#__codelineno-7-29" id="__codelineno-7-29"></a>}</code></pre></div>
+<a href="#__codelineno-7-11" id="__codelineno-7-11"></a>    <span class="sh-1">// 移す円盤がなければ、そのまま戻る</span>
+<a href="#__codelineno-7-12" id="__codelineno-7-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-7-13" id="__codelineno-7-13"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-7-14" id="__codelineno-7-14"></a>    }
+<a href="#__codelineno-7-15" id="__codelineno-7-15"></a>    <span class="sh-1">// 移す円盤が 1 枚なら、src から tar に直接移す</span>
+<a href="#__codelineno-7-16" id="__codelineno-7-16"></a>    <span class="sh-3">if</span> (i <span class="sh-3">===</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-7-17" id="__codelineno-7-17"></a>        <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-7-18" id="__codelineno-7-18"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-7-19" id="__codelineno-7-19"></a>    }
+<a href="#__codelineno-7-20" id="__codelineno-7-20"></a>    <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
+<a href="#__codelineno-7-21" id="__codelineno-7-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-7-22" id="__codelineno-7-22"></a>    <span class="sh-1">// 部分問題 f(1)：src の一番上の円盤を tar に移す</span>
+<a href="#__codelineno-7-23" id="__codelineno-7-23"></a>    <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-7-24" id="__codelineno-7-24"></a>    <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
+<a href="#__codelineno-7-25" id="__codelineno-7-25"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-7-26" id="__codelineno-7-26"></a>}
+<a href="#__codelineno-7-27" id="__codelineno-7-27"></a>
+<a href="#__codelineno-7-28" id="__codelineno-7-28"></a><span class="sh-1">/* ハノイの塔を解く */</span>
+<a href="#__codelineno-7-29" id="__codelineno-7-29"></a><span class="sh-3">function</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">B</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">C</span><span class="sh-3">:</span> <span class="sh-2">number</span>[])<span class="sh-3">:</span> <span class="sh-2">void</span> {
+<a href="#__codelineno-7-30" id="__codelineno-7-30"></a>    <span class="sh-3">const</span> <span class="sh-2">n</span> <span class="sh-3">=</span> <span class="sh-2">A</span>.<span class="sh-2">length</span>;
+<a href="#__codelineno-7-31" id="__codelineno-7-31"></a>    <span class="sh-1">// A の上から n 枚の円盤を B を使って C に移す</span>
+<a href="#__codelineno-7-32" id="__codelineno-7-32"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
+<a href="#__codelineno-7-33" id="__codelineno-7-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.dart</span><pre><code class="language-dart"><a href="#__codelineno-8-1" id="__codelineno-8-1"></a><span class="sh-1">/* 円盤を 1 枚移す */</span>
@@ -2274,25 +2305,29 @@
 <a href="#__codelineno-8-8" id="__codelineno-8-8"></a>
 <a href="#__codelineno-8-9" id="__codelineno-8-9"></a><span class="sh-1">/* ハノイの塔の問題 f(i) を解く */</span>
 <a href="#__codelineno-8-10" id="__codelineno-8-10"></a><span class="sh-3">void</span> <span class="sh-5">dfs</span>(<span class="sh-2">int</span> i, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; src, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; buf, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; tar) {
-<a href="#__codelineno-8-11" id="__codelineno-8-11"></a>  <span class="sh-1">// src の円盤が残り 1 枚なら、そのまま tar に移す</span>
-<a href="#__codelineno-8-12" id="__codelineno-8-12"></a>  <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-8-13" id="__codelineno-8-13"></a>    <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-8-14" id="__codelineno-8-14"></a>    <span class="sh-3">return</span>;
-<a href="#__codelineno-8-15" id="__codelineno-8-15"></a>  }
-<a href="#__codelineno-8-16" id="__codelineno-8-16"></a>  <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
-<a href="#__codelineno-8-17" id="__codelineno-8-17"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-8-18" id="__codelineno-8-18"></a>  <span class="sh-1">// 部分問題 f(1)：src に残った 1 枚を tar に移す</span>
-<a href="#__codelineno-8-19" id="__codelineno-8-19"></a>  <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-8-20" id="__codelineno-8-20"></a>  <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
-<a href="#__codelineno-8-21" id="__codelineno-8-21"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-8-22" id="__codelineno-8-22"></a>}
-<a href="#__codelineno-8-23" id="__codelineno-8-23"></a>
-<a href="#__codelineno-8-24" id="__codelineno-8-24"></a><span class="sh-1">/* ハノイの塔を解く */</span>
-<a href="#__codelineno-8-25" id="__codelineno-8-25"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">A</span>, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">B</span>, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">C</span>) {
-<a href="#__codelineno-8-26" id="__codelineno-8-26"></a>  <span class="sh-2">int</span> n <span class="sh-3">=</span> <span class="sh-2">A</span>.length;
-<a href="#__codelineno-8-27" id="__codelineno-8-27"></a>  <span class="sh-1">// A の上から n 枚の円盤を B を使って C に移す</span>
-<a href="#__codelineno-8-28" id="__codelineno-8-28"></a>  <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
-<a href="#__codelineno-8-29" id="__codelineno-8-29"></a>}</code></pre></div>
+<a href="#__codelineno-8-11" id="__codelineno-8-11"></a>  <span class="sh-1">// 移す円盤がなければ、そのまま戻る</span>
+<a href="#__codelineno-8-12" id="__codelineno-8-12"></a>  <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-8-13" id="__codelineno-8-13"></a>    <span class="sh-3">return</span>;
+<a href="#__codelineno-8-14" id="__codelineno-8-14"></a>  }
+<a href="#__codelineno-8-15" id="__codelineno-8-15"></a>  <span class="sh-1">// 移す円盤が 1 枚なら、src から tar に直接移す</span>
+<a href="#__codelineno-8-16" id="__codelineno-8-16"></a>  <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-8-17" id="__codelineno-8-17"></a>    <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-8-18" id="__codelineno-8-18"></a>    <span class="sh-3">return</span>;
+<a href="#__codelineno-8-19" id="__codelineno-8-19"></a>  }
+<a href="#__codelineno-8-20" id="__codelineno-8-20"></a>  <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
+<a href="#__codelineno-8-21" id="__codelineno-8-21"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-8-22" id="__codelineno-8-22"></a>  <span class="sh-1">// 部分問題 f(1)：src の一番上の円盤を tar に移す</span>
+<a href="#__codelineno-8-23" id="__codelineno-8-23"></a>  <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-8-24" id="__codelineno-8-24"></a>  <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
+<a href="#__codelineno-8-25" id="__codelineno-8-25"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-8-26" id="__codelineno-8-26"></a>}
+<a href="#__codelineno-8-27" id="__codelineno-8-27"></a>
+<a href="#__codelineno-8-28" id="__codelineno-8-28"></a><span class="sh-1">/* ハノイの塔を解く */</span>
+<a href="#__codelineno-8-29" id="__codelineno-8-29"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">A</span>, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">B</span>, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">C</span>) {
+<a href="#__codelineno-8-30" id="__codelineno-8-30"></a>  <span class="sh-2">int</span> n <span class="sh-3">=</span> <span class="sh-2">A</span>.length;
+<a href="#__codelineno-8-31" id="__codelineno-8-31"></a>  <span class="sh-1">// A の上から n 枚の円盤を B を使って C に移す</span>
+<a href="#__codelineno-8-32" id="__codelineno-8-32"></a>  <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
+<a href="#__codelineno-8-33" id="__codelineno-8-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.rs</span><pre><code class="language-rust"><a href="#__codelineno-9-1" id="__codelineno-9-1"></a><span class="sh-1">/* 円盤を 1 枚移す */</span>
@@ -2305,25 +2340,29 @@
 <a href="#__codelineno-9-8" id="__codelineno-9-8"></a>
 <a href="#__codelineno-9-9" id="__codelineno-9-9"></a><span class="sh-1">/* ハノイの塔の問題 f(i) を解く */</span>
 <a href="#__codelineno-9-10" id="__codelineno-9-10"></a><span class="sh-3">fn</span> <span class="sh-5">dfs</span>(i<span class="sh-3">:</span> <span class="sh-3">i32</span>, src<span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, buf<span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, tar<span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;) {
-<a href="#__codelineno-9-11" id="__codelineno-9-11"></a>    <span class="sh-1">// src の円盤が残り 1 枚なら、そのまま tar に移す</span>
-<a href="#__codelineno-9-12" id="__codelineno-9-12"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
-<a href="#__codelineno-9-13" id="__codelineno-9-13"></a>        <span class="sh-5">move_pan</span>(src, tar);
-<a href="#__codelineno-9-14" id="__codelineno-9-14"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-9-15" id="__codelineno-9-15"></a>    }
-<a href="#__codelineno-9-16" id="__codelineno-9-16"></a>    <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
-<a href="#__codelineno-9-17" id="__codelineno-9-17"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-9-18" id="__codelineno-9-18"></a>    <span class="sh-1">// 部分問題 f(1)：src に残った 1 枚を tar に移す</span>
-<a href="#__codelineno-9-19" id="__codelineno-9-19"></a>    <span class="sh-5">move_pan</span>(src, tar);
-<a href="#__codelineno-9-20" id="__codelineno-9-20"></a>    <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
-<a href="#__codelineno-9-21" id="__codelineno-9-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-9-22" id="__codelineno-9-22"></a>}
-<a href="#__codelineno-9-23" id="__codelineno-9-23"></a>
-<a href="#__codelineno-9-24" id="__codelineno-9-24"></a><span class="sh-1">/* ハノイの塔を解く */</span>
-<a href="#__codelineno-9-25" id="__codelineno-9-25"></a><span class="sh-3">fn</span> <span class="sh-5">solve_hanota</span>(<span class="sh-4">A</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, <span class="sh-4">B</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, <span class="sh-4">C</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;) {
-<a href="#__codelineno-9-26" id="__codelineno-9-26"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> <span class="sh-4">A</span><span class="sh-3">.</span><span class="sh-5">len</span>() <span class="sh-3">as</span> <span class="sh-3">i32</span>;
-<a href="#__codelineno-9-27" id="__codelineno-9-27"></a>    <span class="sh-1">// A の上から n 枚の円盤を B を使って C に移す</span>
-<a href="#__codelineno-9-28" id="__codelineno-9-28"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span>);
-<a href="#__codelineno-9-29" id="__codelineno-9-29"></a>}</code></pre></div>
+<a href="#__codelineno-9-11" id="__codelineno-9-11"></a>    <span class="sh-1">// 移す円盤がなければ、そのまま戻る</span>
+<a href="#__codelineno-9-12" id="__codelineno-9-12"></a>    <span class="sh-3">if</span> i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span> {
+<a href="#__codelineno-9-13" id="__codelineno-9-13"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-9-14" id="__codelineno-9-14"></a>    }
+<a href="#__codelineno-9-15" id="__codelineno-9-15"></a>    <span class="sh-1">// 移す円盤が 1 枚なら、src から tar に直接移す</span>
+<a href="#__codelineno-9-16" id="__codelineno-9-16"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
+<a href="#__codelineno-9-17" id="__codelineno-9-17"></a>        <span class="sh-5">move_pan</span>(src, tar);
+<a href="#__codelineno-9-18" id="__codelineno-9-18"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-9-19" id="__codelineno-9-19"></a>    }
+<a href="#__codelineno-9-20" id="__codelineno-9-20"></a>    <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
+<a href="#__codelineno-9-21" id="__codelineno-9-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-9-22" id="__codelineno-9-22"></a>    <span class="sh-1">// 部分問題 f(1)：src の一番上の円盤を tar に移す</span>
+<a href="#__codelineno-9-23" id="__codelineno-9-23"></a>    <span class="sh-5">move_pan</span>(src, tar);
+<a href="#__codelineno-9-24" id="__codelineno-9-24"></a>    <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
+<a href="#__codelineno-9-25" id="__codelineno-9-25"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-9-26" id="__codelineno-9-26"></a>}
+<a href="#__codelineno-9-27" id="__codelineno-9-27"></a>
+<a href="#__codelineno-9-28" id="__codelineno-9-28"></a><span class="sh-1">/* ハノイの塔を解く */</span>
+<a href="#__codelineno-9-29" id="__codelineno-9-29"></a><span class="sh-3">fn</span> <span class="sh-5">solve_hanota</span>(<span class="sh-4">A</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, <span class="sh-4">B</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, <span class="sh-4">C</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;) {
+<a href="#__codelineno-9-30" id="__codelineno-9-30"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> <span class="sh-4">A</span><span class="sh-3">.</span><span class="sh-5">len</span>() <span class="sh-3">as</span> <span class="sh-3">i32</span>;
+<a href="#__codelineno-9-31" id="__codelineno-9-31"></a>    <span class="sh-1">// A の上から n 枚の円盤を B を使って C に移す</span>
+<a href="#__codelineno-9-32" id="__codelineno-9-32"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span>);
+<a href="#__codelineno-9-33" id="__codelineno-9-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.c</span><pre><code class="language-c"><a href="#__codelineno-10-1" id="__codelineno-10-1"></a><span class="sh-1">/* 円盤を 1 枚移す */</span>
@@ -2339,24 +2378,28 @@
 <a href="#__codelineno-10-11" id="__codelineno-10-11"></a>
 <a href="#__codelineno-10-12" id="__codelineno-10-12"></a><span class="sh-1">/* ハノイの塔の問題 f(i) を解く */</span>
 <a href="#__codelineno-10-13" id="__codelineno-10-13"></a><span class="sh-3">void</span> <span class="sh-5">dfs</span>(<span class="sh-3">int</span> <span class="sh-4">i</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">src</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">srcSize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">buf</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">bufSize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">tar</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">tarSize</span>) {
-<a href="#__codelineno-10-14" id="__codelineno-10-14"></a>    <span class="sh-1">// src の円盤が残り 1 枚なら、そのまま tar に移す</span>
-<a href="#__codelineno-10-15" id="__codelineno-10-15"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-10-16" id="__codelineno-10-16"></a>        <span class="sh-5">move</span>(src, srcSize, tar, tarSize);
-<a href="#__codelineno-10-17" id="__codelineno-10-17"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-10-18" id="__codelineno-10-18"></a>    }
-<a href="#__codelineno-10-19" id="__codelineno-10-19"></a>    <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
-<a href="#__codelineno-10-20" id="__codelineno-10-20"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, srcSize, tar, tarSize, buf, bufSize);
-<a href="#__codelineno-10-21" id="__codelineno-10-21"></a>    <span class="sh-1">// 部分問題 f(1)：src に残った 1 枚を tar に移す</span>
-<a href="#__codelineno-10-22" id="__codelineno-10-22"></a>    <span class="sh-5">move</span>(src, srcSize, tar, tarSize);
-<a href="#__codelineno-10-23" id="__codelineno-10-23"></a>    <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
-<a href="#__codelineno-10-24" id="__codelineno-10-24"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, bufSize, src, srcSize, tar, tarSize);
-<a href="#__codelineno-10-25" id="__codelineno-10-25"></a>}
-<a href="#__codelineno-10-26" id="__codelineno-10-26"></a>
-<a href="#__codelineno-10-27" id="__codelineno-10-27"></a><span class="sh-1">/* ハノイの塔を解く */</span>
-<a href="#__codelineno-10-28" id="__codelineno-10-28"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">A</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">ASize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">B</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">BSize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">C</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">CSize</span>) {
-<a href="#__codelineno-10-29" id="__codelineno-10-29"></a>    <span class="sh-1">// A の上から n 枚の円盤を B を使って C に移す</span>
-<a href="#__codelineno-10-30" id="__codelineno-10-30"></a>    <span class="sh-5">dfs</span>(<span class="sh-3">*</span>ASize, A, ASize, B, BSize, C, CSize);
-<a href="#__codelineno-10-31" id="__codelineno-10-31"></a>}</code></pre></div>
+<a href="#__codelineno-10-14" id="__codelineno-10-14"></a>    <span class="sh-1">// 移す円盤がなければ、そのまま戻る</span>
+<a href="#__codelineno-10-15" id="__codelineno-10-15"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-10-16" id="__codelineno-10-16"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-10-17" id="__codelineno-10-17"></a>    }
+<a href="#__codelineno-10-18" id="__codelineno-10-18"></a>    <span class="sh-1">// 移す円盤が 1 枚なら、src から tar に直接移す</span>
+<a href="#__codelineno-10-19" id="__codelineno-10-19"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-10-20" id="__codelineno-10-20"></a>        <span class="sh-5">move</span>(src, srcSize, tar, tarSize);
+<a href="#__codelineno-10-21" id="__codelineno-10-21"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-10-22" id="__codelineno-10-22"></a>    }
+<a href="#__codelineno-10-23" id="__codelineno-10-23"></a>    <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
+<a href="#__codelineno-10-24" id="__codelineno-10-24"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, srcSize, tar, tarSize, buf, bufSize);
+<a href="#__codelineno-10-25" id="__codelineno-10-25"></a>    <span class="sh-1">// 部分問題 f(1)：src の一番上の円盤を tar に移す</span>
+<a href="#__codelineno-10-26" id="__codelineno-10-26"></a>    <span class="sh-5">move</span>(src, srcSize, tar, tarSize);
+<a href="#__codelineno-10-27" id="__codelineno-10-27"></a>    <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
+<a href="#__codelineno-10-28" id="__codelineno-10-28"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, bufSize, src, srcSize, tar, tarSize);
+<a href="#__codelineno-10-29" id="__codelineno-10-29"></a>}
+<a href="#__codelineno-10-30" id="__codelineno-10-30"></a>
+<a href="#__codelineno-10-31" id="__codelineno-10-31"></a><span class="sh-1">/* ハノイの塔を解く */</span>
+<a href="#__codelineno-10-32" id="__codelineno-10-32"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">A</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">ASize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">B</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">BSize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">C</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">CSize</span>) {
+<a href="#__codelineno-10-33" id="__codelineno-10-33"></a>    <span class="sh-1">// A の上から n 枚の円盤を B を使って C に移す</span>
+<a href="#__codelineno-10-34" id="__codelineno-10-34"></a>    <span class="sh-5">dfs</span>(<span class="sh-3">*</span>ASize, A, ASize, B, BSize, C, CSize);
+<a href="#__codelineno-10-35" id="__codelineno-10-35"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-11-1" id="__codelineno-11-1"></a><span class="sh-1">/* 円盤を 1 枚移す */</span>
@@ -2369,25 +2412,29 @@
 <a href="#__codelineno-11-8" id="__codelineno-11-8"></a>
 <a href="#__codelineno-11-9" id="__codelineno-11-9"></a><span class="sh-1">/* ハノイの塔の問題 f(i) を解く */</span>
 <a href="#__codelineno-11-10" id="__codelineno-11-10"></a><span class="sh-3">fun</span> <span class="sh-5">dfs</span>(i: <span class="sh-4">Int</span>, src: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, buf: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, tar: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;) {
-<a href="#__codelineno-11-11" id="__codelineno-11-11"></a>    <span class="sh-1">// src の円盤が残り 1 枚なら、そのまま tar に移す</span>
-<a href="#__codelineno-11-12" id="__codelineno-11-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-11-13" id="__codelineno-11-13"></a>        <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-11-14" id="__codelineno-11-14"></a>        <span class="sh-3">return</span>
-<a href="#__codelineno-11-15" id="__codelineno-11-15"></a>    }
-<a href="#__codelineno-11-16" id="__codelineno-11-16"></a>    <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
-<a href="#__codelineno-11-17" id="__codelineno-11-17"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
-<a href="#__codelineno-11-18" id="__codelineno-11-18"></a>    <span class="sh-1">// 部分問題 f(1)：src に残った 1 枚を tar に移す</span>
-<a href="#__codelineno-11-19" id="__codelineno-11-19"></a>    <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-11-20" id="__codelineno-11-20"></a>    <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
-<a href="#__codelineno-11-21" id="__codelineno-11-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
-<a href="#__codelineno-11-22" id="__codelineno-11-22"></a>}
-<a href="#__codelineno-11-23" id="__codelineno-11-23"></a>
-<a href="#__codelineno-11-24" id="__codelineno-11-24"></a><span class="sh-1">/* ハノイの塔を解く */</span>
-<a href="#__codelineno-11-25" id="__codelineno-11-25"></a><span class="sh-3">fun</span> <span class="sh-5">solveHanota</span>(A: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, B: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, C: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;) {
-<a href="#__codelineno-11-26" id="__codelineno-11-26"></a>    <span class="sh-3">val</span> n <span class="sh-3">=</span> A.size
-<a href="#__codelineno-11-27" id="__codelineno-11-27"></a>    <span class="sh-1">// A の上から n 枚の円盤を B を使って C に移す</span>
-<a href="#__codelineno-11-28" id="__codelineno-11-28"></a>    <span class="sh-5">dfs</span>(n, A, B, C)
-<a href="#__codelineno-11-29" id="__codelineno-11-29"></a>}</code></pre></div>
+<a href="#__codelineno-11-11" id="__codelineno-11-11"></a>    <span class="sh-1">// 移す円盤がなければ、そのまま戻る</span>
+<a href="#__codelineno-11-12" id="__codelineno-11-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-11-13" id="__codelineno-11-13"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-11-14" id="__codelineno-11-14"></a>    }
+<a href="#__codelineno-11-15" id="__codelineno-11-15"></a>    <span class="sh-1">// 移す円盤が 1 枚なら、src から tar に直接移す</span>
+<a href="#__codelineno-11-16" id="__codelineno-11-16"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-11-17" id="__codelineno-11-17"></a>        <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-11-18" id="__codelineno-11-18"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-11-19" id="__codelineno-11-19"></a>    }
+<a href="#__codelineno-11-20" id="__codelineno-11-20"></a>    <span class="sh-1">// 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
+<a href="#__codelineno-11-21" id="__codelineno-11-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
+<a href="#__codelineno-11-22" id="__codelineno-11-22"></a>    <span class="sh-1">// 部分問題 f(1)：src の一番上の円盤を tar に移す</span>
+<a href="#__codelineno-11-23" id="__codelineno-11-23"></a>    <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-11-24" id="__codelineno-11-24"></a>    <span class="sh-1">// 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
+<a href="#__codelineno-11-25" id="__codelineno-11-25"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
+<a href="#__codelineno-11-26" id="__codelineno-11-26"></a>}
+<a href="#__codelineno-11-27" id="__codelineno-11-27"></a>
+<a href="#__codelineno-11-28" id="__codelineno-11-28"></a><span class="sh-1">/* ハノイの塔を解く */</span>
+<a href="#__codelineno-11-29" id="__codelineno-11-29"></a><span class="sh-3">fun</span> <span class="sh-5">solveHanota</span>(A: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, B: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, C: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;) {
+<a href="#__codelineno-11-30" id="__codelineno-11-30"></a>    <span class="sh-3">val</span> n <span class="sh-3">=</span> A.size
+<a href="#__codelineno-11-31" id="__codelineno-11-31"></a>    <span class="sh-1">// A の上から n 枚の円盤を B を使って C に移す</span>
+<a href="#__codelineno-11-32" id="__codelineno-11-32"></a>    <span class="sh-5">dfs</span>(n, A, B, C)
+<a href="#__codelineno-11-33" id="__codelineno-11-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.rb</span><pre><code class="language-ruby"><a href="#__codelineno-12-1" id="__codelineno-12-1"></a><span class="sh-1">### 円盤を 1 枚移す ###</span>
@@ -2400,35 +2447,39 @@
 <a href="#__codelineno-12-8" id="__codelineno-12-8"></a>
 <a href="#__codelineno-12-9" id="__codelineno-12-9"></a><span class="sh-1">### ハノイの塔の問題 f(i) を解く ###</span>
 <a href="#__codelineno-12-10" id="__codelineno-12-10"></a><span class="sh-3">def</span> <span class="sh-5">dfs</span>(i, src, buf, tar)
-<a href="#__codelineno-12-11" id="__codelineno-12-11"></a>  <span class="sh-1"># src の円盤が残り 1 枚なら、そのまま tar に移す</span>
-<a href="#__codelineno-12-12" id="__codelineno-12-12"></a>  <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span>
-<a href="#__codelineno-12-13" id="__codelineno-12-13"></a>    <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-12-14" id="__codelineno-12-14"></a>    <span class="sh-3">return</span>
-<a href="#__codelineno-12-15" id="__codelineno-12-15"></a>  <span class="sh-3">end</span>
-<a href="#__codelineno-12-16" id="__codelineno-12-16"></a>
-<a href="#__codelineno-12-17" id="__codelineno-12-17"></a>  <span class="sh-1"># 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
-<a href="#__codelineno-12-18" id="__codelineno-12-18"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
-<a href="#__codelineno-12-19" id="__codelineno-12-19"></a>  <span class="sh-1"># 部分問題 f(1)：src に残った 1 枚を tar に移す</span>
-<a href="#__codelineno-12-20" id="__codelineno-12-20"></a>  <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-12-21" id="__codelineno-12-21"></a>  <span class="sh-1"># 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
-<a href="#__codelineno-12-22" id="__codelineno-12-22"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
-<a href="#__codelineno-12-23" id="__codelineno-12-23"></a><span class="sh-3">end</span>
-<a href="#__codelineno-12-24" id="__codelineno-12-24"></a>
-<a href="#__codelineno-12-25" id="__codelineno-12-25"></a><span class="sh-1">### ハノイの塔を解く ###</span>
-<a href="#__codelineno-12-26" id="__codelineno-12-26"></a><span class="sh-3">def</span> <span class="sh-5">solve_hanota</span>(_A, _B, _C)
-<a href="#__codelineno-12-27" id="__codelineno-12-27"></a>  <span class="sh-4">n</span> <span class="sh-3">=</span> <span class="sh-2">_A</span>.<span class="sh-5">length</span>
-<a href="#__codelineno-12-28" id="__codelineno-12-28"></a>  <span class="sh-1"># A の上から n 枚の円盤を B を使って C に移す</span>
-<a href="#__codelineno-12-29" id="__codelineno-12-29"></a>  <span class="sh-5">dfs</span>(n, <span class="sh-2">_A</span>, <span class="sh-2">_B</span>, <span class="sh-2">_C</span>)
-<a href="#__codelineno-12-30" id="__codelineno-12-30"></a><span class="sh-3">end</span></code></pre></div>
+<a href="#__codelineno-12-11" id="__codelineno-12-11"></a>  <span class="sh-1"># 移す円盤がなければ、そのまま戻る</span>
+<a href="#__codelineno-12-12" id="__codelineno-12-12"></a>  <span class="sh-3">if</span> i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>
+<a href="#__codelineno-12-13" id="__codelineno-12-13"></a>    <span class="sh-3">return</span>
+<a href="#__codelineno-12-14" id="__codelineno-12-14"></a>  <span class="sh-3">end</span>
+<a href="#__codelineno-12-15" id="__codelineno-12-15"></a>  <span class="sh-1"># 移す円盤が 1 枚なら、src から tar に直接移す</span>
+<a href="#__codelineno-12-16" id="__codelineno-12-16"></a>  <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span>
+<a href="#__codelineno-12-17" id="__codelineno-12-17"></a>    <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-12-18" id="__codelineno-12-18"></a>    <span class="sh-3">return</span>
+<a href="#__codelineno-12-19" id="__codelineno-12-19"></a>  <span class="sh-3">end</span>
+<a href="#__codelineno-12-20" id="__codelineno-12-20"></a>
+<a href="#__codelineno-12-21" id="__codelineno-12-21"></a>  <span class="sh-1"># 部分問題 f(i-1)：src の上から i-1 枚を tar を使って buf に移す</span>
+<a href="#__codelineno-12-22" id="__codelineno-12-22"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
+<a href="#__codelineno-12-23" id="__codelineno-12-23"></a>  <span class="sh-1"># 部分問題 f(1)：src の一番上の円盤を tar に移す</span>
+<a href="#__codelineno-12-24" id="__codelineno-12-24"></a>  <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-12-25" id="__codelineno-12-25"></a>  <span class="sh-1"># 部分問題 f(i-1)：buf の上から i-1 枚を src を使って tar に移す</span>
+<a href="#__codelineno-12-26" id="__codelineno-12-26"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
+<a href="#__codelineno-12-27" id="__codelineno-12-27"></a><span class="sh-3">end</span>
+<a href="#__codelineno-12-28" id="__codelineno-12-28"></a>
+<a href="#__codelineno-12-29" id="__codelineno-12-29"></a><span class="sh-1">### ハノイの塔を解く ###</span>
+<a href="#__codelineno-12-30" id="__codelineno-12-30"></a><span class="sh-3">def</span> <span class="sh-5">solve_hanota</span>(_A, _B, _C)
+<a href="#__codelineno-12-31" id="__codelineno-12-31"></a>  <span class="sh-4">n</span> <span class="sh-3">=</span> <span class="sh-2">_A</span>.<span class="sh-5">length</span>
+<a href="#__codelineno-12-32" id="__codelineno-12-32"></a>  <span class="sh-1"># A の上から n 枚の円盤を B を使って C に移す</span>
+<a href="#__codelineno-12-33" id="__codelineno-12-33"></a>  <span class="sh-5">dfs</span>(n, <span class="sh-2">_A</span>, <span class="sh-2">_B</span>, <span class="sh-2">_C</span>)
+<a href="#__codelineno-12-34" id="__codelineno-12-34"></a><span class="sh-3">end</span></code></pre></div>
 </div>
 </div>
 </div>
 <details class="pythontutor">
 <summary>実行の様子を見る</summary>
-<p><div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" src="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E5%86%86%E7%9B%A4%E3%82%92%201%20%E6%9E%9A%E7%A7%BB%E3%81%99%22%22%22%0A%20%20%20%20%23%20src%20%E3%81%AE%E4%B8%80%E7%95%AA%E4%B8%8A%E3%81%8B%E3%82%89%E5%86%86%E7%9B%A4%E3%82%92%201%20%E6%9E%9A%E5%8F%96%E3%82%8A%E5%87%BA%E3%81%99%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%E5%86%86%E7%9B%A4%E3%82%92%20tar%20%E3%81%AE%E4%B8%80%E7%95%AA%E4%B8%8A%E3%81%AB%E7%BD%AE%E3%81%8F%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E3%83%8F%E3%83%8E%E3%82%A4%E3%81%AE%E5%A1%94%E3%81%AE%E5%95%8F%E9%A1%8C%20f%28i%29%20%E3%82%92%E8%A7%A3%E3%81%8F%22%22%22%0A%20%20%20%20%23%20src%20%E3%81%AE%E5%86%86%E7%9B%A4%E3%81%8C%E6%AE%8B%E3%82%8A%201%20%E6%9E%9A%E3%81%AA%E3%82%89%E3%80%81%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE%20tar%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E9%83%A8%E5%88%86%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9Asrc%20%E3%81%AE%E4%B8%8A%E3%81%8B%E3%82%89%20i-1%20%E6%9E%9A%E3%82%92%20tar%20%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%20buf%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%E9%83%A8%E5%88%86%E5%95%8F%E9%A1%8C%20f%281%29%EF%BC%9Asrc%20%E3%81%AB%E6%AE%8B%E3%81%A3%E3%81%9F%201%20%E6%9E%9A%E3%82%92%20tar%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%E9%83%A8%E5%88%86%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9Abuf%20%E3%81%AE%E4%B8%8A%E3%81%8B%E3%82%89%20i-1%20%E6%9E%9A%E3%82%92%20src%20%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%20tar%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E3%83%8F%E3%83%8E%E3%82%A4%E3%81%AE%E5%A1%94%E3%82%92%E8%A7%A3%E3%81%8F%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20A%20%E3%81%AE%E4%B8%8A%E3%81%8B%E3%82%89%20n%20%E6%9E%9A%E3%81%AE%E5%86%86%E7%9B%A4%E3%82%92%20B%20%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%20C%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%E3%83%AA%E3%82%B9%E3%83%88%E3%81%AE%E6%9C%AB%E5%B0%BE%E3%81%8C%E6%A3%92%E3%81%AE%E4%B8%80%E7%95%AA%E4%B8%8A%E3%81%AB%E5%AF%BE%E5%BF%9C%E3%81%99%E3%82%8B%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%E5%88%9D%E6%9C%9F%E7%8A%B6%E6%85%8B%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%E5%86%86%E7%9B%A4%E3%82%92%E3%81%99%E3%81%B9%E3%81%A6%E7%A7%BB%E3%81%97%E3%81%9F%E5%BE%8C%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&amp;codeDivHeight=472&amp;codeDivWidth=350&amp;cumulative=false&amp;curInstr=12&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" title="実行の様子を見る"> </iframe></div>
-<div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E5%86%86%E7%9B%A4%E3%82%92%201%20%E6%9E%9A%E7%A7%BB%E3%81%99%22%22%22%0A%20%20%20%20%23%20src%20%E3%81%AE%E4%B8%80%E7%95%AA%E4%B8%8A%E3%81%8B%E3%82%89%E5%86%86%E7%9B%A4%E3%82%92%201%20%E6%9E%9A%E5%8F%96%E3%82%8A%E5%87%BA%E3%81%99%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%E5%86%86%E7%9B%A4%E3%82%92%20tar%20%E3%81%AE%E4%B8%80%E7%95%AA%E4%B8%8A%E3%81%AB%E7%BD%AE%E3%81%8F%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E3%83%8F%E3%83%8E%E3%82%A4%E3%81%AE%E5%A1%94%E3%81%AE%E5%95%8F%E9%A1%8C%20f%28i%29%20%E3%82%92%E8%A7%A3%E3%81%8F%22%22%22%0A%20%20%20%20%23%20src%20%E3%81%AE%E5%86%86%E7%9B%A4%E3%81%8C%E6%AE%8B%E3%82%8A%201%20%E6%9E%9A%E3%81%AA%E3%82%89%E3%80%81%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE%20tar%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E9%83%A8%E5%88%86%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9Asrc%20%E3%81%AE%E4%B8%8A%E3%81%8B%E3%82%89%20i-1%20%E6%9E%9A%E3%82%92%20tar%20%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%20buf%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%E9%83%A8%E5%88%86%E5%95%8F%E9%A1%8C%20f%281%29%EF%BC%9Asrc%20%E3%81%AB%E6%AE%8B%E3%81%A3%E3%81%9F%201%20%E6%9E%9A%E3%82%92%20tar%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%E9%83%A8%E5%88%86%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9Abuf%20%E3%81%AE%E4%B8%8A%E3%81%8B%E3%82%89%20i-1%20%E6%9E%9A%E3%82%92%20src%20%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%20tar%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E3%83%8F%E3%83%8E%E3%82%A4%E3%81%AE%E5%A1%94%E3%82%92%E8%A7%A3%E3%81%8F%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20A%20%E3%81%AE%E4%B8%8A%E3%81%8B%E3%82%89%20n%20%E6%9E%9A%E3%81%AE%E5%86%86%E7%9B%A4%E3%82%92%20B%20%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%20C%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%E3%83%AA%E3%82%B9%E3%83%88%E3%81%AE%E6%9C%AB%E5%B0%BE%E3%81%8C%E6%A3%92%E3%81%AE%E4%B8%80%E7%95%AA%E4%B8%8A%E3%81%AB%E5%AF%BE%E5%BF%9C%E3%81%99%E3%82%8B%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%E5%88%9D%E6%9C%9F%E7%8A%B6%E6%85%8B%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%E5%86%86%E7%9B%A4%E3%82%92%E3%81%99%E3%81%B9%E3%81%A6%E7%A7%BB%E3%81%97%E3%81%9F%E5%BE%8C%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&amp;codeDivHeight=800&amp;codeDivWidth=600&amp;cumulative=false&amp;curInstr=12&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" rel="noopener noreferrer" target="_blank">全画面で表示 &gt;</a></div></p>
+<p><div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" src="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E5%86%86%E7%9B%A4%E3%82%92%201%20%E6%9E%9A%E7%A7%BB%E3%81%99%22%22%22%0A%20%20%20%20%23%20src%20%E3%81%AE%E4%B8%80%E7%95%AA%E4%B8%8A%E3%81%8B%E3%82%89%E5%86%86%E7%9B%A4%E3%82%92%201%20%E6%9E%9A%E5%8F%96%E3%82%8A%E5%87%BA%E3%81%99%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%E5%86%86%E7%9B%A4%E3%82%92%20tar%20%E3%81%AE%E4%B8%80%E7%95%AA%E4%B8%8A%E3%81%AB%E7%BD%AE%E3%81%8F%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E3%83%8F%E3%83%8E%E3%82%A4%E3%81%AE%E5%A1%94%E3%81%AE%E5%95%8F%E9%A1%8C%20f%28i%29%20%E3%82%92%E8%A7%A3%E3%81%8F%22%22%22%0A%20%20%20%20%23%20%E7%A7%BB%E3%81%99%E5%86%86%E7%9B%A4%E3%81%8C%E3%81%AA%E3%81%91%E3%82%8C%E3%81%B0%E3%80%81%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE%E6%88%BB%E3%82%8B%0A%20%20%20%20if%20i%20%3C%3D%200%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E7%A7%BB%E3%81%99%E5%86%86%E7%9B%A4%E3%81%8C%201%20%E6%9E%9A%E3%81%AA%E3%82%89%E3%80%81src%20%E3%81%8B%E3%82%89%20tar%20%E3%81%AB%E7%9B%B4%E6%8E%A5%E7%A7%BB%E3%81%99%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E9%83%A8%E5%88%86%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9Asrc%20%E3%81%AE%E4%B8%8A%E3%81%8B%E3%82%89%20i-1%20%E6%9E%9A%E3%82%92%20tar%20%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%20buf%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%E9%83%A8%E5%88%86%E5%95%8F%E9%A1%8C%20f%281%29%EF%BC%9Asrc%20%E3%81%AE%E4%B8%80%E7%95%AA%E4%B8%8A%E3%81%AE%E5%86%86%E7%9B%A4%E3%82%92%20tar%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%E9%83%A8%E5%88%86%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9Abuf%20%E3%81%AE%E4%B8%8A%E3%81%8B%E3%82%89%20i-1%20%E6%9E%9A%E3%82%92%20src%20%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%20tar%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E3%83%8F%E3%83%8E%E3%82%A4%E3%81%AE%E5%A1%94%E3%82%92%E8%A7%A3%E3%81%8F%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20A%20%E3%81%AE%E4%B8%8A%E3%81%8B%E3%82%89%20n%20%E6%9E%9A%E3%81%AE%E5%86%86%E7%9B%A4%E3%82%92%20B%20%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%20C%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%E3%83%AA%E3%82%B9%E3%83%88%E3%81%AE%E6%9C%AB%E5%B0%BE%E3%81%8C%E6%A3%92%E3%81%AE%E4%B8%80%E7%95%AA%E4%B8%8A%E3%81%AB%E5%AF%BE%E5%BF%9C%E3%81%99%E3%82%8B%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%E5%88%9D%E6%9C%9F%E7%8A%B6%E6%85%8B%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%E5%86%86%E7%9B%A4%E3%82%92%E3%81%99%E3%81%B9%E3%81%A6%E7%A7%BB%E3%81%97%E3%81%9F%E5%BE%8C%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&amp;codeDivHeight=472&amp;codeDivWidth=350&amp;cumulative=false&amp;curInstr=12&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" title="実行の様子を見る"> </iframe></div>
+<div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E5%86%86%E7%9B%A4%E3%82%92%201%20%E6%9E%9A%E7%A7%BB%E3%81%99%22%22%22%0A%20%20%20%20%23%20src%20%E3%81%AE%E4%B8%80%E7%95%AA%E4%B8%8A%E3%81%8B%E3%82%89%E5%86%86%E7%9B%A4%E3%82%92%201%20%E6%9E%9A%E5%8F%96%E3%82%8A%E5%87%BA%E3%81%99%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%E5%86%86%E7%9B%A4%E3%82%92%20tar%20%E3%81%AE%E4%B8%80%E7%95%AA%E4%B8%8A%E3%81%AB%E7%BD%AE%E3%81%8F%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E3%83%8F%E3%83%8E%E3%82%A4%E3%81%AE%E5%A1%94%E3%81%AE%E5%95%8F%E9%A1%8C%20f%28i%29%20%E3%82%92%E8%A7%A3%E3%81%8F%22%22%22%0A%20%20%20%20%23%20%E7%A7%BB%E3%81%99%E5%86%86%E7%9B%A4%E3%81%8C%E3%81%AA%E3%81%91%E3%82%8C%E3%81%B0%E3%80%81%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE%E6%88%BB%E3%82%8B%0A%20%20%20%20if%20i%20%3C%3D%200%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E7%A7%BB%E3%81%99%E5%86%86%E7%9B%A4%E3%81%8C%201%20%E6%9E%9A%E3%81%AA%E3%82%89%E3%80%81src%20%E3%81%8B%E3%82%89%20tar%20%E3%81%AB%E7%9B%B4%E6%8E%A5%E7%A7%BB%E3%81%99%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E9%83%A8%E5%88%86%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9Asrc%20%E3%81%AE%E4%B8%8A%E3%81%8B%E3%82%89%20i-1%20%E6%9E%9A%E3%82%92%20tar%20%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%20buf%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%E9%83%A8%E5%88%86%E5%95%8F%E9%A1%8C%20f%281%29%EF%BC%9Asrc%20%E3%81%AE%E4%B8%80%E7%95%AA%E4%B8%8A%E3%81%AE%E5%86%86%E7%9B%A4%E3%82%92%20tar%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%E9%83%A8%E5%88%86%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9Abuf%20%E3%81%AE%E4%B8%8A%E3%81%8B%E3%82%89%20i-1%20%E6%9E%9A%E3%82%92%20src%20%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%20tar%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E3%83%8F%E3%83%8E%E3%82%A4%E3%81%AE%E5%A1%94%E3%82%92%E8%A7%A3%E3%81%8F%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20A%20%E3%81%AE%E4%B8%8A%E3%81%8B%E3%82%89%20n%20%E6%9E%9A%E3%81%AE%E5%86%86%E7%9B%A4%E3%82%92%20B%20%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%20C%20%E3%81%AB%E7%A7%BB%E3%81%99%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%E3%83%AA%E3%82%B9%E3%83%88%E3%81%AE%E6%9C%AB%E5%B0%BE%E3%81%8C%E6%A3%92%E3%81%AE%E4%B8%80%E7%95%AA%E4%B8%8A%E3%81%AB%E5%AF%BE%E5%BF%9C%E3%81%99%E3%82%8B%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%E5%88%9D%E6%9C%9F%E7%8A%B6%E6%85%8B%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%E5%86%86%E7%9B%A4%E3%82%92%E3%81%99%E3%81%B9%E3%81%A6%E7%A7%BB%E3%81%97%E3%81%9F%E5%BE%8C%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&amp;codeDivHeight=800&amp;codeDivWidth=600&amp;cumulative=false&amp;curInstr=12&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" rel="noopener noreferrer" target="_blank">全画面で表示 &gt;</a></div></p>
 </details>
-<p>図 12-15 のように、ハノイの塔の問題は高さ <span class="arithmatex">\(n\)</span> の再帰木を作ります。各ノードは部分問題を表し、<code>dfs()</code> 関数の 1 回の呼び出しに対応します。<strong>したがって時間計算量は <span class="arithmatex">\(O(2^n)\)</span>、空間計算量は <span class="arithmatex">\(O(n)\)</span> です</strong>。</p>
+<p>図 12-15 に示す再帰木の各ノードは、部分問題を表します。<span class="arithmatex">\(n\)</span> 枚の円盤を移すのに必要な移動回数は <span class="arithmatex">\(2^n-1\)</span> 回で、再帰の深さは <span class="arithmatex">\(n\)</span> です。<strong>したがって時間計算量は <span class="arithmatex">\(O(2^n)\)</span>、空間計算量は <span class="arithmatex">\(O(n)\)</span> です</strong>。</p>
 <p><ha-svg-figure aria-label="ハノイの塔の再帰木：二つの小さな課題と 1 枚の移動" class="animation-figure" data-book-key="ja/chapter_divide_and_conquer/hanota_problem.assets/hanota_recursive_tree.png" data-dark-src="/assets/figure-svg/figures/8a767a391630c7236407f2ab.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/6ce8941482db20661fd892e1.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_divide_and_conquer/hanota_problem.assets/hanota_recursive_tree.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">ハノイの塔の再帰木</object><object aria-hidden="true" data="/ja/chapter_divide_and_conquer/hanota_problem.assets/hanota_recursive_tree.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">ハノイの塔の再帰木</object></ha-svg-figure></p>
 <p align="center"> 図 12-15   ハノイの塔の再帰木 </p><div class="ha-sr-only figure-description"><h4>図解 12-15：ハノイの塔の再帰木：二つの小さな課題と 1 枚の移動</h4><p>規模が 1 より大きいハノイの塔の問題を、二つの小さな移動と、その間に行う 1 枚の移動に分けます。すべての作業が直接実行できるまで分割を続けます。</p><p>ノード f(k) は k 枚を移す部分問題の規模を表します。規模が 1 より大きければ、上の k−1 枚をよけ、一番下の最大の 1 枚を移し、最後に k−1 枚を移動先の棒に移します。図のノードには問題の規模だけを記し、部分問題ごとに異なる出発、作業用、移動先の棒は示していません。</p><p>再帰木の頂点は元の問題 f(n) で、その下に左から f(n−1)、f(1)、f(n−1) の三つの子があります。左右の緑の f(n−1) はそれぞれ f(n−2)、f(1)、f(n−2) に分かれます。中央の青緑の f(1) は 1 枚を 1 回移すだけの最小の部分問題なので、さらに分割しません。</p><p>緑の枠はさらに再帰的に分割する部分問題、青緑の枠は 1 枚を直接移す基本ケース f(1) です。中間の階層は「…」で省略し、最下層はすべて青緑の f(1) になります。任意の規模 n を表す模式図なので、描かれた青緑の枠を数えても、ある具体的な n の総移動回数にはなりません。</p><p>コードと照らし合わせると、各分割の中央の青緑の f(1) では move を直接実行し、dfs(1) を新たに呼ぶことはありません。dfs(1) として実行されるのは、左右の枝の再帰が底に達して f(2) の左右の部分問題となる f(1) です。したがってこの図は問題の分割を表す木で、すべての枠が 1 回ずつの dfs 呼び出しを表すわけではありません。</p><p>図の分割から次の式を導けます（式は図にはありません）。移動回数を T(n) とすると、n ≥ 1 について基本ケースは T(1) = 1、漸化式は T(n) = 2T(n−1) + 1 です。1 枚ずつ移す回数は 2 の n 乗から 1 を引いた値で、時間計算量は O(2^n) です。左右の枝は順に実行され、スタックから戻るたびに空間を再利用します。同時に有効な最長の呼び出し列は、左または右に下る f(n) → f(n−1) → … → f(1) の n 個の dfs スタックフレームなので、スタック空間は O(n) です。ここで数えているのはフレームの段数です。</p></div>
 <div class="admonition quote">
@@ -2439,7 +2490,23 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="フッター" class="md-footer__inner md-grid">
+<nav aria-label="フッター" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="未読に戻す" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="このブラウザに保存されたすべての言語の読書履歴を消去しますか？この操作は取り消せません。" hidden="" type="button">読書履歴を消去</button>
+</template>
 <!-- Link to previous page -->
 <a aria-label="前: 12.3   二分木を構築する問題" class="md-footer__link md-footer__link--prev" href="../build_binary_tree_problem/" rel="prev">
 <div class="md-footer__button md-icon">
@@ -2470,7 +2537,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">ご意見、ご質問、ご提案をコメント欄にお寄せください。</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="ja" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -2554,6 +2620,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.196948135a4269c18233e33e47fd4bec6b98a7ae38264d86305fc24707a64a8d.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

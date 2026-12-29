@@ -2899,8 +2899,9 @@ dp[i, j] = \min(dp[i-1, j], dp[i, j-1]) + grid[i, j]
 <a href="#__codelineno-36-25" id="__codelineno-36-25"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> n; i<span class="sh-3">++</span>) {
 <a href="#__codelineno-36-26" id="__codelineno-36-26"></a>        <span class="sh-5">free</span>(<span class="sh-4">dp</span>[i]);
 <a href="#__codelineno-36-27" id="__codelineno-36-27"></a>    }
-<a href="#__codelineno-36-28" id="__codelineno-36-28"></a>    <span class="sh-3">return</span> res;
-<a href="#__codelineno-36-29" id="__codelineno-36-29"></a>}</code></pre></div>
+<a href="#__codelineno-36-28" id="__codelineno-36-28"></a>    <span class="sh-5">free</span>(dp);
+<a href="#__codelineno-36-29" id="__codelineno-36-29"></a>    <span class="sh-3">return</span> res;
+<a href="#__codelineno-36-30" id="__codelineno-36-30"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">min_path_sum.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-37-1" id="__codelineno-37-1"></a><span class="sh-1">/* 최소 경로 합: 동적 계획법 */</span>
@@ -3308,7 +3309,23 @@ dp[i, j] = \min(dp[i-1, j], dp[i, j-1]) + grid[i, j]
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="하단/푸터" class="md-footer__inner md-grid">
+<nav aria-label="하단/푸터" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="읽지 않음으로 표시" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="이 브라우저에 저장된 모든 언어의 읽기 기록을 지울까요? 이 작업은 되돌릴 수 없습니다." hidden="" type="button">읽기 기록 지우기</button>
+</template>
 <!-- Link to previous page -->
 <a aria-label="이전: 14.2   동적 계획법 문제의 특성" class="md-footer__link md-footer__link--prev" href="../dp_problem_features/" rel="prev">
 <div class="md-footer__button md-icon">
@@ -3339,7 +3356,6 @@ dp[i, j] = \min(dp[i-1, j], dp[i, j-1]) + grid[i, j]
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">의견이나 질문, 제안을 댓글로 남겨 주세요.</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="ko" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -3423,6 +3439,7 @@ dp[i, j] = \min(dp[i-1, j], dp[i, j-1]) + grid[i, j]
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"클립보드에 복사됨","clipboard.copy":"클립보드로 복사","search.result.more.one":"이 문서에서 1개의 검색 결과 더 보기","search.result.more.other":"이 문서에서 #개의 검색 결과 더 보기","search.result.none":"검색어와 일치하는 문서가 없습니다","search.result.one":"1개의 일치하는 문서","search.result.other":"#개의 일치하는 문서","search.result.placeholder":"검색어를 입력하세요","search.result.term.missing":"포함되지 않은 검색어","select.version":"버전 선택"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.a67f0250649a59050bd5d66f11a1783293b444a53f0ff67bd98520ace3a72466.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

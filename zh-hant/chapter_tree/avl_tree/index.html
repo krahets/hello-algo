@@ -3133,7 +3133,7 @@
 <p>圖 7-32 的四種失衡情況與前面的例子一一對應，依序應採用右旋、先左旋再右旋、先右旋再左旋、左旋。</p>
 <p><ha-svg-figure aria-label="AVL 樹的四種失衡形狀與旋轉方式" class="animation-figure" data-book-key="zh-hant/chapter_tree/avl_tree.assets/avltree_rotation_cases.png" data-dark-src="/assets/figure-svg/figures/f9ce372ee9bfb4c739f57944.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/21633991dd4d14f98d112c9b.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_tree/avl_tree.assets/avltree_rotation_cases.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">AVL 樹的四種旋轉方式</object><object aria-hidden="true" data="/zh-hant/chapter_tree/avl_tree.assets/avltree_rotation_cases.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">AVL 樹的四種旋轉方式</object></ha-svg-figure></p>
 <p align="center"> 圖 7-32   AVL 樹的四種旋轉方式 </p><div class="ha-sr-only figure-description"><h4>圖解 7-32：AVL 樹的四種失衡形狀與旋轉方式</h4><p>旋轉前的四種局部樹形，分別可用單次旋轉或兩次旋轉來調整。</p><p>四幅子圖中，橘色的節點 3 都是需要調整的失衡節點，藍色節點是它較高一側的子節點，綠色節點指出子樹繼續延伸的方向。灰色圓角背景框圈出需要旋轉的局部失衡子樹。</p><p>平衡因子 f 等於左子樹高度減去右子樹高度。下表列出失衡節點 3 及其較高一側子節點的 f，可逐列核對選擇旋轉方式的依據。</p><p>由左至右是四個旋轉前的例子。前兩幅的外層根節點都是 4，右子節點是 5，左側連著以 3 為根的失衡子樹；後兩幅的外層根節點都是 2，左子節點是 1，右側連著以 3 為根的失衡子樹。表中彙整四種局部連接方式及圖下方標示的旋轉方法。「左左」等分類名稱概括連續兩層的分支方向。節點值、連線和旋轉方法取自圖面；平衡因子則以葉節點高度 0、空子樹高度 −1 推算，圖中沒有標示。</p><table><caption>由左至右各圖的失衡路徑與調整方式</caption><thead><tr><th scope="col">情況</th><th scope="col">失衡子樹中的路徑</th><th scope="col">節點 3 的 f（推算值）</th><th scope="col">較高一側子節點的 f（推算值）</th><th scope="col">旋轉的節點與順序</th></tr></thead><tbody><tr><th scope="row">左左</th><td>3 的左子節點是 1，1 的左子節點是 0</td><td>2</td><td>1</td><td>對 3 右旋</td></tr><tr><th scope="row">左右</th><td>3 的左子節點是 1，1 的右子節點是 2</td><td>2</td><td>−1</td><td>先對 1 左旋，再對 3 右旋</td></tr><tr><th scope="row">右左</th><td>3 的右子節點是 5，5 的左子節點是 4</td><td>−2</td><td>1</td><td>先對 5 右旋，再對 3 左旋</td></tr><tr><th scope="row">右右</th><td>3 的右子節點是 5，5 的右子節點是 6</td><td>−2</td><td>−1</td><td>對 3 左旋</td></tr></tbody></table><p>依正文的通則，失衡節點的 f &gt; 1 時，檢查左子節點：若其 f ≥ 0，直接右旋；若 f &lt; 0，先對左子節點左旋，再對失衡節點右旋。失衡節點的 f &lt; −1 時，檢查右子節點：若其 f ≤ 0，直接左旋；若 f &gt; 0，先對右子節點右旋，再對失衡節點左旋。通則也包含子節點 f = 0 的情況，例如刪除節點後就可能出現。</p><p>連續向同一側傾斜時只要旋轉一次；若路徑反向彎折，先旋轉子節點，再旋轉失衡節點。中序走訪的順序維持不變。</p></div>
-<p>如下表所示，觀察失衡節點與其較高一側子節點的平衡因子符號，就能判斷它屬於圖 7-32 的哪一種情況。</p>
+<p>如表 7-3 所示，觀察失衡節點與其較高一側子節點的平衡因子符號，就能判斷它屬於圖 7-32 的哪一種情況。</p>
 <p align="center"> 表 7-3   四種旋轉方式的選擇條件 </p>
 <div class="center-table">
 <table>
@@ -4294,8 +4294,8 @@
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">avl_tree.rs</span><pre><code class="language-rust"><a href="#__codelineno-100-1" id="__codelineno-100-1"></a><span class="sh-1">/* 刪除節點 */</span>
-<a href="#__codelineno-100-2" id="__codelineno-100-2"></a><span class="sh-3">fn</span> <span class="sh-5">remove</span>(<span class="sh-3">&amp;</span><span class="sh-2">self</span>, val<span class="sh-3">:</span> <span class="sh-3">i32</span>) {
-<a href="#__codelineno-100-3" id="__codelineno-100-3"></a>    <span class="sh-2">Self</span><span class="sh-3">::</span><span class="sh-5">remove_helper</span>(<span class="sh-2">self</span><span class="sh-3">.</span>root<span class="sh-3">.</span><span class="sh-5">clone</span>(), val);
+<a href="#__codelineno-100-2" id="__codelineno-100-2"></a><span class="sh-3">fn</span> <span class="sh-5">remove</span>(<span class="sh-3">&amp;mut</span> <span class="sh-2">self</span>, val<span class="sh-3">:</span> <span class="sh-3">i32</span>) {
+<a href="#__codelineno-100-3" id="__codelineno-100-3"></a>    <span class="sh-2">self</span><span class="sh-3">.</span>root <span class="sh-3">=</span> <span class="sh-2">Self</span><span class="sh-3">::</span><span class="sh-5">remove_helper</span>(<span class="sh-2">self</span><span class="sh-3">.</span>root<span class="sh-3">.</span><span class="sh-5">clone</span>(), val);
 <a href="#__codelineno-100-4" id="__codelineno-100-4"></a>}
 <a href="#__codelineno-100-5" id="__codelineno-100-5"></a>
 <a href="#__codelineno-100-6" id="__codelineno-100-6"></a><span class="sh-1">/* 以遞迴刪除節點（輔助方法） */</span>
@@ -4352,51 +4352,43 @@
 <div class="highlight"><span class="filename">avl_tree.c</span><pre><code class="language-c"><a href="#__codelineno-101-1" id="__codelineno-101-1"></a><span class="sh-1">/* 刪除節點 */</span>
 <a href="#__codelineno-101-2" id="__codelineno-101-2"></a><span class="sh-1">// 由於已引入 stdio.h，這裡無法使用 remove 這個名稱</span>
 <a href="#__codelineno-101-3" id="__codelineno-101-3"></a><span class="sh-3">void</span> <span class="sh-5">removeItem</span>(AVLTree <span class="sh-3">*</span><span class="sh-4">tree</span>, <span class="sh-3">int</span> <span class="sh-4">val</span>) {
-<a href="#__codelineno-101-4" id="__codelineno-101-4"></a>    TreeNode <span class="sh-3">*</span>root <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(tree-&gt;root, val);
+<a href="#__codelineno-101-4" id="__codelineno-101-4"></a>    tree-&gt;root <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(tree-&gt;root, val);
 <a href="#__codelineno-101-5" id="__codelineno-101-5"></a>}
 <a href="#__codelineno-101-6" id="__codelineno-101-6"></a>
 <a href="#__codelineno-101-7" id="__codelineno-101-7"></a><span class="sh-1">/* 以遞迴刪除節點（輔助函式） */</span>
 <a href="#__codelineno-101-8" id="__codelineno-101-8"></a>TreeNode <span class="sh-3">*</span><span class="sh-5">removeHelper</span>(TreeNode <span class="sh-3">*</span><span class="sh-4">node</span>, <span class="sh-3">int</span> <span class="sh-4">val</span>) {
-<a href="#__codelineno-101-9" id="__codelineno-101-9"></a>    TreeNode <span class="sh-3">*</span>child, <span class="sh-3">*</span>grandChild;
-<a href="#__codelineno-101-10" id="__codelineno-101-10"></a>    <span class="sh-3">if</span> (node <span class="sh-3">==</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-101-11" id="__codelineno-101-11"></a>        <span class="sh-3">return</span> <span class="sh-2">NULL</span>;
-<a href="#__codelineno-101-12" id="__codelineno-101-12"></a>    }
-<a href="#__codelineno-101-13" id="__codelineno-101-13"></a><span class="sh-1">    /* 1. 找出並刪除節點 */</span>
-<a href="#__codelineno-101-14" id="__codelineno-101-14"></a>    <span class="sh-3">if</span> (val <span class="sh-3">&lt;</span> node-&gt;val) {
-<a href="#__codelineno-101-15" id="__codelineno-101-15"></a>        node-&gt;left <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;left, val);
-<a href="#__codelineno-101-16" id="__codelineno-101-16"></a>    } <span class="sh-3">else</span> <span class="sh-3">if</span> (val <span class="sh-3">&gt;</span> node-&gt;val) {
-<a href="#__codelineno-101-17" id="__codelineno-101-17"></a>        node-&gt;right <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;right, val);
-<a href="#__codelineno-101-18" id="__codelineno-101-18"></a>    } <span class="sh-3">else</span> {
-<a href="#__codelineno-101-19" id="__codelineno-101-19"></a>        <span class="sh-3">if</span> (node-&gt;left <span class="sh-3">==</span> <span class="sh-2">NULL</span> <span class="sh-3">||</span> node-&gt;right <span class="sh-3">==</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-101-20" id="__codelineno-101-20"></a>            child <span class="sh-3">=</span> node-&gt;left;
-<a href="#__codelineno-101-21" id="__codelineno-101-21"></a>            <span class="sh-3">if</span> (node-&gt;right <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-101-22" id="__codelineno-101-22"></a>                child <span class="sh-3">=</span> node-&gt;right;
-<a href="#__codelineno-101-23" id="__codelineno-101-23"></a>            }
-<a href="#__codelineno-101-24" id="__codelineno-101-24"></a>            <span class="sh-1">// 若有 0 個子節點，直接刪除 node 並返回</span>
-<a href="#__codelineno-101-25" id="__codelineno-101-25"></a>            <span class="sh-3">if</span> (child <span class="sh-3">==</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-101-26" id="__codelineno-101-26"></a>                <span class="sh-3">return</span> <span class="sh-2">NULL</span>;
-<a href="#__codelineno-101-27" id="__codelineno-101-27"></a>            } <span class="sh-3">else</span> {
-<a href="#__codelineno-101-28" id="__codelineno-101-28"></a>                <span class="sh-1">// 若只有 1 個子節點，直接刪除 node</span>
-<a href="#__codelineno-101-29" id="__codelineno-101-29"></a>                node <span class="sh-3">=</span> child;
-<a href="#__codelineno-101-30" id="__codelineno-101-30"></a>            }
-<a href="#__codelineno-101-31" id="__codelineno-101-31"></a>        } <span class="sh-3">else</span> {
-<a href="#__codelineno-101-32" id="__codelineno-101-32"></a>            <span class="sh-1">// 若有 2 個子節點，刪除中序走訪的下一個節點，並用它的值取代目前節點的值</span>
-<a href="#__codelineno-101-33" id="__codelineno-101-33"></a>            TreeNode <span class="sh-3">*</span>temp <span class="sh-3">=</span> node-&gt;right;
-<a href="#__codelineno-101-34" id="__codelineno-101-34"></a>            <span class="sh-3">while</span> (temp-&gt;left <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-101-35" id="__codelineno-101-35"></a>                temp <span class="sh-3">=</span> temp-&gt;left;
-<a href="#__codelineno-101-36" id="__codelineno-101-36"></a>            }
-<a href="#__codelineno-101-37" id="__codelineno-101-37"></a>            <span class="sh-3">int</span> tempVal <span class="sh-3">=</span> temp-&gt;val;
-<a href="#__codelineno-101-38" id="__codelineno-101-38"></a>            node-&gt;right <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;right, temp-&gt;val);
-<a href="#__codelineno-101-39" id="__codelineno-101-39"></a>            node-&gt;val <span class="sh-3">=</span> tempVal;
-<a href="#__codelineno-101-40" id="__codelineno-101-40"></a>        }
-<a href="#__codelineno-101-41" id="__codelineno-101-41"></a>    }
-<a href="#__codelineno-101-42" id="__codelineno-101-42"></a>    <span class="sh-1">// 更新節點高度</span>
-<a href="#__codelineno-101-43" id="__codelineno-101-43"></a>    <span class="sh-5">updateHeight</span>(node);
-<a href="#__codelineno-101-44" id="__codelineno-101-44"></a><span class="sh-1">    /* 2. 透過旋轉讓這棵子樹恢復平衡 */</span>
-<a href="#__codelineno-101-45" id="__codelineno-101-45"></a>    node <span class="sh-3">=</span> <span class="sh-5">rotate</span>(node);
-<a href="#__codelineno-101-46" id="__codelineno-101-46"></a>    <span class="sh-1">// 回傳子樹的根節點</span>
-<a href="#__codelineno-101-47" id="__codelineno-101-47"></a>    <span class="sh-3">return</span> node;
-<a href="#__codelineno-101-48" id="__codelineno-101-48"></a>}</code></pre></div>
+<a href="#__codelineno-101-9" id="__codelineno-101-9"></a>    <span class="sh-3">if</span> (node <span class="sh-3">==</span> <span class="sh-2">NULL</span>) {
+<a href="#__codelineno-101-10" id="__codelineno-101-10"></a>        <span class="sh-3">return</span> <span class="sh-2">NULL</span>;
+<a href="#__codelineno-101-11" id="__codelineno-101-11"></a>    }
+<a href="#__codelineno-101-12" id="__codelineno-101-12"></a><span class="sh-1">    /* 1. 找出並刪除節點 */</span>
+<a href="#__codelineno-101-13" id="__codelineno-101-13"></a>    <span class="sh-3">if</span> (val <span class="sh-3">&lt;</span> node-&gt;val) {
+<a href="#__codelineno-101-14" id="__codelineno-101-14"></a>        node-&gt;left <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;left, val);
+<a href="#__codelineno-101-15" id="__codelineno-101-15"></a>    } <span class="sh-3">else</span> <span class="sh-3">if</span> (val <span class="sh-3">&gt;</span> node-&gt;val) {
+<a href="#__codelineno-101-16" id="__codelineno-101-16"></a>        node-&gt;right <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;right, val);
+<a href="#__codelineno-101-17" id="__codelineno-101-17"></a>    } <span class="sh-3">else</span> {
+<a href="#__codelineno-101-18" id="__codelineno-101-18"></a>        <span class="sh-3">if</span> (node-&gt;left <span class="sh-3">==</span> <span class="sh-2">NULL</span> <span class="sh-3">||</span> node-&gt;right <span class="sh-3">==</span> <span class="sh-2">NULL</span>) {
+<a href="#__codelineno-101-19" id="__codelineno-101-19"></a>            <span class="sh-1">// 若有 0 或 1 個子節點</span>
+<a href="#__codelineno-101-20" id="__codelineno-101-20"></a>            TreeNode <span class="sh-3">*</span>child <span class="sh-3">=</span> node-&gt;left <span class="sh-3">!=</span> <span class="sh-2">NULL</span> <span class="sh-3">?</span> node-&gt;left <span class="sh-3">:</span> node-&gt;right;
+<a href="#__codelineno-101-21" id="__codelineno-101-21"></a>            <span class="sh-5">free</span>(node);
+<a href="#__codelineno-101-22" id="__codelineno-101-22"></a>            <span class="sh-3">return</span> child;
+<a href="#__codelineno-101-23" id="__codelineno-101-23"></a>        } <span class="sh-3">else</span> {
+<a href="#__codelineno-101-24" id="__codelineno-101-24"></a>            <span class="sh-1">// 若有 2 個子節點，刪除中序走訪的下一個節點，並用它的值取代目前節點的值</span>
+<a href="#__codelineno-101-25" id="__codelineno-101-25"></a>            TreeNode <span class="sh-3">*</span>temp <span class="sh-3">=</span> node-&gt;right;
+<a href="#__codelineno-101-26" id="__codelineno-101-26"></a>            <span class="sh-3">while</span> (temp-&gt;left <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
+<a href="#__codelineno-101-27" id="__codelineno-101-27"></a>                temp <span class="sh-3">=</span> temp-&gt;left;
+<a href="#__codelineno-101-28" id="__codelineno-101-28"></a>            }
+<a href="#__codelineno-101-29" id="__codelineno-101-29"></a>            <span class="sh-3">int</span> tempVal <span class="sh-3">=</span> temp-&gt;val;
+<a href="#__codelineno-101-30" id="__codelineno-101-30"></a>            node-&gt;right <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;right, temp-&gt;val);
+<a href="#__codelineno-101-31" id="__codelineno-101-31"></a>            node-&gt;val <span class="sh-3">=</span> tempVal;
+<a href="#__codelineno-101-32" id="__codelineno-101-32"></a>        }
+<a href="#__codelineno-101-33" id="__codelineno-101-33"></a>    }
+<a href="#__codelineno-101-34" id="__codelineno-101-34"></a>    <span class="sh-1">// 更新節點高度</span>
+<a href="#__codelineno-101-35" id="__codelineno-101-35"></a>    <span class="sh-5">updateHeight</span>(node);
+<a href="#__codelineno-101-36" id="__codelineno-101-36"></a><span class="sh-1">    /* 2. 透過旋轉讓這棵子樹恢復平衡 */</span>
+<a href="#__codelineno-101-37" id="__codelineno-101-37"></a>    node <span class="sh-3">=</span> <span class="sh-5">rotate</span>(node);
+<a href="#__codelineno-101-38" id="__codelineno-101-38"></a>    <span class="sh-1">// 回傳子樹的根節點</span>
+<a href="#__codelineno-101-39" id="__codelineno-101-39"></a>    <span class="sh-3">return</span> node;
+<a href="#__codelineno-101-40" id="__codelineno-101-40"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">avl_tree.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-102-1" id="__codelineno-102-1"></a><span class="sh-1">/* 刪除節點 */</span>
@@ -4491,9 +4483,25 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="頁脚" class="md-footer__inner md-grid">
+<nav aria-label="頁脚" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="標為未讀" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="要清除此瀏覽器中所有語言版本的閱讀紀錄嗎？此操作無法復原。" hidden="" type="button">清除閱讀紀錄</button>
+</template>
 <!-- Link to previous page -->
-<a aria-label="上一頁: 7.4 &amp;nbsp; 二元搜尋樹" class="md-footer__link md-footer__link--prev" href="../binary_search_tree/" rel="prev">
+<a aria-label="上一頁: 7.4   二元搜尋樹" class="md-footer__link md-footer__link--prev" href="../binary_search_tree/" rel="prev">
 <div class="md-footer__button md-icon">
 <svg class="lucide lucide-arrow-left" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 19-7-7 7-7M19 12H5"></path></svg>
 </div>
@@ -4507,7 +4515,7 @@
 </div>
 </a>
 <!-- Link to next page -->
-<a aria-label="下一頁: 7.6 &amp;nbsp; 小結" class="md-footer__link md-footer__link--next" href="../summary/" rel="next">
+<a aria-label="下一頁: 7.6   小結" class="md-footer__link md-footer__link--next" href="../summary/" rel="next">
 <div class="md-footer__title">
 <span class="md-footer__direction">
         下一頁
@@ -4522,7 +4530,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">歡迎留言分享你的看法、問題或建議</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="zh-TW" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -4606,6 +4613,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"已拷貝","clipboard.copy":"拷貝","search.result.more.one":"此頁尚有 1 個符合的項目","search.result.more.other":"此頁尚有 # 個符合的項目","search.result.none":"沒有找到符合條件的結果","search.result.one":"找到 1 个符合條件的結果","search.result.other":"找到 # 個符合條件的結果","search.result.placeholder":"鍵入以開始檢索","search.result.term.missing":"缺失","select.version":"選擇版本"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.796a08fbfda9ae7b0946ec06a0bc8fdc6da7c683bd423885faee5d4cbb391a7b.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

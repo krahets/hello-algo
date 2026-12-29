@@ -2104,7 +2104,7 @@
 <a href="#__codelineno-1-14" id="__codelineno-1-14"></a><span class="sh-3">int</span> <span class="sh-5">algorithm</span>(<span class="sh-3">int</span> <span class="sh-4">n</span>) {<span class="sh-1">        // 輸入資料</span>
 <a href="#__codelineno-1-15" id="__codelineno-1-15"></a>    <span class="sh-3">const</span> <span class="sh-3">int</span> a <span class="sh-3">=</span> <span class="sh-2">0</span>;<span class="sh-1">          // 暫存資料（常數）</span>
 <a href="#__codelineno-1-16" id="__codelineno-1-16"></a>    <span class="sh-3">int</span> b <span class="sh-3">=</span> <span class="sh-2">0</span>;<span class="sh-1">                // 暫存資料（變數）</span>
-<a href="#__codelineno-1-17" id="__codelineno-1-17"></a>    <span class="sh-4">Node</span><span class="sh-3">*</span> node <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">Node</span>(<span class="sh-2">0</span>);<span class="sh-1"> // 暫存資料（物件）</span>
+<a href="#__codelineno-1-17" id="__codelineno-1-17"></a>    <span class="sh-4">Node</span> <span class="sh-5">node</span>(<span class="sh-2">0</span>);<span class="sh-1">             // 暫存資料（物件）</span>
 <a href="#__codelineno-1-18" id="__codelineno-1-18"></a>    <span class="sh-3">int</span> c <span class="sh-3">=</span> <span class="sh-5">func</span>();<span class="sh-1">           // 堆疊框架空間（呼叫函式）</span>
 <a href="#__codelineno-1-19" id="__codelineno-1-19"></a>    <span class="sh-3">return</span> a <span class="sh-3">+</span> b <span class="sh-3">+</span> c;<span class="sh-1">         // 輸出資料</span>
 <a href="#__codelineno-1-20" id="__codelineno-1-20"></a>}</code></pre></div>
@@ -3005,17 +3005,16 @@
 <a href="#__codelineno-49-10" id="__codelineno-49-10"></a>    <span class="sh-3">const</span> <span class="sh-3">int</span> a <span class="sh-3">=</span> <span class="sh-2">0</span>;
 <a href="#__codelineno-49-11" id="__codelineno-49-11"></a>    <span class="sh-3">int</span> b <span class="sh-3">=</span> <span class="sh-2">0</span>;
 <a href="#__codelineno-49-12" id="__codelineno-49-12"></a>    <span class="sh-3">int</span> <span class="sh-4">nums</span>[<span class="sh-2">1000</span>];
-<a href="#__codelineno-49-13" id="__codelineno-49-13"></a>    ListNode <span class="sh-3">*</span>node <span class="sh-3">=</span> <span class="sh-5">newListNode</span>(<span class="sh-2">0</span>);
-<a href="#__codelineno-49-14" id="__codelineno-49-14"></a>    <span class="sh-5">free</span>(node);
-<a href="#__codelineno-49-15" id="__codelineno-49-15"></a>    <span class="sh-1">// 迴圈內變數占用 O(1) 空間</span>
-<a href="#__codelineno-49-16" id="__codelineno-49-16"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> n; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-49-17" id="__codelineno-49-17"></a>        <span class="sh-3">int</span> c <span class="sh-3">=</span> <span class="sh-2">0</span>;
-<a href="#__codelineno-49-18" id="__codelineno-49-18"></a>    }
-<a href="#__codelineno-49-19" id="__codelineno-49-19"></a>    <span class="sh-1">// 迴圈呼叫函式占用 O(1) 空間</span>
-<a href="#__codelineno-49-20" id="__codelineno-49-20"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> n; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-49-21" id="__codelineno-49-21"></a>        <span class="sh-5">func</span>();
-<a href="#__codelineno-49-22" id="__codelineno-49-22"></a>    }
-<a href="#__codelineno-49-23" id="__codelineno-49-23"></a>}</code></pre></div>
+<a href="#__codelineno-49-13" id="__codelineno-49-13"></a>    ListNode node <span class="sh-3">=</span> {<span class="sh-2">0</span>, <span class="sh-2">NULL</span>};
+<a href="#__codelineno-49-14" id="__codelineno-49-14"></a>    <span class="sh-1">// 迴圈內變數占用 O(1) 空間</span>
+<a href="#__codelineno-49-15" id="__codelineno-49-15"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> n; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-49-16" id="__codelineno-49-16"></a>        <span class="sh-3">int</span> c <span class="sh-3">=</span> <span class="sh-2">0</span>;
+<a href="#__codelineno-49-17" id="__codelineno-49-17"></a>    }
+<a href="#__codelineno-49-18" id="__codelineno-49-18"></a>    <span class="sh-1">// 迴圈呼叫函式占用 O(1) 空間</span>
+<a href="#__codelineno-49-19" id="__codelineno-49-19"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> n; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-49-20" id="__codelineno-49-20"></a>        <span class="sh-5">func</span>();
+<a href="#__codelineno-49-21" id="__codelineno-49-21"></a>    }
+<a href="#__codelineno-49-22" id="__codelineno-49-22"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">space_complexity.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-50-1" id="__codelineno-50-1"></a><span class="sh-1">/* 函式 */</span>
@@ -3939,9 +3938,25 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="頁脚" class="md-footer__inner md-grid">
+<nav aria-label="頁脚" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="標為未讀" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="要清除此瀏覽器中所有語言版本的閱讀紀錄嗎？此操作無法復原。" hidden="" type="button">清除閱讀紀錄</button>
+</template>
 <!-- Link to previous page -->
-<a aria-label="上一頁: 2.3 &amp;nbsp; 時間複雜度" class="md-footer__link md-footer__link--prev" href="../time_complexity/" rel="prev">
+<a aria-label="上一頁: 2.3   時間複雜度" class="md-footer__link md-footer__link--prev" href="../time_complexity/" rel="prev">
 <div class="md-footer__button md-icon">
 <svg class="lucide lucide-arrow-left" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 19-7-7 7-7M19 12H5"></path></svg>
 </div>
@@ -3955,7 +3970,7 @@
 </div>
 </a>
 <!-- Link to next page -->
-<a aria-label="下一頁: 2.5 &amp;nbsp; 本章小結" class="md-footer__link md-footer__link--next" href="../summary/" rel="next">
+<a aria-label="下一頁: 2.5   本章小結" class="md-footer__link md-footer__link--next" href="../summary/" rel="next">
 <div class="md-footer__title">
 <span class="md-footer__direction">
         下一頁
@@ -3970,7 +3985,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">歡迎留言分享你的看法、問題或建議</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="zh-TW" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -4054,6 +4068,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"已拷貝","clipboard.copy":"拷貝","search.result.more.one":"此頁尚有 1 個符合的項目","search.result.more.other":"此頁尚有 # 個符合的項目","search.result.none":"沒有找到符合條件的結果","search.result.one":"找到 1 个符合條件的結果","search.result.other":"找到 # 個符合條件的結果","search.result.placeholder":"鍵入以開始檢索","search.result.term.missing":"缺失","select.version":"選擇版本"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.796a08fbfda9ae7b0946ec06a0bc8fdc6da7c683bd423885faee5d4cbb391a7b.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

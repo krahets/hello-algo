@@ -1928,7 +1928,7 @@
 <p>편집 거리 또는 레벤슈타인(Levenshtein) 거리는 한 문자열을 다른 문자열로 바꾸는 데 필요한 최소 수정 횟수다. 정보 검색이나 자연어 처리에서 두 시퀀스의 유사도를 측정할 때 자주 쓰인다.</p>
 <div class="admonition question">
 <p class="admonition-title">Question</p>
-<p>두 문자열 <span class="arithmatex">\(s\)</span>와 <span class="arithmatex">\(t\)</span>이 주어질 때 <span class="arithmatex">\(s\)</span>를 <span class="arithmatex">\(t\)</span>로 바꾸는 데 필요한 최소 편집 횟수를 반환하라.</p>
+<p>영어 소문자로만 이루어진 두 문자열 <span class="arithmatex">\(s\)</span>와 <span class="arithmatex">\(t\)</span>가 주어질 때 <span class="arithmatex">\(s\)</span>를 <span class="arithmatex">\(t\)</span>로 바꾸는 데 필요한 최소 편집 횟수를 반환하라.</p>
 <p>문자열에 허용되는 편집은 세 가지다. 문자 하나를 삽입하거나 삭제하거나 임의의 다른 문자로 교체할 수 있다.</p>
 </div>
 <p>아래 그림(14-27)에서 <code>kitten</code>을 <code>sitting</code>으로 바꾸려면 두 번 교체하고 한 번 추가하는 총 3회의 편집이 필요하다. <code>hello</code>를 <code>algo</code>로 바꾸려면 두 번 교체하고 한 번 삭제하는 총 3회가 필요하다.</p>
@@ -1945,7 +1945,7 @@
 <p>부분 문제를 구성하려면 편집할 때마다 문제의 크기가 줄어들어야 한다. 문자열 <span class="arithmatex">\(s\)</span>와 <span class="arithmatex">\(t\)</span>의 길이를 각각 <span class="arithmatex">\(n\)</span>과 <span class="arithmatex">\(m\)</span>이라 하고, 먼저 두 문자열의 마지막 문자 <span class="arithmatex">\(s[n-1]\)</span>과 <span class="arithmatex">\(t[m-1]\)</span>을 살펴보자.</p>
 <ul>
 <li><span class="arithmatex">\(s[n-1]\)</span>과 <span class="arithmatex">\(t[m-1]\)</span>이 같으면 두 문자를 건너뛰고 바로 <span class="arithmatex">\(s[n-2]\)</span>와 <span class="arithmatex">\(t[m-2]\)</span>를 살펴볼 수 있다.</li>
-<li><span class="arithmatex">\(s[n-1]\)</span>과 <span class="arithmatex">\(t[m-1]\)</span>이 다르면 <span class="arithmatex">\(s\)</span>를 한 번 편집해(삽입, 삭제, 교체) 두 문자열의 끝을 맞춘다. 그러면 일치하는 문자를 건너뛰고 더 작은 문제를 다룰 수 있다.</li>
+<li><span class="arithmatex">\(s[n-1]\)</span>과 <span class="arithmatex">\(t[m-1]\)</span>이 다르면 <span class="arithmatex">\(s\)</span>의 끝에 <span class="arithmatex">\(t[m-1]\)</span>을 삽입하거나, <span class="arithmatex">\(s[n-1]\)</span>을 삭제하거나 <span class="arithmatex">\(t[m-1]\)</span>로 교체할 수 있다. 어느 연산을 선택해도 맞춰야 할 문자가 줄어들어 더 작은 부분 문제가 남는다.</li>
 </ul>
 <p>즉, 문자열 <span class="arithmatex">\(s\)</span>에 대해 내리는 매번의 결정(편집 연산)에 따라 <span class="arithmatex">\(s\)</span>와 <span class="arithmatex">\(t\)</span>에서 아직 맞춰야 할 문자가 달라진다. 따라서 <span class="arithmatex">\(s\)</span>의 <span class="arithmatex">\(i\)</span>번째 문자와 <span class="arithmatex">\(t\)</span>의 <span class="arithmatex">\(j\)</span>번째 문자를 현재 고려하는 상태를 <span class="arithmatex">\([i, j]\)</span>로 나타낸다.</p>
 <p>상태 <span class="arithmatex">\([i, j]\)</span>에 해당하는 부분 문제는 <strong><span class="arithmatex">\(s\)</span>의 앞 <span class="arithmatex">\(i\)</span>개 문자를 <span class="arithmatex">\(t\)</span>의 앞 <span class="arithmatex">\(j\)</span>개 문자로 바꾸는 데 필요한 최소 편집 횟수</strong>를 구하는 것이다.</p>
@@ -2108,21 +2108,21 @@ dp[i, j] = dp[i-1, j-1]
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">edit_distance.swift</span><pre><code class="language-swift"><a href="#__codelineno-5-1" id="__codelineno-5-1"></a><span class="sh-1">/* 편집 거리: 동적 계획법 */</span>
-<a href="#__codelineno-5-2" id="__codelineno-5-2"></a><span class="sh-3">func</span> <span class="sh-5">editDistanceDP</span>(<span class="sh-5">s</span>: <span class="sh-2">String</span>, <span class="sh-5">t</span>: <span class="sh-2">String</span>) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
-<a href="#__codelineno-5-3" id="__codelineno-5-3"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> s.<span class="sh-2">utf8CString</span>.<span class="sh-2">count</span>
-<a href="#__codelineno-5-4" id="__codelineno-5-4"></a>    <span class="sh-3">let</span> m <span class="sh-3">=</span> t.<span class="sh-2">utf8CString</span>.<span class="sh-2">count</span>
+<a href="#__codelineno-5-2" id="__codelineno-5-2"></a><span class="sh-3">func</span> <span class="sh-5">editDistanceDP</span>(<span class="sh-5">s</span>: [<span class="sh-2">Character</span>], <span class="sh-5">t</span>: [<span class="sh-2">Character</span>]) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
+<a href="#__codelineno-5-3" id="__codelineno-5-3"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> s.<span class="sh-2">count</span>
+<a href="#__codelineno-5-4" id="__codelineno-5-4"></a>    <span class="sh-3">let</span> m <span class="sh-3">=</span> t.<span class="sh-2">count</span>
 <a href="#__codelineno-5-5" id="__codelineno-5-5"></a>    <span class="sh-3">var</span> dp <span class="sh-3">=</span> <span class="sh-2">Array</span>(<span class="sh-5">repeating</span>: <span class="sh-2">Array</span>(<span class="sh-5">repeating</span>: <span class="sh-2">0</span>, <span class="sh-5">count</span>: m <span class="sh-3">+</span> <span class="sh-2">1</span>), <span class="sh-5">count</span>: n <span class="sh-3">+</span> <span class="sh-2">1</span>)
 <a href="#__codelineno-5-6" id="__codelineno-5-6"></a>    <span class="sh-1">// 상태 전이: 첫 행과 첫 열</span>
-<a href="#__codelineno-5-7" id="__codelineno-5-7"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> n {
+<a href="#__codelineno-5-7" id="__codelineno-5-7"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (n <span class="sh-3">+</span> <span class="sh-2">1</span>) {
 <a href="#__codelineno-5-8" id="__codelineno-5-8"></a>        dp[i][<span class="sh-2">0</span>] <span class="sh-3">=</span> i
 <a href="#__codelineno-5-9" id="__codelineno-5-9"></a>    }
-<a href="#__codelineno-5-10" id="__codelineno-5-10"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> m {
+<a href="#__codelineno-5-10" id="__codelineno-5-10"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (m <span class="sh-3">+</span> <span class="sh-2">1</span>) {
 <a href="#__codelineno-5-11" id="__codelineno-5-11"></a>        dp[<span class="sh-2">0</span>][j] <span class="sh-3">=</span> j
 <a href="#__codelineno-5-12" id="__codelineno-5-12"></a>    }
 <a href="#__codelineno-5-13" id="__codelineno-5-13"></a>    <span class="sh-1">// 상태 전이: 나머지 행과 열</span>
-<a href="#__codelineno-5-14" id="__codelineno-5-14"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> n {
-<a href="#__codelineno-5-15" id="__codelineno-5-15"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> m {
-<a href="#__codelineno-5-16" id="__codelineno-5-16"></a>            <span class="sh-3">if</span> s.<span class="sh-2">utf8CString</span>[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t.<span class="sh-2">utf8CString</span>[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
+<a href="#__codelineno-5-14" id="__codelineno-5-14"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (n <span class="sh-3">+</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-5-15" id="__codelineno-5-15"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (m <span class="sh-3">+</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-5-16" id="__codelineno-5-16"></a>            <span class="sh-3">if</span> s[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
 <a href="#__codelineno-5-17" id="__codelineno-5-17"></a>                <span class="sh-1">// 두 문자가 같으면 둘 다 건너뛴다</span>
 <a href="#__codelineno-5-18" id="__codelineno-5-18"></a>                dp[i][j] <span class="sh-3">=</span> dp[i <span class="sh-3">-</span> <span class="sh-2">1</span>][j <span class="sh-3">-</span> <span class="sh-2">1</span>]
 <a href="#__codelineno-5-19" id="__codelineno-5-19"></a>            } <span class="sh-3">else</span> {
@@ -2223,20 +2223,20 @@ dp[i, j] = dp[i-1, j-1]
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">edit_distance.rs</span><pre><code class="language-rust"><a href="#__codelineno-9-1" id="__codelineno-9-1"></a><span class="sh-1">/* 편집 거리: 동적 계획법 */</span>
-<a href="#__codelineno-9-2" id="__codelineno-9-2"></a><span class="sh-3">fn</span> <span class="sh-5">edit_distance_dp</span>(s<span class="sh-3">:</span> <span class="sh-3">&amp;str</span>, t<span class="sh-3">:</span> <span class="sh-3">&amp;str</span>) <span class="sh-3">-&gt;</span> <span class="sh-3">i32</span> {
+<a href="#__codelineno-9-2" id="__codelineno-9-2"></a><span class="sh-3">fn</span> <span class="sh-5">edit_distance_dp</span>(s<span class="sh-3">:</span> <span class="sh-3">&amp;</span>[<span class="sh-3">char</span>], t<span class="sh-3">:</span> <span class="sh-3">&amp;</span>[<span class="sh-3">char</span>]) <span class="sh-3">-&gt;</span> <span class="sh-3">i32</span> {
 <a href="#__codelineno-9-3" id="__codelineno-9-3"></a>    <span class="sh-3">let</span> (n, m) <span class="sh-3">=</span> (s<span class="sh-3">.</span><span class="sh-5">len</span>(), t<span class="sh-3">.</span><span class="sh-5">len</span>());
 <a href="#__codelineno-9-4" id="__codelineno-9-4"></a>    <span class="sh-3">let</span> <span class="sh-3">mut</span> dp <span class="sh-3">=</span> <span class="sh-5">vec!</span>[<span class="sh-5">vec!</span>[<span class="sh-2">0</span>; m <span class="sh-3">+</span> <span class="sh-2">1</span>]; n <span class="sh-3">+</span> <span class="sh-2">1</span>];
 <a href="#__codelineno-9-5" id="__codelineno-9-5"></a>    <span class="sh-1">// 상태 전이: 첫 행과 첫 열</span>
 <a href="#__codelineno-9-6" id="__codelineno-9-6"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>n {
 <a href="#__codelineno-9-7" id="__codelineno-9-7"></a>        dp[i][<span class="sh-2">0</span>] <span class="sh-3">=</span> i <span class="sh-3">as</span> <span class="sh-3">i32</span>;
 <a href="#__codelineno-9-8" id="__codelineno-9-8"></a>    }
-<a href="#__codelineno-9-9" id="__codelineno-9-9"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..</span>m {
+<a href="#__codelineno-9-9" id="__codelineno-9-9"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>m {
 <a href="#__codelineno-9-10" id="__codelineno-9-10"></a>        dp[<span class="sh-2">0</span>][j] <span class="sh-3">=</span> j <span class="sh-3">as</span> <span class="sh-3">i32</span>;
 <a href="#__codelineno-9-11" id="__codelineno-9-11"></a>    }
 <a href="#__codelineno-9-12" id="__codelineno-9-12"></a>    <span class="sh-1">// 상태 전이: 나머지 행과 열</span>
 <a href="#__codelineno-9-13" id="__codelineno-9-13"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>n {
 <a href="#__codelineno-9-14" id="__codelineno-9-14"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>m {
-<a href="#__codelineno-9-15" id="__codelineno-9-15"></a>            <span class="sh-3">if</span> s<span class="sh-3">.</span><span class="sh-5">chars</span>()<span class="sh-3">.</span><span class="sh-5">nth</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>) <span class="sh-3">==</span> t<span class="sh-3">.</span><span class="sh-5">chars</span>()<span class="sh-3">.</span><span class="sh-5">nth</span>(j <span class="sh-3">-</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-9-15" id="__codelineno-9-15"></a>            <span class="sh-3">if</span> s[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
 <a href="#__codelineno-9-16" id="__codelineno-9-16"></a>                <span class="sh-1">// 두 문자가 같으면 둘 다 건너뛴다</span>
 <a href="#__codelineno-9-17" id="__codelineno-9-17"></a>                dp[i][j] <span class="sh-3">=</span> dp[i <span class="sh-3">-</span> <span class="sh-2">1</span>][j <span class="sh-3">-</span> <span class="sh-2">1</span>];
 <a href="#__codelineno-9-18" id="__codelineno-9-18"></a>            } <span class="sh-3">else</span> {
@@ -2280,8 +2280,9 @@ dp[i, j] = dp[i-1, j-1]
 <a href="#__codelineno-10-28" id="__codelineno-10-28"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;=</span> n; i<span class="sh-3">++</span>) {
 <a href="#__codelineno-10-29" id="__codelineno-10-29"></a>        <span class="sh-5">free</span>(<span class="sh-4">dp</span>[i]);
 <a href="#__codelineno-10-30" id="__codelineno-10-30"></a>    }
-<a href="#__codelineno-10-31" id="__codelineno-10-31"></a>    <span class="sh-3">return</span> res;
-<a href="#__codelineno-10-32" id="__codelineno-10-32"></a>}</code></pre></div>
+<a href="#__codelineno-10-31" id="__codelineno-10-31"></a>    <span class="sh-5">free</span>(dp);
+<a href="#__codelineno-10-32" id="__codelineno-10-32"></a>    <span class="sh-3">return</span> res;
+<a href="#__codelineno-10-33" id="__codelineno-10-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">edit_distance.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-11-1" id="__codelineno-11-1"></a><span class="sh-1">/* 편집 거리: 동적 계획법 */</span>
@@ -2545,23 +2546,23 @@ dp[i, j] = dp[i-1, j-1]
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">edit_distance.swift</span><pre><code class="language-swift"><a href="#__codelineno-18-1" id="__codelineno-18-1"></a><span class="sh-1">/* 편집 거리: 공간 최적화 동적 계획법 */</span>
-<a href="#__codelineno-18-2" id="__codelineno-18-2"></a><span class="sh-3">func</span> <span class="sh-5">editDistanceDPComp</span>(<span class="sh-5">s</span>: <span class="sh-2">String</span>, <span class="sh-5">t</span>: <span class="sh-2">String</span>) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
-<a href="#__codelineno-18-3" id="__codelineno-18-3"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> s.<span class="sh-2">utf8CString</span>.<span class="sh-2">count</span>
-<a href="#__codelineno-18-4" id="__codelineno-18-4"></a>    <span class="sh-3">let</span> m <span class="sh-3">=</span> t.<span class="sh-2">utf8CString</span>.<span class="sh-2">count</span>
+<a href="#__codelineno-18-2" id="__codelineno-18-2"></a><span class="sh-3">func</span> <span class="sh-5">editDistanceDPComp</span>(<span class="sh-5">s</span>: [<span class="sh-2">Character</span>], <span class="sh-5">t</span>: [<span class="sh-2">Character</span>]) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
+<a href="#__codelineno-18-3" id="__codelineno-18-3"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> s.<span class="sh-2">count</span>
+<a href="#__codelineno-18-4" id="__codelineno-18-4"></a>    <span class="sh-3">let</span> m <span class="sh-3">=</span> t.<span class="sh-2">count</span>
 <a href="#__codelineno-18-5" id="__codelineno-18-5"></a>    <span class="sh-3">var</span> dp <span class="sh-3">=</span> <span class="sh-2">Array</span>(<span class="sh-5">repeating</span>: <span class="sh-2">0</span>, <span class="sh-5">count</span>: m <span class="sh-3">+</span> <span class="sh-2">1</span>)
 <a href="#__codelineno-18-6" id="__codelineno-18-6"></a>    <span class="sh-1">// 상태 전이: 첫 행</span>
-<a href="#__codelineno-18-7" id="__codelineno-18-7"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> m {
+<a href="#__codelineno-18-7" id="__codelineno-18-7"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (m <span class="sh-3">+</span> <span class="sh-2">1</span>) {
 <a href="#__codelineno-18-8" id="__codelineno-18-8"></a>        dp[j] <span class="sh-3">=</span> j
 <a href="#__codelineno-18-9" id="__codelineno-18-9"></a>    }
 <a href="#__codelineno-18-10" id="__codelineno-18-10"></a>    <span class="sh-1">// 상태 전이: 나머지 행</span>
-<a href="#__codelineno-18-11" id="__codelineno-18-11"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> n {
+<a href="#__codelineno-18-11" id="__codelineno-18-11"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (n <span class="sh-3">+</span> <span class="sh-2">1</span>) {
 <a href="#__codelineno-18-12" id="__codelineno-18-12"></a>        <span class="sh-1">// 상태 전이: 첫 열</span>
 <a href="#__codelineno-18-13" id="__codelineno-18-13"></a>        <span class="sh-3">var</span> leftup <span class="sh-3">=</span> dp[<span class="sh-2">0</span>] <span class="sh-1">// dp[i-1, j-1] 임시 저장</span>
 <a href="#__codelineno-18-14" id="__codelineno-18-14"></a>        dp[<span class="sh-2">0</span>] <span class="sh-3">=</span> i
 <a href="#__codelineno-18-15" id="__codelineno-18-15"></a>        <span class="sh-1">// 상태 전이: 나머지 열</span>
-<a href="#__codelineno-18-16" id="__codelineno-18-16"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> m {
+<a href="#__codelineno-18-16" id="__codelineno-18-16"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (m <span class="sh-3">+</span> <span class="sh-2">1</span>) {
 <a href="#__codelineno-18-17" id="__codelineno-18-17"></a>            <span class="sh-3">let</span> temp <span class="sh-3">=</span> dp[j]
-<a href="#__codelineno-18-18" id="__codelineno-18-18"></a>            <span class="sh-3">if</span> s.<span class="sh-2">utf8CString</span>[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t.<span class="sh-2">utf8CString</span>[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
+<a href="#__codelineno-18-18" id="__codelineno-18-18"></a>            <span class="sh-3">if</span> s[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
 <a href="#__codelineno-18-19" id="__codelineno-18-19"></a>                <span class="sh-1">// 두 문자가 같으면 둘 다 건너뛴다</span>
 <a href="#__codelineno-18-20" id="__codelineno-18-20"></a>                dp[j] <span class="sh-3">=</span> leftup
 <a href="#__codelineno-18-21" id="__codelineno-18-21"></a>            } <span class="sh-3">else</span> {
@@ -2668,11 +2669,11 @@ dp[i, j] = dp[i-1, j-1]
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">edit_distance.rs</span><pre><code class="language-rust"><a href="#__codelineno-22-1" id="__codelineno-22-1"></a><span class="sh-1">/* 편집 거리: 공간 최적화 동적 계획법 */</span>
-<a href="#__codelineno-22-2" id="__codelineno-22-2"></a><span class="sh-3">fn</span> <span class="sh-5">edit_distance_dp_comp</span>(s<span class="sh-3">:</span> <span class="sh-3">&amp;str</span>, t<span class="sh-3">:</span> <span class="sh-3">&amp;str</span>) <span class="sh-3">-&gt;</span> <span class="sh-3">i32</span> {
+<a href="#__codelineno-22-2" id="__codelineno-22-2"></a><span class="sh-3">fn</span> <span class="sh-5">edit_distance_dp_comp</span>(s<span class="sh-3">:</span> <span class="sh-3">&amp;</span>[<span class="sh-3">char</span>], t<span class="sh-3">:</span> <span class="sh-3">&amp;</span>[<span class="sh-3">char</span>]) <span class="sh-3">-&gt;</span> <span class="sh-3">i32</span> {
 <a href="#__codelineno-22-3" id="__codelineno-22-3"></a>    <span class="sh-3">let</span> (n, m) <span class="sh-3">=</span> (s<span class="sh-3">.</span><span class="sh-5">len</span>(), t<span class="sh-3">.</span><span class="sh-5">len</span>());
 <a href="#__codelineno-22-4" id="__codelineno-22-4"></a>    <span class="sh-3">let</span> <span class="sh-3">mut</span> dp <span class="sh-3">=</span> <span class="sh-5">vec!</span>[<span class="sh-2">0</span>; m <span class="sh-3">+</span> <span class="sh-2">1</span>];
 <a href="#__codelineno-22-5" id="__codelineno-22-5"></a>    <span class="sh-1">// 상태 전이: 첫 행</span>
-<a href="#__codelineno-22-6" id="__codelineno-22-6"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..</span>m {
+<a href="#__codelineno-22-6" id="__codelineno-22-6"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>m {
 <a href="#__codelineno-22-7" id="__codelineno-22-7"></a>        dp[j] <span class="sh-3">=</span> j <span class="sh-3">as</span> <span class="sh-3">i32</span>;
 <a href="#__codelineno-22-8" id="__codelineno-22-8"></a>    }
 <a href="#__codelineno-22-9" id="__codelineno-22-9"></a>    <span class="sh-1">// 상태 전이: 나머지 행</span>
@@ -2683,7 +2684,7 @@ dp[i, j] = dp[i-1, j-1]
 <a href="#__codelineno-22-14" id="__codelineno-22-14"></a>        <span class="sh-1">// 상태 전이: 나머지 열</span>
 <a href="#__codelineno-22-15" id="__codelineno-22-15"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>m {
 <a href="#__codelineno-22-16" id="__codelineno-22-16"></a>            <span class="sh-3">let</span> temp <span class="sh-3">=</span> dp[j];
-<a href="#__codelineno-22-17" id="__codelineno-22-17"></a>            <span class="sh-3">if</span> s<span class="sh-3">.</span><span class="sh-5">chars</span>()<span class="sh-3">.</span><span class="sh-5">nth</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>) <span class="sh-3">==</span> t<span class="sh-3">.</span><span class="sh-5">chars</span>()<span class="sh-3">.</span><span class="sh-5">nth</span>(j <span class="sh-3">-</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-22-17" id="__codelineno-22-17"></a>            <span class="sh-3">if</span> s[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
 <a href="#__codelineno-22-18" id="__codelineno-22-18"></a>                <span class="sh-1">// 두 문자가 같으면 둘 다 건너뛴다</span>
 <a href="#__codelineno-22-19" id="__codelineno-22-19"></a>                dp[j] <span class="sh-3">=</span> leftup;
 <a href="#__codelineno-22-20" id="__codelineno-22-20"></a>            } <span class="sh-3">else</span> {
@@ -2797,7 +2798,23 @@ dp[i, j] = dp[i-1, j-1]
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="하단/푸터" class="md-footer__inner md-grid">
+<nav aria-label="하단/푸터" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="읽지 않음으로 표시" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="이 브라우저에 저장된 모든 언어의 읽기 기록을 지울까요? 이 작업은 되돌릴 수 없습니다." hidden="" type="button">읽기 기록 지우기</button>
+</template>
 <!-- Link to previous page -->
 <a aria-label="이전: 14.5   무한 배낭 문제" class="md-footer__link md-footer__link--prev" href="../unbounded_knapsack_problem/" rel="prev">
 <div class="md-footer__button md-icon">
@@ -2828,7 +2845,6 @@ dp[i, j] = dp[i-1, j-1]
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">의견이나 질문, 제안을 댓글로 남겨 주세요.</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="ko" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -2912,6 +2928,7 @@ dp[i, j] = dp[i-1, j-1]
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"클립보드에 복사됨","clipboard.copy":"클립보드로 복사","search.result.more.one":"이 문서에서 1개의 검색 결과 더 보기","search.result.more.other":"이 문서에서 #개의 검색 결과 더 보기","search.result.none":"검색어와 일치하는 문서가 없습니다","search.result.one":"1개의 일치하는 문서","search.result.other":"#개의 일치하는 문서","search.result.placeholder":"검색어를 입력하세요","search.result.term.missing":"포함되지 않은 검색어","select.version":"버전 선택"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.a67f0250649a59050bd5d66f11a1783293b444a53f0ff67bd98520ace3a72466.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

@@ -2186,13 +2186,14 @@
 <a href="#__codelineno-14-5" id="__codelineno-14-5"></a>    <span class="sh-4">unordered_map</span>&lt;<span class="sh-3">int</span>, <span class="sh-3">int</span>&gt; dic;
 <a href="#__codelineno-14-6" id="__codelineno-14-6"></a><span class="sh-1">    // 单层循环，时间复杂度为 O(n)</span>
 <a href="#__codelineno-14-7" id="__codelineno-14-7"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> size; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-14-8" id="__codelineno-14-8"></a>        <span class="sh-3">if</span> (dic.<span class="sh-5">find</span>(target <span class="sh-3">-</span> nums[i]) <span class="sh-3">!=</span> dic.<span class="sh-5">end</span>()) {
-<a href="#__codelineno-14-9" id="__codelineno-14-9"></a>            <span class="sh-3">return</span> {dic[target <span class="sh-3">-</span> nums[i]], i};
-<a href="#__codelineno-14-10" id="__codelineno-14-10"></a>        }
-<a href="#__codelineno-14-11" id="__codelineno-14-11"></a>        dic.<span class="sh-5">emplace</span>(nums[i], i);
-<a href="#__codelineno-14-12" id="__codelineno-14-12"></a>    }
-<a href="#__codelineno-14-13" id="__codelineno-14-13"></a>    <span class="sh-3">return</span> {};
-<a href="#__codelineno-14-14" id="__codelineno-14-14"></a>}</code></pre></div>
+<a href="#__codelineno-14-8" id="__codelineno-14-8"></a>        <span class="sh-3">auto</span> iter <span class="sh-3">=</span> dic.<span class="sh-5">find</span>(target <span class="sh-3">-</span> nums[i]);
+<a href="#__codelineno-14-9" id="__codelineno-14-9"></a>        <span class="sh-3">if</span> (iter <span class="sh-3">!=</span> dic.<span class="sh-5">end</span>()) {
+<a href="#__codelineno-14-10" id="__codelineno-14-10"></a>            <span class="sh-3">return</span> {iter-&gt;second, i};
+<a href="#__codelineno-14-11" id="__codelineno-14-11"></a>        }
+<a href="#__codelineno-14-12" id="__codelineno-14-12"></a>        dic.<span class="sh-5">emplace</span>(nums[i], i);
+<a href="#__codelineno-14-13" id="__codelineno-14-13"></a>    }
+<a href="#__codelineno-14-14" id="__codelineno-14-14"></a>    <span class="sh-3">return</span> {};
+<a href="#__codelineno-14-15" id="__codelineno-14-15"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">two_sum.java</span><pre><code class="language-java"><a href="#__codelineno-15-1" id="__codelineno-15-1"></a><span class="sh-1">/* 方法二：辅助哈希表 */</span>
@@ -2350,19 +2351,26 @@
 <a href="#__codelineno-23-27" id="__codelineno-23-27"></a><span class="sh-1">/* 方法二：辅助哈希表 */</span>
 <a href="#__codelineno-23-28" id="__codelineno-23-28"></a><span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-5">twoSumHashTable</span>(<span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">nums</span>, <span class="sh-3">int</span> <span class="sh-4">numsSize</span>, <span class="sh-3">int</span> <span class="sh-4">target</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">returnSize</span>) {
 <a href="#__codelineno-23-29" id="__codelineno-23-29"></a>    HashTable <span class="sh-3">*</span>hashtable <span class="sh-3">=</span> <span class="sh-2">NULL</span>;
-<a href="#__codelineno-23-30" id="__codelineno-23-30"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> numsSize; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-23-31" id="__codelineno-23-31"></a>        HashTable <span class="sh-3">*</span>t <span class="sh-3">=</span> <span class="sh-5">find</span>(hashtable, target <span class="sh-3">-</span> <span class="sh-4">nums</span>[i]);
-<a href="#__codelineno-23-32" id="__codelineno-23-32"></a>        <span class="sh-3">if</span> (t <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-23-33" id="__codelineno-23-33"></a>            <span class="sh-3">int</span> <span class="sh-3">*</span>res <span class="sh-3">=</span> <span class="sh-5">malloc</span>(<span class="sh-3">sizeof</span>(<span class="sh-3">int</span>) <span class="sh-3">*</span> <span class="sh-2">2</span>);
-<a href="#__codelineno-23-34" id="__codelineno-23-34"></a>            <span class="sh-4">res</span>[<span class="sh-2">0</span>] <span class="sh-3">=</span> t-&gt;val, <span class="sh-4">res</span>[<span class="sh-2">1</span>] <span class="sh-3">=</span> i;
-<a href="#__codelineno-23-35" id="__codelineno-23-35"></a>            <span class="sh-3">*</span>returnSize <span class="sh-3">=</span> <span class="sh-2">2</span>;
-<a href="#__codelineno-23-36" id="__codelineno-23-36"></a>            <span class="sh-3">return</span> res;
-<a href="#__codelineno-23-37" id="__codelineno-23-37"></a>        }
-<a href="#__codelineno-23-38" id="__codelineno-23-38"></a>        <span class="sh-5">insert</span>(<span class="sh-3">&amp;</span>hashtable, <span class="sh-4">nums</span>[i], i);
-<a href="#__codelineno-23-39" id="__codelineno-23-39"></a>    }
-<a href="#__codelineno-23-40" id="__codelineno-23-40"></a>    <span class="sh-3">*</span>returnSize <span class="sh-3">=</span> <span class="sh-2">0</span>;
-<a href="#__codelineno-23-41" id="__codelineno-23-41"></a>    <span class="sh-3">return</span> <span class="sh-2">NULL</span>;
-<a href="#__codelineno-23-42" id="__codelineno-23-42"></a>}</code></pre></div>
+<a href="#__codelineno-23-30" id="__codelineno-23-30"></a>    <span class="sh-3">int</span> <span class="sh-3">*</span>res <span class="sh-3">=</span> <span class="sh-2">NULL</span>;
+<a href="#__codelineno-23-31" id="__codelineno-23-31"></a>    <span class="sh-3">*</span>returnSize <span class="sh-3">=</span> <span class="sh-2">0</span>;
+<a href="#__codelineno-23-32" id="__codelineno-23-32"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> numsSize; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-23-33" id="__codelineno-23-33"></a>        HashTable <span class="sh-3">*</span>t <span class="sh-3">=</span> <span class="sh-5">find</span>(hashtable, target <span class="sh-3">-</span> <span class="sh-4">nums</span>[i]);
+<a href="#__codelineno-23-34" id="__codelineno-23-34"></a>        <span class="sh-3">if</span> (t <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
+<a href="#__codelineno-23-35" id="__codelineno-23-35"></a>            res <span class="sh-3">=</span> <span class="sh-5">malloc</span>(<span class="sh-3">sizeof</span>(<span class="sh-3">int</span>) <span class="sh-3">*</span> <span class="sh-2">2</span>);
+<a href="#__codelineno-23-36" id="__codelineno-23-36"></a>            <span class="sh-4">res</span>[<span class="sh-2">0</span>] <span class="sh-3">=</span> t-&gt;val, <span class="sh-4">res</span>[<span class="sh-2">1</span>] <span class="sh-3">=</span> i;
+<a href="#__codelineno-23-37" id="__codelineno-23-37"></a>            <span class="sh-3">*</span>returnSize <span class="sh-3">=</span> <span class="sh-2">2</span>;
+<a href="#__codelineno-23-38" id="__codelineno-23-38"></a>            <span class="sh-3">break</span>;
+<a href="#__codelineno-23-39" id="__codelineno-23-39"></a>        }
+<a href="#__codelineno-23-40" id="__codelineno-23-40"></a>        <span class="sh-5">insert</span>(<span class="sh-3">&amp;</span>hashtable, <span class="sh-4">nums</span>[i], i);
+<a href="#__codelineno-23-41" id="__codelineno-23-41"></a>    }
+<a href="#__codelineno-23-42" id="__codelineno-23-42"></a>    <span class="sh-1">// 释放哈希表</span>
+<a href="#__codelineno-23-43" id="__codelineno-23-43"></a>    HashTable <span class="sh-3">*</span>curr, <span class="sh-3">*</span>tmp;
+<a href="#__codelineno-23-44" id="__codelineno-23-44"></a>    <span class="sh-5">HASH_ITER</span>(hh, hashtable, curr, tmp) {
+<a href="#__codelineno-23-45" id="__codelineno-23-45"></a>        <span class="sh-5">HASH_DEL</span>(hashtable, curr);
+<a href="#__codelineno-23-46" id="__codelineno-23-46"></a>        <span class="sh-5">free</span>(curr);
+<a href="#__codelineno-23-47" id="__codelineno-23-47"></a>    }
+<a href="#__codelineno-23-48" id="__codelineno-23-48"></a>    <span class="sh-3">return</span> res;
+<a href="#__codelineno-23-49" id="__codelineno-23-49"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">two_sum.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-24-1" id="__codelineno-24-1"></a><span class="sh-1">/* 方法二：辅助哈希表 */</span>
@@ -2407,9 +2415,25 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="页脚" class="md-footer__inner md-grid">
+<nav aria-label="页脚" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="标为未读" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="清空此浏览器中所有语言版本的阅读记录？此操作无法撤销。" hidden="" type="button">清空阅读记录</button>
+</template>
 <!-- Link to previous page -->
-<a aria-label="上一页: 10.3 &amp;nbsp; 二分查找边界" class="md-footer__link md-footer__link--prev" href="../binary_search_edge/" rel="prev">
+<a aria-label="上一页: 10.3   二分查找边界" class="md-footer__link md-footer__link--prev" href="../binary_search_edge/" rel="prev">
 <div class="md-footer__button md-icon">
 <svg class="lucide lucide-arrow-left" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 19-7-7 7-7M19 12H5"></path></svg>
 </div>
@@ -2423,7 +2447,7 @@
 </div>
 </a>
 <!-- Link to next page -->
-<a aria-label="下一页: 10.5 &amp;nbsp; 重识搜索算法" class="md-footer__link md-footer__link--next" href="../searching_algorithm_revisited/" rel="next">
+<a aria-label="下一页: 10.5   重识搜索算法" class="md-footer__link md-footer__link--next" href="../searching_algorithm_revisited/" rel="next">
 <div class="md-footer__title">
 <span class="md-footer__direction">
         下一页
@@ -2438,7 +2462,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">欢迎在评论区留下你的见解、问题或建议</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="zh-CN" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -2522,6 +2545,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.6f4972e2734696ae5db73d8a4519c97cb12bcd8dba6192f9adc6542843c26b53.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

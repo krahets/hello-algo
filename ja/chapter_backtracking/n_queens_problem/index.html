@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/174d5a532b6d7fb339718ff3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/fca789b86bc6a6c333322fdb.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -1927,7 +1927,7 @@
 <h1 id="134-n">13.4   n クイーン問題<a class="headerlink" href="#134-n" title="この見出しへのリンク">¶</a></h1>
 <div class="admonition question">
 <p class="admonition-title">問題</p>
-<p>チェスのクイーンは、同じ行、列、または対角線にある駒を攻撃できます。<span class="arithmatex">\(n\)</span> 個のクイーンと <span class="arithmatex">\(n \times n\)</span> の盤面が与えられたとき、どのクイーンも互いに攻撃できない配置を求めます。</p>
+<p>チェスのクイーンは、同じ行、列、または対角線にある駒を攻撃できます。<span class="arithmatex">\(n\)</span> 個のクイーン（<span class="arithmatex">\(n \geq 1\)</span>）と <span class="arithmatex">\(n \times n\)</span> の盤面が与えられたとき、どのクイーンも互いに攻撃できない配置を求めます。</p>
 </div>
 <p>図 13-15 のように、<span class="arithmatex">\(n = 4\)</span> のときの解は 2 通りです。バックトラッキングの観点では、<span class="arithmatex">\(n \times n\)</span> の盤面にある <span class="arithmatex">\(n^2\)</span> 個のマスが選択肢 <code>choices</code> の全体を表します。クイーンを一つ置くたびに盤面は変化し、各時点の盤面が状態 <code>state</code> に当たります。</p>
 <p><ha-svg-figure aria-label="4 クイーン問題の二つの解" class="animation-figure" data-book-key="ja/chapter_backtracking/n_queens_problem.assets/solution_4_queens.png" data-dark-src="/assets/figure-svg/figures/0f230466173a26ae69c6a115.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/51c737b2734b88fc47b35af7.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ja/chapter_backtracking/n_queens_problem.assets/solution_4_queens.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">4 クイーン問題の解</object><object aria-hidden="true" data="/ja/chapter_backtracking/n_queens_problem.assets/solution_4_queens.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">4 クイーン問題の解</object></ha-svg-figure></p>
@@ -2449,57 +2449,80 @@
 <a href="#__codelineno-9-55" id="__codelineno-9-55"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">n_queens.c</span><pre><code class="language-c"><a href="#__codelineno-10-1" id="__codelineno-10-1"></a><span class="sh-1">/* バックトラッキングによる n クイーン問題 */</span>
-<a href="#__codelineno-10-2" id="__codelineno-10-2"></a><span class="sh-3">void</span> <span class="sh-5">backtrack</span>(<span class="sh-3">int</span> <span class="sh-4">row</span>, <span class="sh-3">int</span> <span class="sh-4">n</span>, <span class="sh-3">char</span> <span class="sh-4">state</span>[MAX_SIZE][MAX_SIZE], <span class="sh-3">char</span> <span class="sh-3">***</span><span class="sh-4">res</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">resSize</span>, <span class="sh-3">bool</span> <span class="sh-4">cols</span>[MAX_SIZE],
-<a href="#__codelineno-10-3" id="__codelineno-10-3"></a>               <span class="sh-3">bool</span> <span class="sh-4">diags1</span>[<span class="sh-2">2</span> <span class="sh-3">*</span> MAX_SIZE <span class="sh-3">-</span> <span class="sh-2">1</span>], <span class="sh-3">bool</span> <span class="sh-4">diags2</span>[<span class="sh-2">2</span> <span class="sh-3">*</span> MAX_SIZE <span class="sh-3">-</span> <span class="sh-2">1</span>]) {
-<a href="#__codelineno-10-4" id="__codelineno-10-4"></a>    <span class="sh-1">// すべての行に置いたら解を記録する</span>
-<a href="#__codelineno-10-5" id="__codelineno-10-5"></a>    <span class="sh-3">if</span> (row <span class="sh-3">==</span> n) {
-<a href="#__codelineno-10-6" id="__codelineno-10-6"></a>        <span class="sh-4">res</span>[<span class="sh-3">*</span>resSize] <span class="sh-3">=</span> (<span class="sh-3">char</span> <span class="sh-3">**</span>)<span class="sh-5">malloc</span>(<span class="sh-3">sizeof</span>(<span class="sh-3">char</span> <span class="sh-3">*</span>) <span class="sh-3">*</span> n);
-<a href="#__codelineno-10-7" id="__codelineno-10-7"></a>        <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> n; <span class="sh-3">++</span>i) {
-<a href="#__codelineno-10-8" id="__codelineno-10-8"></a>            <span class="sh-4">res</span>[<span class="sh-3">*</span>resSize][i] <span class="sh-3">=</span> (<span class="sh-3">char</span> <span class="sh-3">*</span>)<span class="sh-5">malloc</span>(<span class="sh-3">sizeof</span>(<span class="sh-3">char</span>) <span class="sh-3">*</span> (n <span class="sh-3">+</span> <span class="sh-2">1</span>));
-<a href="#__codelineno-10-9" id="__codelineno-10-9"></a>            <span class="sh-5">strcpy</span>(<span class="sh-4">res</span>[<span class="sh-3">*</span>resSize][i], <span class="sh-4">state</span>[i]);
-<a href="#__codelineno-10-10" id="__codelineno-10-10"></a>        }
-<a href="#__codelineno-10-11" id="__codelineno-10-11"></a>        (<span class="sh-3">*</span>resSize)<span class="sh-3">++</span>;
-<a href="#__codelineno-10-12" id="__codelineno-10-12"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-10-13" id="__codelineno-10-13"></a>    }
-<a href="#__codelineno-10-14" id="__codelineno-10-14"></a>    <span class="sh-1">// すべての列を調べる</span>
-<a href="#__codelineno-10-15" id="__codelineno-10-15"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> col <span class="sh-3">=</span> <span class="sh-2">0</span>; col <span class="sh-3">&lt;</span> n; col<span class="sh-3">++</span>) {
-<a href="#__codelineno-10-16" id="__codelineno-10-16"></a>        <span class="sh-1">// このマスを通る主対角線と副対角線を求める</span>
-<a href="#__codelineno-10-17" id="__codelineno-10-17"></a>        <span class="sh-3">int</span> diag1 <span class="sh-3">=</span> row <span class="sh-3">-</span> col <span class="sh-3">+</span> n <span class="sh-3">-</span> <span class="sh-2">1</span>;
-<a href="#__codelineno-10-18" id="__codelineno-10-18"></a>        <span class="sh-3">int</span> diag2 <span class="sh-3">=</span> row <span class="sh-3">+</span> col;
-<a href="#__codelineno-10-19" id="__codelineno-10-19"></a>        <span class="sh-1">// 枝刈り：このマスと同じ列、主対角線、副対角線にクイーンがあってはならない</span>
-<a href="#__codelineno-10-20" id="__codelineno-10-20"></a>        <span class="sh-3">if</span> (<span class="sh-3">!</span><span class="sh-4">cols</span>[col] <span class="sh-3">&amp;&amp;</span> <span class="sh-3">!</span><span class="sh-4">diags1</span>[diag1] <span class="sh-3">&amp;&amp;</span> <span class="sh-3">!</span><span class="sh-4">diags2</span>[diag2]) {
-<a href="#__codelineno-10-21" id="__codelineno-10-21"></a>            <span class="sh-1">// 試行：このマスにクイーンを置く</span>
-<a href="#__codelineno-10-22" id="__codelineno-10-22"></a>            <span class="sh-4">state</span>[row][col] <span class="sh-3">=</span> <span class="sh-6">'Q'</span>;
-<a href="#__codelineno-10-23" id="__codelineno-10-23"></a>            <span class="sh-4">cols</span>[col] <span class="sh-3">=</span> <span class="sh-4">diags1</span>[diag1] <span class="sh-3">=</span> <span class="sh-4">diags2</span>[diag2] <span class="sh-3">=</span> <span class="sh-2">true</span>;
-<a href="#__codelineno-10-24" id="__codelineno-10-24"></a>            <span class="sh-1">// 次の行に置く</span>
-<a href="#__codelineno-10-25" id="__codelineno-10-25"></a>            <span class="sh-5">backtrack</span>(row <span class="sh-3">+</span> <span class="sh-2">1</span>, n, state, res, resSize, cols, diags1, diags2);
-<a href="#__codelineno-10-26" id="__codelineno-10-26"></a>            <span class="sh-1">// 後戻り：このマスを空きに戻す</span>
-<a href="#__codelineno-10-27" id="__codelineno-10-27"></a>            <span class="sh-4">state</span>[row][col] <span class="sh-3">=</span> <span class="sh-6">'#'</span>;
-<a href="#__codelineno-10-28" id="__codelineno-10-28"></a>            <span class="sh-4">cols</span>[col] <span class="sh-3">=</span> <span class="sh-4">diags1</span>[diag1] <span class="sh-3">=</span> <span class="sh-4">diags2</span>[diag2] <span class="sh-3">=</span> <span class="sh-2">false</span>;
-<a href="#__codelineno-10-29" id="__codelineno-10-29"></a>        }
-<a href="#__codelineno-10-30" id="__codelineno-10-30"></a>    }
-<a href="#__codelineno-10-31" id="__codelineno-10-31"></a>}
-<a href="#__codelineno-10-32" id="__codelineno-10-32"></a>
-<a href="#__codelineno-10-33" id="__codelineno-10-33"></a><span class="sh-1">/* n クイーン問題を解く */</span>
-<a href="#__codelineno-10-34" id="__codelineno-10-34"></a><span class="sh-3">char</span> <span class="sh-3">***</span><span class="sh-5">nQueens</span>(<span class="sh-3">int</span> <span class="sh-4">n</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">returnSize</span>) {
-<a href="#__codelineno-10-35" id="__codelineno-10-35"></a>    <span class="sh-3">char</span> <span class="sh-4">state</span>[MAX_SIZE][MAX_SIZE];
-<a href="#__codelineno-10-36" id="__codelineno-10-36"></a>    <span class="sh-1">// n*n の盤面を初期化する。'Q' はクイーン、'#' は空きマスを表す</span>
-<a href="#__codelineno-10-37" id="__codelineno-10-37"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> n; <span class="sh-3">++</span>i) {
-<a href="#__codelineno-10-38" id="__codelineno-10-38"></a>        <span class="sh-3">for</span> (<span class="sh-3">int</span> j <span class="sh-3">=</span> <span class="sh-2">0</span>; j <span class="sh-3">&lt;</span> n; <span class="sh-3">++</span>j) {
-<a href="#__codelineno-10-39" id="__codelineno-10-39"></a>            <span class="sh-4">state</span>[i][j] <span class="sh-3">=</span> <span class="sh-6">'#'</span>;
-<a href="#__codelineno-10-40" id="__codelineno-10-40"></a>        }
-<a href="#__codelineno-10-41" id="__codelineno-10-41"></a>        <span class="sh-4">state</span>[i][n] <span class="sh-3">=</span> <span class="sh-6">'</span><span class="sh-3">\0</span><span class="sh-6">'</span>;
-<a href="#__codelineno-10-42" id="__codelineno-10-42"></a>    }
-<a href="#__codelineno-10-43" id="__codelineno-10-43"></a>    <span class="sh-3">bool</span> <span class="sh-4">cols</span>[MAX_SIZE] <span class="sh-3">=</span> {<span class="sh-2">false</span>};<span class="sh-1">           // 各列にクイーンがあるか記録する</span>
-<a href="#__codelineno-10-44" id="__codelineno-10-44"></a>    <span class="sh-3">bool</span> <span class="sh-4">diags1</span>[<span class="sh-2">2</span> <span class="sh-3">*</span> MAX_SIZE <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">=</span> {<span class="sh-2">false</span>};<span class="sh-1"> // 各主対角線にクイーンがあるか記録する</span>
-<a href="#__codelineno-10-45" id="__codelineno-10-45"></a>    <span class="sh-3">bool</span> <span class="sh-4">diags2</span>[<span class="sh-2">2</span> <span class="sh-3">*</span> MAX_SIZE <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">=</span> {<span class="sh-2">false</span>};<span class="sh-1"> // 各副対角線にクイーンがあるか記録する</span>
-<a href="#__codelineno-10-46" id="__codelineno-10-46"></a>
-<a href="#__codelineno-10-47" id="__codelineno-10-47"></a>    <span class="sh-3">char</span> <span class="sh-3">***</span>res <span class="sh-3">=</span> (<span class="sh-3">char</span> <span class="sh-3">***</span>)<span class="sh-5">malloc</span>(<span class="sh-3">sizeof</span>(<span class="sh-3">char</span> <span class="sh-3">**</span>) <span class="sh-3">*</span> MAX_SIZE);
-<a href="#__codelineno-10-48" id="__codelineno-10-48"></a>    <span class="sh-3">*</span>returnSize <span class="sh-3">=</span> <span class="sh-2">0</span>;
-<a href="#__codelineno-10-49" id="__codelineno-10-49"></a>    <span class="sh-5">backtrack</span>(<span class="sh-2">0</span>, n, state, res, returnSize, cols, diags1, diags2);
-<a href="#__codelineno-10-50" id="__codelineno-10-50"></a>    <span class="sh-3">return</span> res;
-<a href="#__codelineno-10-51" id="__codelineno-10-51"></a>}</code></pre></div>
+<div class="highlight"><span class="filename">n_queens.c</span><pre><code class="language-c"><a href="#__codelineno-10-1" id="__codelineno-10-1"></a><span class="sh-1">/* 盤面の大きさの上限と解のリスト */</span>
+<a href="#__codelineno-10-2" id="__codelineno-10-2"></a><span class="sh-3">#define</span> <span class="sh-5">MAX_SIZE</span> <span class="sh-2">100</span>
+<a href="#__codelineno-10-3" id="__codelineno-10-3"></a>
+<a href="#__codelineno-10-4" id="__codelineno-10-4"></a><span class="sh-3">typedef</span> <span class="sh-3">struct</span> {
+<a href="#__codelineno-10-5" id="__codelineno-10-5"></a>    <span class="sh-3">char</span> <span class="sh-3">***</span>boards;
+<a href="#__codelineno-10-6" id="__codelineno-10-6"></a>    <span class="sh-3">size_t</span> size;
+<a href="#__codelineno-10-7" id="__codelineno-10-7"></a>    <span class="sh-3">size_t</span> capacity;
+<a href="#__codelineno-10-8" id="__codelineno-10-8"></a>} Solutions;
+<a href="#__codelineno-10-9" id="__codelineno-10-9"></a>
+<a href="#__codelineno-10-10" id="__codelineno-10-10"></a><span class="sh-1">/* バックトラッキングによる n クイーン問題 */</span>
+<a href="#__codelineno-10-11" id="__codelineno-10-11"></a><span class="sh-3">void</span> <span class="sh-5">backtrack</span>(<span class="sh-3">int</span> <span class="sh-4">row</span>, <span class="sh-3">int</span> <span class="sh-4">n</span>, <span class="sh-3">char</span> <span class="sh-4">state</span>[MAX_SIZE][MAX_SIZE <span class="sh-3">+</span> <span class="sh-2">1</span>], Solutions <span class="sh-3">*</span><span class="sh-4">res</span>,
+<a href="#__codelineno-10-12" id="__codelineno-10-12"></a>               <span class="sh-3">bool</span> <span class="sh-4">cols</span>[MAX_SIZE], <span class="sh-3">bool</span> <span class="sh-4">diags1</span>[<span class="sh-2">2</span> <span class="sh-3">*</span> MAX_SIZE <span class="sh-3">-</span> <span class="sh-2">1</span>], <span class="sh-3">bool</span> <span class="sh-4">diags2</span>[<span class="sh-2">2</span> <span class="sh-3">*</span> MAX_SIZE <span class="sh-3">-</span> <span class="sh-2">1</span>]) {
+<a href="#__codelineno-10-13" id="__codelineno-10-13"></a>    <span class="sh-1">// すべての行に置いたら解を記録する</span>
+<a href="#__codelineno-10-14" id="__codelineno-10-14"></a>    <span class="sh-3">if</span> (row <span class="sh-3">==</span> n) {
+<a href="#__codelineno-10-15" id="__codelineno-10-15"></a>        <span class="sh-1">// 結果の配列がいっぱいになったら容量を 2 倍にする</span>
+<a href="#__codelineno-10-16" id="__codelineno-10-16"></a>        <span class="sh-3">if</span> (res-&gt;size <span class="sh-3">==</span> res-&gt;capacity) {
+<a href="#__codelineno-10-17" id="__codelineno-10-17"></a>            res-&gt;capacity <span class="sh-3">=</span> res-&gt;capacity <span class="sh-3">==</span> <span class="sh-2">0</span> <span class="sh-3">?</span> <span class="sh-2">4</span> <span class="sh-3">:</span> res-&gt;capacity <span class="sh-3">*</span> <span class="sh-2">2</span>;
+<a href="#__codelineno-10-18" id="__codelineno-10-18"></a>            res-&gt;boards <span class="sh-3">=</span> <span class="sh-5">realloc</span>(res-&gt;boards, res-&gt;capacity <span class="sh-3">*</span> <span class="sh-3">sizeof</span>(<span class="sh-3">char</span> <span class="sh-3">**</span>));
+<a href="#__codelineno-10-19" id="__codelineno-10-19"></a>            <span class="sh-3">if</span> (res-&gt;boards <span class="sh-3">==</span> <span class="sh-2">NULL</span>)
+<a href="#__codelineno-10-20" id="__codelineno-10-20"></a>                <span class="sh-5">exit</span>(EXIT_FAILURE);
+<a href="#__codelineno-10-21" id="__codelineno-10-21"></a>        }
+<a href="#__codelineno-10-22" id="__codelineno-10-22"></a>        <span class="sh-3">char</span> <span class="sh-3">**</span>board <span class="sh-3">=</span> <span class="sh-5">malloc</span>(n <span class="sh-3">*</span> <span class="sh-3">sizeof</span>(<span class="sh-3">char</span> <span class="sh-3">*</span>));
+<a href="#__codelineno-10-23" id="__codelineno-10-23"></a>        <span class="sh-3">if</span> (board <span class="sh-3">==</span> <span class="sh-2">NULL</span>)
+<a href="#__codelineno-10-24" id="__codelineno-10-24"></a>            <span class="sh-5">exit</span>(EXIT_FAILURE);
+<a href="#__codelineno-10-25" id="__codelineno-10-25"></a>        <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> n; <span class="sh-3">++</span>i) {
+<a href="#__codelineno-10-26" id="__codelineno-10-26"></a>            <span class="sh-4">board</span>[i] <span class="sh-3">=</span> <span class="sh-5">malloc</span>(n <span class="sh-3">+</span> <span class="sh-2">1</span>);
+<a href="#__codelineno-10-27" id="__codelineno-10-27"></a>            <span class="sh-3">if</span> (<span class="sh-4">board</span>[i] <span class="sh-3">==</span> <span class="sh-2">NULL</span>)
+<a href="#__codelineno-10-28" id="__codelineno-10-28"></a>                <span class="sh-5">exit</span>(EXIT_FAILURE);
+<a href="#__codelineno-10-29" id="__codelineno-10-29"></a>            <span class="sh-5">strcpy</span>(<span class="sh-4">board</span>[i], <span class="sh-4">state</span>[i]);
+<a href="#__codelineno-10-30" id="__codelineno-10-30"></a>        }
+<a href="#__codelineno-10-31" id="__codelineno-10-31"></a>        res-&gt;boards[res-&gt;size<span class="sh-3">++</span>] <span class="sh-3">=</span> board;
+<a href="#__codelineno-10-32" id="__codelineno-10-32"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-10-33" id="__codelineno-10-33"></a>    }
+<a href="#__codelineno-10-34" id="__codelineno-10-34"></a>    <span class="sh-1">// すべての列を調べる</span>
+<a href="#__codelineno-10-35" id="__codelineno-10-35"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> col <span class="sh-3">=</span> <span class="sh-2">0</span>; col <span class="sh-3">&lt;</span> n; col<span class="sh-3">++</span>) {
+<a href="#__codelineno-10-36" id="__codelineno-10-36"></a>        <span class="sh-1">// このマスを通る主対角線と副対角線を求める</span>
+<a href="#__codelineno-10-37" id="__codelineno-10-37"></a>        <span class="sh-3">int</span> diag1 <span class="sh-3">=</span> row <span class="sh-3">-</span> col <span class="sh-3">+</span> n <span class="sh-3">-</span> <span class="sh-2">1</span>;
+<a href="#__codelineno-10-38" id="__codelineno-10-38"></a>        <span class="sh-3">int</span> diag2 <span class="sh-3">=</span> row <span class="sh-3">+</span> col;
+<a href="#__codelineno-10-39" id="__codelineno-10-39"></a>        <span class="sh-1">// 枝刈り：このマスと同じ列、主対角線、副対角線にクイーンがあってはならない</span>
+<a href="#__codelineno-10-40" id="__codelineno-10-40"></a>        <span class="sh-3">if</span> (<span class="sh-3">!</span><span class="sh-4">cols</span>[col] <span class="sh-3">&amp;&amp;</span> <span class="sh-3">!</span><span class="sh-4">diags1</span>[diag1] <span class="sh-3">&amp;&amp;</span> <span class="sh-3">!</span><span class="sh-4">diags2</span>[diag2]) {
+<a href="#__codelineno-10-41" id="__codelineno-10-41"></a>            <span class="sh-1">// 試行：このマスにクイーンを置く</span>
+<a href="#__codelineno-10-42" id="__codelineno-10-42"></a>            <span class="sh-4">state</span>[row][col] <span class="sh-3">=</span> <span class="sh-6">'Q'</span>;
+<a href="#__codelineno-10-43" id="__codelineno-10-43"></a>            <span class="sh-4">cols</span>[col] <span class="sh-3">=</span> <span class="sh-4">diags1</span>[diag1] <span class="sh-3">=</span> <span class="sh-4">diags2</span>[diag2] <span class="sh-3">=</span> <span class="sh-2">true</span>;
+<a href="#__codelineno-10-44" id="__codelineno-10-44"></a>            <span class="sh-1">// 次の行に置く</span>
+<a href="#__codelineno-10-45" id="__codelineno-10-45"></a>            <span class="sh-5">backtrack</span>(row <span class="sh-3">+</span> <span class="sh-2">1</span>, n, state, res, cols, diags1, diags2);
+<a href="#__codelineno-10-46" id="__codelineno-10-46"></a>            <span class="sh-1">// 後戻り：このマスを空きに戻す</span>
+<a href="#__codelineno-10-47" id="__codelineno-10-47"></a>            <span class="sh-4">state</span>[row][col] <span class="sh-3">=</span> <span class="sh-6">'#'</span>;
+<a href="#__codelineno-10-48" id="__codelineno-10-48"></a>            <span class="sh-4">cols</span>[col] <span class="sh-3">=</span> <span class="sh-4">diags1</span>[diag1] <span class="sh-3">=</span> <span class="sh-4">diags2</span>[diag2] <span class="sh-3">=</span> <span class="sh-2">false</span>;
+<a href="#__codelineno-10-49" id="__codelineno-10-49"></a>        }
+<a href="#__codelineno-10-50" id="__codelineno-10-50"></a>    }
+<a href="#__codelineno-10-51" id="__codelineno-10-51"></a>}
+<a href="#__codelineno-10-52" id="__codelineno-10-52"></a>
+<a href="#__codelineno-10-53" id="__codelineno-10-53"></a><span class="sh-1">/* n クイーン問題を解く */</span>
+<a href="#__codelineno-10-54" id="__codelineno-10-54"></a><span class="sh-3">char</span> <span class="sh-3">***</span><span class="sh-5">nQueens</span>(<span class="sh-3">int</span> <span class="sh-4">n</span>, <span class="sh-3">size_t</span> <span class="sh-3">*</span><span class="sh-4">returnSize</span>) {
+<a href="#__codelineno-10-55" id="__codelineno-10-55"></a>    <span class="sh-3">*</span>returnSize <span class="sh-3">=</span> <span class="sh-2">0</span>;
+<a href="#__codelineno-10-56" id="__codelineno-10-56"></a>    <span class="sh-3">if</span> (n <span class="sh-3">&lt;</span> <span class="sh-2">1</span> <span class="sh-3">||</span> n <span class="sh-3">&gt;</span> MAX_SIZE)
+<a href="#__codelineno-10-57" id="__codelineno-10-57"></a>        <span class="sh-3">return</span> <span class="sh-2">NULL</span>;
+<a href="#__codelineno-10-58" id="__codelineno-10-58"></a>    <span class="sh-3">char</span> <span class="sh-4">state</span>[MAX_SIZE][MAX_SIZE <span class="sh-3">+</span> <span class="sh-2">1</span>];
+<a href="#__codelineno-10-59" id="__codelineno-10-59"></a>    <span class="sh-1">// n*n の盤面を初期化する。'Q' はクイーン、'#' は空きマスを表す</span>
+<a href="#__codelineno-10-60" id="__codelineno-10-60"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> n; <span class="sh-3">++</span>i) {
+<a href="#__codelineno-10-61" id="__codelineno-10-61"></a>        <span class="sh-3">for</span> (<span class="sh-3">int</span> j <span class="sh-3">=</span> <span class="sh-2">0</span>; j <span class="sh-3">&lt;</span> n; <span class="sh-3">++</span>j) {
+<a href="#__codelineno-10-62" id="__codelineno-10-62"></a>            <span class="sh-4">state</span>[i][j] <span class="sh-3">=</span> <span class="sh-6">'#'</span>;
+<a href="#__codelineno-10-63" id="__codelineno-10-63"></a>        }
+<a href="#__codelineno-10-64" id="__codelineno-10-64"></a>        <span class="sh-4">state</span>[i][n] <span class="sh-3">=</span> <span class="sh-6">'</span><span class="sh-3">\0</span><span class="sh-6">'</span>;
+<a href="#__codelineno-10-65" id="__codelineno-10-65"></a>    }
+<a href="#__codelineno-10-66" id="__codelineno-10-66"></a>    <span class="sh-3">bool</span> <span class="sh-4">cols</span>[MAX_SIZE] <span class="sh-3">=</span> {<span class="sh-2">false</span>};<span class="sh-1">           // 各列にクイーンがあるか記録する</span>
+<a href="#__codelineno-10-67" id="__codelineno-10-67"></a>    <span class="sh-3">bool</span> <span class="sh-4">diags1</span>[<span class="sh-2">2</span> <span class="sh-3">*</span> MAX_SIZE <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">=</span> {<span class="sh-2">false</span>};<span class="sh-1"> // 各主対角線にクイーンがあるか記録する</span>
+<a href="#__codelineno-10-68" id="__codelineno-10-68"></a>    <span class="sh-3">bool</span> <span class="sh-4">diags2</span>[<span class="sh-2">2</span> <span class="sh-3">*</span> MAX_SIZE <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">=</span> {<span class="sh-2">false</span>};<span class="sh-1"> // 各副対角線にクイーンがあるか記録する</span>
+<a href="#__codelineno-10-69" id="__codelineno-10-69"></a>
+<a href="#__codelineno-10-70" id="__codelineno-10-70"></a>    Solutions res <span class="sh-3">=</span> {<span class="sh-2">0</span>};
+<a href="#__codelineno-10-71" id="__codelineno-10-71"></a>    <span class="sh-5">backtrack</span>(<span class="sh-2">0</span>, n, state, <span class="sh-3">&amp;</span>res, cols, diags1, diags2);
+<a href="#__codelineno-10-72" id="__codelineno-10-72"></a>    <span class="sh-3">*</span>returnSize <span class="sh-3">=</span> res.size;
+<a href="#__codelineno-10-73" id="__codelineno-10-73"></a>    <span class="sh-3">return</span> res.boards;
+<a href="#__codelineno-10-74" id="__codelineno-10-74"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">n_queens.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-11-1" id="__codelineno-11-1"></a><span class="sh-1">/* バックトラッキングによる n クイーン問題 */</span>
@@ -2618,7 +2641,23 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="フッター" class="md-footer__inner md-grid">
+<nav aria-label="フッター" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="未読に戻す" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="このブラウザに保存されたすべての言語の読書履歴を消去しますか？この操作は取り消せません。" hidden="" type="button">読書履歴を消去</button>
+</template>
 <!-- Link to previous page -->
 <a aria-label="前: 13.3   部分和問題" class="md-footer__link md-footer__link--prev" href="../subset_sum_problem/" rel="prev">
 <div class="md-footer__button md-icon">
@@ -2649,7 +2688,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">ご意見、ご質問、ご提案をコメント欄にお寄せください。</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="ja" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -2733,6 +2771,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.196948135a4269c18233e33e47fd4bec6b98a7ae38264d86305fc24707a64a8d.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

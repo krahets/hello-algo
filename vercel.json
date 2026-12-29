@@ -47,7 +47,7 @@
       ]
     },
     {
-      "source": "(/en|/zh-hant|/ja|/ru|/ko)?/javascripts/mathjax.js",
+      "source": "(/en|/zh-hant|/ja|/ru|/ko)?/javascripts/(mathjax|reading_progress).js",
       "headers": [
         {
           "key": "Cache-Control",

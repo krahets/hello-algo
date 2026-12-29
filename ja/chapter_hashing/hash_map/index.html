@@ -48,7 +48,7 @@
     set(key, value, storage, key === "__palette" ? shared : scope);
 })();
 </script>
-<link href="/assets/figure-svg/css/174d5a532b6d7fb339718ff3.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
+<link href="/assets/figure-svg/css/fca789b86bc6a6c333322fdb.css" rel="stylesheet"/><link href="/assets/figure-svg/css/14bedb86bf89eef5e07a98bd.css" rel="stylesheet"/></head>
 <body data-md-color-accent="teal" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
@@ -2245,8 +2245,8 @@
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hash_map.cpp</span><pre><code class="language-cpp"><a href="#__codelineno-14-1" id="__codelineno-14-1"></a><span class="sh-1">/* ハッシュ表を走査する */</span>
 <a href="#__codelineno-14-2" id="__codelineno-14-2"></a><span class="sh-1">// キーと値のペアを順に表示 key-&gt;value</span>
-<a href="#__codelineno-14-3" id="__codelineno-14-3"></a><span class="sh-3">for</span> (<span class="sh-3">auto</span> kv : map) {
-<a href="#__codelineno-14-4" id="__codelineno-14-4"></a>    cout <span class="sh-3">&lt;&lt;</span> kv.first <span class="sh-3">&lt;&lt;</span> <span class="sh-6">" -&gt; "</span> <span class="sh-3">&lt;&lt;</span> kv.second <span class="sh-3">&lt;&lt;</span> endl;
+<a href="#__codelineno-14-3" id="__codelineno-14-3"></a><span class="sh-3">for</span> (<span class="sh-3">const</span> <span class="sh-3">auto</span> <span class="sh-3">&amp;</span>[key, value] : map) {
+<a href="#__codelineno-14-4" id="__codelineno-14-4"></a>    cout <span class="sh-3">&lt;&lt;</span> key <span class="sh-3">&lt;&lt;</span> <span class="sh-6">" -&gt; "</span> <span class="sh-3">&lt;&lt;</span> value <span class="sh-3">&lt;&lt;</span> endl;
 <a href="#__codelineno-14-5" id="__codelineno-14-5"></a>}
 <a href="#__codelineno-14-6" id="__codelineno-14-6"></a>
 <a href="#__codelineno-14-7" id="__codelineno-14-7"></a><span class="sh-1">// イテレータでペアを順に表示 key-&gt;value</span>
@@ -2559,57 +2559,58 @@
 <a href="#__codelineno-28-47" id="__codelineno-28-47"></a>    <span class="sh-3">void</span> <span class="sh-5">put</span>(<span class="sh-3">int</span> <span class="sh-4">key</span>, <span class="sh-4">string</span> <span class="sh-4">val</span>) {
 <a href="#__codelineno-28-48" id="__codelineno-28-48"></a>        <span class="sh-4">Pair</span> <span class="sh-3">*</span>pair <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">Pair</span>(key, val);
 <a href="#__codelineno-28-49" id="__codelineno-28-49"></a>        <span class="sh-3">int</span> index <span class="sh-3">=</span> <span class="sh-5">hashFunc</span>(key);
-<a href="#__codelineno-28-50" id="__codelineno-28-50"></a>        buckets[index] <span class="sh-3">=</span> pair;
-<a href="#__codelineno-28-51" id="__codelineno-28-51"></a>    }
-<a href="#__codelineno-28-52" id="__codelineno-28-52"></a>
-<a href="#__codelineno-28-53" id="__codelineno-28-53"></a><span class="sh-1">    /* 削除 */</span>
-<a href="#__codelineno-28-54" id="__codelineno-28-54"></a>    <span class="sh-3">void</span> <span class="sh-5">remove</span>(<span class="sh-3">int</span> <span class="sh-4">key</span>) {
-<a href="#__codelineno-28-55" id="__codelineno-28-55"></a>        <span class="sh-3">int</span> index <span class="sh-3">=</span> <span class="sh-5">hashFunc</span>(key);
-<a href="#__codelineno-28-56" id="__codelineno-28-56"></a><span class="sh-1">        // メモリを解放し、ポインタを nullptr にする</span>
-<a href="#__codelineno-28-57" id="__codelineno-28-57"></a>        <span class="sh-3">delete</span> buckets[index];
-<a href="#__codelineno-28-58" id="__codelineno-28-58"></a>        buckets[index] <span class="sh-3">=</span> <span class="sh-2">nullptr</span>;
-<a href="#__codelineno-28-59" id="__codelineno-28-59"></a>    }
-<a href="#__codelineno-28-60" id="__codelineno-28-60"></a>
-<a href="#__codelineno-28-61" id="__codelineno-28-61"></a><span class="sh-1">    /* キーと値のペアをすべて取得する */</span>
-<a href="#__codelineno-28-62" id="__codelineno-28-62"></a>    <span class="sh-4">vector</span>&lt;<span class="sh-4">Pair</span> <span class="sh-3">*</span>&gt; <span class="sh-5">pairSet</span>() {
-<a href="#__codelineno-28-63" id="__codelineno-28-63"></a>        <span class="sh-4">vector</span>&lt;<span class="sh-4">Pair</span> <span class="sh-3">*</span>&gt; pairSet;
-<a href="#__codelineno-28-64" id="__codelineno-28-64"></a>        <span class="sh-3">for</span> (<span class="sh-4">Pair</span> <span class="sh-3">*</span>pair : buckets) {
-<a href="#__codelineno-28-65" id="__codelineno-28-65"></a>            <span class="sh-3">if</span> (pair <span class="sh-3">!=</span> <span class="sh-2">nullptr</span>) {
-<a href="#__codelineno-28-66" id="__codelineno-28-66"></a>                pairSet.<span class="sh-5">push_back</span>(pair);
-<a href="#__codelineno-28-67" id="__codelineno-28-67"></a>            }
-<a href="#__codelineno-28-68" id="__codelineno-28-68"></a>        }
-<a href="#__codelineno-28-69" id="__codelineno-28-69"></a>        <span class="sh-3">return</span> pairSet;
-<a href="#__codelineno-28-70" id="__codelineno-28-70"></a>    }
-<a href="#__codelineno-28-71" id="__codelineno-28-71"></a>
-<a href="#__codelineno-28-72" id="__codelineno-28-72"></a><span class="sh-1">    /* すべてのキーを取得する */</span>
-<a href="#__codelineno-28-73" id="__codelineno-28-73"></a>    <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-5">keySet</span>() {
-<a href="#__codelineno-28-74" id="__codelineno-28-74"></a>        <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; keySet;
-<a href="#__codelineno-28-75" id="__codelineno-28-75"></a>        <span class="sh-3">for</span> (<span class="sh-4">Pair</span> <span class="sh-3">*</span>pair : buckets) {
-<a href="#__codelineno-28-76" id="__codelineno-28-76"></a>            <span class="sh-3">if</span> (pair <span class="sh-3">!=</span> <span class="sh-2">nullptr</span>) {
-<a href="#__codelineno-28-77" id="__codelineno-28-77"></a>                keySet.<span class="sh-5">push_back</span>(pair-&gt;key);
-<a href="#__codelineno-28-78" id="__codelineno-28-78"></a>            }
-<a href="#__codelineno-28-79" id="__codelineno-28-79"></a>        }
-<a href="#__codelineno-28-80" id="__codelineno-28-80"></a>        <span class="sh-3">return</span> keySet;
-<a href="#__codelineno-28-81" id="__codelineno-28-81"></a>    }
-<a href="#__codelineno-28-82" id="__codelineno-28-82"></a>
-<a href="#__codelineno-28-83" id="__codelineno-28-83"></a><span class="sh-1">    /* すべての値を取得する */</span>
-<a href="#__codelineno-28-84" id="__codelineno-28-84"></a>    <span class="sh-4">vector</span>&lt;<span class="sh-4">string</span>&gt; <span class="sh-5">valueSet</span>() {
-<a href="#__codelineno-28-85" id="__codelineno-28-85"></a>        <span class="sh-4">vector</span>&lt;<span class="sh-4">string</span>&gt; valueSet;
-<a href="#__codelineno-28-86" id="__codelineno-28-86"></a>        <span class="sh-3">for</span> (<span class="sh-4">Pair</span> <span class="sh-3">*</span>pair : buckets) {
-<a href="#__codelineno-28-87" id="__codelineno-28-87"></a>            <span class="sh-3">if</span> (pair <span class="sh-3">!=</span> <span class="sh-2">nullptr</span>) {
-<a href="#__codelineno-28-88" id="__codelineno-28-88"></a>                valueSet.<span class="sh-5">push_back</span>(pair-&gt;val);
-<a href="#__codelineno-28-89" id="__codelineno-28-89"></a>            }
-<a href="#__codelineno-28-90" id="__codelineno-28-90"></a>        }
-<a href="#__codelineno-28-91" id="__codelineno-28-91"></a>        <span class="sh-3">return</span> valueSet;
-<a href="#__codelineno-28-92" id="__codelineno-28-92"></a>    }
-<a href="#__codelineno-28-93" id="__codelineno-28-93"></a>
-<a href="#__codelineno-28-94" id="__codelineno-28-94"></a><span class="sh-1">    /* ハッシュ表を表示する */</span>
-<a href="#__codelineno-28-95" id="__codelineno-28-95"></a>    <span class="sh-3">void</span> <span class="sh-5">print</span>() {
-<a href="#__codelineno-28-96" id="__codelineno-28-96"></a>        <span class="sh-3">for</span> (<span class="sh-4">Pair</span> <span class="sh-3">*</span>kv : <span class="sh-5">pairSet</span>()) {
-<a href="#__codelineno-28-97" id="__codelineno-28-97"></a>            cout <span class="sh-3">&lt;&lt;</span> kv-&gt;key <span class="sh-3">&lt;&lt;</span> <span class="sh-6">" -&gt; "</span> <span class="sh-3">&lt;&lt;</span> kv-&gt;val <span class="sh-3">&lt;&lt;</span> endl;
-<a href="#__codelineno-28-98" id="__codelineno-28-98"></a>        }
-<a href="#__codelineno-28-99" id="__codelineno-28-99"></a>    }
-<a href="#__codelineno-28-100" id="__codelineno-28-100"></a>};</code></pre></div>
+<a href="#__codelineno-28-50" id="__codelineno-28-50"></a>        <span class="sh-3">delete</span> buckets[index];
+<a href="#__codelineno-28-51" id="__codelineno-28-51"></a>        buckets[index] <span class="sh-3">=</span> pair;
+<a href="#__codelineno-28-52" id="__codelineno-28-52"></a>    }
+<a href="#__codelineno-28-53" id="__codelineno-28-53"></a>
+<a href="#__codelineno-28-54" id="__codelineno-28-54"></a><span class="sh-1">    /* 削除 */</span>
+<a href="#__codelineno-28-55" id="__codelineno-28-55"></a>    <span class="sh-3">void</span> <span class="sh-5">remove</span>(<span class="sh-3">int</span> <span class="sh-4">key</span>) {
+<a href="#__codelineno-28-56" id="__codelineno-28-56"></a>        <span class="sh-3">int</span> index <span class="sh-3">=</span> <span class="sh-5">hashFunc</span>(key);
+<a href="#__codelineno-28-57" id="__codelineno-28-57"></a><span class="sh-1">        // メモリを解放し、ポインタを nullptr にする</span>
+<a href="#__codelineno-28-58" id="__codelineno-28-58"></a>        <span class="sh-3">delete</span> buckets[index];
+<a href="#__codelineno-28-59" id="__codelineno-28-59"></a>        buckets[index] <span class="sh-3">=</span> <span class="sh-2">nullptr</span>;
+<a href="#__codelineno-28-60" id="__codelineno-28-60"></a>    }
+<a href="#__codelineno-28-61" id="__codelineno-28-61"></a>
+<a href="#__codelineno-28-62" id="__codelineno-28-62"></a><span class="sh-1">    /* キーと値のペアをすべて取得する */</span>
+<a href="#__codelineno-28-63" id="__codelineno-28-63"></a>    <span class="sh-4">vector</span>&lt;<span class="sh-4">Pair</span> <span class="sh-3">*</span>&gt; <span class="sh-5">pairSet</span>() {
+<a href="#__codelineno-28-64" id="__codelineno-28-64"></a>        <span class="sh-4">vector</span>&lt;<span class="sh-4">Pair</span> <span class="sh-3">*</span>&gt; pairSet;
+<a href="#__codelineno-28-65" id="__codelineno-28-65"></a>        <span class="sh-3">for</span> (<span class="sh-4">Pair</span> <span class="sh-3">*</span>pair : buckets) {
+<a href="#__codelineno-28-66" id="__codelineno-28-66"></a>            <span class="sh-3">if</span> (pair <span class="sh-3">!=</span> <span class="sh-2">nullptr</span>) {
+<a href="#__codelineno-28-67" id="__codelineno-28-67"></a>                pairSet.<span class="sh-5">push_back</span>(pair);
+<a href="#__codelineno-28-68" id="__codelineno-28-68"></a>            }
+<a href="#__codelineno-28-69" id="__codelineno-28-69"></a>        }
+<a href="#__codelineno-28-70" id="__codelineno-28-70"></a>        <span class="sh-3">return</span> pairSet;
+<a href="#__codelineno-28-71" id="__codelineno-28-71"></a>    }
+<a href="#__codelineno-28-72" id="__codelineno-28-72"></a>
+<a href="#__codelineno-28-73" id="__codelineno-28-73"></a><span class="sh-1">    /* すべてのキーを取得する */</span>
+<a href="#__codelineno-28-74" id="__codelineno-28-74"></a>    <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-5">keySet</span>() {
+<a href="#__codelineno-28-75" id="__codelineno-28-75"></a>        <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; keySet;
+<a href="#__codelineno-28-76" id="__codelineno-28-76"></a>        <span class="sh-3">for</span> (<span class="sh-4">Pair</span> <span class="sh-3">*</span>pair : buckets) {
+<a href="#__codelineno-28-77" id="__codelineno-28-77"></a>            <span class="sh-3">if</span> (pair <span class="sh-3">!=</span> <span class="sh-2">nullptr</span>) {
+<a href="#__codelineno-28-78" id="__codelineno-28-78"></a>                keySet.<span class="sh-5">push_back</span>(pair-&gt;key);
+<a href="#__codelineno-28-79" id="__codelineno-28-79"></a>            }
+<a href="#__codelineno-28-80" id="__codelineno-28-80"></a>        }
+<a href="#__codelineno-28-81" id="__codelineno-28-81"></a>        <span class="sh-3">return</span> keySet;
+<a href="#__codelineno-28-82" id="__codelineno-28-82"></a>    }
+<a href="#__codelineno-28-83" id="__codelineno-28-83"></a>
+<a href="#__codelineno-28-84" id="__codelineno-28-84"></a><span class="sh-1">    /* すべての値を取得する */</span>
+<a href="#__codelineno-28-85" id="__codelineno-28-85"></a>    <span class="sh-4">vector</span>&lt;<span class="sh-4">string</span>&gt; <span class="sh-5">valueSet</span>() {
+<a href="#__codelineno-28-86" id="__codelineno-28-86"></a>        <span class="sh-4">vector</span>&lt;<span class="sh-4">string</span>&gt; valueSet;
+<a href="#__codelineno-28-87" id="__codelineno-28-87"></a>        <span class="sh-3">for</span> (<span class="sh-4">Pair</span> <span class="sh-3">*</span>pair : buckets) {
+<a href="#__codelineno-28-88" id="__codelineno-28-88"></a>            <span class="sh-3">if</span> (pair <span class="sh-3">!=</span> <span class="sh-2">nullptr</span>) {
+<a href="#__codelineno-28-89" id="__codelineno-28-89"></a>                valueSet.<span class="sh-5">push_back</span>(pair-&gt;val);
+<a href="#__codelineno-28-90" id="__codelineno-28-90"></a>            }
+<a href="#__codelineno-28-91" id="__codelineno-28-91"></a>        }
+<a href="#__codelineno-28-92" id="__codelineno-28-92"></a>        <span class="sh-3">return</span> valueSet;
+<a href="#__codelineno-28-93" id="__codelineno-28-93"></a>    }
+<a href="#__codelineno-28-94" id="__codelineno-28-94"></a>
+<a href="#__codelineno-28-95" id="__codelineno-28-95"></a><span class="sh-1">    /* ハッシュ表を表示する */</span>
+<a href="#__codelineno-28-96" id="__codelineno-28-96"></a>    <span class="sh-3">void</span> <span class="sh-5">print</span>() {
+<a href="#__codelineno-28-97" id="__codelineno-28-97"></a>        <span class="sh-3">for</span> (<span class="sh-4">Pair</span> <span class="sh-3">*</span>kv : <span class="sh-5">pairSet</span>()) {
+<a href="#__codelineno-28-98" id="__codelineno-28-98"></a>            cout <span class="sh-3">&lt;&lt;</span> kv-&gt;key <span class="sh-3">&lt;&lt;</span> <span class="sh-6">" -&gt; "</span> <span class="sh-3">&lt;&lt;</span> kv-&gt;val <span class="sh-3">&lt;&lt;</span> endl;
+<a href="#__codelineno-28-99" id="__codelineno-28-99"></a>        }
+<a href="#__codelineno-28-100" id="__codelineno-28-100"></a>    }
+<a href="#__codelineno-28-101" id="__codelineno-28-101"></a>};</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">array_hash_map.java</span><pre><code class="language-java"><a href="#__codelineno-29-1" id="__codelineno-29-1"></a><span class="sh-1">/* キーと値のペア */</span>
@@ -3294,135 +3295,162 @@
 <a href="#__codelineno-36-78" id="__codelineno-36-78"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">array_hash_map.c</span><pre><code class="language-c"><a href="#__codelineno-37-1" id="__codelineno-37-1"></a><span class="sh-1">/* キーと値のペア int-&gt;string */</span>
-<a href="#__codelineno-37-2" id="__codelineno-37-2"></a><span class="sh-3">typedef</span> <span class="sh-3">struct</span> {
-<a href="#__codelineno-37-3" id="__codelineno-37-3"></a>    <span class="sh-3">int</span> key;
-<a href="#__codelineno-37-4" id="__codelineno-37-4"></a>    <span class="sh-3">char</span> <span class="sh-3">*</span>val;
-<a href="#__codelineno-37-5" id="__codelineno-37-5"></a>} Pair;
-<a href="#__codelineno-37-6" id="__codelineno-37-6"></a>
-<a href="#__codelineno-37-7" id="__codelineno-37-7"></a><span class="sh-1">/* 配列で実装したハッシュ表 */</span>
-<a href="#__codelineno-37-8" id="__codelineno-37-8"></a><span class="sh-3">typedef</span> <span class="sh-3">struct</span> {
-<a href="#__codelineno-37-9" id="__codelineno-37-9"></a>    Pair <span class="sh-3">*</span><span class="sh-4">buckets</span>[MAX_SIZE];
-<a href="#__codelineno-37-10" id="__codelineno-37-10"></a>} ArrayHashMap;
-<a href="#__codelineno-37-11" id="__codelineno-37-11"></a>
-<a href="#__codelineno-37-12" id="__codelineno-37-12"></a><span class="sh-1">/* コンストラクタ */</span>
-<a href="#__codelineno-37-13" id="__codelineno-37-13"></a>ArrayHashMap <span class="sh-3">*</span><span class="sh-5">newArrayHashMap</span>() {
-<a href="#__codelineno-37-14" id="__codelineno-37-14"></a>    ArrayHashMap <span class="sh-3">*</span>hmap <span class="sh-3">=</span> <span class="sh-5">malloc</span>(<span class="sh-3">sizeof</span>(ArrayHashMap));
-<a href="#__codelineno-37-15" id="__codelineno-37-15"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i<span class="sh-3">=</span><span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> MAX_SIZE; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-37-16" id="__codelineno-37-16"></a>        hmap-&gt;buckets[i] <span class="sh-3">=</span> <span class="sh-2">NULL</span>;
-<a href="#__codelineno-37-17" id="__codelineno-37-17"></a>    }
-<a href="#__codelineno-37-18" id="__codelineno-37-18"></a>    <span class="sh-3">return</span> hmap;
-<a href="#__codelineno-37-19" id="__codelineno-37-19"></a>}
-<a href="#__codelineno-37-20" id="__codelineno-37-20"></a>
-<a href="#__codelineno-37-21" id="__codelineno-37-21"></a><span class="sh-1">/* デストラクタ */</span>
-<a href="#__codelineno-37-22" id="__codelineno-37-22"></a><span class="sh-3">void</span> <span class="sh-5">delArrayHashMap</span>(ArrayHashMap <span class="sh-3">*</span><span class="sh-4">hmap</span>) {
-<a href="#__codelineno-37-23" id="__codelineno-37-23"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> MAX_SIZE; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-37-24" id="__codelineno-37-24"></a>        <span class="sh-3">if</span> (hmap-&gt;buckets[i] <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-37-25" id="__codelineno-37-25"></a>            <span class="sh-5">free</span>(hmap-&gt;buckets[i]-&gt;val);
-<a href="#__codelineno-37-26" id="__codelineno-37-26"></a>            <span class="sh-5">free</span>(hmap-&gt;buckets[i]);
-<a href="#__codelineno-37-27" id="__codelineno-37-27"></a>        }
-<a href="#__codelineno-37-28" id="__codelineno-37-28"></a>    }
-<a href="#__codelineno-37-29" id="__codelineno-37-29"></a>    <span class="sh-5">free</span>(hmap);
-<a href="#__codelineno-37-30" id="__codelineno-37-30"></a>}
-<a href="#__codelineno-37-31" id="__codelineno-37-31"></a>
-<a href="#__codelineno-37-32" id="__codelineno-37-32"></a><span class="sh-1">/* 追加 */</span>
-<a href="#__codelineno-37-33" id="__codelineno-37-33"></a><span class="sh-3">void</span> <span class="sh-5">put</span>(ArrayHashMap <span class="sh-3">*</span><span class="sh-4">hmap</span>, <span class="sh-3">const</span> <span class="sh-3">int</span> <span class="sh-4">key</span>, <span class="sh-3">const</span> <span class="sh-3">char</span> <span class="sh-3">*</span><span class="sh-4">val</span>) {
-<a href="#__codelineno-37-34" id="__codelineno-37-34"></a>    Pair <span class="sh-3">*</span>pair <span class="sh-3">=</span> <span class="sh-5">malloc</span>(<span class="sh-3">sizeof</span>(Pair));
-<a href="#__codelineno-37-35" id="__codelineno-37-35"></a>    pair-&gt;key <span class="sh-3">=</span> key;
-<a href="#__codelineno-37-36" id="__codelineno-37-36"></a>    pair-&gt;val <span class="sh-3">=</span> <span class="sh-5">malloc</span>(<span class="sh-5">strlen</span>(val) <span class="sh-3">+</span> <span class="sh-2">1</span>);
-<a href="#__codelineno-37-37" id="__codelineno-37-37"></a>    <span class="sh-5">strcpy</span>(pair-&gt;val, val);
-<a href="#__codelineno-37-38" id="__codelineno-37-38"></a>
-<a href="#__codelineno-37-39" id="__codelineno-37-39"></a>    <span class="sh-3">int</span> index <span class="sh-3">=</span> <span class="sh-5">hashFunc</span>(key);
-<a href="#__codelineno-37-40" id="__codelineno-37-40"></a>    hmap-&gt;buckets[index] <span class="sh-3">=</span> pair;
-<a href="#__codelineno-37-41" id="__codelineno-37-41"></a>}
-<a href="#__codelineno-37-42" id="__codelineno-37-42"></a>
-<a href="#__codelineno-37-43" id="__codelineno-37-43"></a><span class="sh-1">/* 削除 */</span>
-<a href="#__codelineno-37-44" id="__codelineno-37-44"></a><span class="sh-3">void</span> <span class="sh-5">removeItem</span>(ArrayHashMap <span class="sh-3">*</span><span class="sh-4">hmap</span>, <span class="sh-3">const</span> <span class="sh-3">int</span> <span class="sh-4">key</span>) {
-<a href="#__codelineno-37-45" id="__codelineno-37-45"></a>    <span class="sh-3">int</span> index <span class="sh-3">=</span> <span class="sh-5">hashFunc</span>(key);
-<a href="#__codelineno-37-46" id="__codelineno-37-46"></a>    <span class="sh-5">free</span>(hmap-&gt;buckets[index]-&gt;val);
-<a href="#__codelineno-37-47" id="__codelineno-37-47"></a>    <span class="sh-5">free</span>(hmap-&gt;buckets[index]);
-<a href="#__codelineno-37-48" id="__codelineno-37-48"></a>    hmap-&gt;buckets[index] <span class="sh-3">=</span> <span class="sh-2">NULL</span>;
-<a href="#__codelineno-37-49" id="__codelineno-37-49"></a>}
-<a href="#__codelineno-37-50" id="__codelineno-37-50"></a>
-<a href="#__codelineno-37-51" id="__codelineno-37-51"></a><span class="sh-1">/* キーと値のペアをすべて取得する */</span>
-<a href="#__codelineno-37-52" id="__codelineno-37-52"></a><span class="sh-3">void</span> <span class="sh-5">pairSet</span>(ArrayHashMap <span class="sh-3">*</span><span class="sh-4">hmap</span>, MapSet <span class="sh-3">*</span><span class="sh-4">set</span>) {
-<a href="#__codelineno-37-53" id="__codelineno-37-53"></a>    Pair <span class="sh-3">*</span>entries;
-<a href="#__codelineno-37-54" id="__codelineno-37-54"></a>    <span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>, index <span class="sh-3">=</span> <span class="sh-2">0</span>;
-<a href="#__codelineno-37-55" id="__codelineno-37-55"></a>    <span class="sh-3">int</span> total <span class="sh-3">=</span> <span class="sh-2">0</span>;
-<a href="#__codelineno-37-56" id="__codelineno-37-56"></a><span class="sh-1">    /* 有効なペアの数を数える */</span>
-<a href="#__codelineno-37-57" id="__codelineno-37-57"></a>    <span class="sh-3">for</span> (i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> MAX_SIZE; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-37-58" id="__codelineno-37-58"></a>        <span class="sh-3">if</span> (hmap-&gt;buckets[i] <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-37-59" id="__codelineno-37-59"></a>            total<span class="sh-3">++</span>;
-<a href="#__codelineno-37-60" id="__codelineno-37-60"></a>        }
-<a href="#__codelineno-37-61" id="__codelineno-37-61"></a>    }
-<a href="#__codelineno-37-62" id="__codelineno-37-62"></a>    entries <span class="sh-3">=</span> <span class="sh-5">malloc</span>(<span class="sh-3">sizeof</span>(Pair) <span class="sh-3">*</span> total);
-<a href="#__codelineno-37-63" id="__codelineno-37-63"></a>    <span class="sh-3">for</span> (i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> MAX_SIZE; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-37-64" id="__codelineno-37-64"></a>        <span class="sh-3">if</span> (hmap-&gt;buckets[i] <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-37-65" id="__codelineno-37-65"></a>            <span class="sh-4">entries</span>[index].key <span class="sh-3">=</span> hmap-&gt;buckets[i]-&gt;key;
-<a href="#__codelineno-37-66" id="__codelineno-37-66"></a>            <span class="sh-4">entries</span>[index].val <span class="sh-3">=</span> <span class="sh-5">malloc</span>(<span class="sh-5">strlen</span>(hmap-&gt;buckets[i]-&gt;val) <span class="sh-3">+</span> <span class="sh-2">1</span>);
-<a href="#__codelineno-37-67" id="__codelineno-37-67"></a>            <span class="sh-5">strcpy</span>(<span class="sh-4">entries</span>[index].val, hmap-&gt;buckets[i]-&gt;val);
-<a href="#__codelineno-37-68" id="__codelineno-37-68"></a>            index<span class="sh-3">++</span>;
-<a href="#__codelineno-37-69" id="__codelineno-37-69"></a>        }
-<a href="#__codelineno-37-70" id="__codelineno-37-70"></a>    }
-<a href="#__codelineno-37-71" id="__codelineno-37-71"></a>    set-&gt;set <span class="sh-3">=</span> entries;
-<a href="#__codelineno-37-72" id="__codelineno-37-72"></a>    set-&gt;len <span class="sh-3">=</span> total;
-<a href="#__codelineno-37-73" id="__codelineno-37-73"></a>}
-<a href="#__codelineno-37-74" id="__codelineno-37-74"></a>
-<a href="#__codelineno-37-75" id="__codelineno-37-75"></a><span class="sh-1">/* すべてのキーを取得する */</span>
-<a href="#__codelineno-37-76" id="__codelineno-37-76"></a><span class="sh-3">void</span> <span class="sh-5">keySet</span>(ArrayHashMap <span class="sh-3">*</span><span class="sh-4">hmap</span>, MapSet <span class="sh-3">*</span><span class="sh-4">set</span>) {
-<a href="#__codelineno-37-77" id="__codelineno-37-77"></a>    <span class="sh-3">int</span> <span class="sh-3">*</span>keys;
-<a href="#__codelineno-37-78" id="__codelineno-37-78"></a>    <span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>, index <span class="sh-3">=</span> <span class="sh-2">0</span>;
-<a href="#__codelineno-37-79" id="__codelineno-37-79"></a>    <span class="sh-3">int</span> total <span class="sh-3">=</span> <span class="sh-2">0</span>;
-<a href="#__codelineno-37-80" id="__codelineno-37-80"></a><span class="sh-1">    /* 有効なペアの数を数える */</span>
-<a href="#__codelineno-37-81" id="__codelineno-37-81"></a>    <span class="sh-3">for</span> (i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> MAX_SIZE; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-37-82" id="__codelineno-37-82"></a>        <span class="sh-3">if</span> (hmap-&gt;buckets[i] <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-37-83" id="__codelineno-37-83"></a>            total<span class="sh-3">++</span>;
-<a href="#__codelineno-37-84" id="__codelineno-37-84"></a>        }
-<a href="#__codelineno-37-85" id="__codelineno-37-85"></a>    }
-<a href="#__codelineno-37-86" id="__codelineno-37-86"></a>    keys <span class="sh-3">=</span> <span class="sh-5">malloc</span>(total <span class="sh-3">*</span> <span class="sh-3">sizeof</span>(<span class="sh-3">int</span>));
-<a href="#__codelineno-37-87" id="__codelineno-37-87"></a>    <span class="sh-3">for</span> (i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> MAX_SIZE; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-37-88" id="__codelineno-37-88"></a>        <span class="sh-3">if</span> (hmap-&gt;buckets[i] <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-37-89" id="__codelineno-37-89"></a>            <span class="sh-4">keys</span>[index] <span class="sh-3">=</span> hmap-&gt;buckets[i]-&gt;key;
-<a href="#__codelineno-37-90" id="__codelineno-37-90"></a>            index<span class="sh-3">++</span>;
-<a href="#__codelineno-37-91" id="__codelineno-37-91"></a>        }
-<a href="#__codelineno-37-92" id="__codelineno-37-92"></a>    }
-<a href="#__codelineno-37-93" id="__codelineno-37-93"></a>    set-&gt;set <span class="sh-3">=</span> keys;
-<a href="#__codelineno-37-94" id="__codelineno-37-94"></a>    set-&gt;len <span class="sh-3">=</span> total;
-<a href="#__codelineno-37-95" id="__codelineno-37-95"></a>}
-<a href="#__codelineno-37-96" id="__codelineno-37-96"></a>
-<a href="#__codelineno-37-97" id="__codelineno-37-97"></a><span class="sh-1">/* すべての値を取得する */</span>
-<a href="#__codelineno-37-98" id="__codelineno-37-98"></a><span class="sh-3">void</span> <span class="sh-5">valueSet</span>(ArrayHashMap <span class="sh-3">*</span><span class="sh-4">hmap</span>, MapSet <span class="sh-3">*</span><span class="sh-4">set</span>) {
-<a href="#__codelineno-37-99" id="__codelineno-37-99"></a>    <span class="sh-3">char</span> <span class="sh-3">**</span>vals;
-<a href="#__codelineno-37-100" id="__codelineno-37-100"></a>    <span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>, index <span class="sh-3">=</span> <span class="sh-2">0</span>;
-<a href="#__codelineno-37-101" id="__codelineno-37-101"></a>    <span class="sh-3">int</span> total <span class="sh-3">=</span> <span class="sh-2">0</span>;
-<a href="#__codelineno-37-102" id="__codelineno-37-102"></a><span class="sh-1">    /* 有効なペアの数を数える */</span>
-<a href="#__codelineno-37-103" id="__codelineno-37-103"></a>    <span class="sh-3">for</span> (i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> MAX_SIZE; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-37-104" id="__codelineno-37-104"></a>        <span class="sh-3">if</span> (hmap-&gt;buckets[i] <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-37-105" id="__codelineno-37-105"></a>            total<span class="sh-3">++</span>;
-<a href="#__codelineno-37-106" id="__codelineno-37-106"></a>        }
-<a href="#__codelineno-37-107" id="__codelineno-37-107"></a>    }
-<a href="#__codelineno-37-108" id="__codelineno-37-108"></a>    vals <span class="sh-3">=</span> <span class="sh-5">malloc</span>(total <span class="sh-3">*</span> <span class="sh-3">sizeof</span>(<span class="sh-3">char</span> <span class="sh-3">*</span>));
-<a href="#__codelineno-37-109" id="__codelineno-37-109"></a>    <span class="sh-3">for</span> (i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> MAX_SIZE; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-37-110" id="__codelineno-37-110"></a>        <span class="sh-3">if</span> (hmap-&gt;buckets[i] <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-37-111" id="__codelineno-37-111"></a>            <span class="sh-4">vals</span>[index] <span class="sh-3">=</span> hmap-&gt;buckets[i]-&gt;val;
-<a href="#__codelineno-37-112" id="__codelineno-37-112"></a>            index<span class="sh-3">++</span>;
-<a href="#__codelineno-37-113" id="__codelineno-37-113"></a>        }
-<a href="#__codelineno-37-114" id="__codelineno-37-114"></a>    }
-<a href="#__codelineno-37-115" id="__codelineno-37-115"></a>    set-&gt;set <span class="sh-3">=</span> vals;
-<a href="#__codelineno-37-116" id="__codelineno-37-116"></a>    set-&gt;len <span class="sh-3">=</span> total;
-<a href="#__codelineno-37-117" id="__codelineno-37-117"></a>}
-<a href="#__codelineno-37-118" id="__codelineno-37-118"></a>
-<a href="#__codelineno-37-119" id="__codelineno-37-119"></a><span class="sh-1">/* ハッシュ表を表示する */</span>
-<a href="#__codelineno-37-120" id="__codelineno-37-120"></a><span class="sh-3">void</span> <span class="sh-5">print</span>(ArrayHashMap <span class="sh-3">*</span><span class="sh-4">hmap</span>) {
-<a href="#__codelineno-37-121" id="__codelineno-37-121"></a>    <span class="sh-3">int</span> i;
-<a href="#__codelineno-37-122" id="__codelineno-37-122"></a>    MapSet set;
-<a href="#__codelineno-37-123" id="__codelineno-37-123"></a>    <span class="sh-5">pairSet</span>(hmap, <span class="sh-3">&amp;</span>set);
-<a href="#__codelineno-37-124" id="__codelineno-37-124"></a>    Pair <span class="sh-3">*</span>entries <span class="sh-3">=</span> (Pair <span class="sh-3">*</span>)set.set;
-<a href="#__codelineno-37-125" id="__codelineno-37-125"></a>    <span class="sh-3">for</span> (i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> set.len; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-37-126" id="__codelineno-37-126"></a>        <span class="sh-5">printf</span>(<span class="sh-6">"</span><span class="sh-3">%d</span><span class="sh-6"> -&gt; </span><span class="sh-3">%s\n</span><span class="sh-6">"</span>, <span class="sh-4">entries</span>[i].key, <span class="sh-4">entries</span>[i].val);
-<a href="#__codelineno-37-127" id="__codelineno-37-127"></a>    }
-<a href="#__codelineno-37-128" id="__codelineno-37-128"></a>    <span class="sh-5">free</span>(set.set);
-<a href="#__codelineno-37-129" id="__codelineno-37-129"></a>}</code></pre></div>
+<div class="highlight"><span class="filename">array_hash_map.c</span><pre><code class="language-c"><a href="#__codelineno-37-1" id="__codelineno-37-1"></a><span class="sh-1">/* ハッシュ表の既定のサイズ */</span>
+<a href="#__codelineno-37-2" id="__codelineno-37-2"></a><span class="sh-3">#define</span> <span class="sh-5">MAX_SIZE</span> <span class="sh-2">100</span>
+<a href="#__codelineno-37-3" id="__codelineno-37-3"></a>
+<a href="#__codelineno-37-4" id="__codelineno-37-4"></a><span class="sh-1">// キーと値のペア int-&gt;string</span>
+<a href="#__codelineno-37-5" id="__codelineno-37-5"></a><span class="sh-3">typedef</span> <span class="sh-3">struct</span> {
+<a href="#__codelineno-37-6" id="__codelineno-37-6"></a>    <span class="sh-3">int</span> key;
+<a href="#__codelineno-37-7" id="__codelineno-37-7"></a>    <span class="sh-3">char</span> <span class="sh-3">*</span>val;
+<a href="#__codelineno-37-8" id="__codelineno-37-8"></a>} Pair;
+<a href="#__codelineno-37-9" id="__codelineno-37-9"></a>
+<a href="#__codelineno-37-10" id="__codelineno-37-10"></a><span class="sh-1">/* キーと値のペアを解放する */</span>
+<a href="#__codelineno-37-11" id="__codelineno-37-11"></a><span class="sh-3">void</span> <span class="sh-5">delPair</span>(Pair <span class="sh-3">*</span><span class="sh-4">pair</span>) {
+<a href="#__codelineno-37-12" id="__codelineno-37-12"></a>    <span class="sh-3">if</span> (pair <span class="sh-3">==</span> <span class="sh-2">NULL</span>)
+<a href="#__codelineno-37-13" id="__codelineno-37-13"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-37-14" id="__codelineno-37-14"></a>    <span class="sh-5">free</span>(pair-&gt;val);
+<a href="#__codelineno-37-15" id="__codelineno-37-15"></a>    <span class="sh-5">free</span>(pair);
+<a href="#__codelineno-37-16" id="__codelineno-37-16"></a>}
+<a href="#__codelineno-37-17" id="__codelineno-37-17"></a>
+<a href="#__codelineno-37-18" id="__codelineno-37-18"></a><span class="sh-1">/* キーと値のペアの集合 */</span>
+<a href="#__codelineno-37-19" id="__codelineno-37-19"></a><span class="sh-3">typedef</span> <span class="sh-3">struct</span> {
+<a href="#__codelineno-37-20" id="__codelineno-37-20"></a>    <span class="sh-3">void</span> <span class="sh-3">*</span>set;
+<a href="#__codelineno-37-21" id="__codelineno-37-21"></a>    <span class="sh-3">int</span> len;
+<a href="#__codelineno-37-22" id="__codelineno-37-22"></a>} MapSet;
+<a href="#__codelineno-37-23" id="__codelineno-37-23"></a>
+<a href="#__codelineno-37-24" id="__codelineno-37-24"></a><span class="sh-1">/* ハッシュ関数 */</span>
+<a href="#__codelineno-37-25" id="__codelineno-37-25"></a><span class="sh-3">int</span> <span class="sh-5">hashFunc</span>(<span class="sh-3">int</span> <span class="sh-4">key</span>) {
+<a href="#__codelineno-37-26" id="__codelineno-37-26"></a>    <span class="sh-3">int</span> index <span class="sh-3">=</span> key <span class="sh-3">%</span> MAX_SIZE;
+<a href="#__codelineno-37-27" id="__codelineno-37-27"></a>    <span class="sh-3">return</span> index;
+<a href="#__codelineno-37-28" id="__codelineno-37-28"></a>}
+<a href="#__codelineno-37-29" id="__codelineno-37-29"></a>
+<a href="#__codelineno-37-30" id="__codelineno-37-30"></a><span class="sh-1">/* 配列で実装したハッシュ表 */</span>
+<a href="#__codelineno-37-31" id="__codelineno-37-31"></a><span class="sh-3">typedef</span> <span class="sh-3">struct</span> {
+<a href="#__codelineno-37-32" id="__codelineno-37-32"></a>    Pair <span class="sh-3">*</span><span class="sh-4">buckets</span>[MAX_SIZE];
+<a href="#__codelineno-37-33" id="__codelineno-37-33"></a>} ArrayHashMap;
+<a href="#__codelineno-37-34" id="__codelineno-37-34"></a>
+<a href="#__codelineno-37-35" id="__codelineno-37-35"></a><span class="sh-1">/* コンストラクタ */</span>
+<a href="#__codelineno-37-36" id="__codelineno-37-36"></a>ArrayHashMap <span class="sh-3">*</span><span class="sh-5">newArrayHashMap</span>() {
+<a href="#__codelineno-37-37" id="__codelineno-37-37"></a>    ArrayHashMap <span class="sh-3">*</span>hmap <span class="sh-3">=</span> <span class="sh-5">malloc</span>(<span class="sh-3">sizeof</span>(ArrayHashMap));
+<a href="#__codelineno-37-38" id="__codelineno-37-38"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> MAX_SIZE; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-37-39" id="__codelineno-37-39"></a>        hmap-&gt;buckets[i] <span class="sh-3">=</span> <span class="sh-2">NULL</span>;
+<a href="#__codelineno-37-40" id="__codelineno-37-40"></a>    }
+<a href="#__codelineno-37-41" id="__codelineno-37-41"></a>    <span class="sh-3">return</span> hmap;
+<a href="#__codelineno-37-42" id="__codelineno-37-42"></a>}
+<a href="#__codelineno-37-43" id="__codelineno-37-43"></a>
+<a href="#__codelineno-37-44" id="__codelineno-37-44"></a><span class="sh-1">/* デストラクタ */</span>
+<a href="#__codelineno-37-45" id="__codelineno-37-45"></a><span class="sh-3">void</span> <span class="sh-5">delArrayHashMap</span>(ArrayHashMap <span class="sh-3">*</span><span class="sh-4">hmap</span>) {
+<a href="#__codelineno-37-46" id="__codelineno-37-46"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> MAX_SIZE; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-37-47" id="__codelineno-37-47"></a>        <span class="sh-5">delPair</span>(hmap-&gt;buckets[i]);
+<a href="#__codelineno-37-48" id="__codelineno-37-48"></a>    }
+<a href="#__codelineno-37-49" id="__codelineno-37-49"></a>    <span class="sh-5">free</span>(hmap);
+<a href="#__codelineno-37-50" id="__codelineno-37-50"></a>}
+<a href="#__codelineno-37-51" id="__codelineno-37-51"></a>
+<a href="#__codelineno-37-52" id="__codelineno-37-52"></a><span class="sh-1">/* 検索 */</span>
+<a href="#__codelineno-37-53" id="__codelineno-37-53"></a><span class="sh-3">const</span> <span class="sh-3">char</span> <span class="sh-3">*</span><span class="sh-5">get</span>(<span class="sh-3">const</span> ArrayHashMap <span class="sh-3">*</span><span class="sh-4">hmap</span>, <span class="sh-3">const</span> <span class="sh-3">int</span> <span class="sh-4">key</span>) {
+<a href="#__codelineno-37-54" id="__codelineno-37-54"></a>    <span class="sh-3">int</span> index <span class="sh-3">=</span> <span class="sh-5">hashFunc</span>(key);
+<a href="#__codelineno-37-55" id="__codelineno-37-55"></a>    <span class="sh-3">const</span> Pair <span class="sh-3">*</span>pair <span class="sh-3">=</span> hmap-&gt;buckets[index];
+<a href="#__codelineno-37-56" id="__codelineno-37-56"></a>    <span class="sh-3">if</span> (pair <span class="sh-3">==</span> <span class="sh-2">NULL</span>)
+<a href="#__codelineno-37-57" id="__codelineno-37-57"></a>        <span class="sh-3">return</span> <span class="sh-2">NULL</span>;
+<a href="#__codelineno-37-58" id="__codelineno-37-58"></a>    <span class="sh-3">return</span> pair-&gt;val;
+<a href="#__codelineno-37-59" id="__codelineno-37-59"></a>}
+<a href="#__codelineno-37-60" id="__codelineno-37-60"></a>
+<a href="#__codelineno-37-61" id="__codelineno-37-61"></a><span class="sh-1">/* 追加 */</span>
+<a href="#__codelineno-37-62" id="__codelineno-37-62"></a><span class="sh-3">void</span> <span class="sh-5">put</span>(ArrayHashMap <span class="sh-3">*</span><span class="sh-4">hmap</span>, <span class="sh-3">const</span> <span class="sh-3">int</span> <span class="sh-4">key</span>, <span class="sh-3">const</span> <span class="sh-3">char</span> <span class="sh-3">*</span><span class="sh-4">val</span>) {
+<a href="#__codelineno-37-63" id="__codelineno-37-63"></a>    Pair <span class="sh-3">*</span>pair <span class="sh-3">=</span> <span class="sh-5">malloc</span>(<span class="sh-3">sizeof</span>(Pair));
+<a href="#__codelineno-37-64" id="__codelineno-37-64"></a>    pair-&gt;key <span class="sh-3">=</span> key;
+<a href="#__codelineno-37-65" id="__codelineno-37-65"></a>    pair-&gt;val <span class="sh-3">=</span> <span class="sh-5">malloc</span>(<span class="sh-5">strlen</span>(val) <span class="sh-3">+</span> <span class="sh-2">1</span>);
+<a href="#__codelineno-37-66" id="__codelineno-37-66"></a>    <span class="sh-5">strcpy</span>(pair-&gt;val, val);
+<a href="#__codelineno-37-67" id="__codelineno-37-67"></a>
+<a href="#__codelineno-37-68" id="__codelineno-37-68"></a>    <span class="sh-3">int</span> index <span class="sh-3">=</span> <span class="sh-5">hashFunc</span>(key);
+<a href="#__codelineno-37-69" id="__codelineno-37-69"></a>    <span class="sh-5">delPair</span>(hmap-&gt;buckets[index]);
+<a href="#__codelineno-37-70" id="__codelineno-37-70"></a>    hmap-&gt;buckets[index] <span class="sh-3">=</span> pair;
+<a href="#__codelineno-37-71" id="__codelineno-37-71"></a>}
+<a href="#__codelineno-37-72" id="__codelineno-37-72"></a>
+<a href="#__codelineno-37-73" id="__codelineno-37-73"></a><span class="sh-1">/* 削除 */</span>
+<a href="#__codelineno-37-74" id="__codelineno-37-74"></a><span class="sh-3">void</span> <span class="sh-5">removeItem</span>(ArrayHashMap <span class="sh-3">*</span><span class="sh-4">hmap</span>, <span class="sh-3">const</span> <span class="sh-3">int</span> <span class="sh-4">key</span>) {
+<a href="#__codelineno-37-75" id="__codelineno-37-75"></a>    <span class="sh-3">int</span> index <span class="sh-3">=</span> <span class="sh-5">hashFunc</span>(key);
+<a href="#__codelineno-37-76" id="__codelineno-37-76"></a>    <span class="sh-5">delPair</span>(hmap-&gt;buckets[index]);
+<a href="#__codelineno-37-77" id="__codelineno-37-77"></a>    hmap-&gt;buckets[index] <span class="sh-3">=</span> <span class="sh-2">NULL</span>;
+<a href="#__codelineno-37-78" id="__codelineno-37-78"></a>}
+<a href="#__codelineno-37-79" id="__codelineno-37-79"></a>
+<a href="#__codelineno-37-80" id="__codelineno-37-80"></a><span class="sh-1">/* キーと値のペアをすべて取得する */</span>
+<a href="#__codelineno-37-81" id="__codelineno-37-81"></a><span class="sh-3">void</span> <span class="sh-5">pairSet</span>(ArrayHashMap <span class="sh-3">*</span><span class="sh-4">hmap</span>, MapSet <span class="sh-3">*</span><span class="sh-4">set</span>) {
+<a href="#__codelineno-37-82" id="__codelineno-37-82"></a>    Pair <span class="sh-3">*</span>entries;
+<a href="#__codelineno-37-83" id="__codelineno-37-83"></a>    <span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>, index <span class="sh-3">=</span> <span class="sh-2">0</span>;
+<a href="#__codelineno-37-84" id="__codelineno-37-84"></a>    <span class="sh-3">int</span> total <span class="sh-3">=</span> <span class="sh-2">0</span>;
+<a href="#__codelineno-37-85" id="__codelineno-37-85"></a><span class="sh-1">    /* 有効なペアの数を数える */</span>
+<a href="#__codelineno-37-86" id="__codelineno-37-86"></a>    <span class="sh-3">for</span> (i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> MAX_SIZE; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-37-87" id="__codelineno-37-87"></a>        <span class="sh-3">if</span> (hmap-&gt;buckets[i] <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
+<a href="#__codelineno-37-88" id="__codelineno-37-88"></a>            total<span class="sh-3">++</span>;
+<a href="#__codelineno-37-89" id="__codelineno-37-89"></a>        }
+<a href="#__codelineno-37-90" id="__codelineno-37-90"></a>    }
+<a href="#__codelineno-37-91" id="__codelineno-37-91"></a>    entries <span class="sh-3">=</span> <span class="sh-5">malloc</span>(<span class="sh-3">sizeof</span>(Pair) <span class="sh-3">*</span> total);
+<a href="#__codelineno-37-92" id="__codelineno-37-92"></a>    <span class="sh-3">for</span> (i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> MAX_SIZE; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-37-93" id="__codelineno-37-93"></a>        <span class="sh-3">if</span> (hmap-&gt;buckets[i] <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
+<a href="#__codelineno-37-94" id="__codelineno-37-94"></a>            <span class="sh-1">// 文字列はハッシュ表が管理するため、ポインタだけをコピーする</span>
+<a href="#__codelineno-37-95" id="__codelineno-37-95"></a>            <span class="sh-4">entries</span>[index<span class="sh-3">++</span>] <span class="sh-3">=</span> <span class="sh-3">*</span>hmap-&gt;buckets[i];
+<a href="#__codelineno-37-96" id="__codelineno-37-96"></a>        }
+<a href="#__codelineno-37-97" id="__codelineno-37-97"></a>    }
+<a href="#__codelineno-37-98" id="__codelineno-37-98"></a>    set-&gt;set <span class="sh-3">=</span> entries;
+<a href="#__codelineno-37-99" id="__codelineno-37-99"></a>    set-&gt;len <span class="sh-3">=</span> total;
+<a href="#__codelineno-37-100" id="__codelineno-37-100"></a>}
+<a href="#__codelineno-37-101" id="__codelineno-37-101"></a>
+<a href="#__codelineno-37-102" id="__codelineno-37-102"></a><span class="sh-1">/* すべてのキーを取得する */</span>
+<a href="#__codelineno-37-103" id="__codelineno-37-103"></a><span class="sh-3">void</span> <span class="sh-5">keySet</span>(ArrayHashMap <span class="sh-3">*</span><span class="sh-4">hmap</span>, MapSet <span class="sh-3">*</span><span class="sh-4">set</span>) {
+<a href="#__codelineno-37-104" id="__codelineno-37-104"></a>    <span class="sh-3">int</span> <span class="sh-3">*</span>keys;
+<a href="#__codelineno-37-105" id="__codelineno-37-105"></a>    <span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>, index <span class="sh-3">=</span> <span class="sh-2">0</span>;
+<a href="#__codelineno-37-106" id="__codelineno-37-106"></a>    <span class="sh-3">int</span> total <span class="sh-3">=</span> <span class="sh-2">0</span>;
+<a href="#__codelineno-37-107" id="__codelineno-37-107"></a><span class="sh-1">    /* 有効なペアの数を数える */</span>
+<a href="#__codelineno-37-108" id="__codelineno-37-108"></a>    <span class="sh-3">for</span> (i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> MAX_SIZE; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-37-109" id="__codelineno-37-109"></a>        <span class="sh-3">if</span> (hmap-&gt;buckets[i] <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
+<a href="#__codelineno-37-110" id="__codelineno-37-110"></a>            total<span class="sh-3">++</span>;
+<a href="#__codelineno-37-111" id="__codelineno-37-111"></a>        }
+<a href="#__codelineno-37-112" id="__codelineno-37-112"></a>    }
+<a href="#__codelineno-37-113" id="__codelineno-37-113"></a>    keys <span class="sh-3">=</span> <span class="sh-5">malloc</span>(total <span class="sh-3">*</span> <span class="sh-3">sizeof</span>(<span class="sh-3">int</span>));
+<a href="#__codelineno-37-114" id="__codelineno-37-114"></a>    <span class="sh-3">for</span> (i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> MAX_SIZE; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-37-115" id="__codelineno-37-115"></a>        <span class="sh-3">if</span> (hmap-&gt;buckets[i] <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
+<a href="#__codelineno-37-116" id="__codelineno-37-116"></a>            <span class="sh-4">keys</span>[index] <span class="sh-3">=</span> hmap-&gt;buckets[i]-&gt;key;
+<a href="#__codelineno-37-117" id="__codelineno-37-117"></a>            index<span class="sh-3">++</span>;
+<a href="#__codelineno-37-118" id="__codelineno-37-118"></a>        }
+<a href="#__codelineno-37-119" id="__codelineno-37-119"></a>    }
+<a href="#__codelineno-37-120" id="__codelineno-37-120"></a>    set-&gt;set <span class="sh-3">=</span> keys;
+<a href="#__codelineno-37-121" id="__codelineno-37-121"></a>    set-&gt;len <span class="sh-3">=</span> total;
+<a href="#__codelineno-37-122" id="__codelineno-37-122"></a>}
+<a href="#__codelineno-37-123" id="__codelineno-37-123"></a>
+<a href="#__codelineno-37-124" id="__codelineno-37-124"></a><span class="sh-1">/* すべての値を取得する */</span>
+<a href="#__codelineno-37-125" id="__codelineno-37-125"></a><span class="sh-3">void</span> <span class="sh-5">valueSet</span>(ArrayHashMap <span class="sh-3">*</span><span class="sh-4">hmap</span>, MapSet <span class="sh-3">*</span><span class="sh-4">set</span>) {
+<a href="#__codelineno-37-126" id="__codelineno-37-126"></a>    <span class="sh-3">char</span> <span class="sh-3">**</span>vals;
+<a href="#__codelineno-37-127" id="__codelineno-37-127"></a>    <span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>, index <span class="sh-3">=</span> <span class="sh-2">0</span>;
+<a href="#__codelineno-37-128" id="__codelineno-37-128"></a>    <span class="sh-3">int</span> total <span class="sh-3">=</span> <span class="sh-2">0</span>;
+<a href="#__codelineno-37-129" id="__codelineno-37-129"></a><span class="sh-1">    /* 有効なペアの数を数える */</span>
+<a href="#__codelineno-37-130" id="__codelineno-37-130"></a>    <span class="sh-3">for</span> (i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> MAX_SIZE; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-37-131" id="__codelineno-37-131"></a>        <span class="sh-3">if</span> (hmap-&gt;buckets[i] <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
+<a href="#__codelineno-37-132" id="__codelineno-37-132"></a>            total<span class="sh-3">++</span>;
+<a href="#__codelineno-37-133" id="__codelineno-37-133"></a>        }
+<a href="#__codelineno-37-134" id="__codelineno-37-134"></a>    }
+<a href="#__codelineno-37-135" id="__codelineno-37-135"></a>    vals <span class="sh-3">=</span> <span class="sh-5">malloc</span>(total <span class="sh-3">*</span> <span class="sh-3">sizeof</span>(<span class="sh-3">char</span> <span class="sh-3">*</span>));
+<a href="#__codelineno-37-136" id="__codelineno-37-136"></a>    <span class="sh-3">for</span> (i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> MAX_SIZE; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-37-137" id="__codelineno-37-137"></a>        <span class="sh-3">if</span> (hmap-&gt;buckets[i] <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
+<a href="#__codelineno-37-138" id="__codelineno-37-138"></a>            <span class="sh-4">vals</span>[index] <span class="sh-3">=</span> hmap-&gt;buckets[i]-&gt;val;
+<a href="#__codelineno-37-139" id="__codelineno-37-139"></a>            index<span class="sh-3">++</span>;
+<a href="#__codelineno-37-140" id="__codelineno-37-140"></a>        }
+<a href="#__codelineno-37-141" id="__codelineno-37-141"></a>    }
+<a href="#__codelineno-37-142" id="__codelineno-37-142"></a>    set-&gt;set <span class="sh-3">=</span> vals;
+<a href="#__codelineno-37-143" id="__codelineno-37-143"></a>    set-&gt;len <span class="sh-3">=</span> total;
+<a href="#__codelineno-37-144" id="__codelineno-37-144"></a>}
+<a href="#__codelineno-37-145" id="__codelineno-37-145"></a>
+<a href="#__codelineno-37-146" id="__codelineno-37-146"></a><span class="sh-1">/* ハッシュ表を表示する */</span>
+<a href="#__codelineno-37-147" id="__codelineno-37-147"></a><span class="sh-3">void</span> <span class="sh-5">print</span>(ArrayHashMap <span class="sh-3">*</span><span class="sh-4">hmap</span>) {
+<a href="#__codelineno-37-148" id="__codelineno-37-148"></a>    <span class="sh-3">int</span> i;
+<a href="#__codelineno-37-149" id="__codelineno-37-149"></a>    MapSet set;
+<a href="#__codelineno-37-150" id="__codelineno-37-150"></a>    <span class="sh-5">pairSet</span>(hmap, <span class="sh-3">&amp;</span>set);
+<a href="#__codelineno-37-151" id="__codelineno-37-151"></a>    Pair <span class="sh-3">*</span>entries <span class="sh-3">=</span> (Pair <span class="sh-3">*</span>)set.set;
+<a href="#__codelineno-37-152" id="__codelineno-37-152"></a>    <span class="sh-3">for</span> (i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> set.len; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-37-153" id="__codelineno-37-153"></a>        <span class="sh-5">printf</span>(<span class="sh-6">"</span><span class="sh-3">%d</span><span class="sh-6"> -&gt; </span><span class="sh-3">%s\n</span><span class="sh-6">"</span>, <span class="sh-4">entries</span>[i].key, <span class="sh-4">entries</span>[i].val);
+<a href="#__codelineno-37-154" id="__codelineno-37-154"></a>    }
+<a href="#__codelineno-37-155" id="__codelineno-37-155"></a>    <span class="sh-5">free</span>(set.set);
+<a href="#__codelineno-37-156" id="__codelineno-37-156"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">array_hash_map.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-38-1" id="__codelineno-38-1"></a><span class="sh-1">/* キーと値のペア */</span>
@@ -3601,7 +3629,23 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="フッター" class="md-footer__inner md-grid">
+<nav aria-label="フッター" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="未読に戻す" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="このブラウザに保存されたすべての言語の読書履歴を消去しますか？この操作は取り消せません。" hidden="" type="button">読書履歴を消去</button>
+</template>
 <!-- Link to previous page -->
 <a aria-label="前: 第 6 章   ハッシュテーブル" class="md-footer__link md-footer__link--prev" href="../" rel="prev">
 <div class="md-footer__button md-icon">
@@ -3632,7 +3676,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">ご意見、ご質問、ご提案をコメント欄にお寄せください。</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="ja" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -3716,6 +3759,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.196948135a4269c18233e33e47fd4bec6b98a7ae38264d86305fc24707a64a8d.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

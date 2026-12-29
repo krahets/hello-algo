@@ -2030,22 +2030,25 @@
 <a href="#__codelineno-0-7" id="__codelineno-0-7"></a>
 <a href="#__codelineno-0-8" id="__codelineno-0-8"></a><span class="sh-3">def</span> <span class="sh-5">dfs</span>(i: <span class="sh-2">int</span>, src: list[<span class="sh-2">int</span>], buf: list[<span class="sh-2">int</span>], tar: list[<span class="sh-2">int</span>]):
 <a href="#__codelineno-0-9" id="__codelineno-0-9"></a>    <span class="sh-6">"""求解河內塔問題 f(i)"""</span>
-<a href="#__codelineno-0-10" id="__codelineno-0-10"></a>    <span class="sh-1"># 若 src 只剩一個圓盤，直接將它移到 tar</span>
-<a href="#__codelineno-0-11" id="__codelineno-0-11"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span>:
-<a href="#__codelineno-0-12" id="__codelineno-0-12"></a>        move(src, tar)
-<a href="#__codelineno-0-13" id="__codelineno-0-13"></a>        <span class="sh-3">return</span>
-<a href="#__codelineno-0-14" id="__codelineno-0-14"></a>    <span class="sh-1"># 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
-<a href="#__codelineno-0-15" id="__codelineno-0-15"></a>    dfs(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
-<a href="#__codelineno-0-16" id="__codelineno-0-16"></a>    <span class="sh-1"># 子問題 f(1)：將 src 剩下的一個圓盤移到 tar</span>
-<a href="#__codelineno-0-17" id="__codelineno-0-17"></a>    move(src, tar)
-<a href="#__codelineno-0-18" id="__codelineno-0-18"></a>    <span class="sh-1"># 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
-<a href="#__codelineno-0-19" id="__codelineno-0-19"></a>    dfs(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
-<a href="#__codelineno-0-20" id="__codelineno-0-20"></a>
-<a href="#__codelineno-0-21" id="__codelineno-0-21"></a><span class="sh-3">def</span> <span class="sh-5">solve_hanota</span>(A: list[<span class="sh-2">int</span>], B: list[<span class="sh-2">int</span>], C: list[<span class="sh-2">int</span>]):
-<a href="#__codelineno-0-22" id="__codelineno-0-22"></a>    <span class="sh-6">"""求解河內塔問題"""</span>
-<a href="#__codelineno-0-23" id="__codelineno-0-23"></a>    n <span class="sh-3">=</span> <span class="sh-5">len</span>(A)
-<a href="#__codelineno-0-24" id="__codelineno-0-24"></a>    <span class="sh-1"># 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
-<a href="#__codelineno-0-25" id="__codelineno-0-25"></a>    dfs(n, A, B, C)</code></pre></div>
+<a href="#__codelineno-0-10" id="__codelineno-0-10"></a>    <span class="sh-1"># 若沒有圓盤需要移動，直接返回</span>
+<a href="#__codelineno-0-11" id="__codelineno-0-11"></a>    <span class="sh-3">if</span> i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>:
+<a href="#__codelineno-0-12" id="__codelineno-0-12"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-0-13" id="__codelineno-0-13"></a>    <span class="sh-1"># 若只需移動一個圓盤，直接將它從 src 移到 tar</span>
+<a href="#__codelineno-0-14" id="__codelineno-0-14"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span>:
+<a href="#__codelineno-0-15" id="__codelineno-0-15"></a>        move(src, tar)
+<a href="#__codelineno-0-16" id="__codelineno-0-16"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-0-17" id="__codelineno-0-17"></a>    <span class="sh-1"># 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
+<a href="#__codelineno-0-18" id="__codelineno-0-18"></a>    dfs(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
+<a href="#__codelineno-0-19" id="__codelineno-0-19"></a>    <span class="sh-1"># 子問題 f(1)：將 src 頂端的圓盤移到 tar</span>
+<a href="#__codelineno-0-20" id="__codelineno-0-20"></a>    move(src, tar)
+<a href="#__codelineno-0-21" id="__codelineno-0-21"></a>    <span class="sh-1"># 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
+<a href="#__codelineno-0-22" id="__codelineno-0-22"></a>    dfs(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
+<a href="#__codelineno-0-23" id="__codelineno-0-23"></a>
+<a href="#__codelineno-0-24" id="__codelineno-0-24"></a><span class="sh-3">def</span> <span class="sh-5">solve_hanota</span>(A: list[<span class="sh-2">int</span>], B: list[<span class="sh-2">int</span>], C: list[<span class="sh-2">int</span>]):
+<a href="#__codelineno-0-25" id="__codelineno-0-25"></a>    <span class="sh-6">"""求解河內塔問題"""</span>
+<a href="#__codelineno-0-26" id="__codelineno-0-26"></a>    n <span class="sh-3">=</span> <span class="sh-5">len</span>(A)
+<a href="#__codelineno-0-27" id="__codelineno-0-27"></a>    <span class="sh-1"># 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
+<a href="#__codelineno-0-28" id="__codelineno-0-28"></a>    dfs(n, A, B, C)</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.cpp</span><pre><code class="language-cpp"><a href="#__codelineno-1-1" id="__codelineno-1-1"></a><span class="sh-1">/* 移動一個圓盤 */</span>
@@ -2059,25 +2062,29 @@
 <a href="#__codelineno-1-9" id="__codelineno-1-9"></a>
 <a href="#__codelineno-1-10" id="__codelineno-1-10"></a><span class="sh-1">/* 求解河內塔問題 f(i) */</span>
 <a href="#__codelineno-1-11" id="__codelineno-1-11"></a><span class="sh-3">void</span> <span class="sh-5">dfs</span>(<span class="sh-3">int</span> <span class="sh-4">i</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">src</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">buf</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">tar</span>) {
-<a href="#__codelineno-1-12" id="__codelineno-1-12"></a><span class="sh-1">    // 若 src 只剩一個圓盤，直接將它移到 tar</span>
-<a href="#__codelineno-1-13" id="__codelineno-1-13"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-1-14" id="__codelineno-1-14"></a>        <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-1-15" id="__codelineno-1-15"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-1-16" id="__codelineno-1-16"></a>    }
-<a href="#__codelineno-1-17" id="__codelineno-1-17"></a><span class="sh-1">    // 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
-<a href="#__codelineno-1-18" id="__codelineno-1-18"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-1-19" id="__codelineno-1-19"></a><span class="sh-1">    // 子問題 f(1)：將 src 剩下的一個圓盤移到 tar</span>
-<a href="#__codelineno-1-20" id="__codelineno-1-20"></a>    <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-1-21" id="__codelineno-1-21"></a><span class="sh-1">    // 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
-<a href="#__codelineno-1-22" id="__codelineno-1-22"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-1-23" id="__codelineno-1-23"></a>}
-<a href="#__codelineno-1-24" id="__codelineno-1-24"></a>
-<a href="#__codelineno-1-25" id="__codelineno-1-25"></a><span class="sh-1">/* 求解河內塔問題 */</span>
-<a href="#__codelineno-1-26" id="__codelineno-1-26"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">A</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">B</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">C</span>) {
-<a href="#__codelineno-1-27" id="__codelineno-1-27"></a>    <span class="sh-3">int</span> n <span class="sh-3">=</span> A.<span class="sh-5">size</span>();
-<a href="#__codelineno-1-28" id="__codelineno-1-28"></a><span class="sh-1">    // 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
-<a href="#__codelineno-1-29" id="__codelineno-1-29"></a>    <span class="sh-5">dfs</span>(n, A, B, C);
-<a href="#__codelineno-1-30" id="__codelineno-1-30"></a>}</code></pre></div>
+<a href="#__codelineno-1-12" id="__codelineno-1-12"></a><span class="sh-1">    // 若沒有圓盤需要移動，直接返回</span>
+<a href="#__codelineno-1-13" id="__codelineno-1-13"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-1-14" id="__codelineno-1-14"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-1-15" id="__codelineno-1-15"></a>    }
+<a href="#__codelineno-1-16" id="__codelineno-1-16"></a><span class="sh-1">    // 若只需移動一個圓盤，直接將它從 src 移到 tar</span>
+<a href="#__codelineno-1-17" id="__codelineno-1-17"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-1-18" id="__codelineno-1-18"></a>        <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-1-19" id="__codelineno-1-19"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-1-20" id="__codelineno-1-20"></a>    }
+<a href="#__codelineno-1-21" id="__codelineno-1-21"></a><span class="sh-1">    // 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
+<a href="#__codelineno-1-22" id="__codelineno-1-22"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-1-23" id="__codelineno-1-23"></a><span class="sh-1">    // 子問題 f(1)：將 src 頂端的圓盤移到 tar</span>
+<a href="#__codelineno-1-24" id="__codelineno-1-24"></a>    <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-1-25" id="__codelineno-1-25"></a><span class="sh-1">    // 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
+<a href="#__codelineno-1-26" id="__codelineno-1-26"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-1-27" id="__codelineno-1-27"></a>}
+<a href="#__codelineno-1-28" id="__codelineno-1-28"></a>
+<a href="#__codelineno-1-29" id="__codelineno-1-29"></a><span class="sh-1">/* 求解河內塔問題 */</span>
+<a href="#__codelineno-1-30" id="__codelineno-1-30"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">A</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">B</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">C</span>) {
+<a href="#__codelineno-1-31" id="__codelineno-1-31"></a>    <span class="sh-3">int</span> n <span class="sh-3">=</span> A.<span class="sh-5">size</span>();
+<a href="#__codelineno-1-32" id="__codelineno-1-32"></a><span class="sh-1">    // 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
+<a href="#__codelineno-1-33" id="__codelineno-1-33"></a>    <span class="sh-5">dfs</span>(n, A, B, C);
+<a href="#__codelineno-1-34" id="__codelineno-1-34"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.java</span><pre><code class="language-java"><a href="#__codelineno-2-1" id="__codelineno-2-1"></a><span class="sh-1">/* 移動一個圓盤 */</span>
@@ -2090,25 +2097,29 @@
 <a href="#__codelineno-2-8" id="__codelineno-2-8"></a>
 <a href="#__codelineno-2-9" id="__codelineno-2-9"></a><span class="sh-1">/* 求解河內塔問題 f(i) */</span>
 <a href="#__codelineno-2-10" id="__codelineno-2-10"></a><span class="sh-3">void</span> <span class="sh-5">dfs</span>(<span class="sh-3">int</span> i, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> src, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> buf, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> tar) {
-<a href="#__codelineno-2-11" id="__codelineno-2-11"></a>    <span class="sh-1">// 若 src 只剩一個圓盤，直接將它移到 tar</span>
-<a href="#__codelineno-2-12" id="__codelineno-2-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-2-13" id="__codelineno-2-13"></a>        <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-2-14" id="__codelineno-2-14"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-2-15" id="__codelineno-2-15"></a>    }
-<a href="#__codelineno-2-16" id="__codelineno-2-16"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
-<a href="#__codelineno-2-17" id="__codelineno-2-17"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-2-18" id="__codelineno-2-18"></a>    <span class="sh-1">// 子問題 f(1)：將 src 剩下的一個圓盤移到 tar</span>
-<a href="#__codelineno-2-19" id="__codelineno-2-19"></a>    <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-2-20" id="__codelineno-2-20"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
-<a href="#__codelineno-2-21" id="__codelineno-2-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-2-22" id="__codelineno-2-22"></a>}
-<a href="#__codelineno-2-23" id="__codelineno-2-23"></a>
-<a href="#__codelineno-2-24" id="__codelineno-2-24"></a><span class="sh-1">/* 求解河內塔問題 */</span>
-<a href="#__codelineno-2-25" id="__codelineno-2-25"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> A, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> B, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> C) {
-<a href="#__codelineno-2-26" id="__codelineno-2-26"></a>    <span class="sh-3">int</span><span class="sh-4"> </span>n<span class="sh-4"> </span><span class="sh-3">=</span> A.<span class="sh-5">size</span>();
-<a href="#__codelineno-2-27" id="__codelineno-2-27"></a>    <span class="sh-1">// 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
-<a href="#__codelineno-2-28" id="__codelineno-2-28"></a>    <span class="sh-5">dfs</span>(n, A, B, C);
-<a href="#__codelineno-2-29" id="__codelineno-2-29"></a>}</code></pre></div>
+<a href="#__codelineno-2-11" id="__codelineno-2-11"></a>    <span class="sh-1">// 若沒有圓盤需要移動，直接返回</span>
+<a href="#__codelineno-2-12" id="__codelineno-2-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-2-13" id="__codelineno-2-13"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-2-14" id="__codelineno-2-14"></a>    }
+<a href="#__codelineno-2-15" id="__codelineno-2-15"></a>    <span class="sh-1">// 若只需移動一個圓盤，直接將它從 src 移到 tar</span>
+<a href="#__codelineno-2-16" id="__codelineno-2-16"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-2-17" id="__codelineno-2-17"></a>        <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-2-18" id="__codelineno-2-18"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-2-19" id="__codelineno-2-19"></a>    }
+<a href="#__codelineno-2-20" id="__codelineno-2-20"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
+<a href="#__codelineno-2-21" id="__codelineno-2-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-2-22" id="__codelineno-2-22"></a>    <span class="sh-1">// 子問題 f(1)：將 src 頂端的圓盤移到 tar</span>
+<a href="#__codelineno-2-23" id="__codelineno-2-23"></a>    <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-2-24" id="__codelineno-2-24"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
+<a href="#__codelineno-2-25" id="__codelineno-2-25"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-2-26" id="__codelineno-2-26"></a>}
+<a href="#__codelineno-2-27" id="__codelineno-2-27"></a>
+<a href="#__codelineno-2-28" id="__codelineno-2-28"></a><span class="sh-1">/* 求解河內塔問題 */</span>
+<a href="#__codelineno-2-29" id="__codelineno-2-29"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> A, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> B, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> C) {
+<a href="#__codelineno-2-30" id="__codelineno-2-30"></a>    <span class="sh-3">int</span><span class="sh-4"> </span>n<span class="sh-4"> </span><span class="sh-3">=</span> A.<span class="sh-5">size</span>();
+<a href="#__codelineno-2-31" id="__codelineno-2-31"></a>    <span class="sh-1">// 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
+<a href="#__codelineno-2-32" id="__codelineno-2-32"></a>    <span class="sh-5">dfs</span>(n, A, B, C);
+<a href="#__codelineno-2-33" id="__codelineno-2-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.cs</span><pre><code class="language-csharp"><a href="#__codelineno-3-1" id="__codelineno-3-1"></a><span class="sh-1">/* 移動一個圓盤 */</span>
@@ -2122,25 +2133,29 @@
 <a href="#__codelineno-3-9" id="__codelineno-3-9"></a>
 <a href="#__codelineno-3-10" id="__codelineno-3-10"></a><span class="sh-1">/* 求解河內塔問題 f(i) */</span>
 <a href="#__codelineno-3-11" id="__codelineno-3-11"></a><span class="sh-3">void</span> <span class="sh-5">DFS</span>(<span class="sh-3">int</span> <span class="sh-4">i</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">src</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">buf</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">tar</span>) {
-<a href="#__codelineno-3-12" id="__codelineno-3-12"></a><span class="sh-1">    // 若 src 只剩一個圓盤，直接將它移到 tar</span>
-<a href="#__codelineno-3-13" id="__codelineno-3-13"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-3-14" id="__codelineno-3-14"></a>        <span class="sh-5">Move</span>(src, tar);
-<a href="#__codelineno-3-15" id="__codelineno-3-15"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-3-16" id="__codelineno-3-16"></a>    }
-<a href="#__codelineno-3-17" id="__codelineno-3-17"></a><span class="sh-1">    // 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
-<a href="#__codelineno-3-18" id="__codelineno-3-18"></a>    <span class="sh-5">DFS</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-3-19" id="__codelineno-3-19"></a><span class="sh-1">    // 子問題 f(1)：將 src 剩下的一個圓盤移到 tar</span>
-<a href="#__codelineno-3-20" id="__codelineno-3-20"></a>    <span class="sh-5">Move</span>(src, tar);
-<a href="#__codelineno-3-21" id="__codelineno-3-21"></a><span class="sh-1">    // 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
-<a href="#__codelineno-3-22" id="__codelineno-3-22"></a>    <span class="sh-5">DFS</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-3-23" id="__codelineno-3-23"></a>}
-<a href="#__codelineno-3-24" id="__codelineno-3-24"></a>
-<a href="#__codelineno-3-25" id="__codelineno-3-25"></a><span class="sh-1">/* 求解河內塔問題 */</span>
-<a href="#__codelineno-3-26" id="__codelineno-3-26"></a><span class="sh-3">void</span> <span class="sh-5">SolveHanota</span>(<span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">A</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">B</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">C</span>) {
-<a href="#__codelineno-3-27" id="__codelineno-3-27"></a>    <span class="sh-3">int</span> <span class="sh-4">n</span> <span class="sh-3">=</span> A.Count;
-<a href="#__codelineno-3-28" id="__codelineno-3-28"></a><span class="sh-1">    // 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
-<a href="#__codelineno-3-29" id="__codelineno-3-29"></a>    <span class="sh-5">DFS</span>(n, A, B, C);
-<a href="#__codelineno-3-30" id="__codelineno-3-30"></a>}</code></pre></div>
+<a href="#__codelineno-3-12" id="__codelineno-3-12"></a><span class="sh-1">    // 若沒有圓盤需要移動，直接返回</span>
+<a href="#__codelineno-3-13" id="__codelineno-3-13"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-3-14" id="__codelineno-3-14"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-3-15" id="__codelineno-3-15"></a>    }
+<a href="#__codelineno-3-16" id="__codelineno-3-16"></a><span class="sh-1">    // 若只需移動一個圓盤，直接將它從 src 移到 tar</span>
+<a href="#__codelineno-3-17" id="__codelineno-3-17"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-3-18" id="__codelineno-3-18"></a>        <span class="sh-5">Move</span>(src, tar);
+<a href="#__codelineno-3-19" id="__codelineno-3-19"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-3-20" id="__codelineno-3-20"></a>    }
+<a href="#__codelineno-3-21" id="__codelineno-3-21"></a><span class="sh-1">    // 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
+<a href="#__codelineno-3-22" id="__codelineno-3-22"></a>    <span class="sh-5">DFS</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-3-23" id="__codelineno-3-23"></a><span class="sh-1">    // 子問題 f(1)：將 src 頂端的圓盤移到 tar</span>
+<a href="#__codelineno-3-24" id="__codelineno-3-24"></a>    <span class="sh-5">Move</span>(src, tar);
+<a href="#__codelineno-3-25" id="__codelineno-3-25"></a><span class="sh-1">    // 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
+<a href="#__codelineno-3-26" id="__codelineno-3-26"></a>    <span class="sh-5">DFS</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-3-27" id="__codelineno-3-27"></a>}
+<a href="#__codelineno-3-28" id="__codelineno-3-28"></a>
+<a href="#__codelineno-3-29" id="__codelineno-3-29"></a><span class="sh-1">/* 求解河內塔問題 */</span>
+<a href="#__codelineno-3-30" id="__codelineno-3-30"></a><span class="sh-3">void</span> <span class="sh-5">SolveHanota</span>(<span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">A</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">B</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">C</span>) {
+<a href="#__codelineno-3-31" id="__codelineno-3-31"></a>    <span class="sh-3">int</span> <span class="sh-4">n</span> <span class="sh-3">=</span> A.Count;
+<a href="#__codelineno-3-32" id="__codelineno-3-32"></a><span class="sh-1">    // 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
+<a href="#__codelineno-3-33" id="__codelineno-3-33"></a>    <span class="sh-5">DFS</span>(n, A, B, C);
+<a href="#__codelineno-3-34" id="__codelineno-3-34"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.go</span><pre><code class="language-go"><a href="#__codelineno-4-1" id="__codelineno-4-1"></a><span class="sh-1">/* 移動一個圓盤 */</span>
@@ -2155,25 +2170,29 @@
 <a href="#__codelineno-4-10" id="__codelineno-4-10"></a>
 <a href="#__codelineno-4-11" id="__codelineno-4-11"></a><span class="sh-1">/* 求解河內塔問題 f(i) */</span>
 <a href="#__codelineno-4-12" id="__codelineno-4-12"></a><span class="sh-3">func</span> <span class="sh-5">dfsHanota</span>(<span class="sh-4">i</span> <span class="sh-3">int</span>, <span class="sh-4">src</span>, <span class="sh-4">buf</span>, <span class="sh-4">tar</span> <span class="sh-3">*</span><span class="sh-4">list</span>.<span class="sh-4">List</span>) {
-<a href="#__codelineno-4-13" id="__codelineno-4-13"></a>    <span class="sh-1">// 若 src 只剩一個圓盤，直接將它移到 tar</span>
-<a href="#__codelineno-4-14" id="__codelineno-4-14"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
-<a href="#__codelineno-4-15" id="__codelineno-4-15"></a>        <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-4-16" id="__codelineno-4-16"></a>        <span class="sh-3">return</span>
-<a href="#__codelineno-4-17" id="__codelineno-4-17"></a>    }
-<a href="#__codelineno-4-18" id="__codelineno-4-18"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
-<a href="#__codelineno-4-19" id="__codelineno-4-19"></a>    <span class="sh-5">dfsHanota</span>(i<span class="sh-3">-</span><span class="sh-2">1</span>, src, tar, buf)
-<a href="#__codelineno-4-20" id="__codelineno-4-20"></a>    <span class="sh-1">// 子問題 f(1)：將 src 剩下的一個圓盤移到 tar</span>
-<a href="#__codelineno-4-21" id="__codelineno-4-21"></a>    <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-4-22" id="__codelineno-4-22"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
-<a href="#__codelineno-4-23" id="__codelineno-4-23"></a>    <span class="sh-5">dfsHanota</span>(i<span class="sh-3">-</span><span class="sh-2">1</span>, buf, src, tar)
-<a href="#__codelineno-4-24" id="__codelineno-4-24"></a>}
-<a href="#__codelineno-4-25" id="__codelineno-4-25"></a>
-<a href="#__codelineno-4-26" id="__codelineno-4-26"></a><span class="sh-1">/* 求解河內塔問題 */</span>
-<a href="#__codelineno-4-27" id="__codelineno-4-27"></a><span class="sh-3">func</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span> <span class="sh-3">*</span><span class="sh-4">list</span>.<span class="sh-4">List</span>) {
-<a href="#__codelineno-4-28" id="__codelineno-4-28"></a>    n <span class="sh-3">:=</span> A.<span class="sh-5">Len</span>()
-<a href="#__codelineno-4-29" id="__codelineno-4-29"></a>    <span class="sh-1">// 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
-<a href="#__codelineno-4-30" id="__codelineno-4-30"></a>    <span class="sh-5">dfsHanota</span>(n, A, B, C)
-<a href="#__codelineno-4-31" id="__codelineno-4-31"></a>}</code></pre></div>
+<a href="#__codelineno-4-13" id="__codelineno-4-13"></a>    <span class="sh-1">// 若沒有圓盤需要移動，直接返回</span>
+<a href="#__codelineno-4-14" id="__codelineno-4-14"></a>    <span class="sh-3">if</span> i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span> {
+<a href="#__codelineno-4-15" id="__codelineno-4-15"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-4-16" id="__codelineno-4-16"></a>    }
+<a href="#__codelineno-4-17" id="__codelineno-4-17"></a>    <span class="sh-1">// 若只需移動一個圓盤，直接將它從 src 移到 tar</span>
+<a href="#__codelineno-4-18" id="__codelineno-4-18"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
+<a href="#__codelineno-4-19" id="__codelineno-4-19"></a>        <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-4-20" id="__codelineno-4-20"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-4-21" id="__codelineno-4-21"></a>    }
+<a href="#__codelineno-4-22" id="__codelineno-4-22"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
+<a href="#__codelineno-4-23" id="__codelineno-4-23"></a>    <span class="sh-5">dfsHanota</span>(i<span class="sh-3">-</span><span class="sh-2">1</span>, src, tar, buf)
+<a href="#__codelineno-4-24" id="__codelineno-4-24"></a>    <span class="sh-1">// 子問題 f(1)：將 src 頂端的圓盤移到 tar</span>
+<a href="#__codelineno-4-25" id="__codelineno-4-25"></a>    <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-4-26" id="__codelineno-4-26"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
+<a href="#__codelineno-4-27" id="__codelineno-4-27"></a>    <span class="sh-5">dfsHanota</span>(i<span class="sh-3">-</span><span class="sh-2">1</span>, buf, src, tar)
+<a href="#__codelineno-4-28" id="__codelineno-4-28"></a>}
+<a href="#__codelineno-4-29" id="__codelineno-4-29"></a>
+<a href="#__codelineno-4-30" id="__codelineno-4-30"></a><span class="sh-1">/* 求解河內塔問題 */</span>
+<a href="#__codelineno-4-31" id="__codelineno-4-31"></a><span class="sh-3">func</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span> <span class="sh-3">*</span><span class="sh-4">list</span>.<span class="sh-4">List</span>) {
+<a href="#__codelineno-4-32" id="__codelineno-4-32"></a>    n <span class="sh-3">:=</span> A.<span class="sh-5">Len</span>()
+<a href="#__codelineno-4-33" id="__codelineno-4-33"></a>    <span class="sh-1">// 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
+<a href="#__codelineno-4-34" id="__codelineno-4-34"></a>    <span class="sh-5">dfsHanota</span>(n, A, B, C)
+<a href="#__codelineno-4-35" id="__codelineno-4-35"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.swift</span><pre><code class="language-swift"><a href="#__codelineno-5-1" id="__codelineno-5-1"></a><span class="sh-1">/* 移動一個圓盤 */</span>
@@ -2186,26 +2205,30 @@
 <a href="#__codelineno-5-8" id="__codelineno-5-8"></a>
 <a href="#__codelineno-5-9" id="__codelineno-5-9"></a><span class="sh-1">/* 求解河內塔問題 f(i) */</span>
 <a href="#__codelineno-5-10" id="__codelineno-5-10"></a><span class="sh-3">func</span> <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: <span class="sh-2">Int</span>, <span class="sh-5">src</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">buf</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">tar</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>]) {
-<a href="#__codelineno-5-11" id="__codelineno-5-11"></a>    <span class="sh-1">// 若 src 只剩一個圓盤，直接將它移到 tar</span>
-<a href="#__codelineno-5-12" id="__codelineno-5-12"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
-<a href="#__codelineno-5-13" id="__codelineno-5-13"></a>        <span class="sh-5">move</span>(<span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
-<a href="#__codelineno-5-14" id="__codelineno-5-14"></a>        <span class="sh-3">return</span>
-<a href="#__codelineno-5-15" id="__codelineno-5-15"></a>    }
-<a href="#__codelineno-5-16" id="__codelineno-5-16"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
-<a href="#__codelineno-5-17" id="__codelineno-5-17"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: i <span class="sh-3">-</span> <span class="sh-2">1</span>, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>tar, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>buf)
-<a href="#__codelineno-5-18" id="__codelineno-5-18"></a>    <span class="sh-1">// 子問題 f(1)：將 src 剩下的一個圓盤移到 tar</span>
-<a href="#__codelineno-5-19" id="__codelineno-5-19"></a>    <span class="sh-5">move</span>(<span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
-<a href="#__codelineno-5-20" id="__codelineno-5-20"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
-<a href="#__codelineno-5-21" id="__codelineno-5-21"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: i <span class="sh-3">-</span> <span class="sh-2">1</span>, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>buf, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
-<a href="#__codelineno-5-22" id="__codelineno-5-22"></a>}
-<a href="#__codelineno-5-23" id="__codelineno-5-23"></a>
-<a href="#__codelineno-5-24" id="__codelineno-5-24"></a><span class="sh-1">/* 求解河內塔問題 */</span>
-<a href="#__codelineno-5-25" id="__codelineno-5-25"></a><span class="sh-3">func</span> <span class="sh-5">solveHanota</span>(<span class="sh-5">A</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">B</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">C</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>]) {
-<a href="#__codelineno-5-26" id="__codelineno-5-26"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> A.<span class="sh-2">count</span>
-<a href="#__codelineno-5-27" id="__codelineno-5-27"></a>    <span class="sh-1">// 串列尾端對應柱子頂端</span>
-<a href="#__codelineno-5-28" id="__codelineno-5-28"></a>    <span class="sh-1">// 藉助 B，將 src 頂端的 n 個圓盤移到 C</span>
-<a href="#__codelineno-5-29" id="__codelineno-5-29"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: n, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>A, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>B, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>C)
-<a href="#__codelineno-5-30" id="__codelineno-5-30"></a>}</code></pre></div>
+<a href="#__codelineno-5-11" id="__codelineno-5-11"></a>    <span class="sh-1">// 若沒有圓盤需要移動，直接返回</span>
+<a href="#__codelineno-5-12" id="__codelineno-5-12"></a>    <span class="sh-3">if</span> i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span> {
+<a href="#__codelineno-5-13" id="__codelineno-5-13"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-5-14" id="__codelineno-5-14"></a>    }
+<a href="#__codelineno-5-15" id="__codelineno-5-15"></a>    <span class="sh-1">// 若只需移動一個圓盤，直接將它從 src 移到 tar</span>
+<a href="#__codelineno-5-16" id="__codelineno-5-16"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
+<a href="#__codelineno-5-17" id="__codelineno-5-17"></a>        <span class="sh-5">move</span>(<span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
+<a href="#__codelineno-5-18" id="__codelineno-5-18"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-5-19" id="__codelineno-5-19"></a>    }
+<a href="#__codelineno-5-20" id="__codelineno-5-20"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
+<a href="#__codelineno-5-21" id="__codelineno-5-21"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: i <span class="sh-3">-</span> <span class="sh-2">1</span>, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>tar, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>buf)
+<a href="#__codelineno-5-22" id="__codelineno-5-22"></a>    <span class="sh-1">// 子問題 f(1)：將 src 頂端的圓盤移到 tar</span>
+<a href="#__codelineno-5-23" id="__codelineno-5-23"></a>    <span class="sh-5">move</span>(<span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
+<a href="#__codelineno-5-24" id="__codelineno-5-24"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
+<a href="#__codelineno-5-25" id="__codelineno-5-25"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: i <span class="sh-3">-</span> <span class="sh-2">1</span>, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>buf, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
+<a href="#__codelineno-5-26" id="__codelineno-5-26"></a>}
+<a href="#__codelineno-5-27" id="__codelineno-5-27"></a>
+<a href="#__codelineno-5-28" id="__codelineno-5-28"></a><span class="sh-1">/* 求解河內塔問題 */</span>
+<a href="#__codelineno-5-29" id="__codelineno-5-29"></a><span class="sh-3">func</span> <span class="sh-5">solveHanota</span>(<span class="sh-5">A</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">B</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">C</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>]) {
+<a href="#__codelineno-5-30" id="__codelineno-5-30"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> A.<span class="sh-2">count</span>
+<a href="#__codelineno-5-31" id="__codelineno-5-31"></a>    <span class="sh-1">// 串列尾端對應柱子頂端</span>
+<a href="#__codelineno-5-32" id="__codelineno-5-32"></a>    <span class="sh-1">// 藉助 B，將 src 頂端的 n 個圓盤移到 C</span>
+<a href="#__codelineno-5-33" id="__codelineno-5-33"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: n, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>A, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>B, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>C)
+<a href="#__codelineno-5-34" id="__codelineno-5-34"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.js</span><pre><code class="language-javascript"><a href="#__codelineno-6-1" id="__codelineno-6-1"></a><span class="sh-1">/* 移動一個圓盤 */</span>
@@ -2218,25 +2241,29 @@
 <a href="#__codelineno-6-8" id="__codelineno-6-8"></a>
 <a href="#__codelineno-6-9" id="__codelineno-6-9"></a><span class="sh-1">/* 求解河內塔問題 f(i) */</span>
 <a href="#__codelineno-6-10" id="__codelineno-6-10"></a><span class="sh-3">function</span> <span class="sh-5">dfs</span>(<span class="sh-4">i</span>, <span class="sh-4">src</span>, <span class="sh-4">buf</span>, <span class="sh-4">tar</span>) {
-<a href="#__codelineno-6-11" id="__codelineno-6-11"></a>    <span class="sh-1">// 若 src 只剩一個圓盤，直接將它移到 tar</span>
-<a href="#__codelineno-6-12" id="__codelineno-6-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">===</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-6-13" id="__codelineno-6-13"></a>        <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-6-14" id="__codelineno-6-14"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-6-15" id="__codelineno-6-15"></a>    }
-<a href="#__codelineno-6-16" id="__codelineno-6-16"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
-<a href="#__codelineno-6-17" id="__codelineno-6-17"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-6-18" id="__codelineno-6-18"></a>    <span class="sh-1">// 子問題 f(1)：將 src 剩下的一個圓盤移到 tar</span>
-<a href="#__codelineno-6-19" id="__codelineno-6-19"></a>    <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-6-20" id="__codelineno-6-20"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
-<a href="#__codelineno-6-21" id="__codelineno-6-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-6-22" id="__codelineno-6-22"></a>}
-<a href="#__codelineno-6-23" id="__codelineno-6-23"></a>
-<a href="#__codelineno-6-24" id="__codelineno-6-24"></a><span class="sh-1">/* 求解河內塔問題 */</span>
-<a href="#__codelineno-6-25" id="__codelineno-6-25"></a><span class="sh-3">function</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span>) {
-<a href="#__codelineno-6-26" id="__codelineno-6-26"></a>    <span class="sh-3">const</span> <span class="sh-2">n</span> <span class="sh-3">=</span> <span class="sh-2">A</span>.<span class="sh-2">length</span>;
-<a href="#__codelineno-6-27" id="__codelineno-6-27"></a>    <span class="sh-1">// 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
-<a href="#__codelineno-6-28" id="__codelineno-6-28"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
-<a href="#__codelineno-6-29" id="__codelineno-6-29"></a>}</code></pre></div>
+<a href="#__codelineno-6-11" id="__codelineno-6-11"></a>    <span class="sh-1">// 若沒有圓盤需要移動，直接返回</span>
+<a href="#__codelineno-6-12" id="__codelineno-6-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-6-13" id="__codelineno-6-13"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-6-14" id="__codelineno-6-14"></a>    }
+<a href="#__codelineno-6-15" id="__codelineno-6-15"></a>    <span class="sh-1">// 若只需移動一個圓盤，直接將它從 src 移到 tar</span>
+<a href="#__codelineno-6-16" id="__codelineno-6-16"></a>    <span class="sh-3">if</span> (i <span class="sh-3">===</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-6-17" id="__codelineno-6-17"></a>        <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-6-18" id="__codelineno-6-18"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-6-19" id="__codelineno-6-19"></a>    }
+<a href="#__codelineno-6-20" id="__codelineno-6-20"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
+<a href="#__codelineno-6-21" id="__codelineno-6-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-6-22" id="__codelineno-6-22"></a>    <span class="sh-1">// 子問題 f(1)：將 src 頂端的圓盤移到 tar</span>
+<a href="#__codelineno-6-23" id="__codelineno-6-23"></a>    <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-6-24" id="__codelineno-6-24"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
+<a href="#__codelineno-6-25" id="__codelineno-6-25"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-6-26" id="__codelineno-6-26"></a>}
+<a href="#__codelineno-6-27" id="__codelineno-6-27"></a>
+<a href="#__codelineno-6-28" id="__codelineno-6-28"></a><span class="sh-1">/* 求解河內塔問題 */</span>
+<a href="#__codelineno-6-29" id="__codelineno-6-29"></a><span class="sh-3">function</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span>) {
+<a href="#__codelineno-6-30" id="__codelineno-6-30"></a>    <span class="sh-3">const</span> <span class="sh-2">n</span> <span class="sh-3">=</span> <span class="sh-2">A</span>.<span class="sh-2">length</span>;
+<a href="#__codelineno-6-31" id="__codelineno-6-31"></a>    <span class="sh-1">// 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
+<a href="#__codelineno-6-32" id="__codelineno-6-32"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
+<a href="#__codelineno-6-33" id="__codelineno-6-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.ts</span><pre><code class="language-typescript"><a href="#__codelineno-7-1" id="__codelineno-7-1"></a><span class="sh-1">/* 移動一個圓盤 */</span>
@@ -2249,25 +2276,29 @@
 <a href="#__codelineno-7-8" id="__codelineno-7-8"></a>
 <a href="#__codelineno-7-9" id="__codelineno-7-9"></a><span class="sh-1">/* 求解河內塔問題 f(i) */</span>
 <a href="#__codelineno-7-10" id="__codelineno-7-10"></a><span class="sh-3">function</span> <span class="sh-5">dfs</span>(<span class="sh-4">i</span><span class="sh-3">:</span> <span class="sh-2">number</span>, <span class="sh-4">src</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">buf</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">tar</span><span class="sh-3">:</span> <span class="sh-2">number</span>[])<span class="sh-3">:</span> <span class="sh-2">void</span> {
-<a href="#__codelineno-7-11" id="__codelineno-7-11"></a>    <span class="sh-1">// 若 src 只剩一個圓盤，直接將它移到 tar</span>
-<a href="#__codelineno-7-12" id="__codelineno-7-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">===</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-7-13" id="__codelineno-7-13"></a>        <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-7-14" id="__codelineno-7-14"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-7-15" id="__codelineno-7-15"></a>    }
-<a href="#__codelineno-7-16" id="__codelineno-7-16"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
-<a href="#__codelineno-7-17" id="__codelineno-7-17"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-7-18" id="__codelineno-7-18"></a>    <span class="sh-1">// 子問題 f(1)：將 src 剩下的一個圓盤移到 tar</span>
-<a href="#__codelineno-7-19" id="__codelineno-7-19"></a>    <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-7-20" id="__codelineno-7-20"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
-<a href="#__codelineno-7-21" id="__codelineno-7-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-7-22" id="__codelineno-7-22"></a>}
-<a href="#__codelineno-7-23" id="__codelineno-7-23"></a>
-<a href="#__codelineno-7-24" id="__codelineno-7-24"></a><span class="sh-1">/* 求解河內塔問題 */</span>
-<a href="#__codelineno-7-25" id="__codelineno-7-25"></a><span class="sh-3">function</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">B</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">C</span><span class="sh-3">:</span> <span class="sh-2">number</span>[])<span class="sh-3">:</span> <span class="sh-2">void</span> {
-<a href="#__codelineno-7-26" id="__codelineno-7-26"></a>    <span class="sh-3">const</span> <span class="sh-2">n</span> <span class="sh-3">=</span> <span class="sh-2">A</span>.<span class="sh-2">length</span>;
-<a href="#__codelineno-7-27" id="__codelineno-7-27"></a>    <span class="sh-1">// 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
-<a href="#__codelineno-7-28" id="__codelineno-7-28"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
-<a href="#__codelineno-7-29" id="__codelineno-7-29"></a>}</code></pre></div>
+<a href="#__codelineno-7-11" id="__codelineno-7-11"></a>    <span class="sh-1">// 若沒有圓盤需要移動，直接返回</span>
+<a href="#__codelineno-7-12" id="__codelineno-7-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-7-13" id="__codelineno-7-13"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-7-14" id="__codelineno-7-14"></a>    }
+<a href="#__codelineno-7-15" id="__codelineno-7-15"></a>    <span class="sh-1">// 若只需移動一個圓盤，直接將它從 src 移到 tar</span>
+<a href="#__codelineno-7-16" id="__codelineno-7-16"></a>    <span class="sh-3">if</span> (i <span class="sh-3">===</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-7-17" id="__codelineno-7-17"></a>        <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-7-18" id="__codelineno-7-18"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-7-19" id="__codelineno-7-19"></a>    }
+<a href="#__codelineno-7-20" id="__codelineno-7-20"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
+<a href="#__codelineno-7-21" id="__codelineno-7-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-7-22" id="__codelineno-7-22"></a>    <span class="sh-1">// 子問題 f(1)：將 src 頂端的圓盤移到 tar</span>
+<a href="#__codelineno-7-23" id="__codelineno-7-23"></a>    <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-7-24" id="__codelineno-7-24"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
+<a href="#__codelineno-7-25" id="__codelineno-7-25"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-7-26" id="__codelineno-7-26"></a>}
+<a href="#__codelineno-7-27" id="__codelineno-7-27"></a>
+<a href="#__codelineno-7-28" id="__codelineno-7-28"></a><span class="sh-1">/* 求解河內塔問題 */</span>
+<a href="#__codelineno-7-29" id="__codelineno-7-29"></a><span class="sh-3">function</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">B</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">C</span><span class="sh-3">:</span> <span class="sh-2">number</span>[])<span class="sh-3">:</span> <span class="sh-2">void</span> {
+<a href="#__codelineno-7-30" id="__codelineno-7-30"></a>    <span class="sh-3">const</span> <span class="sh-2">n</span> <span class="sh-3">=</span> <span class="sh-2">A</span>.<span class="sh-2">length</span>;
+<a href="#__codelineno-7-31" id="__codelineno-7-31"></a>    <span class="sh-1">// 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
+<a href="#__codelineno-7-32" id="__codelineno-7-32"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
+<a href="#__codelineno-7-33" id="__codelineno-7-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.dart</span><pre><code class="language-dart"><a href="#__codelineno-8-1" id="__codelineno-8-1"></a><span class="sh-1">/* 移動一個圓盤 */</span>
@@ -2280,25 +2311,29 @@
 <a href="#__codelineno-8-8" id="__codelineno-8-8"></a>
 <a href="#__codelineno-8-9" id="__codelineno-8-9"></a><span class="sh-1">/* 求解河內塔問題 f(i) */</span>
 <a href="#__codelineno-8-10" id="__codelineno-8-10"></a><span class="sh-3">void</span> <span class="sh-5">dfs</span>(<span class="sh-2">int</span> i, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; src, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; buf, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; tar) {
-<a href="#__codelineno-8-11" id="__codelineno-8-11"></a>  <span class="sh-1">// 若 src 只剩一個圓盤，直接將它移到 tar</span>
-<a href="#__codelineno-8-12" id="__codelineno-8-12"></a>  <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-8-13" id="__codelineno-8-13"></a>    <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-8-14" id="__codelineno-8-14"></a>    <span class="sh-3">return</span>;
-<a href="#__codelineno-8-15" id="__codelineno-8-15"></a>  }
-<a href="#__codelineno-8-16" id="__codelineno-8-16"></a>  <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
-<a href="#__codelineno-8-17" id="__codelineno-8-17"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-8-18" id="__codelineno-8-18"></a>  <span class="sh-1">// 子問題 f(1)：將 src 剩下的一個圓盤移到 tar</span>
-<a href="#__codelineno-8-19" id="__codelineno-8-19"></a>  <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-8-20" id="__codelineno-8-20"></a>  <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
-<a href="#__codelineno-8-21" id="__codelineno-8-21"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-8-22" id="__codelineno-8-22"></a>}
-<a href="#__codelineno-8-23" id="__codelineno-8-23"></a>
-<a href="#__codelineno-8-24" id="__codelineno-8-24"></a><span class="sh-1">/* 求解河內塔問題 */</span>
-<a href="#__codelineno-8-25" id="__codelineno-8-25"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">A</span>, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">B</span>, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">C</span>) {
-<a href="#__codelineno-8-26" id="__codelineno-8-26"></a>  <span class="sh-2">int</span> n <span class="sh-3">=</span> <span class="sh-2">A</span>.length;
-<a href="#__codelineno-8-27" id="__codelineno-8-27"></a>  <span class="sh-1">// 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
-<a href="#__codelineno-8-28" id="__codelineno-8-28"></a>  <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
-<a href="#__codelineno-8-29" id="__codelineno-8-29"></a>}</code></pre></div>
+<a href="#__codelineno-8-11" id="__codelineno-8-11"></a>  <span class="sh-1">// 若沒有圓盤需要移動，直接返回</span>
+<a href="#__codelineno-8-12" id="__codelineno-8-12"></a>  <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-8-13" id="__codelineno-8-13"></a>    <span class="sh-3">return</span>;
+<a href="#__codelineno-8-14" id="__codelineno-8-14"></a>  }
+<a href="#__codelineno-8-15" id="__codelineno-8-15"></a>  <span class="sh-1">// 若只需移動一個圓盤，直接將它從 src 移到 tar</span>
+<a href="#__codelineno-8-16" id="__codelineno-8-16"></a>  <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-8-17" id="__codelineno-8-17"></a>    <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-8-18" id="__codelineno-8-18"></a>    <span class="sh-3">return</span>;
+<a href="#__codelineno-8-19" id="__codelineno-8-19"></a>  }
+<a href="#__codelineno-8-20" id="__codelineno-8-20"></a>  <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
+<a href="#__codelineno-8-21" id="__codelineno-8-21"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-8-22" id="__codelineno-8-22"></a>  <span class="sh-1">// 子問題 f(1)：將 src 頂端的圓盤移到 tar</span>
+<a href="#__codelineno-8-23" id="__codelineno-8-23"></a>  <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-8-24" id="__codelineno-8-24"></a>  <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
+<a href="#__codelineno-8-25" id="__codelineno-8-25"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-8-26" id="__codelineno-8-26"></a>}
+<a href="#__codelineno-8-27" id="__codelineno-8-27"></a>
+<a href="#__codelineno-8-28" id="__codelineno-8-28"></a><span class="sh-1">/* 求解河內塔問題 */</span>
+<a href="#__codelineno-8-29" id="__codelineno-8-29"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">A</span>, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">B</span>, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">C</span>) {
+<a href="#__codelineno-8-30" id="__codelineno-8-30"></a>  <span class="sh-2">int</span> n <span class="sh-3">=</span> <span class="sh-2">A</span>.length;
+<a href="#__codelineno-8-31" id="__codelineno-8-31"></a>  <span class="sh-1">// 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
+<a href="#__codelineno-8-32" id="__codelineno-8-32"></a>  <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
+<a href="#__codelineno-8-33" id="__codelineno-8-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.rs</span><pre><code class="language-rust"><a href="#__codelineno-9-1" id="__codelineno-9-1"></a><span class="sh-1">/* 移動一個圓盤 */</span>
@@ -2311,25 +2346,29 @@
 <a href="#__codelineno-9-8" id="__codelineno-9-8"></a>
 <a href="#__codelineno-9-9" id="__codelineno-9-9"></a><span class="sh-1">/* 求解河內塔問題 f(i) */</span>
 <a href="#__codelineno-9-10" id="__codelineno-9-10"></a><span class="sh-3">fn</span> <span class="sh-5">dfs</span>(i<span class="sh-3">:</span> <span class="sh-3">i32</span>, src<span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, buf<span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, tar<span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;) {
-<a href="#__codelineno-9-11" id="__codelineno-9-11"></a>    <span class="sh-1">// 若 src 只剩一個圓盤，直接將它移到 tar</span>
-<a href="#__codelineno-9-12" id="__codelineno-9-12"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
-<a href="#__codelineno-9-13" id="__codelineno-9-13"></a>        <span class="sh-5">move_pan</span>(src, tar);
-<a href="#__codelineno-9-14" id="__codelineno-9-14"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-9-15" id="__codelineno-9-15"></a>    }
-<a href="#__codelineno-9-16" id="__codelineno-9-16"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
-<a href="#__codelineno-9-17" id="__codelineno-9-17"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-9-18" id="__codelineno-9-18"></a>    <span class="sh-1">// 子問題 f(1)：將 src 剩下的一個圓盤移到 tar</span>
-<a href="#__codelineno-9-19" id="__codelineno-9-19"></a>    <span class="sh-5">move_pan</span>(src, tar);
-<a href="#__codelineno-9-20" id="__codelineno-9-20"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
-<a href="#__codelineno-9-21" id="__codelineno-9-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-9-22" id="__codelineno-9-22"></a>}
-<a href="#__codelineno-9-23" id="__codelineno-9-23"></a>
-<a href="#__codelineno-9-24" id="__codelineno-9-24"></a><span class="sh-1">/* 求解河內塔問題 */</span>
-<a href="#__codelineno-9-25" id="__codelineno-9-25"></a><span class="sh-3">fn</span> <span class="sh-5">solve_hanota</span>(<span class="sh-4">A</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, <span class="sh-4">B</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, <span class="sh-4">C</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;) {
-<a href="#__codelineno-9-26" id="__codelineno-9-26"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> <span class="sh-4">A</span><span class="sh-3">.</span><span class="sh-5">len</span>() <span class="sh-3">as</span> <span class="sh-3">i32</span>;
-<a href="#__codelineno-9-27" id="__codelineno-9-27"></a>    <span class="sh-1">// 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
-<a href="#__codelineno-9-28" id="__codelineno-9-28"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span>);
-<a href="#__codelineno-9-29" id="__codelineno-9-29"></a>}</code></pre></div>
+<a href="#__codelineno-9-11" id="__codelineno-9-11"></a>    <span class="sh-1">// 若沒有圓盤需要移動，直接返回</span>
+<a href="#__codelineno-9-12" id="__codelineno-9-12"></a>    <span class="sh-3">if</span> i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span> {
+<a href="#__codelineno-9-13" id="__codelineno-9-13"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-9-14" id="__codelineno-9-14"></a>    }
+<a href="#__codelineno-9-15" id="__codelineno-9-15"></a>    <span class="sh-1">// 若只需移動一個圓盤，直接將它從 src 移到 tar</span>
+<a href="#__codelineno-9-16" id="__codelineno-9-16"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
+<a href="#__codelineno-9-17" id="__codelineno-9-17"></a>        <span class="sh-5">move_pan</span>(src, tar);
+<a href="#__codelineno-9-18" id="__codelineno-9-18"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-9-19" id="__codelineno-9-19"></a>    }
+<a href="#__codelineno-9-20" id="__codelineno-9-20"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
+<a href="#__codelineno-9-21" id="__codelineno-9-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-9-22" id="__codelineno-9-22"></a>    <span class="sh-1">// 子問題 f(1)：將 src 頂端的圓盤移到 tar</span>
+<a href="#__codelineno-9-23" id="__codelineno-9-23"></a>    <span class="sh-5">move_pan</span>(src, tar);
+<a href="#__codelineno-9-24" id="__codelineno-9-24"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
+<a href="#__codelineno-9-25" id="__codelineno-9-25"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-9-26" id="__codelineno-9-26"></a>}
+<a href="#__codelineno-9-27" id="__codelineno-9-27"></a>
+<a href="#__codelineno-9-28" id="__codelineno-9-28"></a><span class="sh-1">/* 求解河內塔問題 */</span>
+<a href="#__codelineno-9-29" id="__codelineno-9-29"></a><span class="sh-3">fn</span> <span class="sh-5">solve_hanota</span>(<span class="sh-4">A</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, <span class="sh-4">B</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, <span class="sh-4">C</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;) {
+<a href="#__codelineno-9-30" id="__codelineno-9-30"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> <span class="sh-4">A</span><span class="sh-3">.</span><span class="sh-5">len</span>() <span class="sh-3">as</span> <span class="sh-3">i32</span>;
+<a href="#__codelineno-9-31" id="__codelineno-9-31"></a>    <span class="sh-1">// 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
+<a href="#__codelineno-9-32" id="__codelineno-9-32"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span>);
+<a href="#__codelineno-9-33" id="__codelineno-9-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.c</span><pre><code class="language-c"><a href="#__codelineno-10-1" id="__codelineno-10-1"></a><span class="sh-1">/* 移動一個圓盤 */</span>
@@ -2345,24 +2384,28 @@
 <a href="#__codelineno-10-11" id="__codelineno-10-11"></a>
 <a href="#__codelineno-10-12" id="__codelineno-10-12"></a><span class="sh-1">/* 求解河內塔問題 f(i) */</span>
 <a href="#__codelineno-10-13" id="__codelineno-10-13"></a><span class="sh-3">void</span> <span class="sh-5">dfs</span>(<span class="sh-3">int</span> <span class="sh-4">i</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">src</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">srcSize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">buf</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">bufSize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">tar</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">tarSize</span>) {
-<a href="#__codelineno-10-14" id="__codelineno-10-14"></a>    <span class="sh-1">// 若 src 只剩一個圓盤，直接將它移到 tar</span>
-<a href="#__codelineno-10-15" id="__codelineno-10-15"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-10-16" id="__codelineno-10-16"></a>        <span class="sh-5">move</span>(src, srcSize, tar, tarSize);
-<a href="#__codelineno-10-17" id="__codelineno-10-17"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-10-18" id="__codelineno-10-18"></a>    }
-<a href="#__codelineno-10-19" id="__codelineno-10-19"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
-<a href="#__codelineno-10-20" id="__codelineno-10-20"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, srcSize, tar, tarSize, buf, bufSize);
-<a href="#__codelineno-10-21" id="__codelineno-10-21"></a>    <span class="sh-1">// 子問題 f(1)：將 src 剩下的一個圓盤移到 tar</span>
-<a href="#__codelineno-10-22" id="__codelineno-10-22"></a>    <span class="sh-5">move</span>(src, srcSize, tar, tarSize);
-<a href="#__codelineno-10-23" id="__codelineno-10-23"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
-<a href="#__codelineno-10-24" id="__codelineno-10-24"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, bufSize, src, srcSize, tar, tarSize);
-<a href="#__codelineno-10-25" id="__codelineno-10-25"></a>}
-<a href="#__codelineno-10-26" id="__codelineno-10-26"></a>
-<a href="#__codelineno-10-27" id="__codelineno-10-27"></a><span class="sh-1">/* 求解河內塔問題 */</span>
-<a href="#__codelineno-10-28" id="__codelineno-10-28"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">A</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">ASize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">B</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">BSize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">C</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">CSize</span>) {
-<a href="#__codelineno-10-29" id="__codelineno-10-29"></a>    <span class="sh-1">// 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
-<a href="#__codelineno-10-30" id="__codelineno-10-30"></a>    <span class="sh-5">dfs</span>(<span class="sh-3">*</span>ASize, A, ASize, B, BSize, C, CSize);
-<a href="#__codelineno-10-31" id="__codelineno-10-31"></a>}</code></pre></div>
+<a href="#__codelineno-10-14" id="__codelineno-10-14"></a>    <span class="sh-1">// 若沒有圓盤需要移動，直接返回</span>
+<a href="#__codelineno-10-15" id="__codelineno-10-15"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-10-16" id="__codelineno-10-16"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-10-17" id="__codelineno-10-17"></a>    }
+<a href="#__codelineno-10-18" id="__codelineno-10-18"></a>    <span class="sh-1">// 若只需移動一個圓盤，直接將它從 src 移到 tar</span>
+<a href="#__codelineno-10-19" id="__codelineno-10-19"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-10-20" id="__codelineno-10-20"></a>        <span class="sh-5">move</span>(src, srcSize, tar, tarSize);
+<a href="#__codelineno-10-21" id="__codelineno-10-21"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-10-22" id="__codelineno-10-22"></a>    }
+<a href="#__codelineno-10-23" id="__codelineno-10-23"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
+<a href="#__codelineno-10-24" id="__codelineno-10-24"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, srcSize, tar, tarSize, buf, bufSize);
+<a href="#__codelineno-10-25" id="__codelineno-10-25"></a>    <span class="sh-1">// 子問題 f(1)：將 src 頂端的圓盤移到 tar</span>
+<a href="#__codelineno-10-26" id="__codelineno-10-26"></a>    <span class="sh-5">move</span>(src, srcSize, tar, tarSize);
+<a href="#__codelineno-10-27" id="__codelineno-10-27"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
+<a href="#__codelineno-10-28" id="__codelineno-10-28"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, bufSize, src, srcSize, tar, tarSize);
+<a href="#__codelineno-10-29" id="__codelineno-10-29"></a>}
+<a href="#__codelineno-10-30" id="__codelineno-10-30"></a>
+<a href="#__codelineno-10-31" id="__codelineno-10-31"></a><span class="sh-1">/* 求解河內塔問題 */</span>
+<a href="#__codelineno-10-32" id="__codelineno-10-32"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">A</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">ASize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">B</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">BSize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">C</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">CSize</span>) {
+<a href="#__codelineno-10-33" id="__codelineno-10-33"></a>    <span class="sh-1">// 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
+<a href="#__codelineno-10-34" id="__codelineno-10-34"></a>    <span class="sh-5">dfs</span>(<span class="sh-3">*</span>ASize, A, ASize, B, BSize, C, CSize);
+<a href="#__codelineno-10-35" id="__codelineno-10-35"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-11-1" id="__codelineno-11-1"></a><span class="sh-1">/* 移動一個圓盤 */</span>
@@ -2375,25 +2418,29 @@
 <a href="#__codelineno-11-8" id="__codelineno-11-8"></a>
 <a href="#__codelineno-11-9" id="__codelineno-11-9"></a><span class="sh-1">/* 求解河內塔問題 f(i) */</span>
 <a href="#__codelineno-11-10" id="__codelineno-11-10"></a><span class="sh-3">fun</span> <span class="sh-5">dfs</span>(i: <span class="sh-4">Int</span>, src: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, buf: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, tar: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;) {
-<a href="#__codelineno-11-11" id="__codelineno-11-11"></a>    <span class="sh-1">// 若 src 只剩一個圓盤，直接將它移到 tar</span>
-<a href="#__codelineno-11-12" id="__codelineno-11-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-11-13" id="__codelineno-11-13"></a>        <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-11-14" id="__codelineno-11-14"></a>        <span class="sh-3">return</span>
-<a href="#__codelineno-11-15" id="__codelineno-11-15"></a>    }
-<a href="#__codelineno-11-16" id="__codelineno-11-16"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
-<a href="#__codelineno-11-17" id="__codelineno-11-17"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
-<a href="#__codelineno-11-18" id="__codelineno-11-18"></a>    <span class="sh-1">// 子問題 f(1)：將 src 剩下的一個圓盤移到 tar</span>
-<a href="#__codelineno-11-19" id="__codelineno-11-19"></a>    <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-11-20" id="__codelineno-11-20"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
-<a href="#__codelineno-11-21" id="__codelineno-11-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
-<a href="#__codelineno-11-22" id="__codelineno-11-22"></a>}
-<a href="#__codelineno-11-23" id="__codelineno-11-23"></a>
-<a href="#__codelineno-11-24" id="__codelineno-11-24"></a><span class="sh-1">/* 求解河內塔問題 */</span>
-<a href="#__codelineno-11-25" id="__codelineno-11-25"></a><span class="sh-3">fun</span> <span class="sh-5">solveHanota</span>(A: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, B: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, C: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;) {
-<a href="#__codelineno-11-26" id="__codelineno-11-26"></a>    <span class="sh-3">val</span> n <span class="sh-3">=</span> A.size
-<a href="#__codelineno-11-27" id="__codelineno-11-27"></a>    <span class="sh-1">// 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
-<a href="#__codelineno-11-28" id="__codelineno-11-28"></a>    <span class="sh-5">dfs</span>(n, A, B, C)
-<a href="#__codelineno-11-29" id="__codelineno-11-29"></a>}</code></pre></div>
+<a href="#__codelineno-11-11" id="__codelineno-11-11"></a>    <span class="sh-1">// 若沒有圓盤需要移動，直接返回</span>
+<a href="#__codelineno-11-12" id="__codelineno-11-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-11-13" id="__codelineno-11-13"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-11-14" id="__codelineno-11-14"></a>    }
+<a href="#__codelineno-11-15" id="__codelineno-11-15"></a>    <span class="sh-1">// 若只需移動一個圓盤，直接將它從 src 移到 tar</span>
+<a href="#__codelineno-11-16" id="__codelineno-11-16"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-11-17" id="__codelineno-11-17"></a>        <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-11-18" id="__codelineno-11-18"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-11-19" id="__codelineno-11-19"></a>    }
+<a href="#__codelineno-11-20" id="__codelineno-11-20"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
+<a href="#__codelineno-11-21" id="__codelineno-11-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
+<a href="#__codelineno-11-22" id="__codelineno-11-22"></a>    <span class="sh-1">// 子問題 f(1)：將 src 頂端的圓盤移到 tar</span>
+<a href="#__codelineno-11-23" id="__codelineno-11-23"></a>    <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-11-24" id="__codelineno-11-24"></a>    <span class="sh-1">// 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
+<a href="#__codelineno-11-25" id="__codelineno-11-25"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
+<a href="#__codelineno-11-26" id="__codelineno-11-26"></a>}
+<a href="#__codelineno-11-27" id="__codelineno-11-27"></a>
+<a href="#__codelineno-11-28" id="__codelineno-11-28"></a><span class="sh-1">/* 求解河內塔問題 */</span>
+<a href="#__codelineno-11-29" id="__codelineno-11-29"></a><span class="sh-3">fun</span> <span class="sh-5">solveHanota</span>(A: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, B: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, C: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;) {
+<a href="#__codelineno-11-30" id="__codelineno-11-30"></a>    <span class="sh-3">val</span> n <span class="sh-3">=</span> A.size
+<a href="#__codelineno-11-31" id="__codelineno-11-31"></a>    <span class="sh-1">// 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
+<a href="#__codelineno-11-32" id="__codelineno-11-32"></a>    <span class="sh-5">dfs</span>(n, A, B, C)
+<a href="#__codelineno-11-33" id="__codelineno-11-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.rb</span><pre><code class="language-ruby"><a href="#__codelineno-12-1" id="__codelineno-12-1"></a><span class="sh-1">### 移動一個圓盤 ###</span>
@@ -2406,35 +2453,39 @@
 <a href="#__codelineno-12-8" id="__codelineno-12-8"></a>
 <a href="#__codelineno-12-9" id="__codelineno-12-9"></a><span class="sh-1">### 求解河內塔問題 f(i) ###</span>
 <a href="#__codelineno-12-10" id="__codelineno-12-10"></a><span class="sh-3">def</span> <span class="sh-5">dfs</span>(i, src, buf, tar)
-<a href="#__codelineno-12-11" id="__codelineno-12-11"></a>  <span class="sh-1"># 若 src 只剩一個圓盤，直接將它移到 tar</span>
-<a href="#__codelineno-12-12" id="__codelineno-12-12"></a>  <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span>
-<a href="#__codelineno-12-13" id="__codelineno-12-13"></a>    <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-12-14" id="__codelineno-12-14"></a>    <span class="sh-3">return</span>
-<a href="#__codelineno-12-15" id="__codelineno-12-15"></a>  <span class="sh-3">end</span>
-<a href="#__codelineno-12-16" id="__codelineno-12-16"></a>
-<a href="#__codelineno-12-17" id="__codelineno-12-17"></a>  <span class="sh-1"># 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
-<a href="#__codelineno-12-18" id="__codelineno-12-18"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
-<a href="#__codelineno-12-19" id="__codelineno-12-19"></a>  <span class="sh-1"># 子問題 f(1)：將 src 剩下的一個圓盤移到 tar</span>
-<a href="#__codelineno-12-20" id="__codelineno-12-20"></a>  <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-12-21" id="__codelineno-12-21"></a>  <span class="sh-1"># 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
-<a href="#__codelineno-12-22" id="__codelineno-12-22"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
-<a href="#__codelineno-12-23" id="__codelineno-12-23"></a><span class="sh-3">end</span>
-<a href="#__codelineno-12-24" id="__codelineno-12-24"></a>
-<a href="#__codelineno-12-25" id="__codelineno-12-25"></a><span class="sh-1">### 求解河內塔問題 ###</span>
-<a href="#__codelineno-12-26" id="__codelineno-12-26"></a><span class="sh-3">def</span> <span class="sh-5">solve_hanota</span>(_A, _B, _C)
-<a href="#__codelineno-12-27" id="__codelineno-12-27"></a>  <span class="sh-4">n</span> <span class="sh-3">=</span> <span class="sh-2">_A</span>.<span class="sh-5">length</span>
-<a href="#__codelineno-12-28" id="__codelineno-12-28"></a>  <span class="sh-1"># 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
-<a href="#__codelineno-12-29" id="__codelineno-12-29"></a>  <span class="sh-5">dfs</span>(n, <span class="sh-2">_A</span>, <span class="sh-2">_B</span>, <span class="sh-2">_C</span>)
-<a href="#__codelineno-12-30" id="__codelineno-12-30"></a><span class="sh-3">end</span></code></pre></div>
+<a href="#__codelineno-12-11" id="__codelineno-12-11"></a>  <span class="sh-1"># 若沒有圓盤需要移動，直接返回</span>
+<a href="#__codelineno-12-12" id="__codelineno-12-12"></a>  <span class="sh-3">if</span> i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>
+<a href="#__codelineno-12-13" id="__codelineno-12-13"></a>    <span class="sh-3">return</span>
+<a href="#__codelineno-12-14" id="__codelineno-12-14"></a>  <span class="sh-3">end</span>
+<a href="#__codelineno-12-15" id="__codelineno-12-15"></a>  <span class="sh-1"># 若只需移動一個圓盤，直接將它從 src 移到 tar</span>
+<a href="#__codelineno-12-16" id="__codelineno-12-16"></a>  <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span>
+<a href="#__codelineno-12-17" id="__codelineno-12-17"></a>    <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-12-18" id="__codelineno-12-18"></a>    <span class="sh-3">return</span>
+<a href="#__codelineno-12-19" id="__codelineno-12-19"></a>  <span class="sh-3">end</span>
+<a href="#__codelineno-12-20" id="__codelineno-12-20"></a>
+<a href="#__codelineno-12-21" id="__codelineno-12-21"></a>  <span class="sh-1"># 子問題 f(i-1)：藉助 tar，將 src 頂端的 i-1 個圓盤移到 buf</span>
+<a href="#__codelineno-12-22" id="__codelineno-12-22"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
+<a href="#__codelineno-12-23" id="__codelineno-12-23"></a>  <span class="sh-1"># 子問題 f(1)：將 src 頂端的圓盤移到 tar</span>
+<a href="#__codelineno-12-24" id="__codelineno-12-24"></a>  <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-12-25" id="__codelineno-12-25"></a>  <span class="sh-1"># 子問題 f(i-1)：藉助 src，將 buf 頂端的 i-1 個圓盤移到 tar</span>
+<a href="#__codelineno-12-26" id="__codelineno-12-26"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
+<a href="#__codelineno-12-27" id="__codelineno-12-27"></a><span class="sh-3">end</span>
+<a href="#__codelineno-12-28" id="__codelineno-12-28"></a>
+<a href="#__codelineno-12-29" id="__codelineno-12-29"></a><span class="sh-1">### 求解河內塔問題 ###</span>
+<a href="#__codelineno-12-30" id="__codelineno-12-30"></a><span class="sh-3">def</span> <span class="sh-5">solve_hanota</span>(_A, _B, _C)
+<a href="#__codelineno-12-31" id="__codelineno-12-31"></a>  <span class="sh-4">n</span> <span class="sh-3">=</span> <span class="sh-2">_A</span>.<span class="sh-5">length</span>
+<a href="#__codelineno-12-32" id="__codelineno-12-32"></a>  <span class="sh-1"># 藉助 B，將 A 頂端的 n 個圓盤移到 C</span>
+<a href="#__codelineno-12-33" id="__codelineno-12-33"></a>  <span class="sh-5">dfs</span>(n, <span class="sh-2">_A</span>, <span class="sh-2">_B</span>, <span class="sh-2">_C</span>)
+<a href="#__codelineno-12-34" id="__codelineno-12-34"></a><span class="sh-3">end</span></code></pre></div>
 </div>
 </div>
 </div>
 <details class="pythontutor">
 <summary>執行視覺化示範</summary>
-<p><div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" src="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E7%A7%BB%E5%8B%95%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%22%22%22%0A%20%20%20%20%23%20%E5%BE%9E%20src%20%E9%A0%82%E7%AB%AF%E5%8F%96%E5%87%BA%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%E5%B0%87%E5%9C%93%E7%9B%A4%E6%94%BE%E5%88%B0%20tar%20%E9%A0%82%E7%AB%AF%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E6%B1%82%E8%A7%A3%E6%B2%B3%E5%85%A7%E5%A1%94%E5%95%8F%E9%A1%8C%20f%28i%29%22%22%22%0A%20%20%20%20%23%20%E8%8B%A5%20src%20%E5%8F%AA%E5%89%A9%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%EF%BC%8C%E7%9B%B4%E6%8E%A5%E5%B0%87%E5%AE%83%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9A%E8%97%89%E5%8A%A9%20tar%EF%BC%8C%E5%B0%87%20src%20%E9%A0%82%E7%AB%AF%E7%9A%84%20i-1%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20buf%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%281%29%EF%BC%9A%E5%B0%87%20src%20%E5%89%A9%E4%B8%8B%E7%9A%84%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9A%E8%97%89%E5%8A%A9%20src%EF%BC%8C%E5%B0%87%20buf%20%E9%A0%82%E7%AB%AF%E7%9A%84%20i-1%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E6%B1%82%E8%A7%A3%E6%B2%B3%E5%85%A7%E5%A1%94%E5%95%8F%E9%A1%8C%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20%E8%97%89%E5%8A%A9%20B%EF%BC%8C%E5%B0%87%20A%20%E9%A0%82%E7%AB%AF%E7%9A%84%20n%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20C%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%E4%B8%B2%E5%88%97%E5%B0%BE%E7%AB%AF%E5%B0%8D%E6%87%89%E6%9F%B1%E5%AD%90%E9%A0%82%E7%AB%AF%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%E5%88%9D%E5%A7%8B%E7%8B%80%E6%85%8B%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%8B%95%E5%AE%8C%E6%88%90%E5%BE%8C%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&amp;codeDivHeight=472&amp;codeDivWidth=350&amp;cumulative=false&amp;curInstr=12&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" title="執行視覺化示範"> </iframe></div>
-<div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E7%A7%BB%E5%8B%95%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%22%22%22%0A%20%20%20%20%23%20%E5%BE%9E%20src%20%E9%A0%82%E7%AB%AF%E5%8F%96%E5%87%BA%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%E5%B0%87%E5%9C%93%E7%9B%A4%E6%94%BE%E5%88%B0%20tar%20%E9%A0%82%E7%AB%AF%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E6%B1%82%E8%A7%A3%E6%B2%B3%E5%85%A7%E5%A1%94%E5%95%8F%E9%A1%8C%20f%28i%29%22%22%22%0A%20%20%20%20%23%20%E8%8B%A5%20src%20%E5%8F%AA%E5%89%A9%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%EF%BC%8C%E7%9B%B4%E6%8E%A5%E5%B0%87%E5%AE%83%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9A%E8%97%89%E5%8A%A9%20tar%EF%BC%8C%E5%B0%87%20src%20%E9%A0%82%E7%AB%AF%E7%9A%84%20i-1%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20buf%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%281%29%EF%BC%9A%E5%B0%87%20src%20%E5%89%A9%E4%B8%8B%E7%9A%84%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9A%E8%97%89%E5%8A%A9%20src%EF%BC%8C%E5%B0%87%20buf%20%E9%A0%82%E7%AB%AF%E7%9A%84%20i-1%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E6%B1%82%E8%A7%A3%E6%B2%B3%E5%85%A7%E5%A1%94%E5%95%8F%E9%A1%8C%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20%E8%97%89%E5%8A%A9%20B%EF%BC%8C%E5%B0%87%20A%20%E9%A0%82%E7%AB%AF%E7%9A%84%20n%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20C%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%E4%B8%B2%E5%88%97%E5%B0%BE%E7%AB%AF%E5%B0%8D%E6%87%89%E6%9F%B1%E5%AD%90%E9%A0%82%E7%AB%AF%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%E5%88%9D%E5%A7%8B%E7%8B%80%E6%85%8B%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%8B%95%E5%AE%8C%E6%88%90%E5%BE%8C%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&amp;codeDivHeight=800&amp;codeDivWidth=600&amp;cumulative=false&amp;curInstr=12&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" rel="noopener noreferrer" target="_blank">全螢幕觀看 &gt;</a></div></p>
+<p><div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" src="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E7%A7%BB%E5%8B%95%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%22%22%22%0A%20%20%20%20%23%20%E5%BE%9E%20src%20%E9%A0%82%E7%AB%AF%E5%8F%96%E5%87%BA%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%E5%B0%87%E5%9C%93%E7%9B%A4%E6%94%BE%E5%88%B0%20tar%20%E9%A0%82%E7%AB%AF%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E6%B1%82%E8%A7%A3%E6%B2%B3%E5%85%A7%E5%A1%94%E5%95%8F%E9%A1%8C%20f%28i%29%22%22%22%0A%20%20%20%20%23%20%E8%8B%A5%E6%B2%92%E6%9C%89%E5%9C%93%E7%9B%A4%E9%9C%80%E8%A6%81%E7%A7%BB%E5%8B%95%EF%BC%8C%E7%9B%B4%E6%8E%A5%E8%BF%94%E5%9B%9E%0A%20%20%20%20if%20i%20%3C%3D%200%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E8%8B%A5%E5%8F%AA%E9%9C%80%E7%A7%BB%E5%8B%95%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%EF%BC%8C%E7%9B%B4%E6%8E%A5%E5%B0%87%E5%AE%83%E5%BE%9E%20src%20%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9A%E8%97%89%E5%8A%A9%20tar%EF%BC%8C%E5%B0%87%20src%20%E9%A0%82%E7%AB%AF%E7%9A%84%20i-1%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20buf%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%281%29%EF%BC%9A%E5%B0%87%20src%20%E9%A0%82%E7%AB%AF%E7%9A%84%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9A%E8%97%89%E5%8A%A9%20src%EF%BC%8C%E5%B0%87%20buf%20%E9%A0%82%E7%AB%AF%E7%9A%84%20i-1%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E6%B1%82%E8%A7%A3%E6%B2%B3%E5%85%A7%E5%A1%94%E5%95%8F%E9%A1%8C%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20%E8%97%89%E5%8A%A9%20B%EF%BC%8C%E5%B0%87%20A%20%E9%A0%82%E7%AB%AF%E7%9A%84%20n%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20C%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%E4%B8%B2%E5%88%97%E5%B0%BE%E7%AB%AF%E5%B0%8D%E6%87%89%E6%9F%B1%E5%AD%90%E9%A0%82%E7%AB%AF%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%E5%88%9D%E5%A7%8B%E7%8B%80%E6%85%8B%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%8B%95%E5%AE%8C%E6%88%90%E5%BE%8C%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&amp;codeDivHeight=472&amp;codeDivWidth=350&amp;cumulative=false&amp;curInstr=12&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" title="執行視覺化示範"> </iframe></div>
+<div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E7%A7%BB%E5%8B%95%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%22%22%22%0A%20%20%20%20%23%20%E5%BE%9E%20src%20%E9%A0%82%E7%AB%AF%E5%8F%96%E5%87%BA%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%E5%B0%87%E5%9C%93%E7%9B%A4%E6%94%BE%E5%88%B0%20tar%20%E9%A0%82%E7%AB%AF%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E6%B1%82%E8%A7%A3%E6%B2%B3%E5%85%A7%E5%A1%94%E5%95%8F%E9%A1%8C%20f%28i%29%22%22%22%0A%20%20%20%20%23%20%E8%8B%A5%E6%B2%92%E6%9C%89%E5%9C%93%E7%9B%A4%E9%9C%80%E8%A6%81%E7%A7%BB%E5%8B%95%EF%BC%8C%E7%9B%B4%E6%8E%A5%E8%BF%94%E5%9B%9E%0A%20%20%20%20if%20i%20%3C%3D%200%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E8%8B%A5%E5%8F%AA%E9%9C%80%E7%A7%BB%E5%8B%95%E4%B8%80%E5%80%8B%E5%9C%93%E7%9B%A4%EF%BC%8C%E7%9B%B4%E6%8E%A5%E5%B0%87%E5%AE%83%E5%BE%9E%20src%20%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9A%E8%97%89%E5%8A%A9%20tar%EF%BC%8C%E5%B0%87%20src%20%E9%A0%82%E7%AB%AF%E7%9A%84%20i-1%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20buf%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%281%29%EF%BC%9A%E5%B0%87%20src%20%E9%A0%82%E7%AB%AF%E7%9A%84%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%E5%AD%90%E5%95%8F%E9%A1%8C%20f%28i-1%29%EF%BC%9A%E8%97%89%E5%8A%A9%20src%EF%BC%8C%E5%B0%87%20buf%20%E9%A0%82%E7%AB%AF%E7%9A%84%20i-1%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20tar%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%E6%B1%82%E8%A7%A3%E6%B2%B3%E5%85%A7%E5%A1%94%E5%95%8F%E9%A1%8C%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20%E8%97%89%E5%8A%A9%20B%EF%BC%8C%E5%B0%87%20A%20%E9%A0%82%E7%AB%AF%E7%9A%84%20n%20%E5%80%8B%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%88%B0%20C%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%E4%B8%B2%E5%88%97%E5%B0%BE%E7%AB%AF%E5%B0%8D%E6%87%89%E6%9F%B1%E5%AD%90%E9%A0%82%E7%AB%AF%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%E5%88%9D%E5%A7%8B%E7%8B%80%E6%85%8B%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%E5%9C%93%E7%9B%A4%E7%A7%BB%E5%8B%95%E5%AE%8C%E6%88%90%E5%BE%8C%EF%BC%9A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&amp;codeDivHeight=800&amp;codeDivWidth=600&amp;cumulative=false&amp;curInstr=12&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" rel="noopener noreferrer" target="_blank">全螢幕觀看 &gt;</a></div></p>
 </details>
-<p>如圖 12-15 所示，河內塔問題形成一棵高度為 <span class="arithmatex">\(n\)</span> 的遞迴樹，每個節點代表一個子問題，對應一次 <code>dfs()</code> 函式呼叫。<strong>因此，時間複雜度為 <span class="arithmatex">\(O(2^n)\)</span>，空間複雜度為 <span class="arithmatex">\(O(n)\)</span></strong>。</p>
+<p>如圖 12-15 所示，遞迴樹中的每個節點代表一個子問題。移動 <span class="arithmatex">\(n\)</span> 個圓盤共需 <span class="arithmatex">\(2^n-1\)</span> 步，遞迴深度為 <span class="arithmatex">\(n\)</span>。<strong>因此，時間複雜度為 <span class="arithmatex">\(O(2^n)\)</span>，空間複雜度為 <span class="arithmatex">\(O(n)\)</span></strong>。</p>
 <p><ha-svg-figure aria-label="河內塔遞迴樹：兩個較小的任務，加上一次單盤移動" class="animation-figure" data-book-key="zh-hant/chapter_divide_and_conquer/hanota_problem.assets/hanota_recursive_tree.png" data-dark-src="/assets/figure-svg/figures/35c84b5e1954fc97e85b82b2.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/0ba48ab4b748d5cd81105f0e.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/hanota_problem.assets/hanota_recursive_tree.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">河內塔問題的遞迴樹</object><object aria-hidden="true" data="/zh-hant/chapter_divide_and_conquer/hanota_problem.assets/hanota_recursive_tree.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">河內塔問題的遞迴樹</object></ha-svg-figure></p>
 <p align="center"> 圖 12-15   河內塔問題的遞迴樹 </p><div class="ha-sr-only figure-description"><h4>圖解 12-15：河內塔遞迴樹：兩個較小的任務，加上一次單盤移動</h4><p>規模大於 1 的河內塔問題可拆成兩個較小的移動任務，中間移動一次單盤。反覆拆分，直到每個任務都能直接執行。</p><p>節點 f(k) 代表移動 k 個圓盤的子問題。每個規模大於 1 的問題都拆成三步：先移開上方 k−1 個圓盤，再移動底部最大的那一個圓盤，最後將 k−1 個圓盤移到目標柱。圖中的節點只標出問題規模，各子問題的起始柱、輔助柱與目標柱並未標出。</p><p>遞迴樹頂端為原問題 f(n)，下一層由左至右有三個子節點：f(n−1)、f(1)、f(n−1)。左右兩個綠色節點 f(n−1) 各自再分出 f(n−2)、f(1)、f(n−2)。中間的青色節點 f(1) 已是最小子問題，只需一次單盤移動，不再向下拆分。</p><p>綠色方框表示仍須遞迴分解的子問題，青色方框則代表可直接執行單盤移動的基本情況 f(1)。圖中以刪節號「…」略去中間層，最底層全部歸結為青色節點 f(1)。這張圖呈現任意規模 n 的結構，無法直接用圖中青色方框的個數推算特定 n 的總移動次數。</p><p>對照程式碼，每次拆分時，中間的青色 f(1) 直接執行 move，沒有額外呼叫 dfs(1)。只有左右分支遞迴到底，成為 f(2) 左右子任務的 f(1)，才會透過呼叫 dfs(1) 執行。因此，圖中呈現的是問題的分解過程，並非每個方框都對應一次 dfs 呼叫。</p><p>從圖中分解方式可推得以下關係（圖中未列出公式）。設 T(n) 為移動次數。對 n ≥ 1，T(1) = 1，T(n) = 2T(n−1) + 1，因此單盤移動總次數為 2 的 n 次方減 1，時間複雜度為 O(2^n)。左右分支依序執行，函式返回後堆疊空間可再次使用。沿左或右分支 f(n) → f(n−1) → … → f(1)，最長的呼叫鏈同時有 n 個 dfs 堆疊框架，因此堆疊空間為 O(n)。這裡計算的是堆疊框架的層數。</p></div>
 <div class="admonition quote">
@@ -2445,9 +2496,25 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="頁脚" class="md-footer__inner md-grid">
+<nav aria-label="頁脚" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="標為未讀" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="要清除此瀏覽器中所有語言版本的閱讀紀錄嗎？此操作無法復原。" hidden="" type="button">清除閱讀紀錄</button>
+</template>
 <!-- Link to previous page -->
-<a aria-label="上一頁: 12.3 &amp;nbsp; 建構二元樹問題" class="md-footer__link md-footer__link--prev" href="../build_binary_tree_problem/" rel="prev">
+<a aria-label="上一頁: 12.3   建構二元樹問題" class="md-footer__link md-footer__link--prev" href="../build_binary_tree_problem/" rel="prev">
 <div class="md-footer__button md-icon">
 <svg class="lucide lucide-arrow-left" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 19-7-7 7-7M19 12H5"></path></svg>
 </div>
@@ -2461,7 +2528,7 @@
 </div>
 </a>
 <!-- Link to next page -->
-<a aria-label="下一頁: 12.5 &amp;nbsp; 小結" class="md-footer__link md-footer__link--next" href="../summary/" rel="next">
+<a aria-label="下一頁: 12.5   小結" class="md-footer__link md-footer__link--next" href="../summary/" rel="next">
 <div class="md-footer__title">
 <span class="md-footer__direction">
         下一頁
@@ -2476,7 +2543,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">歡迎留言分享你的看法、問題或建議</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="zh-TW" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -2560,6 +2626,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"已拷貝","clipboard.copy":"拷貝","search.result.more.one":"此頁尚有 1 個符合的項目","search.result.more.other":"此頁尚有 # 個符合的項目","search.result.none":"沒有找到符合條件的結果","search.result.one":"找到 1 个符合條件的結果","search.result.other":"找到 # 個符合條件的結果","search.result.placeholder":"鍵入以開始檢索","search.result.term.missing":"缺失","select.version":"選擇版本"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.796a08fbfda9ae7b0946ec06a0bc8fdc6da7c683bd423885faee5d4cbb391a7b.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

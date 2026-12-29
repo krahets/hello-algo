@@ -2026,76 +2026,83 @@
 <a href="#__codelineno-0-2" id="__codelineno-0-2"></a>    <span class="sh-6">"""基于堆查找数组中最大的 k 个元素"""</span>
 <a href="#__codelineno-0-3" id="__codelineno-0-3"></a>    <span class="sh-1"># 初始化小顶堆</span>
 <a href="#__codelineno-0-4" id="__codelineno-0-4"></a>    heap <span class="sh-3">=</span> []
-<a href="#__codelineno-0-5" id="__codelineno-0-5"></a>    <span class="sh-1"># 将数组的前 k 个元素入堆</span>
-<a href="#__codelineno-0-6" id="__codelineno-0-6"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-5">range</span>(k):
-<a href="#__codelineno-0-7" id="__codelineno-0-7"></a>        heapq.heappush(heap, nums[i])
-<a href="#__codelineno-0-8" id="__codelineno-0-8"></a>    <span class="sh-1"># 从第 k+1 个元素开始，保持堆的长度为 k</span>
-<a href="#__codelineno-0-9" id="__codelineno-0-9"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-5">range</span>(k, <span class="sh-5">len</span>(nums)):
-<a href="#__codelineno-0-10" id="__codelineno-0-10"></a>        <span class="sh-1"># 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
-<a href="#__codelineno-0-11" id="__codelineno-0-11"></a>        <span class="sh-3">if</span> nums[i] <span class="sh-3">&gt;</span> heap[<span class="sh-2">0</span>]:
-<a href="#__codelineno-0-12" id="__codelineno-0-12"></a>            heapq.heappop(heap)
-<a href="#__codelineno-0-13" id="__codelineno-0-13"></a>            heapq.heappush(heap, nums[i])
-<a href="#__codelineno-0-14" id="__codelineno-0-14"></a>    <span class="sh-3">return</span> heap</code></pre></div>
+<a href="#__codelineno-0-5" id="__codelineno-0-5"></a>    <span class="sh-3">if</span> k <span class="sh-3">==</span> <span class="sh-2">0</span>:
+<a href="#__codelineno-0-6" id="__codelineno-0-6"></a>        <span class="sh-3">return</span> heap
+<a href="#__codelineno-0-7" id="__codelineno-0-7"></a>    <span class="sh-1"># 将数组的前 k 个元素入堆</span>
+<a href="#__codelineno-0-8" id="__codelineno-0-8"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-5">range</span>(k):
+<a href="#__codelineno-0-9" id="__codelineno-0-9"></a>        heapq.heappush(heap, nums[i])
+<a href="#__codelineno-0-10" id="__codelineno-0-10"></a>    <span class="sh-1"># 从第 k+1 个元素开始，保持堆的长度为 k</span>
+<a href="#__codelineno-0-11" id="__codelineno-0-11"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-5">range</span>(k, <span class="sh-5">len</span>(nums)):
+<a href="#__codelineno-0-12" id="__codelineno-0-12"></a>        <span class="sh-1"># 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
+<a href="#__codelineno-0-13" id="__codelineno-0-13"></a>        <span class="sh-3">if</span> nums[i] <span class="sh-3">&gt;</span> heap[<span class="sh-2">0</span>]:
+<a href="#__codelineno-0-14" id="__codelineno-0-14"></a>            heapq.heappop(heap)
+<a href="#__codelineno-0-15" id="__codelineno-0-15"></a>            heapq.heappush(heap, nums[i])
+<a href="#__codelineno-0-16" id="__codelineno-0-16"></a>    <span class="sh-3">return</span> heap</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">top_k.cpp</span><pre><code class="language-cpp"><a href="#__codelineno-1-1" id="__codelineno-1-1"></a><span class="sh-1">/* 基于堆查找数组中最大的 k 个元素 */</span>
 <a href="#__codelineno-1-2" id="__codelineno-1-2"></a><span class="sh-4">priority_queue</span>&lt;<span class="sh-3">int</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt;, <span class="sh-4">greater</span>&lt;<span class="sh-3">int</span>&gt;&gt; <span class="sh-5">topKHeap</span>(<span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">nums</span>, <span class="sh-3">int</span> <span class="sh-4">k</span>) {
 <a href="#__codelineno-1-3" id="__codelineno-1-3"></a><span class="sh-1">    // 初始化小顶堆</span>
 <a href="#__codelineno-1-4" id="__codelineno-1-4"></a>    <span class="sh-4">priority_queue</span>&lt;<span class="sh-3">int</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt;, <span class="sh-4">greater</span>&lt;<span class="sh-3">int</span>&gt;&gt; heap;
-<a href="#__codelineno-1-5" id="__codelineno-1-5"></a><span class="sh-1">    // 将数组的前 k 个元素入堆</span>
-<a href="#__codelineno-1-6" id="__codelineno-1-6"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> k; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-1-7" id="__codelineno-1-7"></a>        heap.<span class="sh-5">push</span>(nums[i]);
-<a href="#__codelineno-1-8" id="__codelineno-1-8"></a>    }
-<a href="#__codelineno-1-9" id="__codelineno-1-9"></a><span class="sh-1">    // 从第 k+1 个元素开始，保持堆的长度为 k</span>
-<a href="#__codelineno-1-10" id="__codelineno-1-10"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> k; i <span class="sh-3">&lt;</span> nums.<span class="sh-5">size</span>(); i<span class="sh-3">++</span>) {
-<a href="#__codelineno-1-11" id="__codelineno-1-11"></a><span class="sh-1">        // 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
-<a href="#__codelineno-1-12" id="__codelineno-1-12"></a>        <span class="sh-3">if</span> (nums[i] <span class="sh-3">&gt;</span> heap.<span class="sh-5">top</span>()) {
-<a href="#__codelineno-1-13" id="__codelineno-1-13"></a>            heap.<span class="sh-5">pop</span>();
-<a href="#__codelineno-1-14" id="__codelineno-1-14"></a>            heap.<span class="sh-5">push</span>(nums[i]);
-<a href="#__codelineno-1-15" id="__codelineno-1-15"></a>        }
-<a href="#__codelineno-1-16" id="__codelineno-1-16"></a>    }
-<a href="#__codelineno-1-17" id="__codelineno-1-17"></a>    <span class="sh-3">return</span> heap;
-<a href="#__codelineno-1-18" id="__codelineno-1-18"></a>}</code></pre></div>
+<a href="#__codelineno-1-5" id="__codelineno-1-5"></a>    <span class="sh-3">if</span> (k <span class="sh-3">==</span> <span class="sh-2">0</span>)
+<a href="#__codelineno-1-6" id="__codelineno-1-6"></a>        <span class="sh-3">return</span> heap;
+<a href="#__codelineno-1-7" id="__codelineno-1-7"></a><span class="sh-1">    // 将数组的前 k 个元素入堆</span>
+<a href="#__codelineno-1-8" id="__codelineno-1-8"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> k; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-1-9" id="__codelineno-1-9"></a>        heap.<span class="sh-5">push</span>(nums[i]);
+<a href="#__codelineno-1-10" id="__codelineno-1-10"></a>    }
+<a href="#__codelineno-1-11" id="__codelineno-1-11"></a><span class="sh-1">    // 从第 k+1 个元素开始，保持堆的长度为 k</span>
+<a href="#__codelineno-1-12" id="__codelineno-1-12"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> k; i <span class="sh-3">&lt;</span> nums.<span class="sh-5">size</span>(); i<span class="sh-3">++</span>) {
+<a href="#__codelineno-1-13" id="__codelineno-1-13"></a><span class="sh-1">        // 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
+<a href="#__codelineno-1-14" id="__codelineno-1-14"></a>        <span class="sh-3">if</span> (nums[i] <span class="sh-3">&gt;</span> heap.<span class="sh-5">top</span>()) {
+<a href="#__codelineno-1-15" id="__codelineno-1-15"></a>            heap.<span class="sh-5">pop</span>();
+<a href="#__codelineno-1-16" id="__codelineno-1-16"></a>            heap.<span class="sh-5">push</span>(nums[i]);
+<a href="#__codelineno-1-17" id="__codelineno-1-17"></a>        }
+<a href="#__codelineno-1-18" id="__codelineno-1-18"></a>    }
+<a href="#__codelineno-1-19" id="__codelineno-1-19"></a>    <span class="sh-3">return</span> heap;
+<a href="#__codelineno-1-20" id="__codelineno-1-20"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">top_k.java</span><pre><code class="language-java"><a href="#__codelineno-2-1" id="__codelineno-2-1"></a><span class="sh-1">/* 基于堆查找数组中最大的 k 个元素 */</span>
 <a href="#__codelineno-2-2" id="__codelineno-2-2"></a>Queue<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> <span class="sh-5">topKHeap</span>(<span class="sh-3">int</span>[] nums, <span class="sh-3">int</span> k) {
 <a href="#__codelineno-2-3" id="__codelineno-2-3"></a>    <span class="sh-1">// 初始化小顶堆</span>
 <a href="#__codelineno-2-4" id="__codelineno-2-4"></a>    Queue<span class="sh-4">&lt;</span><span class="sh-3">Integer</span><span class="sh-4">&gt; </span>heap<span class="sh-4"> </span><span class="sh-3">=</span> <span class="sh-3">new</span> PriorityQueue&lt;<span class="sh-3">Integer</span>&gt;();
-<a href="#__codelineno-2-5" id="__codelineno-2-5"></a>    <span class="sh-1">// 将数组的前 k 个元素入堆</span>
-<a href="#__codelineno-2-6" id="__codelineno-2-6"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span><span class="sh-4"> </span>i<span class="sh-4"> </span><span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> k; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-2-7" id="__codelineno-2-7"></a>        heap.<span class="sh-5">offer</span>(nums[i]);
-<a href="#__codelineno-2-8" id="__codelineno-2-8"></a>    }
-<a href="#__codelineno-2-9" id="__codelineno-2-9"></a>    <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
-<a href="#__codelineno-2-10" id="__codelineno-2-10"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span><span class="sh-4"> </span>i<span class="sh-4"> </span><span class="sh-3">=</span> k; i <span class="sh-3">&lt;</span> nums.length; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-2-11" id="__codelineno-2-11"></a>        <span class="sh-1">// 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
-<a href="#__codelineno-2-12" id="__codelineno-2-12"></a>        <span class="sh-3">if</span> (nums[i] <span class="sh-3">&gt;</span> heap.<span class="sh-5">peek</span>()) {
-<a href="#__codelineno-2-13" id="__codelineno-2-13"></a>            heap.<span class="sh-5">poll</span>();
-<a href="#__codelineno-2-14" id="__codelineno-2-14"></a>            heap.<span class="sh-5">offer</span>(nums[i]);
-<a href="#__codelineno-2-15" id="__codelineno-2-15"></a>        }
-<a href="#__codelineno-2-16" id="__codelineno-2-16"></a>    }
-<a href="#__codelineno-2-17" id="__codelineno-2-17"></a>    <span class="sh-3">return</span> heap;
-<a href="#__codelineno-2-18" id="__codelineno-2-18"></a>}</code></pre></div>
+<a href="#__codelineno-2-5" id="__codelineno-2-5"></a>    <span class="sh-3">if</span> (k <span class="sh-3">==</span> <span class="sh-2">0</span>)
+<a href="#__codelineno-2-6" id="__codelineno-2-6"></a>        <span class="sh-3">return</span> heap;
+<a href="#__codelineno-2-7" id="__codelineno-2-7"></a>    <span class="sh-1">// 将数组的前 k 个元素入堆</span>
+<a href="#__codelineno-2-8" id="__codelineno-2-8"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span><span class="sh-4"> </span>i<span class="sh-4"> </span><span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> k; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-2-9" id="__codelineno-2-9"></a>        heap.<span class="sh-5">offer</span>(nums[i]);
+<a href="#__codelineno-2-10" id="__codelineno-2-10"></a>    }
+<a href="#__codelineno-2-11" id="__codelineno-2-11"></a>    <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
+<a href="#__codelineno-2-12" id="__codelineno-2-12"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span><span class="sh-4"> </span>i<span class="sh-4"> </span><span class="sh-3">=</span> k; i <span class="sh-3">&lt;</span> nums.length; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-2-13" id="__codelineno-2-13"></a>        <span class="sh-1">// 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
+<a href="#__codelineno-2-14" id="__codelineno-2-14"></a>        <span class="sh-3">if</span> (nums[i] <span class="sh-3">&gt;</span> heap.<span class="sh-5">peek</span>()) {
+<a href="#__codelineno-2-15" id="__codelineno-2-15"></a>            heap.<span class="sh-5">poll</span>();
+<a href="#__codelineno-2-16" id="__codelineno-2-16"></a>            heap.<span class="sh-5">offer</span>(nums[i]);
+<a href="#__codelineno-2-17" id="__codelineno-2-17"></a>        }
+<a href="#__codelineno-2-18" id="__codelineno-2-18"></a>    }
+<a href="#__codelineno-2-19" id="__codelineno-2-19"></a>    <span class="sh-3">return</span> heap;
+<a href="#__codelineno-2-20" id="__codelineno-2-20"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">top_k.cs</span><pre><code class="language-csharp"><a href="#__codelineno-3-1" id="__codelineno-3-1"></a><span class="sh-1">/* 基于堆查找数组中最大的 k 个元素 */</span>
 <a href="#__codelineno-3-2" id="__codelineno-3-2"></a><span class="sh-4">PriorityQueue</span>&lt;<span class="sh-3">int</span>, <span class="sh-3">int</span>&gt; <span class="sh-5">TopKHeap</span>(<span class="sh-3">int</span>[] <span class="sh-4">nums</span>, <span class="sh-3">int</span> <span class="sh-4">k</span>) {
 <a href="#__codelineno-3-3" id="__codelineno-3-3"></a><span class="sh-1">    // 初始化小顶堆</span>
 <a href="#__codelineno-3-4" id="__codelineno-3-4"></a>    <span class="sh-4">PriorityQueue</span>&lt;<span class="sh-3">int</span>, <span class="sh-3">int</span>&gt; <span class="sh-4">heap</span> <span class="sh-3">=</span> <span class="sh-3">new</span>();
-<a href="#__codelineno-3-5" id="__codelineno-3-5"></a><span class="sh-1">    // 将数组的前 k 个元素入堆</span>
-<a href="#__codelineno-3-6" id="__codelineno-3-6"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> <span class="sh-4">i</span> <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> k; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-3-7" id="__codelineno-3-7"></a>        heap.<span class="sh-5">Enqueue</span>(nums[i], nums[i]);
-<a href="#__codelineno-3-8" id="__codelineno-3-8"></a>    }
-<a href="#__codelineno-3-9" id="__codelineno-3-9"></a><span class="sh-1">    // 从第 k+1 个元素开始，保持堆的长度为 k</span>
-<a href="#__codelineno-3-10" id="__codelineno-3-10"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> <span class="sh-4">i</span> <span class="sh-3">=</span> k; i <span class="sh-3">&lt;</span> nums.Length; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-3-11" id="__codelineno-3-11"></a><span class="sh-1">        // 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
-<a href="#__codelineno-3-12" id="__codelineno-3-12"></a>        <span class="sh-3">if</span> (nums[i] <span class="sh-3">&gt;</span> heap.<span class="sh-5">Peek</span>()) {
-<a href="#__codelineno-3-13" id="__codelineno-3-13"></a>            heap.<span class="sh-5">Dequeue</span>();
-<a href="#__codelineno-3-14" id="__codelineno-3-14"></a>            heap.<span class="sh-5">Enqueue</span>(nums[i], nums[i]);
-<a href="#__codelineno-3-15" id="__codelineno-3-15"></a>        }
-<a href="#__codelineno-3-16" id="__codelineno-3-16"></a>    }
-<a href="#__codelineno-3-17" id="__codelineno-3-17"></a>    <span class="sh-3">return</span> heap;
-<a href="#__codelineno-3-18" id="__codelineno-3-18"></a>}</code></pre></div>
+<a href="#__codelineno-3-5" id="__codelineno-3-5"></a>    <span class="sh-3">if</span> (k <span class="sh-3">==</span> <span class="sh-2">0</span>) <span class="sh-3">return</span> heap;
+<a href="#__codelineno-3-6" id="__codelineno-3-6"></a><span class="sh-1">    // 将数组的前 k 个元素入堆</span>
+<a href="#__codelineno-3-7" id="__codelineno-3-7"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> <span class="sh-4">i</span> <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> k; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-3-8" id="__codelineno-3-8"></a>        heap.<span class="sh-5">Enqueue</span>(nums[i], nums[i]);
+<a href="#__codelineno-3-9" id="__codelineno-3-9"></a>    }
+<a href="#__codelineno-3-10" id="__codelineno-3-10"></a><span class="sh-1">    // 从第 k+1 个元素开始，保持堆的长度为 k</span>
+<a href="#__codelineno-3-11" id="__codelineno-3-11"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> <span class="sh-4">i</span> <span class="sh-3">=</span> k; i <span class="sh-3">&lt;</span> nums.Length; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-3-12" id="__codelineno-3-12"></a><span class="sh-1">        // 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
+<a href="#__codelineno-3-13" id="__codelineno-3-13"></a>        <span class="sh-3">if</span> (nums[i] <span class="sh-3">&gt;</span> heap.<span class="sh-5">Peek</span>()) {
+<a href="#__codelineno-3-14" id="__codelineno-3-14"></a>            heap.<span class="sh-5">Dequeue</span>();
+<a href="#__codelineno-3-15" id="__codelineno-3-15"></a>            heap.<span class="sh-5">Enqueue</span>(nums[i], nums[i]);
+<a href="#__codelineno-3-16" id="__codelineno-3-16"></a>        }
+<a href="#__codelineno-3-17" id="__codelineno-3-17"></a>    }
+<a href="#__codelineno-3-18" id="__codelineno-3-18"></a>    <span class="sh-3">return</span> heap;
+<a href="#__codelineno-3-19" id="__codelineno-3-19"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">top_k.go</span><pre><code class="language-go"><a href="#__codelineno-4-1" id="__codelineno-4-1"></a><span class="sh-1">/* 基于堆查找数组中最大的 k 个元素 */</span>
@@ -2103,36 +2110,42 @@
 <a href="#__codelineno-4-3" id="__codelineno-4-3"></a>    <span class="sh-1">// 初始化小顶堆</span>
 <a href="#__codelineno-4-4" id="__codelineno-4-4"></a>    h <span class="sh-3">:=</span> <span class="sh-3">&amp;</span><span class="sh-4">minHeap</span>{}
 <a href="#__codelineno-4-5" id="__codelineno-4-5"></a>    heap.<span class="sh-5">Init</span>(h)
-<a href="#__codelineno-4-6" id="__codelineno-4-6"></a>    <span class="sh-1">// 将数组的前 k 个元素入堆</span>
-<a href="#__codelineno-4-7" id="__codelineno-4-7"></a>    <span class="sh-3">for</span> i <span class="sh-3">:=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> k; i<span class="sh-3">++</span> {
-<a href="#__codelineno-4-8" id="__codelineno-4-8"></a>        heap.<span class="sh-5">Push</span>(h, nums[i])
-<a href="#__codelineno-4-9" id="__codelineno-4-9"></a>    }
-<a href="#__codelineno-4-10" id="__codelineno-4-10"></a>    <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
-<a href="#__codelineno-4-11" id="__codelineno-4-11"></a>    <span class="sh-3">for</span> i <span class="sh-3">:=</span> k; i <span class="sh-3">&lt;</span> <span class="sh-5">len</span>(nums); i<span class="sh-3">++</span> {
-<a href="#__codelineno-4-12" id="__codelineno-4-12"></a>        <span class="sh-1">// 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
-<a href="#__codelineno-4-13" id="__codelineno-4-13"></a>        <span class="sh-3">if</span> nums[i] <span class="sh-3">&gt;</span> h.<span class="sh-5">Top</span>().(<span class="sh-3">int</span>) {
-<a href="#__codelineno-4-14" id="__codelineno-4-14"></a>            heap.<span class="sh-5">Pop</span>(h)
-<a href="#__codelineno-4-15" id="__codelineno-4-15"></a>            heap.<span class="sh-5">Push</span>(h, nums[i])
-<a href="#__codelineno-4-16" id="__codelineno-4-16"></a>        }
-<a href="#__codelineno-4-17" id="__codelineno-4-17"></a>    }
-<a href="#__codelineno-4-18" id="__codelineno-4-18"></a>    <span class="sh-3">return</span> h
-<a href="#__codelineno-4-19" id="__codelineno-4-19"></a>}</code></pre></div>
+<a href="#__codelineno-4-6" id="__codelineno-4-6"></a>    <span class="sh-3">if</span> k <span class="sh-3">==</span> <span class="sh-2">0</span> {
+<a href="#__codelineno-4-7" id="__codelineno-4-7"></a>        <span class="sh-3">return</span> h
+<a href="#__codelineno-4-8" id="__codelineno-4-8"></a>    }
+<a href="#__codelineno-4-9" id="__codelineno-4-9"></a>    <span class="sh-1">// 将数组的前 k 个元素入堆</span>
+<a href="#__codelineno-4-10" id="__codelineno-4-10"></a>    <span class="sh-3">for</span> i <span class="sh-3">:=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> k; i<span class="sh-3">++</span> {
+<a href="#__codelineno-4-11" id="__codelineno-4-11"></a>        heap.<span class="sh-5">Push</span>(h, nums[i])
+<a href="#__codelineno-4-12" id="__codelineno-4-12"></a>    }
+<a href="#__codelineno-4-13" id="__codelineno-4-13"></a>    <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
+<a href="#__codelineno-4-14" id="__codelineno-4-14"></a>    <span class="sh-3">for</span> i <span class="sh-3">:=</span> k; i <span class="sh-3">&lt;</span> <span class="sh-5">len</span>(nums); i<span class="sh-3">++</span> {
+<a href="#__codelineno-4-15" id="__codelineno-4-15"></a>        <span class="sh-1">// 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
+<a href="#__codelineno-4-16" id="__codelineno-4-16"></a>        <span class="sh-3">if</span> nums[i] <span class="sh-3">&gt;</span> h.<span class="sh-5">Top</span>().(<span class="sh-3">int</span>) {
+<a href="#__codelineno-4-17" id="__codelineno-4-17"></a>            heap.<span class="sh-5">Pop</span>(h)
+<a href="#__codelineno-4-18" id="__codelineno-4-18"></a>            heap.<span class="sh-5">Push</span>(h, nums[i])
+<a href="#__codelineno-4-19" id="__codelineno-4-19"></a>        }
+<a href="#__codelineno-4-20" id="__codelineno-4-20"></a>    }
+<a href="#__codelineno-4-21" id="__codelineno-4-21"></a>    <span class="sh-3">return</span> h
+<a href="#__codelineno-4-22" id="__codelineno-4-22"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">top_k.swift</span><pre><code class="language-swift"><a href="#__codelineno-5-1" id="__codelineno-5-1"></a><span class="sh-1">/* 基于堆查找数组中最大的 k 个元素 */</span>
 <a href="#__codelineno-5-2" id="__codelineno-5-2"></a><span class="sh-3">func</span> <span class="sh-5">topKHeap</span>(<span class="sh-5">nums</span>: [<span class="sh-2">Int</span>], <span class="sh-5">k</span>: <span class="sh-2">Int</span>) <span class="sh-3">-&gt;</span> [<span class="sh-2">Int</span>] {
-<a href="#__codelineno-5-3" id="__codelineno-5-3"></a>    <span class="sh-1">// 初始化一个小顶堆，并将前 k 个元素建堆</span>
-<a href="#__codelineno-5-4" id="__codelineno-5-4"></a>    <span class="sh-3">var</span> heap <span class="sh-3">=</span> <span class="sh-5">Heap</span>(nums.<span class="sh-5">prefix</span>(k))
-<a href="#__codelineno-5-5" id="__codelineno-5-5"></a>    <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
-<a href="#__codelineno-5-6" id="__codelineno-5-6"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> nums.<span class="sh-2">indices</span>.<span class="sh-5">dropFirst</span>(k) {
-<a href="#__codelineno-5-7" id="__codelineno-5-7"></a>        <span class="sh-1">// 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
-<a href="#__codelineno-5-8" id="__codelineno-5-8"></a>        <span class="sh-3">if</span> nums[i] <span class="sh-3">&gt;</span> heap.<span class="sh-5">min</span>()<span class="sh-3">!</span> {
-<a href="#__codelineno-5-9" id="__codelineno-5-9"></a>            <span class="sh-2">_</span> <span class="sh-3">=</span> heap.<span class="sh-5">removeMin</span>()
-<a href="#__codelineno-5-10" id="__codelineno-5-10"></a>            heap.<span class="sh-5">insert</span>(nums[i])
-<a href="#__codelineno-5-11" id="__codelineno-5-11"></a>        }
-<a href="#__codelineno-5-12" id="__codelineno-5-12"></a>    }
-<a href="#__codelineno-5-13" id="__codelineno-5-13"></a>    <span class="sh-3">return</span> heap.unordered
-<a href="#__codelineno-5-14" id="__codelineno-5-14"></a>}</code></pre></div>
+<a href="#__codelineno-5-3" id="__codelineno-5-3"></a>    <span class="sh-3">guard</span> k <span class="sh-3">&gt;</span> <span class="sh-2">0</span> <span class="sh-3">else</span> {
+<a href="#__codelineno-5-4" id="__codelineno-5-4"></a>        <span class="sh-3">return</span> []
+<a href="#__codelineno-5-5" id="__codelineno-5-5"></a>    }
+<a href="#__codelineno-5-6" id="__codelineno-5-6"></a>    <span class="sh-1">// 初始化一个小顶堆，并将前 k 个元素建堆</span>
+<a href="#__codelineno-5-7" id="__codelineno-5-7"></a>    <span class="sh-3">var</span> heap <span class="sh-3">=</span> <span class="sh-5">Heap</span>(nums.<span class="sh-5">prefix</span>(k))
+<a href="#__codelineno-5-8" id="__codelineno-5-8"></a>    <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
+<a href="#__codelineno-5-9" id="__codelineno-5-9"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> nums.<span class="sh-2">indices</span>.<span class="sh-5">dropFirst</span>(k) {
+<a href="#__codelineno-5-10" id="__codelineno-5-10"></a>        <span class="sh-1">// 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
+<a href="#__codelineno-5-11" id="__codelineno-5-11"></a>        <span class="sh-3">if</span> nums[i] <span class="sh-3">&gt;</span> heap.<span class="sh-5">min</span>()<span class="sh-3">!</span> {
+<a href="#__codelineno-5-12" id="__codelineno-5-12"></a>            <span class="sh-2">_</span> <span class="sh-3">=</span> heap.<span class="sh-5">removeMin</span>()
+<a href="#__codelineno-5-13" id="__codelineno-5-13"></a>            heap.<span class="sh-5">insert</span>(nums[i])
+<a href="#__codelineno-5-14" id="__codelineno-5-14"></a>        }
+<a href="#__codelineno-5-15" id="__codelineno-5-15"></a>    }
+<a href="#__codelineno-5-16" id="__codelineno-5-16"></a>    <span class="sh-3">return</span> heap.unordered
+<a href="#__codelineno-5-17" id="__codelineno-5-17"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">top_k.js</span><pre><code class="language-javascript"><a href="#__codelineno-6-1" id="__codelineno-6-1"></a><span class="sh-1">/* 元素入堆 */</span>
@@ -2161,24 +2174,25 @@
 <a href="#__codelineno-6-24" id="__codelineno-6-24"></a>
 <a href="#__codelineno-6-25" id="__codelineno-6-25"></a><span class="sh-1">/* 基于堆查找数组中最大的 k 个元素 */</span>
 <a href="#__codelineno-6-26" id="__codelineno-6-26"></a><span class="sh-3">function</span> <span class="sh-5">topKHeap</span>(<span class="sh-4">nums</span>, <span class="sh-4">k</span>) {
-<a href="#__codelineno-6-27" id="__codelineno-6-27"></a>    <span class="sh-1">// 初始化小顶堆</span>
-<a href="#__codelineno-6-28" id="__codelineno-6-28"></a>    <span class="sh-1">// 请注意：我们将堆中所有元素取反，从而用大顶堆来模拟小顶堆</span>
-<a href="#__codelineno-6-29" id="__codelineno-6-29"></a>    <span class="sh-3">const</span> <span class="sh-2">maxHeap</span> <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">MaxHeap</span>([]);
-<a href="#__codelineno-6-30" id="__codelineno-6-30"></a>    <span class="sh-1">// 将数组的前 k 个元素入堆</span>
-<a href="#__codelineno-6-31" id="__codelineno-6-31"></a>    <span class="sh-3">for</span> (<span class="sh-3">let</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> k; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-6-32" id="__codelineno-6-32"></a>        <span class="sh-5">pushMinHeap</span>(maxHeap, nums[i]);
-<a href="#__codelineno-6-33" id="__codelineno-6-33"></a>    }
-<a href="#__codelineno-6-34" id="__codelineno-6-34"></a>    <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
-<a href="#__codelineno-6-35" id="__codelineno-6-35"></a>    <span class="sh-3">for</span> (<span class="sh-3">let</span> i <span class="sh-3">=</span> k; i <span class="sh-3">&lt;</span> nums.<span class="sh-2">length</span>; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-6-36" id="__codelineno-6-36"></a>        <span class="sh-1">// 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
-<a href="#__codelineno-6-37" id="__codelineno-6-37"></a>        <span class="sh-3">if</span> (nums[i] <span class="sh-3">&gt;</span> <span class="sh-5">peekMinHeap</span>(maxHeap)) {
-<a href="#__codelineno-6-38" id="__codelineno-6-38"></a>            <span class="sh-5">popMinHeap</span>(maxHeap);
-<a href="#__codelineno-6-39" id="__codelineno-6-39"></a>            <span class="sh-5">pushMinHeap</span>(maxHeap, nums[i]);
-<a href="#__codelineno-6-40" id="__codelineno-6-40"></a>        }
-<a href="#__codelineno-6-41" id="__codelineno-6-41"></a>    }
-<a href="#__codelineno-6-42" id="__codelineno-6-42"></a>    <span class="sh-1">// 返回堆中元素</span>
-<a href="#__codelineno-6-43" id="__codelineno-6-43"></a>    <span class="sh-3">return</span> <span class="sh-5">getMinHeap</span>(maxHeap);
-<a href="#__codelineno-6-44" id="__codelineno-6-44"></a>}</code></pre></div>
+<a href="#__codelineno-6-27" id="__codelineno-6-27"></a>    <span class="sh-3">if</span> (k <span class="sh-3">===</span> <span class="sh-2">0</span>) <span class="sh-3">return</span> [];
+<a href="#__codelineno-6-28" id="__codelineno-6-28"></a>    <span class="sh-1">// 初始化小顶堆</span>
+<a href="#__codelineno-6-29" id="__codelineno-6-29"></a>    <span class="sh-1">// 请注意：我们将堆中所有元素取反，从而用大顶堆来模拟小顶堆</span>
+<a href="#__codelineno-6-30" id="__codelineno-6-30"></a>    <span class="sh-3">const</span> <span class="sh-2">maxHeap</span> <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">MaxHeap</span>([]);
+<a href="#__codelineno-6-31" id="__codelineno-6-31"></a>    <span class="sh-1">// 将数组的前 k 个元素入堆</span>
+<a href="#__codelineno-6-32" id="__codelineno-6-32"></a>    <span class="sh-3">for</span> (<span class="sh-3">let</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> k; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-6-33" id="__codelineno-6-33"></a>        <span class="sh-5">pushMinHeap</span>(maxHeap, nums[i]);
+<a href="#__codelineno-6-34" id="__codelineno-6-34"></a>    }
+<a href="#__codelineno-6-35" id="__codelineno-6-35"></a>    <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
+<a href="#__codelineno-6-36" id="__codelineno-6-36"></a>    <span class="sh-3">for</span> (<span class="sh-3">let</span> i <span class="sh-3">=</span> k; i <span class="sh-3">&lt;</span> nums.<span class="sh-2">length</span>; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-6-37" id="__codelineno-6-37"></a>        <span class="sh-1">// 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
+<a href="#__codelineno-6-38" id="__codelineno-6-38"></a>        <span class="sh-3">if</span> (nums[i] <span class="sh-3">&gt;</span> <span class="sh-5">peekMinHeap</span>(maxHeap)) {
+<a href="#__codelineno-6-39" id="__codelineno-6-39"></a>            <span class="sh-5">popMinHeap</span>(maxHeap);
+<a href="#__codelineno-6-40" id="__codelineno-6-40"></a>            <span class="sh-5">pushMinHeap</span>(maxHeap, nums[i]);
+<a href="#__codelineno-6-41" id="__codelineno-6-41"></a>        }
+<a href="#__codelineno-6-42" id="__codelineno-6-42"></a>    }
+<a href="#__codelineno-6-43" id="__codelineno-6-43"></a>    <span class="sh-1">// 返回堆中元素</span>
+<a href="#__codelineno-6-44" id="__codelineno-6-44"></a>    <span class="sh-3">return</span> <span class="sh-5">getMinHeap</span>(maxHeap);
+<a href="#__codelineno-6-45" id="__codelineno-6-45"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">top_k.ts</span><pre><code class="language-typescript"><a href="#__codelineno-7-1" id="__codelineno-7-1"></a><span class="sh-1">/* 元素入堆 */</span>
@@ -2207,173 +2221,184 @@
 <a href="#__codelineno-7-24" id="__codelineno-7-24"></a>
 <a href="#__codelineno-7-25" id="__codelineno-7-25"></a><span class="sh-1">/* 基于堆查找数组中最大的 k 个元素 */</span>
 <a href="#__codelineno-7-26" id="__codelineno-7-26"></a><span class="sh-3">function</span> <span class="sh-5">topKHeap</span>(<span class="sh-4">nums</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">k</span><span class="sh-3">:</span> <span class="sh-2">number</span>)<span class="sh-3">:</span> <span class="sh-2">number</span>[] {
-<a href="#__codelineno-7-27" id="__codelineno-7-27"></a>    <span class="sh-1">// 初始化小顶堆</span>
-<a href="#__codelineno-7-28" id="__codelineno-7-28"></a>    <span class="sh-1">// 请注意：我们将堆中所有元素取反，从而用大顶堆来模拟小顶堆</span>
-<a href="#__codelineno-7-29" id="__codelineno-7-29"></a>    <span class="sh-3">const</span> <span class="sh-2">maxHeap</span> <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">MaxHeap</span>([]);
-<a href="#__codelineno-7-30" id="__codelineno-7-30"></a>    <span class="sh-1">// 将数组的前 k 个元素入堆</span>
-<a href="#__codelineno-7-31" id="__codelineno-7-31"></a>    <span class="sh-3">for</span> (<span class="sh-3">let</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> k; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-7-32" id="__codelineno-7-32"></a>        <span class="sh-5">pushMinHeap</span>(maxHeap, nums[i]);
-<a href="#__codelineno-7-33" id="__codelineno-7-33"></a>    }
-<a href="#__codelineno-7-34" id="__codelineno-7-34"></a>    <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
-<a href="#__codelineno-7-35" id="__codelineno-7-35"></a>    <span class="sh-3">for</span> (<span class="sh-3">let</span> i <span class="sh-3">=</span> k; i <span class="sh-3">&lt;</span> nums.<span class="sh-2">length</span>; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-7-36" id="__codelineno-7-36"></a>        <span class="sh-1">// 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
-<a href="#__codelineno-7-37" id="__codelineno-7-37"></a>        <span class="sh-3">if</span> (nums[i] <span class="sh-3">&gt;</span> <span class="sh-5">peekMinHeap</span>(maxHeap)) {
-<a href="#__codelineno-7-38" id="__codelineno-7-38"></a>            <span class="sh-5">popMinHeap</span>(maxHeap);
-<a href="#__codelineno-7-39" id="__codelineno-7-39"></a>            <span class="sh-5">pushMinHeap</span>(maxHeap, nums[i]);
-<a href="#__codelineno-7-40" id="__codelineno-7-40"></a>        }
-<a href="#__codelineno-7-41" id="__codelineno-7-41"></a>    }
-<a href="#__codelineno-7-42" id="__codelineno-7-42"></a>    <span class="sh-1">// 返回堆中元素</span>
-<a href="#__codelineno-7-43" id="__codelineno-7-43"></a>    <span class="sh-3">return</span> <span class="sh-5">getMinHeap</span>(maxHeap);
-<a href="#__codelineno-7-44" id="__codelineno-7-44"></a>}</code></pre></div>
+<a href="#__codelineno-7-27" id="__codelineno-7-27"></a>    <span class="sh-3">if</span> (k <span class="sh-3">===</span> <span class="sh-2">0</span>) <span class="sh-3">return</span> [];
+<a href="#__codelineno-7-28" id="__codelineno-7-28"></a>    <span class="sh-1">// 初始化小顶堆</span>
+<a href="#__codelineno-7-29" id="__codelineno-7-29"></a>    <span class="sh-1">// 请注意：我们将堆中所有元素取反，从而用大顶堆来模拟小顶堆</span>
+<a href="#__codelineno-7-30" id="__codelineno-7-30"></a>    <span class="sh-3">const</span> <span class="sh-2">maxHeap</span> <span class="sh-3">=</span> <span class="sh-3">new</span> <span class="sh-5">MaxHeap</span>([]);
+<a href="#__codelineno-7-31" id="__codelineno-7-31"></a>    <span class="sh-1">// 将数组的前 k 个元素入堆</span>
+<a href="#__codelineno-7-32" id="__codelineno-7-32"></a>    <span class="sh-3">for</span> (<span class="sh-3">let</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> k; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-7-33" id="__codelineno-7-33"></a>        <span class="sh-5">pushMinHeap</span>(maxHeap, nums[i]);
+<a href="#__codelineno-7-34" id="__codelineno-7-34"></a>    }
+<a href="#__codelineno-7-35" id="__codelineno-7-35"></a>    <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
+<a href="#__codelineno-7-36" id="__codelineno-7-36"></a>    <span class="sh-3">for</span> (<span class="sh-3">let</span> i <span class="sh-3">=</span> k; i <span class="sh-3">&lt;</span> nums.<span class="sh-2">length</span>; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-7-37" id="__codelineno-7-37"></a>        <span class="sh-1">// 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
+<a href="#__codelineno-7-38" id="__codelineno-7-38"></a>        <span class="sh-3">if</span> (nums[i] <span class="sh-3">&gt;</span> <span class="sh-5">peekMinHeap</span>(maxHeap)) {
+<a href="#__codelineno-7-39" id="__codelineno-7-39"></a>            <span class="sh-5">popMinHeap</span>(maxHeap);
+<a href="#__codelineno-7-40" id="__codelineno-7-40"></a>            <span class="sh-5">pushMinHeap</span>(maxHeap, nums[i]);
+<a href="#__codelineno-7-41" id="__codelineno-7-41"></a>        }
+<a href="#__codelineno-7-42" id="__codelineno-7-42"></a>    }
+<a href="#__codelineno-7-43" id="__codelineno-7-43"></a>    <span class="sh-1">// 返回堆中元素</span>
+<a href="#__codelineno-7-44" id="__codelineno-7-44"></a>    <span class="sh-3">return</span> <span class="sh-5">getMinHeap</span>(maxHeap);
+<a href="#__codelineno-7-45" id="__codelineno-7-45"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">top_k.dart</span><pre><code class="language-dart"><a href="#__codelineno-8-1" id="__codelineno-8-1"></a><span class="sh-1">/* 基于堆查找数组中最大的 k 个元素 */</span>
 <a href="#__codelineno-8-2" id="__codelineno-8-2"></a><span class="sh-2">MinHeap</span> <span class="sh-5">topKHeap</span>(<span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; nums, <span class="sh-2">int</span> k) {
 <a href="#__codelineno-8-3" id="__codelineno-8-3"></a>  <span class="sh-1">// 初始化小顶堆，将数组的前 k 个元素入堆</span>
 <a href="#__codelineno-8-4" id="__codelineno-8-4"></a>  <span class="sh-2">MinHeap</span> heap <span class="sh-3">=</span> <span class="sh-2">MinHeap</span>(nums.<span class="sh-5">sublist</span>(<span class="sh-2">0</span>, k));
-<a href="#__codelineno-8-5" id="__codelineno-8-5"></a>  <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
-<a href="#__codelineno-8-6" id="__codelineno-8-6"></a>  <span class="sh-3">for</span> (<span class="sh-2">int</span> i <span class="sh-3">=</span> k; i <span class="sh-3">&lt;</span> nums.length; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-8-7" id="__codelineno-8-7"></a>    <span class="sh-1">// 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
-<a href="#__codelineno-8-8" id="__codelineno-8-8"></a>    <span class="sh-3">if</span> (nums[i] <span class="sh-3">&gt;</span> heap.<span class="sh-5">peek</span>()) {
-<a href="#__codelineno-8-9" id="__codelineno-8-9"></a>      heap.<span class="sh-5">pop</span>();
-<a href="#__codelineno-8-10" id="__codelineno-8-10"></a>      heap.<span class="sh-5">push</span>(nums[i]);
-<a href="#__codelineno-8-11" id="__codelineno-8-11"></a>    }
-<a href="#__codelineno-8-12" id="__codelineno-8-12"></a>  }
-<a href="#__codelineno-8-13" id="__codelineno-8-13"></a>  <span class="sh-3">return</span> heap;
-<a href="#__codelineno-8-14" id="__codelineno-8-14"></a>}</code></pre></div>
+<a href="#__codelineno-8-5" id="__codelineno-8-5"></a>  <span class="sh-3">if</span> (k <span class="sh-3">==</span> <span class="sh-2">0</span>) <span class="sh-3">return</span> heap;
+<a href="#__codelineno-8-6" id="__codelineno-8-6"></a>  <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
+<a href="#__codelineno-8-7" id="__codelineno-8-7"></a>  <span class="sh-3">for</span> (<span class="sh-2">int</span> i <span class="sh-3">=</span> k; i <span class="sh-3">&lt;</span> nums.length; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-8-8" id="__codelineno-8-8"></a>    <span class="sh-1">// 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
+<a href="#__codelineno-8-9" id="__codelineno-8-9"></a>    <span class="sh-3">if</span> (nums[i] <span class="sh-3">&gt;</span> heap.<span class="sh-5">peek</span>()) {
+<a href="#__codelineno-8-10" id="__codelineno-8-10"></a>      heap.<span class="sh-5">pop</span>();
+<a href="#__codelineno-8-11" id="__codelineno-8-11"></a>      heap.<span class="sh-5">push</span>(nums[i]);
+<a href="#__codelineno-8-12" id="__codelineno-8-12"></a>    }
+<a href="#__codelineno-8-13" id="__codelineno-8-13"></a>  }
+<a href="#__codelineno-8-14" id="__codelineno-8-14"></a>  <span class="sh-3">return</span> heap;
+<a href="#__codelineno-8-15" id="__codelineno-8-15"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">top_k.rs</span><pre><code class="language-rust"><a href="#__codelineno-9-1" id="__codelineno-9-1"></a><span class="sh-1">/* 基于堆查找数组中最大的 k 个元素 */</span>
 <a href="#__codelineno-9-2" id="__codelineno-9-2"></a><span class="sh-3">fn</span> <span class="sh-5">top_k_heap</span>(nums<span class="sh-3">:</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, k<span class="sh-3">:</span> <span class="sh-3">usize</span>) <span class="sh-3">-&gt;</span> <span class="sh-4">BinaryHeap</span>&lt;<span class="sh-4">Reverse</span>&lt;<span class="sh-3">i32</span>&gt;&gt; {
 <a href="#__codelineno-9-3" id="__codelineno-9-3"></a>    <span class="sh-1">// BinaryHeap 是大顶堆，使用 Reverse 将元素取反，从而实现小顶堆</span>
 <a href="#__codelineno-9-4" id="__codelineno-9-4"></a>    <span class="sh-3">let</span> <span class="sh-3">mut</span> heap <span class="sh-3">=</span> <span class="sh-4">BinaryHeap</span><span class="sh-3">::</span>&lt;<span class="sh-4">Reverse</span>&lt;<span class="sh-3">i32</span>&gt;&gt;<span class="sh-3">::</span><span class="sh-5">new</span>();
-<a href="#__codelineno-9-5" id="__codelineno-9-5"></a>    <span class="sh-1">// 将数组的前 k 个元素入堆</span>
-<a href="#__codelineno-9-6" id="__codelineno-9-6"></a>    <span class="sh-3">for</span> <span class="sh-3">&amp;</span>num <span class="sh-3">in</span> nums<span class="sh-3">.</span><span class="sh-5">iter</span>()<span class="sh-3">.</span><span class="sh-5">take</span>(k) {
-<a href="#__codelineno-9-7" id="__codelineno-9-7"></a>        heap<span class="sh-3">.</span><span class="sh-5">push</span>(<span class="sh-5">Reverse</span>(num));
-<a href="#__codelineno-9-8" id="__codelineno-9-8"></a>    }
-<a href="#__codelineno-9-9" id="__codelineno-9-9"></a>    <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
-<a href="#__codelineno-9-10" id="__codelineno-9-10"></a>    <span class="sh-3">for</span> <span class="sh-3">&amp;</span>num <span class="sh-3">in</span> nums<span class="sh-3">.</span><span class="sh-5">iter</span>()<span class="sh-3">.</span><span class="sh-5">skip</span>(k) {
-<a href="#__codelineno-9-11" id="__codelineno-9-11"></a>        <span class="sh-1">// 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
-<a href="#__codelineno-9-12" id="__codelineno-9-12"></a>        <span class="sh-3">if</span> num <span class="sh-3">&gt;</span> heap<span class="sh-3">.</span><span class="sh-5">peek</span>()<span class="sh-3">.</span><span class="sh-5">unwrap</span>()<span class="sh-3">.</span><span class="sh-2">0</span> {
-<a href="#__codelineno-9-13" id="__codelineno-9-13"></a>            heap<span class="sh-3">.</span><span class="sh-5">pop</span>();
-<a href="#__codelineno-9-14" id="__codelineno-9-14"></a>            heap<span class="sh-3">.</span><span class="sh-5">push</span>(<span class="sh-5">Reverse</span>(num));
-<a href="#__codelineno-9-15" id="__codelineno-9-15"></a>        }
-<a href="#__codelineno-9-16" id="__codelineno-9-16"></a>    }
-<a href="#__codelineno-9-17" id="__codelineno-9-17"></a>    heap
-<a href="#__codelineno-9-18" id="__codelineno-9-18"></a>}</code></pre></div>
+<a href="#__codelineno-9-5" id="__codelineno-9-5"></a>    <span class="sh-3">if</span> k <span class="sh-3">==</span> <span class="sh-2">0</span> {
+<a href="#__codelineno-9-6" id="__codelineno-9-6"></a>        <span class="sh-3">return</span> heap;
+<a href="#__codelineno-9-7" id="__codelineno-9-7"></a>    }
+<a href="#__codelineno-9-8" id="__codelineno-9-8"></a>    <span class="sh-1">// 将数组的前 k 个元素入堆</span>
+<a href="#__codelineno-9-9" id="__codelineno-9-9"></a>    <span class="sh-3">for</span> <span class="sh-3">&amp;</span>num <span class="sh-3">in</span> nums<span class="sh-3">.</span><span class="sh-5">iter</span>()<span class="sh-3">.</span><span class="sh-5">take</span>(k) {
+<a href="#__codelineno-9-10" id="__codelineno-9-10"></a>        heap<span class="sh-3">.</span><span class="sh-5">push</span>(<span class="sh-5">Reverse</span>(num));
+<a href="#__codelineno-9-11" id="__codelineno-9-11"></a>    }
+<a href="#__codelineno-9-12" id="__codelineno-9-12"></a>    <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
+<a href="#__codelineno-9-13" id="__codelineno-9-13"></a>    <span class="sh-3">for</span> <span class="sh-3">&amp;</span>num <span class="sh-3">in</span> nums<span class="sh-3">.</span><span class="sh-5">iter</span>()<span class="sh-3">.</span><span class="sh-5">skip</span>(k) {
+<a href="#__codelineno-9-14" id="__codelineno-9-14"></a>        <span class="sh-1">// 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
+<a href="#__codelineno-9-15" id="__codelineno-9-15"></a>        <span class="sh-3">if</span> num <span class="sh-3">&gt;</span> heap<span class="sh-3">.</span><span class="sh-5">peek</span>()<span class="sh-3">.</span><span class="sh-5">unwrap</span>()<span class="sh-3">.</span><span class="sh-2">0</span> {
+<a href="#__codelineno-9-16" id="__codelineno-9-16"></a>            heap<span class="sh-3">.</span><span class="sh-5">pop</span>();
+<a href="#__codelineno-9-17" id="__codelineno-9-17"></a>            heap<span class="sh-3">.</span><span class="sh-5">push</span>(<span class="sh-5">Reverse</span>(num));
+<a href="#__codelineno-9-18" id="__codelineno-9-18"></a>        }
+<a href="#__codelineno-9-19" id="__codelineno-9-19"></a>    }
+<a href="#__codelineno-9-20" id="__codelineno-9-20"></a>    heap
+<a href="#__codelineno-9-21" id="__codelineno-9-21"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">top_k.c</span><pre><code class="language-c"><a href="#__codelineno-10-1" id="__codelineno-10-1"></a><span class="sh-1">/* 元素入堆 */</span>
-<a href="#__codelineno-10-2" id="__codelineno-10-2"></a><span class="sh-3">void</span> <span class="sh-5">pushMinHeap</span>(MaxHeap <span class="sh-3">*</span><span class="sh-4">maxHeap</span>, <span class="sh-3">int</span> <span class="sh-4">val</span>) {
-<a href="#__codelineno-10-3" id="__codelineno-10-3"></a>    <span class="sh-1">// 元素取反</span>
-<a href="#__codelineno-10-4" id="__codelineno-10-4"></a>    <span class="sh-5">push</span>(maxHeap, <span class="sh-3">-</span>val);
-<a href="#__codelineno-10-5" id="__codelineno-10-5"></a>}
-<a href="#__codelineno-10-6" id="__codelineno-10-6"></a>
-<a href="#__codelineno-10-7" id="__codelineno-10-7"></a><span class="sh-1">/* 元素出堆 */</span>
-<a href="#__codelineno-10-8" id="__codelineno-10-8"></a><span class="sh-3">int</span> <span class="sh-5">popMinHeap</span>(MaxHeap <span class="sh-3">*</span><span class="sh-4">maxHeap</span>) {
-<a href="#__codelineno-10-9" id="__codelineno-10-9"></a>    <span class="sh-1">// 元素取反</span>
-<a href="#__codelineno-10-10" id="__codelineno-10-10"></a>    <span class="sh-3">return</span> <span class="sh-3">-</span><span class="sh-5">pop</span>(maxHeap);
-<a href="#__codelineno-10-11" id="__codelineno-10-11"></a>}
-<a href="#__codelineno-10-12" id="__codelineno-10-12"></a>
-<a href="#__codelineno-10-13" id="__codelineno-10-13"></a><span class="sh-1">/* 访问堆顶元素 */</span>
-<a href="#__codelineno-10-14" id="__codelineno-10-14"></a><span class="sh-3">int</span> <span class="sh-5">peekMinHeap</span>(MaxHeap <span class="sh-3">*</span><span class="sh-4">maxHeap</span>) {
-<a href="#__codelineno-10-15" id="__codelineno-10-15"></a>    <span class="sh-1">// 元素取反</span>
-<a href="#__codelineno-10-16" id="__codelineno-10-16"></a>    <span class="sh-3">return</span> <span class="sh-3">-</span><span class="sh-5">peek</span>(maxHeap);
-<a href="#__codelineno-10-17" id="__codelineno-10-17"></a>}
-<a href="#__codelineno-10-18" id="__codelineno-10-18"></a>
-<a href="#__codelineno-10-19" id="__codelineno-10-19"></a><span class="sh-1">/* 取出堆中元素 */</span>
-<a href="#__codelineno-10-20" id="__codelineno-10-20"></a><span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-5">getMinHeap</span>(MaxHeap <span class="sh-3">*</span><span class="sh-4">maxHeap</span>) {
-<a href="#__codelineno-10-21" id="__codelineno-10-21"></a>    <span class="sh-1">// 将堆中所有元素取反并存入 res 数组</span>
-<a href="#__codelineno-10-22" id="__codelineno-10-22"></a>    <span class="sh-3">int</span> <span class="sh-3">*</span>res <span class="sh-3">=</span> (<span class="sh-3">int</span> <span class="sh-3">*</span>)<span class="sh-5">malloc</span>(maxHeap-&gt;size <span class="sh-3">*</span> <span class="sh-3">sizeof</span>(<span class="sh-3">int</span>));
-<a href="#__codelineno-10-23" id="__codelineno-10-23"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> maxHeap-&gt;size; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-10-24" id="__codelineno-10-24"></a>        <span class="sh-4">res</span>[i] <span class="sh-3">=</span> <span class="sh-3">-</span>maxHeap-&gt;data[i];
-<a href="#__codelineno-10-25" id="__codelineno-10-25"></a>    }
-<a href="#__codelineno-10-26" id="__codelineno-10-26"></a>    <span class="sh-3">return</span> res;
-<a href="#__codelineno-10-27" id="__codelineno-10-27"></a>}
-<a href="#__codelineno-10-28" id="__codelineno-10-28"></a>
-<a href="#__codelineno-10-29" id="__codelineno-10-29"></a><span class="sh-1">/* 基于堆查找数组中最大的 k 个元素的函数 */</span>
-<a href="#__codelineno-10-30" id="__codelineno-10-30"></a><span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-5">topKHeap</span>(<span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">nums</span>, <span class="sh-3">int</span> <span class="sh-4">sizeNums</span>, <span class="sh-3">int</span> <span class="sh-4">k</span>) {
-<a href="#__codelineno-10-31" id="__codelineno-10-31"></a>    <span class="sh-1">// 初始化小顶堆</span>
-<a href="#__codelineno-10-32" id="__codelineno-10-32"></a>    <span class="sh-1">// 请注意：我们将堆中所有元素取反，从而用大顶堆来模拟小顶堆</span>
-<a href="#__codelineno-10-33" id="__codelineno-10-33"></a>    <span class="sh-3">int</span> <span class="sh-3">*</span>empty <span class="sh-3">=</span> (<span class="sh-3">int</span> <span class="sh-3">*</span>)<span class="sh-5">malloc</span>(<span class="sh-2">0</span>);
-<a href="#__codelineno-10-34" id="__codelineno-10-34"></a>    MaxHeap <span class="sh-3">*</span>maxHeap <span class="sh-3">=</span> <span class="sh-5">newMaxHeap</span>(empty, <span class="sh-2">0</span>);
-<a href="#__codelineno-10-35" id="__codelineno-10-35"></a>    <span class="sh-1">// 将数组的前 k 个元素入堆</span>
-<a href="#__codelineno-10-36" id="__codelineno-10-36"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> k; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-10-37" id="__codelineno-10-37"></a>        <span class="sh-5">pushMinHeap</span>(maxHeap, <span class="sh-4">nums</span>[i]);
-<a href="#__codelineno-10-38" id="__codelineno-10-38"></a>    }
-<a href="#__codelineno-10-39" id="__codelineno-10-39"></a>    <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
-<a href="#__codelineno-10-40" id="__codelineno-10-40"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> k; i <span class="sh-3">&lt;</span> sizeNums; i<span class="sh-3">++</span>) {
-<a href="#__codelineno-10-41" id="__codelineno-10-41"></a>        <span class="sh-1">// 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
-<a href="#__codelineno-10-42" id="__codelineno-10-42"></a>        <span class="sh-3">if</span> (<span class="sh-4">nums</span>[i] <span class="sh-3">&gt;</span> <span class="sh-5">peekMinHeap</span>(maxHeap)) {
-<a href="#__codelineno-10-43" id="__codelineno-10-43"></a>            <span class="sh-5">popMinHeap</span>(maxHeap);
-<a href="#__codelineno-10-44" id="__codelineno-10-44"></a>            <span class="sh-5">pushMinHeap</span>(maxHeap, <span class="sh-4">nums</span>[i]);
-<a href="#__codelineno-10-45" id="__codelineno-10-45"></a>        }
-<a href="#__codelineno-10-46" id="__codelineno-10-46"></a>    }
-<a href="#__codelineno-10-47" id="__codelineno-10-47"></a>    <span class="sh-3">int</span> <span class="sh-3">*</span>res <span class="sh-3">=</span> <span class="sh-5">getMinHeap</span>(maxHeap);
-<a href="#__codelineno-10-48" id="__codelineno-10-48"></a>    <span class="sh-1">// 释放内存</span>
-<a href="#__codelineno-10-49" id="__codelineno-10-49"></a>    <span class="sh-5">delMaxHeap</span>(maxHeap);
-<a href="#__codelineno-10-50" id="__codelineno-10-50"></a>    <span class="sh-3">return</span> res;
-<a href="#__codelineno-10-51" id="__codelineno-10-51"></a>}</code></pre></div>
+<div class="highlight"><span class="filename">top_k.c</span><pre><code class="language-c"><a href="#__codelineno-10-1" id="__codelineno-10-1"></a><span class="sh-1">/* 从节点 i 开始，从顶至底堆化 */</span>
+<a href="#__codelineno-10-2" id="__codelineno-10-2"></a><span class="sh-3">void</span> <span class="sh-5">siftDownMin</span>(<span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">heap</span>, <span class="sh-3">int</span> <span class="sh-4">size</span>, <span class="sh-3">int</span> <span class="sh-4">i</span>) {
+<a href="#__codelineno-10-3" id="__codelineno-10-3"></a>    <span class="sh-3">while</span> (i <span class="sh-3">&lt;</span> size <span class="sh-3">/</span> <span class="sh-2">2</span>) {
+<a href="#__codelineno-10-4" id="__codelineno-10-4"></a>        <span class="sh-1">// 选出值较小的子节点</span>
+<a href="#__codelineno-10-5" id="__codelineno-10-5"></a>        <span class="sh-3">int</span> child <span class="sh-3">=</span> <span class="sh-2">2</span> <span class="sh-3">*</span> i <span class="sh-3">+</span> <span class="sh-2">1</span>;
+<a href="#__codelineno-10-6" id="__codelineno-10-6"></a>        <span class="sh-3">if</span> (child <span class="sh-3">+</span> <span class="sh-2">1</span> <span class="sh-3">&lt;</span> size <span class="sh-3">&amp;&amp;</span> <span class="sh-4">heap</span>[child <span class="sh-3">+</span> <span class="sh-2">1</span>] <span class="sh-3">&lt;</span> <span class="sh-4">heap</span>[child])
+<a href="#__codelineno-10-7" id="__codelineno-10-7"></a>            child<span class="sh-3">++</span>;
+<a href="#__codelineno-10-8" id="__codelineno-10-8"></a>        <span class="sh-3">if</span> (<span class="sh-4">heap</span>[i] <span class="sh-3">&lt;=</span> <span class="sh-4">heap</span>[child])
+<a href="#__codelineno-10-9" id="__codelineno-10-9"></a>            <span class="sh-3">break</span>;
+<a href="#__codelineno-10-10" id="__codelineno-10-10"></a>        <span class="sh-3">int</span> temp <span class="sh-3">=</span> <span class="sh-4">heap</span>[i];
+<a href="#__codelineno-10-11" id="__codelineno-10-11"></a>        <span class="sh-4">heap</span>[i] <span class="sh-3">=</span> <span class="sh-4">heap</span>[child];
+<a href="#__codelineno-10-12" id="__codelineno-10-12"></a>        <span class="sh-4">heap</span>[child] <span class="sh-3">=</span> temp;
+<a href="#__codelineno-10-13" id="__codelineno-10-13"></a>        i <span class="sh-3">=</span> child;
+<a href="#__codelineno-10-14" id="__codelineno-10-14"></a>    }
+<a href="#__codelineno-10-15" id="__codelineno-10-15"></a>}
+<a href="#__codelineno-10-16" id="__codelineno-10-16"></a>
+<a href="#__codelineno-10-17" id="__codelineno-10-17"></a><span class="sh-1">/* 基于堆查找数组中最大的 k 个元素的函数 */</span>
+<a href="#__codelineno-10-18" id="__codelineno-10-18"></a><span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-5">topKHeap</span>(<span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">nums</span>, <span class="sh-3">int</span> <span class="sh-4">sizeNums</span>, <span class="sh-3">int</span> <span class="sh-4">k</span>) {
+<a href="#__codelineno-10-19" id="__codelineno-10-19"></a>    <span class="sh-3">if</span> (k <span class="sh-3">==</span> <span class="sh-2">0</span>)
+<a href="#__codelineno-10-20" id="__codelineno-10-20"></a>        <span class="sh-3">return</span> <span class="sh-2">NULL</span>;
+<a href="#__codelineno-10-21" id="__codelineno-10-21"></a>    <span class="sh-1">// 用前 k 个元素构建小顶堆</span>
+<a href="#__codelineno-10-22" id="__codelineno-10-22"></a>    <span class="sh-3">int</span> <span class="sh-3">*</span>heap <span class="sh-3">=</span> <span class="sh-5">malloc</span>(k <span class="sh-3">*</span> <span class="sh-3">sizeof</span>(<span class="sh-3">int</span>));
+<a href="#__codelineno-10-23" id="__codelineno-10-23"></a>    <span class="sh-3">if</span> (heap <span class="sh-3">==</span> <span class="sh-2">NULL</span>)
+<a href="#__codelineno-10-24" id="__codelineno-10-24"></a>        <span class="sh-5">exit</span>(EXIT_FAILURE);
+<a href="#__codelineno-10-25" id="__codelineno-10-25"></a>    <span class="sh-5">memcpy</span>(heap, nums, k <span class="sh-3">*</span> <span class="sh-3">sizeof</span>(<span class="sh-3">int</span>));
+<a href="#__codelineno-10-26" id="__codelineno-10-26"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> k <span class="sh-3">/</span> <span class="sh-2">2</span> <span class="sh-3">-</span> <span class="sh-2">1</span>; i <span class="sh-3">&gt;=</span> <span class="sh-2">0</span>; i<span class="sh-3">--</span>) {
+<a href="#__codelineno-10-27" id="__codelineno-10-27"></a>        <span class="sh-5">siftDownMin</span>(heap, k, i);
+<a href="#__codelineno-10-28" id="__codelineno-10-28"></a>    }
+<a href="#__codelineno-10-29" id="__codelineno-10-29"></a>    <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
+<a href="#__codelineno-10-30" id="__codelineno-10-30"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> k; i <span class="sh-3">&lt;</span> sizeNums; i<span class="sh-3">++</span>) {
+<a href="#__codelineno-10-31" id="__codelineno-10-31"></a>        <span class="sh-1">// 若当前元素大于堆顶元素，则替换堆顶并向下堆化</span>
+<a href="#__codelineno-10-32" id="__codelineno-10-32"></a>        <span class="sh-3">if</span> (<span class="sh-4">nums</span>[i] <span class="sh-3">&gt;</span> <span class="sh-4">heap</span>[<span class="sh-2">0</span>]) {
+<a href="#__codelineno-10-33" id="__codelineno-10-33"></a>            <span class="sh-4">heap</span>[<span class="sh-2">0</span>] <span class="sh-3">=</span> <span class="sh-4">nums</span>[i];
+<a href="#__codelineno-10-34" id="__codelineno-10-34"></a>            <span class="sh-5">siftDownMin</span>(heap, k, <span class="sh-2">0</span>);
+<a href="#__codelineno-10-35" id="__codelineno-10-35"></a>        }
+<a href="#__codelineno-10-36" id="__codelineno-10-36"></a>    }
+<a href="#__codelineno-10-37" id="__codelineno-10-37"></a>    <span class="sh-3">return</span> heap;
+<a href="#__codelineno-10-38" id="__codelineno-10-38"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">top_k.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-11-1" id="__codelineno-11-1"></a><span class="sh-1">/* 基于堆查找数组中最大的 k 个元素 */</span>
 <a href="#__codelineno-11-2" id="__codelineno-11-2"></a><span class="sh-3">fun</span> <span class="sh-5">topKHeap</span>(nums: <span class="sh-4">IntArray</span>, k: <span class="sh-4">Int</span>): <span class="sh-4">Queue</span>&lt;<span class="sh-4">Int</span>&gt; {
 <a href="#__codelineno-11-3" id="__codelineno-11-3"></a>    <span class="sh-1">// 初始化小顶堆</span>
 <a href="#__codelineno-11-4" id="__codelineno-11-4"></a>    <span class="sh-3">val</span> heap <span class="sh-3">=</span> <span class="sh-5">PriorityQueue</span>&lt;<span class="sh-4">Int</span>&gt;()
-<a href="#__codelineno-11-5" id="__codelineno-11-5"></a>    <span class="sh-1">// 将数组的前 k 个元素入堆</span>
-<a href="#__codelineno-11-6" id="__codelineno-11-6"></a>    <span class="sh-3">for</span> (i <span class="sh-3">in</span> <span class="sh-2">0</span><span class="sh-3">..&lt;</span>k) {
-<a href="#__codelineno-11-7" id="__codelineno-11-7"></a>        heap.<span class="sh-5">offer</span>(nums[i])
-<a href="#__codelineno-11-8" id="__codelineno-11-8"></a>    }
-<a href="#__codelineno-11-9" id="__codelineno-11-9"></a>    <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
-<a href="#__codelineno-11-10" id="__codelineno-11-10"></a>    <span class="sh-3">for</span> (i <span class="sh-3">in</span> k<span class="sh-3">..&lt;</span>nums.size) {
-<a href="#__codelineno-11-11" id="__codelineno-11-11"></a>        <span class="sh-1">// 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
-<a href="#__codelineno-11-12" id="__codelineno-11-12"></a>        <span class="sh-3">if</span> (nums[i] <span class="sh-3">&gt;</span> heap.<span class="sh-5">peek</span>()) {
-<a href="#__codelineno-11-13" id="__codelineno-11-13"></a>            heap.<span class="sh-5">poll</span>()
-<a href="#__codelineno-11-14" id="__codelineno-11-14"></a>            heap.<span class="sh-5">offer</span>(nums[i])
-<a href="#__codelineno-11-15" id="__codelineno-11-15"></a>        }
-<a href="#__codelineno-11-16" id="__codelineno-11-16"></a>    }
-<a href="#__codelineno-11-17" id="__codelineno-11-17"></a>    <span class="sh-3">return</span> heap
-<a href="#__codelineno-11-18" id="__codelineno-11-18"></a>}</code></pre></div>
+<a href="#__codelineno-11-5" id="__codelineno-11-5"></a>    <span class="sh-3">if</span> (k <span class="sh-3">==</span> <span class="sh-2">0</span>) <span class="sh-3">return</span> heap
+<a href="#__codelineno-11-6" id="__codelineno-11-6"></a>    <span class="sh-1">// 将数组的前 k 个元素入堆</span>
+<a href="#__codelineno-11-7" id="__codelineno-11-7"></a>    <span class="sh-3">for</span> (i <span class="sh-3">in</span> <span class="sh-2">0</span><span class="sh-3">..&lt;</span>k) {
+<a href="#__codelineno-11-8" id="__codelineno-11-8"></a>        heap.<span class="sh-5">offer</span>(nums[i])
+<a href="#__codelineno-11-9" id="__codelineno-11-9"></a>    }
+<a href="#__codelineno-11-10" id="__codelineno-11-10"></a>    <span class="sh-1">// 从第 k+1 个元素开始，保持堆的长度为 k</span>
+<a href="#__codelineno-11-11" id="__codelineno-11-11"></a>    <span class="sh-3">for</span> (i <span class="sh-3">in</span> k<span class="sh-3">..&lt;</span>nums.size) {
+<a href="#__codelineno-11-12" id="__codelineno-11-12"></a>        <span class="sh-1">// 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
+<a href="#__codelineno-11-13" id="__codelineno-11-13"></a>        <span class="sh-3">if</span> (nums[i] <span class="sh-3">&gt;</span> heap.<span class="sh-5">peek</span>()) {
+<a href="#__codelineno-11-14" id="__codelineno-11-14"></a>            heap.<span class="sh-5">poll</span>()
+<a href="#__codelineno-11-15" id="__codelineno-11-15"></a>            heap.<span class="sh-5">offer</span>(nums[i])
+<a href="#__codelineno-11-16" id="__codelineno-11-16"></a>        }
+<a href="#__codelineno-11-17" id="__codelineno-11-17"></a>    }
+<a href="#__codelineno-11-18" id="__codelineno-11-18"></a>    <span class="sh-3">return</span> heap
+<a href="#__codelineno-11-19" id="__codelineno-11-19"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">top_k.rb</span><pre><code class="language-ruby"><a href="#__codelineno-12-1" id="__codelineno-12-1"></a><span class="sh-1">### 基于堆查找数组中最大的 k 个元素 ###</span>
 <a href="#__codelineno-12-2" id="__codelineno-12-2"></a><span class="sh-3">def</span> <span class="sh-5">top_k_heap</span>(nums, k)
-<a href="#__codelineno-12-3" id="__codelineno-12-3"></a>  <span class="sh-1"># 初始化小顶堆</span>
-<a href="#__codelineno-12-4" id="__codelineno-12-4"></a>  <span class="sh-1"># 请注意：我们将堆中所有元素取反，从而用大顶堆来模拟小顶堆</span>
-<a href="#__codelineno-12-5" id="__codelineno-12-5"></a>  <span class="sh-4">max_heap</span> <span class="sh-3">=</span> <span class="sh-2">MaxHeap</span>.<span class="sh-3">new</span>([])
-<a href="#__codelineno-12-6" id="__codelineno-12-6"></a>
-<a href="#__codelineno-12-7" id="__codelineno-12-7"></a>  <span class="sh-1"># 将数组的前 k 个元素入堆</span>
-<a href="#__codelineno-12-8" id="__codelineno-12-8"></a>  <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">0</span>...k
-<a href="#__codelineno-12-9" id="__codelineno-12-9"></a>    <span class="sh-5">push_min_heap</span>(max_heap, nums[i])
-<a href="#__codelineno-12-10" id="__codelineno-12-10"></a>  <span class="sh-3">end</span>
-<a href="#__codelineno-12-11" id="__codelineno-12-11"></a>
-<a href="#__codelineno-12-12" id="__codelineno-12-12"></a>  <span class="sh-1"># 从第 k+1 个元素开始，保持堆的长度为 k</span>
-<a href="#__codelineno-12-13" id="__codelineno-12-13"></a>  <span class="sh-3">for</span> i <span class="sh-3">in</span> k...nums.<span class="sh-5">length</span>
-<a href="#__codelineno-12-14" id="__codelineno-12-14"></a>    <span class="sh-1"># 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
-<a href="#__codelineno-12-15" id="__codelineno-12-15"></a>    <span class="sh-3">if</span> nums[i] <span class="sh-3">&gt;</span> <span class="sh-5">peek_min_heap</span>(max_heap)
-<a href="#__codelineno-12-16" id="__codelineno-12-16"></a>      <span class="sh-5">pop_min_heap</span>(max_heap)
-<a href="#__codelineno-12-17" id="__codelineno-12-17"></a>      <span class="sh-5">push_min_heap</span>(max_heap, nums[i])
-<a href="#__codelineno-12-18" id="__codelineno-12-18"></a>    <span class="sh-3">end</span>
-<a href="#__codelineno-12-19" id="__codelineno-12-19"></a>  <span class="sh-3">end</span>
-<a href="#__codelineno-12-20" id="__codelineno-12-20"></a>
-<a href="#__codelineno-12-21" id="__codelineno-12-21"></a>  <span class="sh-5">get_min_heap</span>(max_heap)
-<a href="#__codelineno-12-22" id="__codelineno-12-22"></a><span class="sh-3">end</span></code></pre></div>
+<a href="#__codelineno-12-3" id="__codelineno-12-3"></a>  <span class="sh-3">return</span> [] <span class="sh-3">if</span> k <span class="sh-3">==</span> <span class="sh-2">0</span>
+<a href="#__codelineno-12-4" id="__codelineno-12-4"></a>
+<a href="#__codelineno-12-5" id="__codelineno-12-5"></a>  <span class="sh-1"># 初始化小顶堆</span>
+<a href="#__codelineno-12-6" id="__codelineno-12-6"></a>  <span class="sh-1"># 请注意：我们将堆中所有元素取反，从而用大顶堆来模拟小顶堆</span>
+<a href="#__codelineno-12-7" id="__codelineno-12-7"></a>  <span class="sh-4">max_heap</span> <span class="sh-3">=</span> <span class="sh-2">MaxHeap</span>.<span class="sh-3">new</span>([])
+<a href="#__codelineno-12-8" id="__codelineno-12-8"></a>
+<a href="#__codelineno-12-9" id="__codelineno-12-9"></a>  <span class="sh-1"># 将数组的前 k 个元素入堆</span>
+<a href="#__codelineno-12-10" id="__codelineno-12-10"></a>  <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">0</span>...k
+<a href="#__codelineno-12-11" id="__codelineno-12-11"></a>    <span class="sh-5">push_min_heap</span>(max_heap, nums[i])
+<a href="#__codelineno-12-12" id="__codelineno-12-12"></a>  <span class="sh-3">end</span>
+<a href="#__codelineno-12-13" id="__codelineno-12-13"></a>
+<a href="#__codelineno-12-14" id="__codelineno-12-14"></a>  <span class="sh-1"># 从第 k+1 个元素开始，保持堆的长度为 k</span>
+<a href="#__codelineno-12-15" id="__codelineno-12-15"></a>  <span class="sh-3">for</span> i <span class="sh-3">in</span> k...nums.<span class="sh-5">length</span>
+<a href="#__codelineno-12-16" id="__codelineno-12-16"></a>    <span class="sh-1"># 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆</span>
+<a href="#__codelineno-12-17" id="__codelineno-12-17"></a>    <span class="sh-3">if</span> nums[i] <span class="sh-3">&gt;</span> <span class="sh-5">peek_min_heap</span>(max_heap)
+<a href="#__codelineno-12-18" id="__codelineno-12-18"></a>      <span class="sh-5">pop_min_heap</span>(max_heap)
+<a href="#__codelineno-12-19" id="__codelineno-12-19"></a>      <span class="sh-5">push_min_heap</span>(max_heap, nums[i])
+<a href="#__codelineno-12-20" id="__codelineno-12-20"></a>    <span class="sh-3">end</span>
+<a href="#__codelineno-12-21" id="__codelineno-12-21"></a>  <span class="sh-3">end</span>
+<a href="#__codelineno-12-22" id="__codelineno-12-22"></a>
+<a href="#__codelineno-12-23" id="__codelineno-12-23"></a>  <span class="sh-5">get_min_heap</span>(max_heap)
+<a href="#__codelineno-12-24" id="__codelineno-12-24"></a><span class="sh-3">end</span></code></pre></div>
 </div>
 </div>
 </div>
 <details class="pythontutor">
 <summary>可视化运行</summary>
-<p><div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" src="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22%E5%9F%BA%E4%BA%8E%E5%A0%86%E6%9F%A5%E6%89%BE%E6%95%B0%E7%BB%84%E4%B8%AD%E6%9C%80%E5%A4%A7%E7%9A%84%20k%20%E4%B8%AA%E5%85%83%E7%B4%A0%22%22%22%0A%20%20%20%20%23%20%E5%88%9D%E5%A7%8B%E5%8C%96%E5%B0%8F%E9%A1%B6%E5%A0%86%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20%23%20%E5%B0%86%E6%95%B0%E7%BB%84%E7%9A%84%E5%89%8D%20k%20%E4%B8%AA%E5%85%83%E7%B4%A0%E5%85%A5%E5%A0%86%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20%E4%BB%8E%E7%AC%AC%20k%2B1%20%E4%B8%AA%E5%85%83%E7%B4%A0%E5%BC%80%E5%A7%8B%EF%BC%8C%E4%BF%9D%E6%8C%81%E5%A0%86%E7%9A%84%E9%95%BF%E5%BA%A6%E4%B8%BA%20k%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20%E8%8B%A5%E5%BD%93%E5%89%8D%E5%85%83%E7%B4%A0%E5%A4%A7%E4%BA%8E%E5%A0%86%E9%A1%B6%E5%85%83%E7%B4%A0%EF%BC%8C%E5%88%99%E5%B0%86%E5%A0%86%E9%A1%B6%E5%85%83%E7%B4%A0%E5%87%BA%E5%A0%86%E3%80%81%E5%BD%93%E5%89%8D%E5%85%83%E7%B4%A0%E5%85%A5%E5%A0%86%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&amp;codeDivHeight=472&amp;codeDivWidth=350&amp;cumulative=false&amp;curInstr=6&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" title="可视化运行"> </iframe></div>
-<div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22%E5%9F%BA%E4%BA%8E%E5%A0%86%E6%9F%A5%E6%89%BE%E6%95%B0%E7%BB%84%E4%B8%AD%E6%9C%80%E5%A4%A7%E7%9A%84%20k%20%E4%B8%AA%E5%85%83%E7%B4%A0%22%22%22%0A%20%20%20%20%23%20%E5%88%9D%E5%A7%8B%E5%8C%96%E5%B0%8F%E9%A1%B6%E5%A0%86%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20%23%20%E5%B0%86%E6%95%B0%E7%BB%84%E7%9A%84%E5%89%8D%20k%20%E4%B8%AA%E5%85%83%E7%B4%A0%E5%85%A5%E5%A0%86%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20%E4%BB%8E%E7%AC%AC%20k%2B1%20%E4%B8%AA%E5%85%83%E7%B4%A0%E5%BC%80%E5%A7%8B%EF%BC%8C%E4%BF%9D%E6%8C%81%E5%A0%86%E7%9A%84%E9%95%BF%E5%BA%A6%E4%B8%BA%20k%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20%E8%8B%A5%E5%BD%93%E5%89%8D%E5%85%83%E7%B4%A0%E5%A4%A7%E4%BA%8E%E5%A0%86%E9%A1%B6%E5%85%83%E7%B4%A0%EF%BC%8C%E5%88%99%E5%B0%86%E5%A0%86%E9%A1%B6%E5%85%83%E7%B4%A0%E5%87%BA%E5%A0%86%E3%80%81%E5%BD%93%E5%89%8D%E5%85%83%E7%B4%A0%E5%85%A5%E5%A0%86%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&amp;codeDivHeight=800&amp;codeDivWidth=600&amp;cumulative=false&amp;curInstr=6&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" rel="noopener noreferrer" target="_blank">全屏观看 &gt;</a></div></p>
+<p><div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" src="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22%E5%9F%BA%E4%BA%8E%E5%A0%86%E6%9F%A5%E6%89%BE%E6%95%B0%E7%BB%84%E4%B8%AD%E6%9C%80%E5%A4%A7%E7%9A%84%20k%20%E4%B8%AA%E5%85%83%E7%B4%A0%22%22%22%0A%20%20%20%20%23%20%E5%88%9D%E5%A7%8B%E5%8C%96%E5%B0%8F%E9%A1%B6%E5%A0%86%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20if%20k%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20return%20heap%0A%20%20%20%20%23%20%E5%B0%86%E6%95%B0%E7%BB%84%E7%9A%84%E5%89%8D%20k%20%E4%B8%AA%E5%85%83%E7%B4%A0%E5%85%A5%E5%A0%86%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20%E4%BB%8E%E7%AC%AC%20k%2B1%20%E4%B8%AA%E5%85%83%E7%B4%A0%E5%BC%80%E5%A7%8B%EF%BC%8C%E4%BF%9D%E6%8C%81%E5%A0%86%E7%9A%84%E9%95%BF%E5%BA%A6%E4%B8%BA%20k%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20%E8%8B%A5%E5%BD%93%E5%89%8D%E5%85%83%E7%B4%A0%E5%A4%A7%E4%BA%8E%E5%A0%86%E9%A1%B6%E5%85%83%E7%B4%A0%EF%BC%8C%E5%88%99%E5%B0%86%E5%A0%86%E9%A1%B6%E5%85%83%E7%B4%A0%E5%87%BA%E5%A0%86%E3%80%81%E5%BD%93%E5%89%8D%E5%85%83%E7%B4%A0%E5%85%A5%E5%A0%86%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&amp;codeDivHeight=472&amp;codeDivWidth=350&amp;cumulative=false&amp;curInstr=6&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" title="可视化运行"> </iframe></div>
+<div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=import%20heapq%0A%0Adef%20top_k_heap%28nums%3A%20list%5Bint%5D,%20k%3A%20int%29%20-%3E%20list%5Bint%5D%3A%0A%20%20%20%20%22%22%22%E5%9F%BA%E4%BA%8E%E5%A0%86%E6%9F%A5%E6%89%BE%E6%95%B0%E7%BB%84%E4%B8%AD%E6%9C%80%E5%A4%A7%E7%9A%84%20k%20%E4%B8%AA%E5%85%83%E7%B4%A0%22%22%22%0A%20%20%20%20%23%20%E5%88%9D%E5%A7%8B%E5%8C%96%E5%B0%8F%E9%A1%B6%E5%A0%86%0A%20%20%20%20heap%20%3D%20%5B%5D%0A%20%20%20%20if%20k%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20return%20heap%0A%20%20%20%20%23%20%E5%B0%86%E6%95%B0%E7%BB%84%E7%9A%84%E5%89%8D%20k%20%E4%B8%AA%E5%85%83%E7%B4%A0%E5%85%A5%E5%A0%86%0A%20%20%20%20for%20i%20in%20range%28k%29%3A%0A%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20%23%20%E4%BB%8E%E7%AC%AC%20k%2B1%20%E4%B8%AA%E5%85%83%E7%B4%A0%E5%BC%80%E5%A7%8B%EF%BC%8C%E4%BF%9D%E6%8C%81%E5%A0%86%E7%9A%84%E9%95%BF%E5%BA%A6%E4%B8%BA%20k%0A%20%20%20%20for%20i%20in%20range%28k,%20len%28nums%29%29%3A%0A%20%20%20%20%20%20%20%20%23%20%E8%8B%A5%E5%BD%93%E5%89%8D%E5%85%83%E7%B4%A0%E5%A4%A7%E4%BA%8E%E5%A0%86%E9%A1%B6%E5%85%83%E7%B4%A0%EF%BC%8C%E5%88%99%E5%B0%86%E5%A0%86%E9%A1%B6%E5%85%83%E7%B4%A0%E5%87%BA%E5%A0%86%E3%80%81%E5%BD%93%E5%89%8D%E5%85%83%E7%B4%A0%E5%85%A5%E5%A0%86%0A%20%20%20%20%20%20%20%20if%20nums%5Bi%5D%20%3E%20heap%5B0%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappop%28heap%29%0A%20%20%20%20%20%20%20%20%20%20%20%20heapq.heappush%28heap,%20nums%5Bi%5D%29%0A%20%20%20%20return%20heap%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20nums%20%3D%20%5B1,%207,%206,%203,%202%5D%0A%20%20%20%20k%20%3D%203%0A%0A%20%20%20%20res%20%3D%20top_k_heap%28nums,%20k%29&amp;codeDivHeight=800&amp;codeDivWidth=600&amp;cumulative=false&amp;curInstr=6&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" rel="noopener noreferrer" target="_blank">全屏观看 &gt;</a></div></p>
 </details>
-<p>总共执行了 <span class="arithmatex">\(n\)</span> 轮入堆和出堆，堆的最大长度为 <span class="arithmatex">\(k\)</span> ，因此时间复杂度为 <span class="arithmatex">\(O(n \log k)\)</span> 。该方法的效率很高，当 <span class="arithmatex">\(k\)</span> 较小时，时间复杂度趋向 <span class="arithmatex">\(O(n)\)</span> ；当 <span class="arithmatex">\(k\)</span> 较大时，时间复杂度不会超过 <span class="arithmatex">\(O(n \log n)\)</span> 。</p>
+<p>遍历数组的过程中，堆的最大长度为 <span class="arithmatex">\(k\)</span> ，因此时间复杂度为 <span class="arithmatex">\(O(n \log k)\)</span> 。该方法的效率很高，当 <span class="arithmatex">\(k\)</span> 较小时，时间复杂度趋向 <span class="arithmatex">\(O(n)\)</span> ；当 <span class="arithmatex">\(k\)</span> 较大时，时间复杂度不会超过 <span class="arithmatex">\(O(n \log n)\)</span> 。</p>
 <p>另外，该方法适用于动态数据流的使用场景。在不断加入数据时，我们可以持续维护堆内的元素，从而实现最大的 <span class="arithmatex">\(k\)</span> 个元素的动态更新。</p>
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="页脚" class="md-footer__inner md-grid">
+<nav aria-label="页脚" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="标为未读" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="清空此浏览器中所有语言版本的阅读记录？此操作无法撤销。" hidden="" type="button">清空阅读记录</button>
+</template>
 <!-- Link to previous page -->
-<a aria-label="上一页: 8.2 &amp;nbsp; 建堆操作" class="md-footer__link md-footer__link--prev" href="../build_heap/" rel="prev">
+<a aria-label="上一页: 8.2   建堆操作" class="md-footer__link md-footer__link--prev" href="../build_heap/" rel="prev">
 <div class="md-footer__button md-icon">
 <svg class="lucide lucide-arrow-left" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 19-7-7 7-7M19 12H5"></path></svg>
 </div>
@@ -2387,7 +2412,7 @@
 </div>
 </a>
 <!-- Link to next page -->
-<a aria-label="下一页: 8.4 &amp;nbsp; 小结" class="md-footer__link md-footer__link--next" href="../summary/" rel="next">
+<a aria-label="下一页: 8.4   小结" class="md-footer__link md-footer__link--next" href="../summary/" rel="next">
 <div class="md-footer__title">
 <span class="md-footer__direction">
         下一页
@@ -2402,7 +2427,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">欢迎在评论区留下你的见解、问题或建议</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="zh-CN" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -2486,6 +2510,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.6f4972e2734696ae5db73d8a4519c97cb12bcd8dba6192f9adc6542843c26b53.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

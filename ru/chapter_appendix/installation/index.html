@@ -2117,9 +2117,17 @@
 </ol>
 <h3 id="2-cc">2.   Среда для C/C++<a class="headerlink" href="#2-cc" title="Permanent link">¶</a></h3>
 <ol>
-<li>В Windows необходимо установить <a href="https://sourceforge.net/projects/mingw-w64/files/">MinGW</a> (см. <a href="https://blog.csdn.net/qq_33698226/article/details/129031241">руководство по настройке на китайском языке</a>). В macOS уже есть Clang, устанавливать его отдельно не требуется.</li>
-<li>Введите <code>c++</code> в строке поиска каталога расширений VS Code и установите C/C++ Extension Pack.</li>
-<li>При желании откройте страницу настроек (Settings), найдите параметр форматирования кода <code>Clang_format_fallback Style</code> и задайте для него значение <code>{ BasedOnStyle: Microsoft, BreakBeforeBraces: Attach }</code>.</li>
+<li>
+<p>Установите компилятор с поддержкой C++20.</p>
+<ul>
+<li>В Windows установите MinGW-w64 по <a href="https://code.visualstudio.com/docs/cpp/config-mingw#_installing-the-mingw-w64-toolchain">официальному руководству VS Code</a>.</li>
+<li>В macOS выполните в терминале <code>xcode-select --install</code>.</li>
+<li>В Ubuntu выполните <code>sudo apt install build-essential</code>.</li>
+</ul>
+</li>
+<li>
+<p>Найдите <code>C/C++</code> в каталоге расширений VS Code и установите расширение C/C++ от Microsoft.</p>
+</li>
 </ol>
 <h3 id="3-java">3.   Среда для Java<a class="headerlink" href="#3-java" title="Permanent link">¶</a></h3>
 <ol>
@@ -2167,9 +2175,25 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="Нижний колонтитул" class="md-footer__inner md-grid">
+<nav aria-label="Нижний колонтитул" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="Отметить как непрочитанное" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="Сбросить прогресс чтения на всех языках в этом браузере? Это действие нельзя отменить." hidden="" type="button">Сбросить прогресс чтения</button>
+</template>
 <!-- Link to previous page -->
-<a aria-label="Назад: Глава 16. &amp;nbsp; Приложение" class="md-footer__link md-footer__link--prev" href="../" rel="prev">
+<a aria-label="Назад: Глава 16.   Приложение" class="md-footer__link md-footer__link--prev" href="../" rel="prev">
 <div class="md-footer__button md-icon">
 <svg class="lucide lucide-arrow-left" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 19-7-7 7-7M19 12H5"></path></svg>
 </div>
@@ -2198,7 +2222,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">Поделитесь своим мнением, задайте вопрос или оставьте предложение в комментариях</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="ru" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -2282,6 +2305,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"Скопировано в буфер","clipboard.copy":"Копировать в буфер","search.result.more.one":"Ещё 1 на этой странице","search.result.more.other":"Ещё # на этой странице","search.result.none":"Совпадений не найдено","search.result.one":"Найдено 1 совпадение","search.result.other":"Найдено совпадений: #","search.result.placeholder":"Начните печатать для поиска","search.result.term.missing":"Отсутствует","select.version":"Выберите версию"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.c14dfd00549a42415ad39f11698a44840394334ca6c2e5be8ce68b23dd434e70.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

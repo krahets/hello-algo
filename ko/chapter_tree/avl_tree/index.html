@@ -4288,8 +4288,8 @@
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">avl_tree.rs</span><pre><code class="language-rust"><a href="#__codelineno-100-1" id="__codelineno-100-1"></a><span class="sh-1">/* 노드 삭제 */</span>
-<a href="#__codelineno-100-2" id="__codelineno-100-2"></a><span class="sh-3">fn</span> <span class="sh-5">remove</span>(<span class="sh-3">&amp;</span><span class="sh-2">self</span>, val<span class="sh-3">:</span> <span class="sh-3">i32</span>) {
-<a href="#__codelineno-100-3" id="__codelineno-100-3"></a>    <span class="sh-2">Self</span><span class="sh-3">::</span><span class="sh-5">remove_helper</span>(<span class="sh-2">self</span><span class="sh-3">.</span>root<span class="sh-3">.</span><span class="sh-5">clone</span>(), val);
+<a href="#__codelineno-100-2" id="__codelineno-100-2"></a><span class="sh-3">fn</span> <span class="sh-5">remove</span>(<span class="sh-3">&amp;mut</span> <span class="sh-2">self</span>, val<span class="sh-3">:</span> <span class="sh-3">i32</span>) {
+<a href="#__codelineno-100-3" id="__codelineno-100-3"></a>    <span class="sh-2">self</span><span class="sh-3">.</span>root <span class="sh-3">=</span> <span class="sh-2">Self</span><span class="sh-3">::</span><span class="sh-5">remove_helper</span>(<span class="sh-2">self</span><span class="sh-3">.</span>root<span class="sh-3">.</span><span class="sh-5">clone</span>(), val);
 <a href="#__codelineno-100-4" id="__codelineno-100-4"></a>}
 <a href="#__codelineno-100-5" id="__codelineno-100-5"></a>
 <a href="#__codelineno-100-6" id="__codelineno-100-6"></a><span class="sh-1">/* 재귀적 노드 삭제(보조 메서드) */</span>
@@ -4346,51 +4346,43 @@
 <div class="highlight"><span class="filename">avl_tree.c</span><pre><code class="language-c"><a href="#__codelineno-101-1" id="__codelineno-101-1"></a><span class="sh-1">/* 노드 삭제 */</span>
 <a href="#__codelineno-101-2" id="__codelineno-101-2"></a><span class="sh-1">// stdio.h를 포함했으므로 여기서는 remove라는 이름을 쓸 수 없다</span>
 <a href="#__codelineno-101-3" id="__codelineno-101-3"></a><span class="sh-3">void</span> <span class="sh-5">removeItem</span>(AVLTree <span class="sh-3">*</span><span class="sh-4">tree</span>, <span class="sh-3">int</span> <span class="sh-4">val</span>) {
-<a href="#__codelineno-101-4" id="__codelineno-101-4"></a>    TreeNode <span class="sh-3">*</span>root <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(tree-&gt;root, val);
+<a href="#__codelineno-101-4" id="__codelineno-101-4"></a>    tree-&gt;root <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(tree-&gt;root, val);
 <a href="#__codelineno-101-5" id="__codelineno-101-5"></a>}
 <a href="#__codelineno-101-6" id="__codelineno-101-6"></a>
 <a href="#__codelineno-101-7" id="__codelineno-101-7"></a><span class="sh-1">/* 재귀적 노드 삭제(보조 함수) */</span>
 <a href="#__codelineno-101-8" id="__codelineno-101-8"></a>TreeNode <span class="sh-3">*</span><span class="sh-5">removeHelper</span>(TreeNode <span class="sh-3">*</span><span class="sh-4">node</span>, <span class="sh-3">int</span> <span class="sh-4">val</span>) {
-<a href="#__codelineno-101-9" id="__codelineno-101-9"></a>    TreeNode <span class="sh-3">*</span>child, <span class="sh-3">*</span>grandChild;
-<a href="#__codelineno-101-10" id="__codelineno-101-10"></a>    <span class="sh-3">if</span> (node <span class="sh-3">==</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-101-11" id="__codelineno-101-11"></a>        <span class="sh-3">return</span> <span class="sh-2">NULL</span>;
-<a href="#__codelineno-101-12" id="__codelineno-101-12"></a>    }
-<a href="#__codelineno-101-13" id="__codelineno-101-13"></a><span class="sh-1">    /* 1. 노드를 찾아 삭제한다 */</span>
-<a href="#__codelineno-101-14" id="__codelineno-101-14"></a>    <span class="sh-3">if</span> (val <span class="sh-3">&lt;</span> node-&gt;val) {
-<a href="#__codelineno-101-15" id="__codelineno-101-15"></a>        node-&gt;left <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;left, val);
-<a href="#__codelineno-101-16" id="__codelineno-101-16"></a>    } <span class="sh-3">else</span> <span class="sh-3">if</span> (val <span class="sh-3">&gt;</span> node-&gt;val) {
-<a href="#__codelineno-101-17" id="__codelineno-101-17"></a>        node-&gt;right <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;right, val);
-<a href="#__codelineno-101-18" id="__codelineno-101-18"></a>    } <span class="sh-3">else</span> {
-<a href="#__codelineno-101-19" id="__codelineno-101-19"></a>        <span class="sh-3">if</span> (node-&gt;left <span class="sh-3">==</span> <span class="sh-2">NULL</span> <span class="sh-3">||</span> node-&gt;right <span class="sh-3">==</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-101-20" id="__codelineno-101-20"></a>            child <span class="sh-3">=</span> node-&gt;left;
-<a href="#__codelineno-101-21" id="__codelineno-101-21"></a>            <span class="sh-3">if</span> (node-&gt;right <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-101-22" id="__codelineno-101-22"></a>                child <span class="sh-3">=</span> node-&gt;right;
-<a href="#__codelineno-101-23" id="__codelineno-101-23"></a>            }
-<a href="#__codelineno-101-24" id="__codelineno-101-24"></a>            <span class="sh-1">// 자식 수 = 0. node를 바로 삭제하고 반환한다</span>
-<a href="#__codelineno-101-25" id="__codelineno-101-25"></a>            <span class="sh-3">if</span> (child <span class="sh-3">==</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-101-26" id="__codelineno-101-26"></a>                <span class="sh-3">return</span> <span class="sh-2">NULL</span>;
-<a href="#__codelineno-101-27" id="__codelineno-101-27"></a>            } <span class="sh-3">else</span> {
-<a href="#__codelineno-101-28" id="__codelineno-101-28"></a>                <span class="sh-1">// 자식 수 = 1. node를 바로 삭제한다</span>
-<a href="#__codelineno-101-29" id="__codelineno-101-29"></a>                node <span class="sh-3">=</span> child;
-<a href="#__codelineno-101-30" id="__codelineno-101-30"></a>            }
-<a href="#__codelineno-101-31" id="__codelineno-101-31"></a>        } <span class="sh-3">else</span> {
-<a href="#__codelineno-101-32" id="__codelineno-101-32"></a>            <span class="sh-1">// 자식 수 = 2. 중위 순회에서 다음에 오는 노드를 삭제하고 그 값으로 현재 노드의 값을 대체한다</span>
-<a href="#__codelineno-101-33" id="__codelineno-101-33"></a>            TreeNode <span class="sh-3">*</span>temp <span class="sh-3">=</span> node-&gt;right;
-<a href="#__codelineno-101-34" id="__codelineno-101-34"></a>            <span class="sh-3">while</span> (temp-&gt;left <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
-<a href="#__codelineno-101-35" id="__codelineno-101-35"></a>                temp <span class="sh-3">=</span> temp-&gt;left;
-<a href="#__codelineno-101-36" id="__codelineno-101-36"></a>            }
-<a href="#__codelineno-101-37" id="__codelineno-101-37"></a>            <span class="sh-3">int</span> tempVal <span class="sh-3">=</span> temp-&gt;val;
-<a href="#__codelineno-101-38" id="__codelineno-101-38"></a>            node-&gt;right <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;right, temp-&gt;val);
-<a href="#__codelineno-101-39" id="__codelineno-101-39"></a>            node-&gt;val <span class="sh-3">=</span> tempVal;
-<a href="#__codelineno-101-40" id="__codelineno-101-40"></a>        }
-<a href="#__codelineno-101-41" id="__codelineno-101-41"></a>    }
-<a href="#__codelineno-101-42" id="__codelineno-101-42"></a>    <span class="sh-1">// 노드 높이 갱신</span>
-<a href="#__codelineno-101-43" id="__codelineno-101-43"></a>    <span class="sh-5">updateHeight</span>(node);
-<a href="#__codelineno-101-44" id="__codelineno-101-44"></a><span class="sh-1">    /* 2. 회전으로 이 서브트리의 균형을 회복한다 */</span>
-<a href="#__codelineno-101-45" id="__codelineno-101-45"></a>    node <span class="sh-3">=</span> <span class="sh-5">rotate</span>(node);
-<a href="#__codelineno-101-46" id="__codelineno-101-46"></a>    <span class="sh-1">// 서브트리의 루트 노드를 반환한다</span>
-<a href="#__codelineno-101-47" id="__codelineno-101-47"></a>    <span class="sh-3">return</span> node;
-<a href="#__codelineno-101-48" id="__codelineno-101-48"></a>}</code></pre></div>
+<a href="#__codelineno-101-9" id="__codelineno-101-9"></a>    <span class="sh-3">if</span> (node <span class="sh-3">==</span> <span class="sh-2">NULL</span>) {
+<a href="#__codelineno-101-10" id="__codelineno-101-10"></a>        <span class="sh-3">return</span> <span class="sh-2">NULL</span>;
+<a href="#__codelineno-101-11" id="__codelineno-101-11"></a>    }
+<a href="#__codelineno-101-12" id="__codelineno-101-12"></a><span class="sh-1">    /* 1. 노드를 찾아 삭제한다 */</span>
+<a href="#__codelineno-101-13" id="__codelineno-101-13"></a>    <span class="sh-3">if</span> (val <span class="sh-3">&lt;</span> node-&gt;val) {
+<a href="#__codelineno-101-14" id="__codelineno-101-14"></a>        node-&gt;left <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;left, val);
+<a href="#__codelineno-101-15" id="__codelineno-101-15"></a>    } <span class="sh-3">else</span> <span class="sh-3">if</span> (val <span class="sh-3">&gt;</span> node-&gt;val) {
+<a href="#__codelineno-101-16" id="__codelineno-101-16"></a>        node-&gt;right <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;right, val);
+<a href="#__codelineno-101-17" id="__codelineno-101-17"></a>    } <span class="sh-3">else</span> {
+<a href="#__codelineno-101-18" id="__codelineno-101-18"></a>        <span class="sh-3">if</span> (node-&gt;left <span class="sh-3">==</span> <span class="sh-2">NULL</span> <span class="sh-3">||</span> node-&gt;right <span class="sh-3">==</span> <span class="sh-2">NULL</span>) {
+<a href="#__codelineno-101-19" id="__codelineno-101-19"></a>            <span class="sh-1">// 자식 수 = 0 또는 1</span>
+<a href="#__codelineno-101-20" id="__codelineno-101-20"></a>            TreeNode <span class="sh-3">*</span>child <span class="sh-3">=</span> node-&gt;left <span class="sh-3">!=</span> <span class="sh-2">NULL</span> <span class="sh-3">?</span> node-&gt;left <span class="sh-3">:</span> node-&gt;right;
+<a href="#__codelineno-101-21" id="__codelineno-101-21"></a>            <span class="sh-5">free</span>(node);
+<a href="#__codelineno-101-22" id="__codelineno-101-22"></a>            <span class="sh-3">return</span> child;
+<a href="#__codelineno-101-23" id="__codelineno-101-23"></a>        } <span class="sh-3">else</span> {
+<a href="#__codelineno-101-24" id="__codelineno-101-24"></a>            <span class="sh-1">// 자식 수 = 2. 중위 순회에서 다음에 오는 노드를 삭제하고 그 값으로 현재 노드의 값을 대체한다</span>
+<a href="#__codelineno-101-25" id="__codelineno-101-25"></a>            TreeNode <span class="sh-3">*</span>temp <span class="sh-3">=</span> node-&gt;right;
+<a href="#__codelineno-101-26" id="__codelineno-101-26"></a>            <span class="sh-3">while</span> (temp-&gt;left <span class="sh-3">!=</span> <span class="sh-2">NULL</span>) {
+<a href="#__codelineno-101-27" id="__codelineno-101-27"></a>                temp <span class="sh-3">=</span> temp-&gt;left;
+<a href="#__codelineno-101-28" id="__codelineno-101-28"></a>            }
+<a href="#__codelineno-101-29" id="__codelineno-101-29"></a>            <span class="sh-3">int</span> tempVal <span class="sh-3">=</span> temp-&gt;val;
+<a href="#__codelineno-101-30" id="__codelineno-101-30"></a>            node-&gt;right <span class="sh-3">=</span> <span class="sh-5">removeHelper</span>(node-&gt;right, temp-&gt;val);
+<a href="#__codelineno-101-31" id="__codelineno-101-31"></a>            node-&gt;val <span class="sh-3">=</span> tempVal;
+<a href="#__codelineno-101-32" id="__codelineno-101-32"></a>        }
+<a href="#__codelineno-101-33" id="__codelineno-101-33"></a>    }
+<a href="#__codelineno-101-34" id="__codelineno-101-34"></a>    <span class="sh-1">// 노드 높이 갱신</span>
+<a href="#__codelineno-101-35" id="__codelineno-101-35"></a>    <span class="sh-5">updateHeight</span>(node);
+<a href="#__codelineno-101-36" id="__codelineno-101-36"></a><span class="sh-1">    /* 2. 회전으로 이 서브트리의 균형을 회복한다 */</span>
+<a href="#__codelineno-101-37" id="__codelineno-101-37"></a>    node <span class="sh-3">=</span> <span class="sh-5">rotate</span>(node);
+<a href="#__codelineno-101-38" id="__codelineno-101-38"></a>    <span class="sh-1">// 서브트리의 루트 노드를 반환한다</span>
+<a href="#__codelineno-101-39" id="__codelineno-101-39"></a>    <span class="sh-3">return</span> node;
+<a href="#__codelineno-101-40" id="__codelineno-101-40"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">avl_tree.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-102-1" id="__codelineno-102-1"></a><span class="sh-1">/* 노드 삭제 */</span>
@@ -4485,7 +4477,23 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="하단/푸터" class="md-footer__inner md-grid">
+<nav aria-label="하단/푸터" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="읽지 않음으로 표시" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="이 브라우저에 저장된 모든 언어의 읽기 기록을 지울까요? 이 작업은 되돌릴 수 없습니다." hidden="" type="button">읽기 기록 지우기</button>
+</template>
 <!-- Link to previous page -->
 <a aria-label="이전: 7.4   이진 탐색 트리" class="md-footer__link md-footer__link--prev" href="../binary_search_tree/" rel="prev">
 <div class="md-footer__button md-icon">
@@ -4516,7 +4524,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">의견이나 질문, 제안을 댓글로 남겨 주세요.</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="ko" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -4600,6 +4607,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"클립보드에 복사됨","clipboard.copy":"클립보드로 복사","search.result.more.one":"이 문서에서 1개의 검색 결과 더 보기","search.result.more.other":"이 문서에서 #개의 검색 결과 더 보기","search.result.none":"검색어와 일치하는 문서가 없습니다","search.result.one":"1개의 일치하는 문서","search.result.other":"#개의 일치하는 문서","search.result.placeholder":"검색어를 입력하세요","search.result.term.missing":"포함되지 않은 검색어","select.version":"버전 선택"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.a67f0250649a59050bd5d66f11a1783293b444a53f0ff67bd98520ace3a72466.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

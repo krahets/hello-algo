@@ -3744,8 +3744,8 @@
 <a href="#__codelineno-87-94" id="__codelineno-87-94"></a>
 <a href="#__codelineno-87-95" id="__codelineno-87-95"></a>    <span class="sh-1">/* Increase the list capacity */</span>
 <a href="#__codelineno-87-96" id="__codelineno-87-96"></a>    <span class="sh-3">pub</span> <span class="sh-3">fn</span> <span class="sh-5">extend_capacity</span>(<span class="sh-3">&amp;mut</span> <span class="sh-2">self</span>) {
-<a href="#__codelineno-87-97" id="__codelineno-87-97"></a>        <span class="sh-1">// Create an array extend_ratio times as long and copy the original array into it</span>
-<a href="#__codelineno-87-98" id="__codelineno-87-98"></a>        <span class="sh-3">let</span> new_capacity <span class="sh-3">=</span> <span class="sh-2">self</span><span class="sh-3">.</span>capacity <span class="sh-3">*</span> <span class="sh-2">self</span><span class="sh-3">.</span>extend_ratio;
+<a href="#__codelineno-87-97" id="__codelineno-87-97"></a>        <span class="sh-1">// Grow a zero capacity to 1. Otherwise, multiply the capacity by extend_ratio</span>
+<a href="#__codelineno-87-98" id="__codelineno-87-98"></a>        <span class="sh-3">let</span> new_capacity <span class="sh-3">=</span> (<span class="sh-2">self</span><span class="sh-3">.</span>capacity <span class="sh-3">*</span> <span class="sh-2">self</span><span class="sh-3">.</span>extend_ratio)<span class="sh-3">.</span><span class="sh-5">max</span>(<span class="sh-2">1</span>);
 <a href="#__codelineno-87-99" id="__codelineno-87-99"></a>        <span class="sh-2">self</span><span class="sh-3">.</span>arr<span class="sh-3">.</span><span class="sh-5">resize</span>(new_capacity, <span class="sh-2">0</span>);
 <a href="#__codelineno-87-100" id="__codelineno-87-100"></a>        <span class="sh-1">// Update the list capacity</span>
 <a href="#__codelineno-87-101" id="__codelineno-87-101"></a>        <span class="sh-2">self</span><span class="sh-3">.</span>capacity <span class="sh-3">=</span> new_capacity;
@@ -4066,7 +4066,23 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="Footer" class="md-footer__inner md-grid">
+<nav aria-label="Footer" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="Mark as unread" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="Clear reading progress for all languages in this browser? This cannot be undone." hidden="" type="button">Clear reading progress</button>
+</template>
 <!-- Link to previous page -->
 <a aria-label="Previous: 4.2   Linked lists" class="md-footer__link md-footer__link--prev" href="../linked_list/" rel="prev">
 <div class="md-footer__button md-icon">
@@ -4097,7 +4113,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">Share your thoughts, questions, or suggestions in the comments.</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="en" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -4181,6 +4196,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.18904a2707b75f4803b5f399ec04efddc26d2905c9a76bf403f1ac609a779475.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

@@ -1962,7 +1962,7 @@
 <p>编辑距离，也称 Levenshtein 距离，指两个字符串之间互相转换的最少修改次数，通常用于在信息检索和自然语言处理中度量两个序列的相似度。</p>
 <div class="admonition question">
 <p class="admonition-title">Question</p>
-<p>输入两个字符串 <span class="arithmatex">\(s\)</span> 和 <span class="arithmatex">\(t\)</span> ，返回将 <span class="arithmatex">\(s\)</span> 转换为 <span class="arithmatex">\(t\)</span> 所需的最少编辑步数。</p>
+<p>输入两个仅由小写英文字母组成的字符串 <span class="arithmatex">\(s\)</span> 和 <span class="arithmatex">\(t\)</span> ，返回将 <span class="arithmatex">\(s\)</span> 转换为 <span class="arithmatex">\(t\)</span> 所需的最少编辑步数。</p>
 <p>你可以在一个字符串中进行三种编辑操作：插入一个字符、删除一个字符、将字符替换为任意一个字符。</p>
 </div>
 <p>如图 14-27 所示，将 <code>kitten</code> 转换为 <code>sitting</code> 需要编辑 3 步，包括 2 次替换操作与 1 次添加操作；将 <code>hello</code> 转换为 <code>algo</code> 需要 3 步，包括 2 次替换操作和 1 次删除操作。</p>
@@ -1979,7 +1979,7 @@
 <p>我们希望在编辑操作的过程中，问题的规模逐渐缩小，这样才能构建子问题。设字符串 <span class="arithmatex">\(s\)</span> 和 <span class="arithmatex">\(t\)</span> 的长度分别为 <span class="arithmatex">\(n\)</span> 和 <span class="arithmatex">\(m\)</span> ，我们先考虑两字符串尾部的字符 <span class="arithmatex">\(s[n-1]\)</span> 和 <span class="arithmatex">\(t[m-1]\)</span> 。</p>
 <ul>
 <li>若 <span class="arithmatex">\(s[n-1]\)</span> 和 <span class="arithmatex">\(t[m-1]\)</span> 相同，我们可以跳过它们，直接考虑 <span class="arithmatex">\(s[n-2]\)</span> 和 <span class="arithmatex">\(t[m-2]\)</span> 。</li>
-<li>若 <span class="arithmatex">\(s[n-1]\)</span> 和 <span class="arithmatex">\(t[m-1]\)</span> 不同，我们需要对 <span class="arithmatex">\(s\)</span> 进行一次编辑（插入、删除、替换），使得两字符串尾部的字符相同，从而可以跳过它们，考虑规模更小的问题。</li>
+<li>若 <span class="arithmatex">\(s[n-1]\)</span> 和 <span class="arithmatex">\(t[m-1]\)</span> 不同，我们可以在 <span class="arithmatex">\(s\)</span> 的末尾插入 <span class="arithmatex">\(t[m-1]\)</span> ，也可以删除 <span class="arithmatex">\(s[n-1]\)</span> 或将其替换为 <span class="arithmatex">\(t[m-1]\)</span> 。每种操作都会减少待匹配的字符数，从而得到规模更小的子问题。</li>
 </ul>
 <p>也就是说，我们在字符串 <span class="arithmatex">\(s\)</span> 中进行的每一轮决策（编辑操作），都会使得 <span class="arithmatex">\(s\)</span> 和 <span class="arithmatex">\(t\)</span> 中剩余的待匹配字符发生变化。因此，状态为当前在 <span class="arithmatex">\(s\)</span> 和 <span class="arithmatex">\(t\)</span> 中考虑的第 <span class="arithmatex">\(i\)</span> 和第 <span class="arithmatex">\(j\)</span> 个字符，记为 <span class="arithmatex">\([i, j]\)</span> 。</p>
 <p>状态 <span class="arithmatex">\([i, j]\)</span> 对应的子问题：<strong>将 <span class="arithmatex">\(s\)</span> 的前 <span class="arithmatex">\(i\)</span> 个字符更改为 <span class="arithmatex">\(t\)</span> 的前 <span class="arithmatex">\(j\)</span> 个字符所需的最少编辑步数</strong>。</p>
@@ -2142,21 +2142,21 @@ dp[i, j] = dp[i-1, j-1]
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">edit_distance.swift</span><pre><code class="language-swift"><a href="#__codelineno-5-1" id="__codelineno-5-1"></a><span class="sh-1">/* 编辑距离：动态规划 */</span>
-<a href="#__codelineno-5-2" id="__codelineno-5-2"></a><span class="sh-3">func</span> <span class="sh-5">editDistanceDP</span>(<span class="sh-5">s</span>: <span class="sh-2">String</span>, <span class="sh-5">t</span>: <span class="sh-2">String</span>) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
-<a href="#__codelineno-5-3" id="__codelineno-5-3"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> s.<span class="sh-2">utf8CString</span>.<span class="sh-2">count</span>
-<a href="#__codelineno-5-4" id="__codelineno-5-4"></a>    <span class="sh-3">let</span> m <span class="sh-3">=</span> t.<span class="sh-2">utf8CString</span>.<span class="sh-2">count</span>
+<a href="#__codelineno-5-2" id="__codelineno-5-2"></a><span class="sh-3">func</span> <span class="sh-5">editDistanceDP</span>(<span class="sh-5">s</span>: [<span class="sh-2">Character</span>], <span class="sh-5">t</span>: [<span class="sh-2">Character</span>]) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
+<a href="#__codelineno-5-3" id="__codelineno-5-3"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> s.<span class="sh-2">count</span>
+<a href="#__codelineno-5-4" id="__codelineno-5-4"></a>    <span class="sh-3">let</span> m <span class="sh-3">=</span> t.<span class="sh-2">count</span>
 <a href="#__codelineno-5-5" id="__codelineno-5-5"></a>    <span class="sh-3">var</span> dp <span class="sh-3">=</span> <span class="sh-2">Array</span>(<span class="sh-5">repeating</span>: <span class="sh-2">Array</span>(<span class="sh-5">repeating</span>: <span class="sh-2">0</span>, <span class="sh-5">count</span>: m <span class="sh-3">+</span> <span class="sh-2">1</span>), <span class="sh-5">count</span>: n <span class="sh-3">+</span> <span class="sh-2">1</span>)
 <a href="#__codelineno-5-6" id="__codelineno-5-6"></a>    <span class="sh-1">// 状态转移：首行首列</span>
-<a href="#__codelineno-5-7" id="__codelineno-5-7"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> n {
+<a href="#__codelineno-5-7" id="__codelineno-5-7"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (n <span class="sh-3">+</span> <span class="sh-2">1</span>) {
 <a href="#__codelineno-5-8" id="__codelineno-5-8"></a>        dp[i][<span class="sh-2">0</span>] <span class="sh-3">=</span> i
 <a href="#__codelineno-5-9" id="__codelineno-5-9"></a>    }
-<a href="#__codelineno-5-10" id="__codelineno-5-10"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> m {
+<a href="#__codelineno-5-10" id="__codelineno-5-10"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (m <span class="sh-3">+</span> <span class="sh-2">1</span>) {
 <a href="#__codelineno-5-11" id="__codelineno-5-11"></a>        dp[<span class="sh-2">0</span>][j] <span class="sh-3">=</span> j
 <a href="#__codelineno-5-12" id="__codelineno-5-12"></a>    }
 <a href="#__codelineno-5-13" id="__codelineno-5-13"></a>    <span class="sh-1">// 状态转移：其余行和列</span>
-<a href="#__codelineno-5-14" id="__codelineno-5-14"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> n {
-<a href="#__codelineno-5-15" id="__codelineno-5-15"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> m {
-<a href="#__codelineno-5-16" id="__codelineno-5-16"></a>            <span class="sh-3">if</span> s.<span class="sh-2">utf8CString</span>[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t.<span class="sh-2">utf8CString</span>[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
+<a href="#__codelineno-5-14" id="__codelineno-5-14"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (n <span class="sh-3">+</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-5-15" id="__codelineno-5-15"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (m <span class="sh-3">+</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-5-16" id="__codelineno-5-16"></a>            <span class="sh-3">if</span> s[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
 <a href="#__codelineno-5-17" id="__codelineno-5-17"></a>                <span class="sh-1">// 若两字符相等，则直接跳过此两字符</span>
 <a href="#__codelineno-5-18" id="__codelineno-5-18"></a>                dp[i][j] <span class="sh-3">=</span> dp[i <span class="sh-3">-</span> <span class="sh-2">1</span>][j <span class="sh-3">-</span> <span class="sh-2">1</span>]
 <a href="#__codelineno-5-19" id="__codelineno-5-19"></a>            } <span class="sh-3">else</span> {
@@ -2257,20 +2257,20 @@ dp[i, j] = dp[i-1, j-1]
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">edit_distance.rs</span><pre><code class="language-rust"><a href="#__codelineno-9-1" id="__codelineno-9-1"></a><span class="sh-1">/* 编辑距离：动态规划 */</span>
-<a href="#__codelineno-9-2" id="__codelineno-9-2"></a><span class="sh-3">fn</span> <span class="sh-5">edit_distance_dp</span>(s<span class="sh-3">:</span> <span class="sh-3">&amp;str</span>, t<span class="sh-3">:</span> <span class="sh-3">&amp;str</span>) <span class="sh-3">-&gt;</span> <span class="sh-3">i32</span> {
+<a href="#__codelineno-9-2" id="__codelineno-9-2"></a><span class="sh-3">fn</span> <span class="sh-5">edit_distance_dp</span>(s<span class="sh-3">:</span> <span class="sh-3">&amp;</span>[<span class="sh-3">char</span>], t<span class="sh-3">:</span> <span class="sh-3">&amp;</span>[<span class="sh-3">char</span>]) <span class="sh-3">-&gt;</span> <span class="sh-3">i32</span> {
 <a href="#__codelineno-9-3" id="__codelineno-9-3"></a>    <span class="sh-3">let</span> (n, m) <span class="sh-3">=</span> (s<span class="sh-3">.</span><span class="sh-5">len</span>(), t<span class="sh-3">.</span><span class="sh-5">len</span>());
 <a href="#__codelineno-9-4" id="__codelineno-9-4"></a>    <span class="sh-3">let</span> <span class="sh-3">mut</span> dp <span class="sh-3">=</span> <span class="sh-5">vec!</span>[<span class="sh-5">vec!</span>[<span class="sh-2">0</span>; m <span class="sh-3">+</span> <span class="sh-2">1</span>]; n <span class="sh-3">+</span> <span class="sh-2">1</span>];
 <a href="#__codelineno-9-5" id="__codelineno-9-5"></a>    <span class="sh-1">// 状态转移：首行首列</span>
 <a href="#__codelineno-9-6" id="__codelineno-9-6"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>n {
 <a href="#__codelineno-9-7" id="__codelineno-9-7"></a>        dp[i][<span class="sh-2">0</span>] <span class="sh-3">=</span> i <span class="sh-3">as</span> <span class="sh-3">i32</span>;
 <a href="#__codelineno-9-8" id="__codelineno-9-8"></a>    }
-<a href="#__codelineno-9-9" id="__codelineno-9-9"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..</span>m {
+<a href="#__codelineno-9-9" id="__codelineno-9-9"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>m {
 <a href="#__codelineno-9-10" id="__codelineno-9-10"></a>        dp[<span class="sh-2">0</span>][j] <span class="sh-3">=</span> j <span class="sh-3">as</span> <span class="sh-3">i32</span>;
 <a href="#__codelineno-9-11" id="__codelineno-9-11"></a>    }
 <a href="#__codelineno-9-12" id="__codelineno-9-12"></a>    <span class="sh-1">// 状态转移：其余行和列</span>
 <a href="#__codelineno-9-13" id="__codelineno-9-13"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>n {
 <a href="#__codelineno-9-14" id="__codelineno-9-14"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>m {
-<a href="#__codelineno-9-15" id="__codelineno-9-15"></a>            <span class="sh-3">if</span> s<span class="sh-3">.</span><span class="sh-5">chars</span>()<span class="sh-3">.</span><span class="sh-5">nth</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>) <span class="sh-3">==</span> t<span class="sh-3">.</span><span class="sh-5">chars</span>()<span class="sh-3">.</span><span class="sh-5">nth</span>(j <span class="sh-3">-</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-9-15" id="__codelineno-9-15"></a>            <span class="sh-3">if</span> s[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
 <a href="#__codelineno-9-16" id="__codelineno-9-16"></a>                <span class="sh-1">// 若两字符相等，则直接跳过此两字符</span>
 <a href="#__codelineno-9-17" id="__codelineno-9-17"></a>                dp[i][j] <span class="sh-3">=</span> dp[i <span class="sh-3">-</span> <span class="sh-2">1</span>][j <span class="sh-3">-</span> <span class="sh-2">1</span>];
 <a href="#__codelineno-9-18" id="__codelineno-9-18"></a>            } <span class="sh-3">else</span> {
@@ -2314,8 +2314,9 @@ dp[i, j] = dp[i-1, j-1]
 <a href="#__codelineno-10-28" id="__codelineno-10-28"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;=</span> n; i<span class="sh-3">++</span>) {
 <a href="#__codelineno-10-29" id="__codelineno-10-29"></a>        <span class="sh-5">free</span>(<span class="sh-4">dp</span>[i]);
 <a href="#__codelineno-10-30" id="__codelineno-10-30"></a>    }
-<a href="#__codelineno-10-31" id="__codelineno-10-31"></a>    <span class="sh-3">return</span> res;
-<a href="#__codelineno-10-32" id="__codelineno-10-32"></a>}</code></pre></div>
+<a href="#__codelineno-10-31" id="__codelineno-10-31"></a>    <span class="sh-5">free</span>(dp);
+<a href="#__codelineno-10-32" id="__codelineno-10-32"></a>    <span class="sh-3">return</span> res;
+<a href="#__codelineno-10-33" id="__codelineno-10-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">edit_distance.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-11-1" id="__codelineno-11-1"></a><span class="sh-1">/* 编辑距离：动态规划 */</span>
@@ -2579,23 +2580,23 @@ dp[i, j] = dp[i-1, j-1]
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">edit_distance.swift</span><pre><code class="language-swift"><a href="#__codelineno-18-1" id="__codelineno-18-1"></a><span class="sh-1">/* 编辑距离：空间优化后的动态规划 */</span>
-<a href="#__codelineno-18-2" id="__codelineno-18-2"></a><span class="sh-3">func</span> <span class="sh-5">editDistanceDPComp</span>(<span class="sh-5">s</span>: <span class="sh-2">String</span>, <span class="sh-5">t</span>: <span class="sh-2">String</span>) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
-<a href="#__codelineno-18-3" id="__codelineno-18-3"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> s.<span class="sh-2">utf8CString</span>.<span class="sh-2">count</span>
-<a href="#__codelineno-18-4" id="__codelineno-18-4"></a>    <span class="sh-3">let</span> m <span class="sh-3">=</span> t.<span class="sh-2">utf8CString</span>.<span class="sh-2">count</span>
+<a href="#__codelineno-18-2" id="__codelineno-18-2"></a><span class="sh-3">func</span> <span class="sh-5">editDistanceDPComp</span>(<span class="sh-5">s</span>: [<span class="sh-2">Character</span>], <span class="sh-5">t</span>: [<span class="sh-2">Character</span>]) <span class="sh-3">-&gt;</span> <span class="sh-2">Int</span> {
+<a href="#__codelineno-18-3" id="__codelineno-18-3"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> s.<span class="sh-2">count</span>
+<a href="#__codelineno-18-4" id="__codelineno-18-4"></a>    <span class="sh-3">let</span> m <span class="sh-3">=</span> t.<span class="sh-2">count</span>
 <a href="#__codelineno-18-5" id="__codelineno-18-5"></a>    <span class="sh-3">var</span> dp <span class="sh-3">=</span> <span class="sh-2">Array</span>(<span class="sh-5">repeating</span>: <span class="sh-2">0</span>, <span class="sh-5">count</span>: m <span class="sh-3">+</span> <span class="sh-2">1</span>)
 <a href="#__codelineno-18-6" id="__codelineno-18-6"></a>    <span class="sh-1">// 状态转移：首行</span>
-<a href="#__codelineno-18-7" id="__codelineno-18-7"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> m {
+<a href="#__codelineno-18-7" id="__codelineno-18-7"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (m <span class="sh-3">+</span> <span class="sh-2">1</span>) {
 <a href="#__codelineno-18-8" id="__codelineno-18-8"></a>        dp[j] <span class="sh-3">=</span> j
 <a href="#__codelineno-18-9" id="__codelineno-18-9"></a>    }
 <a href="#__codelineno-18-10" id="__codelineno-18-10"></a>    <span class="sh-1">// 状态转移：其余行</span>
-<a href="#__codelineno-18-11" id="__codelineno-18-11"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> n {
+<a href="#__codelineno-18-11" id="__codelineno-18-11"></a>    <span class="sh-3">for</span> i <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (n <span class="sh-3">+</span> <span class="sh-2">1</span>) {
 <a href="#__codelineno-18-12" id="__codelineno-18-12"></a>        <span class="sh-1">// 状态转移：首列</span>
 <a href="#__codelineno-18-13" id="__codelineno-18-13"></a>        <span class="sh-3">var</span> leftup <span class="sh-3">=</span> dp[<span class="sh-2">0</span>] <span class="sh-1">// 暂存 dp[i-1, j-1]</span>
 <a href="#__codelineno-18-14" id="__codelineno-18-14"></a>        dp[<span class="sh-2">0</span>] <span class="sh-3">=</span> i
 <a href="#__codelineno-18-15" id="__codelineno-18-15"></a>        <span class="sh-1">// 状态转移：其余列</span>
-<a href="#__codelineno-18-16" id="__codelineno-18-16"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">...</span> m {
+<a href="#__codelineno-18-16" id="__codelineno-18-16"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span> <span class="sh-3">..&lt;</span> (m <span class="sh-3">+</span> <span class="sh-2">1</span>) {
 <a href="#__codelineno-18-17" id="__codelineno-18-17"></a>            <span class="sh-3">let</span> temp <span class="sh-3">=</span> dp[j]
-<a href="#__codelineno-18-18" id="__codelineno-18-18"></a>            <span class="sh-3">if</span> s.<span class="sh-2">utf8CString</span>[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t.<span class="sh-2">utf8CString</span>[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
+<a href="#__codelineno-18-18" id="__codelineno-18-18"></a>            <span class="sh-3">if</span> s[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
 <a href="#__codelineno-18-19" id="__codelineno-18-19"></a>                <span class="sh-1">// 若两字符相等，则直接跳过此两字符</span>
 <a href="#__codelineno-18-20" id="__codelineno-18-20"></a>                dp[j] <span class="sh-3">=</span> leftup
 <a href="#__codelineno-18-21" id="__codelineno-18-21"></a>            } <span class="sh-3">else</span> {
@@ -2702,11 +2703,11 @@ dp[i, j] = dp[i-1, j-1]
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">edit_distance.rs</span><pre><code class="language-rust"><a href="#__codelineno-22-1" id="__codelineno-22-1"></a><span class="sh-1">/* 编辑距离：空间优化后的动态规划 */</span>
-<a href="#__codelineno-22-2" id="__codelineno-22-2"></a><span class="sh-3">fn</span> <span class="sh-5">edit_distance_dp_comp</span>(s<span class="sh-3">:</span> <span class="sh-3">&amp;str</span>, t<span class="sh-3">:</span> <span class="sh-3">&amp;str</span>) <span class="sh-3">-&gt;</span> <span class="sh-3">i32</span> {
+<a href="#__codelineno-22-2" id="__codelineno-22-2"></a><span class="sh-3">fn</span> <span class="sh-5">edit_distance_dp_comp</span>(s<span class="sh-3">:</span> <span class="sh-3">&amp;</span>[<span class="sh-3">char</span>], t<span class="sh-3">:</span> <span class="sh-3">&amp;</span>[<span class="sh-3">char</span>]) <span class="sh-3">-&gt;</span> <span class="sh-3">i32</span> {
 <a href="#__codelineno-22-3" id="__codelineno-22-3"></a>    <span class="sh-3">let</span> (n, m) <span class="sh-3">=</span> (s<span class="sh-3">.</span><span class="sh-5">len</span>(), t<span class="sh-3">.</span><span class="sh-5">len</span>());
 <a href="#__codelineno-22-4" id="__codelineno-22-4"></a>    <span class="sh-3">let</span> <span class="sh-3">mut</span> dp <span class="sh-3">=</span> <span class="sh-5">vec!</span>[<span class="sh-2">0</span>; m <span class="sh-3">+</span> <span class="sh-2">1</span>];
 <a href="#__codelineno-22-5" id="__codelineno-22-5"></a>    <span class="sh-1">// 状态转移：首行</span>
-<a href="#__codelineno-22-6" id="__codelineno-22-6"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..</span>m {
+<a href="#__codelineno-22-6" id="__codelineno-22-6"></a>    <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>m {
 <a href="#__codelineno-22-7" id="__codelineno-22-7"></a>        dp[j] <span class="sh-3">=</span> j <span class="sh-3">as</span> <span class="sh-3">i32</span>;
 <a href="#__codelineno-22-8" id="__codelineno-22-8"></a>    }
 <a href="#__codelineno-22-9" id="__codelineno-22-9"></a>    <span class="sh-1">// 状态转移：其余行</span>
@@ -2717,7 +2718,7 @@ dp[i, j] = dp[i-1, j-1]
 <a href="#__codelineno-22-14" id="__codelineno-22-14"></a>        <span class="sh-1">// 状态转移：其余列</span>
 <a href="#__codelineno-22-15" id="__codelineno-22-15"></a>        <span class="sh-3">for</span> j <span class="sh-3">in</span> <span class="sh-2">1</span><span class="sh-3">..=</span>m {
 <a href="#__codelineno-22-16" id="__codelineno-22-16"></a>            <span class="sh-3">let</span> temp <span class="sh-3">=</span> dp[j];
-<a href="#__codelineno-22-17" id="__codelineno-22-17"></a>            <span class="sh-3">if</span> s<span class="sh-3">.</span><span class="sh-5">chars</span>()<span class="sh-3">.</span><span class="sh-5">nth</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>) <span class="sh-3">==</span> t<span class="sh-3">.</span><span class="sh-5">chars</span>()<span class="sh-3">.</span><span class="sh-5">nth</span>(j <span class="sh-3">-</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-22-17" id="__codelineno-22-17"></a>            <span class="sh-3">if</span> s[i <span class="sh-3">-</span> <span class="sh-2">1</span>] <span class="sh-3">==</span> t[j <span class="sh-3">-</span> <span class="sh-2">1</span>] {
 <a href="#__codelineno-22-18" id="__codelineno-22-18"></a>                <span class="sh-1">// 若两字符相等，则直接跳过此两字符</span>
 <a href="#__codelineno-22-19" id="__codelineno-22-19"></a>                dp[j] <span class="sh-3">=</span> leftup;
 <a href="#__codelineno-22-20" id="__codelineno-22-20"></a>            } <span class="sh-3">else</span> {
@@ -2831,9 +2832,25 @@ dp[i, j] = dp[i-1, j-1]
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="页脚" class="md-footer__inner md-grid">
+<nav aria-label="页脚" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="标为未读" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="清空此浏览器中所有语言版本的阅读记录？此操作无法撤销。" hidden="" type="button">清空阅读记录</button>
+</template>
 <!-- Link to previous page -->
-<a aria-label="上一页: 14.5 &amp;nbsp; 完全背包问题" class="md-footer__link md-footer__link--prev" href="../unbounded_knapsack_problem/" rel="prev">
+<a aria-label="上一页: 14.5   完全背包问题" class="md-footer__link md-footer__link--prev" href="../unbounded_knapsack_problem/" rel="prev">
 <div class="md-footer__button md-icon">
 <svg class="lucide lucide-arrow-left" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 19-7-7 7-7M19 12H5"></path></svg>
 </div>
@@ -2847,7 +2864,7 @@ dp[i, j] = dp[i-1, j-1]
 </div>
 </a>
 <!-- Link to next page -->
-<a aria-label="下一页: 14.7 &amp;nbsp; 小结" class="md-footer__link md-footer__link--next" href="../summary/" rel="next">
+<a aria-label="下一页: 14.7   小结" class="md-footer__link md-footer__link--next" href="../summary/" rel="next">
 <div class="md-footer__title">
 <span class="md-footer__direction">
         下一页
@@ -2862,7 +2879,6 @@ dp[i, j] = dp[i-1, j-1]
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">欢迎在评论区留下你的见解、问题或建议</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="zh-CN" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -2946,6 +2962,7 @@ dp[i, j] = dp[i-1, j-1]
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.6f4972e2734696ae5db73d8a4519c97cb12bcd8dba6192f9adc6542843c26b53.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

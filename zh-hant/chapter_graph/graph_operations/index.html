@@ -3233,7 +3233,7 @@
 <a href="#__codelineno-14-31" id="__codelineno-14-31"></a>
 <a href="#__codelineno-14-32" id="__codelineno-14-32"></a><span class="sh-1">    /* 新增邊 */</span>
 <a href="#__codelineno-14-33" id="__codelineno-14-33"></a>    <span class="sh-3">void</span> <span class="sh-5">addEdge</span>(<span class="sh-4">Vertex</span> <span class="sh-3">*</span><span class="sh-4">vet1</span>, <span class="sh-4">Vertex</span> <span class="sh-3">*</span><span class="sh-4">vet2</span>) {
-<a href="#__codelineno-14-34" id="__codelineno-14-34"></a>        <span class="sh-3">if</span> (<span class="sh-3">!</span>adjList.<span class="sh-5">count</span>(vet1) <span class="sh-3">||</span> <span class="sh-3">!</span>adjList.<span class="sh-5">count</span>(vet2) <span class="sh-3">||</span> vet1 <span class="sh-3">==</span> vet2)
+<a href="#__codelineno-14-34" id="__codelineno-14-34"></a>        <span class="sh-3">if</span> (<span class="sh-3">!</span>adjList.<span class="sh-5">contains</span>(vet1) <span class="sh-3">||</span> <span class="sh-3">!</span>adjList.<span class="sh-5">contains</span>(vet2) <span class="sh-3">||</span> vet1 <span class="sh-3">==</span> vet2)
 <a href="#__codelineno-14-35" id="__codelineno-14-35"></a>            <span class="sh-3">throw</span> <span class="sh-5">invalid_argument</span>(<span class="sh-6">"頂點不存在"</span>);
 <a href="#__codelineno-14-36" id="__codelineno-14-36"></a><span class="sh-1">        // 新增邊 vet1 - vet2</span>
 <a href="#__codelineno-14-37" id="__codelineno-14-37"></a>        adjList[vet1].<span class="sh-5">push_back</span>(vet2);
@@ -3242,7 +3242,7 @@
 <a href="#__codelineno-14-40" id="__codelineno-14-40"></a>
 <a href="#__codelineno-14-41" id="__codelineno-14-41"></a><span class="sh-1">    /* 刪除邊 */</span>
 <a href="#__codelineno-14-42" id="__codelineno-14-42"></a>    <span class="sh-3">void</span> <span class="sh-5">removeEdge</span>(<span class="sh-4">Vertex</span> <span class="sh-3">*</span><span class="sh-4">vet1</span>, <span class="sh-4">Vertex</span> <span class="sh-3">*</span><span class="sh-4">vet2</span>) {
-<a href="#__codelineno-14-43" id="__codelineno-14-43"></a>        <span class="sh-3">if</span> (<span class="sh-3">!</span>adjList.<span class="sh-5">count</span>(vet1) <span class="sh-3">||</span> <span class="sh-3">!</span>adjList.<span class="sh-5">count</span>(vet2) <span class="sh-3">||</span> vet1 <span class="sh-3">==</span> vet2)
+<a href="#__codelineno-14-43" id="__codelineno-14-43"></a>        <span class="sh-3">if</span> (<span class="sh-3">!</span>adjList.<span class="sh-5">contains</span>(vet1) <span class="sh-3">||</span> <span class="sh-3">!</span>adjList.<span class="sh-5">contains</span>(vet2) <span class="sh-3">||</span> vet1 <span class="sh-3">==</span> vet2)
 <a href="#__codelineno-14-44" id="__codelineno-14-44"></a>            <span class="sh-3">throw</span> <span class="sh-5">invalid_argument</span>(<span class="sh-6">"頂點不存在"</span>);
 <a href="#__codelineno-14-45" id="__codelineno-14-45"></a><span class="sh-1">        // 刪除邊 vet1 - vet2</span>
 <a href="#__codelineno-14-46" id="__codelineno-14-46"></a>        <span class="sh-5">remove</span>(adjList[vet1], vet2);
@@ -3251,7 +3251,7 @@
 <a href="#__codelineno-14-49" id="__codelineno-14-49"></a>
 <a href="#__codelineno-14-50" id="__codelineno-14-50"></a><span class="sh-1">    /* 新增頂點 */</span>
 <a href="#__codelineno-14-51" id="__codelineno-14-51"></a>    <span class="sh-3">void</span> <span class="sh-5">addVertex</span>(<span class="sh-4">Vertex</span> <span class="sh-3">*</span><span class="sh-4">vet</span>) {
-<a href="#__codelineno-14-52" id="__codelineno-14-52"></a>        <span class="sh-3">if</span> (adjList.<span class="sh-5">count</span>(vet))
+<a href="#__codelineno-14-52" id="__codelineno-14-52"></a>        <span class="sh-3">if</span> (adjList.<span class="sh-5">contains</span>(vet))
 <a href="#__codelineno-14-53" id="__codelineno-14-53"></a>            <span class="sh-3">return</span>;
 <a href="#__codelineno-14-54" id="__codelineno-14-54"></a><span class="sh-1">        // 在鄰接串列中新增一條鏈結串列</span>
 <a href="#__codelineno-14-55" id="__codelineno-14-55"></a>        adjList[vet] <span class="sh-3">=</span> <span class="sh-5">vector</span>&lt;<span class="sh-4">Vertex</span> <span class="sh-3">*</span>&gt;();
@@ -3259,7 +3259,7 @@
 <a href="#__codelineno-14-57" id="__codelineno-14-57"></a>
 <a href="#__codelineno-14-58" id="__codelineno-14-58"></a><span class="sh-1">    /* 刪除頂點 */</span>
 <a href="#__codelineno-14-59" id="__codelineno-14-59"></a>    <span class="sh-3">void</span> <span class="sh-5">removeVertex</span>(<span class="sh-4">Vertex</span> <span class="sh-3">*</span><span class="sh-4">vet</span>) {
-<a href="#__codelineno-14-60" id="__codelineno-14-60"></a>        <span class="sh-3">if</span> (<span class="sh-3">!</span>adjList.<span class="sh-5">count</span>(vet))
+<a href="#__codelineno-14-60" id="__codelineno-14-60"></a>        <span class="sh-3">if</span> (<span class="sh-3">!</span>adjList.<span class="sh-5">contains</span>(vet))
 <a href="#__codelineno-14-61" id="__codelineno-14-61"></a>            <span class="sh-3">throw</span> <span class="sh-5">invalid_argument</span>(<span class="sh-6">"頂點不存在"</span>);
 <a href="#__codelineno-14-62" id="__codelineno-14-62"></a><span class="sh-1">        // 從鄰接串列中刪除頂點 vet 對應的鏈結串列</span>
 <a href="#__codelineno-14-63" id="__codelineno-14-63"></a>        adjList.<span class="sh-5">erase</span>(vet);
@@ -3272,14 +3272,12 @@
 <a href="#__codelineno-14-70" id="__codelineno-14-70"></a><span class="sh-1">    /* 印出鄰接串列 */</span>
 <a href="#__codelineno-14-71" id="__codelineno-14-71"></a>    <span class="sh-3">void</span> <span class="sh-5">print</span>() {
 <a href="#__codelineno-14-72" id="__codelineno-14-72"></a>        cout <span class="sh-3">&lt;&lt;</span> <span class="sh-6">"鄰接串列 ="</span> <span class="sh-3">&lt;&lt;</span> endl;
-<a href="#__codelineno-14-73" id="__codelineno-14-73"></a>        <span class="sh-3">for</span> (<span class="sh-3">auto</span> <span class="sh-3">&amp;</span>adj : adjList) {
-<a href="#__codelineno-14-74" id="__codelineno-14-74"></a>            <span class="sh-3">const</span> <span class="sh-3">auto</span> <span class="sh-3">&amp;</span>key <span class="sh-3">=</span> adj.first;
-<a href="#__codelineno-14-75" id="__codelineno-14-75"></a>            <span class="sh-3">const</span> <span class="sh-3">auto</span> <span class="sh-3">&amp;</span>vec <span class="sh-3">=</span> adj.second;
-<a href="#__codelineno-14-76" id="__codelineno-14-76"></a>            cout <span class="sh-3">&lt;&lt;</span> key-&gt;val <span class="sh-3">&lt;&lt;</span> <span class="sh-6">": "</span>;
-<a href="#__codelineno-14-77" id="__codelineno-14-77"></a>            <span class="sh-5">printVector</span>(<span class="sh-5">vetsToVals</span>(vec));
-<a href="#__codelineno-14-78" id="__codelineno-14-78"></a>        }
-<a href="#__codelineno-14-79" id="__codelineno-14-79"></a>    }
-<a href="#__codelineno-14-80" id="__codelineno-14-80"></a>};</code></pre></div>
+<a href="#__codelineno-14-73" id="__codelineno-14-73"></a>        <span class="sh-3">for</span> (<span class="sh-3">const</span> <span class="sh-3">auto</span> <span class="sh-3">&amp;</span>[vertex, neighbors] : adjList) {
+<a href="#__codelineno-14-74" id="__codelineno-14-74"></a>            cout <span class="sh-3">&lt;&lt;</span> vertex-&gt;val <span class="sh-3">&lt;&lt;</span> <span class="sh-6">": "</span>;
+<a href="#__codelineno-14-75" id="__codelineno-14-75"></a>            <span class="sh-5">printVector</span>(<span class="sh-5">vetsToVals</span>(neighbors));
+<a href="#__codelineno-14-76" id="__codelineno-14-76"></a>        }
+<a href="#__codelineno-14-77" id="__codelineno-14-77"></a>    }
+<a href="#__codelineno-14-78" id="__codelineno-14-78"></a>};</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">graph_adjacency_list.java</span><pre><code class="language-java"><a href="#__codelineno-15-1" id="__codelineno-15-1"></a><span class="sh-1">/* 以鄰接串列實作的無向圖類別 */</span>
@@ -4078,7 +4076,22 @@
 <a href="#__codelineno-23-153" id="__codelineno-23-153"></a>        node <span class="sh-3">=</span> next;
 <a href="#__codelineno-23-154" id="__codelineno-23-154"></a>    }
 <a href="#__codelineno-23-155" id="__codelineno-23-155"></a>    <span class="sh-5">free</span>(vet);
-<a href="#__codelineno-23-156" id="__codelineno-23-156"></a>}</code></pre></div>
+<a href="#__codelineno-23-156" id="__codelineno-23-156"></a>}
+<a href="#__codelineno-23-157" id="__codelineno-23-157"></a>
+<a href="#__codelineno-23-158" id="__codelineno-23-158"></a><span class="sh-1">/* 印出鄰接串列 */</span>
+<a href="#__codelineno-23-159" id="__codelineno-23-159"></a><span class="sh-3">void</span> <span class="sh-5">printGraph</span>(<span class="sh-3">const</span> GraphAdjList <span class="sh-3">*</span><span class="sh-4">graph</span>) {
+<a href="#__codelineno-23-160" id="__codelineno-23-160"></a>    <span class="sh-5">printf</span>(<span class="sh-6">"鄰接串列 =</span><span class="sh-3">\n</span><span class="sh-6">"</span>);
+<a href="#__codelineno-23-161" id="__codelineno-23-161"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> graph-&gt;size; <span class="sh-3">++</span>i) {
+<a href="#__codelineno-23-162" id="__codelineno-23-162"></a>        AdjListNode <span class="sh-3">*</span>node <span class="sh-3">=</span> graph-&gt;heads[i];
+<a href="#__codelineno-23-163" id="__codelineno-23-163"></a>        <span class="sh-5">printf</span>(<span class="sh-6">"</span><span class="sh-3">%d</span><span class="sh-6">: ["</span>, node-&gt;vertex-&gt;val);
+<a href="#__codelineno-23-164" id="__codelineno-23-164"></a>        node <span class="sh-3">=</span> node-&gt;next;
+<a href="#__codelineno-23-165" id="__codelineno-23-165"></a>        <span class="sh-3">while</span> (node) {
+<a href="#__codelineno-23-166" id="__codelineno-23-166"></a>            <span class="sh-5">printf</span>(<span class="sh-6">"</span><span class="sh-3">%d</span><span class="sh-6">, "</span>, node-&gt;vertex-&gt;val);
+<a href="#__codelineno-23-167" id="__codelineno-23-167"></a>            node <span class="sh-3">=</span> node-&gt;next;
+<a href="#__codelineno-23-168" id="__codelineno-23-168"></a>        }
+<a href="#__codelineno-23-169" id="__codelineno-23-169"></a>        <span class="sh-5">printf</span>(<span class="sh-6">"]</span><span class="sh-3">\n</span><span class="sh-6">"</span>);
+<a href="#__codelineno-23-170" id="__codelineno-23-170"></a>    }
+<a href="#__codelineno-23-171" id="__codelineno-23-171"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">graph_adjacency_list.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-24-1" id="__codelineno-24-1"></a><span class="sh-1">/* 以鄰接串列實作的無向圖類別 */</span>
@@ -4285,9 +4298,25 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="頁脚" class="md-footer__inner md-grid">
+<nav aria-label="頁脚" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="標為未讀" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="要清除此瀏覽器中所有語言版本的閱讀紀錄嗎？此操作無法復原。" hidden="" type="button">清除閱讀紀錄</button>
+</template>
 <!-- Link to previous page -->
-<a aria-label="上一頁: 9.1 &amp;nbsp; 圖" class="md-footer__link md-footer__link--prev" href="../graph/" rel="prev">
+<a aria-label="上一頁: 9.1   圖" class="md-footer__link md-footer__link--prev" href="../graph/" rel="prev">
 <div class="md-footer__button md-icon">
 <svg class="lucide lucide-arrow-left" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 19-7-7 7-7M19 12H5"></path></svg>
 </div>
@@ -4301,7 +4330,7 @@
 </div>
 </a>
 <!-- Link to next page -->
-<a aria-label="下一頁: 9.3 &amp;nbsp; 圖的走訪" class="md-footer__link md-footer__link--next" href="../graph_traversal/" rel="next">
+<a aria-label="下一頁: 9.3   圖的走訪" class="md-footer__link md-footer__link--next" href="../graph_traversal/" rel="next">
 <div class="md-footer__title">
 <span class="md-footer__direction">
         下一頁
@@ -4316,7 +4345,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">歡迎留言分享你的看法、問題或建議</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="zh-TW" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -4400,6 +4428,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"已拷貝","clipboard.copy":"拷貝","search.result.more.one":"此頁尚有 1 個符合的項目","search.result.more.other":"此頁尚有 # 個符合的項目","search.result.none":"沒有找到符合條件的結果","search.result.one":"找到 1 个符合條件的結果","search.result.other":"找到 # 個符合條件的結果","search.result.placeholder":"鍵入以開始檢索","search.result.term.missing":"缺失","select.version":"選擇版本"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.796a08fbfda9ae7b0946ec06a0bc8fdc6da7c683bd423885faee5d4cbb391a7b.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

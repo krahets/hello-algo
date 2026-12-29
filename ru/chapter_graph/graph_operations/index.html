@@ -3233,7 +3233,7 @@
 <a href="#__codelineno-14-31" id="__codelineno-14-31"></a>
 <a href="#__codelineno-14-32" id="__codelineno-14-32"></a><span class="sh-1">    /* Добавить ребро */</span>
 <a href="#__codelineno-14-33" id="__codelineno-14-33"></a>    <span class="sh-3">void</span> <span class="sh-5">addEdge</span>(<span class="sh-4">Vertex</span> <span class="sh-3">*</span><span class="sh-4">vet1</span>, <span class="sh-4">Vertex</span> <span class="sh-3">*</span><span class="sh-4">vet2</span>) {
-<a href="#__codelineno-14-34" id="__codelineno-14-34"></a>        <span class="sh-3">if</span> (<span class="sh-3">!</span>adjList.<span class="sh-5">count</span>(vet1) <span class="sh-3">||</span> <span class="sh-3">!</span>adjList.<span class="sh-5">count</span>(vet2) <span class="sh-3">||</span> vet1 <span class="sh-3">==</span> vet2)
+<a href="#__codelineno-14-34" id="__codelineno-14-34"></a>        <span class="sh-3">if</span> (<span class="sh-3">!</span>adjList.<span class="sh-5">contains</span>(vet1) <span class="sh-3">||</span> <span class="sh-3">!</span>adjList.<span class="sh-5">contains</span>(vet2) <span class="sh-3">||</span> vet1 <span class="sh-3">==</span> vet2)
 <a href="#__codelineno-14-35" id="__codelineno-14-35"></a>            <span class="sh-3">throw</span> <span class="sh-5">invalid_argument</span>(<span class="sh-6">"Вершина отсутствует"</span>);
 <a href="#__codelineno-14-36" id="__codelineno-14-36"></a><span class="sh-1">        // Добавить ребро vet1 — vet2</span>
 <a href="#__codelineno-14-37" id="__codelineno-14-37"></a>        adjList[vet1].<span class="sh-5">push_back</span>(vet2);
@@ -3242,7 +3242,7 @@
 <a href="#__codelineno-14-40" id="__codelineno-14-40"></a>
 <a href="#__codelineno-14-41" id="__codelineno-14-41"></a><span class="sh-1">    /* Удалить ребро */</span>
 <a href="#__codelineno-14-42" id="__codelineno-14-42"></a>    <span class="sh-3">void</span> <span class="sh-5">removeEdge</span>(<span class="sh-4">Vertex</span> <span class="sh-3">*</span><span class="sh-4">vet1</span>, <span class="sh-4">Vertex</span> <span class="sh-3">*</span><span class="sh-4">vet2</span>) {
-<a href="#__codelineno-14-43" id="__codelineno-14-43"></a>        <span class="sh-3">if</span> (<span class="sh-3">!</span>adjList.<span class="sh-5">count</span>(vet1) <span class="sh-3">||</span> <span class="sh-3">!</span>adjList.<span class="sh-5">count</span>(vet2) <span class="sh-3">||</span> vet1 <span class="sh-3">==</span> vet2)
+<a href="#__codelineno-14-43" id="__codelineno-14-43"></a>        <span class="sh-3">if</span> (<span class="sh-3">!</span>adjList.<span class="sh-5">contains</span>(vet1) <span class="sh-3">||</span> <span class="sh-3">!</span>adjList.<span class="sh-5">contains</span>(vet2) <span class="sh-3">||</span> vet1 <span class="sh-3">==</span> vet2)
 <a href="#__codelineno-14-44" id="__codelineno-14-44"></a>            <span class="sh-3">throw</span> <span class="sh-5">invalid_argument</span>(<span class="sh-6">"Вершина отсутствует"</span>);
 <a href="#__codelineno-14-45" id="__codelineno-14-45"></a><span class="sh-1">        // Удалить ребро vet1 — vet2</span>
 <a href="#__codelineno-14-46" id="__codelineno-14-46"></a>        <span class="sh-5">remove</span>(adjList[vet1], vet2);
@@ -3251,7 +3251,7 @@
 <a href="#__codelineno-14-49" id="__codelineno-14-49"></a>
 <a href="#__codelineno-14-50" id="__codelineno-14-50"></a><span class="sh-1">    /* Добавить вершину */</span>
 <a href="#__codelineno-14-51" id="__codelineno-14-51"></a>    <span class="sh-3">void</span> <span class="sh-5">addVertex</span>(<span class="sh-4">Vertex</span> <span class="sh-3">*</span><span class="sh-4">vet</span>) {
-<a href="#__codelineno-14-52" id="__codelineno-14-52"></a>        <span class="sh-3">if</span> (adjList.<span class="sh-5">count</span>(vet))
+<a href="#__codelineno-14-52" id="__codelineno-14-52"></a>        <span class="sh-3">if</span> (adjList.<span class="sh-5">contains</span>(vet))
 <a href="#__codelineno-14-53" id="__codelineno-14-53"></a>            <span class="sh-3">return</span>;
 <a href="#__codelineno-14-54" id="__codelineno-14-54"></a><span class="sh-1">        // Добавить новый связный список в список смежности</span>
 <a href="#__codelineno-14-55" id="__codelineno-14-55"></a>        adjList[vet] <span class="sh-3">=</span> <span class="sh-5">vector</span>&lt;<span class="sh-4">Vertex</span> <span class="sh-3">*</span>&gt;();
@@ -3259,7 +3259,7 @@
 <a href="#__codelineno-14-57" id="__codelineno-14-57"></a>
 <a href="#__codelineno-14-58" id="__codelineno-14-58"></a><span class="sh-1">    /* Удалить вершину */</span>
 <a href="#__codelineno-14-59" id="__codelineno-14-59"></a>    <span class="sh-3">void</span> <span class="sh-5">removeVertex</span>(<span class="sh-4">Vertex</span> <span class="sh-3">*</span><span class="sh-4">vet</span>) {
-<a href="#__codelineno-14-60" id="__codelineno-14-60"></a>        <span class="sh-3">if</span> (<span class="sh-3">!</span>adjList.<span class="sh-5">count</span>(vet))
+<a href="#__codelineno-14-60" id="__codelineno-14-60"></a>        <span class="sh-3">if</span> (<span class="sh-3">!</span>adjList.<span class="sh-5">contains</span>(vet))
 <a href="#__codelineno-14-61" id="__codelineno-14-61"></a>            <span class="sh-3">throw</span> <span class="sh-5">invalid_argument</span>(<span class="sh-6">"Вершина отсутствует"</span>);
 <a href="#__codelineno-14-62" id="__codelineno-14-62"></a><span class="sh-1">        // Удалить из списка смежности список вершины vet</span>
 <a href="#__codelineno-14-63" id="__codelineno-14-63"></a>        adjList.<span class="sh-5">erase</span>(vet);
@@ -3272,14 +3272,12 @@
 <a href="#__codelineno-14-70" id="__codelineno-14-70"></a><span class="sh-1">    /* Вывести список смежности */</span>
 <a href="#__codelineno-14-71" id="__codelineno-14-71"></a>    <span class="sh-3">void</span> <span class="sh-5">print</span>() {
 <a href="#__codelineno-14-72" id="__codelineno-14-72"></a>        cout <span class="sh-3">&lt;&lt;</span> <span class="sh-6">"Список смежности ="</span> <span class="sh-3">&lt;&lt;</span> endl;
-<a href="#__codelineno-14-73" id="__codelineno-14-73"></a>        <span class="sh-3">for</span> (<span class="sh-3">auto</span> <span class="sh-3">&amp;</span>adj : adjList) {
-<a href="#__codelineno-14-74" id="__codelineno-14-74"></a>            <span class="sh-3">const</span> <span class="sh-3">auto</span> <span class="sh-3">&amp;</span>key <span class="sh-3">=</span> adj.first;
-<a href="#__codelineno-14-75" id="__codelineno-14-75"></a>            <span class="sh-3">const</span> <span class="sh-3">auto</span> <span class="sh-3">&amp;</span>vec <span class="sh-3">=</span> adj.second;
-<a href="#__codelineno-14-76" id="__codelineno-14-76"></a>            cout <span class="sh-3">&lt;&lt;</span> key-&gt;val <span class="sh-3">&lt;&lt;</span> <span class="sh-6">": "</span>;
-<a href="#__codelineno-14-77" id="__codelineno-14-77"></a>            <span class="sh-5">printVector</span>(<span class="sh-5">vetsToVals</span>(vec));
-<a href="#__codelineno-14-78" id="__codelineno-14-78"></a>        }
-<a href="#__codelineno-14-79" id="__codelineno-14-79"></a>    }
-<a href="#__codelineno-14-80" id="__codelineno-14-80"></a>};</code></pre></div>
+<a href="#__codelineno-14-73" id="__codelineno-14-73"></a>        <span class="sh-3">for</span> (<span class="sh-3">const</span> <span class="sh-3">auto</span> <span class="sh-3">&amp;</span>[vertex, neighbors] : adjList) {
+<a href="#__codelineno-14-74" id="__codelineno-14-74"></a>            cout <span class="sh-3">&lt;&lt;</span> vertex-&gt;val <span class="sh-3">&lt;&lt;</span> <span class="sh-6">": "</span>;
+<a href="#__codelineno-14-75" id="__codelineno-14-75"></a>            <span class="sh-5">printVector</span>(<span class="sh-5">vetsToVals</span>(neighbors));
+<a href="#__codelineno-14-76" id="__codelineno-14-76"></a>        }
+<a href="#__codelineno-14-77" id="__codelineno-14-77"></a>    }
+<a href="#__codelineno-14-78" id="__codelineno-14-78"></a>};</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">graph_adjacency_list.java</span><pre><code class="language-java"><a href="#__codelineno-15-1" id="__codelineno-15-1"></a><span class="sh-1">/* Неориентированный граф на списках смежности */</span>
@@ -4078,7 +4076,22 @@
 <a href="#__codelineno-23-153" id="__codelineno-23-153"></a>        node <span class="sh-3">=</span> next;
 <a href="#__codelineno-23-154" id="__codelineno-23-154"></a>    }
 <a href="#__codelineno-23-155" id="__codelineno-23-155"></a>    <span class="sh-5">free</span>(vet);
-<a href="#__codelineno-23-156" id="__codelineno-23-156"></a>}</code></pre></div>
+<a href="#__codelineno-23-156" id="__codelineno-23-156"></a>}
+<a href="#__codelineno-23-157" id="__codelineno-23-157"></a>
+<a href="#__codelineno-23-158" id="__codelineno-23-158"></a><span class="sh-1">/* Вывести список смежности */</span>
+<a href="#__codelineno-23-159" id="__codelineno-23-159"></a><span class="sh-3">void</span> <span class="sh-5">printGraph</span>(<span class="sh-3">const</span> GraphAdjList <span class="sh-3">*</span><span class="sh-4">graph</span>) {
+<a href="#__codelineno-23-160" id="__codelineno-23-160"></a>    <span class="sh-5">printf</span>(<span class="sh-6">"Список смежности =</span><span class="sh-3">\n</span><span class="sh-6">"</span>);
+<a href="#__codelineno-23-161" id="__codelineno-23-161"></a>    <span class="sh-3">for</span> (<span class="sh-3">int</span> i <span class="sh-3">=</span> <span class="sh-2">0</span>; i <span class="sh-3">&lt;</span> graph-&gt;size; <span class="sh-3">++</span>i) {
+<a href="#__codelineno-23-162" id="__codelineno-23-162"></a>        AdjListNode <span class="sh-3">*</span>node <span class="sh-3">=</span> graph-&gt;heads[i];
+<a href="#__codelineno-23-163" id="__codelineno-23-163"></a>        <span class="sh-5">printf</span>(<span class="sh-6">"</span><span class="sh-3">%d</span><span class="sh-6">: ["</span>, node-&gt;vertex-&gt;val);
+<a href="#__codelineno-23-164" id="__codelineno-23-164"></a>        node <span class="sh-3">=</span> node-&gt;next;
+<a href="#__codelineno-23-165" id="__codelineno-23-165"></a>        <span class="sh-3">while</span> (node) {
+<a href="#__codelineno-23-166" id="__codelineno-23-166"></a>            <span class="sh-5">printf</span>(<span class="sh-6">"</span><span class="sh-3">%d</span><span class="sh-6">, "</span>, node-&gt;vertex-&gt;val);
+<a href="#__codelineno-23-167" id="__codelineno-23-167"></a>            node <span class="sh-3">=</span> node-&gt;next;
+<a href="#__codelineno-23-168" id="__codelineno-23-168"></a>        }
+<a href="#__codelineno-23-169" id="__codelineno-23-169"></a>        <span class="sh-5">printf</span>(<span class="sh-6">"]</span><span class="sh-3">\n</span><span class="sh-6">"</span>);
+<a href="#__codelineno-23-170" id="__codelineno-23-170"></a>    }
+<a href="#__codelineno-23-171" id="__codelineno-23-171"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">graph_adjacency_list.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-24-1" id="__codelineno-24-1"></a><span class="sh-1">/* Неориентированный граф на списках смежности */</span>
@@ -4285,7 +4298,23 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="Нижний колонтитул" class="md-footer__inner md-grid">
+<nav aria-label="Нижний колонтитул" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="Отметить как непрочитанное" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="Сбросить прогресс чтения на всех языках в этом браузере? Это действие нельзя отменить." hidden="" type="button">Сбросить прогресс чтения</button>
+</template>
 <!-- Link to previous page -->
 <a aria-label="Назад: 9.1 Граф" class="md-footer__link md-footer__link--prev" href="../graph/" rel="prev">
 <div class="md-footer__button md-icon">
@@ -4316,7 +4345,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">Поделитесь своим мнением, задайте вопрос или оставьте предложение в комментариях</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="ru" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -4400,6 +4428,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"Скопировано в буфер","clipboard.copy":"Копировать в буфер","search.result.more.one":"Ещё 1 на этой странице","search.result.more.other":"Ещё # на этой странице","search.result.none":"Совпадений не найдено","search.result.one":"Найдено 1 совпадение","search.result.other":"Найдено совпадений: #","search.result.placeholder":"Начните печатать для поиска","search.result.term.missing":"Отсутствует","select.version":"Выберите версию"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.c14dfd00549a42415ad39f11698a44840394334ca6c2e5be8ce68b23dd434e70.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>

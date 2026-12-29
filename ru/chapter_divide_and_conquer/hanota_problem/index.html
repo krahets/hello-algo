@@ -2030,22 +2030,25 @@
 <a href="#__codelineno-0-7" id="__codelineno-0-7"></a>
 <a href="#__codelineno-0-8" id="__codelineno-0-8"></a><span class="sh-3">def</span> <span class="sh-5">dfs</span>(i: <span class="sh-2">int</span>, src: list[<span class="sh-2">int</span>], buf: list[<span class="sh-2">int</span>], tar: list[<span class="sh-2">int</span>]):
 <a href="#__codelineno-0-9" id="__codelineno-0-9"></a>    <span class="sh-6">"""Решение задачи о ханойских башнях f(i)"""</span>
-<a href="#__codelineno-0-10" id="__codelineno-0-10"></a>    <span class="sh-1"># Если с src осталось перенести один диск, кладём его сразу на tar</span>
-<a href="#__codelineno-0-11" id="__codelineno-0-11"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span>:
-<a href="#__codelineno-0-12" id="__codelineno-0-12"></a>        move(src, tar)
-<a href="#__codelineno-0-13" id="__codelineno-0-13"></a>        <span class="sh-3">return</span>
-<a href="#__codelineno-0-14" id="__codelineno-0-14"></a>    <span class="sh-1"># Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
-<a href="#__codelineno-0-15" id="__codelineno-0-15"></a>    dfs(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
-<a href="#__codelineno-0-16" id="__codelineno-0-16"></a>    <span class="sh-1"># Подзадача f(1): переносим оставшийся диск с src на tar</span>
-<a href="#__codelineno-0-17" id="__codelineno-0-17"></a>    move(src, tar)
-<a href="#__codelineno-0-18" id="__codelineno-0-18"></a>    <span class="sh-1"># Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
-<a href="#__codelineno-0-19" id="__codelineno-0-19"></a>    dfs(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
-<a href="#__codelineno-0-20" id="__codelineno-0-20"></a>
-<a href="#__codelineno-0-21" id="__codelineno-0-21"></a><span class="sh-3">def</span> <span class="sh-5">solve_hanota</span>(A: list[<span class="sh-2">int</span>], B: list[<span class="sh-2">int</span>], C: list[<span class="sh-2">int</span>]):
-<a href="#__codelineno-0-22" id="__codelineno-0-22"></a>    <span class="sh-6">"""Решение задачи о ханойских башнях"""</span>
-<a href="#__codelineno-0-23" id="__codelineno-0-23"></a>    n <span class="sh-3">=</span> <span class="sh-5">len</span>(A)
-<a href="#__codelineno-0-24" id="__codelineno-0-24"></a>    <span class="sh-1"># Переносим n верхних дисков с A на C с помощью B</span>
-<a href="#__codelineno-0-25" id="__codelineno-0-25"></a>    dfs(n, A, B, C)</code></pre></div>
+<a href="#__codelineno-0-10" id="__codelineno-0-10"></a>    <span class="sh-1"># Если переносить нечего, сразу выходим</span>
+<a href="#__codelineno-0-11" id="__codelineno-0-11"></a>    <span class="sh-3">if</span> i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>:
+<a href="#__codelineno-0-12" id="__codelineno-0-12"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-0-13" id="__codelineno-0-13"></a>    <span class="sh-1"># Если нужно перенести только один диск, перекладываем его с src сразу на tar</span>
+<a href="#__codelineno-0-14" id="__codelineno-0-14"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span>:
+<a href="#__codelineno-0-15" id="__codelineno-0-15"></a>        move(src, tar)
+<a href="#__codelineno-0-16" id="__codelineno-0-16"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-0-17" id="__codelineno-0-17"></a>    <span class="sh-1"># Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
+<a href="#__codelineno-0-18" id="__codelineno-0-18"></a>    dfs(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
+<a href="#__codelineno-0-19" id="__codelineno-0-19"></a>    <span class="sh-1"># Подзадача f(1): переносим верхний диск с src на tar</span>
+<a href="#__codelineno-0-20" id="__codelineno-0-20"></a>    move(src, tar)
+<a href="#__codelineno-0-21" id="__codelineno-0-21"></a>    <span class="sh-1"># Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
+<a href="#__codelineno-0-22" id="__codelineno-0-22"></a>    dfs(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
+<a href="#__codelineno-0-23" id="__codelineno-0-23"></a>
+<a href="#__codelineno-0-24" id="__codelineno-0-24"></a><span class="sh-3">def</span> <span class="sh-5">solve_hanota</span>(A: list[<span class="sh-2">int</span>], B: list[<span class="sh-2">int</span>], C: list[<span class="sh-2">int</span>]):
+<a href="#__codelineno-0-25" id="__codelineno-0-25"></a>    <span class="sh-6">"""Решение задачи о ханойских башнях"""</span>
+<a href="#__codelineno-0-26" id="__codelineno-0-26"></a>    n <span class="sh-3">=</span> <span class="sh-5">len</span>(A)
+<a href="#__codelineno-0-27" id="__codelineno-0-27"></a>    <span class="sh-1"># Переносим n верхних дисков с A на C с помощью B</span>
+<a href="#__codelineno-0-28" id="__codelineno-0-28"></a>    dfs(n, A, B, C)</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.cpp</span><pre><code class="language-cpp"><a href="#__codelineno-1-1" id="__codelineno-1-1"></a><span class="sh-1">/* Перенос одного диска */</span>
@@ -2059,25 +2062,29 @@
 <a href="#__codelineno-1-9" id="__codelineno-1-9"></a>
 <a href="#__codelineno-1-10" id="__codelineno-1-10"></a><span class="sh-1">/* Решение задачи о ханойских башнях f(i) */</span>
 <a href="#__codelineno-1-11" id="__codelineno-1-11"></a><span class="sh-3">void</span> <span class="sh-5">dfs</span>(<span class="sh-3">int</span> <span class="sh-4">i</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">src</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">buf</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">tar</span>) {
-<a href="#__codelineno-1-12" id="__codelineno-1-12"></a><span class="sh-1">    // Если с src осталось перенести один диск, кладём его сразу на tar</span>
-<a href="#__codelineno-1-13" id="__codelineno-1-13"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-1-14" id="__codelineno-1-14"></a>        <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-1-15" id="__codelineno-1-15"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-1-16" id="__codelineno-1-16"></a>    }
-<a href="#__codelineno-1-17" id="__codelineno-1-17"></a><span class="sh-1">    // Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
-<a href="#__codelineno-1-18" id="__codelineno-1-18"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-1-19" id="__codelineno-1-19"></a><span class="sh-1">    // Подзадача f(1): переносим оставшийся диск с src на tar</span>
-<a href="#__codelineno-1-20" id="__codelineno-1-20"></a>    <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-1-21" id="__codelineno-1-21"></a><span class="sh-1">    // Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
-<a href="#__codelineno-1-22" id="__codelineno-1-22"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-1-23" id="__codelineno-1-23"></a>}
-<a href="#__codelineno-1-24" id="__codelineno-1-24"></a>
-<a href="#__codelineno-1-25" id="__codelineno-1-25"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
-<a href="#__codelineno-1-26" id="__codelineno-1-26"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">A</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">B</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">C</span>) {
-<a href="#__codelineno-1-27" id="__codelineno-1-27"></a>    <span class="sh-3">int</span> n <span class="sh-3">=</span> A.<span class="sh-5">size</span>();
-<a href="#__codelineno-1-28" id="__codelineno-1-28"></a><span class="sh-1">    // Переносим n верхних дисков с A на C с помощью B</span>
-<a href="#__codelineno-1-29" id="__codelineno-1-29"></a>    <span class="sh-5">dfs</span>(n, A, B, C);
-<a href="#__codelineno-1-30" id="__codelineno-1-30"></a>}</code></pre></div>
+<a href="#__codelineno-1-12" id="__codelineno-1-12"></a><span class="sh-1">    // Если переносить нечего, сразу выходим</span>
+<a href="#__codelineno-1-13" id="__codelineno-1-13"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-1-14" id="__codelineno-1-14"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-1-15" id="__codelineno-1-15"></a>    }
+<a href="#__codelineno-1-16" id="__codelineno-1-16"></a><span class="sh-1">    // Если нужно перенести только один диск, перекладываем его с src сразу на tar</span>
+<a href="#__codelineno-1-17" id="__codelineno-1-17"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-1-18" id="__codelineno-1-18"></a>        <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-1-19" id="__codelineno-1-19"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-1-20" id="__codelineno-1-20"></a>    }
+<a href="#__codelineno-1-21" id="__codelineno-1-21"></a><span class="sh-1">    // Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
+<a href="#__codelineno-1-22" id="__codelineno-1-22"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-1-23" id="__codelineno-1-23"></a><span class="sh-1">    // Подзадача f(1): переносим верхний диск с src на tar</span>
+<a href="#__codelineno-1-24" id="__codelineno-1-24"></a>    <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-1-25" id="__codelineno-1-25"></a><span class="sh-1">    // Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
+<a href="#__codelineno-1-26" id="__codelineno-1-26"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-1-27" id="__codelineno-1-27"></a>}
+<a href="#__codelineno-1-28" id="__codelineno-1-28"></a>
+<a href="#__codelineno-1-29" id="__codelineno-1-29"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
+<a href="#__codelineno-1-30" id="__codelineno-1-30"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">A</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">B</span>, <span class="sh-4">vector</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-3">&amp;</span><span class="sh-4">C</span>) {
+<a href="#__codelineno-1-31" id="__codelineno-1-31"></a>    <span class="sh-3">int</span> n <span class="sh-3">=</span> A.<span class="sh-5">size</span>();
+<a href="#__codelineno-1-32" id="__codelineno-1-32"></a><span class="sh-1">    // Переносим n верхних дисков с A на C с помощью B</span>
+<a href="#__codelineno-1-33" id="__codelineno-1-33"></a>    <span class="sh-5">dfs</span>(n, A, B, C);
+<a href="#__codelineno-1-34" id="__codelineno-1-34"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.java</span><pre><code class="language-java"><a href="#__codelineno-2-1" id="__codelineno-2-1"></a><span class="sh-1">/* Перенос одного диска */</span>
@@ -2090,25 +2097,29 @@
 <a href="#__codelineno-2-8" id="__codelineno-2-8"></a>
 <a href="#__codelineno-2-9" id="__codelineno-2-9"></a><span class="sh-1">/* Решение задачи о ханойских башнях f(i) */</span>
 <a href="#__codelineno-2-10" id="__codelineno-2-10"></a><span class="sh-3">void</span> <span class="sh-5">dfs</span>(<span class="sh-3">int</span> i, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> src, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> buf, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> tar) {
-<a href="#__codelineno-2-11" id="__codelineno-2-11"></a>    <span class="sh-1">// Если с src осталось перенести один диск, кладём его сразу на tar</span>
-<a href="#__codelineno-2-12" id="__codelineno-2-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-2-13" id="__codelineno-2-13"></a>        <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-2-14" id="__codelineno-2-14"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-2-15" id="__codelineno-2-15"></a>    }
-<a href="#__codelineno-2-16" id="__codelineno-2-16"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
-<a href="#__codelineno-2-17" id="__codelineno-2-17"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-2-18" id="__codelineno-2-18"></a>    <span class="sh-1">// Подзадача f(1): переносим оставшийся диск с src на tar</span>
-<a href="#__codelineno-2-19" id="__codelineno-2-19"></a>    <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-2-20" id="__codelineno-2-20"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
-<a href="#__codelineno-2-21" id="__codelineno-2-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-2-22" id="__codelineno-2-22"></a>}
-<a href="#__codelineno-2-23" id="__codelineno-2-23"></a>
-<a href="#__codelineno-2-24" id="__codelineno-2-24"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
-<a href="#__codelineno-2-25" id="__codelineno-2-25"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> A, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> B, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> C) {
-<a href="#__codelineno-2-26" id="__codelineno-2-26"></a>    <span class="sh-3">int</span><span class="sh-4"> </span>n<span class="sh-4"> </span><span class="sh-3">=</span> A.<span class="sh-5">size</span>();
-<a href="#__codelineno-2-27" id="__codelineno-2-27"></a>    <span class="sh-1">// Переносим n верхних дисков с A на C с помощью B</span>
-<a href="#__codelineno-2-28" id="__codelineno-2-28"></a>    <span class="sh-5">dfs</span>(n, A, B, C);
-<a href="#__codelineno-2-29" id="__codelineno-2-29"></a>}</code></pre></div>
+<a href="#__codelineno-2-11" id="__codelineno-2-11"></a>    <span class="sh-1">// Если переносить нечего, сразу выходим</span>
+<a href="#__codelineno-2-12" id="__codelineno-2-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-2-13" id="__codelineno-2-13"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-2-14" id="__codelineno-2-14"></a>    }
+<a href="#__codelineno-2-15" id="__codelineno-2-15"></a>    <span class="sh-1">// Если нужно перенести только один диск, перекладываем его с src сразу на tar</span>
+<a href="#__codelineno-2-16" id="__codelineno-2-16"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-2-17" id="__codelineno-2-17"></a>        <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-2-18" id="__codelineno-2-18"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-2-19" id="__codelineno-2-19"></a>    }
+<a href="#__codelineno-2-20" id="__codelineno-2-20"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
+<a href="#__codelineno-2-21" id="__codelineno-2-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-2-22" id="__codelineno-2-22"></a>    <span class="sh-1">// Подзадача f(1): переносим верхний диск с src на tar</span>
+<a href="#__codelineno-2-23" id="__codelineno-2-23"></a>    <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-2-24" id="__codelineno-2-24"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
+<a href="#__codelineno-2-25" id="__codelineno-2-25"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-2-26" id="__codelineno-2-26"></a>}
+<a href="#__codelineno-2-27" id="__codelineno-2-27"></a>
+<a href="#__codelineno-2-28" id="__codelineno-2-28"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
+<a href="#__codelineno-2-29" id="__codelineno-2-29"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> A, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> B, List<span class="sh-3">&lt;</span>Integer<span class="sh-3">&gt;</span> C) {
+<a href="#__codelineno-2-30" id="__codelineno-2-30"></a>    <span class="sh-3">int</span><span class="sh-4"> </span>n<span class="sh-4"> </span><span class="sh-3">=</span> A.<span class="sh-5">size</span>();
+<a href="#__codelineno-2-31" id="__codelineno-2-31"></a>    <span class="sh-1">// Переносим n верхних дисков с A на C с помощью B</span>
+<a href="#__codelineno-2-32" id="__codelineno-2-32"></a>    <span class="sh-5">dfs</span>(n, A, B, C);
+<a href="#__codelineno-2-33" id="__codelineno-2-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.cs</span><pre><code class="language-csharp"><a href="#__codelineno-3-1" id="__codelineno-3-1"></a><span class="sh-1">/* Перенос одного диска */</span>
@@ -2122,25 +2133,29 @@
 <a href="#__codelineno-3-9" id="__codelineno-3-9"></a>
 <a href="#__codelineno-3-10" id="__codelineno-3-10"></a><span class="sh-1">/* Решение задачи о ханойских башнях f(i) */</span>
 <a href="#__codelineno-3-11" id="__codelineno-3-11"></a><span class="sh-3">void</span> <span class="sh-5">DFS</span>(<span class="sh-3">int</span> <span class="sh-4">i</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">src</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">buf</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">tar</span>) {
-<a href="#__codelineno-3-12" id="__codelineno-3-12"></a><span class="sh-1">    // Если с src осталось перенести один диск, кладём его сразу на tar</span>
-<a href="#__codelineno-3-13" id="__codelineno-3-13"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-3-14" id="__codelineno-3-14"></a>        <span class="sh-5">Move</span>(src, tar);
-<a href="#__codelineno-3-15" id="__codelineno-3-15"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-3-16" id="__codelineno-3-16"></a>    }
-<a href="#__codelineno-3-17" id="__codelineno-3-17"></a><span class="sh-1">    // Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
-<a href="#__codelineno-3-18" id="__codelineno-3-18"></a>    <span class="sh-5">DFS</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-3-19" id="__codelineno-3-19"></a><span class="sh-1">    // Подзадача f(1): переносим оставшийся диск с src на tar</span>
-<a href="#__codelineno-3-20" id="__codelineno-3-20"></a>    <span class="sh-5">Move</span>(src, tar);
-<a href="#__codelineno-3-21" id="__codelineno-3-21"></a><span class="sh-1">    // Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
-<a href="#__codelineno-3-22" id="__codelineno-3-22"></a>    <span class="sh-5">DFS</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-3-23" id="__codelineno-3-23"></a>}
-<a href="#__codelineno-3-24" id="__codelineno-3-24"></a>
-<a href="#__codelineno-3-25" id="__codelineno-3-25"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
-<a href="#__codelineno-3-26" id="__codelineno-3-26"></a><span class="sh-3">void</span> <span class="sh-5">SolveHanota</span>(<span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">A</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">B</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">C</span>) {
-<a href="#__codelineno-3-27" id="__codelineno-3-27"></a>    <span class="sh-3">int</span> <span class="sh-4">n</span> <span class="sh-3">=</span> A.Count;
-<a href="#__codelineno-3-28" id="__codelineno-3-28"></a><span class="sh-1">    // Переносим n верхних дисков с A на C с помощью B</span>
-<a href="#__codelineno-3-29" id="__codelineno-3-29"></a>    <span class="sh-5">DFS</span>(n, A, B, C);
-<a href="#__codelineno-3-30" id="__codelineno-3-30"></a>}</code></pre></div>
+<a href="#__codelineno-3-12" id="__codelineno-3-12"></a><span class="sh-1">    // Если переносить нечего, сразу выходим</span>
+<a href="#__codelineno-3-13" id="__codelineno-3-13"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-3-14" id="__codelineno-3-14"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-3-15" id="__codelineno-3-15"></a>    }
+<a href="#__codelineno-3-16" id="__codelineno-3-16"></a><span class="sh-1">    // Если нужно перенести только один диск, перекладываем его с src сразу на tar</span>
+<a href="#__codelineno-3-17" id="__codelineno-3-17"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-3-18" id="__codelineno-3-18"></a>        <span class="sh-5">Move</span>(src, tar);
+<a href="#__codelineno-3-19" id="__codelineno-3-19"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-3-20" id="__codelineno-3-20"></a>    }
+<a href="#__codelineno-3-21" id="__codelineno-3-21"></a><span class="sh-1">    // Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
+<a href="#__codelineno-3-22" id="__codelineno-3-22"></a>    <span class="sh-5">DFS</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-3-23" id="__codelineno-3-23"></a><span class="sh-1">    // Подзадача f(1): переносим верхний диск с src на tar</span>
+<a href="#__codelineno-3-24" id="__codelineno-3-24"></a>    <span class="sh-5">Move</span>(src, tar);
+<a href="#__codelineno-3-25" id="__codelineno-3-25"></a><span class="sh-1">    // Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
+<a href="#__codelineno-3-26" id="__codelineno-3-26"></a>    <span class="sh-5">DFS</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-3-27" id="__codelineno-3-27"></a>}
+<a href="#__codelineno-3-28" id="__codelineno-3-28"></a>
+<a href="#__codelineno-3-29" id="__codelineno-3-29"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
+<a href="#__codelineno-3-30" id="__codelineno-3-30"></a><span class="sh-3">void</span> <span class="sh-5">SolveHanota</span>(<span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">A</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">B</span>, <span class="sh-4">List</span>&lt;<span class="sh-3">int</span>&gt; <span class="sh-4">C</span>) {
+<a href="#__codelineno-3-31" id="__codelineno-3-31"></a>    <span class="sh-3">int</span> <span class="sh-4">n</span> <span class="sh-3">=</span> A.Count;
+<a href="#__codelineno-3-32" id="__codelineno-3-32"></a><span class="sh-1">    // Переносим n верхних дисков с A на C с помощью B</span>
+<a href="#__codelineno-3-33" id="__codelineno-3-33"></a>    <span class="sh-5">DFS</span>(n, A, B, C);
+<a href="#__codelineno-3-34" id="__codelineno-3-34"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.go</span><pre><code class="language-go"><a href="#__codelineno-4-1" id="__codelineno-4-1"></a><span class="sh-1">/* Перенос одного диска */</span>
@@ -2155,25 +2170,29 @@
 <a href="#__codelineno-4-10" id="__codelineno-4-10"></a>
 <a href="#__codelineno-4-11" id="__codelineno-4-11"></a><span class="sh-1">/* Решение задачи о ханойских башнях f(i) */</span>
 <a href="#__codelineno-4-12" id="__codelineno-4-12"></a><span class="sh-3">func</span> <span class="sh-5">dfsHanota</span>(<span class="sh-4">i</span> <span class="sh-3">int</span>, <span class="sh-4">src</span>, <span class="sh-4">buf</span>, <span class="sh-4">tar</span> <span class="sh-3">*</span><span class="sh-4">list</span>.<span class="sh-4">List</span>) {
-<a href="#__codelineno-4-13" id="__codelineno-4-13"></a>    <span class="sh-1">// Если с src осталось перенести один диск, кладём его сразу на tar</span>
-<a href="#__codelineno-4-14" id="__codelineno-4-14"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
-<a href="#__codelineno-4-15" id="__codelineno-4-15"></a>        <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-4-16" id="__codelineno-4-16"></a>        <span class="sh-3">return</span>
-<a href="#__codelineno-4-17" id="__codelineno-4-17"></a>    }
-<a href="#__codelineno-4-18" id="__codelineno-4-18"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
-<a href="#__codelineno-4-19" id="__codelineno-4-19"></a>    <span class="sh-5">dfsHanota</span>(i<span class="sh-3">-</span><span class="sh-2">1</span>, src, tar, buf)
-<a href="#__codelineno-4-20" id="__codelineno-4-20"></a>    <span class="sh-1">// Подзадача f(1): переносим оставшийся диск с src на tar</span>
-<a href="#__codelineno-4-21" id="__codelineno-4-21"></a>    <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-4-22" id="__codelineno-4-22"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
-<a href="#__codelineno-4-23" id="__codelineno-4-23"></a>    <span class="sh-5">dfsHanota</span>(i<span class="sh-3">-</span><span class="sh-2">1</span>, buf, src, tar)
-<a href="#__codelineno-4-24" id="__codelineno-4-24"></a>}
-<a href="#__codelineno-4-25" id="__codelineno-4-25"></a>
-<a href="#__codelineno-4-26" id="__codelineno-4-26"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
-<a href="#__codelineno-4-27" id="__codelineno-4-27"></a><span class="sh-3">func</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span> <span class="sh-3">*</span><span class="sh-4">list</span>.<span class="sh-4">List</span>) {
-<a href="#__codelineno-4-28" id="__codelineno-4-28"></a>    n <span class="sh-3">:=</span> A.<span class="sh-5">Len</span>()
-<a href="#__codelineno-4-29" id="__codelineno-4-29"></a>    <span class="sh-1">// Переносим n верхних дисков с A на C с помощью B</span>
-<a href="#__codelineno-4-30" id="__codelineno-4-30"></a>    <span class="sh-5">dfsHanota</span>(n, A, B, C)
-<a href="#__codelineno-4-31" id="__codelineno-4-31"></a>}</code></pre></div>
+<a href="#__codelineno-4-13" id="__codelineno-4-13"></a>    <span class="sh-1">// Если переносить нечего, сразу выходим</span>
+<a href="#__codelineno-4-14" id="__codelineno-4-14"></a>    <span class="sh-3">if</span> i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span> {
+<a href="#__codelineno-4-15" id="__codelineno-4-15"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-4-16" id="__codelineno-4-16"></a>    }
+<a href="#__codelineno-4-17" id="__codelineno-4-17"></a>    <span class="sh-1">// Если нужно перенести только один диск, перекладываем его с src сразу на tar</span>
+<a href="#__codelineno-4-18" id="__codelineno-4-18"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
+<a href="#__codelineno-4-19" id="__codelineno-4-19"></a>        <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-4-20" id="__codelineno-4-20"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-4-21" id="__codelineno-4-21"></a>    }
+<a href="#__codelineno-4-22" id="__codelineno-4-22"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
+<a href="#__codelineno-4-23" id="__codelineno-4-23"></a>    <span class="sh-5">dfsHanota</span>(i<span class="sh-3">-</span><span class="sh-2">1</span>, src, tar, buf)
+<a href="#__codelineno-4-24" id="__codelineno-4-24"></a>    <span class="sh-1">// Подзадача f(1): переносим верхний диск с src на tar</span>
+<a href="#__codelineno-4-25" id="__codelineno-4-25"></a>    <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-4-26" id="__codelineno-4-26"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
+<a href="#__codelineno-4-27" id="__codelineno-4-27"></a>    <span class="sh-5">dfsHanota</span>(i<span class="sh-3">-</span><span class="sh-2">1</span>, buf, src, tar)
+<a href="#__codelineno-4-28" id="__codelineno-4-28"></a>}
+<a href="#__codelineno-4-29" id="__codelineno-4-29"></a>
+<a href="#__codelineno-4-30" id="__codelineno-4-30"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
+<a href="#__codelineno-4-31" id="__codelineno-4-31"></a><span class="sh-3">func</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span> <span class="sh-3">*</span><span class="sh-4">list</span>.<span class="sh-4">List</span>) {
+<a href="#__codelineno-4-32" id="__codelineno-4-32"></a>    n <span class="sh-3">:=</span> A.<span class="sh-5">Len</span>()
+<a href="#__codelineno-4-33" id="__codelineno-4-33"></a>    <span class="sh-1">// Переносим n верхних дисков с A на C с помощью B</span>
+<a href="#__codelineno-4-34" id="__codelineno-4-34"></a>    <span class="sh-5">dfsHanota</span>(n, A, B, C)
+<a href="#__codelineno-4-35" id="__codelineno-4-35"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.swift</span><pre><code class="language-swift"><a href="#__codelineno-5-1" id="__codelineno-5-1"></a><span class="sh-1">/* Перенос одного диска */</span>
@@ -2186,26 +2205,30 @@
 <a href="#__codelineno-5-8" id="__codelineno-5-8"></a>
 <a href="#__codelineno-5-9" id="__codelineno-5-9"></a><span class="sh-1">/* Решение задачи о ханойских башнях f(i) */</span>
 <a href="#__codelineno-5-10" id="__codelineno-5-10"></a><span class="sh-3">func</span> <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: <span class="sh-2">Int</span>, <span class="sh-5">src</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">buf</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">tar</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>]) {
-<a href="#__codelineno-5-11" id="__codelineno-5-11"></a>    <span class="sh-1">// Если с src осталось перенести один диск, кладём его сразу на tar</span>
-<a href="#__codelineno-5-12" id="__codelineno-5-12"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
-<a href="#__codelineno-5-13" id="__codelineno-5-13"></a>        <span class="sh-5">move</span>(<span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
-<a href="#__codelineno-5-14" id="__codelineno-5-14"></a>        <span class="sh-3">return</span>
-<a href="#__codelineno-5-15" id="__codelineno-5-15"></a>    }
-<a href="#__codelineno-5-16" id="__codelineno-5-16"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
-<a href="#__codelineno-5-17" id="__codelineno-5-17"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: i <span class="sh-3">-</span> <span class="sh-2">1</span>, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>tar, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>buf)
-<a href="#__codelineno-5-18" id="__codelineno-5-18"></a>    <span class="sh-1">// Подзадача f(1): переносим оставшийся диск с src на tar</span>
-<a href="#__codelineno-5-19" id="__codelineno-5-19"></a>    <span class="sh-5">move</span>(<span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
-<a href="#__codelineno-5-20" id="__codelineno-5-20"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
-<a href="#__codelineno-5-21" id="__codelineno-5-21"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: i <span class="sh-3">-</span> <span class="sh-2">1</span>, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>buf, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
-<a href="#__codelineno-5-22" id="__codelineno-5-22"></a>}
-<a href="#__codelineno-5-23" id="__codelineno-5-23"></a>
-<a href="#__codelineno-5-24" id="__codelineno-5-24"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
-<a href="#__codelineno-5-25" id="__codelineno-5-25"></a><span class="sh-3">func</span> <span class="sh-5">solveHanota</span>(<span class="sh-5">A</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">B</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">C</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>]) {
-<a href="#__codelineno-5-26" id="__codelineno-5-26"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> A.<span class="sh-2">count</span>
-<a href="#__codelineno-5-27" id="__codelineno-5-27"></a>    <span class="sh-1">// Последний элемент списка соответствует вершине стержня</span>
-<a href="#__codelineno-5-28" id="__codelineno-5-28"></a>    <span class="sh-1">// Переносим n верхних дисков с src на C с помощью B</span>
-<a href="#__codelineno-5-29" id="__codelineno-5-29"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: n, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>A, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>B, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>C)
-<a href="#__codelineno-5-30" id="__codelineno-5-30"></a>}</code></pre></div>
+<a href="#__codelineno-5-11" id="__codelineno-5-11"></a>    <span class="sh-1">// Если переносить нечего, сразу выходим</span>
+<a href="#__codelineno-5-12" id="__codelineno-5-12"></a>    <span class="sh-3">if</span> i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span> {
+<a href="#__codelineno-5-13" id="__codelineno-5-13"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-5-14" id="__codelineno-5-14"></a>    }
+<a href="#__codelineno-5-15" id="__codelineno-5-15"></a>    <span class="sh-1">// Если нужно перенести только один диск, перекладываем его с src сразу на tar</span>
+<a href="#__codelineno-5-16" id="__codelineno-5-16"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
+<a href="#__codelineno-5-17" id="__codelineno-5-17"></a>        <span class="sh-5">move</span>(<span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
+<a href="#__codelineno-5-18" id="__codelineno-5-18"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-5-19" id="__codelineno-5-19"></a>    }
+<a href="#__codelineno-5-20" id="__codelineno-5-20"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
+<a href="#__codelineno-5-21" id="__codelineno-5-21"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: i <span class="sh-3">-</span> <span class="sh-2">1</span>, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>tar, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>buf)
+<a href="#__codelineno-5-22" id="__codelineno-5-22"></a>    <span class="sh-1">// Подзадача f(1): переносим верхний диск с src на tar</span>
+<a href="#__codelineno-5-23" id="__codelineno-5-23"></a>    <span class="sh-5">move</span>(<span class="sh-5">src</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
+<a href="#__codelineno-5-24" id="__codelineno-5-24"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
+<a href="#__codelineno-5-25" id="__codelineno-5-25"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: i <span class="sh-3">-</span> <span class="sh-2">1</span>, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>buf, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>src, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>tar)
+<a href="#__codelineno-5-26" id="__codelineno-5-26"></a>}
+<a href="#__codelineno-5-27" id="__codelineno-5-27"></a>
+<a href="#__codelineno-5-28" id="__codelineno-5-28"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
+<a href="#__codelineno-5-29" id="__codelineno-5-29"></a><span class="sh-3">func</span> <span class="sh-5">solveHanota</span>(<span class="sh-5">A</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">B</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>], <span class="sh-5">C</span>: <span class="sh-3">inout</span> [<span class="sh-2">Int</span>]) {
+<a href="#__codelineno-5-30" id="__codelineno-5-30"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> A.<span class="sh-2">count</span>
+<a href="#__codelineno-5-31" id="__codelineno-5-31"></a>    <span class="sh-1">// Последний элемент списка соответствует вершине стержня</span>
+<a href="#__codelineno-5-32" id="__codelineno-5-32"></a>    <span class="sh-1">// Переносим n верхних дисков с src на C с помощью B</span>
+<a href="#__codelineno-5-33" id="__codelineno-5-33"></a>    <span class="sh-5">dfs</span>(<span class="sh-5">i</span>: n, <span class="sh-5">src</span>: <span class="sh-3">&amp;</span>A, <span class="sh-5">buf</span>: <span class="sh-3">&amp;</span>B, <span class="sh-5">tar</span>: <span class="sh-3">&amp;</span>C)
+<a href="#__codelineno-5-34" id="__codelineno-5-34"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.js</span><pre><code class="language-javascript"><a href="#__codelineno-6-1" id="__codelineno-6-1"></a><span class="sh-1">/* Перенос одного диска */</span>
@@ -2218,25 +2241,29 @@
 <a href="#__codelineno-6-8" id="__codelineno-6-8"></a>
 <a href="#__codelineno-6-9" id="__codelineno-6-9"></a><span class="sh-1">/* Решение задачи о ханойских башнях f(i) */</span>
 <a href="#__codelineno-6-10" id="__codelineno-6-10"></a><span class="sh-3">function</span> <span class="sh-5">dfs</span>(<span class="sh-4">i</span>, <span class="sh-4">src</span>, <span class="sh-4">buf</span>, <span class="sh-4">tar</span>) {
-<a href="#__codelineno-6-11" id="__codelineno-6-11"></a>    <span class="sh-1">// Если с src осталось перенести один диск, кладём его сразу на tar</span>
-<a href="#__codelineno-6-12" id="__codelineno-6-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">===</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-6-13" id="__codelineno-6-13"></a>        <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-6-14" id="__codelineno-6-14"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-6-15" id="__codelineno-6-15"></a>    }
-<a href="#__codelineno-6-16" id="__codelineno-6-16"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
-<a href="#__codelineno-6-17" id="__codelineno-6-17"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-6-18" id="__codelineno-6-18"></a>    <span class="sh-1">// Подзадача f(1): переносим оставшийся диск с src на tar</span>
-<a href="#__codelineno-6-19" id="__codelineno-6-19"></a>    <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-6-20" id="__codelineno-6-20"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
-<a href="#__codelineno-6-21" id="__codelineno-6-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-6-22" id="__codelineno-6-22"></a>}
-<a href="#__codelineno-6-23" id="__codelineno-6-23"></a>
-<a href="#__codelineno-6-24" id="__codelineno-6-24"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
-<a href="#__codelineno-6-25" id="__codelineno-6-25"></a><span class="sh-3">function</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span>) {
-<a href="#__codelineno-6-26" id="__codelineno-6-26"></a>    <span class="sh-3">const</span> <span class="sh-2">n</span> <span class="sh-3">=</span> <span class="sh-2">A</span>.<span class="sh-2">length</span>;
-<a href="#__codelineno-6-27" id="__codelineno-6-27"></a>    <span class="sh-1">// Переносим n верхних дисков с A на C с помощью B</span>
-<a href="#__codelineno-6-28" id="__codelineno-6-28"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
-<a href="#__codelineno-6-29" id="__codelineno-6-29"></a>}</code></pre></div>
+<a href="#__codelineno-6-11" id="__codelineno-6-11"></a>    <span class="sh-1">// Если переносить нечего, сразу выходим</span>
+<a href="#__codelineno-6-12" id="__codelineno-6-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-6-13" id="__codelineno-6-13"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-6-14" id="__codelineno-6-14"></a>    }
+<a href="#__codelineno-6-15" id="__codelineno-6-15"></a>    <span class="sh-1">// Если нужно перенести только один диск, перекладываем его с src сразу на tar</span>
+<a href="#__codelineno-6-16" id="__codelineno-6-16"></a>    <span class="sh-3">if</span> (i <span class="sh-3">===</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-6-17" id="__codelineno-6-17"></a>        <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-6-18" id="__codelineno-6-18"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-6-19" id="__codelineno-6-19"></a>    }
+<a href="#__codelineno-6-20" id="__codelineno-6-20"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
+<a href="#__codelineno-6-21" id="__codelineno-6-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-6-22" id="__codelineno-6-22"></a>    <span class="sh-1">// Подзадача f(1): переносим верхний диск с src на tar</span>
+<a href="#__codelineno-6-23" id="__codelineno-6-23"></a>    <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-6-24" id="__codelineno-6-24"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
+<a href="#__codelineno-6-25" id="__codelineno-6-25"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-6-26" id="__codelineno-6-26"></a>}
+<a href="#__codelineno-6-27" id="__codelineno-6-27"></a>
+<a href="#__codelineno-6-28" id="__codelineno-6-28"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
+<a href="#__codelineno-6-29" id="__codelineno-6-29"></a><span class="sh-3">function</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span>) {
+<a href="#__codelineno-6-30" id="__codelineno-6-30"></a>    <span class="sh-3">const</span> <span class="sh-2">n</span> <span class="sh-3">=</span> <span class="sh-2">A</span>.<span class="sh-2">length</span>;
+<a href="#__codelineno-6-31" id="__codelineno-6-31"></a>    <span class="sh-1">// Переносим n верхних дисков с A на C с помощью B</span>
+<a href="#__codelineno-6-32" id="__codelineno-6-32"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
+<a href="#__codelineno-6-33" id="__codelineno-6-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.ts</span><pre><code class="language-typescript"><a href="#__codelineno-7-1" id="__codelineno-7-1"></a><span class="sh-1">/* Перенос одного диска */</span>
@@ -2249,25 +2276,29 @@
 <a href="#__codelineno-7-8" id="__codelineno-7-8"></a>
 <a href="#__codelineno-7-9" id="__codelineno-7-9"></a><span class="sh-1">/* Решение задачи о ханойских башнях f(i) */</span>
 <a href="#__codelineno-7-10" id="__codelineno-7-10"></a><span class="sh-3">function</span> <span class="sh-5">dfs</span>(<span class="sh-4">i</span><span class="sh-3">:</span> <span class="sh-2">number</span>, <span class="sh-4">src</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">buf</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">tar</span><span class="sh-3">:</span> <span class="sh-2">number</span>[])<span class="sh-3">:</span> <span class="sh-2">void</span> {
-<a href="#__codelineno-7-11" id="__codelineno-7-11"></a>    <span class="sh-1">// Если с src осталось перенести один диск, кладём его сразу на tar</span>
-<a href="#__codelineno-7-12" id="__codelineno-7-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">===</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-7-13" id="__codelineno-7-13"></a>        <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-7-14" id="__codelineno-7-14"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-7-15" id="__codelineno-7-15"></a>    }
-<a href="#__codelineno-7-16" id="__codelineno-7-16"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
-<a href="#__codelineno-7-17" id="__codelineno-7-17"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-7-18" id="__codelineno-7-18"></a>    <span class="sh-1">// Подзадача f(1): переносим оставшийся диск с src на tar</span>
-<a href="#__codelineno-7-19" id="__codelineno-7-19"></a>    <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-7-20" id="__codelineno-7-20"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
-<a href="#__codelineno-7-21" id="__codelineno-7-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-7-22" id="__codelineno-7-22"></a>}
-<a href="#__codelineno-7-23" id="__codelineno-7-23"></a>
-<a href="#__codelineno-7-24" id="__codelineno-7-24"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
-<a href="#__codelineno-7-25" id="__codelineno-7-25"></a><span class="sh-3">function</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">B</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">C</span><span class="sh-3">:</span> <span class="sh-2">number</span>[])<span class="sh-3">:</span> <span class="sh-2">void</span> {
-<a href="#__codelineno-7-26" id="__codelineno-7-26"></a>    <span class="sh-3">const</span> <span class="sh-2">n</span> <span class="sh-3">=</span> <span class="sh-2">A</span>.<span class="sh-2">length</span>;
-<a href="#__codelineno-7-27" id="__codelineno-7-27"></a>    <span class="sh-1">// Переносим n верхних дисков с A на C с помощью B</span>
-<a href="#__codelineno-7-28" id="__codelineno-7-28"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
-<a href="#__codelineno-7-29" id="__codelineno-7-29"></a>}</code></pre></div>
+<a href="#__codelineno-7-11" id="__codelineno-7-11"></a>    <span class="sh-1">// Если переносить нечего, сразу выходим</span>
+<a href="#__codelineno-7-12" id="__codelineno-7-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-7-13" id="__codelineno-7-13"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-7-14" id="__codelineno-7-14"></a>    }
+<a href="#__codelineno-7-15" id="__codelineno-7-15"></a>    <span class="sh-1">// Если нужно перенести только один диск, перекладываем его с src сразу на tar</span>
+<a href="#__codelineno-7-16" id="__codelineno-7-16"></a>    <span class="sh-3">if</span> (i <span class="sh-3">===</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-7-17" id="__codelineno-7-17"></a>        <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-7-18" id="__codelineno-7-18"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-7-19" id="__codelineno-7-19"></a>    }
+<a href="#__codelineno-7-20" id="__codelineno-7-20"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
+<a href="#__codelineno-7-21" id="__codelineno-7-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-7-22" id="__codelineno-7-22"></a>    <span class="sh-1">// Подзадача f(1): переносим верхний диск с src на tar</span>
+<a href="#__codelineno-7-23" id="__codelineno-7-23"></a>    <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-7-24" id="__codelineno-7-24"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
+<a href="#__codelineno-7-25" id="__codelineno-7-25"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-7-26" id="__codelineno-7-26"></a>}
+<a href="#__codelineno-7-27" id="__codelineno-7-27"></a>
+<a href="#__codelineno-7-28" id="__codelineno-7-28"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
+<a href="#__codelineno-7-29" id="__codelineno-7-29"></a><span class="sh-3">function</span> <span class="sh-5">solveHanota</span>(<span class="sh-4">A</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">B</span><span class="sh-3">:</span> <span class="sh-2">number</span>[], <span class="sh-4">C</span><span class="sh-3">:</span> <span class="sh-2">number</span>[])<span class="sh-3">:</span> <span class="sh-2">void</span> {
+<a href="#__codelineno-7-30" id="__codelineno-7-30"></a>    <span class="sh-3">const</span> <span class="sh-2">n</span> <span class="sh-3">=</span> <span class="sh-2">A</span>.<span class="sh-2">length</span>;
+<a href="#__codelineno-7-31" id="__codelineno-7-31"></a>    <span class="sh-1">// Переносим n верхних дисков с A на C с помощью B</span>
+<a href="#__codelineno-7-32" id="__codelineno-7-32"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
+<a href="#__codelineno-7-33" id="__codelineno-7-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.dart</span><pre><code class="language-dart"><a href="#__codelineno-8-1" id="__codelineno-8-1"></a><span class="sh-1">/* Перенос одного диска */</span>
@@ -2280,25 +2311,29 @@
 <a href="#__codelineno-8-8" id="__codelineno-8-8"></a>
 <a href="#__codelineno-8-9" id="__codelineno-8-9"></a><span class="sh-1">/* Решение задачи о ханойских башнях f(i) */</span>
 <a href="#__codelineno-8-10" id="__codelineno-8-10"></a><span class="sh-3">void</span> <span class="sh-5">dfs</span>(<span class="sh-2">int</span> i, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; src, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; buf, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; tar) {
-<a href="#__codelineno-8-11" id="__codelineno-8-11"></a>  <span class="sh-1">// Если с src осталось перенести один диск, кладём его сразу на tar</span>
-<a href="#__codelineno-8-12" id="__codelineno-8-12"></a>  <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-8-13" id="__codelineno-8-13"></a>    <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-8-14" id="__codelineno-8-14"></a>    <span class="sh-3">return</span>;
-<a href="#__codelineno-8-15" id="__codelineno-8-15"></a>  }
-<a href="#__codelineno-8-16" id="__codelineno-8-16"></a>  <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
-<a href="#__codelineno-8-17" id="__codelineno-8-17"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-8-18" id="__codelineno-8-18"></a>  <span class="sh-1">// Подзадача f(1): переносим оставшийся диск с src на tar</span>
-<a href="#__codelineno-8-19" id="__codelineno-8-19"></a>  <span class="sh-5">move</span>(src, tar);
-<a href="#__codelineno-8-20" id="__codelineno-8-20"></a>  <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
-<a href="#__codelineno-8-21" id="__codelineno-8-21"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-8-22" id="__codelineno-8-22"></a>}
-<a href="#__codelineno-8-23" id="__codelineno-8-23"></a>
-<a href="#__codelineno-8-24" id="__codelineno-8-24"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
-<a href="#__codelineno-8-25" id="__codelineno-8-25"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">A</span>, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">B</span>, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">C</span>) {
-<a href="#__codelineno-8-26" id="__codelineno-8-26"></a>  <span class="sh-2">int</span> n <span class="sh-3">=</span> <span class="sh-2">A</span>.length;
-<a href="#__codelineno-8-27" id="__codelineno-8-27"></a>  <span class="sh-1">// Переносим n верхних дисков с A на C с помощью B</span>
-<a href="#__codelineno-8-28" id="__codelineno-8-28"></a>  <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
-<a href="#__codelineno-8-29" id="__codelineno-8-29"></a>}</code></pre></div>
+<a href="#__codelineno-8-11" id="__codelineno-8-11"></a>  <span class="sh-1">// Если переносить нечего, сразу выходим</span>
+<a href="#__codelineno-8-12" id="__codelineno-8-12"></a>  <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-8-13" id="__codelineno-8-13"></a>    <span class="sh-3">return</span>;
+<a href="#__codelineno-8-14" id="__codelineno-8-14"></a>  }
+<a href="#__codelineno-8-15" id="__codelineno-8-15"></a>  <span class="sh-1">// Если нужно перенести только один диск, перекладываем его с src сразу на tar</span>
+<a href="#__codelineno-8-16" id="__codelineno-8-16"></a>  <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-8-17" id="__codelineno-8-17"></a>    <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-8-18" id="__codelineno-8-18"></a>    <span class="sh-3">return</span>;
+<a href="#__codelineno-8-19" id="__codelineno-8-19"></a>  }
+<a href="#__codelineno-8-20" id="__codelineno-8-20"></a>  <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
+<a href="#__codelineno-8-21" id="__codelineno-8-21"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-8-22" id="__codelineno-8-22"></a>  <span class="sh-1">// Подзадача f(1): переносим верхний диск с src на tar</span>
+<a href="#__codelineno-8-23" id="__codelineno-8-23"></a>  <span class="sh-5">move</span>(src, tar);
+<a href="#__codelineno-8-24" id="__codelineno-8-24"></a>  <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
+<a href="#__codelineno-8-25" id="__codelineno-8-25"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-8-26" id="__codelineno-8-26"></a>}
+<a href="#__codelineno-8-27" id="__codelineno-8-27"></a>
+<a href="#__codelineno-8-28" id="__codelineno-8-28"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
+<a href="#__codelineno-8-29" id="__codelineno-8-29"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">A</span>, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">B</span>, <span class="sh-2">List</span>&lt;<span class="sh-2">int</span>&gt; <span class="sh-2">C</span>) {
+<a href="#__codelineno-8-30" id="__codelineno-8-30"></a>  <span class="sh-2">int</span> n <span class="sh-3">=</span> <span class="sh-2">A</span>.length;
+<a href="#__codelineno-8-31" id="__codelineno-8-31"></a>  <span class="sh-1">// Переносим n верхних дисков с A на C с помощью B</span>
+<a href="#__codelineno-8-32" id="__codelineno-8-32"></a>  <span class="sh-5">dfs</span>(n, <span class="sh-2">A</span>, <span class="sh-2">B</span>, <span class="sh-2">C</span>);
+<a href="#__codelineno-8-33" id="__codelineno-8-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.rs</span><pre><code class="language-rust"><a href="#__codelineno-9-1" id="__codelineno-9-1"></a><span class="sh-1">/* Перенос одного диска */</span>
@@ -2311,25 +2346,29 @@
 <a href="#__codelineno-9-8" id="__codelineno-9-8"></a>
 <a href="#__codelineno-9-9" id="__codelineno-9-9"></a><span class="sh-1">/* Решение задачи о ханойских башнях f(i) */</span>
 <a href="#__codelineno-9-10" id="__codelineno-9-10"></a><span class="sh-3">fn</span> <span class="sh-5">dfs</span>(i<span class="sh-3">:</span> <span class="sh-3">i32</span>, src<span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, buf<span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, tar<span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;) {
-<a href="#__codelineno-9-11" id="__codelineno-9-11"></a>    <span class="sh-1">// Если с src осталось перенести один диск, кладём его сразу на tar</span>
-<a href="#__codelineno-9-12" id="__codelineno-9-12"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
-<a href="#__codelineno-9-13" id="__codelineno-9-13"></a>        <span class="sh-5">move_pan</span>(src, tar);
-<a href="#__codelineno-9-14" id="__codelineno-9-14"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-9-15" id="__codelineno-9-15"></a>    }
-<a href="#__codelineno-9-16" id="__codelineno-9-16"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
-<a href="#__codelineno-9-17" id="__codelineno-9-17"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
-<a href="#__codelineno-9-18" id="__codelineno-9-18"></a>    <span class="sh-1">// Подзадача f(1): переносим оставшийся диск с src на tar</span>
-<a href="#__codelineno-9-19" id="__codelineno-9-19"></a>    <span class="sh-5">move_pan</span>(src, tar);
-<a href="#__codelineno-9-20" id="__codelineno-9-20"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
-<a href="#__codelineno-9-21" id="__codelineno-9-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
-<a href="#__codelineno-9-22" id="__codelineno-9-22"></a>}
-<a href="#__codelineno-9-23" id="__codelineno-9-23"></a>
-<a href="#__codelineno-9-24" id="__codelineno-9-24"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
-<a href="#__codelineno-9-25" id="__codelineno-9-25"></a><span class="sh-3">fn</span> <span class="sh-5">solve_hanota</span>(<span class="sh-4">A</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, <span class="sh-4">B</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, <span class="sh-4">C</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;) {
-<a href="#__codelineno-9-26" id="__codelineno-9-26"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> <span class="sh-4">A</span><span class="sh-3">.</span><span class="sh-5">len</span>() <span class="sh-3">as</span> <span class="sh-3">i32</span>;
-<a href="#__codelineno-9-27" id="__codelineno-9-27"></a>    <span class="sh-1">// Переносим n верхних дисков с A на C с помощью B</span>
-<a href="#__codelineno-9-28" id="__codelineno-9-28"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span>);
-<a href="#__codelineno-9-29" id="__codelineno-9-29"></a>}</code></pre></div>
+<a href="#__codelineno-9-11" id="__codelineno-9-11"></a>    <span class="sh-1">// Если переносить нечего, сразу выходим</span>
+<a href="#__codelineno-9-12" id="__codelineno-9-12"></a>    <span class="sh-3">if</span> i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span> {
+<a href="#__codelineno-9-13" id="__codelineno-9-13"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-9-14" id="__codelineno-9-14"></a>    }
+<a href="#__codelineno-9-15" id="__codelineno-9-15"></a>    <span class="sh-1">// Если нужно перенести только один диск, перекладываем его с src сразу на tar</span>
+<a href="#__codelineno-9-16" id="__codelineno-9-16"></a>    <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span> {
+<a href="#__codelineno-9-17" id="__codelineno-9-17"></a>        <span class="sh-5">move_pan</span>(src, tar);
+<a href="#__codelineno-9-18" id="__codelineno-9-18"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-9-19" id="__codelineno-9-19"></a>    }
+<a href="#__codelineno-9-20" id="__codelineno-9-20"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
+<a href="#__codelineno-9-21" id="__codelineno-9-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf);
+<a href="#__codelineno-9-22" id="__codelineno-9-22"></a>    <span class="sh-1">// Подзадача f(1): переносим верхний диск с src на tar</span>
+<a href="#__codelineno-9-23" id="__codelineno-9-23"></a>    <span class="sh-5">move_pan</span>(src, tar);
+<a href="#__codelineno-9-24" id="__codelineno-9-24"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
+<a href="#__codelineno-9-25" id="__codelineno-9-25"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar);
+<a href="#__codelineno-9-26" id="__codelineno-9-26"></a>}
+<a href="#__codelineno-9-27" id="__codelineno-9-27"></a>
+<a href="#__codelineno-9-28" id="__codelineno-9-28"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
+<a href="#__codelineno-9-29" id="__codelineno-9-29"></a><span class="sh-3">fn</span> <span class="sh-5">solve_hanota</span>(<span class="sh-4">A</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, <span class="sh-4">B</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;, <span class="sh-4">C</span><span class="sh-3">:</span> <span class="sh-3">&amp;mut</span> <span class="sh-4">Vec</span>&lt;<span class="sh-3">i32</span>&gt;) {
+<a href="#__codelineno-9-30" id="__codelineno-9-30"></a>    <span class="sh-3">let</span> n <span class="sh-3">=</span> <span class="sh-4">A</span><span class="sh-3">.</span><span class="sh-5">len</span>() <span class="sh-3">as</span> <span class="sh-3">i32</span>;
+<a href="#__codelineno-9-31" id="__codelineno-9-31"></a>    <span class="sh-1">// Переносим n верхних дисков с A на C с помощью B</span>
+<a href="#__codelineno-9-32" id="__codelineno-9-32"></a>    <span class="sh-5">dfs</span>(n, <span class="sh-4">A</span>, <span class="sh-4">B</span>, <span class="sh-4">C</span>);
+<a href="#__codelineno-9-33" id="__codelineno-9-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.c</span><pre><code class="language-c"><a href="#__codelineno-10-1" id="__codelineno-10-1"></a><span class="sh-1">/* Перенос одного диска */</span>
@@ -2345,24 +2384,28 @@
 <a href="#__codelineno-10-11" id="__codelineno-10-11"></a>
 <a href="#__codelineno-10-12" id="__codelineno-10-12"></a><span class="sh-1">/* Решение задачи о ханойских башнях f(i) */</span>
 <a href="#__codelineno-10-13" id="__codelineno-10-13"></a><span class="sh-3">void</span> <span class="sh-5">dfs</span>(<span class="sh-3">int</span> <span class="sh-4">i</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">src</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">srcSize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">buf</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">bufSize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">tar</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">tarSize</span>) {
-<a href="#__codelineno-10-14" id="__codelineno-10-14"></a>    <span class="sh-1">// Если с src осталось перенести один диск, кладём его сразу на tar</span>
-<a href="#__codelineno-10-15" id="__codelineno-10-15"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-10-16" id="__codelineno-10-16"></a>        <span class="sh-5">move</span>(src, srcSize, tar, tarSize);
-<a href="#__codelineno-10-17" id="__codelineno-10-17"></a>        <span class="sh-3">return</span>;
-<a href="#__codelineno-10-18" id="__codelineno-10-18"></a>    }
-<a href="#__codelineno-10-19" id="__codelineno-10-19"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
-<a href="#__codelineno-10-20" id="__codelineno-10-20"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, srcSize, tar, tarSize, buf, bufSize);
-<a href="#__codelineno-10-21" id="__codelineno-10-21"></a>    <span class="sh-1">// Подзадача f(1): переносим оставшийся диск с src на tar</span>
-<a href="#__codelineno-10-22" id="__codelineno-10-22"></a>    <span class="sh-5">move</span>(src, srcSize, tar, tarSize);
-<a href="#__codelineno-10-23" id="__codelineno-10-23"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
-<a href="#__codelineno-10-24" id="__codelineno-10-24"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, bufSize, src, srcSize, tar, tarSize);
-<a href="#__codelineno-10-25" id="__codelineno-10-25"></a>}
-<a href="#__codelineno-10-26" id="__codelineno-10-26"></a>
-<a href="#__codelineno-10-27" id="__codelineno-10-27"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
-<a href="#__codelineno-10-28" id="__codelineno-10-28"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">A</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">ASize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">B</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">BSize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">C</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">CSize</span>) {
-<a href="#__codelineno-10-29" id="__codelineno-10-29"></a>    <span class="sh-1">// Переносим n верхних дисков с A на C с помощью B</span>
-<a href="#__codelineno-10-30" id="__codelineno-10-30"></a>    <span class="sh-5">dfs</span>(<span class="sh-3">*</span>ASize, A, ASize, B, BSize, C, CSize);
-<a href="#__codelineno-10-31" id="__codelineno-10-31"></a>}</code></pre></div>
+<a href="#__codelineno-10-14" id="__codelineno-10-14"></a>    <span class="sh-1">// Если переносить нечего, сразу выходим</span>
+<a href="#__codelineno-10-15" id="__codelineno-10-15"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-10-16" id="__codelineno-10-16"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-10-17" id="__codelineno-10-17"></a>    }
+<a href="#__codelineno-10-18" id="__codelineno-10-18"></a>    <span class="sh-1">// Если нужно перенести только один диск, перекладываем его с src сразу на tar</span>
+<a href="#__codelineno-10-19" id="__codelineno-10-19"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-10-20" id="__codelineno-10-20"></a>        <span class="sh-5">move</span>(src, srcSize, tar, tarSize);
+<a href="#__codelineno-10-21" id="__codelineno-10-21"></a>        <span class="sh-3">return</span>;
+<a href="#__codelineno-10-22" id="__codelineno-10-22"></a>    }
+<a href="#__codelineno-10-23" id="__codelineno-10-23"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
+<a href="#__codelineno-10-24" id="__codelineno-10-24"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, srcSize, tar, tarSize, buf, bufSize);
+<a href="#__codelineno-10-25" id="__codelineno-10-25"></a>    <span class="sh-1">// Подзадача f(1): переносим верхний диск с src на tar</span>
+<a href="#__codelineno-10-26" id="__codelineno-10-26"></a>    <span class="sh-5">move</span>(src, srcSize, tar, tarSize);
+<a href="#__codelineno-10-27" id="__codelineno-10-27"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
+<a href="#__codelineno-10-28" id="__codelineno-10-28"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, bufSize, src, srcSize, tar, tarSize);
+<a href="#__codelineno-10-29" id="__codelineno-10-29"></a>}
+<a href="#__codelineno-10-30" id="__codelineno-10-30"></a>
+<a href="#__codelineno-10-31" id="__codelineno-10-31"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
+<a href="#__codelineno-10-32" id="__codelineno-10-32"></a><span class="sh-3">void</span> <span class="sh-5">solveHanota</span>(<span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">A</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">ASize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">B</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">BSize</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">C</span>, <span class="sh-3">int</span> <span class="sh-3">*</span><span class="sh-4">CSize</span>) {
+<a href="#__codelineno-10-33" id="__codelineno-10-33"></a>    <span class="sh-1">// Переносим n верхних дисков с A на C с помощью B</span>
+<a href="#__codelineno-10-34" id="__codelineno-10-34"></a>    <span class="sh-5">dfs</span>(<span class="sh-3">*</span>ASize, A, ASize, B, BSize, C, CSize);
+<a href="#__codelineno-10-35" id="__codelineno-10-35"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.kt</span><pre><code class="language-kotlin"><a href="#__codelineno-11-1" id="__codelineno-11-1"></a><span class="sh-1">/* Перенос одного диска */</span>
@@ -2375,25 +2418,29 @@
 <a href="#__codelineno-11-8" id="__codelineno-11-8"></a>
 <a href="#__codelineno-11-9" id="__codelineno-11-9"></a><span class="sh-1">/* Решение задачи о ханойских башнях f(i) */</span>
 <a href="#__codelineno-11-10" id="__codelineno-11-10"></a><span class="sh-3">fun</span> <span class="sh-5">dfs</span>(i: <span class="sh-4">Int</span>, src: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, buf: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, tar: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;) {
-<a href="#__codelineno-11-11" id="__codelineno-11-11"></a>    <span class="sh-1">// Если с src осталось перенести один диск, кладём его сразу на tar</span>
-<a href="#__codelineno-11-12" id="__codelineno-11-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
-<a href="#__codelineno-11-13" id="__codelineno-11-13"></a>        <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-11-14" id="__codelineno-11-14"></a>        <span class="sh-3">return</span>
-<a href="#__codelineno-11-15" id="__codelineno-11-15"></a>    }
-<a href="#__codelineno-11-16" id="__codelineno-11-16"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
-<a href="#__codelineno-11-17" id="__codelineno-11-17"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
-<a href="#__codelineno-11-18" id="__codelineno-11-18"></a>    <span class="sh-1">// Подзадача f(1): переносим оставшийся диск с src на tar</span>
-<a href="#__codelineno-11-19" id="__codelineno-11-19"></a>    <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-11-20" id="__codelineno-11-20"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
-<a href="#__codelineno-11-21" id="__codelineno-11-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
-<a href="#__codelineno-11-22" id="__codelineno-11-22"></a>}
-<a href="#__codelineno-11-23" id="__codelineno-11-23"></a>
-<a href="#__codelineno-11-24" id="__codelineno-11-24"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
-<a href="#__codelineno-11-25" id="__codelineno-11-25"></a><span class="sh-3">fun</span> <span class="sh-5">solveHanota</span>(A: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, B: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, C: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;) {
-<a href="#__codelineno-11-26" id="__codelineno-11-26"></a>    <span class="sh-3">val</span> n <span class="sh-3">=</span> A.size
-<a href="#__codelineno-11-27" id="__codelineno-11-27"></a>    <span class="sh-1">// Переносим n верхних дисков с A на C с помощью B</span>
-<a href="#__codelineno-11-28" id="__codelineno-11-28"></a>    <span class="sh-5">dfs</span>(n, A, B, C)
-<a href="#__codelineno-11-29" id="__codelineno-11-29"></a>}</code></pre></div>
+<a href="#__codelineno-11-11" id="__codelineno-11-11"></a>    <span class="sh-1">// Если переносить нечего, сразу выходим</span>
+<a href="#__codelineno-11-12" id="__codelineno-11-12"></a>    <span class="sh-3">if</span> (i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>) {
+<a href="#__codelineno-11-13" id="__codelineno-11-13"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-11-14" id="__codelineno-11-14"></a>    }
+<a href="#__codelineno-11-15" id="__codelineno-11-15"></a>    <span class="sh-1">// Если нужно перенести только один диск, перекладываем его с src сразу на tar</span>
+<a href="#__codelineno-11-16" id="__codelineno-11-16"></a>    <span class="sh-3">if</span> (i <span class="sh-3">==</span> <span class="sh-2">1</span>) {
+<a href="#__codelineno-11-17" id="__codelineno-11-17"></a>        <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-11-18" id="__codelineno-11-18"></a>        <span class="sh-3">return</span>
+<a href="#__codelineno-11-19" id="__codelineno-11-19"></a>    }
+<a href="#__codelineno-11-20" id="__codelineno-11-20"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
+<a href="#__codelineno-11-21" id="__codelineno-11-21"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
+<a href="#__codelineno-11-22" id="__codelineno-11-22"></a>    <span class="sh-1">// Подзадача f(1): переносим верхний диск с src на tar</span>
+<a href="#__codelineno-11-23" id="__codelineno-11-23"></a>    <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-11-24" id="__codelineno-11-24"></a>    <span class="sh-1">// Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
+<a href="#__codelineno-11-25" id="__codelineno-11-25"></a>    <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
+<a href="#__codelineno-11-26" id="__codelineno-11-26"></a>}
+<a href="#__codelineno-11-27" id="__codelineno-11-27"></a>
+<a href="#__codelineno-11-28" id="__codelineno-11-28"></a><span class="sh-1">/* Решение задачи о ханойских башнях */</span>
+<a href="#__codelineno-11-29" id="__codelineno-11-29"></a><span class="sh-3">fun</span> <span class="sh-5">solveHanota</span>(A: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, B: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;, C: <span class="sh-4">MutableList</span>&lt;<span class="sh-4">Int</span>&gt;) {
+<a href="#__codelineno-11-30" id="__codelineno-11-30"></a>    <span class="sh-3">val</span> n <span class="sh-3">=</span> A.size
+<a href="#__codelineno-11-31" id="__codelineno-11-31"></a>    <span class="sh-1">// Переносим n верхних дисков с A на C с помощью B</span>
+<a href="#__codelineno-11-32" id="__codelineno-11-32"></a>    <span class="sh-5">dfs</span>(n, A, B, C)
+<a href="#__codelineno-11-33" id="__codelineno-11-33"></a>}</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">hanota.rb</span><pre><code class="language-ruby"><a href="#__codelineno-12-1" id="__codelineno-12-1"></a><span class="sh-1">### Перенос одного диска ###</span>
@@ -2406,35 +2453,39 @@
 <a href="#__codelineno-12-8" id="__codelineno-12-8"></a>
 <a href="#__codelineno-12-9" id="__codelineno-12-9"></a><span class="sh-1">### Решение задачи о ханойских башнях f(i) ###</span>
 <a href="#__codelineno-12-10" id="__codelineno-12-10"></a><span class="sh-3">def</span> <span class="sh-5">dfs</span>(i, src, buf, tar)
-<a href="#__codelineno-12-11" id="__codelineno-12-11"></a>  <span class="sh-1"># Если с src осталось перенести один диск, кладём его сразу на tar</span>
-<a href="#__codelineno-12-12" id="__codelineno-12-12"></a>  <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span>
-<a href="#__codelineno-12-13" id="__codelineno-12-13"></a>    <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-12-14" id="__codelineno-12-14"></a>    <span class="sh-3">return</span>
-<a href="#__codelineno-12-15" id="__codelineno-12-15"></a>  <span class="sh-3">end</span>
-<a href="#__codelineno-12-16" id="__codelineno-12-16"></a>
-<a href="#__codelineno-12-17" id="__codelineno-12-17"></a>  <span class="sh-1"># Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
-<a href="#__codelineno-12-18" id="__codelineno-12-18"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
-<a href="#__codelineno-12-19" id="__codelineno-12-19"></a>  <span class="sh-1"># Подзадача f(1): переносим оставшийся диск с src на tar</span>
-<a href="#__codelineno-12-20" id="__codelineno-12-20"></a>  <span class="sh-5">move</span>(src, tar)
-<a href="#__codelineno-12-21" id="__codelineno-12-21"></a>  <span class="sh-1"># Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
-<a href="#__codelineno-12-22" id="__codelineno-12-22"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
-<a href="#__codelineno-12-23" id="__codelineno-12-23"></a><span class="sh-3">end</span>
-<a href="#__codelineno-12-24" id="__codelineno-12-24"></a>
-<a href="#__codelineno-12-25" id="__codelineno-12-25"></a><span class="sh-1">### Решение задачи о ханойских башнях ###</span>
-<a href="#__codelineno-12-26" id="__codelineno-12-26"></a><span class="sh-3">def</span> <span class="sh-5">solve_hanota</span>(_A, _B, _C)
-<a href="#__codelineno-12-27" id="__codelineno-12-27"></a>  <span class="sh-4">n</span> <span class="sh-3">=</span> <span class="sh-2">_A</span>.<span class="sh-5">length</span>
-<a href="#__codelineno-12-28" id="__codelineno-12-28"></a>  <span class="sh-1"># Переносим n верхних дисков с A на C с помощью B</span>
-<a href="#__codelineno-12-29" id="__codelineno-12-29"></a>  <span class="sh-5">dfs</span>(n, <span class="sh-2">_A</span>, <span class="sh-2">_B</span>, <span class="sh-2">_C</span>)
-<a href="#__codelineno-12-30" id="__codelineno-12-30"></a><span class="sh-3">end</span></code></pre></div>
+<a href="#__codelineno-12-11" id="__codelineno-12-11"></a>  <span class="sh-1"># Если переносить нечего, сразу выходим</span>
+<a href="#__codelineno-12-12" id="__codelineno-12-12"></a>  <span class="sh-3">if</span> i <span class="sh-3">&lt;=</span> <span class="sh-2">0</span>
+<a href="#__codelineno-12-13" id="__codelineno-12-13"></a>    <span class="sh-3">return</span>
+<a href="#__codelineno-12-14" id="__codelineno-12-14"></a>  <span class="sh-3">end</span>
+<a href="#__codelineno-12-15" id="__codelineno-12-15"></a>  <span class="sh-1"># Если нужно перенести только один диск, перекладываем его с src сразу на tar</span>
+<a href="#__codelineno-12-16" id="__codelineno-12-16"></a>  <span class="sh-3">if</span> i <span class="sh-3">==</span> <span class="sh-2">1</span>
+<a href="#__codelineno-12-17" id="__codelineno-12-17"></a>    <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-12-18" id="__codelineno-12-18"></a>    <span class="sh-3">return</span>
+<a href="#__codelineno-12-19" id="__codelineno-12-19"></a>  <span class="sh-3">end</span>
+<a href="#__codelineno-12-20" id="__codelineno-12-20"></a>
+<a href="#__codelineno-12-21" id="__codelineno-12-21"></a>  <span class="sh-1"># Подзадача f(i-1): переносим i-1 верхних дисков с src на buf с помощью tar</span>
+<a href="#__codelineno-12-22" id="__codelineno-12-22"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, src, tar, buf)
+<a href="#__codelineno-12-23" id="__codelineno-12-23"></a>  <span class="sh-1"># Подзадача f(1): переносим верхний диск с src на tar</span>
+<a href="#__codelineno-12-24" id="__codelineno-12-24"></a>  <span class="sh-5">move</span>(src, tar)
+<a href="#__codelineno-12-25" id="__codelineno-12-25"></a>  <span class="sh-1"># Подзадача f(i-1): переносим i-1 верхних дисков с buf на tar с помощью src</span>
+<a href="#__codelineno-12-26" id="__codelineno-12-26"></a>  <span class="sh-5">dfs</span>(i <span class="sh-3">-</span> <span class="sh-2">1</span>, buf, src, tar)
+<a href="#__codelineno-12-27" id="__codelineno-12-27"></a><span class="sh-3">end</span>
+<a href="#__codelineno-12-28" id="__codelineno-12-28"></a>
+<a href="#__codelineno-12-29" id="__codelineno-12-29"></a><span class="sh-1">### Решение задачи о ханойских башнях ###</span>
+<a href="#__codelineno-12-30" id="__codelineno-12-30"></a><span class="sh-3">def</span> <span class="sh-5">solve_hanota</span>(_A, _B, _C)
+<a href="#__codelineno-12-31" id="__codelineno-12-31"></a>  <span class="sh-4">n</span> <span class="sh-3">=</span> <span class="sh-2">_A</span>.<span class="sh-5">length</span>
+<a href="#__codelineno-12-32" id="__codelineno-12-32"></a>  <span class="sh-1"># Переносим n верхних дисков с A на C с помощью B</span>
+<a href="#__codelineno-12-33" id="__codelineno-12-33"></a>  <span class="sh-5">dfs</span>(n, <span class="sh-2">_A</span>, <span class="sh-2">_B</span>, <span class="sh-2">_C</span>)
+<a href="#__codelineno-12-34" id="__codelineno-12-34"></a><span class="sh-3">end</span></code></pre></div>
 </div>
 </div>
 </div>
 <details class="pythontutor">
 <summary>Визуализация выполнения</summary>
-<p><div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" src="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%22%22%22%0A%20%20%20%20%23%20%D0%A1%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D0%BC%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B8%D1%81%D0%BA%20%D1%81%20src%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%D0%9A%D0%BB%D0%B0%D0%B4%D1%91%D0%BC%20%D0%B4%D0%B8%D1%81%D0%BA%20%D0%BD%D0%B0%20%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D1%83%20tar%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BE%20%D1%85%D0%B0%D0%BD%D0%BE%D0%B9%D1%81%D0%BA%D0%B8%D1%85%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F%D1%85%20f%28i%29%22%22%22%0A%20%20%20%20%23%20%D0%95%D1%81%D0%BB%D0%B8%20%D1%81%20src%20%D0%BE%D1%81%D1%82%D0%B0%D0%BB%D0%BE%D1%81%D1%8C%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%B5%D1%81%D1%82%D0%B8%20%D0%BE%D0%B4%D0%B8%D0%BD%20%D0%B4%D0%B8%D1%81%D0%BA,%20%D0%BA%D0%BB%D0%B0%D0%B4%D1%91%D0%BC%20%D0%B5%D0%B3%D0%BE%20%D1%81%D1%80%D0%B0%D0%B7%D1%83%20%D0%BD%D0%B0%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%28i-1%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20i-1%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20src%20%D0%BD%D0%B0%20buf%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20tar%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%281%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D1%88%D0%B8%D0%B9%D1%81%D1%8F%20%D0%B4%D0%B8%D1%81%D0%BA%20%D1%81%20src%20%D0%BD%D0%B0%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%28i-1%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20i-1%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20buf%20%D0%BD%D0%B0%20tar%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20src%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BE%20%D1%85%D0%B0%D0%BD%D0%BE%D0%B9%D1%81%D0%BA%D0%B8%D1%85%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F%D1%85%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20n%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20A%20%D0%BD%D0%B0%20C%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20B%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%20%D1%81%D0%BF%D0%B8%D1%81%D0%BA%D0%B0%20%D1%81%D0%BE%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D1%83%D0%B5%D1%82%20%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D0%B5%20%D1%81%D1%82%D0%B5%D1%80%D0%B6%D0%BD%D1%8F%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%D0%98%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B5%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B0%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&amp;codeDivHeight=472&amp;codeDivWidth=350&amp;cumulative=false&amp;curInstr=12&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" title="Визуализация выполнения"> </iframe></div>
-<div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%22%22%22%0A%20%20%20%20%23%20%D0%A1%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D0%BC%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B8%D1%81%D0%BA%20%D1%81%20src%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%D0%9A%D0%BB%D0%B0%D0%B4%D1%91%D0%BC%20%D0%B4%D0%B8%D1%81%D0%BA%20%D0%BD%D0%B0%20%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D1%83%20tar%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BE%20%D1%85%D0%B0%D0%BD%D0%BE%D0%B9%D1%81%D0%BA%D0%B8%D1%85%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F%D1%85%20f%28i%29%22%22%22%0A%20%20%20%20%23%20%D0%95%D1%81%D0%BB%D0%B8%20%D1%81%20src%20%D0%BE%D1%81%D1%82%D0%B0%D0%BB%D0%BE%D1%81%D1%8C%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%B5%D1%81%D1%82%D0%B8%20%D0%BE%D0%B4%D0%B8%D0%BD%20%D0%B4%D0%B8%D1%81%D0%BA,%20%D0%BA%D0%BB%D0%B0%D0%B4%D1%91%D0%BC%20%D0%B5%D0%B3%D0%BE%20%D1%81%D1%80%D0%B0%D0%B7%D1%83%20%D0%BD%D0%B0%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%28i-1%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20i-1%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20src%20%D0%BD%D0%B0%20buf%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20tar%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%281%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D1%88%D0%B8%D0%B9%D1%81%D1%8F%20%D0%B4%D0%B8%D1%81%D0%BA%20%D1%81%20src%20%D0%BD%D0%B0%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%28i-1%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20i-1%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20buf%20%D0%BD%D0%B0%20tar%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20src%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BE%20%D1%85%D0%B0%D0%BD%D0%BE%D0%B9%D1%81%D0%BA%D0%B8%D1%85%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F%D1%85%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20n%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20A%20%D0%BD%D0%B0%20C%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20B%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%20%D1%81%D0%BF%D0%B8%D1%81%D0%BA%D0%B0%20%D1%81%D0%BE%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D1%83%D0%B5%D1%82%20%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D0%B5%20%D1%81%D1%82%D0%B5%D1%80%D0%B6%D0%BD%D1%8F%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%D0%98%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B5%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B0%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&amp;codeDivHeight=800&amp;codeDivWidth=600&amp;cumulative=false&amp;curInstr=12&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" rel="noopener noreferrer" target="_blank">Во весь экран &gt;</a></div></p>
+<p><div style="height: 549px; width: 100%;"><iframe class="pythontutor-iframe" src="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%22%22%22%0A%20%20%20%20%23%20%D0%A1%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D0%BC%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B8%D1%81%D0%BA%20%D1%81%20src%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%D0%9A%D0%BB%D0%B0%D0%B4%D1%91%D0%BC%20%D0%B4%D0%B8%D1%81%D0%BA%20%D0%BD%D0%B0%20%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D1%83%20tar%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BE%20%D1%85%D0%B0%D0%BD%D0%BE%D0%B9%D1%81%D0%BA%D0%B8%D1%85%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F%D1%85%20f%28i%29%22%22%22%0A%20%20%20%20%23%20%D0%95%D1%81%D0%BB%D0%B8%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B5%D1%87%D0%B5%D0%B3%D0%BE,%20%D1%81%D1%80%D0%B0%D0%B7%D1%83%20%D0%B2%D1%8B%D1%85%D0%BE%D0%B4%D0%B8%D0%BC%0A%20%20%20%20if%20i%20%3C%3D%200%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%D0%95%D1%81%D0%BB%D0%B8%20%D0%BD%D1%83%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%B5%D1%81%D1%82%D0%B8%20%D1%82%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BE%D0%B4%D0%B8%D0%BD%20%D0%B4%D0%B8%D1%81%D0%BA,%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%B4%D1%8B%D0%B2%D0%B0%D0%B5%D0%BC%20%D0%B5%D0%B3%D0%BE%20%D1%81%20src%20%D1%81%D1%80%D0%B0%D0%B7%D1%83%20%D0%BD%D0%B0%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%28i-1%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20i-1%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20src%20%D0%BD%D0%B0%20buf%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20tar%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%281%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B8%D1%81%D0%BA%20%D1%81%20src%20%D0%BD%D0%B0%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%28i-1%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20i-1%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20buf%20%D0%BD%D0%B0%20tar%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20src%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BE%20%D1%85%D0%B0%D0%BD%D0%BE%D0%B9%D1%81%D0%BA%D0%B8%D1%85%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F%D1%85%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20n%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20A%20%D0%BD%D0%B0%20C%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20B%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%20%D1%81%D0%BF%D0%B8%D1%81%D0%BA%D0%B0%20%D1%81%D0%BE%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D1%83%D0%B5%D1%82%20%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D0%B5%20%D1%81%D1%82%D0%B5%D1%80%D0%B6%D0%BD%D1%8F%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%D0%98%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B5%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B0%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&amp;codeDivHeight=472&amp;codeDivWidth=350&amp;cumulative=false&amp;curInstr=12&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" title="Визуализация выполнения"> </iframe></div>
+<div style="margin-top: 5px;"><a href="https://pythontutor.com/iframe-embed.html#code=def%20move%28src%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%22%22%22%0A%20%20%20%20%23%20%D0%A1%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D0%BC%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B8%D1%81%D0%BA%20%D1%81%20src%0A%20%20%20%20pan%20%3D%20src.pop%28%29%0A%20%20%20%20%23%20%D0%9A%D0%BB%D0%B0%D0%B4%D1%91%D0%BC%20%D0%B4%D0%B8%D1%81%D0%BA%20%D0%BD%D0%B0%20%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D1%83%20tar%0A%20%20%20%20tar.append%28pan%29%0A%0A%0Adef%20dfs%28i%3A%20int,%20src%3A%20list%5Bint%5D,%20buf%3A%20list%5Bint%5D,%20tar%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BE%20%D1%85%D0%B0%D0%BD%D0%BE%D0%B9%D1%81%D0%BA%D0%B8%D1%85%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F%D1%85%20f%28i%29%22%22%22%0A%20%20%20%20%23%20%D0%95%D1%81%D0%BB%D0%B8%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B5%D1%87%D0%B5%D0%B3%D0%BE,%20%D1%81%D1%80%D0%B0%D0%B7%D1%83%20%D0%B2%D1%8B%D1%85%D0%BE%D0%B4%D0%B8%D0%BC%0A%20%20%20%20if%20i%20%3C%3D%200%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%D0%95%D1%81%D0%BB%D0%B8%20%D0%BD%D1%83%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%B5%D1%81%D1%82%D0%B8%20%D1%82%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BE%D0%B4%D0%B8%D0%BD%20%D0%B4%D0%B8%D1%81%D0%BA,%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%B4%D1%8B%D0%B2%D0%B0%D0%B5%D0%BC%20%D0%B5%D0%B3%D0%BE%20%D1%81%20src%20%D1%81%D1%80%D0%B0%D0%B7%D1%83%20%D0%BD%D0%B0%20tar%0A%20%20%20%20if%20i%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%28i-1%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20i-1%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20src%20%D0%BD%D0%B0%20buf%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20tar%0A%20%20%20%20dfs%28i%20-%201,%20src,%20tar,%20buf%29%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%281%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B8%D1%81%D0%BA%20%D1%81%20src%20%D0%BD%D0%B0%20tar%0A%20%20%20%20move%28src,%20tar%29%0A%20%20%20%20%23%20%D0%9F%D0%BE%D0%B4%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20f%28i-1%29%3A%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20i-1%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20buf%20%D0%BD%D0%B0%20tar%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20src%0A%20%20%20%20dfs%28i%20-%201,%20buf,%20src,%20tar%29%0A%0A%0Adef%20solve_hanota%28A%3A%20list%5Bint%5D,%20B%3A%20list%5Bint%5D,%20C%3A%20list%5Bint%5D%29%3A%0A%20%20%20%20%22%22%22%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BE%20%D1%85%D0%B0%D0%BD%D0%BE%D0%B9%D1%81%D0%BA%D0%B8%D1%85%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F%D1%85%22%22%22%0A%20%20%20%20n%20%3D%20len%28A%29%0A%20%20%20%20%23%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%20n%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D1%85%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%20%D1%81%20A%20%D0%BD%D0%B0%20C%20%D1%81%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E%20B%0A%20%20%20%20dfs%28n,%20A,%20B,%20C%29%0A%0A%0A%22%22%22Driver%20Code%22%22%22%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20%23%20%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%20%D1%81%D0%BF%D0%B8%D1%81%D0%BA%D0%B0%20%D1%81%D0%BE%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D1%83%D0%B5%D1%82%20%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D0%B5%20%D1%81%D1%82%D0%B5%D1%80%D0%B6%D0%BD%D1%8F%0A%20%20%20%20A%20%3D%20%5B5,%204,%203,%202,%201%5D%0A%20%20%20%20B%20%3D%20%5B%5D%0A%20%20%20%20C%20%3D%20%5B%5D%0A%20%20%20%20print%28%22%D0%98%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B5%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29%0A%0A%20%20%20%20solve_hanota%28A,%20B,%20C%29%0A%0A%20%20%20%20print%28%22%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B0%20%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%3A%22%29%0A%20%20%20%20print%28f%22A%20%3D%20%7BA%7D%22%29%0A%20%20%20%20print%28f%22B%20%3D%20%7BB%7D%22%29%0A%20%20%20%20print%28f%22C%20%3D%20%7BC%7D%22%29&amp;codeDivHeight=800&amp;codeDivWidth=600&amp;cumulative=false&amp;curInstr=12&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" rel="noopener noreferrer" target="_blank">Во весь экран &gt;</a></div></p>
 </details>
-<p>Задача о ханойских башнях порождает дерево рекурсии высоты <span class="arithmatex">\(n\)</span>, показанное на рисунке. Каждый узел представляет подзадачу и соответствует вызову <code>dfs()</code>. <strong>Временная сложность составляет <span class="arithmatex">\(O(2^n)\)</span>, а пространственная — <span class="arithmatex">\(O(n)\)</span></strong>.</p>
+<p>Каждый узел дерева рекурсии на рисунке представляет подзадачу. Для <span class="arithmatex">\(n\)</span> дисков требуется <span class="arithmatex">\(2^n-1\)</span> перемещений, а глубина рекурсии равна <span class="arithmatex">\(n\)</span>. <strong>Временная сложность составляет <span class="arithmatex">\(O(2^n)\)</span>, а пространственная — <span class="arithmatex">\(O(n)\)</span></strong>.</p>
 <p><ha-svg-figure aria-label="Дерево рекурсии для ханойских башен: две меньшие задачи и перенос одного диска" class="animation-figure" data-book-key="ru/chapter_divide_and_conquer/hanota_problem.assets/hanota_recursive_tree.png" data-dark-src="/assets/figure-svg/figures/ca83ffc717ad350c7b6b9129.json" data-figure-accessible="" data-src="/assets/figure-svg/figures/471e24e0c000c7b543dab7cc.json" role="img" style=";--figure-ratio:960.0/540.0"><object aria-hidden="true" data="/ru/chapter_divide_and_conquer/hanota_problem.assets/hanota_recursive_tree.svg" data-theme="light" inert="" tabindex="-1" type="image/svg+xml">Дерево рекурсии для ханойских башен</object><object aria-hidden="true" data="/ru/chapter_divide_and_conquer/hanota_problem.assets/hanota_recursive_tree.dark.svg" data-theme="dark" inert="" tabindex="-1" type="image/svg+xml">Дерево рекурсии для ханойских башен</object></ha-svg-figure></p>
 <p align="center"> Рисунок 12-15   Дерево рекурсии для ханойских башен </p><div class="ha-sr-only figure-description"><h4>Иллюстрация 12-15: Дерево рекурсии для ханойских башен: две меньшие задачи и перенос одного диска</h4><p>Задача размера больше 1 распадается на два переноса меньшего размера и один ход между ними. Разбиение продолжается, пока каждое действие не станет выполнимым напрямую.</p><p>Узел f(k) обозначает подзадачу переноса k дисков. Если размер больше 1, сначала убирают верхние k−1 дисков, затем переносят один нижний, самый большой диск, наконец переносят k−1 дисков на целевой стержень. На узлах указаны только размеры задач. Роли исходного, вспомогательного и целевого стержней в отдельных подзадачах не подписаны.</p><p>В вершине дерева рекурсии находится исходная задача f(n). Её три потомка слева направо — f(n−1), f(1), f(n−1). Каждый из двух зелёных боковых узлов f(n−1) даёт потомков f(n−2), f(1), f(n−2). Средний бирюзовый узел f(1) уже минимален: нужен один ход, дальнейшего разбиения нет.</p><p>Зелёные прямоугольники обозначают подзадачи, требующие дальнейшего рекурсивного разбиения. Бирюзовые — базовые случаи f(1), где достаточно одного хода. Промежуточные уровни обозначены многоточием «…», на нижнем уровне остаются только бирюзовые узлы f(1). Схема изображает структуру для произвольного n. Подсчёт нарисованных бирюзовых прямоугольников не даёт числа ходов для конкретного n.</p><p>В коде средний бирюзовый узел f(1) каждого разбиения выполняет move напрямую, без дополнительного вызова dfs(1). Через dfs(1) выполняются лишь крайние базовые случаи, до которых рекурсия доходит по левой и правой ветвям f(2). Значит, это дерево разбиения задачи, и не каждому прямоугольнику соответствует вызов dfs.</p><p>Из разбиения можно вывести формулы, не указанные на рисунке. Пусть T(n) — число ходов для n ≥ 1. Тогда T(1) = 1, а далее T(n) = 2T(n−1) + 1. Всего нужно 2 в степени n минус 1 ход, временная сложность O(2^n). Левая и правая ветви выполняются последовательно, после снятия кадров память стека используется повторно. Самая длинная цепочка активных вызовов по левой или правой ветви f(n) → f(n−1) → … → f(1) содержит n кадров dfs. Поэтому стек занимает O(n) памяти: здесь считается число уровней стека.</p></div>
 <div class="admonition quote">
@@ -2445,7 +2496,23 @@
 <!-- Source file information -->
 <!-- Was this page helpful? -->
 <!-- Previous and next pages link -->
-<nav aria-label="Нижний колонтитул" class="md-footer__inner md-grid">
+<nav aria-label="Нижний колонтитул" class="md-footer__inner md-grid" data-reading-end="">
+<template id="reading-progress">
+<span aria-valuenow="0" class="ha-progress" role="progressbar">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity=".22" r="9.25"></circle>
+<circle class="ha-arc" cx="12" cy="12" pathlength="1" r="9.25" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" transform="rotate(-90 12 12)"></circle>
+</svg>
+</span>
+<button class="ha-read" title="Отметить как непрочитанное" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24">
+<circle cx="12" cy="12" opacity="0" pathlength="1" r="9.25" transform="rotate(180 12 12)"></circle>
+<path class="ha-check" d="m5 12 4.5 4.5L19 7" pathlength="1"></path>
+<path class="ha-undo" d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-2"></path>
+</svg>
+</button>
+<button class="ha-clear" data-confirm="Сбросить прогресс чтения на всех языках в этом браузере? Это действие нельзя отменить." hidden="" type="button">Сбросить прогресс чтения</button>
+</template>
 <!-- Link to previous page -->
 <a aria-label="Назад: 12.3 Задача о построении двоичного дерева" class="md-footer__link md-footer__link--prev" href="../build_binary_tree_problem/" rel="prev">
 <div class="md-footer__button md-icon">
@@ -2476,7 +2543,6 @@
 </a>
 </nav>
 <!-- Comment system -->
-<!-- Check-in button above comments -->
 <h5 align="center" id="__comments">Поделитесь своим мнением, задайте вопрос или оставьте предложение в комментариях</h5>
 <!-- Insert generated snippet here -->
 <script async="" crossorigin="anonymous" data-category="Announcements" data-category-id="DIC_kwDOIXtSq84CSZk_" data-emit-metadata="1" data-input-position="top" data-lang="ru" data-mapping="pathname" data-reactions-enabled="1" data-repo="krahets/hello-algo" data-repo-id="R_kgDOIXtSqw" data-strict="1" data-theme="light" src="https://giscus.app/client.js">
@@ -2560,6 +2626,7 @@
 </div>
 <script id="__config" type="application/json">{"annotate":null,"base":"../../","features":["content.action.edit","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.indexes","navigation.tracking","search.highlight","search.share","search.suggest","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"Скопировано в буфер","clipboard.copy":"Копировать в буфер","search.result.more.one":"Ещё 1 на этой странице","search.result.more.other":"Ещё # на этой странице","search.result.none":"Совпадений не найдено","search.result.one":"Найдено 1 совпадение","search.result.other":"Найдено совпадений: #","search.result.placeholder":"Начните печатать для поиска","search.result.term.missing":"Отсутствует","select.version":"Выберите версию"},"version":null}</script>
 <script src="../../assets/javascripts/bundle.c14dfd00549a42415ad39f11698a44840394334ca6c2e5be8ce68b23dd434e70.min.js"></script>
+<script src="../../javascripts/reading_progress.js"></script>
 <script src="../../javascripts/mathjax.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
 <script src="../../javascripts/animation_player.js"></script>
