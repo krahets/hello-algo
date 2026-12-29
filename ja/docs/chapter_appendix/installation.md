@@ -74,9 +74,9 @@ VS Code には豊富な拡張機能があり、ほとんどのプログラミン
 ### Kotlin の環境
 
 1. Java の環境と同じ手順で JDK をインストールしてから、[Kotlin のコマンドラインコンパイラ](https://kotlinlang.org/docs/command-line.html)をインストールします。
-2. コードのディレクトリから `kotlin/chapter_sorting` に移動します。`kotlinc bubble_sort.kt -include-runtime -d sort.jar` でバブルソートのサンプルをコンパイルし、`java -jar sort.jar` で実行します。
+2. リポジトリのルートから `ja/codes/kotlin/chapter_sorting` に移動します。`kotlinc bubble_sort.kt -include-runtime -d sort.jar` でバブルソートのサンプルをコンパイルし、`java -jar sort.jar` で実行します。
 
 ### Ruby の環境
 
 1. [Ruby](https://www.ruby-lang.org/en/documentation/installation/) をダウンロードしてインストールします。
-2. コードのディレクトリから `ruby/chapter_sorting` に移動し、`ruby bubble_sort.rb` でバブルソートのサンプルを実行します。
+2. リポジトリのルートから `ja/codes/ruby/chapter_sorting` に移動し、`ruby bubble_sort.rb` でバブルソートのサンプルを実行します。

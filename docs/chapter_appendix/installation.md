@@ -74,9 +74,9 @@ VS Code 拥有强大的扩展包生态系统，支持大多数编程语言的运
 ### Kotlin 环境
 
 1. 按照 Java 环境的步骤安装 JDK，再安装 [Kotlin 命令行编译器](https://kotlinlang.org/docs/command-line.html)。
-2. 在代码目录下的 `kotlin/chapter_sorting` 文件夹中，执行 `kotlinc bubble_sort.kt -include-runtime -d sort.jar` 编译冒泡排序示例，再执行 `java -jar sort.jar` 运行示例。
+2. 在仓库根目录下的 `codes/kotlin/chapter_sorting` 文件夹中，执行 `kotlinc bubble_sort.kt -include-runtime -d sort.jar` 编译冒泡排序示例，再执行 `java -jar sort.jar` 运行示例。
 
 ### Ruby 环境
 
 1. 下载并安装 [Ruby](https://www.ruby-lang.org/en/documentation/installation/)。
-2. 在代码目录下的 `ruby/chapter_sorting` 文件夹中，执行 `ruby bubble_sort.rb` 运行冒泡排序示例。
+2. 在仓库根目录下的 `codes/ruby/chapter_sorting` 文件夹中，执行 `ruby bubble_sort.rb` 运行冒泡排序示例。

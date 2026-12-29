@@ -74,9 +74,9 @@ VS Code has a large collection of extensions that let you run and debug code in 
 ### Kotlin
 
 1. Install the JDK as described in the Java section, then install the [Kotlin command-line compiler](https://kotlinlang.org/docs/command-line.html).
-2. From the code directory, open `kotlin/chapter_sorting`. Compile the bubble sort example with `kotlinc bubble_sort.kt -include-runtime -d sort.jar`, then run it with `java -jar sort.jar`.
+2. From the repository root, go to `en/codes/kotlin/chapter_sorting`. Compile the bubble sort example with `kotlinc bubble_sort.kt -include-runtime -d sort.jar`, then run it with `java -jar sort.jar`.
 
 ### Ruby
 
 1. Download and install [Ruby](https://www.ruby-lang.org/en/documentation/installation/).
-2. From the code directory, open `ruby/chapter_sorting` and run `ruby bubble_sort.rb` to try the bubble sort example.
+2. From the repository root, go to `en/codes/ruby/chapter_sorting` and run `ruby bubble_sort.rb` to try the bubble sort example.

@@ -74,9 +74,9 @@ VS Code 有豐富的擴充套件，可執行大多數程式語言寫成的程式
 ### Kotlin 環境
 
 1. 依照 Java 環境的步驟安裝 JDK，再安裝 [Kotlin 命令列編譯器](https://kotlinlang.org/docs/command-line.html)。
-2. 在程式碼目錄下的 `kotlin/chapter_sorting` 資料夾中，執行 `kotlinc bubble_sort.kt -include-runtime -d sort.jar` 編譯氣泡排序範例，再執行 `java -jar sort.jar` 啟動程式。
+2. 在儲存庫根目錄下的 `zh-hant/codes/kotlin/chapter_sorting` 資料夾中，執行 `kotlinc bubble_sort.kt -include-runtime -d sort.jar` 編譯氣泡排序範例，再以 `java -jar sort.jar` 執行範例。
 
 ### Ruby 環境
 
 1. 下載並安裝 [Ruby](https://www.ruby-lang.org/en/documentation/installation/)。
-2. 在程式碼目錄下的 `ruby/chapter_sorting` 資料夾中，執行 `ruby bubble_sort.rb` 啟動氣泡排序範例。
+2. 在儲存庫根目錄下的 `zh-hant/codes/ruby/chapter_sorting` 資料夾中，以 `ruby bubble_sort.rb` 執行氣泡排序範例。

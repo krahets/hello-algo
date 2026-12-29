@@ -74,9 +74,9 @@
 ### Среда для Kotlin
 
 1. Установите JDK, как описано в разделе о Java, а затем [компилятор Kotlin для командной строки](https://kotlinlang.org/docs/command-line.html).
-2. Из каталога с кодом перейдите в `kotlin/chapter_sorting`. Скомпилируйте пример пузырьковой сортировки командой `kotlinc bubble_sort.kt -include-runtime -d sort.jar` и запустите его командой `java -jar sort.jar`.
+2. Из корня репозитория перейдите в `ru/codes/kotlin/chapter_sorting`. Скомпилируйте пример пузырьковой сортировки командой `kotlinc bubble_sort.kt -include-runtime -d sort.jar` и запустите его командой `java -jar sort.jar`.
 
 ### Среда для Ruby
 
 1. Скачайте и установите [Ruby](https://www.ruby-lang.org/en/documentation/installation/).
-2. Из каталога с кодом перейдите в `ruby/chapter_sorting` и запустите пример пузырьковой сортировки командой `ruby bubble_sort.rb`.
+2. Из корня репозитория перейдите в `ru/codes/ruby/chapter_sorting` и запустите пример пузырьковой сортировки командой `ruby bubble_sort.rb`.

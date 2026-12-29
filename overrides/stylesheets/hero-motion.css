@@ -310,8 +310,11 @@
   .hero-div > a > span {
     text-shadow: 0 0 2px #171717, 0 1px 3px #171717;
   }
-  .hero-div:is(.hero-div--en, .hero-div--ru) > a[href="chapter_divide_and_conquer/"] > span {
+  .hero-div--en > a[href="chapter_divide_and_conquer/"] > span {
     margin-left: -11%;
+  }
+  .hero-div--ru > a[href="chapter_divide_and_conquer/"] > span {
+    margin-left: -10%;
   }
   .hero-div--ja > a[href="chapter_divide_and_conquer/"] > span {
     margin-left: -6%;

@@ -74,9 +74,9 @@ VS Code는 확장 팩 생태계가 잘 갖춰져 있어 대부분의 프로그�
 ### Kotlin 환경
 
 1. Java 환경과 같은 방법으로 JDK를 설치한 다음 [Kotlin 명령줄 컴파일러](https://kotlinlang.org/docs/command-line.html)를 설치한다.
-2. 코드 디렉터리에서 `kotlin/chapter_sorting`로 이동한다. `kotlinc bubble_sort.kt -include-runtime -d sort.jar`로 버블 정렬 예제를 컴파일한 다음 `java -jar sort.jar`로 실행한다.
+2. 저장소 루트에서 `ko/codes/kotlin/chapter_sorting`으로 이동한다. `kotlinc bubble_sort.kt -include-runtime -d sort.jar`로 버블 정렬 예제를 컴파일한 다음 `java -jar sort.jar`로 실행한다.
 
 ### Ruby 환경
 
 1. [Ruby](https://www.ruby-lang.org/en/documentation/installation/)를 내려받아 설치한다.
-2. 코드 디렉터리에서 `ruby/chapter_sorting`로 이동한 다음 `ruby bubble_sort.rb`로 버블 정렬 예제를 실행한다.
+2. 저장소 루트에서 `ko/codes/ruby/chapter_sorting`으로 이동한 다음 `ruby bubble_sort.rb`로 버블 정렬 예제를 실행한다.
