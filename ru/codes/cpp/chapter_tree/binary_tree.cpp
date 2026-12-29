@@ -20,6 +20,7 @@ int main() {
     n1->right = n3;
     n2->left = n4;
     n2->right = n5;
+    BinaryTree tree(n1);
     cout << endl << "Инициализация двоичного дерева\n" << endl;
     printTree(n1);
 
@@ -35,9 +36,6 @@ int main() {
     delete P; // Освободить память
     cout << endl << "После удаления узла P:\n" << endl;
     printTree(n1);
-
-    // Освободить память
-    freeMemoryTree(n1);
 
     return 0;
 }

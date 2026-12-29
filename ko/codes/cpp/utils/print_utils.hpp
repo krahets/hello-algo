@@ -222,7 +222,6 @@ template <typename T, typename S, typename C> void printHeap(priority_queue<T, S
     cout << "힙의 배열 표현: ";
     printVector(vec);
     cout << "힙의 트리 표현:" << endl;
-    TreeNode *root = vectorToTree(vec);
-    printTree(root);
-    freeMemoryTree(root);
+    BinaryTree tree(vec);
+    printTree(tree.getRoot());
 }

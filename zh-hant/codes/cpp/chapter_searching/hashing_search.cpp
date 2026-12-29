@@ -41,7 +41,8 @@ int main() {
     cout << "目標元素 3 的索引 = " << index << endl;
 
     /* 雜湊搜尋（鏈結串列） */
-    ListNode *head = vecToLinkedList(nums);
+    LinkedList linkedList(nums);
+    ListNode *head = linkedList.getHead();
     // 初始化雜湊表
     unordered_map<int, ListNode *> map1;
     for (ListNode *cur = head; cur != nullptr; cur = cur->next) {
@@ -50,6 +51,5 @@ int main() {
     ListNode *node = hashingSearchLinkedList(map1, target);
     cout << "目標值 3 對應的節點物件為 " << node << endl;
 
-    freeMemoryLinkedList(head);
     return 0;
 }

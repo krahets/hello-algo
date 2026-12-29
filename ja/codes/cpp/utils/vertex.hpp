@@ -6,6 +6,8 @@
 
 #pragma once
 
+#include <cstddef>
+#include <memory>
 #include <vector>
 
 using namespace std;
@@ -17,14 +19,26 @@ struct Vertex {
     }
 };
 
-/* 値のリスト vals を受け取り、頂点のリスト vets を返す */
-vector<Vertex *> valsToVets(vector<int> vals) {
-    vector<Vertex *> vets;
-    for (int val : vals) {
-        vets.push_back(new Vertex(val));
+/* 頂点はリストが管理し、グラフは頂点へのポインタだけを保持する */
+class VertexList {
+  private:
+    vector<unique_ptr<Vertex>> vertices;
+
+  public:
+    explicit VertexList(const vector<int> &vals) {
+        for (int val : vals)
+            add(val);
     }
-    return vets;
-}
+
+    Vertex *add(int val) {
+        vertices.push_back(make_unique<Vertex>(val));
+        return vertices.back().get();
+    }
+
+    Vertex *operator[](size_t i) const {
+        return vertices[i].get();
+    }
+};
 
 /* 頂点のリスト vets を受け取り、値のリスト vals を返す */
 vector<int> vetsToVals(vector<Vertex *> vets) {

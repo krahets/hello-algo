@@ -34,7 +34,7 @@ vector<Vertex *> graphDFS(GraphAdjList &graph, Vertex *startVet) {
 /* Driver Code */
 int main() {
     /* 初始化无向图 */
-    vector<Vertex *> v = valsToVets(vector<int>{0, 1, 2, 3, 4, 5, 6});
+    VertexList v({0, 1, 2, 3, 4, 5, 6});
     vector<vector<Vertex *>> edges = {{v[0], v[1]}, {v[0], v[3]}, {v[1], v[2]},
                                       {v[2], v[5]}, {v[4], v[5]}, {v[5], v[6]}};
     GraphAdjList graph(edges);
@@ -45,11 +45,6 @@ int main() {
     vector<Vertex *> res = graphDFS(graph, v[0]);
     cout << "\n深度优先遍历（DFS）顶点序列为" << endl;
     printVector(vetsToVals(res));
-
-    // 释放内存
-    for (Vertex *vet : v) {
-        delete vet;
-    }
 
     return 0;
 }

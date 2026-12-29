@@ -43,10 +43,9 @@ int main() {
     cout << "Inorder traversal = ";
     printVector(inorder);
 
-    TreeNode *root = buildTree(preorder, inorder);
+    BinaryTree tree(buildTree(preorder, inorder));
     cout << "Reconstructed binary tree:\n";
-    printTree(root);
+    printTree(tree.getRoot());
 
-    freeMemoryTree(root);
     return 0;
 }

@@ -222,7 +222,6 @@ template <typename T, typename S, typename C> void printHeap(priority_queue<T, S
     cout << "堆積的陣列表示法：";
     printVector(vec);
     cout << "堆積的樹狀表示法：" << endl;
-    TreeNode *root = vectorToTree(vec);
-    printTree(root);
-    freeMemoryTree(root);
+    BinaryTree tree(vec);
+    printTree(tree.getRoot());
 }

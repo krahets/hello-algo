@@ -20,6 +20,7 @@ int main() {
     n1->right = n3;
     n2->left = n4;
     n2->right = n5;
+    BinaryTree tree(n1);
     cout << endl << "Initialize the binary tree\n" << endl;
     printTree(n1);
 
@@ -35,9 +36,6 @@ int main() {
     delete P; // Free memory
     cout << endl << "After deleting node P:\n" << endl;
     printTree(n1);
-
-    // Free memory
-    freeMemoryTree(n1);
 
     return 0;
 }

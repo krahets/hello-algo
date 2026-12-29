@@ -6,7 +6,9 @@
 
 #pragma once
 
-#include <iostream>
+#include <cstddef>
+#include <initializer_list>
+#include <memory>
 #include <vector>
 
 using namespace std;
@@ -19,19 +21,8 @@ struct ListNode {
     }
 };
 
-/* 리스트를 연결 리스트로 역직렬화 */
-ListNode *vecToLinkedList(vector<int> list) {
-    ListNode dum(0);
-    ListNode *head = &dum;
-    for (int val : list) {
-        head->next = new ListNode(val);
-        head = head->next;
-    }
-    return dum.next;
-}
-
 /* 연결 리스트에 할당한 메모리 해제 */
-void freeMemoryLinkedList(ListNode *cur) {
+inline void freeMemoryLinkedList(ListNode *cur) {
     // 메모리 해제
     ListNode *pre;
     while (cur != nullptr) {
@@ -40,3 +31,32 @@ void freeMemoryLinkedList(ListNode *cur) {
         delete pre;
     }
 }
+
+/* 연결 리스트가 노드를 관리하고 알고리즘은 노드 포인터만 빌려 쓴다 */
+class LinkedList {
+  private:
+    unique_ptr<ListNode, decltype(&freeMemoryLinkedList)> head{nullptr, freeMemoryLinkedList};
+
+  public:
+    explicit LinkedList(const vector<int> &nums) {
+        if (nums.empty())
+            return;
+        head.reset(new ListNode(nums[0]));
+        ListNode *tail = head.get();
+        for (size_t i = 1; i < nums.size(); i++) {
+            tail->next = new ListNode(nums[i]);
+            tail = tail->next;
+        }
+    }
+
+    LinkedList(initializer_list<int> values) : LinkedList(vector<int>(values)) {
+    }
+
+    /* head로 시작하는 연결 리스트의 소유권을 넘겨받는다 */
+    explicit LinkedList(ListNode *head) : head(head, freeMemoryLinkedList) {
+    }
+
+    ListNode *getHead() const {
+        return head.get();
+    }
+};

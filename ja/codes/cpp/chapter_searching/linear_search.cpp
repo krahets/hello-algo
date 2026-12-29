@@ -41,10 +41,10 @@ int main() {
     cout << "目標値 3 のインデックス = " << index << endl;
 
     /* 連結リストで線形探索を行う */
-    ListNode *head = vecToLinkedList(nums);
+    LinkedList linkedList(nums);
+    ListNode *head = linkedList.getHead();
     ListNode *node = linearSearchLinkedList(head, target);
     cout << "目標値 3 に対応するノードオブジェクトは " << node << endl;
 
-    freeMemoryLinkedList(head);
     return 0;
 }

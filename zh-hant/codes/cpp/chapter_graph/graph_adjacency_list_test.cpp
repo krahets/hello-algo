@@ -9,7 +9,7 @@
 /* Driver Code */
 int main() {
     /* 初始化無向圖 */
-    vector<Vertex *> v = valsToVets(vector<int>{1, 3, 2, 5, 4});
+    VertexList v({1, 3, 2, 5, 4});
     vector<vector<Vertex *>> edges = {{v[0], v[1]}, {v[0], v[3]}, {v[1], v[2]},
                                       {v[2], v[3]}, {v[2], v[4]}, {v[3], v[4]}};
     GraphAdjList graph(edges);
@@ -29,7 +29,7 @@ int main() {
     graph.print();
 
     /* 新增頂點 */
-    Vertex *v5 = new Vertex(6);
+    Vertex *v5 = v.add(6);
     graph.addVertex(v5);
     cout << "\n新增頂點 6 後的圖為" << endl;
     graph.print();
@@ -39,12 +39,6 @@ int main() {
     graph.removeVertex(v[1]);
     cout << "\n刪除頂點 3 後的圖為" << endl;
     graph.print();
-
-    // 釋放記憶體
-    delete v5;
-    for (Vertex *vet : v) {
-        delete vet;
-    }
 
     return 0;
 }

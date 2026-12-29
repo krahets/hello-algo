@@ -6,6 +6,8 @@
 
 #pragma once
 
+#include <cstddef>
+#include <memory>
 #include <vector>
 
 using namespace std;
@@ -17,14 +19,26 @@ struct Vertex {
     }
 };
 
-/* 傳入數值向量 vals，回傳頂點向量 vets */
-vector<Vertex *> valsToVets(vector<int> vals) {
-    vector<Vertex *> vets;
-    for (int val : vals) {
-        vets.push_back(new Vertex(val));
+/* 頂點由串列統一管理，圖中只儲存頂點指標 */
+class VertexList {
+  private:
+    vector<unique_ptr<Vertex>> vertices;
+
+  public:
+    explicit VertexList(const vector<int> &vals) {
+        for (int val : vals)
+            add(val);
     }
-    return vets;
-}
+
+    Vertex *add(int val) {
+        vertices.push_back(make_unique<Vertex>(val));
+        return vertices.back().get();
+    }
+
+    Vertex *operator[](size_t i) const {
+        return vertices[i].get();
+    }
+};
 
 /* 傳入頂點向量 vets，回傳數值向量 vals */
 vector<int> vetsToVals(vector<Vertex *> vets) {

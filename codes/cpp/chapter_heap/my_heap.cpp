@@ -113,9 +113,8 @@ class MaxHeap {
         cout << "堆的数组表示：";
         printVector(maxHeap);
         cout << "堆的树状表示：" << endl;
-        TreeNode *root = vectorToTree(maxHeap);
-        printTree(root);
-        freeMemoryTree(root);
+        BinaryTree tree(maxHeap);
+        printTree(tree.getRoot());
     }
 };
 

@@ -97,11 +97,8 @@ int main() {
     quadratic(n);
     quadraticRecur(n);
     // Экспоненциальная сложность
-    TreeNode *root = buildTree(n);
-    printTree(root);
-
-    // Освободить память
-    freeMemoryTree(root);
+    BinaryTree tree(buildTree(n));
+    printTree(tree.getRoot());
 
     return 0;
 }

@@ -20,6 +20,7 @@ int main() {
     n1->right = n3;
     n2->left = n4;
     n2->right = n5;
+    BinaryTree tree(n1);
     cout << endl << "初始化二叉树\n" << endl;
     printTree(n1);
 
@@ -35,9 +36,6 @@ int main() {
     delete P; // 释放内存
     cout << endl << "删除节点 P 后\n" << endl;
     printTree(n1);
-
-    // 释放内存
-    freeMemoryTree(n1);
 
     return 0;
 }

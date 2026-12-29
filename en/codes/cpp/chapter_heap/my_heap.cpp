@@ -113,9 +113,8 @@ class MaxHeap {
         cout << "Heap as an array:";
         printVector(maxHeap);
         cout << "Heap as a tree:" << endl;
-        TreeNode *root = vectorToTree(maxHeap);
-        printTree(root);
-        freeMemoryTree(root);
+        BinaryTree tree(maxHeap);
+        printTree(tree.getRoot());
     }
 };
 

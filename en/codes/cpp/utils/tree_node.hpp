@@ -6,7 +6,10 @@
 
 #pragma once
 
+#include <cstddef>
+#include <initializer_list>
 #include <limits.h>
+#include <memory>
 #include <vector>
 
 using namespace std;
@@ -22,6 +25,15 @@ struct TreeNode {
     explicit TreeNode(int x, TreeNode *parent = nullptr) : val(x), parent(parent) {
     }
 };
+
+/* Free the memory allocated to the binary tree */
+inline void freeMemoryTree(TreeNode *root) {
+    if (root == nullptr)
+        return;
+    freeMemoryTree(root->left);
+    freeMemoryTree(root->right);
+    delete root;
+}
 
 // For the serialization format, see:
 // https://www.hello-algo.com/en/chapter_tree/array_representation_of_tree/
@@ -39,21 +51,37 @@ struct TreeNode {
 //         \——— 4
 //             \——— 8
 
-/* Recursively deserialize a vector into a binary tree */
-TreeNode *vectorToTreeDFS(vector<int> &arr, int i) {
-    if (i < 0 || i >= arr.size() || arr[i] == INT_MAX) {
-        return nullptr;
-    }
-    TreeNode *root = new TreeNode(arr[i]);
-    root->left = vectorToTreeDFS(arr, 2 * i + 1);
-    root->right = vectorToTreeDFS(arr, 2 * i + 2);
-    return root;
-}
+/* The tree owns its nodes. Algorithms borrow pointers to them. */
+class BinaryTree {
+  private:
+    using Root = unique_ptr<TreeNode, decltype(&freeMemoryTree)>;
+    Root root;
 
-/* Deserialize a vector into a binary tree */
-TreeNode *vectorToTree(vector<int> arr) {
-    return vectorToTreeDFS(arr, 0);
-}
+    /* Recursively deserialize a vector into a binary tree */
+    static Root build(const vector<int> &arr, size_t i) {
+        if (i >= arr.size() || arr[i] == INT_MAX)
+            return {nullptr, freeMemoryTree};
+        Root node(new TreeNode(arr[i]), freeMemoryTree);
+        node->left = build(arr, 2 * i + 1).release();
+        node->right = build(arr, 2 * i + 2).release();
+        return node;
+    }
+
+  public:
+    explicit BinaryTree(const vector<int> &arr) : root(build(arr, 0)) {
+    }
+
+    BinaryTree(initializer_list<int> values) : BinaryTree(vector<int>(values)) {
+    }
+
+    /* Take ownership of the tree rooted at root */
+    explicit BinaryTree(TreeNode *root) : root(root, freeMemoryTree) {
+    }
+
+    TreeNode *getRoot() const {
+        return root.get();
+    }
+};
 
 /* Recursively serialize a binary tree into a vector */
 void treeToVecorDFS(TreeNode *root, int i, vector<int> &res) {
@@ -72,13 +100,4 @@ vector<int> treeToVecor(TreeNode *root) {
     vector<int> res;
     treeToVecorDFS(root, 0, res);
     return res;
-}
-
-/* Free the memory allocated to the binary tree */
-void freeMemoryTree(TreeNode *root) {
-    if (root == nullptr)
-        return;
-    freeMemoryTree(root->left);
-    freeMemoryTree(root->right);
-    delete root;
 }

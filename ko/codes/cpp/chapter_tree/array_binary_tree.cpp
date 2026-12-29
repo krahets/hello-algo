@@ -101,7 +101,8 @@ int main() {
     // 이진 트리 초기화
     // INT_MAX로 빈자리 nullptr를 나타낸다
     vector<int> arr = {1, 2, 3, 4, INT_MAX, 6, 7, 8, 9, INT_MAX, INT_MAX, 12, INT_MAX, INT_MAX, 15};
-    TreeNode *root = vectorToTree(arr);
+    BinaryTree tree(arr);
+    TreeNode *root = tree.getRoot();
     cout << "\n이진 트리 초기화\n";
     cout << "이진 트리의 배열 표현:\n";
     printVector(arr);
@@ -133,6 +134,5 @@ int main() {
     cout << "후위 순회 결과: ";
     printVector(res);
 
-    freeMemoryTree(root);
     return 0;
 }

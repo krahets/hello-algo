@@ -101,7 +101,8 @@ int main() {
     // Initialize the binary tree
     // Use INT_MAX to represent an empty slot (nullptr)
     vector<int> arr = {1, 2, 3, 4, INT_MAX, 6, 7, 8, 9, INT_MAX, INT_MAX, 12, INT_MAX, INT_MAX, 15};
-    TreeNode *root = vectorToTree(arr);
+    BinaryTree tree(arr);
+    TreeNode *root = tree.getRoot();
     cout << "\nInitialize the binary tree\n";
     cout << "Array representation of the binary tree:\n";
     printVector(arr);
@@ -133,6 +134,5 @@ int main() {
     cout << "Postorder traversal: ";
     printVector(res);
 
-    freeMemoryTree(root);
     return 0;
 }

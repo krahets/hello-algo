@@ -43,10 +43,9 @@ int main() {
     cout << "Симметричный обход = ";
     printVector(inorder);
 
-    TreeNode *root = buildTree(preorder, inorder);
+    BinaryTree tree(buildTree(preorder, inorder));
     cout << "Построенное двоичное дерево:\n";
-    printTree(root);
+    printTree(tree.getRoot());
 
-    freeMemoryTree(root);
     return 0;
 }

@@ -41,7 +41,8 @@ int main() {
     cout << "目標値 3 のインデックス = " << index << endl;
 
     /* ハッシュ探索（連結リスト） */
-    ListNode *head = vecToLinkedList(nums);
+    LinkedList linkedList(nums);
+    ListNode *head = linkedList.getHead();
     // ハッシュテーブルを初期化する
     unordered_map<int, ListNode *> map1;
     for (ListNode *cur = head; cur != nullptr; cur = cur->next) {
@@ -50,6 +51,5 @@ int main() {
     ListNode *node = hashingSearchLinkedList(map1, target);
     cout << "目標値 3 に対応するノードオブジェクトは " << node << endl;
 
-    freeMemoryLinkedList(head);
     return 0;
 }

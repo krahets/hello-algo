@@ -41,10 +41,10 @@ int main() {
     cout << "目標元素 3 的索引 = " << index << endl;
 
     /* 在鏈結串列中執行循序搜尋 */
-    ListNode *head = vecToLinkedList(nums);
+    LinkedList linkedList(nums);
+    ListNode *head = linkedList.getHead();
     ListNode *node = linearSearchLinkedList(head, target);
     cout << "目標值 3 對應的節點物件為 " << node << endl;
 
-    freeMemoryLinkedList(head);
     return 0;
 }

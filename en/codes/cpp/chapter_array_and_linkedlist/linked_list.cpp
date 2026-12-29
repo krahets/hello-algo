@@ -61,6 +61,7 @@ int main() {
     n1->next = n2;
     n2->next = n3;
     n3->next = n4;
+    LinkedList linkedList(n0);
     cout << "Initial linked list:" << endl;
     printLinkedList(n0);
 
@@ -81,9 +82,6 @@ int main() {
     /* Find a node */
     int index = find(n0, 2);
     cout << "Index of the node with value 2 = " << index << endl;
-
-    // Free memory
-    freeMemoryLinkedList(n0);
 
     return 0;
 }

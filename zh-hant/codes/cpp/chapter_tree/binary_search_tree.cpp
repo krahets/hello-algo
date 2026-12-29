@@ -18,6 +18,9 @@ class BinarySearchTree {
         root = nullptr;
     }
 
+    BinarySearchTree(const BinarySearchTree &) = delete;
+    BinarySearchTree &operator=(const BinarySearchTree &) = delete;
+
     /* 解構方法 */
     ~BinarySearchTree() {
         freeMemoryTree(root);
@@ -134,37 +137,34 @@ class BinarySearchTree {
 /* 主程式 */
 int main() {
     /* 初始化二元搜尋樹 */
-    BinarySearchTree *bst = new BinarySearchTree();
+    BinarySearchTree bst;
     // 請留意，插入順序不同，建成的二元樹也可能不同。這組序列會建成一棵完美二元樹
     vector<int> nums = {8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15};
     for (int num : nums) {
-        bst->insert(num);
+        bst.insert(num);
     }
     cout << endl << "初始化後的二元樹為\n" << endl;
-    printTree(bst->getRoot());
+    printTree(bst.getRoot());
 
     /* 搜尋節點 */
-    TreeNode *node = bst->search(7);
+    TreeNode *node = bst.search(7);
     cout << endl << "找到的節點物件為 " << node << "，節點值 = " << node->val << endl;
 
     /* 插入節點 */
-    bst->insert(16);
+    bst.insert(16);
     cout << endl << "插入節點 16 後的二元樹為\n" << endl;
-    printTree(bst->getRoot());
+    printTree(bst.getRoot());
 
     /* 刪除節點 */
-    bst->remove(1);
+    bst.remove(1);
     cout << endl << "刪除節點 1 後的二元樹為\n" << endl;
-    printTree(bst->getRoot());
-    bst->remove(2);
+    printTree(bst.getRoot());
+    bst.remove(2);
     cout << endl << "刪除節點 2 後的二元樹為\n" << endl;
-    printTree(bst->getRoot());
-    bst->remove(4);
+    printTree(bst.getRoot());
+    bst.remove(4);
     cout << endl << "刪除節點 4 後的二元樹為\n" << endl;
-    printTree(bst->getRoot());
-
-    // 釋放記憶體
-    delete bst;
+    printTree(bst.getRoot());
 
     return 0;
 }

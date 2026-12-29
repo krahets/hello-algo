@@ -101,7 +101,8 @@ int main() {
     // 初始化二元樹
     // 用 INT_MAX 表示空位 nullptr
     vector<int> arr = {1, 2, 3, 4, INT_MAX, 6, 7, 8, 9, INT_MAX, INT_MAX, 12, INT_MAX, INT_MAX, 15};
-    TreeNode *root = vectorToTree(arr);
+    BinaryTree tree(arr);
+    TreeNode *root = tree.getRoot();
     cout << "\n初始化二元樹\n";
     cout << "二元樹的陣列表示法：\n";
     printVector(arr);
@@ -133,6 +134,5 @@ int main() {
     cout << "後序走訪的結果： ";
     printVector(res);
 
-    freeMemoryTree(root);
     return 0;
 }

@@ -20,6 +20,7 @@ int main() {
     n1->right = n3;
     n2->left = n4;
     n2->right = n5;
+    BinaryTree tree(n1);
     cout << endl << "이진 트리 초기화\n" << endl;
     printTree(n1);
 
@@ -35,9 +36,6 @@ int main() {
     delete P; // 메모리 해제
     cout << endl << "노드 P 삭제 후\n" << endl;
     printTree(n1);
-
-    // 메모리 해제
-    freeMemoryTree(n1);
 
     return 0;
 }

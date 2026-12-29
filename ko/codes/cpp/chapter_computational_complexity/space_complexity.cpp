@@ -97,11 +97,8 @@ int main() {
     quadratic(n);
     quadraticRecur(n);
     // 지수 차수
-    TreeNode *root = buildTree(n);
-    printTree(root);
-
-    // 메모리 해제
-    freeMemoryTree(root);
+    BinaryTree tree(buildTree(n));
+    printTree(tree.getRoot());
 
     return 0;
 }

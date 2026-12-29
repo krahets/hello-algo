@@ -61,6 +61,7 @@ int main() {
     n1->next = n2;
     n2->next = n3;
     n3->next = n4;
+    LinkedList linkedList(n0);
     cout << "初始化的链表为" << endl;
     printLinkedList(n0);
 
@@ -81,9 +82,6 @@ int main() {
     /* 查找节点 */
     int index = find(n0, 2);
     cout << "链表中值为 2 的节点的索引 = " << index << endl;
-
-    // 释放内存
-    freeMemoryLinkedList(n0);
 
     return 0;
 }

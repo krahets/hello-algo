@@ -55,7 +55,8 @@ void backtrack(vector<TreeNode *> &state, vector<TreeNode *> &choices, vector<ve
 
 /* 실행 코드 */
 int main() {
-    TreeNode *root = vectorToTree(vector<int>{1, 7, 3, 4, 5, 6, 7});
+    BinaryTree tree({1, 7, 3, 4, 5, 6, 7});
+    TreeNode *root = tree.getRoot();
     cout << "\n이진 트리 초기화" << endl;
     printTree(root);
 
@@ -74,5 +75,4 @@ int main() {
         printVector(vals);
     }
 
-    freeMemoryTree(root);
 }

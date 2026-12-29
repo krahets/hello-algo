@@ -61,6 +61,7 @@ int main() {
     n1->next = n2;
     n2->next = n3;
     n3->next = n4;
+    LinkedList linkedList(n0);
     cout << "Исходный связный список:" << endl;
     printLinkedList(n0);
 
@@ -81,9 +82,6 @@ int main() {
     /* Поиск узла */
     int index = find(n0, 2);
     cout << "Индекс узла со значением 2 = " << index << endl;
-
-    // Освободить память
-    freeMemoryLinkedList(n0);
 
     return 0;
 }

@@ -61,6 +61,7 @@ int main() {
     n1->next = n2;
     n2->next = n3;
     n3->next = n4;
+    LinkedList linkedList(n0);
     cout << "초기화한 연결 리스트:" << endl;
     printLinkedList(n0);
 
@@ -81,9 +82,6 @@ int main() {
     /* 노드 찾기 */
     int index = find(n0, 2);
     cout << "연결 리스트에서 값이 2인 노드의 인덱스 = " << index << endl;
-
-    // 메모리 해제
-    freeMemoryLinkedList(n0);
 
     return 0;
 }

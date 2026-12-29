@@ -41,10 +41,10 @@ int main() {
     cout << "목표 원소 3의 인덱스 = " << index << endl;
 
     /* 연결 리스트에서 선형 탐색 수행 */
-    ListNode *head = vecToLinkedList(nums);
+    LinkedList linkedList(nums);
+    ListNode *head = linkedList.getHead();
     ListNode *node = linearSearchLinkedList(head, target);
     cout << "값이 3인 목표 노드의 객체 = " << node << endl;
 
-    freeMemoryLinkedList(head);
     return 0;
 }

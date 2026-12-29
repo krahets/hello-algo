@@ -222,7 +222,6 @@ template <typename T, typename S, typename C> void printHeap(priority_queue<T, S
     cout << "ヒープの配列表現：";
     printVector(vec);
     cout << "ヒープの木構造：" << endl;
-    TreeNode *root = vectorToTree(vec);
-    printTree(root);
-    freeMemoryTree(root);
+    BinaryTree tree(vec);
+    printTree(tree.getRoot());
 }

@@ -18,6 +18,9 @@ class BinarySearchTree {
         root = nullptr;
     }
 
+    BinarySearchTree(const BinarySearchTree &) = delete;
+    BinarySearchTree &operator=(const BinarySearchTree &) = delete;
+
     /* デストラクタ */
     ~BinarySearchTree() {
         freeMemoryTree(root);
@@ -134,37 +137,34 @@ class BinarySearchTree {
 /* 実行例 */
 int main() {
     /* 二分探索木を初期化する */
-    BinarySearchTree *bst = new BinarySearchTree();
+    BinarySearchTree bst;
     // 挿入順によって木の形は変わる。この順に挿入すると完璧二分木になる
     vector<int> nums = {8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15};
     for (int num : nums) {
-        bst->insert(num);
+        bst.insert(num);
     }
     cout << endl << "初期化した二分木：\n" << endl;
-    printTree(bst->getRoot());
+    printTree(bst.getRoot());
 
     /* ノードを探索する */
-    TreeNode *node = bst->search(7);
+    TreeNode *node = bst.search(7);
     cout << endl << "見つかったノードのオブジェクト： " << node << "、ノードの値 = " << node->val << endl;
 
     /* ノードを挿入する */
-    bst->insert(16);
+    bst.insert(16);
     cout << endl << "ノード 16 を挿入した後の二分木：\n" << endl;
-    printTree(bst->getRoot());
+    printTree(bst.getRoot());
 
     /* ノードを削除する */
-    bst->remove(1);
+    bst.remove(1);
     cout << endl << "ノード 1 を削除した後の二分木：\n" << endl;
-    printTree(bst->getRoot());
-    bst->remove(2);
+    printTree(bst.getRoot());
+    bst.remove(2);
     cout << endl << "ノード 2 を削除した後の二分木：\n" << endl;
-    printTree(bst->getRoot());
-    bst->remove(4);
+    printTree(bst.getRoot());
+    bst.remove(4);
     cout << endl << "ノード 4 を削除した後の二分木：\n" << endl;
-    printTree(bst->getRoot());
-
-    // メモリを解放する
-    delete bst;
+    printTree(bst.getRoot());
 
     return 0;
 }

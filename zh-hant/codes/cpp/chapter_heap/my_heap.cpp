@@ -113,9 +113,8 @@ class MaxHeap {
         cout << "堆積的陣列表示法：";
         printVector(maxHeap);
         cout << "堆積的樹狀表示法：" << endl;
-        TreeNode *root = vectorToTree(maxHeap);
-        printTree(root);
-        freeMemoryTree(root);
+        BinaryTree tree(maxHeap);
+        printTree(tree.getRoot());
     }
 };
 

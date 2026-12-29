@@ -42,8 +42,8 @@ void postOrder(TreeNode *root) {
 /* Основная программа */
 int main() {
     /* Инициализация двоичного дерева */
-    // Используем функцию, которая строит двоичное дерево непосредственно из массива
-    TreeNode *root = vectorToTree(vector<int>{1, 2, 3, 4, 5, 6, 7});
+    BinaryTree tree({1, 2, 3, 4, 5, 6, 7});
+    TreeNode *root = tree.getRoot();
     cout << endl << "Инициализация двоичного дерева\n" << endl;
     printTree(root);
 
@@ -65,6 +65,5 @@ int main() {
     cout << endl << "Узлы в порядке обратного обхода = ";
     printVector(vec);
 
-    freeMemoryTree(root);
     return 0;
 }

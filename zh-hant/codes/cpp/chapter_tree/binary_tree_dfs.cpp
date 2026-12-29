@@ -42,8 +42,8 @@ void postOrder(TreeNode *root) {
 /* 主程式 */
 int main() {
     /* 初始化二元樹 */
-    // 這裡使用能從陣列直接建立二元樹的函式
-    TreeNode *root = vectorToTree(vector<int>{1, 2, 3, 4, 5, 6, 7});
+    BinaryTree tree({1, 2, 3, 4, 5, 6, 7});
+    TreeNode *root = tree.getRoot();
     cout << endl << "初始化二元樹\n" << endl;
     printTree(root);
 
@@ -65,6 +65,5 @@ int main() {
     cout << endl << "依後序走訪印出的節點序列 = ";
     printVector(vec);
 
-    freeMemoryTree(root);
     return 0;
 }

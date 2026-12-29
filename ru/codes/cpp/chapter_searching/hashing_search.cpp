@@ -41,7 +41,8 @@ int main() {
     cout << "Индекс элемента 3 = " << index << endl;
 
     /* Поиск по хеш-таблице в связном списке */
-    ListNode *head = vecToLinkedList(nums);
+    LinkedList linkedList(nums);
+    ListNode *head = linkedList.getHead();
     // Создаём хеш-таблицу
     unordered_map<int, ListNode *> map1;
     for (ListNode *cur = head; cur != nullptr; cur = cur->next) {
@@ -50,6 +51,5 @@ int main() {
     ListNode *node = hashingSearchLinkedList(map1, target);
     cout << "Узел со значением 3: " << node << endl;
 
-    freeMemoryLinkedList(head);
     return 0;
 }

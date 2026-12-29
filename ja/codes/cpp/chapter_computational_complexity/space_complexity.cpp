@@ -97,11 +97,8 @@ int main() {
     quadratic(n);
     quadraticRecur(n);
     // 指数オーダー
-    TreeNode *root = buildTree(n);
-    printTree(root);
-
-    // メモリを解放
-    freeMemoryTree(root);
+    BinaryTree tree(buildTree(n));
+    printTree(tree.getRoot());
 
     return 0;
 }

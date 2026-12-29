@@ -34,7 +34,7 @@ vector<Vertex *> graphDFS(GraphAdjList &graph, Vertex *startVet) {
 /* 실행 예제 */
 int main() {
     /* 무방향 그래프 초기화 */
-    vector<Vertex *> v = valsToVets(vector<int>{0, 1, 2, 3, 4, 5, 6});
+    VertexList v({0, 1, 2, 3, 4, 5, 6});
     vector<vector<Vertex *>> edges = {{v[0], v[1]}, {v[0], v[3]}, {v[1], v[2]},
                                       {v[2], v[5]}, {v[4], v[5]}, {v[5], v[6]}};
     GraphAdjList graph(edges);
@@ -45,11 +45,6 @@ int main() {
     vector<Vertex *> res = graphDFS(graph, v[0]);
     cout << "\n깊이 우선 순회(DFS)의 정점 방문 순서:" << endl;
     printVector(vetsToVals(res));
-
-    // 메모리 해제
-    for (Vertex *vet : v) {
-        delete vet;
-    }
 
     return 0;
 }

@@ -43,10 +43,9 @@ int main() {
     cout << "중위 순회 = ";
     printVector(inorder);
 
-    TreeNode *root = buildTree(preorder, inorder);
+    BinaryTree tree(buildTree(preorder, inorder));
     cout << "구성한 이진 트리:\n";
-    printTree(root);
+    printTree(tree.getRoot());
 
-    freeMemoryTree(root);
     return 0;
 }

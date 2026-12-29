@@ -61,6 +61,7 @@ int main() {
     n1->next = n2;
     n2->next = n3;
     n3->next = n4;
+    LinkedList linkedList(n0);
     cout << "初始化後的鏈結串列為" << endl;
     printLinkedList(n0);
 
@@ -81,9 +82,6 @@ int main() {
     /* 尋找節點 */
     int index = find(n0, 2);
     cout << "鏈結串列中值為 2 的節點索引 = " << index << endl;
-
-    // 釋放記憶體
-    freeMemoryLinkedList(n0);
 
     return 0;
 }

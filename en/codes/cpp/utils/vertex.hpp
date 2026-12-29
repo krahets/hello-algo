@@ -6,6 +6,8 @@
 
 #pragma once
 
+#include <cstddef>
+#include <memory>
 #include <vector>
 
 using namespace std;
@@ -17,14 +19,26 @@ struct Vertex {
     }
 };
 
-/* Given the vector of values vals, return the vector of vertices vets */
-vector<Vertex *> valsToVets(vector<int> vals) {
-    vector<Vertex *> vets;
-    for (int val : vals) {
-        vets.push_back(new Vertex(val));
+/* The list owns the vertices. The graph only stores pointers to them. */
+class VertexList {
+  private:
+    vector<unique_ptr<Vertex>> vertices;
+
+  public:
+    explicit VertexList(const vector<int> &vals) {
+        for (int val : vals)
+            add(val);
     }
-    return vets;
-}
+
+    Vertex *add(int val) {
+        vertices.push_back(make_unique<Vertex>(val));
+        return vertices.back().get();
+    }
+
+    Vertex *operator[](size_t i) const {
+        return vertices[i].get();
+    }
+};
 
 /* Given the vector of vertices vets, return the vector of values vals */
 vector<int> vetsToVals(vector<Vertex *> vets) {

@@ -41,7 +41,8 @@ int main() {
     cout << "目标元素 3 的索引 = " << index << endl;
 
     /* 哈希查找（链表） */
-    ListNode *head = vecToLinkedList(nums);
+    LinkedList linkedList(nums);
+    ListNode *head = linkedList.getHead();
     // 初始化哈希表
     unordered_map<int, ListNode *> map1;
     for (ListNode *cur = head; cur != nullptr; cur = cur->next) {
@@ -50,6 +51,5 @@ int main() {
     ListNode *node = hashingSearchLinkedList(map1, target);
     cout << "目标节点值 3 的对应节点对象为 " << node << endl;
 
-    freeMemoryLinkedList(head);
     return 0;
 }

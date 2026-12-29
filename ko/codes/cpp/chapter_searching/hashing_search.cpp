@@ -41,7 +41,8 @@ int main() {
     cout << "목표 원소 3의 인덱스 = " << index << endl;
 
     /* 연결 리스트에서의 해시 탐색 */
-    ListNode *head = vecToLinkedList(nums);
+    LinkedList linkedList(nums);
+    ListNode *head = linkedList.getHead();
     // 해시 테이블 초기화
     unordered_map<int, ListNode *> map1;
     for (ListNode *cur = head; cur != nullptr; cur = cur->next) {
@@ -50,6 +51,5 @@ int main() {
     ListNode *node = hashingSearchLinkedList(map1, target);
     cout << "값이 3인 목표 노드의 객체 = " << node << endl;
 
-    freeMemoryLinkedList(head);
     return 0;
 }

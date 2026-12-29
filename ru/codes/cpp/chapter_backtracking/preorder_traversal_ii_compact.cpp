@@ -28,7 +28,8 @@ void preOrder(TreeNode *root) {
 
 /* Основная программа */
 int main() {
-    TreeNode *root = vectorToTree(vector<int>{1, 7, 3, 4, 5, 6, 7});
+    BinaryTree tree({1, 7, 3, 4, 5, 6, 7});
+    TreeNode *root = tree.getRoot();
     cout << "\nСоздаём двоичное дерево" << endl;
     printTree(root);
 
@@ -44,5 +45,4 @@ int main() {
         printVector(vals);
     }
 
-    freeMemoryTree(root);
 }

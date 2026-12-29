@@ -42,8 +42,8 @@ void postOrder(TreeNode *root) {
 /* Driver Code */
 int main() {
     /* 初始化二叉树 */
-    // 这里借助了一个从数组直接生成二叉树的函数
-    TreeNode *root = vectorToTree(vector<int>{1, 2, 3, 4, 5, 6, 7});
+    BinaryTree tree({1, 2, 3, 4, 5, 6, 7});
+    TreeNode *root = tree.getRoot();
     cout << endl << "初始化二叉树\n" << endl;
     printTree(root);
 
@@ -65,6 +65,5 @@ int main() {
     cout << endl << "后序遍历的节点打印序列 = ";
     printVector(vec);
 
-    freeMemoryTree(root);
     return 0;
 }

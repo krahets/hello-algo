@@ -41,10 +41,10 @@ int main() {
     cout << "Index of target 3 = " << index << endl;
 
     /* Run linear search on the linked list */
-    ListNode *head = vecToLinkedList(nums);
+    LinkedList linkedList(nums);
+    ListNode *head = linkedList.getHead();
     ListNode *node = linearSearchLinkedList(head, target);
     cout << "Node object for target value 3 = " << node << endl;
 
-    freeMemoryLinkedList(head);
     return 0;
 }

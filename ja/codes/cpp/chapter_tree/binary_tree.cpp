@@ -20,6 +20,7 @@ int main() {
     n1->right = n3;
     n2->left = n4;
     n2->right = n5;
+    BinaryTree tree(n1);
     cout << endl << "二分木を初期化\n" << endl;
     printTree(n1);
 
@@ -35,9 +36,6 @@ int main() {
     delete P; // メモリを解放する
     cout << endl << "ノード P の削除後\n" << endl;
     printTree(n1);
-
-    // メモリを解放する
-    freeMemoryTree(n1);
 
     return 0;
 }

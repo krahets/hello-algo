@@ -28,8 +28,8 @@ vector<int> levelOrder(TreeNode *root) {
 /* 실행 코드 */
 int main() {
     /* 이진 트리 초기화 */
-    // 배열에서 바로 이진 트리를 만드는 함수를 사용한다
-    TreeNode *root = vectorToTree(vector<int>{1, 2, 3, 4, 5, 6, 7});
+    BinaryTree tree({1, 2, 3, 4, 5, 6, 7});
+    TreeNode *root = tree.getRoot();
     cout << endl << "이진 트리 초기화\n" << endl;
     printTree(root);
 
@@ -38,6 +38,5 @@ int main() {
     cout << endl << "레벨 순회로 출력한 노드 순서 = ";
     printVector(vec);
 
-    freeMemoryTree(root);
     return 0;
 }

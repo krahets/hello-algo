@@ -113,9 +113,8 @@ class MaxHeap {
         cout << "ヒープの配列表現：";
         printVector(maxHeap);
         cout << "ヒープの木構造：" << endl;
-        TreeNode *root = vectorToTree(maxHeap);
-        printTree(root);
-        freeMemoryTree(root);
+        BinaryTree tree(maxHeap);
+        printTree(tree.getRoot());
     }
 };
 

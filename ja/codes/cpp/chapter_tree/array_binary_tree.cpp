@@ -101,7 +101,8 @@ int main() {
     // 二分木を初期化する
     // 空き（nullptr）を INT_MAX で表す
     vector<int> arr = {1, 2, 3, 4, INT_MAX, 6, 7, 8, 9, INT_MAX, INT_MAX, 12, INT_MAX, INT_MAX, 15};
-    TreeNode *root = vectorToTree(arr);
+    BinaryTree tree(arr);
+    TreeNode *root = tree.getRoot();
     cout << "\n二分木を初期化\n";
     cout << "二分木の配列表現：\n";
     printVector(arr);
@@ -133,6 +134,5 @@ int main() {
     cout << "帰りがけ順： ";
     printVector(res);
 
-    freeMemoryTree(root);
     return 0;
 }

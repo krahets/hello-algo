@@ -222,7 +222,6 @@ template <typename T, typename S, typename C> void printHeap(priority_queue<T, S
     cout << "Array representation of the heap: ";
     printVector(vec);
     cout << "Tree representation of the heap:" << endl;
-    TreeNode *root = vectorToTree(vec);
-    printTree(root);
-    freeMemoryTree(root);
+    BinaryTree tree(vec);
+    printTree(tree.getRoot());
 }

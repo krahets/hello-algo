@@ -43,10 +43,9 @@ int main() {
     cout << "中序走訪 = ";
     printVector(inorder);
 
-    TreeNode *root = buildTree(preorder, inorder);
+    BinaryTree tree(buildTree(preorder, inorder));
     cout << "建構出的二元樹為：\n";
-    printTree(root);
+    printTree(tree.getRoot());
 
-    freeMemoryTree(root);
     return 0;
 }

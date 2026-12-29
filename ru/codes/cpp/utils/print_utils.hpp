@@ -222,7 +222,6 @@ template <typename T, typename S, typename C> void printHeap(priority_queue<T, S
     cout << "Куча в виде массива: ";
     printVector(vec);
     cout << "Куча в виде дерева:" << endl;
-    TreeNode *root = vectorToTree(vec);
-    printTree(root);
-    freeMemoryTree(root);
+    BinaryTree tree(vec);
+    printTree(tree.getRoot());
 }

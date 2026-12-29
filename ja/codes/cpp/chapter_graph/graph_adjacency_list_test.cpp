@@ -9,7 +9,7 @@
 /* 実行例 */
 int main() {
     /* 無向グラフを初期化する */
-    vector<Vertex *> v = valsToVets(vector<int>{1, 3, 2, 5, 4});
+    VertexList v({1, 3, 2, 5, 4});
     vector<vector<Vertex *>> edges = {{v[0], v[1]}, {v[0], v[3]}, {v[1], v[2]},
                                       {v[2], v[3]}, {v[2], v[4]}, {v[3], v[4]}};
     GraphAdjList graph(edges);
@@ -29,7 +29,7 @@ int main() {
     graph.print();
 
     /* 頂点を追加する */
-    Vertex *v5 = new Vertex(6);
+    Vertex *v5 = v.add(6);
     graph.addVertex(v5);
     cout << "\n頂点 6 を追加した後のグラフ：" << endl;
     graph.print();
@@ -39,12 +39,6 @@ int main() {
     graph.removeVertex(v[1]);
     cout << "\n頂点 3 を削除した後のグラフ：" << endl;
     graph.print();
-
-    // メモリを解放する
-    delete v5;
-    for (Vertex *vet : v) {
-        delete vet;
-    }
 
     return 0;
 }

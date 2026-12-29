@@ -61,6 +61,7 @@ int main() {
     n1->next = n2;
     n2->next = n3;
     n3->next = n4;
+    LinkedList linkedList(n0);
     cout << "初期化した連結リスト：" << endl;
     printLinkedList(n0);
 
@@ -81,9 +82,6 @@ int main() {
     /* ノードを探す */
     int index = find(n0, 2);
     cout << "連結リストで値が 2 のノードのインデックス = " << index << endl;
-
-    // メモリを解放する
-    freeMemoryLinkedList(n0);
 
     return 0;
 }

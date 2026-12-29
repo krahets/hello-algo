@@ -41,10 +41,10 @@ int main() {
     cout << "Индекс элемента 3 = " << index << endl;
 
     /* Выполняем линейный поиск в связном списке */
-    ListNode *head = vecToLinkedList(nums);
+    LinkedList linkedList(nums);
+    ListNode *head = linkedList.getHead();
     ListNode *node = linearSearchLinkedList(head, target);
     cout << "Узел со значением 3: " << node << endl;
 
-    freeMemoryLinkedList(head);
     return 0;
 }

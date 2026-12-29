@@ -101,7 +101,8 @@ int main() {
     // 初始化二叉树
     // 使用 INT_MAX 代表空位 nullptr
     vector<int> arr = {1, 2, 3, 4, INT_MAX, 6, 7, 8, 9, INT_MAX, INT_MAX, 12, INT_MAX, INT_MAX, 15};
-    TreeNode *root = vectorToTree(arr);
+    BinaryTree tree(arr);
+    TreeNode *root = tree.getRoot();
     cout << "\n初始化二叉树\n";
     cout << "二叉树的数组表示：\n";
     printVector(arr);
@@ -133,6 +134,5 @@ int main() {
     cout << "后序遍历为： ";
     printVector(res);
 
-    freeMemoryTree(root);
     return 0;
 }

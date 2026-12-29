@@ -41,7 +41,8 @@ int main() {
     cout << "Index of target 3 = " << index << endl;
 
     /* Hash lookup in a linked list */
-    ListNode *head = vecToLinkedList(nums);
+    LinkedList linkedList(nums);
+    ListNode *head = linkedList.getHead();
     // Initialize the hash table
     unordered_map<int, ListNode *> map1;
     for (ListNode *cur = head; cur != nullptr; cur = cur->next) {
@@ -50,6 +51,5 @@ int main() {
     ListNode *node = hashingSearchLinkedList(map1, target);
     cout << "Node object for target value 3 = " << node << endl;
 
-    freeMemoryLinkedList(head);
     return 0;
 }

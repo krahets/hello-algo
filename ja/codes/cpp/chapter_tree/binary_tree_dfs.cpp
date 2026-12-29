@@ -42,8 +42,8 @@ void postOrder(TreeNode *root) {
 /* 実行例 */
 int main() {
     /* 二分木を初期化する */
-    // ここでは配列から直接二分木を作る関数を使う
-    TreeNode *root = vectorToTree(vector<int>{1, 2, 3, 4, 5, 6, 7});
+    BinaryTree tree({1, 2, 3, 4, 5, 6, 7});
+    TreeNode *root = tree.getRoot();
     cout << endl << "二分木を初期化\n" << endl;
     printTree(root);
 
@@ -65,6 +65,5 @@ int main() {
     cout << endl << "帰りがけ順に出力したノードの列 = ";
     printVector(vec);
 
-    freeMemoryTree(root);
     return 0;
 }

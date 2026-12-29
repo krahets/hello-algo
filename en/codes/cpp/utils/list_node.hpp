@@ -6,7 +6,9 @@
 
 #pragma once
 
-#include <iostream>
+#include <cstddef>
+#include <initializer_list>
+#include <memory>
 #include <vector>
 
 using namespace std;
@@ -19,19 +21,8 @@ struct ListNode {
     }
 };
 
-/* Deserialize a vector into a linked list */
-ListNode *vecToLinkedList(vector<int> list) {
-    ListNode dum(0);
-    ListNode *head = &dum;
-    for (int val : list) {
-        head->next = new ListNode(val);
-        head = head->next;
-    }
-    return dum.next;
-}
-
 /* Free the memory allocated to the linked list */
-void freeMemoryLinkedList(ListNode *cur) {
+inline void freeMemoryLinkedList(ListNode *cur) {
     // Free the memory
     ListNode *pre;
     while (cur != nullptr) {
@@ -40,3 +31,32 @@ void freeMemoryLinkedList(ListNode *cur) {
         delete pre;
     }
 }
+
+/* The linked list owns its nodes. Algorithms borrow pointers to them. */
+class LinkedList {
+  private:
+    unique_ptr<ListNode, decltype(&freeMemoryLinkedList)> head{nullptr, freeMemoryLinkedList};
+
+  public:
+    explicit LinkedList(const vector<int> &nums) {
+        if (nums.empty())
+            return;
+        head.reset(new ListNode(nums[0]));
+        ListNode *tail = head.get();
+        for (size_t i = 1; i < nums.size(); i++) {
+            tail->next = new ListNode(nums[i]);
+            tail = tail->next;
+        }
+    }
+
+    LinkedList(initializer_list<int> values) : LinkedList(vector<int>(values)) {
+    }
+
+    /* Take ownership of the list starting at head */
+    explicit LinkedList(ListNode *head) : head(head, freeMemoryLinkedList) {
+    }
+
+    ListNode *getHead() const {
+        return head.get();
+    }
+};

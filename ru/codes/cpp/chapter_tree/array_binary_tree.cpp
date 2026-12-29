@@ -101,7 +101,8 @@ int main() {
     // Инициализация двоичного дерева
     // INT_MAX обозначает пустую позицию nullptr
     vector<int> arr = {1, 2, 3, 4, INT_MAX, 6, 7, 8, 9, INT_MAX, INT_MAX, 12, INT_MAX, INT_MAX, 15};
-    TreeNode *root = vectorToTree(arr);
+    BinaryTree tree(arr);
+    TreeNode *root = tree.getRoot();
     cout << "\nИнициализация двоичного дерева\n";
     cout << "Представление двоичного дерева в виде массива:\n";
     printVector(arr);
@@ -133,6 +134,5 @@ int main() {
     cout << "Обратный обход: ";
     printVector(res);
 
-    freeMemoryTree(root);
     return 0;
 }

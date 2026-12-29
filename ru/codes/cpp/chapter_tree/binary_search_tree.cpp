@@ -18,6 +18,9 @@ class BinarySearchTree {
         root = nullptr;
     }
 
+    BinarySearchTree(const BinarySearchTree &) = delete;
+    BinarySearchTree &operator=(const BinarySearchTree &) = delete;
+
     /* Деструктор */
     ~BinarySearchTree() {
         freeMemoryTree(root);
@@ -134,37 +137,34 @@ class BinarySearchTree {
 /* Основная программа */
 int main() {
     /* Инициализация двоичного дерева поиска */
-    BinarySearchTree *bst = new BinarySearchTree();
+    BinarySearchTree bst;
     // От порядка вставки зависит форма дерева. Эта последовательность даёт совершенное двоичное дерево
     vector<int> nums = {8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15};
     for (int num : nums) {
-        bst->insert(num);
+        bst.insert(num);
     }
     cout << endl << "Исходное двоичное дерево:\n" << endl;
-    printTree(bst->getRoot());
+    printTree(bst.getRoot());
 
     /* Поиск узла */
-    TreeNode *node = bst->search(7);
+    TreeNode *node = bst.search(7);
     cout << endl << "Найденный узел: " << node << ", значение узла = " << node->val << endl;
 
     /* Вставка узла */
-    bst->insert(16);
+    bst.insert(16);
     cout << endl << "Двоичное дерево после вставки узла 16:\n" << endl;
-    printTree(bst->getRoot());
+    printTree(bst.getRoot());
 
     /* Удаление узла */
-    bst->remove(1);
+    bst.remove(1);
     cout << endl << "Двоичное дерево после удаления узла 1:\n" << endl;
-    printTree(bst->getRoot());
-    bst->remove(2);
+    printTree(bst.getRoot());
+    bst.remove(2);
     cout << endl << "Двоичное дерево после удаления узла 2:\n" << endl;
-    printTree(bst->getRoot());
-    bst->remove(4);
+    printTree(bst.getRoot());
+    bst.remove(4);
     cout << endl << "Двоичное дерево после удаления узла 4:\n" << endl;
-    printTree(bst->getRoot());
-
-    // Освободить память
-    delete bst;
+    printTree(bst.getRoot());
 
     return 0;
 }

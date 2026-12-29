@@ -28,8 +28,8 @@ vector<int> levelOrder(TreeNode *root) {
 /* Driver code */
 int main() {
     /* Initialize the binary tree */
-    // Use a function that builds a binary tree directly from an array
-    TreeNode *root = vectorToTree(vector<int>{1, 2, 3, 4, 5, 6, 7});
+    BinaryTree tree({1, 2, 3, 4, 5, 6, 7});
+    TreeNode *root = tree.getRoot();
     cout << endl << "Initialize the binary tree\n" << endl;
     printTree(root);
 
@@ -38,6 +38,5 @@ int main() {
     cout << endl << "Nodes in level order = ";
     printVector(vec);
 
-    freeMemoryTree(root);
     return 0;
 }

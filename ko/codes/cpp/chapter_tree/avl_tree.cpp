@@ -182,6 +182,9 @@ class AVLTree {
     AVLTree() : root(nullptr) {
     }
 
+    AVLTree(const AVLTree &) = delete;
+    AVLTree &operator=(const AVLTree &) = delete;
+
     /*소멸자*/
     ~AVLTree() {
         freeMemoryTree(root);

@@ -37,7 +37,7 @@ vector<Vertex *> graphBFS(GraphAdjList &graph, Vertex *startVet) {
 /* Driver Code */
 int main() {
     /* 初始化無向圖 */
-    vector<Vertex *> v = valsToVets({0, 1, 2, 3, 4, 5, 6, 7, 8, 9});
+    VertexList v({0, 1, 2, 3, 4, 5, 6, 7, 8, 9});
     vector<vector<Vertex *>> edges = {{v[0], v[1]}, {v[0], v[3]}, {v[1], v[2]}, {v[1], v[4]},
                                       {v[2], v[5]}, {v[3], v[4]}, {v[3], v[6]}, {v[4], v[5]},
                                       {v[4], v[7]}, {v[5], v[8]}, {v[6], v[7]}, {v[7], v[8]}};
@@ -49,11 +49,6 @@ int main() {
     vector<Vertex *> res = graphBFS(graph, v[0]);
     cout << "\n廣度優先走訪（BFS）的頂點順序為" << endl;
     printVector(vetsToVals(res));
-
-    // 釋放記憶體
-    for (Vertex *vet : v) {
-        delete vet;
-    }
 
     return 0;
 }
