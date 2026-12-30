@@ -17,9 +17,10 @@ function graphBFS(graph, startVet) {
     visited.add(startVet);
     // 使用佇列實作 BFS
     const que = [startVet];
+    let front = 0;
     // 從頂點 vet 出發，反覆執行，直到走訪完所有頂點
-    while (que.length) {
-        const vet = que.shift(); // 取出佇列前端的頂點
+    while (front < que.length) {
+        const vet = que[front++]; // 取出佇列前端的頂點
         res.push(vet); // 記錄走訪的頂點
         // 走訪此頂點的所有相鄰頂點
         for (const adjVet of graph.adjList.get(vet) ?? []) {
@@ -58,4 +59,8 @@ graph.print();
 /* 廣度優先走訪 */
 const res = graphBFS(graph, v[0]);
 console.log('\n廣度優先走訪（BFS）的頂點順序為');
-console.log(Vertex.vetsToVals(res));
+const order = Vertex.vetsToVals(res);
+console.log(order);
+if (order.join(',') !== '0,1,3,2,4,6,5,7,8') {
+    throw new Error('graph BFS order check failed');
+}

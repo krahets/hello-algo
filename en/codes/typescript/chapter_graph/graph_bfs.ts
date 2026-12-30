@@ -17,9 +17,10 @@ function graphBFS(graph: GraphAdjList, startVet: Vertex): Vertex[] {
     visited.add(startVet);
     // Use a queue for BFS
     const que = [startVet];
+    let front = 0;
     // Starting at vertex vet, loop until all reachable vertices have been visited
-    while (que.length) {
-        const vet = que.shift(); // Dequeue the front vertex
+    while (front < que.length) {
+        const vet = que[front++]; // Dequeue the front vertex
         res.push(vet); // Record the visited vertex
         // Iterate over all neighbors of this vertex
         for (const adjVet of graph.adjList.get(vet) ?? []) {
@@ -58,4 +59,8 @@ graph.print();
 /* Breadth-first traversal */
 const res = graphBFS(graph, v[0]);
 console.log('\nBreadth-first search (BFS) visits the vertices in this order:');
-console.log(Vertex.vetsToVals(res));
+const order = Vertex.vetsToVals(res);
+console.log(order);
+if (order.join(',') !== '0,1,3,2,4,6,5,7,8') {
+    throw new Error('graph BFS order check failed');
+}
