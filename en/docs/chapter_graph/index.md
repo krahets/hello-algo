@@ -9,9 +9,9 @@ icon: material/graphql
 
 !!! abstract
 
-    On life's journey, each of us is a node connected to others by countless invisible edges.
+    Near and far, floating islands gaze across at one another, linked by golden lines.
     
-    Every meeting and every parting leaves its own mark on this vast network.
+    Follow the lines between them, and the connections among all things become clear.
 
 ## In this chapter
 

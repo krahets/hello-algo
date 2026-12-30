@@ -5,13 +5,13 @@ icon: material/calculator-variant-outline
 
 # Chapter 1. &nbsp; Introduction to algorithms
 
-![Getting to know algorithms](../assets/covers/chapter_introduction.svg){ class="cover-image" }
+![Introduction to algorithms](../assets/covers/chapter_introduction.svg){ class="cover-image" }
 
 !!! abstract
 
-    A young woman dances among strands of data, her skirt swirling to the rhythm of algorithms.
+    A young woman dances gracefully, the melody of algorithms floating along her skirt.
     
-    She invites you to dance. Follow her steps into a world of logic and beauty.
+    She invites you to dance with her and step into a world of algorithms full of beauty.
 
 ## In this chapter
 

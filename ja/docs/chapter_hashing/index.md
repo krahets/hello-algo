@@ -5,13 +5,13 @@ icon: material/table-search
 
 # 第 6 章 &nbsp; ハッシュテーブル
 
-![ハッシュ表](../assets/covers/chapter_hashing.svg){ class="cover-image" }
+![ハッシュテーブル](../assets/covers/chapter_hashing.svg){ class="cover-image" }
 
 !!! abstract "概要"
 
-    コンピュータの世界では、ハッシュ表は腕のよい図書館司書のような存在です。
+    ハッシュテーブルは、書庫に差す一筋の光のようです。
     
-    請求記号の求め方を知っているので、目当ての本をすぐに見つけられます。
+    手がかりを一つ与えるだけで、幾万もの書物を越えて目的のものをまっすぐ指し示します。
 
 ## この章の内容
 

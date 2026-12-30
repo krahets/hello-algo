@@ -9,9 +9,9 @@ icon: material/sort-ascending
 
 !!! abstract
 
-    Sorting is like a magic key that turns disorder into order, helping us understand and process data more efficiently.
+    Faced with jumbled data, we often don't know where to begin.
 
-    From a simple ascending sequence to an intricate arrangement by category, sorting reveals patterns and harmony in data.
+    Sorting turns chaos into order and reveals the patterns within.
 
 ## In this chapter
 

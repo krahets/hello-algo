@@ -9,9 +9,9 @@ icon: material/stack-overflow
 
 !!! abstract
 
-    Picture cats piled on top of one another for a stack, and cats standing in line for a queue.
+    A stack is like cats piled on top of one another: the one pinned at the bottom can't budge.
     
-    A stack follows the last-in, first-out rule, and a queue follows the first-in, first-out rule.
+    A queue is like cats standing in line: the one at the front sees the view first.
 
 ## In this chapter
 

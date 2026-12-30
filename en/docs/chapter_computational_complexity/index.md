@@ -9,9 +9,9 @@ icon: material/timer-sand
 
 !!! abstract
 
-    Complexity analysis is our guide to time and space in the vast universe of algorithms.
+    Feel the passage of time and measure the expanse of space.
     
-    It helps us explore both dimensions in search of more elegant solutions.
+    Complexity analysis finds elegant solutions where time and space intertwine.
 
 ## In this chapter
 

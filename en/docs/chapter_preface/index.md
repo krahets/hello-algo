@@ -9,9 +9,9 @@ icon: material/book-open-outline
 
 !!! abstract
 
-    Algorithms are like a symphony, each line of code flowing in rhythm.
+    Algorithms are like a symphony, with code flowing in rhythm.
     
-    May this book play softly in your mind and leave a melody all its own.
+    May this book leave a lasting melody in your mind.
 
 ## In this chapter
 

@@ -5,13 +5,13 @@ icon: material/table-search
 
 # Chapter 6. &nbsp; Hash tables
 
-![Hash table](../assets/covers/chapter_hashing.svg){ class="cover-image" }
+![Hash tables](../assets/covers/chapter_hashing.svg){ class="cover-image" }
 
 !!! abstract
 
-    In the world of computing, a hash table is like a librarian who knows the collection well.
+    A hash table is like a beam of light in a library.
     
-    The librarian can work out a book’s call number and quickly find the book.
+    Give it a single clue, and it cuts past thousands of volumes to point straight to the target.
 
 ## In this chapter
 

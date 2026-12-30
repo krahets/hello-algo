@@ -9,9 +9,9 @@ icon: material/view-list-outline
 
 !!! abstract
 
-    Imagine the world of data structures as a solid brick wall.
+    The bricks of an array are neatly arranged, each pressed against the next.
 
-    The bricks of an array lie in neat rows, each pressed against the next. The bricks of a linked list are scattered, joined by vines that wind freely through the gaps.
+    The bricks of a linked list lie scattered, joined by vines across the gaps between them.
 
 ## In this chapter
 
