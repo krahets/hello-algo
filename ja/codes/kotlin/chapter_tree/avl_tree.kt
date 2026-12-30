@@ -165,7 +165,7 @@ class AVLTree {
         while (cur != null) {
             // 目的のノードは cur の右部分木にある
             cur = if (cur._val < _val)
-                cur.right!!
+                cur.right
             // 目的のノードは cur の左部分木にある
             else if (cur._val > _val)
                 cur.left
