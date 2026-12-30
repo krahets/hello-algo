@@ -4,6 +4,6 @@
 
 !!! abstract
 
-    Heaps are like mountain ranges, their peaks rising in tiers of different shapes.
+    A heap is like layered mountain peaks rising at varying heights.
     
-    The summits stand at different heights, and the highest is always the first to catch the eye.
+    Look out across them, and the highest summit is the first to catch the eye.

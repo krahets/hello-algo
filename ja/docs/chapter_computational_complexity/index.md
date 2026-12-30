@@ -1,9 +1,9 @@
 # 計算量の解析
 
-![計算量解析](../assets/covers/chapter_complexity_analysis.jpg)
+![計算量の解析](../assets/covers/chapter_complexity_analysis.jpg)
 
 !!! abstract
 
-    計算量解析は、アルゴリズムという広大な宇宙を旅するときの時空の案内役です。
+    時間の流れを感じ、空間の広がりを測ります。
     
-    時間と空間という 2 つの次元を深く探り、より洗練された解法を見つける手助けをしてくれます。
+    計算量解析は、時間と空間が交わり合う中から洗練された解法を見つけ出します。

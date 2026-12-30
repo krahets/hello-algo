@@ -1,9 +1,9 @@
-# The greedy approach
+# Greedy
 
-![Greedy algorithms](../assets/covers/chapter_greedy.jpg)
+![Greedy](../assets/covers/chapter_greedy.jpg)
 
 !!! abstract
 
-    A sunflower turns toward the sun, seeking the best conditions for growth at every moment.
+    A sunflower turns toward the sun, always seeking abundant sunlight.
 
-    In much the same way, a greedy strategy works toward the best answer one simple choice at a time.
+    At every moment, the greedy approach pursues the best choice at hand, leading toward an ideal answer.

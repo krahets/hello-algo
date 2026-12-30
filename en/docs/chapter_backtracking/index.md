@@ -4,6 +4,6 @@
 
 !!! abstract
 
-    Like explorers in a maze, we may meet obstacles along the way.
+    An explorer in a maze meets setback after setback on the path forward.
     
-    Backtracking lets us retrace our steps and try again until we find the way out into the light.
+    Through repeated trial and error, backtracking finally finds the way out into the light.

@@ -39,9 +39,9 @@ markdown_extensions:
 
 # 페이지 구성
 nav:
-  - 서문:
+  - 머리말:
     - chapter_hello_algo/index.md
-  - 제 0 장 &nbsp; 머리말:
+  - 제 0 장 &nbsp; 들어가며:
     # [icon: material/book-open-outline]
     - chapter_preface/index.md
     - 0.1 &nbsp; 이 책에 대하여: chapter_preface/about_the_book.md

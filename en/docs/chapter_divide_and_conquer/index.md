@@ -4,6 +4,6 @@
 
 !!! abstract
 
-    A hard problem grows simpler each time we break it down.
+    A hard problem is broken down layer by layer, growing simpler with every step.
     
-    Divide and conquer shows us why: start with the simple pieces, and even a complex problem becomes manageable.
+    Divide and conquer teaches us: start with what is simple, and nothing stays complex.

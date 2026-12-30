@@ -4,6 +4,6 @@
 
 !!! abstract
 
-    Think of data structures as sturdy frameworks that come in many shapes.
+    Data structures are like a sturdy, versatile framework.
     
-    They provide a blueprint for organizing data, giving algorithms a foundation on which to come to life.
+    When each piece of data finds its place, algorithms come to life.
