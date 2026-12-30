@@ -4,6 +4,6 @@
 
 !!! abstract
 
-    A search is a journey into the unknown. We may have to explore every corner of an unfamiliar place, or we may spot our target right away.
+    The answer may be right before our eyes, or hidden deep within.
     
-    Each step of the journey could bring an unexpected answer.
+    Search with curiosity, and we will find it in the end.

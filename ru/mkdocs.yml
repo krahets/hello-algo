@@ -34,7 +34,7 @@ extra:
 
 # Page tree
 nav:
-  - Вступительное слово:
+  - Предисловие автора:
     - chapter_hello_algo/index.md
   - Глава 0. Предисловие:
     # [icon: material/book-open-outline]
@@ -186,5 +186,5 @@ nav:
     - 16.1 Установка среды программирования: chapter_appendix/installation.md
     - 16.2 Как принять участие в работе над книгой: chapter_appendix/contribution.md
     - 16.3 Словарь терминов: chapter_appendix/terminology.md
-  - Список литературы:
+  - Литература:
     - chapter_reference/index.md

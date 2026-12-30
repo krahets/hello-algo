@@ -4,6 +4,6 @@
 
 !!! abstract
 
-    A towering tree teems with life, its roots deep, its foliage dense, its branches spreading.
+    A great tree has deep roots, lush foliage, and spreading branches.
     
-    Its branching form shows how data can be divided and conquered.
+    It gives vivid form to how data is divided and conquered.

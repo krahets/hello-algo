@@ -250,7 +250,7 @@ nav:
     - 14.6 &nbsp; The edit distance problem: chapter_dynamic_programming/edit_distance_problem.md
     - 14.7 &nbsp; Summary: chapter_dynamic_programming/summary.md
     - 14.8 &nbsp; Exercises: chapter_dynamic_programming/exercises.md
-  - Chapter 15. &nbsp; The greedy approach:
+  - Chapter 15. &nbsp; Greedy:
     # [icon: material/head-heart-outline]
     - chapter_greedy/index.md
     - 15.1 &nbsp; Greedy algorithms: chapter_greedy/greedy_algorithm.md

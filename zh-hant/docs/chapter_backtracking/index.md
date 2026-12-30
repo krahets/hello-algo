@@ -1,9 +1,9 @@
 # 回溯法
 
-![回溯](../assets/covers/chapter_backtracking.jpg)
+![回溯法](../assets/covers/chapter_backtracking.jpg)
 
 !!! abstract
 
-    我們就像在迷宮中探路的人，前進途中難免遇到阻礙。
+    迷宮中的探索者，在前進的道路上屢屢受挫。
     
-    回溯讓我們得以退回岔路，重新嘗試，直到找到通往光明的出口。
+    回溯能夠不斷試錯，最終找到通往光明的出口。
