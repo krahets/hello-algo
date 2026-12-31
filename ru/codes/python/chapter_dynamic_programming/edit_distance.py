@@ -43,7 +43,8 @@ def edit_distance_dfs_mem(s: str, t: str, mem: list[list[int]], i: int, j: int) 
         return mem[i][j]
     # Если символы совпадают, пропустить оба
     if s[i - 1] == t[j - 1]:
-        return edit_distance_dfs_mem(s, t, mem, i - 1, j - 1)
+        mem[i][j] = edit_distance_dfs_mem(s, t, mem, i - 1, j - 1)
+        return mem[i][j]
     # Минимум правок равен 1 плюс минимум по трём вариантам: вставка, удаление и замена
     insert = edit_distance_dfs_mem(s, t, mem, i, j - 1)
     delete = edit_distance_dfs_mem(s, t, mem, i - 1, j)
@@ -101,6 +102,10 @@ def edit_distance_dp_comp(s: str, t: str) -> int:
 
 """Driver Code"""
 if __name__ == "__main__":
+    test_mem = [[-1] * 4 for _ in range(4)]
+    assert edit_distance_dfs_mem("bat", "cat", test_mem, 3, 3) == 1
+    assert test_mem[2][2] == test_mem[3][3] == 1
+
     s = "bag"
     t = "pack"
     n, m = len(s), len(t)
