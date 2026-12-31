@@ -165,7 +165,7 @@ class AVLTree {
         while (cur != null) {
             // 찾는 노드는 cur의 오른쪽 서브트리에 있다
             cur = if (cur._val < _val)
-                cur.right!!
+                cur.right
             // 찾는 노드는 cur의 왼쪽 서브트리에 있다
             else if (cur._val > _val)
                 cur.left

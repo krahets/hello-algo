@@ -165,7 +165,7 @@ class AVLTree {
         while (cur != null) {
             // The target is in the right subtree of cur
             cur = if (cur._val < _val)
-                cur.right!!
+                cur.right
             // The target is in the left subtree of cur
             else if (cur._val > _val)
                 cur.left

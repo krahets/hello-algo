@@ -165,7 +165,7 @@ class AVLTree {
         while (cur != null) {
             // 目标节点在 cur 的右子树中
             cur = if (cur._val < _val)
-                cur.right!!
+                cur.right
             // 目标节点在 cur 的左子树中
             else if (cur._val > _val)
                 cur.left

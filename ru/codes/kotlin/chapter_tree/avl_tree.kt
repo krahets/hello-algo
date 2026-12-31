@@ -165,7 +165,7 @@ class AVLTree {
         while (cur != null) {
             // Искомый узел в правом поддереве cur
             cur = if (cur._val < _val)
-                cur.right!!
+                cur.right
             // Искомый узел в левом поддереве cur
             else if (cur._val > _val)
                 cur.left
