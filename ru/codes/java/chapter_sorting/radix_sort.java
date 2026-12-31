@@ -50,12 +50,12 @@ public class radix_sort {
             if (num > m)
                 m = num;
         // Перебирать разряды от младшего к старшему
-        for (int exp = 1; exp <= m; exp *= 10) {
+        for (long exp = 1; exp <= m; exp *= 10) {
             // Отсортировать элементы подсчётом по k-й цифре
             // k = 1 -> exp = 1
             // k = 2 -> exp = 10
             // То есть exp = 10^(k-1)
-            countingSortDigit(nums, exp);
+            countingSortDigit(nums, (int) exp);
         }
     }
 

@@ -50,12 +50,12 @@ public class radix_sort {
             if (num > m)
                 m = num;
         // Work from the least significant digit to the most significant
-        for (int exp = 1; exp <= m; exp *= 10) {
+        for (long exp = 1; exp <= m; exp *= 10) {
             // Apply counting sort to the array elements by digit k
             // k = 1 -> exp = 1
             // k = 2 -> exp = 10
             // Here exp = 10^(k-1)
-            countingSortDigit(nums, exp);
+            countingSortDigit(nums, (int) exp);
         }
     }
 

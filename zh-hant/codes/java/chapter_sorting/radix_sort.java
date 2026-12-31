@@ -50,12 +50,12 @@ public class radix_sort {
             if (num > m)
                 m = num;
         // 依序從最低位走訪到最高位
-        for (int exp = 1; exp <= m; exp *= 10) {
+        for (long exp = 1; exp <= m; exp *= 10) {
             // 依陣列元素的第 k 位數字執行計數排序
             // k = 1 -> exp = 1
             // k = 2 -> exp = 10
             // 即 exp = 10^(k-1)
-            countingSortDigit(nums, exp);
+            countingSortDigit(nums, (int) exp);
         }
     }
 
