@@ -73,7 +73,7 @@ impl<T: Copy + Default> ArrayQueue<T> {
     fn to_vector(&self) -> Vec<T> {
         let cap = self.que_capacity;
         let mut j = self.front;
-        let mut arr = vec![T::default(); cap as usize];
+        let mut arr = vec![T::default(); self.que_size as usize];
         for i in 0..self.que_size {
             arr[i as usize] = self.nums[(j % cap) as usize];
             j += 1;
