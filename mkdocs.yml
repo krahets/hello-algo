@@ -7,7 +7,7 @@ site_description: 动画图解、一键运行的数据结构与算法教程
 repo_name: krahets/hello-algo
 repo_url: https://github.com/krahets/hello-algo
 edit_uri: tree/main/docs
-version: 1.3.0
+version: 2.0.0
 
 # Copyright
 copyright: Copyright &copy; 2026 krahets<br>The website content is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>

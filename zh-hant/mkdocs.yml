@@ -7,7 +7,7 @@ site_url: https://www.hello-algo.com/zh-hant/
 site_description: 透過動畫圖解與一鍵執行的程式範例，學習資料結構與演算法。
 # Repository
 edit_uri: tree/main/zh-hant/docs
-version: 1.3.0
+version: 2.0.0
 
 # Configuration
 theme:
