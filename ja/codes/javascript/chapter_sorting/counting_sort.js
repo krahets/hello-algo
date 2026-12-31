@@ -8,7 +8,10 @@
 // 簡易版。オブジェクトのソートには使えない
 function countingSortNaive(nums) {
     // 1. 配列の最大値 m を求める
-    let m = Math.max(...nums);
+    let m = 0;
+    for (const num of nums) {
+        m = Math.max(m, num);
+    }
     // 2. 各数値の出現回数を数える
     // counter[num] は num の出現回数を表す
     const counter = new Array(m + 1).fill(0);
@@ -28,7 +31,10 @@ function countingSortNaive(nums) {
 // 完全版。オブジェクトもソートでき、安定性を保つ
 function countingSort(nums) {
     // 1. 配列の最大値 m を求める
-    let m = Math.max(...nums);
+    let m = 0;
+    for (const num of nums) {
+        m = Math.max(m, num);
+    }
     // 2. 各数値の出現回数を数える
     // counter[num] は num の出現回数を表す
     const counter = new Array(m + 1).fill(0);

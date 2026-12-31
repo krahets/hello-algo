@@ -41,7 +41,10 @@ function countingSortDigit(nums, exp) {
 /* 基数ソート */
 function radixSort(nums) {
     // 配列の最大値から最大桁数を求める
-    let m = Math.max(... nums);
+    let m = 0;
+    for (const num of nums) {
+        m = Math.max(m, num);
+    }
     // 下位桁から上位桁へ順に走査
     for (let exp = 1; exp <= m; exp *= 10) {
         // 配列要素の下から k 桁目にカウントソートを適用

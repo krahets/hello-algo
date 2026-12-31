@@ -8,7 +8,10 @@
 // 簡易實作，無法用來將物件排序
 function countingSortNaive(nums) {
     // 1. 找出陣列中的最大元素 m
-    let m = Math.max(...nums);
+    let m = 0;
+    for (const num of nums) {
+        m = Math.max(m, num);
+    }
     // 2. 統計各數字出現的次數
     // counter[num] 代表 num 出現的次數
     const counter = new Array(m + 1).fill(0);
@@ -28,7 +31,10 @@ function countingSortNaive(nums) {
 // 完整實作，可將物件排序，且屬於穩定排序
 function countingSort(nums) {
     // 1. 找出陣列中的最大元素 m
-    let m = Math.max(...nums);
+    let m = 0;
+    for (const num of nums) {
+        m = Math.max(m, num);
+    }
     // 2. 統計各數字出現的次數
     // counter[num] 代表 num 出現的次數
     const counter = new Array(m + 1).fill(0);

@@ -8,7 +8,10 @@
 // Simple implementation that cannot sort objects
 function countingSortNaive(nums) {
     // 1. Find the largest array element m
-    let m = Math.max(...nums);
+    let m = 0;
+    for (const num of nums) {
+        m = Math.max(m, num);
+    }
     // 2. Count the occurrences of each number
     // counter[num] holds the number of occurrences of num
     const counter = new Array(m + 1).fill(0);
@@ -28,7 +31,10 @@ function countingSortNaive(nums) {
 // Full implementation that can sort objects and is stable
 function countingSort(nums) {
     // 1. Find the largest array element m
-    let m = Math.max(...nums);
+    let m = 0;
+    for (const num of nums) {
+        m = Math.max(m, num);
+    }
     // 2. Count the occurrences of each number
     // counter[num] holds the number of occurrences of num
     const counter = new Array(m + 1).fill(0);

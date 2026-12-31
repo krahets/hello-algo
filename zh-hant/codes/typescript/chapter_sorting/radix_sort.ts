@@ -41,7 +41,10 @@ function countingSortDigit(nums: number[], exp: number): void {
 /* 基數排序 */
 function radixSort(nums: number[]): void {
     // 取得陣列中的最大元素，用來判斷最多有幾位數
-    let m: number = Math.max(... nums);
+    let m: number = 0;
+    for (const num of nums) {
+        m = Math.max(m, num);
+    }
     // 依序從最低位走訪到最高位
     for (let exp = 1; exp <= m; exp *= 10) {
         // 依陣列元素的第 k 位數字執行計數排序
