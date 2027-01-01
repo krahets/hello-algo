@@ -11,6 +11,8 @@ import java.util.*;
 public class bucket_sort {
     /* 桶排序 */
     static void bucketSort(float[] nums) {
+        if (nums.length < 2)
+            return;
         // 初始化 k = n/2 個桶，預期每個桶會分到 2 個元素
         int k = nums.length / 2;
         List<List<Float>> buckets = new ArrayList<>();

@@ -11,6 +11,8 @@ import java.util.*;
 public class bucket_sort {
     /* Блочная сортировка */
     static void bucketSort(float[] nums) {
+        if (nums.length < 2)
+            return;
         // Создать k = n/2 блоков в расчёте на два элемента в каждом
         int k = nums.length / 2;
         List<List<Float>> buckets = new ArrayList<>();

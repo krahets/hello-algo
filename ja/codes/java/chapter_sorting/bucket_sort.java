@@ -11,6 +11,8 @@ import java.util.*;
 public class bucket_sort {
     /* バケットソート */
     static void bucketSort(float[] nums) {
+        if (nums.length < 2)
+            return;
         // k = n/2 個のバケットを初期化。各バケットには平均 2 要素が入る想定
         int k = nums.length / 2;
         List<List<Float>> buckets = new ArrayList<>();
