@@ -15,7 +15,7 @@ class MaxHeap {
         // 리스트의 원소를 그대로 힙에 추가
         maxHeap = nums
         // 리프를 제외한 모든 노드에서 힙 복구
-        for i in (0 ... parent(i: size() - 1)).reversed() {
+        for i in stride(from: parent(i: size() - 1), through: 0, by: -1) {
             siftDown(i: i)
         }
     }

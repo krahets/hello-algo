@@ -15,7 +15,7 @@ class MaxHeap {
         // 將串列元素依原順序全部加入堆積
         maxHeap = nums
         // 從每個非葉節點向下調整堆積
-        for i in (0 ... parent(i: size() - 1)).reversed() {
+        for i in stride(from: parent(i: size() - 1), through: 0, by: -1) {
             siftDown(i: i)
         }
     }

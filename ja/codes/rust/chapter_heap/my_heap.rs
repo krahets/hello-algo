@@ -18,7 +18,7 @@ impl MaxHeap {
         // リストの要素をそのままヒープに追加する
         let mut heap = MaxHeap { max_heap: nums };
         // 葉以外のすべてのノードをヒープ化する
-        for i in (0..=Self::parent(heap.size() - 1)).rev() {
+        for i in (0..heap.size() / 2).rev() {
             heap.sift_down(i);
         }
         heap
