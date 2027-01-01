@@ -27,7 +27,7 @@ public class heap {
         // 初始化最小堆積
         Queue<Integer> minHeap = new PriorityQueue<>();
         // 初始化最大堆積（用 lambda 運算式修改 Comparator 即可）
-        Queue<Integer> maxHeap = new PriorityQueue<>((a, b) -> b - a);
+        Queue<Integer> maxHeap = new PriorityQueue<>((a, b) -> Integer.compare(b, a));
 
         System.out.println("\n以下以最大堆積為測試案例");
 

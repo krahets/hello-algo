@@ -22,7 +22,8 @@ public class binary_search_edge {
     /* Двоичный поиск последнего вхождения target */
     static int binarySearchRightEdge(int[] nums, int target) {
         // Сводим задачу к поиску первого вхождения target + 1
-        int i = binary_search_insertion.binarySearchInsertion(nums, target + 1);
+        int i = target == Integer.MAX_VALUE ? nums.length
+                : binary_search_insertion.binarySearchInsertion(nums, target + 1);
         // j указывает на последнее вхождение target, а i — на первый элемент, больший target
         int j = i - 1;
         // Значение target не найдено, возвращаем -1

@@ -22,7 +22,8 @@ public class binary_search_edge {
     /* Use binary search to find the rightmost occurrence of target */
     static int binarySearchRightEdge(int[] nums, int target) {
         // Search for the leftmost occurrence of target + 1
-        int i = binary_search_insertion.binarySearchInsertion(nums, target + 1);
+        int i = target == Integer.MAX_VALUE ? nums.length
+                : binary_search_insertion.binarySearchInsertion(nums, target + 1);
         // j points to the rightmost occurrence of target, and i to the first larger element
         int j = i - 1;
         // Target not found. Return -1

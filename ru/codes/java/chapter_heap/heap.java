@@ -27,7 +27,7 @@ public class heap {
         // Инициализировать мин-кучу
         Queue<Integer> minHeap = new PriorityQueue<>();
         // Инициализировать макс-кучу, задав Comparator лямбда-выражением
-        Queue<Integer> maxHeap = new PriorityQueue<>((a, b) -> b - a);
+        Queue<Integer> maxHeap = new PriorityQueue<>((a, b) -> Integer.compare(b, a));
 
         System.out.println("\nВ этом примере используется макс-куча");
 

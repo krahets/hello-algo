@@ -27,7 +27,7 @@ public class heap {
         // 최소 힙 초기화
         Queue<Integer> minHeap = new PriorityQueue<>();
         // 최대 힙 초기화(람다 식으로 Comparator를 변경하면 됨)
-        Queue<Integer> maxHeap = new PriorityQueue<>((a, b) -> b - a);
+        Queue<Integer> maxHeap = new PriorityQueue<>((a, b) -> Integer.compare(b, a));
 
         System.out.println("\n다음은 최대 힙 테스트 예제다.");
 
