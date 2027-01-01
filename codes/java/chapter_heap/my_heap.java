@@ -120,7 +120,7 @@ class MaxHeap {
 
     /* 打印堆（二叉树） */
     public void print() {
-        Queue<Integer> queue = new PriorityQueue<>((a, b) -> { return b - a; });
+        Queue<Integer> queue = new PriorityQueue<>((a, b) -> Integer.compare(b, a));
         queue.addAll(maxHeap);
         PrintUtil.printHeap(queue);
     }

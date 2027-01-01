@@ -27,7 +27,7 @@ public class heap {
         // 最小ヒープを初期化する
         Queue<Integer> minHeap = new PriorityQueue<>();
         // 最大ヒープを初期化する（ラムダ式で Comparator を変更すればよい）
-        Queue<Integer> maxHeap = new PriorityQueue<>((a, b) -> b - a);
+        Queue<Integer> maxHeap = new PriorityQueue<>((a, b) -> Integer.compare(b, a));
 
         System.out.println("\n以下は最大ヒープのテスト例");
 

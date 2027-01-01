@@ -22,7 +22,8 @@ public class binary_search_edge {
     /* 이진 탐색으로 가장 오른쪽의 target 찾기 */
     static int binarySearchRightEdge(int[] nums, int target) {
         // 가장 왼쪽의 target + 1을 찾는 문제로 바꾼다.
-        int i = binary_search_insertion.binarySearchInsertion(nums, target + 1);
+        int i = target == Integer.MAX_VALUE ? nums.length
+                : binary_search_insertion.binarySearchInsertion(nums, target + 1);
         // j는 가장 오른쪽의 target을, i는 target보다 큰 첫 원소를 가리킨다.
         int j = i - 1;
         // target을 찾지 못했으므로 -1을 반환한다.

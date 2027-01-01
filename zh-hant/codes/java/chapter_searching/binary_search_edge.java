@@ -22,7 +22,8 @@ public class binary_search_edge {
     /* 用二分搜尋找最右邊的 target */
     static int binarySearchRightEdge(int[] nums, int target) {
         // 改為搜尋 target + 1 的最左插入位置
-        int i = binary_search_insertion.binarySearchInsertion(nums, target + 1);
+        int i = target == Integer.MAX_VALUE ? nums.length
+                : binary_search_insertion.binarySearchInsertion(nums, target + 1);
         // j 指向最右邊的 target，i 指向第一個大於 target 的元素
         int j = i - 1;
         // 找不到 target，回傳 -1

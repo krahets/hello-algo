@@ -22,7 +22,8 @@ public class binary_search_edge {
     /* 最も右にある target の二分探索 */
     static int binarySearchRightEdge(int[] nums, int target) {
         // 最も左にある target + 1 の探索に置き換える
-        int i = binary_search_insertion.binarySearchInsertion(nums, target + 1);
+        int i = target == Integer.MAX_VALUE ? nums.length
+                : binary_search_insertion.binarySearchInsertion(nums, target + 1);
         // j は最も右の target を、i は target より大きい最初の要素を指す
         int j = i - 1;
         // target が見つからなかったので -1 を返す

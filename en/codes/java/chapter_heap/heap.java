@@ -27,7 +27,7 @@ public class heap {
         // Initialize a min-heap
         Queue<Integer> minHeap = new PriorityQueue<>();
         // Initialize a max-heap using a lambda expression to customize the Comparator
-        Queue<Integer> maxHeap = new PriorityQueue<>((a, b) -> b - a);
+        Queue<Integer> maxHeap = new PriorityQueue<>((a, b) -> Integer.compare(b, a));
 
         System.out.println("\nThe following example uses a max-heap");
 
