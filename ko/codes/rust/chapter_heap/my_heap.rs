@@ -18,7 +18,7 @@ impl MaxHeap {
         // 리스트의 원소를 그대로 힙에 추가
         let mut heap = MaxHeap { max_heap: nums };
         // 리프를 제외한 모든 노드에서 힙 복구
-        for i in (0..=Self::parent(heap.size() - 1)).rev() {
+        for i in (0..heap.size() / 2).rev() {
             heap.sift_down(i);
         }
         heap

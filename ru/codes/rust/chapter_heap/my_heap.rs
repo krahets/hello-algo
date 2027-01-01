@@ -18,7 +18,7 @@ impl MaxHeap {
         // Поместить элементы списка в кучу в прежнем порядке
         let mut heap = MaxHeap { max_heap: nums };
         // Выполнить просеивание для всех узлов, кроме листьев
-        for i in (0..=Self::parent(heap.size() - 1)).rev() {
+        for i in (0..heap.size() / 2).rev() {
             heap.sift_down(i);
         }
         heap

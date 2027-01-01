@@ -18,7 +18,7 @@ impl MaxHeap {
         // 将列表元素原封不动添加进堆
         let mut heap = MaxHeap { max_heap: nums };
         // 堆化除叶节点以外的其他所有节点
-        for i in (0..=Self::parent(heap.size() - 1)).rev() {
+        for i in (0..heap.size() / 2).rev() {
             heap.sift_down(i);
         }
         heap

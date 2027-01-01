@@ -18,7 +18,7 @@ impl MaxHeap {
         // Copy the list elements into the heap in their original order
         let mut heap = MaxHeap { max_heap: nums };
         // Heapify all non-leaf nodes
-        for i in (0..=Self::parent(heap.size() - 1)).rev() {
+        for i in (0..heap.size() / 2).rev() {
             heap.sift_down(i);
         }
         heap

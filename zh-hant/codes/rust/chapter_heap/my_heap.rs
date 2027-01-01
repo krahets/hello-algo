@@ -18,7 +18,7 @@ impl MaxHeap {
         // 將串列元素依原順序全部加入堆積
         let mut heap = MaxHeap { max_heap: nums };
         // 從每個非葉節點向下調整堆積
-        for i in (0..=Self::parent(heap.size() - 1)).rev() {
+        for i in (0..heap.size() / 2).rev() {
             heap.sift_down(i);
         }
         heap

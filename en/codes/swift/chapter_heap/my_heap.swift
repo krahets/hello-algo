@@ -15,7 +15,7 @@ class MaxHeap {
         // Copy the list elements into the heap in their original order
         maxHeap = nums
         // Heapify all non-leaf nodes
-        for i in (0 ... parent(i: size() - 1)).reversed() {
+        for i in stride(from: parent(i: size() - 1), through: 0, by: -1) {
             siftDown(i: i)
         }
     }

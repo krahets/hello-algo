@@ -15,7 +15,7 @@ class MaxHeap {
         // Поместить элементы списка в кучу в прежнем порядке
         maxHeap = nums
         // Выполнить просеивание для всех узлов, кроме листьев
-        for i in (0 ... parent(i: size() - 1)).reversed() {
+        for i in stride(from: parent(i: size() - 1), through: 0, by: -1) {
             siftDown(i: i)
         }
     }
