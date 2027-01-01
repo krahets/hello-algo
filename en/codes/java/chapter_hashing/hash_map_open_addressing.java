@@ -23,7 +23,7 @@ class HashMapOpenAddressing {
 
     /* Hash function */
     private int hashFunc(int key) {
-        return key % capacity;
+        return Math.floorMod(key, capacity);
     }
 
     /* Load factor */

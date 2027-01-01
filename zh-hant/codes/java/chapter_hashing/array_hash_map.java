@@ -33,7 +33,7 @@ class ArrayHashMap {
 
     /* 雜湊函式 */
     private int hashFunc(int key) {
-        int index = key % 100;
+        int index = Math.floorMod(key, 100);
         return index;
     }
 

@@ -31,7 +31,7 @@ class HashMapChaining {
 
     /* 해시 함수 */
     int hashFunc(int key) {
-        return key % capacity;
+        return Math.floorMod(key, capacity);
     }
 
     /* 적재율 */

@@ -23,7 +23,7 @@ class HashMapOpenAddressing {
 
     /* Хеш-функция */
     private int hashFunc(int key) {
-        return key % capacity;
+        return Math.floorMod(key, capacity);
     }
 
     /* Коэффициент заполнения */
