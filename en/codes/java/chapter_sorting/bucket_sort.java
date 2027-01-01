@@ -11,6 +11,8 @@ import java.util.*;
 public class bucket_sort {
     /* Bucket sort */
     static void bucketSort(float[] nums) {
+        if (nums.length < 2)
+            return;
         // Initialize k = n/2 buckets, expecting 2 elements per bucket
         int k = nums.length / 2;
         List<List<Float>> buckets = new ArrayList<>();

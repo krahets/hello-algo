@@ -11,6 +11,8 @@ import java.util.*;
 public class bucket_sort {
     /* 버킷 정렬 */
     static void bucketSort(float[] nums) {
+        if (nums.length < 2)
+            return;
         // 버킷 k = n/2개를 초기화하여 버킷당 평균 두 원소를 배분할 것으로 예상
         int k = nums.length / 2;
         List<List<Float>> buckets = new ArrayList<>();
