@@ -17,9 +17,10 @@ function graphBFS(graph, startVet) {
     visited.add(startVet);
     // BFS にキューを使う
     const que = [startVet];
+    let front = 0;
     // 頂点 vet から開始し、すべての頂点を訪問するまで繰り返す
-    while (que.length) {
-        const vet = que.shift(); // キューの先頭から頂点を取り出す
+    while (front < que.length) {
+        const vet = que[front++]; // キューの先頭から頂点を取り出す
         res.push(vet); // 訪問した頂点を記録する
         // この頂点の隣接頂点をすべて調べる
         for (const adjVet of graph.adjList.get(vet) ?? []) {
@@ -58,4 +59,8 @@ graph.print();
 /* 幅優先探索 */
 const res = graphBFS(graph, v[0]);
 console.log('\n幅優先探索（BFS）での頂点の訪問順：');
-console.log(Vertex.vetsToVals(res));
+const order = Vertex.vetsToVals(res);
+console.log(order);
+if (order.join(',') !== '0,1,3,2,4,6,5,7,8') {
+    throw new Error('graph BFS order check failed');
+}

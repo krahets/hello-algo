@@ -17,9 +17,10 @@ function graphBFS(graph: GraphAdjList, startVet: Vertex): Vertex[] {
     visited.add(startVet);
     // 队列用于实现 BFS
     const que = [startVet];
+    let front = 0;
     // 以顶点 vet 为起点，循环直至访问完所有顶点
-    while (que.length) {
-        const vet = que.shift(); // 队首顶点出队
+    while (front < que.length) {
+        const vet = que[front++]; // 队首顶点出队
         res.push(vet); // 记录访问顶点
         // 遍历该顶点的所有邻接顶点
         for (const adjVet of graph.adjList.get(vet) ?? []) {
@@ -58,4 +59,8 @@ graph.print();
 /* 广度优先遍历 */
 const res = graphBFS(graph, v[0]);
 console.log('\n广度优先遍历（BFS）顶点序列为');
-console.log(Vertex.vetsToVals(res));
+const order = Vertex.vetsToVals(res);
+console.log(order);
+if (order.join(',') !== '0,1,3,2,4,6,5,7,8') {
+    throw new Error('graph BFS order check failed');
+}
