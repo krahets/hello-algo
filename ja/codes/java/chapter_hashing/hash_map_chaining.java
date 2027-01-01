@@ -31,7 +31,7 @@ class HashMapChaining {
 
     /* ハッシュ関数 */
     int hashFunc(int key) {
-        return key % capacity;
+        return Math.floorMod(key, capacity);
     }
 
     /* 負荷率 */
