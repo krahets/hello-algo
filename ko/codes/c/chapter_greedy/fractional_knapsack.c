@@ -16,7 +16,9 @@ typedef struct {
 int sortByValueDensity(const void *a, const void *b) {
     Item *t1 = (Item *)a;
     Item *t2 = (Item *)b;
-    return (float)(t1->v) / t1->w < (float)(t2->v) / t2->w;
+    float d1 = (float)t1->v / t1->w;
+    float d2 = (float)t2->v / t2->w;
+    return (d1 < d2) - (d1 > d2);
 }
 
 /* 탐욕 알고리즘으로 분할 가능 배낭 풀기 */
