@@ -7,6 +7,8 @@ Author: krahets (krahets@163.com)
 
 def bucket_sort(nums: list[float]):
     """버킷 정렬"""
+    if len(nums) < 2:
+        return
     # 버킷 k = n/2개를 초기화하여 버킷당 평균 두 원소를 배분할 것으로 예상
     k = len(nums) // 2
     buckets = [[] for _ in range(k)]

@@ -7,6 +7,8 @@ Author: krahets (krahets@163.com)
 
 def bucket_sort(nums: list[float]):
     """Блочная сортировка"""
+    if len(nums) < 2:
+        return
     # Создать k = n/2 блоков в расчёте на два элемента в каждом
     k = len(nums) // 2
     buckets = [[] for _ in range(k)]

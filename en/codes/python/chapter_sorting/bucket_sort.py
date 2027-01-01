@@ -7,6 +7,8 @@ Author: krahets (krahets@163.com)
 
 def bucket_sort(nums: list[float]):
     """Bucket sort"""
+    if len(nums) < 2:
+        return
     # Initialize k = n/2 buckets, expecting 2 elements per bucket
     k = len(nums) // 2
     buckets = [[] for _ in range(k)]
