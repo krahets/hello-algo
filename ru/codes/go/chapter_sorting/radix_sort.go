@@ -56,5 +56,8 @@ func radixSort(nums []int) {
 		// k = 2 -> exp = 10
 		// То есть exp = 10^(k-1)
 		countingSortDigit(nums, exp)
+		if exp > max/10 {
+			break
+		}
 	}
 }
