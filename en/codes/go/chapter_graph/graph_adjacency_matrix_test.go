@@ -9,6 +9,20 @@ import (
 	"testing"
 )
 
+func TestGraphAdjMatRejectsSelfLoops(t *testing.T) {
+	g := newGraphAdjMat([]int{1}, nil)
+	for name, update := range map[string]func(int, int){"addEdge": g.addEdge, "removeEdge": g.removeEdge} {
+		t.Run(name, func(t *testing.T) {
+			defer func() {
+				if recover() == nil {
+					t.Errorf("%s(0, 0) did not panic", name)
+				}
+			}()
+			update(0, 0)
+		})
+	}
+}
+
 func TestGraphAdjMat(t *testing.T) {
 	/* Initialize an undirected graph */
 	// The entries in edges are vertex indices, that is, indices into vertices

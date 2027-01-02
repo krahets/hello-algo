@@ -74,7 +74,7 @@ func (g *graphAdjMat) removeVertex(index int) {
 func (g *graphAdjMat) addEdge(i, j int) {
 	// 處理索引超出範圍或兩個索引相同的情形
 	if i < 0 || j < 0 || i >= g.size() || j >= g.size() || i == j {
-		fmt.Errorf("%s", "Index Out Of Bounds Exception")
+		panic("Index Out Of Bounds Exception")
 	}
 	// 無向圖的鄰接矩陣對主對角線對稱，也就是位置 (i, j) 與 (j, i) 的值滿足 (i, j) == (j, i)
 	g.adjMat[i][j] = 1
@@ -86,7 +86,7 @@ func (g *graphAdjMat) addEdge(i, j int) {
 func (g *graphAdjMat) removeEdge(i, j int) {
 	// 處理索引超出範圍或兩個索引相同的情形
 	if i < 0 || j < 0 || i >= g.size() || j >= g.size() || i == j {
-		fmt.Errorf("%s", "Index Out Of Bounds Exception")
+		panic("Index Out Of Bounds Exception")
 	}
 	g.adjMat[i][j] = 0
 	g.adjMat[j][i] = 0

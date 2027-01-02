@@ -9,6 +9,20 @@ import (
 	"testing"
 )
 
+func TestGraphAdjMatRejectsSelfLoops(t *testing.T) {
+	g := newGraphAdjMat([]int{1}, nil)
+	for name, update := range map[string]func(int, int){"addEdge": g.addEdge, "removeEdge": g.removeEdge} {
+		t.Run(name, func(t *testing.T) {
+			defer func() {
+				if recover() == nil {
+					t.Errorf("%s(0, 0) did not panic", name)
+				}
+			}()
+			update(0, 0)
+		})
+	}
+}
+
 func TestGraphAdjMat(t *testing.T) {
 	/* 無向グラフを初期化する */
 	// edges の各要素が示すのは頂点のインデックス、すなわち vertices の要素のインデックス
