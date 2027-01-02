@@ -74,7 +74,7 @@ func (g *graphAdjMat) removeVertex(index int) {
 func (g *graphAdjMat) addEdge(i, j int) {
 	// 索引越界与相等处理
 	if i < 0 || j < 0 || i >= g.size() || j >= g.size() || i == j {
-		fmt.Errorf("%s", "Index Out Of Bounds Exception")
+		panic("Index Out Of Bounds Exception")
 	}
 	// 在无向图中，邻接矩阵关于主对角线对称，即满足 (i, j) == (j, i)
 	g.adjMat[i][j] = 1
@@ -86,7 +86,7 @@ func (g *graphAdjMat) addEdge(i, j int) {
 func (g *graphAdjMat) removeEdge(i, j int) {
 	// 索引越界与相等处理
 	if i < 0 || j < 0 || i >= g.size() || j >= g.size() || i == j {
-		fmt.Errorf("%s", "Index Out Of Bounds Exception")
+		panic("Index Out Of Bounds Exception")
 	}
 	g.adjMat[i][j] = 0
 	g.adjMat[j][i] = 0

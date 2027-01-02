@@ -74,7 +74,7 @@ func (g *graphAdjMat) removeVertex(index int) {
 func (g *graphAdjMat) addEdge(i, j int) {
 	// Проверить выход индексов за границы и их совпадение
 	if i < 0 || j < 0 || i >= g.size() || j >= g.size() || i == j {
-		fmt.Errorf("%s", "Index Out Of Bounds Exception")
+		panic("Index Out Of Bounds Exception")
 	}
 	// Матрица смежности неориентированного графа симметрична относительно главной диагонали: (i, j) == (j, i)
 	g.adjMat[i][j] = 1
@@ -86,7 +86,7 @@ func (g *graphAdjMat) addEdge(i, j int) {
 func (g *graphAdjMat) removeEdge(i, j int) {
 	// Проверить выход индексов за границы и их совпадение
 	if i < 0 || j < 0 || i >= g.size() || j >= g.size() || i == j {
-		fmt.Errorf("%s", "Index Out Of Bounds Exception")
+		panic("Index Out Of Bounds Exception")
 	}
 	g.adjMat[i][j] = 0
 	g.adjMat[j][i] = 0
