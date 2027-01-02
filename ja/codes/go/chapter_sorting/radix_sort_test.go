@@ -6,8 +6,17 @@ package chapter_sorting
 
 import (
 	"fmt"
+	"math"
 	"testing"
 )
+
+func TestRadixSortMaxInt(t *testing.T) {
+	nums := []int{math.MaxInt, 0, math.MaxInt - 1}
+	radixSort(nums)
+	if nums[0] != 0 || nums[1] != math.MaxInt-1 || nums[2] != math.MaxInt {
+		t.Errorf("radixSort: %v", nums)
+	}
+}
 
 func TestRadixSort(t *testing.T) {
 	/* 基数ソート */
