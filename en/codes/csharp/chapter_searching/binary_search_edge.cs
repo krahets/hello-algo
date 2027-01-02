@@ -22,7 +22,10 @@ public class binary_search_edge {
     /* Use binary search to find the rightmost occurrence of target */
     int BinarySearchRightEdge(int[] nums, int target) {
         // Search for the leftmost occurrence of target + 1
-        int i = binary_search_insertion.BinarySearchInsertion(nums, target + 1);
+        // For int.MaxValue, the insertion point is past the last element because no int is larger
+        int i = target == int.MaxValue
+            ? nums.Length
+            : binary_search_insertion.BinarySearchInsertion(nums, target + 1);
         // j points to the rightmost occurrence of target, and i to the first larger element
         int j = i - 1;
         // Target not found. Return -1
@@ -31,6 +34,14 @@ public class binary_search_edge {
         }
         // Found target. Return index j
         return j;
+    }
+
+    [Test]
+    public void TestRightEdgeAtIntMaxValue() {
+        Assert.That(BinarySearchRightEdge([1, int.MaxValue, int.MaxValue], int.MaxValue), Is.EqualTo(2));
+        Assert.That(BinarySearchRightEdge([int.MaxValue], int.MaxValue), Is.EqualTo(0));
+        Assert.That(BinarySearchRightEdge([1, 2], int.MaxValue), Is.EqualTo(-1));
+        Assert.That(BinarySearchRightEdge([], int.MaxValue), Is.EqualTo(-1));
     }
 
     [Test]
