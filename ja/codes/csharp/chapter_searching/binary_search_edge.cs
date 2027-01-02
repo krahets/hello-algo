@@ -22,7 +22,10 @@ public class binary_search_edge {
     /* 最も右にある target の二分探索 */
     int BinarySearchRightEdge(int[] nums, int target) {
         // 最も左にある target + 1 の探索に置き換える
-        int i = binary_search_insertion.BinarySearchInsertion(nums, target + 1);
+        // target が int.MaxValue の場合、それより大きな値はないため、挿入位置は配列の末尾となる
+        int i = target == int.MaxValue
+            ? nums.Length
+            : binary_search_insertion.BinarySearchInsertion(nums, target + 1);
         // j は最も右の target を、i は target より大きい最初の要素を指す
         int j = i - 1;
         // target が見つからなかったので -1 を返す
@@ -31,6 +34,14 @@ public class binary_search_edge {
         }
         // target が見つかったのでインデックス j を返す
         return j;
+    }
+
+    [Test]
+    public void TestRightEdgeAtIntMaxValue() {
+        Assert.That(BinarySearchRightEdge([1, int.MaxValue, int.MaxValue], int.MaxValue), Is.EqualTo(2));
+        Assert.That(BinarySearchRightEdge([int.MaxValue], int.MaxValue), Is.EqualTo(0));
+        Assert.That(BinarySearchRightEdge([1, 2], int.MaxValue), Is.EqualTo(-1));
+        Assert.That(BinarySearchRightEdge([], int.MaxValue), Is.EqualTo(-1));
     }
 
     [Test]

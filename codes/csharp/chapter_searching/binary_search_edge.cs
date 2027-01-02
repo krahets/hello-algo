@@ -22,7 +22,10 @@ public class binary_search_edge {
     /* 二分查找最右一个 target */
     int BinarySearchRightEdge(int[] nums, int target) {
         // 转化为查找最左一个 target + 1
-        int i = binary_search_insertion.BinarySearchInsertion(nums, target + 1);
+        // 当 target 为 int.MaxValue 时，数组中没有更大的元素，直接取数组末尾的插入点
+        int i = target == int.MaxValue
+            ? nums.Length
+            : binary_search_insertion.BinarySearchInsertion(nums, target + 1);
         // j 指向最右一个 target ，i 指向首个大于 target 的元素
         int j = i - 1;
         // 未找到 target ，返回 -1
@@ -31,6 +34,14 @@ public class binary_search_edge {
         }
         // 找到 target ，返回索引 j
         return j;
+    }
+
+    [Test]
+    public void TestRightEdgeAtIntMaxValue() {
+        Assert.That(BinarySearchRightEdge([1, int.MaxValue, int.MaxValue], int.MaxValue), Is.EqualTo(2));
+        Assert.That(BinarySearchRightEdge([int.MaxValue], int.MaxValue), Is.EqualTo(0));
+        Assert.That(BinarySearchRightEdge([1, 2], int.MaxValue), Is.EqualTo(-1));
+        Assert.That(BinarySearchRightEdge([], int.MaxValue), Is.EqualTo(-1));
     }
 
     [Test]
